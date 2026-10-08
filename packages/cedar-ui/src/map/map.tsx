@@ -1,22 +1,15 @@
-// TODO: 脱敏迁移 - 暂时注释 @maplejs/map-core，后续替换为公有包
-// import { LngLat, Map, MapService, PoiInfo, SearchResult, SearchService } from '@maplejs/map-core'
-type PoiInfo = Record<string, any>;
-type SearchResult<T> = { list: T[] };
-type MapCoreLngLat = { getLng: () => number; getLat: () => number };
-type MapCoreMap = {
-  setCenter: (lngLat: MapCoreLngLat) => void;
-  getCenter: () => MapCoreLngLat;
-  on: (
-    event: string,
-    handler: (...args: any[]) => void,
-    ...rest: any[]
-  ) => void;
-};
-declare const LngLat: new (...args: any[]) => MapCoreLngLat;
-declare const Map: new (options: Record<string, any>) => MapCoreMap;
-declare const MapService: { init: (...args: any[]) => Promise<void> };
-declare const PoiInfo: new () => PoiInfo;
-declare const SearchService: new (...args: any[]) => any;
+import {
+  createMapContext,
+  fetchRequestAdapter,
+  PoiInfo,
+  type GeocoderOptions,
+  type IGeocoder,
+  type ILngLat,
+  type IMap,
+  type ISearchService,
+  type MapContext,
+  type RequestAdapter,
+} from "@nexivo/map-core";
 import {
   computed,
   defineComponent,
@@ -42,7 +35,7 @@ import {
   setValueWithAlias,
 } from "../utils/useSetValueWithAlias";
 import { mapProps, type PoiKeys } from "./props";
-import { getMapInitData } from "./utils";
+import { getMapInitData, useFetchGeocoder } from "./utils";
 import { useFetch } from "../_utils/use-fetch";
 import { createNamespace } from "../_utils/global-config";
 
@@ -94,7 +87,7 @@ export default defineComponent({
     const isInited = ref<boolean>(false);
     const searchVal = ref("");
 
-    const searchRes = ref<SearchResult<PoiInfo>>({ list: [] });
+    const searchRes = ref<{ list: PoiInfo[] }>({ list: [] });
     const value_ = ref<any>({});
     const value = ref<any>(props.modelValue);
     const valueModel_ = ref<any>({});
@@ -102,9 +95,13 @@ export default defineComponent({
     const isMapInit = ref<boolean>(false);
     const isUpdating = ref(false);
     const isLoading = ref(false);
-    const map = ref<MapCoreMap>();
-    let service: InstanceType<typeof SearchService>;
+    let ctx: MapContext | undefined;
+    const map = ref<IMap>();
+    let service: ISearchService | undefined;
     const id = ref();
+    // 引擎就绪后的坐标构造入口（initMap 成功前不应被调用）
+    const lngLat = (lng: number, lat: number): ILngLat =>
+      new ctx!.LngLat(lng, lat);
 
     function init() {
       value_.value = {};
@@ -141,10 +138,49 @@ export default defineComponent({
     }
     const { fetch } = useFetch(props.fetch);
 
+    const { fetchGeocoder } = useFetchGeocoder({
+      mapType: props.mapType,
+      basePath: props.basePath,
+      fetch,
+      geocoderHandler: props.geocoderHandler,
+    });
+    // Cedar 侧请求层（axios 风格 get/post）包装为引擎的 RequestAdapter
+    const requestAdapter: RequestAdapter = props.fetch
+      ? {
+          get: async (url, options) => {
+            const res = await props.fetch!.get(url, {
+              params: options?.params,
+            });
+            return (res as any)?.data ?? res;
+          },
+          post: async (url, options) => {
+            const res = await props.fetch!.post(url, options?.params as any);
+            return (res as any)?.data ?? res;
+          },
+        }
+      : fetchRequestAdapter;
+
+    // 逆地理策略映射：handler（外部接管）> endpoint（geocoder-url 代理）> 默认 GIS 代理
+    function buildGeocoderOptions(): GeocoderOptions {
+      if (props.geocoderHandler) {
+        return {
+          handler: (lng: number, lat: number) =>
+            Promise.resolve(props.geocoderHandler!(lng, lat)),
+        };
+      }
+      if (props.geocoderUrl) {
+        return { endpoint: props.geocoderUrl };
+      }
+      return {
+        handler: (lng: number, lat: number) =>
+          fetchGeocoder(String(lat), String(lng)) as unknown as Promise<Partial<IGeocoder>>,
+      };
+    }
+
     let suggestSearch: (params: {
       keywords: string;
       location?: string;
-    }) => Promise<PoiInfo[]> = async () => [];
+    }) => Promise<any[]> = async () => [];
     if (props.enableGisSearch) {
       suggestSearch = useSuggest(fetch, props.basePath).suggestSearch;
     }
@@ -173,31 +209,35 @@ export default defineComponent({
     }
 
     const initMap = async () => {
-      if (
-        typeof MapService === "undefined" ||
-        typeof SearchService === "undefined" ||
-        typeof LngLat === "undefined"
-      ) {
+      const legacy = getMapInitData(props.mapType, props.basePath);
+      const vendor: "amap" | "qqmap" | "google" = props.isInternational
+        ? "google"
+        : props.mapType === "amaps"
+          ? "amap"
+          : "qqmap";
+      let context: MapContext;
+      try {
+        context = await createMapContext({
+          vendor,
+          key: props.mapKey ?? legacy.key,
+          securityJsCode: props.securityJsCode,
+          request: requestAdapter,
+          loader: { timeoutMs: 8000 },
+        });
+      } catch (error) {
+        // 引擎不可用时降级为静态外壳（搜索框 + POI 卡片），不阻塞宿主渲染
+        console.warn("[cedar-map] map engine unavailable:", error);
         isInited.value = true;
         return;
       }
-      const { key, geoUrl } = getMapInitData(props.mapType, props.basePath);
+      ctx = context;
       if (props.modelValue?.[valueKeyAlias.address]) {
         value_.value[valueKeyAlias.address] =
           props.modelValue[valueKeyAlias.address];
       }
-      if (props.isInternational) {
-        await MapService.init("google", key);
-      } else {
-        if (props.mapType === "amaps") {
-          await MapService.init("amaps", key);
-        } else {
-          await MapService.init("qqmaps", key);
-        }
-      }
-      map.value = new Map({
+      map.value = new context.Map({
         zoom: 15,
-        center: new LngLat(
+        center: lngLat(
           value_.value?.[valueKeyAlias.longitude],
           value_.value?.[valueKeyAlias.latitude],
         ),
@@ -206,18 +246,16 @@ export default defineComponent({
         zoomEnable: true,
         zoomControlPosition: "RB",
       });
-      service = new SearchService({
-        driver: props.driver as any, // TODO: 类型
-        fetch: props.fetch,
-        geocoderUrl: props.geocoderUrl || geoUrl,
-        geocoderHandler: props.geocoderHandler,
+      service = context.createSearchService({
         map: map.value,
-        complete: (results: SearchResult<PoiInfo>, status: any) => {
+        request: requestAdapter,
+        geocoder: buildGeocoderOptions(),
+        complete: (results: any, status: any) => {
           results.list = results.list.map((item) => ({
             label: item.address,
             value: item.name || item.address,
             ...item,
-          }));
+          })) as PoiInfo[];
           if (status === "success") {
             searchRes.value.list = [];
             searchRes.value = results;
@@ -268,7 +306,7 @@ export default defineComponent({
             if (isMapInit.value) {
               isUpdating.value = true;
               map.value?.setCenter(
-                new LngLat(
+                lngLat(
                   value_.value[valueKeyAlias.longitude],
                   value_.value[valueKeyAlias.latitude],
                 ),
@@ -296,7 +334,7 @@ export default defineComponent({
               ) {
                 emit("loading:address");
                 value_.value = await geocodeLatLng(
-                  new LngLat(center.getLng(), center.getLat()),
+                  lngLat(center.getLng(), center.getLat()),
                 );
                 updateModelValue();
                 emit("loaded:address");
@@ -314,7 +352,7 @@ export default defineComponent({
       ) {
         const center = map.value?.getCenter();
         const data = await geocodeLatLng(
-          new LngLat(center.getLng(), center.getLat()),
+          lngLat(center.getLng(), center.getLat()),
         );
         if (
           !value_.value?.[valueKeyAlias.latitude] ||
@@ -327,8 +365,8 @@ export default defineComponent({
       // updateModelValue()
       // emit('init')
       // 返回的对象数据是完整的data，会自动补全其他值。
-      async function fixInitData(latlng: InstanceType<typeof LngLat>) {
-        const res = await service.geocoder(latlng.getLng(), latlng.getLat());
+      async function fixInitData(latlng: ILngLat) {
+        const res = await service!.geocoder(latlng.getLng(), latlng.getLat());
         const data = realTransformAlias(res, valueKeyAlias);
         Object.keys(data).forEach((key) => {
           if (
@@ -350,7 +388,7 @@ export default defineComponent({
         value_.value?.[valueKeyAlias.longitude]
       ) {
         newData = await fixInitData(
-          new LngLat(
+          lngLat(
             value_.value?.[valueKeyAlias.longitude],
             value_.value?.[valueKeyAlias.latitude],
           ),
@@ -360,8 +398,8 @@ export default defineComponent({
       emit("init", toRaw(value_.value), toRaw(newData.value));
     };
 
-    async function geocodeLatLng(latlng: InstanceType<typeof LngLat>) {
-      const res = await service.geocoder(latlng.getLng(), latlng.getLat());
+    async function geocodeLatLng(latlng: ILngLat) {
+      const res = await service!.geocoder(latlng.getLng(), latlng.getLat());
       const data = realTransformAlias(res, valueKeyAlias);
       if (data) {
         data[valueKeyAlias.longitude] = latlng.getLng();
@@ -371,8 +409,8 @@ export default defineComponent({
     }
 
     const searchByLatLng = async (lat: string, lng: string) => {
-      const latlng = new LngLat(Number(lng), Number(lat));
-      const res = await service.geocoder(latlng.getLng(), latlng.getLat());
+      const latlng = lngLat(Number(lng), Number(lat));
+      const res = await service!.geocoder(latlng.getLng(), latlng.getLat());
       value_.value = realTransformAlias(res, valueKeyAlias);
       // 经纬度必须用原始的，不能用gis返回的，否则有点地区会有偏差。
       if (value_.value) {
@@ -418,10 +456,10 @@ export default defineComponent({
               "," +
               value_.value?.[valueKeyAlias.latitude]?.toFixed?.(6);
           }
-          searchRes.value.list = await suggestSearch(params);
+          searchRes.value.list = (await suggestSearch(params)) as unknown as PoiInfo[];
         } else {
           // 海外环境
-          service.search(searchVal.value);
+          service!.search(searchVal.value);
         }
       }
     };
@@ -433,7 +471,7 @@ export default defineComponent({
         await item.updatePlaceDetail();
       }
       value_.value = realTransformAlias(item, valueKeyAlias);
-      const res = await service.geocoder(
+      const res = await service!.geocoder(
         value_.value?.[valueKeyAlias.longitude],
         value_.value?.[valueKeyAlias.latitude],
       );
@@ -446,7 +484,7 @@ export default defineComponent({
       });
       updateModelValue();
       map.value?.setCenter(
-        new LngLat(
+        lngLat(
           value_.value?.[valueKeyAlias.longitude],
           value_.value?.[valueKeyAlias.latitude],
         ),
@@ -478,9 +516,9 @@ export default defineComponent({
       const coords = await getCurrentLocation();
       if (coords) {
         const center = { lng: coords.longitude, lat: coords.latitude };
-        const lngLat = new LngLat(center.lng, center.lat);
-        geocodeLatLng(lngLat);
-        map.value?.setCenter(lngLat);
+        const position = lngLat(center.lng, center.lat);
+        geocodeLatLng(position);
+        map.value?.setCenter(position);
       }
       isLocating.value = false;
     };

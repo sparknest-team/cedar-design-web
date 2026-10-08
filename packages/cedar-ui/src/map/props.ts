@@ -9,6 +9,19 @@ export const mapProps = {
   driver: Object,
   fetch: Object as PropType<{ get: any; post: any }>,
   popupContainer: popupContainerProp,
+  /**
+   * 厂商 JSAPI key。推荐通过此 prop（或全局配置）注入；
+   * 未传入时回退历史内置值（计划在后续版本移除，请尽快迁移）。
+   */
+  mapKey: {
+    type: String,
+    default: undefined,
+  },
+  /** 高德安全密钥（2021-12 之后申请的 key 必须配置） */
+  securityJsCode: {
+    type: String,
+    default: undefined,
+  },
   showName: {
     type: Boolean,
     default: false,

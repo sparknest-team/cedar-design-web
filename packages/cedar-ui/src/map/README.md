@@ -45,6 +45,8 @@ google地图
 | show-edit-address-button   | 是否展示修改地点悬浮按钮                     | `boolean`                                    | `false`          |
 | show-map-tips             | 是否展示地图上方tips                         | `boolean`                                    | `false`          |
 | map-type                 | 要显示的地图类型。                           | `'qqmaps'\|'bmapGL'\|'amaps'`                | `'amaps'`        |
+| map-key                  | 厂商 JSAPI key（推荐注入；缺省回退历史内置值，后续版本移除） | `string` | -                |
+| security-js-code         | 高德安全密钥（2021-12 后申请的 key 必传）    | `string`                                     | -                |
 | enable-gis-search         | 是否启用gis搜索(**开启时`fetch`为必传**)     | `boolean`                                    | `false`          |
 | value-key-scope           | 一个字符串数组，表示要在地图上显示的值列表。 | `Array`                                      | `valueKeyScope`  |
 | value-key-alias           | 一个对象，表示地图键到值的映射关系。         | `Object`                                     | `valueKeyAlias`  |
