@@ -364,43 +364,60 @@ export default defineComponent({
         }
       }
       // 仅当 scope 内存在缺失字段时才反查补全，避免每次挂载都发一次无意义的逆地理请求
-      const needsFix = valueKeyScope.some(
+      await fillMissingFields(false);
+      isMapInit.value = true;
+      emit("init", toRaw(value_.value), toRaw(value_.value));
+    };
+
+    /**
+     * 反查补全 value_ 中缺失的 scope 字段（仅填 undefined，不覆盖已有值）。
+     * 使用场景：初始化 fixup、外部仅提供坐标的 modelValue 变更——
+     * 后者因 setCenter 的 moveend 被抑制 + 坐标未变守卫，永远不会走拖动逆地理链路。
+     */
+    async function fillMissingFields(emitChange: boolean) {
+      if (
+        !service ||
+        typeof value_.value?.[valueKeyAlias.longitude] !== "number" ||
+        typeof value_.value?.[valueKeyAlias.latitude] !== "number"
+      ) {
+        return;
+      }
+      const missing = valueKeyScope.some(
         (key) =>
           key !== "longitude" &&
           key !== "latitude" &&
           typeof value_.value?.[valueKeyAlias[key]] === "undefined",
       );
-      let fixedData = value_.value;
-      if (
-        needsFix &&
-        value_.value?.[valueKeyAlias.latitude] &&
-        value_.value?.[valueKeyAlias.longitude] &&
-        service
-      ) {
-        try {
-          // 返回的对象数据是完整的 data，会自动补全其他值；
-          // 经纬度保持原始值（GIS 返回的坐标存在偏差）
-          const res = await service.geocoder(
-            value_.value[valueKeyAlias.longitude],
-            value_.value[valueKeyAlias.latitude],
-          );
-          const data = realTransformAlias(res, valueKeyAlias);
-          Object.keys(data).forEach((key) => {
-            if (
-              typeof data[key] !== "undefined" &&
-              typeof value_.value[key] === "undefined"
-            ) {
-              value_.value[key] = data[key];
-            }
-          });
-          fixedData = value_.value;
-        } catch (error) {
-          console.warn("[cedar-map] init data fixup failed:", error);
-        }
+      if (!missing) {
+        return;
       }
-      isMapInit.value = true;
-      emit("init", toRaw(value_.value), toRaw(fixedData));
-    };
+      const seq = ++geocodeSeq;
+      try {
+        // 返回的对象数据是完整的 data，会自动补全其他值；
+        // 经纬度保持原始值（GIS 返回的坐标存在偏差）
+        const res = await service.geocoder(
+          value_.value[valueKeyAlias.longitude],
+          value_.value[valueKeyAlias.latitude],
+        );
+        if (isUnmounted || seq !== geocodeSeq) {
+          return;
+        }
+        const data = realTransformAlias(res, valueKeyAlias);
+        Object.keys(data).forEach((key) => {
+          if (
+            typeof data[key] !== "undefined" &&
+            typeof value_.value[key] === "undefined"
+          ) {
+            value_.value[key] = data[key];
+          }
+        });
+        if (emitChange) {
+          updateModelValue();
+        }
+      } catch (error) {
+        console.warn("[cedar-map] geocode fixup failed:", error);
+      }
+    }
 
     // 外部 modelValue 联动：在 setup 同步段注册（随组件卸载自动停止，不再泄漏），
     // 内部按引擎状态决定重新初始化还是仅平移地图
@@ -448,6 +465,9 @@ export default defineComponent({
             ),
           );
           markUpdating(300);
+          // 外部只给了坐标（无名称/地址）：setCenter 的 moveend 被 isUpdating 抑制、
+          // 平移结束后又命中"坐标未变"守卫，拖动链路不会补全字段——这里显式反查
+          fillMissingFields(true);
         }
       },
       { deep: true },
