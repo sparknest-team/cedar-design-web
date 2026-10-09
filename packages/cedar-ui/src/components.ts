@@ -74,6 +74,10 @@ declare module "vue" {
     CListItemMeta: (typeof import("@cedarjs/ui/web-vue"))["ListItemMeta"];
     CMap: (typeof import("@cedarjs/ui/web-vue"))["Map"];
     CMapSelect: (typeof import("@cedarjs/ui/web-vue"))["MapSelect"];
+    CMapMarker: (typeof import("@cedarjs/ui/web-vue"))["MapMarker"];
+    CMapPolyline: (typeof import("@cedarjs/ui/web-vue"))["MapPolyline"];
+    CMapPolygon: (typeof import("@cedarjs/ui/web-vue"))["MapPolygon"];
+    CMapInfoWindow: (typeof import("@cedarjs/ui/web-vue"))["MapInfoWindow"];
     CMention: (typeof import("@cedarjs/ui/web-vue"))["Mention"];
     CDropdownMenu: (typeof import("@cedarjs/ui/web-vue"))["DropdownMenu"];
     CSplitButton: (typeof import("@cedarjs/ui/web-vue"))["SplitButton"];

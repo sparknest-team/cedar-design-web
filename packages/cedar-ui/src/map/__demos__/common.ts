@@ -5,13 +5,13 @@ import { ref } from 'vue'
  * 高德 JSAPI Geocoder 逆地理（无后端环境下的真实数据演示）。
  */
 export function useDemoMapConfig() {
-  const mapType = ref<'amaps' | 'qqmaps' | 'google'>(
-    (localStorage.getItem('mapType') as any) || 'amaps',
+  const vendor = ref<'amap' | 'qqmap' | 'google' | 'bmapgl'>(
+    (localStorage.getItem('mapVendor') as any) || 'amap',
   )
   const mapKey = ref(localStorage.getItem('mapKey') || '')
   // 与组件内置历史 key 配套的高德安全密钥
   const legacySecurityJsCode = atob('NDA1NTg5NTM3MTViZjA5ZDQ5ZGM2NTc2OWM0YjZjZTQ=')
-  return { mapType, mapKey, legacySecurityJsCode }
+  return { vendor, mapKey, legacySecurityJsCode }
 }
 
 /** 高德 JSAPI 自带 Geocoder 插件做真实逆地理（与地图同把 JSAPI key，无需后端） */
