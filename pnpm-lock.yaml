@@ -167,8 +167,8 @@ importers:
         specifier: ^0.5.1
         version: 0.5.1
       '@nexivo/map-core':
-        specifier: 0.1.0-beta.4
-        version: 0.1.0-beta.4
+        specifier: 0.2.0-beta.1
+        version: 0.2.0-beta.1
       b-tween:
         specifier: ^0.3.3
         version: 0.3.3
@@ -1611,8 +1611,8 @@ packages:
       markdown-it:
         optional: true
 
-  '@nexivo/map-core@0.1.0-beta.4':
-    resolution: {integrity: sha512-jft+BS9/ffIQICdRrl8OHd71xu4DpQBgZ+h4Xs10bRfubcKWh2xttIYIR/dGTgcAAk/7DnrBra00ewTJ8ye6Kg==}
+  '@nexivo/map-core@0.2.0-beta.1':
+    resolution: {integrity: sha512-3xmTn07BLv+MW9ov+t8qH3q020g+aXWbjUMFyqmVWS/uhnMp6ptuCfQwBWDD3hApYAqY2OOBplzN2JRP7eBJvw==}
     engines: {node: '>=18'}
 
   '@nodelib/fs.scandir@2.1.5':
@@ -8482,7 +8482,7 @@ snapshots:
     optionalDependencies:
       markdown-it: 14.3.0
 
-  '@nexivo/map-core@0.1.0-beta.4': {}
+  '@nexivo/map-core@0.2.0-beta.1': {}
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:

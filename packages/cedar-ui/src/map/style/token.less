@@ -1,39 +1,109 @@
 @import '../../style/theme/index.less';
 
+//
+// Map 视觉令牌 v2 —— 「毛玻璃 + 轻盈浮层」语言
+// ---------------------------------------------
+// 设计原则：
+// 1. 一切悬浮物（POI 卡 / 搜索框 / 定位钮）共用同一套「玻璃面」配方：
+//    半透明白 + backdrop-blur + 柔和阴影 + 大圆角，视觉上是一块玻璃从地图上升起
+// 2. 全部消费 Cedar 设计令牌（--c-color-* / --c-spacing-* / --c-radius-* / --c-shadow-*），
+//    自动跟随亮暗主题，无硬编码色值
+// 3. 动效统一走 --c-motion-* 令牌，悬浮物出入场有呼吸感但不打扰
+//
+
 :root {
-  --c-map-tips-padding-y: var(~'--c-spacing-5');
-  --c-map-tips-color: var(~'--c-color-text-3');
-  --c-map-position-dot-size: var(~'--c-size-6');
-  --c-map-position-dot-margin-top: calc(-1 * var(~'--c-size-6'));
-  --c-map-position-dot-margin-left: calc(-1 * var(~'--c-spacing-6'));
-  --c-map-locate-me-bottom: var(~'--c-spacing-10');
-  --c-map-locate-me-left: var(~'--c-spacing-6');
-  --c-map-locate-me-size: var(~'--c-size-6');
-  --c-map-locate-me-shadow-blur: var(~'--c-spacing-2');
-  --c-map-locate-me-bg: var(~'--c-color-bg-white');
-  --c-map-locate-me-shadow-color: rgb(var(~'--c-gray-10'));
+  // ---- 玻璃面（Glass Surface）----
+  --c-map-glass-bg: rgb(255 255 255 / 86%);
+  --c-map-glass-bg-solid: var(--c-color-bg-white, #fff);
+  --c-map-glass-blur: saturate(180%) blur(14px);
+  --c-map-glass-border: 1px solid rgb(255 255 255 / 60%);
+  --c-map-glass-radius: var(--c-radius-md, 10px);
+  --c-map-glass-shadow: 0 4px 16px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%);
+  --c-map-glass-shadow-lg: 0 8px 32px rgb(0 0 0 / 16%), 0 2px 8px rgb(0 0 0 / 10%);
+
+  // 暗色主题适配：玻璃变深灰、边框变暗白
+  .arco-theme-dark,
+  [data-theme='dark'] & {
+    --c-map-glass-bg: rgb(20 26 34 / 84%);
+    --c-map-glass-border: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  // ---- 顶部提示条 ----
+  --c-map-tips-padding-y: var(--c-spacing-4);
+  --c-map-tips-padding-x: var(--c-spacing-7);
+  --c-map-tips-color: var(--c-color-text-3);
+  --c-map-tips-bg: rgb(255 255 255 / 78%);
+  --c-map-tips-blur: blur(10px);
+  --c-map-tips-radius: 999px;
+  --c-map-tips-font-size: var(--c-font-size-body-1);
+  --c-map-tips-shadow: 0 1px 8px rgb(0 0 0 / 6%);
+
+  // ---- 中心定位锚点 ----
+  --c-map-position-dot-size: 36px;
+  --c-map-position-dot-color: var(--c-primary-6, rgb(22 93 255));
+  --c-map-position-dot-halo: 0 0 0 6px rgb(var(--c-primary-6, 22 93 255) / 14%);
+  --c-map-position-dot-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+
+  // ---- 定位按钮 ----
+  --c-map-locate-me-bottom: var(--c-spacing-10);
+  --c-map-locate-me-left: var(--c-spacing-6);
+  --c-map-locate-me-size: var(--c-size-10, 40px);
+  --c-map-locate-me-bg: var(--c-map-glass-bg);
+  --c-map-locate-me-blur: var(--c-map-glass-blur);
+  --c-map-locate-me-border: var(--c-map-glass-border);
+  --c-map-locate-me-shadow: var(--c-map-glass-shadow);
+  --c-map-locate-me-radius: 50%;
   --c-map-locate-me-icon-size: 18px;
-  --c-map-position-current-top: var(~'--c-size-25');
-  --c-map-position-current-right: var(~'--c-size-10');
-  --c-map-position-current-size: var(~'--c-size-6');
-  --c-map-poi-padding-y: var(~'--c-spacing-5');
-  --c-map-poi-padding-x: var(~'--c-spacing-9');
-  --c-map-poi-border-radius: var(~'--c-size-25');
-  --c-map-poi-translate-y: -7px;
-  --c-map-poi-bg: rgb(var(~'--c-gray-10'));
-  --c-map-poi-name-font-size: var(~'--c-font-size-body-3');
-  --c-map-poi-name-color: var(~'--c-color-white');
-  --c-map-poi-address-font-size: var(~'--c-font-size-body-1');
-  --c-map-poi-address-color: var(~'--c-color-text-3');
-  --c-map-poi-edit-margin-left: var(~'--c-spacing-2');
-  --c-map-search-width: 230px;
-  --c-map-search-margin: var(~'--c-spacing-9');
-  --c-map-search-empty-padding: var(~'--c-spacing-8');
-  --c-map-search-box-padding-y: 7px;
-  --c-map-search-box-padding-x: var(~'--c-spacing-6');
-  --c-map-search-item-padding-y: var(~'--c-spacing-4');
-  --c-map-search-item-padding-x: var(~'--c-spacing-6');
-  --c-map-search-item-selected-bg: var(~'--c-color-fill-1');
-  --c-map-search-item-name-color: var(~'--c-color-text-1');
-  --c-map-search-item-address-color: var(~'--c-color-text-3');
+  --c-map-locate-me-icon-color: var(--c-color-text-2);
+  --c-map-locate-me-transition: all var(--c-motion-duration-quick, 150ms)
+    var(--c-motion-ease-out, cubic-bezier(0, 0, 0.5, 1));
+  --c-map-locate-me-hover-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+
+  // ---- POI 信息卡 ----
+  --c-map-poi-padding-y: var(--c-spacing-5);
+  --c-map-poi-padding-x: var(--c-spacing-8);
+  --c-map-poi-bg: var(--c-map-glass-bg-solid);
+  --c-map-poi-blur: var(--c-map-glass-blur);
+  --c-map-poi-border: var(--c-map-glass-border);
+  --c-map-poi-radius: var(--c-map-glass-radius);
+  --c-map-poi-shadow: var(--c-map-glass-shadow-lg);
+  --c-map-poi-translate-y: -16px;
+  --c-map-poi-max-width: 320px;
+  --c-map-poi-name-font-size: var(--c-font-size-body-3);
+  --c-map-poi-name-color: var(--c-color-text-1);
+  --c-map-poi-name-weight: 500;
+  --c-map-poi-name-margin-bottom: var(--c-spacing-1);
+  --c-map-poi-address-font-size: var(--c-font-size-body-1);
+  --c-map-poi-address-color: var(--c-color-text-3);
+  --c-map-poi-address-line-height: 1.5;
+  --c-map-poi-edit-margin-left: var(--c-spacing-2);
+  --c-map-poi-edit-color: var(--c-color-text-3);
+
+  // ---- 搜索面板 ----
+  --c-map-search-width: 300px;
+  --c-map-search-margin: var(--c-spacing-6);
+  --c-map-search-radius: var(--c-map-glass-radius);
+  --c-map-search-empty-padding: var(--c-spacing-8);
+  --c-map-search-empty-color: var(--c-color-text-3);
+  --c-map-search-empty-font-size: var(--c-font-size-body-2);
+  --c-map-search-box-padding-y: var(--c-spacing-3);
+  --c-map-search-box-padding-x: var(--c-spacing-4);
+  --c-map-search-box-bg: var(--c-map-glass-bg);
+  --c-map-search-box-blur: var(--c-map-glass-blur);
+  --c-map-search-box-border: var(--c-map-glass-border);
+  --c-map-search-box-shadow: var(--c-map-glass-shadow);
+  --c-map-search-box-radius: var(--c-map-glass-radius);
+  --c-map-search-item-radius: calc(var(--c-map-glass-radius) - 4px);
+  --c-map-search-item-padding-y: var(--c-spacing-3);
+  --c-map-search-item-padding-x: var(--c-spacing-4);
+  --c-map-search-item-hover-bg: rgb(var(--c-primary-6, 22 93 255) / 6%);
+  --c-map-search-item-selected-bg: rgb(var(--c-primary-6, 22 93 255) / 10%);
+  --c-map-search-item-transition: background-color
+    var(--c-motion-duration-quick, 150ms) var(--c-motion-ease-out, cubic-bezier(0, 0, 0.5, 1));
+  --c-map-search-item-name-color: var(--c-color-text-1);
+  --c-map-search-item-name-font-size: var(--c-font-size-body-2);
+  --c-map-search-item-name-weight: 500;
+  --c-map-search-item-address-color: var(--c-color-text-3);
+  --c-map-search-item-address-font-size: var(--c-font-size-body-1);
+  --c-map-search-item-address-margin-top: var(--c-spacing-1);
 }

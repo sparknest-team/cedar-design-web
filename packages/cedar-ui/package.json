@@ -73,7 +73,7 @@
     "@cedarjs/shared": "workspace:*",
     "@cedarjs/use": "workspace:*",
     "@js-temporal/polyfill": "^0.5.1",
-    "@nexivo/map-core": "0.1.0-beta.4",
+    "@nexivo/map-core": "0.2.0-beta.1",
     "b-tween": "^0.3.3",
     "b-validate": "^1.5.3",
     "compute-scroll-into-view": "^3.1.1",
