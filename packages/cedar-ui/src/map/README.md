@@ -12,15 +12,49 @@ permalink: /components/map/
 
 ### 基础用法
 
-基础用法。
+基础用法（弹窗选点：拖动地图逆地理、关键词搜索、选点回填）。
 
 <demo src="./__demos__/basic.vue"></demo>
 
+### 字段别名映射
+
+`value-key-alias` 把组件内部的 POI 字段映射为业务字段名（如 `lng` / `lat` / `poiName`），`value-key-scope` 指定参与同步的字段子集——遗留表单模型无需做任何字段适配。
+
+<demo src="./__demos__/alias.vue"></demo>
+
+### 直接使用地图
+
+不经过弹窗、直接内联 `c-map`，并通过开关组合 `show-name` / `show-edit-address-button` / `show-locate-me-button` / `show-map-tips`。
+
+<demo src="./__demos__/direct-map.vue"></demo>
+
+### 默认中心点
+
+`default-value` 指定初始中心：`model-value` 未提供经纬度时地图以该中心打开（示例为上海外滩，而非内置默认的北京）。
+
+<demo src="./__demos__/default-center.vue"></demo>
+
+### 事件监听
+
+监听全部事件并输出时间线：打开弹窗触发 `init`，拖动地图触发 `loading:address` / `loaded:address`，值变化触发 `change`，清空触发 `clear`。
+
+<demo src="./__demos__/events.vue"></demo>
+
+### 表单状态
+
+`disabled` 禁用态、`clearable` 可清空、`map-style` 自定义弹窗内地图高度。
+
+<demo src="./__demos__/form-state.vue"></demo>
+
 ### google地图
 
-google地图
+`is-international` 场景使用 google 地图（需要有效的 Google JSAPI key）。
 
 <demo src="./__demos__/google.vue"></demo>
+
+### GIS 搜索接入说明
+
+`enable-gis-search` 开启后关键词搜索走内部 GIS 推荐接口（需后端环境与 `fetch` 注入），本地文档站不提供该后端，故无在线 demo；逆地理可通过 `geocoder-handler` 完全接管（上方示例均以此方式演示真实数据）。
 
 [//]: # '### v-model'
 [//]: # '使用v-model语法，会自动更新值，并且不会丢失类型'
