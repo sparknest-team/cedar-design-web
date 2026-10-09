@@ -1,5 +1,5 @@
 <template>
-  <div v-if="fetch">
+  <div>
     不使用fetch，使用geocoderHandler。
     <br />
     <c-map-select
@@ -8,27 +8,30 @@
       isInternational
       :geocoderHandler="geocoderHandler"
       clearable
+      :map-key="mapKey || undefined"
       :mapStyle="{
         height: '300px',
       }"
       :valueKeyAlias="valueMap"
       :valueKeyScope="valueList"
       @change="changeHandler" />
-    使用fetch，需要配置token。
-    <c-map-select
-      v-model:modelValue="value"
-      show-name
-      :map-type="mapType"
-      isInternational
-      enableGisSearch
-      clearable
-      :mapStyle="{
-        height: '300px',
-      }"
-      :fetch="fetch"
-      :valueKeyAlias="valueMap"
-      :valueKeyScope="valueList"
-      @change="changeHandler" />
+    <template v-if="fetch">
+      使用fetch，需要配置token。
+      <c-map-select
+        v-model:modelValue="value"
+        show-name
+        :map-type="mapType"
+        isInternational
+        enableGisSearch
+        clearable
+        :mapStyle="{
+          height: '300px',
+        }"
+        :fetch="fetch"
+        :valueKeyAlias="valueMap"
+        :valueKeyScope="valueList"
+        @change="changeHandler" />
+    </template>
   </div>
 </template>
 <script lang="ts">
@@ -39,95 +42,51 @@ export default defineComponent({
     const token = ref<string>('')
     const mapType = ref<'amaps' | 'google' | 'qqmaps'>('amaps')
     const fetch = ref<any>()
-    onMounted(() => {
-      // 需要在项目中自行解决 _AMapSecurityConfig 的问题。
-      ;(window as any)._AMapSecurityConfig = {
-        securityJsCode: base64ToString('NDA1NTg5NTM3MTViZjA5ZDQ5ZGM2NTc2OWM0YjZjZTQ='),
-      }
-      // TODO: 脱敏迁移 - @maplejs/mfe-vue3 暂不可用，接入新的 Fetch 驱动后再恢复
-    })
-    let timer: any
+    const mapKey = ref<string>('')
+    // 逆地理走 Google 官方 Geocoder（需要有效的 Google JSAPI key）
     const geocoderHandler = async (lng: number, lat: number) => {
-      console.log('handleGeocode-location', lng, lat)
-      if (!lng || !lng) {
+      if (!lng || !lat) {
         return {}
       }
-      const locationInfo = await new Promise((resolve) => {
-        const pramas = {
-          location: `${lat},${lng}`,
-          longitude: lng,
-          latitude: lat,
-          output: 'jsonp',
-          key: '55f594f57263aa0d1614bd22160b2afb',
+      const google = (window as any).google
+      return new Promise((resolve) => {
+        if (!google?.maps?.Geocoder) {
+          resolve({ address: `${lat},${lng}`, name: `${lat},${lng}`, latitude: lat, longitude: lng })
+          return
         }
-        if (timer) {
-          clearTimeout(timer)
-        }
-        timer = setTimeout(async () => {
-          // const res = await gisClient.getLocationRgeo(pramas) // TODO: 需要替换为新的接口
-          const res = {
-            address: `${lat},${lng}`,
-            poi: '北京市',
-            country: '中国',
-            countryCode: 'CN',
-            province: '北京市',
-            city: '北京市',
-            areaCode: '110101',
-          }
-          resolve({
-            address: res.address,
-            name: res?.poi,
-            country: res?.country,
-            countryCode: res.countryCode,
-            province: res?.province,
-            city: res?.city,
-            adcode: res?.areaCode,
-            latitude: lat, // 返回传入的原始经纬度，避免坐标转换带来的偏差
-            longitude: lng,
-          })
-        }, 200)
+        new google.maps.Geocoder().geocode(
+          { location: { lat, lng } },
+          (results: any, status: string) => {
+            if (status === 'OK' && results?.[0]) {
+              const r = results[0]
+              resolve({
+                address: r.formatted_address,
+                name: r.formatted_address,
+                latitude: lat, // 返回传入的原始经纬度，避免坐标转换带来的偏差
+                longitude: lng,
+              })
+            } else {
+              resolve({ address: `${lat},${lng}`, name: `${lat},${lng}`, latitude: lat, longitude: lng })
+            }
+          },
+        )
       })
-      return locationInfo
     }
 
     function changeHandler(changeValue: any, innerValue: any) {
-      console.log('changeHandler---valueValue', value.value)
-      console.log('changeHandler---changeValue', changeValue)
-      console.log('changeHandler---innerValue', innerValue)
-    }
-
-    function geocoder(value: any) {
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          resolve({
-            address: 'address',
-            lat: 39.11408,
-            lng: 112.99787,
-          })
-        }, 5000)
-      })
     }
 
     function init() {
       token.value = localStorage.getItem('token') || ''
       mapType.value = (localStorage.getItem('mapType') as any) || 'amaps'
+      mapKey.value = localStorage.getItem('mapKey') || ''
     }
 
     onMounted(() => {
       init()
     })
 
-    // const value = ref({ address: '1212', lat: 39.11408, lng: 112.99787 })
     const value = ref()
-
-    class Test {
-      address = '我是地址哈啊哈'
-      aliname = '我是名字'
-      adcode = '123'
-      city = '1233'
-      lat = 39.11408
-      lng = 112.99787
-    }
 
     const valueList = ref(['address', 'name', 'longitude', 'latitude'])
     const valueMap = ref({
@@ -143,7 +102,7 @@ export default defineComponent({
       value.value = { lat: 39.11408, lng: 112.99787 } as any
     }, 3000)
 
-    return { mapType, token, value, geocoder, changeHandler, geocoderHandler, fetch, valueList, valueMap }
+    return { mapType, token, mapKey, value, changeHandler, geocoderHandler, fetch, valueList, valueMap }
   },
 })
 </script>

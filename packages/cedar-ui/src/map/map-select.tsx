@@ -6,7 +6,6 @@ import Input from '../input'
 import Dialog from '../dialog'
 import Map from './map'
 import { useI18n } from '../locale'
-import _ from 'lodash'
 import { useFetchGeocoder } from './utils'
 import { useFetch } from '../_utils/use-fetch'
 import { createNamespace } from '../_utils/global-config'
@@ -67,16 +66,19 @@ export default defineComponent({
       return { ...defaultValueMap, ...props.valueKeyAlias }
     })()
     const valueKeyScope = (() => {
-      return ['longitude', 'latitude', 'address', 'name', 'adcode', 'countryCode', 'city', 'country'] as PoiKeys[]
+      // 尊重使用方配置的 scope（与 Map 组件保持一致），不再硬编码 8 键全集
+      return [...props.valueKeyScope] as PoiKeys[]
     })()
     const confirmButtonLoading = ref(false)
     const address = ref('')
     const isLoading = ref(false)
+    // fallback 竞态守卫：慢的旧响应不得覆盖新地址
+    let fallbackSeq = 0
 
     function updateModelValue() {
       const data = dataToScope({
         origin: value_.value,
-        scope: props.valueKeyScope,
+        scope: valueKeyScope,
         alias: valueKeyAlias,
       })
       if (isUsingVModel.value) {
@@ -84,11 +86,15 @@ export default defineComponent({
         if (typeof props.modelValue === 'undefined') {
           emit('update:modelValue', data)
         } else {
-          // 这里不能用emit update:modelValue，因为会覆盖类型，通过setValueWithAlias内部直接改props，实现相同的效果
+          // 保持既有「直接改写外部对象引用」策略以保留外部类型；
+          // 外部对象引用可能已被父组件替换，改写前先同步到最新引用
+          if (value.value !== props.modelValue) {
+            value.value = props.modelValue
+          }
           setValueWithAlias({
             target: value,
             origin: value_.value,
-            scope: props.valueKeyScope,
+            scope: valueKeyScope,
             alias: valueKeyAlias,
           })
         }
@@ -104,7 +110,7 @@ export default defineComponent({
     })
     const fallback = async () => {
       // 没有经纬度，不需要fallback，直接return
-      if (!value.value?.[valueKeyAlias.longitude] || !value.value?.[valueKeyAlias.latitude]) {
+      if (typeof value.value?.[valueKeyAlias.longitude] !== 'number' || typeof value.value?.[valueKeyAlias.latitude] !== 'number') {
         return
       }
       // 如果外面传了地址，并且有经纬度，则优先展示外面传的地址
@@ -113,20 +119,31 @@ export default defineComponent({
         return
       }
       // 如果没有地址，但是有经纬度，则调用地图接口获取地址，并且将数据同步到value_。如果使用了v-model，则同步到外部。
+      const seq = ++fallbackSeq
       isLoading.value = true
-      const parsedData = await fetchGeocoder(value.value[valueKeyAlias.latitude], value.value[valueKeyAlias.longitude])
-      isLoading.value = false
-      // 将PoiInfo 转换成别名
-      const parsedAliasData = realTransformAlias(parsedData, valueKeyAlias)
-      // 更新内部值
-      setValueWithAlias({
-        target: value_,
-        origin: parsedAliasData,
-        scope: valueKeyScope,
-        alias: valueKeyAlias,
-      })
-      address.value = parsedAliasData[valueKeyAlias.address]
-      updateModelValue()
+      try {
+        const parsedData = await fetchGeocoder(value.value[valueKeyAlias.latitude], value.value[valueKeyAlias.longitude])
+        if (seq !== fallbackSeq) {
+          return
+        }
+        // 将PoiInfo 转换成别名
+        const parsedAliasData = realTransformAlias(parsedData, valueKeyAlias)
+        // 更新内部值
+        setValueWithAlias({
+          target: value_,
+          origin: parsedAliasData,
+          scope: valueKeyScope,
+          alias: valueKeyAlias,
+        })
+        address.value = parsedAliasData[valueKeyAlias.address]
+        updateModelValue()
+      } catch (error) {
+        console.warn('[cedar-map] fallback geocode failed:', error)
+      } finally {
+        if (seq === fallbackSeq) {
+          isLoading.value = false
+        }
+      }
     }
 
     const handleConfirm = () => {
@@ -231,8 +248,21 @@ export default defineComponent({
         >
           {show.value ? (
             <Map
-              {...props}
+              // 显式透传 Map 支持的 props（不再 {...props} 整体扩散，
+              // 避免 disabled/clearable/mapStyle 等落入 Map 根元素的 attrs）
               modelValue={value_.value}
+              mapType={props.mapType}
+              isInternational={props.isInternational}
+              mapKey={props.mapKey}
+              securityJsCode={props.securityJsCode}
+              geocoderUrl={props.geocoderUrl}
+              geocoderHandler={props.geocoderHandler}
+              basePath={props.basePath}
+              defaultValue={props.defaultValue}
+              showName={props.showName}
+              showLocateMeButton={props.showLocateMeButton}
+              showEditAddressButton={props.showEditAddressButton}
+              showMapTips={props.showMapTips}
               onUpdate:modelValue={(v: any) => {
                 setValueWithAlias({
                   target: value_,

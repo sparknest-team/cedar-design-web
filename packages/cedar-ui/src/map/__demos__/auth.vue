@@ -19,6 +19,11 @@
       <c-input v-model="token" style="width: 200px" placeholder="请设置最新的token" />
       <c-button status="primary" @click="setToken">更新token</c-button>
     </Space>
+    <p>可选：填入自己的地图 JSAPI key（存 localStorage，基础用法 demo 优先使用；不填回退内置 key）。</p>
+    <Space>
+      <c-input v-model="mapKey" style="width: 320px" placeholder="amap / qqmaps 的 JSAPI key" />
+      <c-button status="primary" @click="setMapKey">更新key</c-button>
+    </Space>
   </div>
 </template>
 <script setup lang="ts">
@@ -31,7 +36,6 @@ const handleClickButton = () => {
 }
 const mapType = ref('ampas')
 function handleChange(value: string) {
-  console.log('value', value)
   setMapType()
   window.location.reload()
 }
@@ -42,11 +46,18 @@ function setMapType() {
 function init() {
   token.value = localStorage.getItem('token') || ''
   mapType.value = localStorage.getItem('mapType') || 'amaps'
+  mapKey.value = localStorage.getItem('mapKey') || ''
 }
 const token = ref<string>('')
+const mapKey = ref<string>('')
 
 function setToken() {
   localStorage.setItem('token', token.value)
+  window.location.reload()
+}
+
+function setMapKey() {
+  localStorage.setItem('mapKey', mapKey.value)
   window.location.reload()
 }
 

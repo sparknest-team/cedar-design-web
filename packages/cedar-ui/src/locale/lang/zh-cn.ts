@@ -85,6 +85,7 @@ const lang: CedarLang = {
     title: '地址选择',
     noData: '暂无数据',
     dragAndSelectTips: '拖动地图或搜索地址，选择定位点位置',
+    locateMe: '定位到当前位置'
   },
   filterForm: {
     expandMore: '展开',

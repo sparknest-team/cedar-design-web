@@ -16,6 +16,7 @@ import {
   getCurrentInstance,
   h,
   onMounted,
+  onUnmounted,
   ref,
   toRaw,
   useAttrs,
@@ -91,7 +92,6 @@ export default defineComponent({
     const value_ = ref<any>({});
     const value = ref<any>(props.modelValue);
     const valueModel_ = ref<any>({});
-    const isInit = ref<boolean>(true);
     const isMapInit = ref<boolean>(false);
     const isUpdating = ref(false);
     const isLoading = ref(false);
@@ -99,9 +99,28 @@ export default defineComponent({
     const map = ref<IMap>();
     let service: ISearchService | undefined;
     const id = ref();
-    // 引擎就绪后的坐标构造入口（initMap 成功前不应被调用）
-    const lngLat = (lng: number, lat: number): ILngLat =>
-      new ctx!.LngLat(lng, lat);
+    // ---- 生命周期与竞态控制 ----
+    let isUnmounted = false;
+    let isInitializing = false;
+    // 引擎加载失败后不再自动重试（避免每次 modelValue 变化都触发一次完整的 loader 超时）
+    let engineLoadFailed = false;
+    let updatingTimer: ReturnType<typeof setTimeout> | undefined;
+    let searchDebounceTimer: ReturnType<typeof setTimeout> | undefined;
+    // 逆地理请求序号：快速连续 moveend 时丢弃过期响应
+    let geocodeSeq = 0;
+    const markUpdating = (ms: number) => {
+      if (updatingTimer) clearTimeout(updatingTimer);
+      updatingTimer = setTimeout(() => {
+        isUpdating.value = false;
+      }, ms);
+    };
+    // 引擎就绪后的坐标构造入口（引擎不可用时抛错而非隐式崩溃）
+    const lngLat = (lng: number, lat: number): ILngLat => {
+      if (!ctx) {
+        throw new Error("[cedar-map] map engine is not available");
+      }
+      return new ctx.LngLat(lng, lat);
+    };
 
     function init() {
       value_.value = {};
@@ -193,22 +212,68 @@ export default defineComponent({
         alias: valueKeyAlias,
       });
       if (isUsingVModel.value) {
-        // 使用了VModel,但是为undefined的情况，不能通过对象引用去改值，需要触发emit
         if (typeof props.modelValue === "undefined") {
+          // 外部未传初始对象：走标准 emit 通道
           emit("update:modelValue", data);
+        } else {
+          // 保持既有「直接改写外部对象引用」的策略以保留外部类型；
+          // 关键修复：外部对象引用可能已被父组件替换，改写前先同步到最新引用，
+          // 否则首次 emit 之后的更新会写进过期对象、外部从此收不到值。
+          if (value.value !== props.modelValue) {
+            value.value = props.modelValue;
+          }
+          setValueWithAlias({
+            target: value,
+            origin: value_.value,
+            scope: valueKeyScope,
+            alias: valueKeyAlias,
+          });
         }
-        // 这里不能用emit update:modelValue，因为会覆盖类型，通过setValueWithAlias内部直接改props，实现相同的效果
-        setValueWithAlias({
-          target: value,
-          origin: value_.value,
-          scope: valueKeyScope,
-          alias: valueKeyAlias,
-        });
       }
       emit("change", data, toRaw(value_.value));
     }
 
+    // moveend：拖动结束后的逆地理（请求序号守卫 + 异常兜底，保证 loading 与事件终态一定复位）
+    const onMoveEnd = async () => {
+      if (isUpdating.value || isUnmounted || !map.value || !service) {
+        return;
+      }
+      const center = map.value.getCenter();
+      const lng = center?.getLng();
+      const lat = center?.getLat();
+      if (
+        typeof lng !== "number" ||
+        typeof lat !== "number" ||
+        (value_.value?.[valueKeyAlias.longitude] === lng &&
+          value_.value?.[valueKeyAlias.latitude] === lat)
+      ) {
+        return;
+      }
+      const seq = ++geocodeSeq;
+      isLoading.value = true;
+      emit("loading:address");
+      try {
+        const data = await geocodeLatLng(lngLat(lng, lat));
+        if (isUnmounted || seq !== geocodeSeq) {
+          return;
+        }
+        value_.value = data;
+        updateModelValue();
+      } catch (error) {
+        console.warn("[cedar-map] reverse geocode failed:", error);
+      } finally {
+        if (seq === geocodeSeq) {
+          isLoading.value = false;
+          emit("loaded:address");
+        }
+      }
+    };
+
     const initMap = async () => {
+      if (isInitializing || isMapInit.value || engineLoadFailed || isUnmounted) {
+        return;
+      }
+      isInitializing = true;
       const legacy = getMapInitData(props.mapType, props.basePath);
       const vendor: "amap" | "qqmap" | "google" = props.isInternational
         ? "google"
@@ -225,9 +290,16 @@ export default defineComponent({
           loader: { timeoutMs: 8000 },
         });
       } catch (error) {
-        // 引擎不可用时降级为静态外壳（搜索框 + POI 卡片），不阻塞宿主渲染
+        // 引擎不可用时降级为静态外壳（搜索框 + POI 卡片），不阻塞宿主渲染；
+        // 标记失败避免后续每次 modelValue 变化都重试一轮完整的 loader 超时
         console.warn("[cedar-map] map engine unavailable:", error);
+        engineLoadFailed = true;
         isInited.value = true;
+        return;
+      } finally {
+        isInitializing = false;
+      }
+      if (isUnmounted) {
         return;
       }
       ctx = context;
@@ -267,139 +339,125 @@ export default defineComponent({
         },
       });
 
-      watch(
-        () => props.modelValue,
-        (v) => {
-          let isChanged = false;
-          let isLocationChanged = false;
-          // 因为 modelValue 是对象，watch的时候，新旧值是一样的。所以我们需要自己备份。
-          if (
-            v?.[valueKeyAlias.longitude] !==
-              valueModel_.value?.[valueKeyAlias.longitude] &&
-            v?.[valueKeyAlias.latitude] !==
-              valueModel_.value?.[valueKeyAlias.latitude]
-          ) {
-            isLocationChanged = true;
-          }
-          // 只判断scope内值的变化
-          valueKeyScope.forEach((key) => {
-            if (
-              v?.[valueKeyAlias[key]] !==
-              valueModel_.value?.[valueKeyAlias[key]]
-            ) {
-              valueModel_.value[valueKeyAlias[key]] = v?.[valueKeyAlias[key]];
-              isChanged = true;
-            }
-          });
-          if (!isChanged) {
-            return;
-          }
-          init();
-          if (!isMapInit.value) {
-            initMap();
-            return;
-          }
-          if (isUpdating.value) {
-            return;
-          }
-          if (isLocationChanged) {
-            if (isMapInit.value) {
-              isUpdating.value = true;
-              map.value?.setCenter(
-                lngLat(
-                  value_.value[valueKeyAlias.longitude],
-                  value_.value[valueKeyAlias.latitude],
-                ),
-              );
-              setTimeout(() => {
-                isUpdating.value = false;
-              }, 300);
-            }
-          }
-        },
-        { deep: true },
-      );
-      map.value.on(
-        "moveend",
-        async () => {
-          isLoading.value = true;
-          // 选择地点/展示弹窗 的时候不触发逆地理解析
-          if (!isUpdating.value) {
-            if (map.value) {
-              const center = map.value?.getCenter();
-              const [lng, lat] = [center.getLng(), center.getLat()];
-              if (
-                value_.value?.[valueKeyAlias.longitude] !== lng ||
-                value_.value?.[valueKeyAlias.latitude] !== lat
-              ) {
-                emit("loading:address");
-                value_.value = await geocodeLatLng(
-                  lngLat(center.getLng(), center.getLat()),
-                );
-                updateModelValue();
-                emit("loaded:address");
-              }
-            }
-          }
-          isLoading.value = false;
-        },
-        null,
-      );
+      map.value.on("moveend", onMoveEnd, null);
+
       if (
         map.value &&
         (!value_.value?.[valueKeyAlias.latitude] ||
           !value_.value?.[valueKeyAlias.longitude])
       ) {
-        const center = map.value?.getCenter();
-        const data = await geocodeLatLng(
-          lngLat(center.getLng(), center.getLat()),
-        );
-        if (
-          !value_.value?.[valueKeyAlias.latitude] ||
-          !value_.value?.[valueKeyAlias.longitude]
-        ) {
-          value_.value = data;
-          updateModelValue();
+        try {
+          const center = map.value.getCenter();
+          const data = await geocodeLatLng(
+            lngLat(center.getLng(), center.getLat()),
+          );
+          if (
+            !isUnmounted &&
+            (!value_.value?.[valueKeyAlias.latitude] ||
+              !value_.value?.[valueKeyAlias.longitude])
+          ) {
+            value_.value = data;
+            updateModelValue();
+          }
+        } catch (error) {
+          console.warn("[cedar-map] initial reverse geocode failed:", error);
         }
       }
-      // updateModelValue()
-      // emit('init')
-      // 返回的对象数据是完整的data，会自动补全其他值。
-      async function fixInitData(latlng: ILngLat) {
-        const res = await service!.geocoder(latlng.getLng(), latlng.getLat());
-        const data = realTransformAlias(res, valueKeyAlias);
-        Object.keys(data).forEach((key) => {
-          if (
-            typeof data[key] !== "undefined" &&
-            typeof value_.value[key] === "undefined"
-          ) {
-            value_.value[key] = data[key];
-          }
-        });
-        // 经纬度必须用原始的，不能用gis返回的，否则有点地区会有偏差。
-        // value_.value[valueKeyAlias.longitude] = latlng.getLng()
-        // value_.value[valueKeyAlias.latitude] = latlng.getLat()
-        return value_;
-      }
-
-      let newData = value_.value;
+      // 仅当 scope 内存在缺失字段时才反查补全，避免每次挂载都发一次无意义的逆地理请求
+      const needsFix = valueKeyScope.some(
+        (key) =>
+          key !== "longitude" &&
+          key !== "latitude" &&
+          typeof value_.value?.[valueKeyAlias[key]] === "undefined",
+      );
+      let fixedData = value_.value;
       if (
+        needsFix &&
         value_.value?.[valueKeyAlias.latitude] &&
-        value_.value?.[valueKeyAlias.longitude]
+        value_.value?.[valueKeyAlias.longitude] &&
+        service
       ) {
-        newData = await fixInitData(
-          lngLat(
-            value_.value?.[valueKeyAlias.longitude],
-            value_.value?.[valueKeyAlias.latitude],
-          ),
-        );
+        try {
+          // 返回的对象数据是完整的 data，会自动补全其他值；
+          // 经纬度保持原始值（GIS 返回的坐标存在偏差）
+          const res = await service.geocoder(
+            value_.value[valueKeyAlias.longitude],
+            value_.value[valueKeyAlias.latitude],
+          );
+          const data = realTransformAlias(res, valueKeyAlias);
+          Object.keys(data).forEach((key) => {
+            if (
+              typeof data[key] !== "undefined" &&
+              typeof value_.value[key] === "undefined"
+            ) {
+              value_.value[key] = data[key];
+            }
+          });
+          fixedData = value_.value;
+        } catch (error) {
+          console.warn("[cedar-map] init data fixup failed:", error);
+        }
       }
       isMapInit.value = true;
-      emit("init", toRaw(value_.value), toRaw(newData.value));
+      emit("init", toRaw(value_.value), toRaw(fixedData));
     };
 
+    // 外部 modelValue 联动：在 setup 同步段注册（随组件卸载自动停止，不再泄漏），
+    // 内部按引擎状态决定重新初始化还是仅平移地图
+    watch(
+      () => props.modelValue,
+      (v) => {
+        let isChanged = false;
+        let isLocationChanged = false;
+        // modelValue 是对象且会被原地改写，Vue 的新旧值引用相同，需自行备份对比
+        if (
+          v?.[valueKeyAlias.longitude] !==
+            valueModel_.value?.[valueKeyAlias.longitude] &&
+          v?.[valueKeyAlias.latitude] !==
+            valueModel_.value?.[valueKeyAlias.latitude]
+        ) {
+          isLocationChanged = true;
+        }
+        // 只判断 scope 内值的变化
+        valueKeyScope.forEach((key) => {
+          if (
+            v?.[valueKeyAlias[key]] !==
+            valueModel_.value?.[valueKeyAlias[key]]
+          ) {
+            valueModel_.value[valueKeyAlias[key]] = v?.[valueKeyAlias[key]];
+            isChanged = true;
+          }
+        });
+        if (!isChanged) {
+          return;
+        }
+        init();
+        if (!isMapInit.value) {
+          initMap();
+          return;
+        }
+        if (isUpdating.value) {
+          return;
+        }
+        if (isLocationChanged) {
+          isUpdating.value = true;
+          map.value?.setCenter(
+            lngLat(
+              value_.value[valueKeyAlias.longitude],
+              value_.value[valueKeyAlias.latitude],
+            ),
+          );
+          markUpdating(300);
+        }
+      },
+      { deep: true },
+    );
+
     async function geocodeLatLng(latlng: ILngLat) {
-      const res = await service!.geocoder(latlng.getLng(), latlng.getLat());
+      if (!service) {
+        throw new Error("[cedar-map] map engine is not available");
+      }
+      const res = await service.geocoder(latlng.getLng(), latlng.getLat());
       const data = realTransformAlias(res, valueKeyAlias);
       if (data) {
         data[valueKeyAlias.longitude] = latlng.getLng();
@@ -408,8 +466,8 @@ export default defineComponent({
       return data;
     }
 
-    const searchByLatLng = async (lat: string, lng: string) => {
-      const latlng = lngLat(Number(lng), Number(lat));
+    const searchByLatLng = async (lng: number, lat: number) => {
+      const latlng = lngLat(lng, lat);
       const res = await service!.geocoder(latlng.getLng(), latlng.getLat());
       value_.value = realTransformAlias(res, valueKeyAlias);
       // 经纬度必须用原始的，不能用gis返回的，否则有点地区会有偏差。
@@ -419,90 +477,132 @@ export default defineComponent({
       }
       const p = new PoiInfo();
       Object.keys(res).forEach((key) => {
-        p[key] = res[key];
+        p[key] = (res as any)[key];
       });
       searchRes.value.list = [p];
       updateModelValue();
     };
 
-    const handleSearch = async (value: string) => {
-      if (!value) {
+    // 统一的经纬度文本识别：支持负数（海外西经/南纬），格式 "lng,lat"
+    const LNG_LAT_RE = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/;
+
+    const doSearch = async (value: string) => {
+      const match = LNG_LAT_RE.exec(value);
+      if (match) {
+        // match[1] 是经度，match[2] 是纬度
+        await searchByLatLng(Number(match[1]), Number(match[2]));
         return;
       }
-      // value中只包含数字、小数点和逗号，并且至少包含数字和逗号，并且逗号后面至少有一个数字
-      const isLngLat = /^([0-9]*[.,]?[0-9]*,[0-9]+[.,]?[0-9]*)+$/.test(value);
-      // 满足经纬度的基本条件，并且格式要合法
-      const regex = /(-?\d+(\.\d*)?),\s*(-?\d+(\.\d*)?)/g;
-      const match = regex.exec(value);
-      // match[1] 是经度，match[3] 是纬度
-      const lng = match?.[1];
-      const lat = match?.[3];
-      if (isLngLat && lat && lng) {
-        await searchByLatLng(lat, lng);
-      } else {
-        if (!props.isInternational && props.enableGisSearch) {
-          //国内环境并且开启了使用gis推荐搜索
-          const params: { keywords: string; city?: string; location?: string } =
-            {
-              keywords: searchVal.value,
-            };
-          if (
-            value_.value?.[valueKeyAlias.latitude] &&
-            value_.value?.[valueKeyAlias.longitude]
-          ) {
-            // 如果长度过长，要裁减
-            params.location =
-              value_.value?.[valueKeyAlias.longitude]?.toFixed?.(6) +
-              "," +
-              value_.value?.[valueKeyAlias.latitude]?.toFixed?.(6);
-          }
-          searchRes.value.list = (await suggestSearch(params)) as unknown as PoiInfo[];
-        } else {
-          // 海外环境
-          service!.search(searchVal.value);
+      if (!props.isInternational && props.enableGisSearch) {
+        // 国内环境且开启了 gis 推荐搜索
+        const params: { keywords: string; city?: string; location?: string } =
+          {
+            keywords: value,
+          };
+        if (
+          typeof value_.value?.[valueKeyAlias.latitude] === "number" &&
+          typeof value_.value?.[valueKeyAlias.longitude] === "number"
+        ) {
+          // 如果长度过长，要裁减
+          params.location =
+            value_.value[valueKeyAlias.longitude].toFixed(6) +
+            "," +
+            value_.value[valueKeyAlias.latitude].toFixed(6);
         }
+        searchRes.value.list = (await suggestSearch(
+          params,
+        )) as unknown as PoiInfo[];
+        isInited.value = true;
+        show.value = true;
+      } else if (service) {
+        // 海外环境走厂商搜索（引擎内部自带防抖）
+        service.search(value);
       }
     };
 
+    const handleSearch = (value: string) => {
+      if (!value || isUnmounted) {
+        return;
+      }
+      // 组件层防抖：引擎搜索路径自带 200ms 防抖，但 gis suggest 与坐标直查路径没有
+      if (searchDebounceTimer) {
+        clearTimeout(searchDebounceTimer);
+      }
+      searchDebounceTimer = setTimeout(() => {
+        searchDebounceTimer = undefined;
+        if (isUnmounted) {
+          return;
+        }
+        doSearch(value).catch((error) => {
+          console.warn("[cedar-map] search failed:", error);
+        });
+      }, 300);
+    };
+
     async function getAddr(item: PoiInfo) {
+      if (!service || !ctx) {
+        return;
+      }
       isUpdating.value = true;
       show.value = false;
-      if (item?.updatePlaceDetail) {
-        await item.updatePlaceDetail();
+      try {
+        if (item?.updatePlaceDetail) {
+          await item.updatePlaceDetail();
+        }
+        value_.value = realTransformAlias(item, valueKeyAlias);
+        // 无有效坐标的结果（如城市名建议项）无法定位，直接终止
+        if (
+          typeof value_.value?.[valueKeyAlias.longitude] !== "number" ||
+          typeof value_.value?.[valueKeyAlias.latitude] !== "number"
+        ) {
+          updateModelValue();
+          return;
+        }
+        const res = await service.geocoder(
+          value_.value[valueKeyAlias.longitude],
+          value_.value[valueKeyAlias.latitude],
+        );
+        setValueWithAlias({
+          target: value_,
+          origin: realTransformAlias(res, valueKeyAlias),
+          scope: valueKeyScope,
+          exclude: ["address", "name", "longitude", "latitude"],
+          alias: valueKeyAlias,
+        });
+        updateModelValue();
+        map.value?.setCenter(
+          lngLat(
+            value_.value[valueKeyAlias.longitude],
+            value_.value[valueKeyAlias.latitude],
+          ),
+        );
+      } catch (error) {
+        console.warn("[cedar-map] select poi failed:", error);
+        updateModelValue();
+      } finally {
+        // setCenter 平移动画期间抑制 moveend 逆地理，避免覆盖刚选定的 POI
+        markUpdating(500);
       }
-      value_.value = realTransformAlias(item, valueKeyAlias);
-      const res = await service!.geocoder(
-        value_.value?.[valueKeyAlias.longitude],
-        value_.value?.[valueKeyAlias.latitude],
-      );
-      setValueWithAlias({
-        target: value_,
-        origin: realTransformAlias(res, valueKeyAlias),
-        scope: valueKeyScope,
-        exclude: ["address", "name", "longitude", "latitude"],
-        alias: valueKeyAlias,
-      });
-      updateModelValue();
-      map.value?.setCenter(
-        lngLat(
-          value_.value?.[valueKeyAlias.longitude],
-          value_.value?.[valueKeyAlias.latitude],
-        ),
-      );
-      setTimeout(() => {
-        // 先触发地图的 moveend，100毫秒左右动画可以结束，并且移动完成，防止触发逆地理解析函数
-        isUpdating.value = false;
-      }, 500);
     }
 
     const getCurrentLocation = () => {
       return new Promise<{ latitude: number; readonly longitude: number }>(
-        (resolve) => {
-          navigator.geolocation?.getCurrentPosition((position) => {
-            if (position && position.coords) {
-              resolve(position.coords);
-            }
-          });
+        (resolve, reject) => {
+          if (!navigator.geolocation) {
+            reject(new Error("geolocation is not supported"));
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              if (position && position.coords) {
+                resolve(position.coords);
+              } else {
+                reject(new Error("empty geolocation result"));
+              }
+            },
+            (error) => reject(new Error(error?.message || "geolocation failed")),
+            { timeout: 10_000, maximumAge: 30_000 },
+          );
         },
       );
     };
@@ -513,20 +613,47 @@ export default defineComponent({
         return;
       }
       isLocating.value = true;
-      const coords = await getCurrentLocation();
-      if (coords) {
-        const center = { lng: coords.longitude, lat: coords.latitude };
-        const position = lngLat(center.lng, center.lat);
-        geocodeLatLng(position);
-        map.value?.setCenter(position);
+      try {
+        const coords = await getCurrentLocation();
+        if (!isUnmounted && map.value && ctx) {
+          // 值更新依赖随后触发的 moveend 逆地理链路
+          map.value.setCenter(lngLat(coords.longitude, coords.latitude));
+        }
+      } catch (error) {
+        console.warn("[cedar-map] locate failed:", error);
+      } finally {
+        isLocating.value = false;
       }
-      isLocating.value = false;
     };
 
     const newAddress = ref("");
 
     onMounted(async () => {
       await initMap();
+    });
+
+    onUnmounted(() => {
+      isUnmounted = true;
+      if (updatingTimer) clearTimeout(updatingTimer);
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      try {
+        (map.value as any)?.off?.("moveend", onMoveEnd, null);
+      } catch {
+        // 厂商实现差异兜底
+      }
+      try {
+        (service as any)?.destroy?.();
+      } catch {
+        // ignore
+      }
+      try {
+        (map.value as any)?.destroy?.();
+      } catch {
+        // ignore
+      }
+      map.value = undefined;
+      service = undefined;
+      ctx = undefined;
     });
 
     return () => (
@@ -582,17 +709,23 @@ export default defineComponent({
               ""
             )}
           </div>
-          <img
-            src="https://xxx.com/pe-fe-statics/map-cur-position.png"
-            alt=""
-            class="position-dot"
-          />
+          {/* 中心锚点（内联 SVG，替代外部死链图片） */}
+          <svg class="position-dot" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2v4M12 18v4M2 12h4M18 12h4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+          </svg>
           {props.showLocateMeButton ? (
             <div
               class="locate-me-btn"
               role="button"
               tabindex={0}
-              aria-label="定位到当前位置"
+              aria-label={t("map.locateMe")}
               onClick={() => locateMe()}
               onKeydown={(event: KeyboardEvent) => {
                 if (event.key === "Enter" || event.key === " ") {
