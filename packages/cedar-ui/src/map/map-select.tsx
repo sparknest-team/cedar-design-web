@@ -69,7 +69,7 @@ export default defineComponent({
       // 尊重使用方配置的 scope（与 Map 组件保持一致），不再硬编码 8 键全集
       return [...props.valueKeyScope] as PoiKeys[]
     })()
-    const confirmButtonLoading = ref(false)
+    const confirmButtonDisabled = ref(false)
     const address = ref('')
     const isLoading = ref(false)
     // fallback 竞态守卫：慢的旧响应不得覆盖新地址
@@ -244,7 +244,7 @@ export default defineComponent({
             show.value = false
           }}
           onConfirm={handleConfirm}
-          confirmButtonLoading={confirmButtonLoading.value}
+          confirmButtonDisabled={confirmButtonDisabled.value}
         >
           {show.value ? (
             <Map
@@ -272,9 +272,11 @@ export default defineComponent({
                 })
               }}
               onLoading:address={() => {
-                confirmButtonLoading.value = true
+                // 解析期间禁用确认（防止提交半新不旧的地址）；
+                // 用禁用而非 loading，避免 loading 图标插入导致按钮文字错位抖动
+                confirmButtonDisabled.value = true
               }}
-              onLoaded:address={() => (confirmButtonLoading.value = false)}
+              onLoaded:address={() => (confirmButtonDisabled.value = false)}
               onInit={initHandler}
               style={props.mapStyle}
               valueKeyScope={valueKeyScope}
