@@ -3,8 +3,8 @@
  * 在 CMap 或 CMapProvider 的后代组件中使用。
  */
 import { inject, ref, type Ref } from 'vue'
-import type { MapEventBridge, IMap } from '@nexivo/map-core'
-import { mapKey, mapStatusKey, mapEventBridgeKey, type MapStatus } from './protocol'
+import type { MapEventBridge, IMap, MapContext } from '@nexivo/map-core'
+import { mapKey, mapContextKey, mapStatusKey, mapEventBridgeKey, type MapStatus } from './protocol'
 
 /**
  * 获取最近的地图引擎实例。
@@ -12,6 +12,14 @@ import { mapKey, mapStatusKey, mapEventBridgeKey, type MapStatus } from './proto
  */
 export function useMap(): Ref<IMap | undefined> {
   return inject(mapKey, ref(undefined))
+}
+
+/**
+ * 获取 MapContext（工厂全家桶：LngLat/Marker/Polyline/InfoWindow 等）。
+ * 引擎就绪后可用。
+ */
+export function useMapContext(): Ref<MapContext | undefined> {
+  return inject(mapContextKey, ref(undefined))
 }
 
 /**

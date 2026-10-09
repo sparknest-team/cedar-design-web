@@ -44,6 +44,7 @@ import { useFetch } from "../_utils/use-fetch";
 import { createNamespace } from "../_utils/global-config";
 import {
   mapKey as mapInstanceKey,
+  mapContextKey,
   mapStatusKey,
   mapEventBridgeKey,
   lngLatFactoryKey,
@@ -80,12 +81,14 @@ export default defineComponent({
     // ---- v2 协议注入：状态 + 引擎实例 + 事件桥 + 坐标工厂 ----
     const mapStatus = ref<MapStatus>({ phase: "loading" });
     const mapInstanceRef = ref<IMap | undefined>();
+    const mapContextRef = ref<MapContext | undefined>();
     const eventBridgeRef = ref<MapEventBridge | undefined>();
     const lngLatFactoryRef = ref<(lng: number, lat: number) => ILngLat>(() => {
       throw new Error("[cedar-map] engine not ready");
     });
     provide(mapStatusKey, mapStatus);
     provide(mapInstanceKey, mapInstanceRef);
+    provide(mapContextKey, mapContextRef);
     provide(mapEventBridgeKey, eventBridgeRef);
     provide(lngLatFactoryKey, (lng: number, lat: number) => lngLatFactoryRef.value(lng, lat));
 
@@ -367,6 +370,7 @@ export default defineComponent({
 
       // ---- v2：填充协议注入值 ----
       mapInstanceRef.value = map.value;
+      mapContextRef.value = context;
       lngLatFactoryRef.value = (lng: number, lat: number) => new context.LngLat(lng, lat);
       eventBridgeRef.value = createEventBridge(map.value);
       // 引擎事件转发（click/moveend/zoomend）
@@ -746,6 +750,7 @@ export default defineComponent({
       service = undefined;
       ctx = undefined;
       mapInstanceRef.value = undefined;
+      mapContextRef.value = undefined;
       eventBridgeRef.value = undefined;
       updateMapStatus({ phase: "error", error: new Error("unmounted") });
     });

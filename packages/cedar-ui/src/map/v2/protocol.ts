@@ -3,7 +3,7 @@
  * 本文件不含任何运行时逻辑，只定义跨组件通信的「宪法」。
  */
 import type { InjectionKey, Ref } from 'vue'
-import type { MapEventBridge, EventSubscription, IMap, ILngLat } from '@nexivo/map-core'
+import type { MapEventBridge, EventSubscription, IMap, ILngLat, MapContext } from '@nexivo/map-core'
 
 // ---- 状态协议 ----
 
@@ -20,6 +20,9 @@ export interface MapStatus {
 
 /** 地图引擎实例（Ref，未就绪时 undefined） */
 export const mapKey: InjectionKey<Ref<IMap | undefined>> = Symbol('c-map-instance')
+
+/** MapContext（工厂全家桶：LngLat/Marker/Polyline/InfoWindow 等，Ref） */
+export const mapContextKey: InjectionKey<Ref<MapContext | undefined>> = Symbol('c-map-context')
 
 /** 地图状态（Ref<MapStatus>，响应式跟随加载过程） */
 export const mapStatusKey: InjectionKey<Ref<MapStatus>> = Symbol('c-map-status')
