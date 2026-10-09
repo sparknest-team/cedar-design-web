@@ -62,6 +62,7 @@ export default defineComponent({
         countryCode: 'countryCode',
         city: 'city',
         country: 'country',
+      province: 'province',
       }
       return { ...defaultValueMap, ...props.valueKeyAlias }
     })()

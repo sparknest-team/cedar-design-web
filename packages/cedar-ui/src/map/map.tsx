@@ -124,6 +124,7 @@ export default defineComponent({
         countryCode: "countryCode",
         city: "city",
         country: "country",
+        province: "province",
       };
       return { ...defaultValueMap, ...props.valueKeyAlias };
     })();
@@ -323,11 +324,14 @@ export default defineComponent({
       const startTime = Date.now();
       updateMapStatus({ phase: "loading" });
       const legacy = getMapInitData(props.mapType, props.basePath);
-      const vendor: "amap" | "qqmap" | "google" = props.isInternational
-        ? "google"
-        : props.mapType === "amaps"
-          ? "amap"
-          : "qqmap";
+      // v2 优先：vendor 单枚举 > isInternational + mapType（旧路径）
+      const vendor: "amap" | "qqmap" | "google" =
+        (props.vendor as any) ??
+        (props.isInternational
+          ? "google"
+          : props.mapType === "amaps"
+            ? "amap"
+            : "qqmap");
       let context: MapContext;
       try {
         context = await createMapContext({

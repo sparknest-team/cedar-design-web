@@ -9,6 +9,10 @@ export * from './protocol'
 // Provider
 export { default as CMapProvider, initCedarMap, getGlobalMapConfig } from './provider'
 
+// MapSelect v2（P4：纯 emit + vendor + search/geocoder 对象化）
+export { default as CMapSelectV2 } from './map-select-v2'
+export type { MapSelectV2Props } from '../props'
+
 // 图层子组件（P3）
 export { default as CMapMarker } from './marker'
 export { default as CMapPolyline } from './polyline'

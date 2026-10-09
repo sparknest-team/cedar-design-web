@@ -6,6 +6,7 @@ import _CMapMarker from './v2/marker'
 import _CMapPolyline from './v2/polyline'
 import _CMapPolygon from './v2/polygon'
 import _CMapInfoWindow from './v2/info-window'
+import _CMapSelectV2 from './v2/map-select-v2'
 import { mapProps } from './props'
 
 const Map = withInstall(
@@ -39,6 +40,8 @@ export { _CMapPolyline as CMapPolyline }
 export type { LineStyle } from './v2/polyline'
 export { _CMapPolygon as CMapPolygon }
 export { _CMapInfoWindow as CMapInfoWindow }
+export { _CMapSelectV2 as CMapSelectV2 }
+export type { MapSelectV2Props, MapVendor, MapSearchConfig, MapGeocoderConfig } from './props'
 export { initCedarMap, getGlobalMapConfig } from './v2/provider'
 export { useMap, useMapStatus, useMapEventBridge, useMapContext } from './v2/composables'
 export { diffCamera, isControlled } from './v2/camera'
