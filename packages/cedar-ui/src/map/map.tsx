@@ -1,7 +1,9 @@
 import {
   createMapContext,
+  createEventBridge,
   fetchRequestAdapter,
   PoiInfo,
+  type EventSubscription,
   type GeocoderOptions,
   type IGeocoder,
   type ILngLat,
@@ -17,6 +19,7 @@ import {
   h,
   onMounted,
   onUnmounted,
+  provide,
   ref,
   toRaw,
   useAttrs,
@@ -39,6 +42,14 @@ import { mapProps, type PoiKeys } from "./props";
 import { getMapInitData, useFetchGeocoder } from "./utils";
 import { useFetch } from "../_utils/use-fetch";
 import { createNamespace } from "../_utils/global-config";
+import {
+  mapKey as mapInstanceKey,
+  mapStatusKey,
+  mapEventBridgeKey,
+  lngLatFactoryKey,
+  type MapStatus,
+} from "./v2/protocol";
+import type { MapEventBridge } from "@nexivo/map-core";
 
 const { name } = createNamespace("map");
 
@@ -53,6 +64,11 @@ export default defineComponent({
     "loading:address",
     "loaded:address",
     "update:modelValue",
+    // v2 事件（引擎透传）
+    "click",
+    "moveend",
+    "zoomend",
+    "status-change",
   ],
 
   setup(props, { emit }) {
@@ -60,6 +76,33 @@ export default defineComponent({
     const attrs = useAttrs();
     const slots = useSlots();
     const instance = getCurrentInstance();
+
+    // ---- v2 协议注入：状态 + 引擎实例 + 事件桥 + 坐标工厂 ----
+    const mapStatus = ref<MapStatus>({ phase: "loading" });
+    const mapInstanceRef = ref<IMap | undefined>();
+    const eventBridgeRef = ref<MapEventBridge | undefined>();
+    const lngLatFactoryRef = ref<(lng: number, lat: number) => ILngLat>(() => {
+      throw new Error("[cedar-map] engine not ready");
+    });
+    provide(mapStatusKey, mapStatus);
+    provide(mapInstanceKey, mapInstanceRef);
+    provide(mapEventBridgeKey, eventBridgeRef);
+    provide(lngLatFactoryKey, (lng: number, lat: number) => lngLatFactoryRef.value(lng, lat));
+
+    // 引擎事件转发订阅（onUnmounted 统一清理）
+    const engineSubs: EventSubscription[] = [];
+    const forwardEngineEvent = (engineEvent: string, emitName: string) => {
+      const sub = eventBridgeRef.value?.subscribe(engineEvent, (payload: any) => {
+        emit(emitName as any, payload);
+      });
+      if (sub) engineSubs.push(sub);
+    };
+
+    const updateMapStatus = (next: MapStatus) => {
+      mapStatus.value = next;
+      emit("status-change", next);
+    };
+
     const isUsingVModel = computed(() => {
       // 判断是否传入了 `modelValue` prop 并且有 `update:modelValue` 事件监听器
       return Boolean(
@@ -274,6 +317,8 @@ export default defineComponent({
         return;
       }
       isInitializing = true;
+      const startTime = Date.now();
+      updateMapStatus({ phase: "loading" });
       const legacy = getMapInitData(props.mapType, props.basePath);
       const vendor: "amap" | "qqmap" | "google" = props.isInternational
         ? "google"
@@ -295,6 +340,7 @@ export default defineComponent({
         console.warn("[cedar-map] map engine unavailable:", error);
         engineLoadFailed = true;
         isInited.value = true;
+        updateMapStatus({ phase: "error", error: error as Error });
         return;
       } finally {
         isInitializing = false;
@@ -318,6 +364,17 @@ export default defineComponent({
         zoomEnable: true,
         zoomControlPosition: "RB",
       });
+
+      // ---- v2：填充协议注入值 ----
+      mapInstanceRef.value = map.value;
+      lngLatFactoryRef.value = (lng: number, lat: number) => new context.LngLat(lng, lat);
+      eventBridgeRef.value = createEventBridge(map.value);
+      // 引擎事件转发（click/moveend/zoomend）
+      forwardEngineEvent("click", "click");
+      forwardEngineEvent("moveend", "moveend");
+      forwardEngineEvent("zoomend", "zoomend");
+      updateMapStatus({ phase: "ready", duration: Date.now() - startTime });
+
       service = context.createSearchService({
         map: map.value,
         request: requestAdapter,
@@ -656,10 +713,24 @@ export default defineComponent({
       isUnmounted = true;
       if (updatingTimer) clearTimeout(updatingTimer);
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      // v2：清理事件桥的引擎事件转发订阅
+      engineSubs.forEach((sub) => {
+        try {
+          sub.unsubscribe();
+        } catch {
+          // ignore
+        }
+      });
+      engineSubs.length = 0;
       try {
         (map.value as any)?.off?.("moveend", onMoveEnd, null);
       } catch {
         // 厂商实现差异兜底
+      }
+      try {
+        eventBridgeRef.value?.destroy();
+      } catch {
+        // ignore
       }
       try {
         (service as any)?.destroy?.();
@@ -674,16 +745,34 @@ export default defineComponent({
       map.value = undefined;
       service = undefined;
       ctx = undefined;
+      mapInstanceRef.value = undefined;
+      eventBridgeRef.value = undefined;
+      updateMapStatus({ phase: "error", error: new Error("unmounted") });
     });
 
-    return () => (
-      <>
-        {props.showMapTips ? (
-          <div class="map-tips">{t("map.dragAndSelectTips")}</div>
-        ) : (
-          ""
-        )}
-        <div class="map-wrapper">
+    return () => {
+      // v2：error 插槽（引擎加载失败时的自定义降级 UI）
+      const errorSlot = slots.error?.({ status: mapStatus.value });
+      if (mapStatus.value.phase === "error" && errorSlot) {
+        return (
+          <>
+            {props.showMapTips ? (
+              <div class="map-tips">{t("map.dragAndSelectTips")}</div>
+            ) : (
+              ""
+            )}
+            {errorSlot}
+          </>
+        );
+      }
+      return (
+        <>
+          {props.showMapTips ? (
+            <div class="map-tips">{t("map.dragAndSelectTips")}</div>
+          ) : (
+            ""
+          )}
+          <div class="map-wrapper">
           <div class="map-search">
             <Input
               class="map-search-input"
@@ -824,8 +913,9 @@ export default defineComponent({
             )}
           </div>
           <div ref={id} {...attrs} v-slots={slots}></div>
-        </div>
-      </>
-    );
+          </div>
+        </>
+      );
+    };
   },
 });
