@@ -106,22 +106,6 @@
       color: var(--c-map-locate-me-icon-color);
       pointer-events: none;
     }
-
-    // 定位失败：图标红闪 2s
-    &--error {
-      border-color: rgb(var(--c-red-6, 245 63 63));
-      animation: mapLocateShake 300ms ease-in-out;
-
-      svg {
-        color: rgb(var(--c-red-6, 245 63 63));
-      }
-    }
-  }
-
-  @keyframes mapLocateShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-3px); }
-    75% { transform: translateX(3px); }
   }
 
   // ---- POI 信息卡：玻璃面 + 方向箭头 ----
@@ -214,19 +198,12 @@
     overflow: visible;
   }
 
-  // 搜索输入框：不透明白底（不与地图文字重合）+ 阴影分离
   .map-search-input {
     border-radius: var(--c-map-search-radius);
-    background: var(--c-map-glass-bg-solid, #fff);
-    box-shadow: var(--c-map-glass-shadow);
 
     .c-field-decorator__border,
     .c-field-decorator__border-state {
       border-radius: var(--c-map-search-radius);
-    }
-
-    .c-input__inner {
-      background: transparent;
     }
   }
 

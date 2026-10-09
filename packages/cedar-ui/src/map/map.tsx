@@ -732,14 +732,10 @@ export default defineComponent({
     }
 
     const isLocating = ref(false);
-    const locateFailed = ref(false);
-    let locateFailedTimer: ReturnType<typeof setTimeout> | undefined;
-
     const locateMe = async () => {
       if (isLocating.value) {
         return;
       }
-      locateFailed.value = false;
       isLocating.value = true;
       try {
         const coords = await getCurrentLocation();
@@ -748,13 +744,7 @@ export default defineComponent({
           map.value.setCenter(lngLat(coords.longitude, coords.latitude));
         }
       } catch (error) {
-        // kCLErrorLocationUnknown / 权限拒绝等：按钮红闪提示而非静默
         console.warn("[cedar-map] locate failed:", error);
-        locateFailed.value = true;
-        if (locateFailedTimer) clearTimeout(locateFailedTimer);
-        locateFailedTimer = setTimeout(() => {
-          locateFailed.value = false;
-        }, 2000);
       } finally {
         isLocating.value = false;
       }
@@ -889,14 +879,10 @@ export default defineComponent({
           </svg>
           {props.showLocateMeButton ? (
             <div
-              class={[
-                "locate-me-btn",
-                locateFailed.value ? "locate-me-btn--error" : "",
-              ]}
+              class="locate-me-btn"
               role="button"
               tabindex={0}
               aria-label={t("map.locateMe")}
-              title={locateFailed.value ? t("map.locateFailed") : undefined}
               onClick={() => locateMe()}
               onKeydown={(event: KeyboardEvent) => {
                 if (event.key === "Enter" || event.key === " ") {
