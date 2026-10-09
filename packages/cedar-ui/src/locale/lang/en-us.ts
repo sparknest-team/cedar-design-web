@@ -86,7 +86,8 @@ const lang: CedarLang = {
     title: 'Address Select',
     noData: 'No Data',
     dragAndSelectTips: 'Drag the map or search the address to determine your current location',
-    locateMe: 'Locate to current position'
+    locateMe: 'Locate to current position',
+    locateFailed: 'Locate failed, check permission'
   },
   filterForm: {
     expandMore: 'Expand',
