@@ -675,27 +675,61 @@ export default defineComponent({
       }
     }
 
-    const getCurrentLocation = () => {
-      return new Promise<{ latitude: number; readonly longitude: number }>(
-        (resolve, reject) => {
-          if (!navigator.geolocation) {
-            reject(new Error("geolocation is not supported"));
-            return;
+    const getCurrentPositionOnce = (
+      timeoutMs: number,
+    ): Promise<{ latitude: number; readonly longitude: number }> => {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject(new Error("geolocation is not supported"));
+          return
+        }
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            if (position && position.coords) {
+              resolve(position.coords)
+            } else {
+              reject(new Error("empty geolocation result"))
+            }
+          },
+          (error) => reject(new Error(error?.message || "geolocation failed")),
+          { timeout: timeoutMs, maximumAge: 30_000 },
+        )
+      })
+    }
+
+    /**
+     * 获取当前位置（自动重试）。
+     * macOS 的 kCLErrorLocationUnknown 经常是瞬态的（WiFi 三角定位初始化中），
+     * 重试一次通常即可成功；浏览器控制台的 CoreLocation 日志是 WebKit 内部打的，无法从 JS 侧拦截。
+     */
+    const getCurrentLocation = async (): Promise<{
+      latitude: number
+      readonly longitude: number
+    }> => {
+      const MAX_RETRIES = 2
+      const BASE_TIMEOUT = 6000
+      let lastError: Error | undefined
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+        try {
+          return await getCurrentPositionOnce(
+            BASE_TIMEOUT + attempt * 2000,
+          )
+        } catch (error) {
+          lastError = error as Error
+          // 仅对「位置未知」类瞬态错误重试；权限拒绝等终态错误直接抛出
+          const msg = lastError.message || ""
+          const isTransient = /location.*unknown|position.*unavailable|timeout/i.test(
+            msg,
+          )
+          if (!isTransient || attempt === MAX_RETRIES) {
+            throw lastError
           }
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              if (position && position.coords) {
-                resolve(position.coords);
-              } else {
-                reject(new Error("empty geolocation result"));
-              }
-            },
-            (error) => reject(new Error(error?.message || "geolocation failed")),
-            { timeout: 10_000, maximumAge: 30_000 },
-          );
-        },
-      );
-    };
+          // 等待 500ms 后重试
+          await new Promise((r) => setTimeout(r, 500))
+        }
+      }
+      throw lastError ?? new Error("geolocation failed")
+    }
 
     const isLocating = ref(false);
     const locateFailed = ref(false);
