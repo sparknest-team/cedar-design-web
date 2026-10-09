@@ -323,7 +323,6 @@ export default defineComponent({
       isInitializing = true;
       const startTime = Date.now();
       updateMapStatus({ phase: "loading" });
-      const legacy = getMapInitData(props.mapType, props.basePath);
       // v2 优先：vendor 单枚举 > isInternational + mapType（旧路径）
       const vendor: "amap" | "qqmap" | "google" =
         (props.vendor as any) ??
@@ -332,6 +331,12 @@ export default defineComponent({
           : props.mapType === "amaps"
             ? "amap"
             : "qqmap");
+      // 以解析后的 vendor 为准获取对应厂商的 key（而非 props.mapType，
+      // 因为新 API 只传 vendor 不传 mapType，默认 mapType='qqmaps' 会拿错 key）
+      const legacy = getMapInitData(
+        vendor === "amap" ? "amaps" : vendor === "qqmap" ? "qqmaps" : vendor,
+        props.basePath,
+      );
       let context: MapContext;
       try {
         context = await createMapContext({
