@@ -7,7 +7,7 @@
  * ```
  */
 import { defineComponent, onUnmounted, ref, watch, type PropType } from 'vue'
-import { createNamespace } from '../../_utils/global-config'
+import { createNamespace } from '../_utils/global-config'
 import { useMap, useMapContext } from './composables'
 
 const { name } = createNamespace('map-polygon')

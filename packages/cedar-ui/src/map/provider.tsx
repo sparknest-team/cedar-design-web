@@ -9,7 +9,7 @@
  * 职责：合并三级配置 → provide 注入 → 向下广播 MapStatus。
  */
 import { defineComponent, provide, ref, watch, type PropType } from 'vue'
-import { createNamespace } from '../../_utils/global-config'
+import { createNamespace } from '../_utils/global-config'
 import { mapConfigKey, mapStatusKey, type MapProviderConfig, type MapStatus } from './protocol'
 
 const { name } = createNamespace('map-provider')

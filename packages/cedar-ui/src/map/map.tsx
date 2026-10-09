@@ -49,7 +49,7 @@ import {
   mapEventBridgeKey,
   lngLatFactoryKey,
   type MapStatus,
-} from "./v2/protocol";
+} from "./protocol";
 import type { MapEventBridge } from "@nexivo/map-core";
 
 const { name } = createNamespace("map");

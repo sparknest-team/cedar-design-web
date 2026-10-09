@@ -1,7 +1,7 @@
 import { popupContainerProp } from '../_utils/popup-container'
 import type { ExtractPropTypes, PropType } from 'vue'
 
-/** 9 个标准 POI 字段（v2 新增 province） */
+/** 9 个标准 POI 字段（含 province） */
 export type PoiKeys =
   | 'longitude'
   | 'latitude'
@@ -57,7 +57,7 @@ export interface MapGeocoderConfig {
 
 // ---- v2 props（新增，与旧 props 并存过渡） ----
 
-export const mapSelectV2Props = {
+export const mapSelectProps = {
   /** v-model：纯 emit，标准受控 */
   modelValue: {
     type: Object,
@@ -210,7 +210,7 @@ export const mapProps = {
 }
 
 export type MapProps = import("vue").ExtractPublicPropTypes<typeof mapProps>
-export type MapSelectV2Props = import("vue").ExtractPublicPropTypes<typeof mapSelectV2Props>
+export type MapSelectProps = import("vue").ExtractPublicPropTypes<typeof mapSelectProps>
 
 export interface ModelValueType {
   adcode?: string

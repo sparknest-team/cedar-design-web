@@ -3,17 +3,19 @@ import { mount } from '@vue/test-utils'
 import { describe, test, expect, vi } from 'vitest'
 import { MapSelect } from '../index'
 
-describe('MapSelect（引擎接入回归）', () => {
+describe('MapSelect', () => {
   test('点击输入框应打开弹窗', async () => {
     const wrapper = mount(MapSelect, {
       props: {
         modelValue: undefined,
-        geocoderHandler: async () => ({
-          address: '北京市朝阳区',
-          name: '某地',
-          latitude: 39.9,
-          longitude: 116.4,
-        }),
+        geocoder: {
+          handler: async () => ({
+            address: '北京市朝阳区',
+            name: '某地',
+            latitude: 39.9,
+            longitude: 116.4,
+          }),
+        },
       },
     })
     await nextTick()
@@ -22,7 +24,6 @@ describe('MapSelect（引擎接入回归）', () => {
     await new Promise((r) => setTimeout(r, 50))
     const dialog = document.querySelector('.map-select-model')
     expect(dialog).toBeTruthy()
-    // isLoading 未卡住时 show 应为 true：弹窗容器可见
     const visible = dialog ? getComputedStyle(dialog).display !== 'none' : false
     expect(visible).toBe(true)
     wrapper.unmount()
@@ -46,7 +47,7 @@ describe('MapSelect（引擎接入回归）', () => {
           city: 'city',
           country: 'country',
         },
-        geocoderHandler: handler,
+        geocoder: { handler },
       },
       attachTo: document.body,
     })
