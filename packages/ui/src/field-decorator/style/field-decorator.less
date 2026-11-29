@@ -75,6 +75,9 @@
       width: 1em;
       height: 1em;
     }
+    &:focus-visible {
+      outline: var(--c-field-border-width) solid var(--c-field-focus-color);
+    }
   }
   &:hover &__clear-btn,
   &:focus-within &__clear-btn {
@@ -168,12 +171,21 @@
     opacity: 1;
     border-color: var(--c-field-variant-outline-border-color-hover);
   }
+  &&--variant-outline&--focus > &__border-state,
+  &&--variant-outline:focus-within > &__border-state {
+    opacity: 1;
+    border-color: var(--c-field-custom-focus, var(--c-field-variant-outline-border-color-focus));
+  }
 
   &--variant-filled {
     background: var(--c-field-variant-filled-background);
   }
   &--variant-filled:where(:hover):not(&--disabled) {
     background: var(--c-field-variant-filled-background-hover);
+  }
+  &&--variant-filled&--focus,
+  &&--variant-filled:focus-within {
+    background: var(--c-field-variant-filled-background-focus);
   }
 
   &--variant-standard {
@@ -193,6 +205,14 @@
       transition: transform var(--c-field-hint-duration);
       opacity: 1;
     }
+  }
+  &&--variant-standard&--focus > &__border-state,
+  &&--variant-standard:focus-within > &__border-state {
+    transform: scaleX(1);
+  }
+
+  &&--focus &__placeholder {
+    color: var(--c-field-custom-focus, var(--c-field-focus-color));
   }
 
   &&--error {
@@ -297,4 +317,10 @@
     width: 100%;
     opacity: 0.5;
   }
+}
+
+// 焦点视觉由 __border-state 遮罩层表达（outline / filled / standard 三种变体各自实现），
+// 内层输入控件不再叠加全局 outline 环，否则会在输入框内部多画一圈。
+.c-field-decorator :is(input, textarea, select, [contenteditable='true']):focus-visible {
+  outline: none;
 }

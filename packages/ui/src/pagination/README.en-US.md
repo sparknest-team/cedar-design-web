@@ -18,18 +18,19 @@ Pagination with a shared API and container-responsive layout.
 ### Five sizes and elevation
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Five sizes and elevation, Disabled and hide on single page |
-| `show-page-size` | Show page size selector | Five sizes and elevation, Disabled and hide on single page |
-| `show-jumper` | Show separate jumper in full mode; simple mode includes input | Five sizes and elevation, Disabled and hide on single page |
-| `size` | Size of all controls | Five sizes and elevation |
-| `elevation` | Page button shadow; true uses level 2 | Five sizes and elevation |
-| `disabled` | Disable all interactions | Disabled and hide on single page |
-<!-- demo-config-notes:end -->
+| Configuration    | Purpose                                                       | Related examples                                           |
+| ---------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
+| `total`          | Total item count; required                                    | Five sizes and elevation, Disabled and hide on single page |
+| `show-page-size` | Show page size selector                                       | Five sizes and elevation, Disabled and hide on single page |
+| `show-jumper`    | Show separate jumper in full mode; simple mode includes input | Five sizes and elevation, Disabled and hide on single page |
+| `size`           | Size of all controls                                          | Five sizes and elevation                                   |
+| `elevation`      | Page button shadow; true uses level 2                         | Five sizes and elevation                                   |
+| `disabled`       | Disable all interactions                                      | Disabled and hide on single page                           |
 
+<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/size.vue"></demo>
 
@@ -42,18 +43,19 @@ Pagination with a shared API and container-responsive layout.
 ### Simple mode
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Simple mode, Page window and ellipsis, Totals, page sizes and jumpers |
-| `show-total` | Show total | Simple mode, Totals, page sizes and jumpers |
-| `show-page-size` | Show page size selector | Simple mode, Totals, page sizes and jumpers |
-| `responsive` | Automatically use simple mode by container width | Page window and ellipsis, Totals, page sizes and jumpers |
-| `simple` | Explicit simple mode | Simple mode |
-| `default-value` | Initial uncontrolled page | Page window and ellipsis |
-<!-- demo-config-notes:end -->
+| Configuration    | Purpose                                          | Related examples                                                      |
+| ---------------- | ------------------------------------------------ | --------------------------------------------------------------------- |
+| `total`          | Total item count; required                       | Simple mode, Page window and ellipsis, Totals, page sizes and jumpers |
+| `show-total`     | Show total                                       | Simple mode, Totals, page sizes and jumpers                           |
+| `show-page-size` | Show page size selector                          | Simple mode, Totals, page sizes and jumpers                           |
+| `responsive`     | Automatically use simple mode by container width | Page window and ellipsis, Totals, page sizes and jumpers              |
+| `simple`         | Explicit simple mode                             | Simple mode                                                           |
+| `default-value`  | Initial uncontrolled page                        | Page window and ellipsis                                              |
 
+<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/simple.vue"></demo>
 
@@ -72,18 +74,19 @@ Compare total labels, page-size selection and page jumpers. Change the available
 ### Custom page slots and styles
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Custom page slots and styles |
-| `default-value` | Initial uncontrolled page | Custom page slots and styles |
-| `buffer-size` | Pages on either side of current page | Custom page slots and styles |
-| `responsive` | Automatically use simple mode by container width | Custom page slots and styles |
-| `page-item-style` | Base numeric page style | Custom page slots and styles |
-| `active-page-item-style` | Additional active numeric page style | Custom page slots and styles |
-<!-- demo-config-notes:end -->
+| Configuration            | Purpose                                          | Related examples             |
+| ------------------------ | ------------------------------------------------ | ---------------------------- |
+| `total`                  | Total item count; required                       | Custom page slots and styles |
+| `default-value`          | Initial uncontrolled page                        | Custom page slots and styles |
+| `buffer-size`            | Pages on either side of current page             | Custom page slots and styles |
+| `responsive`             | Automatically use simple mode by container width | Custom page slots and styles |
+| `page-item-style`        | Base numeric page style                          | Custom page slots and styles |
+| `active-page-item-style` | Additional active numeric page style             | Custom page slots and styles |
 
+<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/custom-page-button.vue"></demo>
 
@@ -92,18 +95,19 @@ Compare total labels, page-size selection and page jumpers. Change the available
 ### Container width and compact layout
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
-| `show-total` | Show total | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
-| `show-page-size` | Show page size selector | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
-| `show-jumper` | Show separate jumper in full mode; simple mode includes input | Container width and compact layout, Full feature controls |
-| `responsive` | Automatically use simple mode by container width | Container width and compact layout |
-| `auto-adjust` | Preserve first record on size change; clamp after total shrinks | Data changes and auto adjustment |
-<!-- demo-config-notes:end -->
+| Configuration    | Purpose                                                         | Related examples                                                                            |
+| ---------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `total`          | Total item count; required                                      | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
+| `show-total`     | Show total                                                      | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
+| `show-page-size` | Show page size selector                                         | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
+| `show-jumper`    | Show separate jumper in full mode; simple mode includes input   | Container width and compact layout, Full feature controls                                   |
+| `responsive`     | Automatically use simple mode by container width                | Container width and compact layout                                                          |
+| `auto-adjust`    | Preserve first record on size change; clamp after total shrinks | Data changes and auto adjustment                                                            |
 
+<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/responsive.vue"></demo>
 
@@ -133,31 +137,31 @@ Use ordinary `v-model`: `modelValue` is the current page, starting at 1; pageSiz
 
 ### Pagination Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| total | Total item count; required | `number` | `—` |
-| model-value | Current page; v-model | `number` | `—` |
-| default-value | Initial uncontrolled page | `number` | `1` |
-| page-size | Page size; v-model:page-size | `number` | `—` |
-| default-page-size | Initial uncontrolled page size | `number` | `10` |
-| disabled | Disable all interactions | `boolean` | `false` |
-| hide-on-single-page | Hide with at most one page | `boolean` | `false` |
-| simple | Explicit simple mode | `boolean` | `false` |
-| show-total | Show total | `boolean` | `false` |
-| show-more | Append forward jump in full mode | `boolean` | `false` |
-| show-jumper | Show separate jumper in full mode; simple mode includes input | `boolean` | `false` |
-| show-page-size | Show page size selector | `boolean` | `false` |
-| page-size-options | Positive integer size options | `number[]` | `[10, 20, 30, 40, 50]` |
-| page-size-props | Optional restricted configuration for the page-size Select. Placement defaults to bottom-start and reaches Trigger through Select.triggerProps for automatic positioning; cannot override pagination values, options or size | `PaginationPageSizeProps` | `—` |
-| size | Size of all controls | `'xs' / 'sm' / 'md' / 'lg' / 'xl'` | `'md'` |
-| page-item-style | Base numeric page style | `CSSProperties` | `—` |
-| active-page-item-style | Additional active numeric page style | `CSSProperties` | `—` |
-| base-size | Base threshold for ellipsis in full mode | `number` | `6` |
-| buffer-size | Pages on either side of current page | `number` | `2` |
-| elevation | Page button shadow; true uses level 2 | `boolean / number` | `false` |
-| responsive | Automatically use simple mode by container width | `boolean` | `true` |
-| compact-breakpoint | Maximum container width for compact mode, in px | `number` | `480` |
-| auto-adjust | Preserve first record on size change; clamp after total shrinks | `boolean` | `true` |
+| Prop                   | Description                                                                                                                                                                                                                  | Type                               | Default                |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------- |
+| total                  | Total item count; required                                                                                                                                                                                                   | `number`                           | `—`                    |
+| model-value            | Current page; v-model                                                                                                                                                                                                        | `number`                           | `—`                    |
+| default-value          | Initial uncontrolled page                                                                                                                                                                                                    | `number`                           | `1`                    |
+| page-size              | Page size; v-model:page-size                                                                                                                                                                                                 | `number`                           | `—`                    |
+| default-page-size      | Initial uncontrolled page size                                                                                                                                                                                               | `number`                           | `10`                   |
+| disabled               | Disable all interactions                                                                                                                                                                                                     | `boolean`                          | `false`                |
+| hide-on-single-page    | Hide with at most one page                                                                                                                                                                                                   | `boolean`                          | `false`                |
+| simple                 | Explicit simple mode                                                                                                                                                                                                         | `boolean`                          | `false`                |
+| show-total             | Show total                                                                                                                                                                                                                   | `boolean`                          | `false`                |
+| show-more              | Append forward jump in full mode                                                                                                                                                                                             | `boolean`                          | `false`                |
+| show-jumper            | Show separate jumper in full mode; simple mode includes input                                                                                                                                                                | `boolean`                          | `false`                |
+| show-page-size         | Show page size selector                                                                                                                                                                                                      | `boolean`                          | `false`                |
+| page-size-options      | Positive integer size options                                                                                                                                                                                                | `number[]`                         | `[10, 20, 30, 40, 50]` |
+| page-size-props        | Optional restricted configuration for the page-size Select. Placement defaults to bottom-start and reaches Trigger through Select.triggerProps for automatic positioning; cannot override pagination values, options or size | `PaginationPageSizeProps`          | `—`                    |
+| size                   | Size of all controls                                                                                                                                                                                                         | `'xs' / 'sm' / 'md' / 'lg' / 'xl'` | `'md'`                 |
+| page-item-style        | Base numeric page style                                                                                                                                                                                                      | `CSSProperties`                    | `—`                    |
+| active-page-item-style | Additional active numeric page style                                                                                                                                                                                         | `CSSProperties`                    | `—`                    |
+| base-size              | Base threshold for ellipsis in full mode                                                                                                                                                                                     | `number`                           | `6`                    |
+| buffer-size            | Pages on either side of current page                                                                                                                                                                                         | `number`                           | `2`                    |
+| elevation              | Page button shadow; true uses level 2                                                                                                                                                                                        | `boolean / number`                 | `false`                |
+| responsive             | Automatically use simple mode by container width                                                                                                                                                                             | `boolean`                          | `true`                 |
+| compact-breakpoint     | Maximum container width for compact mode, in px                                                                                                                                                                              | `number`                           | `480`                  |
+| auto-adjust            | Preserve first record on size change; clamp after total shrinks                                                                                                                                                              | `boolean`                          | `true`                 |
 
 Totals, page numbers and page sizes use JavaScript safe integers. Finite positive values above the safe range are capped at the maximum safe integer and produce a development warning. To bound rendered page controls, base-size is capped at 201 and buffer-size at 100; out-of-range values produce a development warning.
 
@@ -169,35 +173,35 @@ auto-adjust requests an adjustment only when total or page-size changes after cr
 
 ### Pagination Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
-| update:model-value | Request current page update | `number` |
-| change | Committed page change; paired with update:modelValue | `number` |
-| update:page-size | Request page size update | `number` |
-| page-size-change | Committed size change; paired with update:page-size | `number` |
+| Event              | Description                                          | Arguments |
+| ------------------ | ---------------------------------------------------- | --------- |
+| update:model-value | Request current page update                          | `number`  |
+| change             | Committed page change; paired with update:modelValue | `number`  |
+| update:page-size   | Request page size update                             | `number`  |
+| page-size-change   | Committed size change; paired with update:page-size  | `number`  |
 
 ### Pagination Slots
 
-| Slot | Description | Scope |
-| --- | --- | --- |
-| total | Total | `{ total: number }` |
-| page-item | Numeric page | `{ page: number }` |
-| page-item-step | Previous / next | `{ type: 'previous' / 'next' }` |
-| page-item-ellipsis | Ellipsis jump | `—` |
-| jumper-prepend | Separate jumper prefix | `—` |
-| jumper-append | Separate jumper suffix | `—` |
+| Slot               | Description            | Scope                           |
+| ------------------ | ---------------------- | ------------------------------- |
+| total              | Total                  | `{ total: number }`             |
+| page-item          | Numeric page           | `{ page: number }`              |
+| page-item-step     | Previous / next        | `{ type: 'previous' / 'next' }` |
+| page-item-ellipsis | Ellipsis jump          | `—`                             |
+| jumper-prepend     | Separate jumper prefix | `—`                             |
+| jumper-append      | Separate jumper suffix | `—`                             |
 
 ### Pagination Methods
 
 | Method | Description |
-| --- | --- |
+| ------ | ----------- |
 
 <!-- same-source-api:end -->
 
 ## Types
 
 ```ts
-import type { PaginationProps, PaginationInstance, PaginationPageSizeProps } from '@cedar-design/ui-vue'
+import type { PaginationInstance, PaginationPageSizeProps, PaginationProps } from '@cedar-design/ui-vue'
 ```
 
 ## Behavior
@@ -228,33 +232,33 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-pagination-active-background` | `var(--c-color-primary-light-1)` | `background` |
-| `--c-pagination-active-color` | `var(--c-sys-color-action-primary)` | `color` |
-| `--c-pagination-disabled-background` | `var(--c-color-fill-1)` | `background` |
-| `--c-pagination-disabled-color` | `var(--c-color-text-4)` | `color` |
-| `--c-pagination-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
-| `--c-pagination-focus-offset` | `1px` | `outline-offset` |
-| `--c-pagination-focus-space` | `3px` | `padding` |
-| `--c-pagination-focus-width` | `2px` | `outline` |
-| `--c-pagination-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-pagination-gap` | `var(--c-sys-space-5)` | `gap` |
-| `--c-pagination-hover-background` | `var(--c-color-fill-1)` | `background` |
-| `--c-pagination-icon-size` | `16px` | `height`, `width` |
-| `--c-pagination-input-width` | `32px` | `width` |
-| `--c-pagination-item-background` | `transparent` | `background` |
-| `--c-pagination-item-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-pagination-item-gap` | `var(--c-sys-space-2)` | `gap`, `padding-inline-start` |
-| `--c-pagination-item-padding` | `var(--c-sys-space-4)` | `padding` |
-| `--c-pagination-select-width` | `max-content` | `width` |
-| `--c-pagination-size-lg` | `44px` | `height`, `min-height`, `min-width` |
-| `--c-pagination-size-md` | `36px` | `height`, `min-height`, `min-width` |
-| `--c-pagination-size-sm` | `28px` | `height`, `min-height`, `min-width` |
-| `--c-pagination-size-xl` | `52px` | `height`, `min-height`, `min-width` |
-| `--c-pagination-size-xs` | `24px` | `height`, `min-height`, `min-width` |
-| `--c-pagination-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-pagination-touch-size` | `44px` | `height`, `min-height` |
+| Variable                             | Default / condition                 | Affected styles                     |
+| ------------------------------------ | ----------------------------------- | ----------------------------------- |
+| `--c-pagination-active-background`   | `var(--c-color-primary-light-1)`    | `background`                        |
+| `--c-pagination-active-color`        | `var(--c-sys-color-action-primary)` | `color`                             |
+| `--c-pagination-disabled-background` | `var(--c-color-fill-1)`             | `background`                        |
+| `--c-pagination-disabled-color`      | `var(--c-color-text-4)`             | `color`                             |
+| `--c-pagination-focus-color`         | `var(--c-sys-color-action-primary)` | `outline`                           |
+| `--c-pagination-focus-offset`        | `1px`                               | `outline-offset`                    |
+| `--c-pagination-focus-space`         | `4px`                               | `padding`                           |
+| `--c-pagination-focus-width`         | `2px`                               | `outline`                           |
+| `--c-pagination-font-size`           | `var(--c-sys-font-size-md)`         | `font-size`                         |
+| `--c-pagination-gap`                 | `var(--c-sys-space-5)`              | `gap`                               |
+| `--c-pagination-hover-background`    | `var(--c-color-fill-1)`             | `background`                        |
+| `--c-pagination-icon-size`           | `16px`                              | `height`, `width`                   |
+| `--c-pagination-input-width`         | `32px`                              | `width`                             |
+| `--c-pagination-item-background`     | `transparent`                       | `background`                        |
+| `--c-pagination-item-border-radius`  | `var(--c-sys-radius-md)`            | `border-radius`                     |
+| `--c-pagination-item-gap`            | `var(--c-sys-space-2)`              | `gap`, `padding-inline-start`       |
+| `--c-pagination-item-padding`        | `var(--c-sys-space-4)`              | `padding`                           |
+| `--c-pagination-select-width`        | `max-content`                       | `width`                             |
+| `--c-pagination-size-lg`             | `44px`                              | `height`, `min-height`, `min-width` |
+| `--c-pagination-size-md`             | `36px`                              | `height`, `min-height`, `min-width` |
+| `--c-pagination-size-sm`             | `28px`                              | `height`, `min-height`, `min-width` |
+| `--c-pagination-size-xl`             | `52px`                              | `height`, `min-height`, `min-width` |
+| `--c-pagination-size-xs`             | `24px`                              | `height`, `min-height`, `min-width` |
+| `--c-pagination-text-color`          | `var(--c-color-text-1)`             | `color`                             |
+| `--c-pagination-touch-size`          | `44px`                              | `height`, `min-height`              |
 
 </div>
 

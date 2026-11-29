@@ -26,5 +26,7 @@
 [class^='c-']:focus-visible,
 [class*=' c-']:focus-visible {
   outline: 2px solid var(--c-sys-color-action-primary);
-  outline-offset: -2px;
+  /* 环画在控件外侧：outline 不参与布局，外扩不会挤动内容。
+     全宽且在可滚动/裁剪容器内的元素（nav-menu 等）按需覆盖为 inset。 */
+  outline-offset: 2px;
 }
