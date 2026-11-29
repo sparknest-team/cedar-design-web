@@ -32,6 +32,11 @@
   &__visual {
     display: contents;
   }
+  /* 键盘焦点：原生 input 与 visual 层都不可见渲染，焦点环挂到 control 盒子上 */
+  &__control:has(> &__input:focus-visible) {
+    outline: 2px solid var(--c-sys-color-action-primary);
+    outline-offset: 2px;
+  }
   &__control:has(> &__visual > &__icon) > &__input {
     inset: 0;
     z-index: 1;

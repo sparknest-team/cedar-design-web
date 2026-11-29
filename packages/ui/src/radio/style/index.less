@@ -52,6 +52,11 @@
   &__control {
     color: var(--c-internal-radio-instance-unchecked, var(--c-radio-control-color));
   }
+  /* 键盘焦点：原生 input 视觉隐藏，焦点环挂到可见的 control 层 */
+  &__input:focus-visible ~ &__control {
+    outline: 2px solid var(--c-sys-color-action-primary);
+    outline-offset: 2px;
+  }
   &--checked &__control {
     color: var(--c-internal-radio-instance-checked, var(--c-radio-control-color-checked));
   }
