@@ -8,6 +8,7 @@
     @click="handleClick"
   >
     <FieldPresentation
+      :size="mergedSize"
       :id="inputId"
       ref="presentationRef"
       :aria-describedby="nativeAttrs['aria-describedby']"

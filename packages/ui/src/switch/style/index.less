@@ -26,13 +26,21 @@
     position: absolute;
     inset: calc(-1 * var(--c-switch-hit-area));
   }
-  &:focus { outline: none; }
-  &:focus-visible &__track {
-    box-shadow: inset 0 0 0 1px #fff, inset 0 0 0 var(--c-switch-focus-width) #000;
+  /* 鼠标点击不显示轮廓；键盘焦点由全局 :focus-visible 规则提供。 */
+  &:focus:not(:focus-visible) {
+    outline: none;
   }
-  &--size-sm { --c-switch-scale: var(--c-switch-size-sm-scale); }
-  &--size-lg { --c-switch-scale: var(--c-switch-size-lg-scale); }
-  &--disabled, &--loading { opacity: var(--c-switch-disabled-opacity); cursor: not-allowed; }
+  &--size-sm {
+    --c-switch-scale: var(--c-switch-size-sm-scale);
+  }
+  &--size-lg {
+    --c-switch-scale: var(--c-switch-size-lg-scale);
+  }
+  &--disabled,
+  &--loading {
+    opacity: var(--c-switch-disabled-opacity);
+    cursor: not-allowed;
+  }
   &__track {
     position: absolute;
     inset: 0;
@@ -41,7 +49,9 @@
     transition: background var(--c-switch-duration);
     pointer-events: none;
   }
-  &--checked &__track { background: var(--c-switch-current-track, var(--c-switch-track-active-background)); }
+  &--checked &__track {
+    background: var(--c-switch-current-track, var(--c-switch-track-active-background));
+  }
   &__handle {
     position: absolute;
     inset-inline-start: calc(var(--c-switch-gap) * var(--c-switch-scale));
@@ -55,29 +65,66 @@
     border-radius: var(--c-switch-radius);
     background: var(--c-switch-handle-background);
     color: var(--c-switch-handle-color);
-    transition: inset-inline-start var(--c-switch-duration), background var(--c-switch-duration);
+    transition:
+      inset-inline-start var(--c-switch-duration),
+      background var(--c-switch-duration);
     pointer-events: none;
   }
-  &--checked &__handle { inset-inline-start: calc(100% - (var(--c-switch-local-handle) + var(--c-switch-gap)) * var(--c-switch-scale)); }
+  &--checked &__handle {
+    inset-inline-start: calc(100% - (var(--c-switch-local-handle) + var(--c-switch-gap)) * var(--c-switch-scale));
+  }
   &__text {
     position: relative;
     color: var(--c-switch-text-color);
     font-size: calc(var(--c-switch-font-size) * var(--c-switch-scale));
-    padding-inline: calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale)) calc(2 * var(--c-switch-gap) * var(--c-switch-scale));
+    padding-inline: calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale))
+      calc(2 * var(--c-switch-gap) * var(--c-switch-scale));
   }
-  &--checked &__text { color: var(--c-switch-checked-text-color); padding-inline: calc(2 * var(--c-switch-gap) * var(--c-switch-scale)) calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale)); }
-  &__loading { width: 80%; height: 80%; color: var(--c-switch-loading-color, currentColor); animation: c-switch-spin var(--c-switch-loading-duration) linear infinite; }
-  &__ripple { position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; animation: c-switch-ripple var(--c-switch-ripple-duration) ease-out; }
-  &--variant-round, &--variant-round &__handle { border-radius: var(--c-switch-round-radius); }
-  &--variant-line { --c-switch-local-handle: var(--c-switch-line-handle-size); }
-  &--variant-line &__track { top: 50%; bottom: auto; height: calc(var(--c-switch-line-height) * var(--c-switch-scale)); transform: translateY(-50%); }
+  &--checked &__text {
+    color: var(--c-switch-checked-text-color);
+    padding-inline: calc(2 * var(--c-switch-gap) * var(--c-switch-scale))
+      calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale));
+  }
+  &__loading {
+    width: 80%;
+    height: 80%;
+    color: var(--c-switch-loading-color, currentColor);
+    animation: c-switch-spin var(--c-switch-loading-duration) linear infinite;
+  }
+  &__ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    animation: c-switch-ripple var(--c-switch-ripple-duration) ease-out;
+  }
+  &--variant-round,
+  &--variant-round &__handle {
+    border-radius: var(--c-switch-round-radius);
+  }
+  &--variant-line {
+    --c-switch-local-handle: var(--c-switch-line-handle-size);
+  }
+  &--variant-line &__track {
+    top: 50%;
+    bottom: auto;
+    height: calc(var(--c-switch-line-height) * var(--c-switch-scale));
+    transform: translateY(-50%);
+  }
   &--variant-tonal {
     --c-switch-local-width: var(--c-switch-tonal-width);
     --c-switch-local-height: var(--c-switch-tonal-height);
     --c-switch-local-handle: var(--c-switch-tonal-handle-size);
   }
-  &--variant-tonal:not(.c-switch--checked) &__track { background: var(--c-switch-current-track, var(--c-switch-tonal-track-background)); border: var(--c-switch-tonal-border-width) solid var(--c-switch-tonal-border-color); box-sizing: border-box; }
-  &--variant-tonal:not(.c-switch--checked) &__handle { background: var(--c-switch-tonal-border-color); }
+  &--variant-tonal:not(.c-switch--checked) &__track {
+    background: var(--c-switch-current-track, var(--c-switch-tonal-track-background));
+    border: var(--c-switch-tonal-border-width) solid var(--c-switch-tonal-border-color);
+    box-sizing: border-box;
+  }
+  &--variant-tonal:not(.c-switch--checked) &__handle {
+    background: var(--c-switch-tonal-border-color);
+  }
   &--variant-tonal:not(.c-switch--checked) &__handle {
     color: var(--c-switch-tonal-handle-color);
   }
@@ -99,11 +146,31 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-switch__loading { animation: none; }
+  .c-switch__loading {
+    animation: none;
+  }
 }
-@keyframes c-switch-spin { to { transform: rotate(360deg); } }
-@keyframes c-switch-ripple { from { opacity: .25; transform: scale(1); } to { opacity: 0; transform: scale(var(--c-switch-ripple-scale)); } }
+@keyframes c-switch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes c-switch-ripple {
+  from {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--c-switch-ripple-scale));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .c-switch__handle, .c-switch__track { transition: none; }
-  .c-switch__ripple { animation: none; }
+  .c-switch__handle,
+  .c-switch__track {
+    transition: none;
+  }
+  .c-switch__ripple {
+    animation: none;
+  }
 }

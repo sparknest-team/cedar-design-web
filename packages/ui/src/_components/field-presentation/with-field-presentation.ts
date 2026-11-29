@@ -25,8 +25,8 @@ import { inputGroupKey } from '../../input/context'
 import { useSelectionSession } from '../selection-field/use-selection-session'
 import { fieldControlFormEvents, fieldEditorBoundary, invokeBeforeCommit, useFieldPresentation } from './context'
 import type { FieldEditMode as FieldPresentationMode } from './context'
-import FieldPresentation from './FieldPresentation.vue'
 import { fieldEditorControlPending } from './editor-pending'
+import FieldPresentation from './FieldPresentation.vue'
 import { usePresentationForm } from './form-bridge'
 
 export interface FieldEditorContext {
@@ -40,6 +40,7 @@ export interface FieldEditorContext {
   readonly: boolean
 }
 export interface FieldPresentationAdapter {
+  referenceClass?: string
   /** Component-specific clear value when an editor has no explicit emptyValue. */
   clearFallback?: (props: Record<string, any>) => unknown
   /** Selection editors commit on a completed choice when confirmation is disabled. */
@@ -56,7 +57,13 @@ export interface FieldPresentationAdapter {
   inactiveMethod?: (name: string, value: any, args: readonly unknown[]) => unknown
   /** Explicit draft actions that open a deferred editor before forwarding. */
   openMethods?: readonly string[]
-  setup?: (context: { props: Record<string, any>; value: ComputedRef<any>; options: ComputedRef<unknown[]>; editorActive: ComputedRef<boolean>; draftActive: ComputedRef<boolean> }) => unknown
+  setup?: (context: {
+    props: Record<string, any>
+    value: ComputedRef<any>
+    options: ComputedRef<unknown[]>
+    editorActive: ComputedRef<boolean>
+    draftActive: ComputedRef<boolean>
+  }) => unknown
   reference?: (
     context: FieldEditorContext & {
       open: boolean
@@ -85,7 +92,9 @@ function cloneValue(value: any, seen = new WeakMap<object, any>()): any {
   if (
     !value ||
     typeof value !== 'object' ||
-    (!Array.isArray(value) && Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null)
+    (!Array.isArray(value) &&
+      Object.getPrototypeOf(value) !== Object.prototype &&
+      Object.getPrototypeOf(value) !== null)
   ) {
     return value
   }
@@ -104,7 +113,12 @@ function cloneValue(value: any, seen = new WeakMap<object, any>()): any {
   }
   return result
 }
-function sameFieldValue(left: any, right: any, seen = new WeakMap<object, object>(), reverse = new WeakMap<object, object>()): boolean {
+function sameFieldValue(
+  left: any,
+  right: any,
+  seen = new WeakMap<object, object>(),
+  reverse = new WeakMap<object, object>(),
+): boolean {
   if (Object.is(left, right)) {
     return true
   }
@@ -120,7 +134,11 @@ function sameFieldValue(left: any, right: any, seen = new WeakMap<object, object
   if (Array.isArray(left) && left.length !== right.length) {
     return false
   }
-  if (!Array.isArray(left) && Object.getPrototypeOf(left) !== Object.prototype && Object.getPrototypeOf(left) !== null) {
+  if (
+    !Array.isArray(left) &&
+    Object.getPrototypeOf(left) !== Object.prototype &&
+    Object.getPrototypeOf(left) !== null
+  ) {
     return false
   }
   // Track the active path in both directions so unequal cycles terminate.
@@ -131,10 +149,12 @@ function sameFieldValue(left: any, right: any, seen = new WeakMap<object, object
   seen.set(left, right)
   reverse.set(right, left)
   const keys = enumerableFieldKeys(left)
-  const result = (
+  const result =
     keys.length === enumerableFieldKeys(right).length &&
-    keys.every((key) => Object.prototype.propertyIsEnumerable.call(right, key) && sameFieldValue(left[key], right[key], seen, reverse))
-  )
+    keys.every(
+      (key) =>
+        Object.prototype.propertyIsEnumerable.call(right, key) && sameFieldValue(left[key], right[key], seen, reverse),
+    )
   seen.delete(left)
   reverse.delete(right)
   return result
@@ -242,17 +262,23 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
             () => form.mergedDisabled.value || state.readPretty.value,
             (error) => emit('load-error', error),
             // AutoComplete debounces here; Cascader already debounces its search events.
-            () => (base.name.endsWith('AutoComplete') || base.name.endsWith('InputTag') || base.name.endsWith('Mention') ? (props.searchDelay ?? 0) : 0),
+            () =>
+              base.name.endsWith('AutoComplete') || base.name.endsWith('InputTag') || base.name.endsWith('Mention')
+                ? (props.searchDelay ?? 0)
+                : 0,
             base.props,
             true,
-            () => base.name.endsWith('InputTag') ? Math.max(1, props.minSearchLength ?? 0) : props.minSearchLength ?? 0,
+            () =>
+              base.name.endsWith('InputTag') ? Math.max(1, props.minSearchLength ?? 0) : (props.minSearchLength ?? 0),
           )
         : undefined
       if (source) {
         provideOptionRequest(base.props, source)
       }
 
-      const selectionPaused = computed(() => Boolean(adapter.pauseSelectionWhileLoading && (props.loading || source?.loading.value)))
+      const selectionPaused = computed(() =>
+        Boolean(adapter.pauseSelectionWhileLoading && (props.loading || source?.loading.value)),
+      )
       const open = computed(() => !blocked.value && Boolean(props.open ?? localOpen.value))
       const adapterState = adapter.setup?.({
         props,
@@ -359,16 +385,19 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
           }
         },
       })
-      const needConfirm = computed(() => !adapter.selectionConfirmation || (props.needConfirm ?? Boolean(props.multiple)))
+      const needConfirm = computed(
+        () => !adapter.selectionConfirmation || (props.needConfirm ?? Boolean(props.multiple)),
+      )
       // Free text has no selection event to complete it. Keep an explicit
       // submission path while retaining immediate completion for suggestions.
-      const showConfirm = computed(() =>
-        needConfirm.value ||
-        (adapter.selectionConfirmation === 'select' && !sameFieldValue(session.draft.value, value.value)),
+      const showConfirm = computed(
+        () =>
+          needConfirm.value ||
+          (adapter.selectionConfirmation === 'select' && !sameFieldValue(session.draft.value, value.value)),
       )
       const completeSelection = () => {
         const candidate = cloneValue(session.draft.value)
-        void Promise.resolve(session.commit()).then(accepted => {
+        void Promise.resolve(session.commit()).then((accepted) => {
           if (!accepted && open.value && !session.pending.value && sameFieldValue(session.draft.value, candidate)) {
             session.update(value.value)
           }
@@ -384,8 +413,9 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
         if (!open.value || blocked.value || selectionPaused.value || session.pending.value) {
           return
         }
-        const fallback =
-          adapter.clearFallback ? adapter.clearFallback(props) : 'uncheckedValue' in props
+        const fallback = adapter.clearFallback
+          ? adapter.clearFallback(props)
+          : 'uncheckedValue' in props
             ? props.uncheckedValue
             : typeof props.defaultValue === 'boolean'
               ? false
@@ -671,6 +701,7 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
           FieldPresentation,
           {
             ...attrs,
+            class: [attrs.class, adapter.referenceClass],
             ...(props.textAlign
               ? {
                   style: [attrs.style, { '--c-form-content-align': props.textAlign }],
@@ -679,11 +710,15 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
             ref: host,
             intent: adapter.intent,
             editMode: state.editMode.value,
+            size: form.mergedSize.value,
             openTriggerTarget: props.openTriggerTarget,
             readPretty: state.readPretty.value,
             empty: emptyPolicy.isEmpty(value.value),
             emptyText: emptyPolicy.emptyText.value,
-            label: props.ariaLabel ?? (typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined) ?? state.label.value,
+            label:
+              props.ariaLabel ??
+              (typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined) ??
+              state.label.value,
             text,
             placeholder: typeof props.placeholder === 'string' ? props.placeholder : undefined,
             popupContainer: props.popupContainer,
@@ -741,7 +776,8 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
                       update: updateDraft,
                       emit: (name, ...args) => {
                         emit(name, ...args)
-                        if (name === 'select' && adapter.selectionConfirmation === 'select' && !needConfirm.value) void session.commit()
+                        if (name === 'select' && adapter.selectionConfirmation === 'select' && !needConfirm.value)
+                          void session.commit()
                       },
                       slots,
                       disabled: form.mergedDisabled.value || session.pending.value,

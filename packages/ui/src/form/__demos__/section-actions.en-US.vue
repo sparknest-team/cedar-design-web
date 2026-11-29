@@ -75,7 +75,7 @@ function clearSection() {
 </script>
 <template>
   <div data-form-section-demo="actions">
-    <c-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
+    <c-form item-divider :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
       <c-section
         title="Onsite handling"
         description="Use a template to fill this section. Clearing it preserves the skill level outside the section."
@@ -96,7 +96,7 @@ function clearSection() {
         /></c-form-item>
       </c-section>
       <c-divider />
-      <c-form-item field="skill" label="Skill level"><c-input v-model="model.skill" /></c-form-item>
+      <c-form-item edit-mode="click" field="skill" label="Skill level"><c-input v-model="model.skill" /></c-form-item>
     </c-form>
     <p v-if="feedback" role="status">{{ copy[feedback] }}</p>
   </div>

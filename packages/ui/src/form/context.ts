@@ -1,11 +1,12 @@
-import type { FormLabelKey } from './use-form-label-width'
-import type { FormLayoutOptions } from './use-form-item-layout'
 import { InjectionKey } from 'vue'
+import { ComponentSize } from '../_utils/constant'
 import { Data } from '../_utils/types'
 import { FieldData, FieldRule, FormItemEventHandler, ValidatedError, ValidateStatus } from './types'
-import { ComponentSize } from '../_utils/constant'
+import type { FormLayoutOptions } from './use-form-item-layout'
+import type { FormLabelKey } from './use-form-label-width'
 
 export interface FormContext extends FormLayoutOptions {
+  itemDivider?: boolean
   disabled?: boolean
   readonly?: boolean
   model: Data
@@ -35,7 +36,11 @@ export interface FormItemContext {
   error: boolean
   feedback: string | undefined
   hasOuterLabel?: boolean
-  updateValidateState: (field: string, { status, message }: { status: ValidateStatus | ''; message: string }, owner?: symbol) => void
+  updateValidateState: (
+    field: string,
+    { status, message }: { status: ValidateStatus | ''; message: string },
+    owner?: symbol,
+  ) => void
 }
 
 export interface FormItemInfo {

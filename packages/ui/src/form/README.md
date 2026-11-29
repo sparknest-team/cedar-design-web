@@ -511,6 +511,7 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | label-align       | 标签的对齐方向                                                                                          | `'start' \| 'end' \| 'left' \| 'right'`                        |       `'end'`       |
 | `content-align`   | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`            |       `'start'`        |
 | `read-pretty`     | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                  |          `-`          |
+| `item-divider` | 在同一组相邻的表单项之间显示分割线 | `boolean` | `false` |
 | `edit-mode`       | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'click' \| 'dblclick'`        |          `-`          |
 | disabled          | 是否禁用表单                                                                                            | `boolean`                                  |          `-`          |
 | readonly          | 是否将表单控件设为只读                                                                                  | `boolean`                                  |          `-`          |
