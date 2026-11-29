@@ -136,6 +136,7 @@ const Select = defineComponent({
       if (controller.editMode !== 'direct' || controller.readPretty) {
         return (
           <FieldPresentation
+            size={controller.mergedSize}
             loading={controller.loading}
             ref={presentationRef}
             style={props.textAlign ? { '--c-form-content-align': props.textAlign } : undefined}

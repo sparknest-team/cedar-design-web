@@ -52,35 +52,45 @@
     color: var(~'--c-link-text-color-default');
 
     &:hover,
-    &:active { color: var(~'--c-link-text-color-default'); }
+    &:active {
+      color: var(~'--c-link-text-color-default');
+    }
   }
 
   &--status-primary {
     color: var(~'--c-link-text-color-primary');
 
     &:hover,
-    &:active { color: var(~'--c-link-text-color-primary'); }
+    &:active {
+      color: var(~'--c-link-text-color-primary');
+    }
   }
 
   &--status-secondary {
     color: var(~'--c-link-text-color-secondary');
 
     &:hover,
-    &:active { color: var(~'--c-link-text-color-secondary'); }
+    &:active {
+      color: var(~'--c-link-text-color-secondary');
+    }
   }
 
   &--status-tertiary {
     color: var(~'--c-link-text-color-tertiary');
 
     &:hover,
-    &:active { color: var(~'--c-link-text-color-tertiary'); }
+    &:active {
+      color: var(~'--c-link-text-color-tertiary');
+    }
   }
 
   &--status-info {
     color: var(~'--c-link-text-color-info');
 
     &:hover,
-    &:active { color: var(~'--c-link-text-color-info'); }
+    &:active {
+      color: var(~'--c-link-text-color-info');
+    }
   }
 
   &&--disabled {
@@ -182,18 +192,19 @@
   }
 }
 
-.c-link:focus-visible {
-  outline: var(--c-link-focus-width) solid var(--c-link-focus-color);
-  outline-offset: var(--c-link-focus-offset);
-  opacity: var(--c-link-focus-opacity);
-}
 .c-link .c-link__spinner {
   animation: link-spin var(--c-link-spin-duration) linear infinite;
 }
 @keyframes link-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c-link { transition: none; }
-  .c-link .c-link__spinner { animation: none; }
+  .c-link {
+    transition: none;
+  }
+  .c-link .c-link__spinner {
+    animation: none;
+  }
 }

@@ -1,4 +1,4 @@
-@import "./token.less";
+@import './token.less';
 .c-scheduler {
   box-sizing: border-box;
   display: flex;
@@ -24,8 +24,7 @@
   &__toolbar {
     justify-content: space-between;
     padding: var(--c-scheduler-padding);
-    border-bottom: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-bottom: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__range-title {
     white-space: nowrap;
@@ -44,8 +43,7 @@
     width: var(--c-scheduler-sidebar-width);
     flex-shrink: 0;
     padding: var(--c-scheduler-padding);
-    border-inline-end: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-inline-end: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
     max-height: var(--c-scheduler-max-height);
     overflow: auto;
   }
@@ -65,19 +63,12 @@
     padding: var(--c-scheduler-padding);
   }
   &__time-grid {
-    min-width: calc(
-      var(--c-scheduler-gutter-width) + var(--c-scheduler-columns) *
-        var(--c-scheduler-column-min-width)
-    );
+    min-width: calc(var(--c-scheduler-gutter-width) + var(--c-scheduler-columns) * var(--c-scheduler-column-min-width));
   }
   &__time-heading {
     display: grid;
-    grid-template-columns: var(--c-scheduler-gutter-width) repeat(
-        var(--c-scheduler-columns),
-        minmax(0, 1fr)
-      );
-    border-bottom: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    grid-template-columns: var(--c-scheduler-gutter-width) repeat(var(--c-scheduler-columns), minmax(0, 1fr));
+    border-bottom: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__time-header {
     position: sticky;
@@ -115,8 +106,7 @@
     text-align: center;
   }
   &__column-heading {
-    border-inline-start: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-inline-start: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__time-gutter {
     color: var(--c-scheduler-muted-color);
@@ -124,17 +114,13 @@
   }
   &__all-day {
     padding: var(--c-scheduler-event-padding);
-    border-inline-start: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-inline-start: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__time-body {
     position: relative;
     z-index: 0;
     display: grid;
-    grid-template-columns: var(--c-scheduler-gutter-width) repeat(
-        var(--c-scheduler-columns),
-        minmax(0, 1fr)
-      );
+    grid-template-columns: var(--c-scheduler-gutter-width) repeat(var(--c-scheduler-columns), minmax(0, 1fr));
   }
   &__time-label {
     height: var(--c-scheduler-slot-height);
@@ -144,8 +130,7 @@
   }
   &__time-column {
     position: relative;
-    border-inline-start: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-inline-start: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__time-cell {
     display: flex;
@@ -156,8 +141,7 @@
     margin: 0;
     border: 0;
     border-radius: 0;
-    border-bottom: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-bottom: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__time-cell > .c-hover-overlay,
   &__timeline-cells > .c-button > .c-hover-overlay,
@@ -188,9 +172,7 @@
     z-index: var(--c-scheduler-stack-order);
     &:focus-within,
     &.c-scheduler__positioned-event--group-focused {
-      z-index: calc(
-        var(--c-scheduler-stack-count) + var(--c-scheduler-stack-focus-step)
-      );
+      z-index: calc(var(--c-scheduler-stack-count) + var(--c-scheduler-stack-focus-step));
     }
   }
   &__positioned-event > .c-scheduler__event {
@@ -207,8 +189,7 @@
     min-height: var(--c-scheduler-event-min-height);
     justify-content: flex-start;
     background: var(--c-scheduler-event-background);
-    border: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__overlap-more-content {
     width: min(360px, calc(100vw - 16px));
@@ -222,8 +203,7 @@
     touch-action: none;
     user-select: none;
     position: relative;
-    border-inline-start: var(--c-scheduler-event-accent-width) solid
-      var(--c-scheduler-event-accent-color);
+    border-inline-start: var(--c-scheduler-event-accent-width) solid var(--c-scheduler-event-accent-color);
     border-radius: var(--c-scheduler-event-radius);
     background-color: var(--c-scheduler-event-background);
     background-image: var(--c-scheduler-event-background-image);
@@ -237,8 +217,7 @@
     --c-scheduler-event-background-image: repeating-linear-gradient(
       135deg,
       transparent 0 8px,
-      color-mix(in srgb, var(--c-scheduler-event-color) 18%, transparent) 8px
-        16px
+      color-mix(in srgb, var(--c-scheduler-event-color) 18%, transparent) 8px 16px
     );
   }
   &__event--pattern-dots {
@@ -254,14 +233,12 @@
       repeating-linear-gradient(
         45deg,
         transparent 0 9px,
-        color-mix(in srgb, var(--c-scheduler-event-color) 14%, transparent) 9px
-          10px
+        color-mix(in srgb, var(--c-scheduler-event-color) 14%, transparent) 9px 10px
       ),
       repeating-linear-gradient(
         -45deg,
         transparent 0 9px,
-        color-mix(in srgb, var(--c-scheduler-event-color) 14%, transparent) 9px
-          10px
+        color-mix(in srgb, var(--c-scheduler-event-color) 14%, transparent) 9px 10px
       );
   }
   &__event-button {
@@ -305,10 +282,7 @@
     position: fixed;
     z-index: var(--c-scheduler-ghost-z-index);
     opacity: var(--c-scheduler-ghost-opacity);
-    background: var(
-      --c-scheduler-event-background,
-      var(--c-scheduler-background)
-    );
+    background: var(--c-scheduler-event-background, var(--c-scheduler-background));
     color: var(--c-scheduler-event-color);
     border-radius: var(--c-scheduler-radius);
     line-height: var(--c-scheduler-line-height);
@@ -354,10 +328,7 @@
   }
   &__month {
     display: grid;
-    grid-template-columns: repeat(
-      var(--c-scheduler-weekday-count),
-      minmax(var(--c-scheduler-column-min-width), 1fr)
-    );
+    grid-template-columns: repeat(var(--c-scheduler-weekday-count), minmax(var(--c-scheduler-column-min-width), 1fr));
   }
   &__month-heading {
     text-align: center;
@@ -371,10 +342,8 @@
     min-height: var(--c-scheduler-month-cell-height);
     overflow: hidden;
     padding: var(--c-scheduler-event-padding);
-    border-top: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
-    border-inline-end: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-top: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
+    border-inline-end: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__month-more {
     justify-content: flex-start;
@@ -400,25 +369,21 @@
     min-width: max(
       var(--c-scheduler-timeline-min-width),
       calc(
-        var(--c-scheduler-resource-width) + var(--c-scheduler-axis-count, 7) *
-          var(--c-scheduler-axis-cell-width) * var(--c-scheduler-axis-zoom, 1)
+        var(--c-scheduler-resource-width) + var(--c-scheduler-axis-count, 7) * var(--c-scheduler-axis-cell-width) *
+          var(--c-scheduler-axis-zoom, 1)
       )
     );
   }
   &__timeline-heading {
     display: grid;
-    grid-template-columns: var(--c-scheduler-resource-width) repeat(
-        var(--c-scheduler-axis-count, 7),
-        minmax(0, 1fr)
-      );
+    grid-template-columns: var(--c-scheduler-resource-width) repeat(var(--c-scheduler-axis-count, 7), minmax(0, 1fr));
     text-align: center;
     min-height: var(--c-scheduler-heading-height);
     align-items: center;
   }
   &__timeline-row {
     display: flex;
-    border-top: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-top: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__resource-label {
     width: var(--c-scheduler-resource-width);
@@ -429,32 +394,23 @@
     position: relative;
     flex: 1;
     min-width: 0;
-    height: calc(
-      (var(--c-scheduler-lanes) + 1) * var(--c-scheduler-lane-height)
-    );
+    height: calc((var(--c-scheduler-lanes) + 1) * var(--c-scheduler-lane-height));
   }
   &__timeline-cells {
     position: absolute;
     inset: 0;
     display: grid;
-    grid-template-columns: repeat(
-      var(--c-scheduler-axis-count, 7),
-      minmax(0, 1fr)
-    );
+    grid-template-columns: repeat(var(--c-scheduler-axis-count, 7), minmax(0, 1fr));
   }
   &__timeline-cells > * {
     border-radius: 0;
-    border-inline-start: var(--c-scheduler-border-width) solid
-      var(--c-scheduler-border-color);
+    border-inline-start: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
     height: 100%;
     padding: 0;
   }
   &__timeline-event {
     position: absolute;
-    top: calc(
-      var(--c-scheduler-lane) * var(--c-scheduler-lane-height) +
-        var(--c-scheduler-event-gap)
-    );
+    top: calc(var(--c-scheduler-lane) * var(--c-scheduler-lane-height) + var(--c-scheduler-event-gap));
     height: calc(var(--c-scheduler-lane-height) - var(--c-scheduler-event-gap));
     min-width: var(--c-scheduler-event-min-height);
     padding: var(--c-scheduler-event-gap);
@@ -474,12 +430,6 @@
     height: var(--c-scheduler-border-width);
     overflow: hidden;
     clip-path: inset(50%);
-  }
-  &__time-cell:focus-visible,
-  &__all-day:focus-visible,
-  &__event-button:focus-visible {
-    outline: var(--c-scheduler-focus-width) solid var(--c-scheduler-focus-color);
-    outline-offset: calc(-1 * var(--c-scheduler-focus-width));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -534,8 +484,7 @@
   flex-wrap: wrap;
   gap: var(--c-scheduler-gap);
   padding: var(--c-scheduler-padding);
-  border-bottom: var(--c-scheduler-border-width) solid
-    var(--c-scheduler-border-color);
+  border-bottom: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
 }
 .c-scheduler__event--selected {
   outline: var(--c-scheduler-focus-width) solid var(--c-scheduler-focus-color);
@@ -553,8 +502,8 @@
   min-width: max(
     var(--c-scheduler-timeline-min-width),
     calc(
-      var(--c-scheduler-resource-width) + var(--c-scheduler-axis-count, 7) *
-        var(--c-scheduler-axis-cell-width) * var(--c-scheduler-axis-zoom, 1)
+      var(--c-scheduler-resource-width) + var(--c-scheduler-axis-count, 7) * var(--c-scheduler-axis-cell-width) *
+        var(--c-scheduler-axis-zoom, 1)
     )
   );
 }

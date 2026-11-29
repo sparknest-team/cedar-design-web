@@ -1,17 +1,32 @@
 // Foundation
-@import "./theme/css-variables.less";
+@import './theme/css-variables.less';
 
 // Shared primitives and utilities
-@import "./icon.less";
-@import "./animation/index.less";
-@import "./utilities/index.less";
+@import './icon.less';
+@import './animation/index.less';
+@import './utilities/index.less';
 
 @media (prefers-reduced-motion: reduce) {
-  [class^="c-"],
-  [class*=" c-"] {
+  [class^='c-'],
+  [class*=' c-'] {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* 焦点视觉：鼠标点击不显示轮廓，键盘操作显示可见焦点环。
+   有自有状态遮罩层的组件（button / tabs / field 等）可在此之上覆盖为更精细的效果。 */
+[class^='c-']:focus:not(:focus-visible),
+[class*=' c-']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+[class^='c-']:focus-visible,
+[class*=' c-']:focus-visible {
+  outline: 2px solid var(--c-sys-color-action-primary);
+  /* 环画在控件外侧：outline 不参与布局，外扩不会挤动内容。
+     全宽且在可滚动/裁剪容器内的元素（nav-menu 等）按需覆盖为 inset。 */
+  outline-offset: 2px;
 }

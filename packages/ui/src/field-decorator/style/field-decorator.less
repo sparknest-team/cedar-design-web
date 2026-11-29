@@ -21,8 +21,8 @@
 
   .size(@size) {
     &--size-@{size} {
-      --c-internal-field-height: var(~"--c-field-size-@{size}-height");
-      --c-internal-field-font-size: var(~"--c-field-size-@{size}-font-size");
+      --c-internal-field-height: var(~'--c-field-size-@{size}-height');
+      --c-internal-field-font-size: var(~'--c-field-size-@{size}-font-size');
     }
   }
   .size(xs);
@@ -87,14 +87,8 @@
   &__placeholder {
     position: absolute;
     top: 50%;
-    inset-inline-start: var(
-      --c-internal-field-content-offset,
-      var(--c-field-padding-horizontal)
-    );
-    max-width: var(
-      --c-internal-field-content-width,
-      calc(100% - var(--c-field-padding-horizontal) * 2)
-    );
+    inset-inline-start: var(--c-internal-field-content-offset, var(--c-field-padding-horizontal));
+    max-width: var(--c-internal-field-content-width, calc(100% - var(--c-field-padding-horizontal) * 2));
     margin: 0;
     overflow: hidden;
     color: var(--c-field-custom-blur, var(--c-field-placeholder-text-color));
@@ -111,10 +105,7 @@
       color var(--c-field-hint-duration);
   }
   &--multiline &__placeholder {
-    top: calc(
-      var(--c-field-content-padding-vertical) + 0.5em *
-        var(--c-field-line-height)
-    );
+    top: calc(var(--c-field-content-padding-vertical) + 0.5em * var(--c-field-line-height));
   }
   // Browser autofill can paint a value before Vue receives an input event.
   &--floating &__placeholder,
@@ -144,7 +135,7 @@
   &__border--notched {
     top: calc(-0.5em * var(--c-field-hint-scale));
     // Preserve CSS max()/calc(); Less 3 otherwise evaluates this expression to 0px.
-    padding-inline-start: ~"max(0px, calc(var(--c-internal-field-content-offset, var(--c-field-padding-horizontal)) - var(--c-field-hint-space) - var(--c-field-border-width)))";
+    padding-inline-start: ~'max(0px, calc(var(--c-internal-field-content-offset, var(--c-field-padding-horizontal)) - var(--c-field-hint-space) - var(--c-field-border-width)))';
   }
   &__legend {
     display: block;
@@ -180,24 +171,30 @@
     opacity: 1;
     border-color: var(--c-field-variant-outline-border-color-hover);
   }
-  &--variant-outline&--focus &__border-state,
-  &--variant-outline:focus-within &__border-state {
+  &&--variant-outline&--focus > &__border-state,
+  &&--variant-outline:focus-within > &__border-state {
     opacity: 1;
-    border-color: var(
-      --c-field-custom-focus,
-      var(--c-field-variant-outline-border-color-focus)
-    );
+    border-color: var(--c-field-custom-focus, var(--c-field-variant-outline-border-color-focus));
   }
 
   &--variant-filled {
     background: var(--c-field-variant-filled-background);
+    .c-field-decorator__border-state {
+      border-bottom: var(--c-field-variant-filled-line-size) solid var(--c-field-variant-filled-line-color);
+    }
   }
   &--variant-filled:where(:hover):not(&--disabled) {
     background: var(--c-field-variant-filled-background-hover);
   }
-  &--variant-filled&--focus,
-  &--variant-filled:focus-within {
+  &&--variant-filled&--focus,
+  &&--variant-filled:focus-within {
     background: var(--c-field-variant-filled-background-focus);
+  }
+  &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
+  &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
+    opacity: 1;
+    border-bottom-color: var(--c-field-custom-focus, var(--c-field-variant-standard-line-color-focus));
+    border-bottom-width: var(--c-field-variant-standard-line-size-focus);
   }
 
   &--variant-standard {
@@ -212,23 +209,21 @@
     }
     .c-field-decorator__border-state {
       border-bottom-width: var(--c-field-variant-standard-line-size-focus);
-      border-bottom-color: var(
-        --c-field-custom-focus,
-        var(--c-field-variant-standard-line-color-focus)
-      );
+      border-bottom-color: var(--c-field-custom-focus, var(--c-field-variant-standard-line-color-focus));
       transform: scaleX(0);
       transition: transform var(--c-field-hint-duration);
       opacity: 1;
     }
   }
-  &--variant-standard&--focus &__border-state,
-  &--variant-standard:focus-within &__border-state {
+  &&--variant-standard&--focus > &__border-state,
+  &&--variant-standard:focus-within > &__border-state {
     transform: scaleX(1);
   }
 
-  &--focus &__placeholder {
+  &&--focus &__placeholder {
     color: var(--c-field-custom-focus, var(--c-field-focus-color));
   }
+
   &&--error {
     .c-field-decorator__placeholder {
       color: var(--c-field-error-color);
@@ -252,6 +247,10 @@
   }
   &--variant-filled&--error {
     background: var(--c-field-variant-filled-background-error);
+  }
+  &&--variant-filled&--error .c-field-decorator__border-state {
+    border-color: transparent;
+    border-bottom-color: var(--c-field-error-color);
   }
   &&--disabled {
     color: var(--c-field-control-text-color-disabled);
@@ -314,8 +313,7 @@
     width: 40%;
     height: 100%;
     background: currentColor;
-    animation: c-field-loading-line var(--c-field-loading-duration) linear
-      infinite;
+    animation: c-field-loading-line var(--c-field-loading-duration) linear infinite;
   }
 }
 @keyframes c-field-loading-line {
@@ -332,4 +330,10 @@
     width: 100%;
     opacity: 0.5;
   }
+}
+
+// 焦点视觉由 __border-state 遮罩层表达（outline / filled / standard 三种变体各自实现），
+// 内层输入控件不再叠加全局 outline 环，否则会在输入框内部多画一圈。
+.c-field-decorator :is(input, textarea, select, [contenteditable='true']):focus-visible {
+  outline: none;
 }

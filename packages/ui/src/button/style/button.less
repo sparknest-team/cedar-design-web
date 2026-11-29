@@ -54,21 +54,21 @@
 
   .size(@size, @font, @stack-min-height) {
     &--size-@{size} {
-      height: var(~"--c-button-@{size}-height");
-      padding: var(~"--c-button-@{size}-padding");
-      font-size: var(~"--c-@{font}");
+      height: var(~'--c-button-@{size}-height');
+      padding: var(~'--c-button-@{size}-padding');
+      font-size: var(~'--c-@{font}');
     }
     // Minimum padding stays intact when icons or labels need more height.
     &--size-@{size}&--stacked:not(&--round):not(&--icon-only) {
       height: auto;
       padding-block: var(--c-sys-space-4);
-      min-height: ~"max(@{stack-min-height}, calc(2em + var(--c-button-stacked-gap) + 2 * var(--c-sys-space-4)))";
-      min-width: ~"max(@{stack-min-height}, calc(2em + var(--c-button-stacked-gap) + 2 * var(--c-sys-space-4)))";
+      min-height: ~'max(@{stack-min-height}, calc(2em + var(--c-button-stacked-gap) + 2 * var(--c-sys-space-4)))';
+      min-width: ~'max(@{stack-min-height}, calc(2em + var(--c-button-stacked-gap) + 2 * var(--c-sys-space-4)))';
     }
     &--size-@{size}&--round,
     &--size-@{size}&--icon-only {
-      width: var(~"--c-button-@{size}-height");
-      min-width: var(~"--c-button-@{size}-height");
+      width: var(~'--c-button-@{size}-height');
+      min-width: var(~'--c-button-@{size}-height');
       padding: 0;
     }
   }
@@ -94,25 +94,21 @@
   .palette(@status, @solid-text, @solid-layer) {
     &--status-@{status} {
       &.c-button--variant-default {
-        color: var(~"--c-button-@{solid-text}");
-        background-color: var(~"--c-button-@{status}-color");
-        --c-internal-button-state-layer-color: var(
-          ~"--c-button-@{solid-layer}"
-        );
+        color: var(~'--c-button-@{solid-text}');
+        background-color: var(~'--c-button-@{status}-color');
+        --c-internal-button-state-layer-color: var(~'--c-button-@{solid-layer}');
       }
       &.c-button--variant-text,
       &.c-button--variant-outline,
       &.c-button--variant-tonal {
-        color: var(~"--c-button-@{status}-foreground-color");
+        color: var(~'--c-button-@{status}-foreground-color');
       }
       &.c-button--variant-tonal {
-        background-color: var(~"--c-button-@{status}-tonal-color");
+        background-color: var(~'--c-button-@{status}-tonal-color');
       }
       &.c-button--variant-text,
       &.c-button--variant-outline {
-        --c-internal-button-state-layer-color: var(
-          ~"--c-button-@{status}-tonal-color"
-        );
+        --c-internal-button-state-layer-color: var(~'--c-button-@{status}-tonal-color');
       }
     }
   }
@@ -127,18 +123,12 @@
 
   --c-internal-button-state-layer-color: var(--c-button-state-layer-color);
   --c-internal-button-state-opacity-hover: var(--c-button-state-opacity-hover);
-  --c-internal-button-state-opacity-active: var(
-    --c-button-state-opacity-active
-  );
+  --c-internal-button-state-opacity-active: var(--c-button-state-opacity-active);
   isolation: isolate;
   &--variant-text,
   &--variant-outline {
-    --c-internal-button-state-opacity-hover: var(
-      --c-button-plain-state-opacity-hover
-    );
-    --c-internal-button-state-opacity-active: var(
-      --c-button-plain-state-opacity-active
-    );
+    --c-internal-button-state-opacity-hover: var(--c-button-plain-state-opacity-hover);
+    --c-internal-button-state-opacity-active: var(--c-button-plain-state-opacity-active);
   }
   > .c-hover-overlay {
     z-index: -1;
@@ -151,9 +141,13 @@
   &:not(&--disabled):not(&--loading):active > .c-hover-overlay {
     opacity: var(--c-internal-button-state-opacity-active);
   }
-  &--focus:not(&--disabled):not(&--loading):focus-visible {
-    outline: var(--c-sys-space-1) solid var(--c-button-focus-color);
-    outline-offset: var(--c-sys-space-1);
+  &:not(&--disabled):not(&--loading):focus-visible {
+    outline: var(--c-button-focus-ring-width) solid var(--c-button-focus-ring-color);
+    outline-offset: var(--c-button-focus-ring-offset);
+    > .c-hover-overlay {
+      background-color: currentColor;
+      opacity: var(--c-hover-overlay-focusing-opacity);
+    }
   }
   &&--disabled {
     color: var(--c-button-disabled-text-color);
@@ -166,7 +160,7 @@
     }
     .disabled-tonal(@status) {
       &.c-button--status-@{status}.c-button--variant-tonal {
-        background-color: var(~"--c-button-@{status}-tonal-color");
+        background-color: var(~'--c-button-@{status}-tonal-color');
       }
     }
     .disabled-tonal(default);
@@ -179,10 +173,10 @@
     .disabled-tonal(tertiary);
     .semantic-disabled(@status) {
       &.c-button--status-@{status} {
-        color: var(~"--c-button-@{status}-disabled-color");
+        color: var(~'--c-button-@{status}-disabled-color');
         &.c-button--variant-default {
           color: var(--c-button-disabled-solid-text-color);
-          background-color: var(~"--c-button-@{status}-disabled-color");
+          background-color: var(~'--c-button-@{status}-disabled-color');
         }
       }
     }
@@ -224,8 +218,7 @@
     width: 40%;
     height: 100%;
     background: currentColor;
-    animation: c-button-loading-line var(--c-button-loading-duration) linear
-      infinite;
+    animation: c-button-loading-line var(--c-button-loading-duration) linear infinite;
   }
 }
 @keyframes c-button-loading-line {
