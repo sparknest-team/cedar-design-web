@@ -1,4 +1,4 @@
-@import "./token.less";
+@import './token.less';
 
 .c-field-presentation {
   &__popover {
@@ -20,6 +20,17 @@
     padding: var(--c-field-presentation-padding);
     text-align: var(--c-form-content-align, start);
   }
+  .reference-size(@size) {
+    &__reference--size-@{size} {
+      min-height: var(~'--c-field-size-@{size}-height');
+      font-size: var(~'--c-field-size-@{size}-font-size');
+    }
+  }
+  .reference-size(xs);
+  .reference-size(sm);
+  .reference-size(md);
+  .reference-size(lg);
+  .reference-size(xl);
   &__reference:disabled {
     cursor: default;
   }
@@ -74,10 +85,7 @@
   min-width: 0;
 }
 .c-field-presentation__reference-group .c-field-presentation__reference {
-  padding-inline-end: calc(
-    var(--c-field-presentation-edit-size) + 2 *
-      var(--c-field-presentation-padding)
-  );
+  padding-inline-end: calc(var(--c-field-presentation-edit-size) + 2 * var(--c-field-presentation-padding));
 }
 .c-field-presentation__edit {
   position: absolute;
@@ -96,8 +104,7 @@
   font: inherit;
   cursor: pointer;
 }
-.c-field-presentation__edit:hover,
-.c-field-presentation__edit:focus-visible {
+.c-field-presentation__edit:hover {
   background: var(--c-field-presentation-edit-hover-background);
   color: var(--c-sys-color-content-primary);
 }
@@ -107,8 +114,7 @@
     pointer-events: none;
   }
   .c-field-presentation__reference-group:hover .c-field-presentation__edit,
-  .c-field-presentation__reference-group:focus-within
-    .c-field-presentation__edit {
+  .c-field-presentation__reference-group:focus-within .c-field-presentation__edit {
     opacity: 1;
     pointer-events: auto;
   }
@@ -170,7 +176,7 @@
   padding: 0;
 }
 
-.c-field-presentation__toolbar > [role="heading"] {
+.c-field-presentation__toolbar > [role='heading'] {
   font-size: var(--c-field-presentation-title-font-size);
   font-weight: var(--c-field-presentation-title-font-weight);
 }
@@ -205,10 +211,7 @@
   .c-field-presentation__body {
     min-width: 0;
     overflow: auto;
-    max-height: calc(
-      var(--c-field-presentation-editor-max-height) - 2 *
-        var(--c-field-presentation-editor-padding)
-    );
+    max-height: calc(var(--c-field-presentation-editor-max-height) - 2 * var(--c-field-presentation-editor-padding));
   }
   .c-field-presentation__footer {
     grid-column: 2;
@@ -241,7 +244,7 @@
   order: -1;
 }
 .c-field-presentation__confirm-icon::before {
-  content: "✓";
+  content: '✓';
 }
 
 .c-field-presentation__reference--icon {

@@ -1,4 +1,4 @@
-@import "./token.less";
+@import './token.less';
 
 // 壳层由 FieldDecorator（.c-field-decorator）提供；此处只写 InputTag 内容态
 .input-tag-style(@cls) {
@@ -13,8 +13,7 @@
   }
 
   .@{cls}-zoom-enter-active {
-    transition: all var(~"--c-transition-duration-3")
-      var(~"--c-transition-timing-function-standard");
+    transition: all var(~'--c-transition-duration-3') var(~'--c-transition-timing-function-standard');
   }
 
   .@{cls}-zoom-leave-from {
@@ -29,26 +28,24 @@
 
   .@{cls}-zoom-leave-active {
     position: absolute;
-    transition: all var(~"--c-transition-duration-3")
-      var(~"--c-transition-timing-function-overshoot");
+    transition: all var(~'--c-transition-duration-3') var(~'--c-transition-timing-function-overshoot');
   }
 
   .@{cls}-zoom-move {
-    transition: all var(~"--c-transition-duration-3")
-      var(~"--c-transition-timing-function-overshoot");
+    transition: all var(~'--c-transition-duration-3') var(~'--c-transition-timing-function-overshoot');
   }
 
   &.@{cls}--has-tag {
-    padding-inline-end: var(~"--c-input-tag-padding-x");
-    padding-inline-start: var(~"--c-input-tag-padding-x");
+    padding-inline-end: var(~'--c-input-tag-padding-x');
+    padding-inline-start: var(~'--c-input-tag-padding-x');
   }
 
   &.@{cls}--has-prefix {
-    padding-inline-start: var(~"--c-field-padding-horizontal");
+    padding-inline-start: var(~'--c-field-padding-horizontal');
   }
 
   &.@{cls}--has-suffix {
-    padding-inline-end: var(~"--c-field-padding-horizontal");
+    padding-inline-end: var(~'--c-field-padding-horizontal');
   }
 
   .@{cls}__inner {
@@ -65,16 +62,16 @@
     .@{cls}__tag {
       display: inline-flex;
       align-items: center;
-      margin-inline-end: var(~"--c-input-tag-tag-margin-right");
-      font-size: var(~"--c-input-tag-tag-font-size");
+      margin-inline-end: var(~'--c-input-tag-tag-margin-right');
+      font-size: var(~'--c-input-tag-tag-font-size');
       white-space: pre-wrap;
       word-break: break-word;
 
       // 仅未通过 tagProps 指定颜色/状态/变体时，使用输入框内 Tag 的默认皮肤
       &.c-tag--status-default.c-tag--variant-default:not(.c-tag--custom-color) {
-        color: var(~"--c-input-tag-color-text-default");
-        background-color: var(~"--c-input-tag-tag-color-bg");
-        border-color: var(~"--c-input-tag-tag-color-border");
+        color: var(~'--c-input-tag-color-text-default');
+        background-color: var(~'--c-input-tag-tag-color-bg');
+        border-color: var(~'--c-input-tag-tag-color-border');
       }
 
       &.c-tag--nowrap {
@@ -102,20 +99,11 @@
     pointer-events: none;
   }
 
-  &.c-field-decorator--focus:not(.c-field-decorator--disabled) {
-    .@{cls}__tag.c-tag--status-default.c-tag--variant-default:not(
-        .c-tag--custom-color
-      ) {
-      background-color: var(~"--c-input-tag-tag-color-bg-focus");
-      border-color: var(~"--c-input-tag-tag-color-border-focus");
-    }
-  }
-
   &.c-field-decorator--disabled {
     .@{cls}__tag.c-tag--status-default.c-tag--variant-default:not(.c-tag--custom-color) {
-      color: var(~"--c-input-tag-color-text-disabled");
-      background-color: var(~"--c-input-tag-tag-color-bg-disabled");
-      border-color: var(~"--c-input-tag-tag-color-border-disabled");
+      color: var(~'--c-input-tag-color-text-disabled');
+      background-color: var(~'--c-input-tag-tag-color-bg-disabled');
+      border-color: var(~'--c-input-tag-tag-color-border-disabled');
     }
   }
 
@@ -126,14 +114,14 @@
 
   .size(@size) {
     &.c-field-decorator--size-@{size} {
-      @font-size: var(~"--c-input-tag-size-@{size}-font-size");
-      @tag-height: var(~"--c-input-tag-size-@{size}-tag-height");
-      @margin-vertical: var(~"--c-input-tag-tag-margin-y");
+      @font-size: var(~'--c-input-tag-size-@{size}-font-size');
+      @tag-height: var(~'--c-input-tag-size-@{size}-tag-height');
+      @margin-vertical: var(~'--c-input-tag-tag-margin-y');
 
       font-size: @font-size;
 
-      padding-top: var(~"--c-input-tag-size-@{size}-padding-y");
-      padding-bottom: var(~"--c-input-tag-size-@{size}-padding-y");
+      padding-top: var(~'--c-input-tag-size-@{size}-padding-y');
+      padding-bottom: var(~'--c-input-tag-size-@{size}-padding-y');
 
       .@{cls}__inner {
         max-height: calc((@tag-height + @margin-vertical) * 3);

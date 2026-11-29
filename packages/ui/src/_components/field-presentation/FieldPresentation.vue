@@ -10,6 +10,7 @@
         v-bind="$attrs"
         :id="open && !retainReferenceIdWhenOpen ? undefined : ($attrs.id as string | undefined)"
         ref="reference"
+        :class="n(`reference--size-${size ?? 'md'}`)"
         :edit-mode="editMode"
         :label="label || placeholder"
         :text="text"
@@ -25,7 +26,8 @@
       />
     </span>
     <Teleport v-if="open && position" :to="target" :disabled="popupContainer === false">
-      <div v-bind="themeScope"
+      <div
+        v-bind="themeScope"
         ref="overlay"
         :dir="readingDirection"
         :class="n('overlay')"
@@ -61,9 +63,9 @@
   </template>
 </template>
 <script setup lang="ts">
-import { useThemeScope } from '../../theme-provider/context'
-import { mergeProps,
+import {
   computed,
+  mergeProps,
   nextTick,
   onActivated,
   onBeforeUnmount,
@@ -73,12 +75,14 @@ import { mergeProps,
   watch,
   type CSSProperties,
 } from 'vue'
+import type { ComponentSize } from '../../_utils/constant'
 import { useDirection } from '../../_utils/direction'
 import { createNamespace } from '../../_utils/global-config'
 import { usePopupContainer, type PopupContainer } from '../../_utils/popup-container'
-import { useVisualSurface } from '../../_utils/visual-surface'
 import { usePopupLayer } from '../../_utils/popup-layer'
+import { useVisualSurface } from '../../_utils/visual-surface'
 import { useZIndex } from '../../context/zIndex'
+import { useThemeScope } from '../../theme-provider/context'
 import { provideTriggerInteractionScope } from '../../trigger/interaction'
 import PendingFeedback from '../pending-feedback/PendingFeedback.vue'
 import type { FieldEditMode } from './context'
@@ -86,7 +90,6 @@ import { claimEditing, editingOwner, withEditingTurn } from './editing-owner'
 import EditorPanel from './EditorPanel.vue'
 import FieldReference from './FieldReference.vue'
 import { useFieldTexts } from './texts'
-
 
 const themeScope = useThemeScope()
 
@@ -98,6 +101,7 @@ const props = defineProps<{
   clearable?: boolean
   commit?: (event?: Event) => unknown | Promise<unknown>
   retainReferenceIdWhenOpen?: boolean
+  size?: ComponentSize
   openTriggerTarget?: 'field' | 'icon'
   editMode: FieldEditMode
   empty?: boolean
@@ -129,8 +133,9 @@ const emit = defineEmits<{
 const { n } = createNamespace('field-presentation')
 const texts = useFieldTexts()
 const dialogLabel = computed(() =>
-  [props.label, props.placeholder, props.intent === 'input' ? texts.input.value : texts.select.value, 'Edit']
-    .find((value) => typeof value === 'string' && value.trim()),
+  [props.label, props.placeholder, props.intent === 'input' ? texts.input.value : texts.select.value, 'Edit'].find(
+    (value) => typeof value === 'string' && value.trim(),
+  ),
 )
 const target = usePopupContainer(() => props.popupContainer)
 const reference = ref<InstanceType<typeof FieldReference>>()
@@ -145,7 +150,11 @@ let disposed = false
 const active = ref(true)
 const layerActive = () => Boolean(props.open && active.value && !props.readPretty && props.editMode !== 'direct')
 const { zIndex } = useZIndex(layerActive, 1)
-useVisualSurface(() => overlay.value, () => zIndex.value, 'positioned')
+useVisualSurface(
+  () => overlay.value,
+  () => zIndex.value,
+  'positioned',
+)
 usePopupLayer(layerActive, zIndex, () => anchor.value?.ownerDocument)
 const view = () => anchor.value?.ownerDocument.defaultView
 let restoreFocus = true

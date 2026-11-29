@@ -1,17 +1,15 @@
-import { emptyValuesProp, emptyTextProp } from "../_utils/empty-value";
-import type { PropType } from "vue";
-import {
-  fieldEditModeProp,
-  readPrettyProp,
-} from "../_components/field-presentation/context";
-import type { ComponentSize } from "../_utils/constant";
-import { formLayoutProps } from "./layout-props";
-import type { FormLayout } from "./layout-props";
-import type { FieldRule } from "./types";
+import type { PropType } from 'vue'
+import { fieldEditModeProp, readPrettyProp } from '../_components/field-presentation/context'
+import type { ComponentSize } from '../_utils/constant'
+import { emptyTextProp, emptyValuesProp } from '../_utils/empty-value'
+import { formLayoutProps } from './layout-props'
+import type { FormLayout } from './layout-props'
+import type { FieldRule } from './types'
 
-export type { FormLayout, FormLabelAlign } from "./layout-props";
+export type { FormLayout, FormLabelAlign } from './layout-props'
 
 export const formProps = {
+  itemDivider: Boolean,
   /** 表单内字段的统一编辑模式；未设置时保留各字段默认值。 */
   editMode: fieldEditModeProp,
   readPretty: readPrettyProp,
@@ -35,7 +33,7 @@ export const formProps = {
    */
   layout: {
     type: String as PropType<FormLayout>,
-    default: "horizontal",
+    default: 'horizontal',
   },
   /**
    * @zh 表单控件的尺寸
@@ -81,8 +79,8 @@ export const formProps = {
    * @en Scroll to the first (start) or last (end) invalid field; omitted disables scrolling
    */
   scrollToError: {
-    type: String as PropType<"start" | "end">,
+    type: String as PropType<'start' | 'end'>,
   },
   /** 错误滚动的顶部偏移，数字按 px；支持 px/rem/vw/vh */
   scrollToErrorOffsetY: { type: [Number, String], default: 0 },
-};
+}

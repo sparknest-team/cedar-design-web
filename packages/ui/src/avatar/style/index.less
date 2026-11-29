@@ -106,11 +106,6 @@
     transition: opacity var(~'--c-avatar-motion-duration') var(~'--c-bezier');
   }
 
-  &[role='button']:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-
   &--with-trigger {
     cursor: pointer;
   }
@@ -126,7 +121,6 @@
     background-color: var(~'--c-avatar-trigger-button-bg-hover');
   }
 }
-
 
 .c-avatar-group {
   display: inline-flex;
@@ -165,5 +159,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-avatar--hoverable, .c-avatar__trigger-icon-button, .c-avatar__trigger-icon-overlay { transition: none; }
+  .c-avatar--hoverable,
+  .c-avatar__trigger-icon-button,
+  .c-avatar__trigger-icon-overlay {
+    transition: none;
+  }
 }

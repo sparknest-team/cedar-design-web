@@ -7,7 +7,9 @@
   box-sizing: border-box;
   font-size: var(--c-radio-label-font-size);
   cursor: pointer;
-  &--disabled { cursor: not-allowed; }
+  &--disabled {
+    cursor: not-allowed;
+  }
   &__input {
     position: absolute;
     width: 1px;
@@ -50,19 +52,29 @@
   &__control {
     color: var(--c-internal-radio-instance-unchecked, var(--c-radio-control-color));
   }
+  /* 键盘焦点：原生 input 视觉隐藏，焦点环挂到可见的 control 层 */
+  &__input:focus-visible ~ &__control {
+    outline: 2px solid var(--c-sys-color-action-primary);
+    outline-offset: 2px;
+  }
   &--checked &__control {
     color: var(--c-internal-radio-instance-checked, var(--c-radio-control-color-checked));
   }
-  &--checked &__icon::after { transform: scale(1); }
-  &--error:not(.c-radio--disabled) &__control { color: var(--c-radio-control-color-error); }
-  &--disabled &__control { color: var(--c-radio-control-color-disabled); }
+  &--checked &__icon::after {
+    transform: scale(1);
+  }
+  &--error:not(.c-radio--disabled) &__control {
+    color: var(--c-radio-control-color-error);
+  }
+  &--disabled &__control {
+    color: var(--c-radio-control-color-disabled);
+  }
   &__label {
     margin-inline-start: var(--c-radio-label-gap);
     color: var(--c-radio-label-text-color);
   }
-  &--disabled &__label { color: var(--c-radio-label-text-color-disabled); }
-  &__input:focus-visible ~ &__control &__icon {
-    box-shadow: inset 0 0 0 var(--c-internal-radio-focus-width) var(--c-sys-color-content-primary);
+  &--disabled &__label {
+    color: var(--c-radio-label-text-color-disabled);
   }
 }
 @media (hover: hover) {
@@ -75,10 +87,17 @@
   box-sizing: border-box;
   flex-wrap: wrap;
   gap: var(--c-radio-group-gap);
-  &--vertical { flex-direction: column; align-items: flex-start; }
-  &--horizontal { flex-direction: row; }
+  &--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  &--horizontal {
+    flex-direction: row;
+  }
 }
 @import './radio-button.less';
 @media (prefers-reduced-motion: reduce) {
-  .c-radio__icon::after { transition: none; }
+  .c-radio__icon::after {
+    transition: none;
+  }
 }

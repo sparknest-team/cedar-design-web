@@ -1,4 +1,3 @@
-
 .c-breadcrumb {
   display: inline-flex;
   align-items: center;
@@ -70,14 +69,9 @@
           text-decoration: none;
         }
       }
-
-      &:focus-visible {
-        outline: auto;
-        text-decoration: underline;
-      }
     }
 
-    &__content[aria-current="page"] {
+    &__content[aria-current='page'] {
       color: var(~'--c-breadcrumb-text-color-active');
       font-weight: var(~'--c-breadcrumb-font-weight-active');
     }
@@ -106,7 +100,6 @@
       font: inherit;
       background: transparent;
       cursor: pointer;
-      &:focus-visible { outline: auto; }
       @media (pointer: coarse) {
         min-width: var(~'--c-breadcrumb-touch-target-size');
         min-height: var(~'--c-breadcrumb-touch-target-size');

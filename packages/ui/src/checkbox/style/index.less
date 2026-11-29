@@ -32,6 +32,11 @@
   &__visual {
     display: contents;
   }
+  /* 键盘焦点：原生 input 与 visual 层都不可见渲染，焦点环挂到 control 盒子上 */
+  &__control:has(> &__input:focus-visible) {
+    outline: 2px solid var(--c-sys-color-action-primary);
+    outline-offset: 2px;
+  }
   &__control:has(> &__visual > &__icon) > &__input {
     inset: 0;
     z-index: 1;
@@ -39,12 +44,6 @@
     height: 100%;
     clip-path: none;
     cursor: inherit;
-  }
-  &__control:has(> &__input:focus-visible) {
-    background-color: var(--c-internal-checkbox-hover-background);
-  }
-  &__input:focus-visible + &__visual &__icon {
-    box-shadow: inset 0 0 0 var(--c-internal-checkbox-focus-width) var(--c-sys-color-content-primary);
   }
   &__icon {
     pointer-events: none;
@@ -59,7 +58,9 @@
     border: var(--c-internal-checkbox-border-width) solid currentColor;
     border-radius: var(--c-internal-checkbox-border-radius);
     background-color: var(--c-internal-checkbox-background);
-    transition: background-color var(--c-checkbox-animation-duration), border-color var(--c-checkbox-animation-duration);
+    transition:
+      background-color var(--c-checkbox-animation-duration),
+      border-color var(--c-checkbox-animation-duration);
   }
   &__check {
     display: block;
@@ -77,10 +78,12 @@
     margin-inline-start: var(--c-checkbox-label-gap);
     color: var(--c-checkbox-label-text-color);
   }
-  &--checked, &--indeterminate {
+  &--checked,
+  &--indeterminate {
     color: var(--c-internal-checkbox-instance-checked-color, var(--c-checkbox-control-color-checked));
   }
-  &--checked &__icon, &--indeterminate &__icon {
+  &--checked &__icon,
+  &--indeterminate &__icon {
     background-color: currentColor;
   }
   &--error {
@@ -93,7 +96,8 @@
   &--disabled &__icon {
     background-color: var(--c-internal-checkbox-background-disabled);
   }
-  &--disabled&--checked &__icon, &--disabled&--indeterminate &__icon {
+  &--disabled&--checked &__icon,
+  &--disabled&--indeterminate &__icon {
     background-color: currentColor;
   }
   &--disabled &__label {
@@ -107,12 +111,20 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c-checkbox__control, .c-checkbox__icon { transition: none; }
+  .c-checkbox__control,
+  .c-checkbox__icon {
+    transition: none;
+  }
 }
 .c-checkbox-group {
   display: flex;
   flex-wrap: wrap;
   gap: var(--c-checkbox-group-gap);
-  &--horizontal { flex-direction: row; }
-  &--vertical { flex-direction: column; align-items: flex-start; }
+  &--horizontal {
+    flex-direction: row;
+  }
+  &--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

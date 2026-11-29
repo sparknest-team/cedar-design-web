@@ -1,7 +1,9 @@
 .c-radio-group--button {
   display: inline-flex;
   flex-wrap: wrap;
-  &.c-radio-group--vertical { flex-direction: column; }
+  &.c-radio-group--vertical {
+    flex-direction: column;
+  }
   gap: var(--c-internal-radio-segment-gap);
   padding: var(--c-internal-radio-segment-gap);
   background: var(--c-internal-radio-segment-group-bg);
@@ -53,10 +55,4 @@ each(xs sm md lg xl, {
     color: var(--c-radio-label-text-color-disabled);
     cursor: not-allowed;
   }
-}
-
-.c-radio--button:has(> .c-radio__input:focus-visible) .c-radio__button-label {
-  text-decoration: underline;
-  text-decoration-thickness: var(--c-internal-radio-focus-width);
-  text-underline-offset: 3px;
 }

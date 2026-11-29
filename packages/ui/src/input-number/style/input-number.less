@@ -9,9 +9,7 @@
 
   .size(@size) {
     &--size-@{size} {
-      --c-internal-input-number-step-width: var(
-        ~"--c-input-number-size-@{size}-step-button-width"
-      );
+      --c-internal-input-number-step-width: var(~'--c-input-number-size-@{size}-step-button-width');
     }
   }
   .size(xs);
@@ -28,9 +26,7 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    min-height: calc(
-      var(--c-internal-field-height) - var(--c-field-border-width) * 2
-    );
+    min-height: calc(var(--c-internal-field-height) - var(--c-field-border-width) * 2);
     margin: 0;
     padding: 0;
     border: 0;
@@ -57,8 +53,7 @@
     padding: 0 var(--c-field-padding-horizontal);
     color: var(--c-input-number-addon-color);
     background: var(--c-input-number-addon-background);
-    border: var(--c-input-number-border-width) solid
-      var(--c-input-number-addon-border-color);
+    border: var(--c-input-number-border-width) solid var(--c-input-number-addon-border-color);
   }
   &__prepend {
     border-inline-end: 0;
@@ -107,11 +102,6 @@
       background: var(--c-input-number-step-button-background);
       cursor: not-allowed;
     }
-    &:focus-visible {
-      outline: var(--c-input-number-border-width) solid
-        var(--c-field-focus-color);
-      outline-offset: calc(-1 * var(--c-input-number-border-width));
-    }
   }
   &__step {
     height: var(--c-internal-field-height);
@@ -121,8 +111,7 @@
     flex: none;
     width: var(--c-internal-input-number-step-width);
     margin-inline-end: calc(-1 * var(--c-field-padding-horizontal));
-    border-inline-start: var(--c-input-number-border-width) solid
-      var(--c-input-number-step-button-border-color);
+    border-inline-start: var(--c-input-number-border-width) solid var(--c-input-number-step-button-border-color);
     border-start-end-radius: var(--c-input-number-border-radius);
     border-end-end-radius: var(--c-input-number-border-radius);
     overflow: hidden;
@@ -130,8 +119,7 @@
       width: 100%;
     }
     .c-input-number__step-button + .c-input-number__step-button {
-      border-top: var(--c-input-number-border-width) solid
-        var(--c-input-number-step-button-border-color);
+      border-top: var(--c-input-number-border-width) solid var(--c-input-number-step-button-border-color);
     }
   }
   &--mode-button {
@@ -140,16 +128,14 @@
       border-start-start-radius: var(--c-input-number-border-radius);
       border-end-start-radius: var(--c-input-number-border-radius);
       margin-inline-start: calc(-1 * var(--c-field-padding-horizontal));
-      border-inline-end: var(--c-input-number-border-width) solid
-        var(--c-input-number-step-button-border-color);
+      border-inline-end: var(--c-input-number-border-width) solid var(--c-input-number-step-button-border-color);
     }
     .c-field-decorator__suffix > .c-input-number__step-button {
       align-self: stretch;
       border-start-end-radius: var(--c-input-number-border-radius);
       border-end-end-radius: var(--c-input-number-border-radius);
       margin-inline-end: calc(-1 * var(--c-field-padding-horizontal));
-      border-inline-start: var(--c-input-number-border-width) solid
-        var(--c-input-number-step-button-border-color);
+      border-inline-start: var(--c-input-number-border-width) solid var(--c-input-number-step-button-border-color);
     }
   }
   // Standard fields have no horizontal padding to cancel out.

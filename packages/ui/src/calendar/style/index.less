@@ -47,10 +47,6 @@
       &:not(:first-child) {
         margin: 0 var(~'--c-calendar-header-icon-margin');
       }
-
-      &:focus-visible {
-        box-shadow: var(~'--c-calendar-header-icon-box-shadow');
-      }
     }
 
     &-icon:not(&-icon-hidden) {
@@ -123,11 +119,6 @@
     height: 100%;
     padding: var(~'--c-calendar-date-padding');
     cursor: pointer;
-
-    &:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: -2px;
-    }
 
     &-circle {
       display: flex;
@@ -216,8 +207,7 @@
   }
 
   &-month-with-days &-month-title {
-    padding: var(~'--c-calendar-month-title-padding-vertical')
-      var(~'--c-calendar-month-title-padding-horizontal');
+    padding: var(~'--c-calendar-month-title-padding-vertical') var(~'--c-calendar-month-title-padding-horizontal');
     color: var(~'--c-calendar-text-title-color');
     font-weight: var(~'--c-calendar-month-title-font-weight');
     font-size: var(~'--c-calendar-month-title-font-size');
@@ -269,8 +259,7 @@
   }
 
   &-panel &-header {
-    padding: var(~'--c-calendar-panel-header-padding-vertical')
-      var(~'--c-calendar-panel-header-padding-horizontal');
+    padding: var(~'--c-calendar-panel-header-padding-vertical') var(~'--c-calendar-panel-header-padding-horizontal');
     border-bottom: 1px solid var(~'--c-calendar-border-color');
 
     &-value {
@@ -290,8 +279,7 @@
   }
 
   &-panel &-body {
-    padding: var(~'--c-calendar-panel-body-padding-vertical')
-      var(~'--c-calendar-panel-body-padding-horizontal');
+    padding: var(~'--c-calendar-panel-body-padding-vertical') var(~'--c-calendar-panel-body-padding-horizontal');
   }
 
   &-panel &-month-cell-body {
@@ -397,11 +385,13 @@
   }
 
   &-cell-range-start &-date {
-    border-radius: var(~'--c-calendar-panel-cell-boundary-border-radius') 0 0 var(~'--c-calendar-panel-cell-boundary-border-radius');
+    border-radius: var(~'--c-calendar-panel-cell-boundary-border-radius') 0 0
+      var(~'--c-calendar-panel-cell-boundary-border-radius');
   }
 
   &-cell-range-end &-date {
-    border-radius: 0 var(~'--c-calendar-panel-cell-boundary-border-radius') var(~'--c-calendar-panel-cell-boundary-border-radius') 0;
+    border-radius: 0 var(~'--c-calendar-panel-cell-boundary-border-radius')
+      var(~'--c-calendar-panel-cell-boundary-border-radius') 0;
   }
 
   &-cell-in-range-near-hover &-date {
@@ -420,11 +410,13 @@
   }
 
   &-cell-hover-range-start &-date {
-    border-radius: var(~'--c-calendar-panel-cell-boundary-border-radius') 0 0 var(~'--c-calendar-panel-cell-boundary-border-radius');
+    border-radius: var(~'--c-calendar-panel-cell-boundary-border-radius') 0 0
+      var(~'--c-calendar-panel-cell-boundary-border-radius');
   }
 
   &-cell-hover-range-end &-date {
-    border-radius: 0 var(~'--c-calendar-panel-cell-boundary-border-radius') var(~'--c-calendar-panel-cell-boundary-border-radius') 0;
+    border-radius: 0 var(~'--c-calendar-panel-cell-boundary-border-radius')
+      var(~'--c-calendar-panel-cell-boundary-border-radius') 0;
   }
 
   &-cell-hover-range-start &-date-value,
@@ -465,7 +457,9 @@
       cursor: pointer;
     }
 
-    button:disabled { cursor: not-allowed; }
+    button:disabled {
+      cursor: not-allowed;
+    }
   }
 
   &-rtl {

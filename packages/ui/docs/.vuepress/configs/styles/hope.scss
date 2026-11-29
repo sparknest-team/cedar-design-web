@@ -160,9 +160,11 @@ body {
   padding-inline-start: 0;
 }
 
+:root,
+.theme-container,
 .cedar-docs-tools .docs-select__options,
 .theme-container .vp-sidebar {
-  --docs-scroll-thumb: color-mix(in srgb, var(--c-color-text-3) 45%, transparent);
+  --docs-scroll-thumb: var(--c-sys-color-border-default);
   scrollbar-color: var(--docs-scroll-thumb) transparent;
   scrollbar-width: thin;
 }
@@ -174,7 +176,7 @@ body {
 
 .cedar-docs-tools .docs-select__options::-webkit-scrollbar-thumb:active,
 .vp-sidebar::-webkit-scrollbar-thumb:active {
-  background: var(--c-color-text-3);
+  background: var(--c-color-border-3);
 }
 
 .vp-hero-action.primary {

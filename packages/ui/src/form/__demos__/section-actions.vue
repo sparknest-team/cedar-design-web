@@ -74,7 +74,7 @@ function clearSection() {
 </script>
 <template>
   <div data-form-section-demo="actions">
-    <c-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
+    <c-form item-divider :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
       <c-section title="现场处置" description="引用模板填充本分区；清空后，分区外的技能等级保持不变。" show-marker>
         <template #extra>
           <c-space size="sm" wrap>
@@ -91,7 +91,7 @@ function clearSection() {
         /></c-form-item>
       </c-section>
       <c-divider />
-      <c-form-item field="skill" label="技能等级"><c-input v-model="model.skill" /></c-form-item>
+      <c-form-item edit-mode="click" field="skill" label="技能等级"><c-input v-model="model.skill" /></c-form-item>
     </c-form>
     <p v-if="feedback" role="status">{{ copy[feedback] }}</p>
   </div>

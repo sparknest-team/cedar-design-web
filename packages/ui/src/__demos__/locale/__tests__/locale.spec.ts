@@ -132,7 +132,7 @@ const demos: Record<
   section: {
     load: () => import('../../../form/__demos__/section.vue'),
     loadEnglish: () => import('../../../form/__demos__/section.en-US.vue'),
-    plugins: ['Form', 'Section', 'Select', 'Textarea', 'Radio', 'Checkbox', 'Space', 'Divider'],
+    plugins: ['Form', 'Section', 'Select', 'Textarea', 'Radio', 'Checkbox', 'Space', 'Divider', 'Button'],
     zh: '现场处置',
     en: 'Onsite handling',
   },

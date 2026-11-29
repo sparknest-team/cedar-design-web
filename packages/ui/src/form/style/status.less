@@ -12,14 +12,6 @@
       border-color: var(~'--c-form-status-@{status}-hover-border-color');
     }
   }
-
-  .c-input-wrapper:not(.c-input-disabled).c-input-focus,
-  .c-textarea-wrapper:not(.c-textarea-disabled).c-textarea-focus {
-    background-color: var(~'--c-form-status-@{status}-focus-bg');
-    border-color: var(~'--c-form-status-@{status}-focus-border-color');
-    box-shadow: 0 0 0 var(~'--c-form-status-@{status}-focus-shadow-size')
-      var(~'--c-form-status-@{status}-focus-shadow-color');
-  }
 }
 
 // datepicker
@@ -31,16 +23,6 @@
     &:hover {
       border-color: var(~'--c-form-status-@{status}-hover-border-color');
       background-color: var(~'--c-form-status-@{status}-hover-bg');
-    }
-  }
-
-  .c-picker-focused:not(.c-picker-disabled) {
-    &,
-    &:hover {
-      border-color: var(~'--c-form-status-@{status}-focus-border-color');
-      background-color: var(~'--c-form-status-@{status}-focus-bg');
-      box-shadow: 0 0 0 var(~'--c-form-status-@{status}-focus-shadow-size')
-        var(~'--c-form-status-@{status}-focus-shadow-color');
     }
   }
 }

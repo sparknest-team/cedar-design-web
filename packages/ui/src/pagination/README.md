@@ -231,7 +231,7 @@ import type { PaginationProps, PaginationInstance, PaginationPageSizeProps } fro
 | `--c-pagination-disabled-color` | `var(--c-color-text-4)` | `color` |
 | `--c-pagination-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
 | `--c-pagination-focus-offset` | `1px` | `outline-offset` |
-| `--c-pagination-focus-space` | `3px` | `padding` |
+| `--c-pagination-focus-space` | `4px` | `padding` |
 | `--c-pagination-focus-width` | `2px` | `outline` |
 | `--c-pagination-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-pagination-gap` | `var(--c-sys-space-5)` | `gap` |
