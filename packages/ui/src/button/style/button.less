@@ -142,7 +142,8 @@
     opacity: var(--c-internal-button-state-opacity-active);
   }
   &:not(&--disabled):not(&--loading):focus-visible {
-    outline: none;
+    outline: var(--c-button-focus-ring-width) solid var(--c-button-focus-ring-color);
+    outline-offset: var(--c-button-focus-ring-offset);
     > .c-hover-overlay {
       background-color: currentColor;
       opacity: var(--c-hover-overlay-focusing-opacity);

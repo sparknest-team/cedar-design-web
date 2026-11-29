@@ -179,6 +179,9 @@
 
   &--variant-filled {
     background: var(--c-field-variant-filled-background);
+    .c-field-decorator__border-state {
+      border-bottom: var(--c-field-variant-filled-line-size) solid var(--c-field-variant-filled-line-color);
+    }
   }
   &--variant-filled:where(:hover):not(&--disabled) {
     background: var(--c-field-variant-filled-background-hover);
@@ -186,6 +189,12 @@
   &&--variant-filled&--focus,
   &&--variant-filled:focus-within {
     background: var(--c-field-variant-filled-background-focus);
+  }
+  &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
+  &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
+    opacity: 1;
+    border-bottom-color: var(--c-field-custom-focus, var(--c-field-variant-standard-line-color-focus));
+    border-bottom-width: var(--c-field-variant-standard-line-size-focus);
   }
 
   &--variant-standard {
@@ -238,6 +247,10 @@
   }
   &--variant-filled&--error {
     background: var(--c-field-variant-filled-background-error);
+  }
+  &&--variant-filled&--error .c-field-decorator__border-state {
+    border-color: transparent;
+    border-bottom-color: var(--c-field-error-color);
   }
   &&--disabled {
     color: var(--c-field-control-text-color-disabled);
