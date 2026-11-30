@@ -2,12 +2,20 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { ScriptTarget } from 'typescript/ast'
+import { API, ModuleKind, ModuleResolutionKind } from 'typescript/sync'
+
+function diagnosticMessage({ text, messageChain = [] }, indent = '') {
+  return [indent + text, ...messageChain.map((message) => diagnosticMessage(message, indent + '  '))].join('\n')
+}
 
 /** Consume emitted package exports, rather than aliases to working source. */
-export async function verifyTableCoreConsumers({ snapshot, require, ts, build, output, browser }) {
+export async function verifyTableCoreConsumers({ snapshot, require, build, output, browser }) {
   const consumer = resolve(snapshot, 'consumer')
   const source = resolve(consumer, 'public-api.ts')
-  await writeFile(source, `
+  await writeFile(
+    source,
+    `
 import { ref } from 'vue'
 import Table, { type TableProps, type TableInstance } from '@cedar-design/ui-vue/table'
 import TableCore, { type TableCoreProps, type TableCoreColumn, type TableCoreInstance } from '@cedar-design/ui-vue/table/core'
@@ -38,34 +46,71 @@ const featureColumn: TableCoreColumn = { dataIndex: 'score', sortable: { sorter:
 // @ts-expect-error sort directions remain strictly typed
 sorting.setSorter('score', 'ascending')
 void [Table, TableCore, legacy, core, row, desktopCore, featureColumn]
-`)
-  const program = ts.createProgram([source], {
-    target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler, strict: true,
-    skipLibCheck: true, noEmit: true, types: [], lib: ['lib.es2020.d.ts', 'lib.dom.d.ts'],
-  })
-  const diagnostics = ts.getPreEmitDiagnostics(program)
-  assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, {
-    getCanonicalFileName: name => name, getCurrentDirectory: () => consumer, getNewLine: () => '\n',
-  }))
+`,
+  )
+  {
+    using api = new API()
+    using program = api.createProgram([{ uri: pathToFileURL(source).href }], {
+      target: ScriptTarget.ES2020,
+      module: ModuleKind.ESNext,
+      moduleResolution: ModuleResolutionKind.Bundler,
+      strict: true,
+      skipLibCheck: true,
+      noEmit: true,
+      types: [],
+      lib: ['es2020', 'dom'],
+    })
+    const diagnostics = [
+      ...program.getSyntacticDiagnostics(),
+      ...program.getSemanticDiagnostics(),
+      ...program.getConfigFileParsingDiagnostics(),
+      ...program.getProgramDiagnostics(),
+      ...program.getGlobalDiagnostics(),
+    ]
+    assert.equal(
+      diagnostics.length,
+      0,
+      diagnostics
+        .map((diagnostic) => {
+          const { fileName, startPosition, code } = diagnostic
+          const location = startPosition ? `${fileName}:${startPosition.line + 1}:${startPosition.character + 1}: ` : ''
+          return `${location}TS${code}: ${diagnosticMessage(diagnostic)}`
+        })
+        .join('\n'),
+    )
+  }
   const cjs = require('node:module').createRequire(resolve(snapshot, 'package.json'))
-  for (const [entry, name] of [['filter', 'useTableFilters'], ['filter/client', 'filterTableData'], ['sort', 'useTableSorting'], ['sort/client', 'sortTableData']]) {
+  for (const [entry, name] of [
+    ['filter', 'useTableFilters'],
+    ['filter/client', 'filterTableData'],
+    ['sort', 'useTableSorting'],
+    ['sort/client', 'sortTableData'],
+  ]) {
     const esm = await import(pathToFileURL(resolve(snapshot, `es/table/features/${entry}/index.mjs`)))
     const common = cjs(resolve(snapshot, `lib/table/features/${entry}/index.js`))
     assert.deepEqual(Object.keys(esm).sort(), Object.keys(common).sort())
-    assert.equal(typeof esm[name], 'function'); assert.equal(typeof common[name], 'function')
+    assert.equal(typeof esm[name], 'function')
+    assert.equal(typeof common[name], 'function')
   }
-  await writeFile(resolve(output, 'public-consumer.json'), JSON.stringify({ strictTypes: true, featureFormats: ['esm', 'cjs'], packageExports: true }, null, 2) + '\n')
+  await writeFile(
+    resolve(output, 'public-consumer.json'),
+    JSON.stringify({ strictTypes: true, featureFormats: ['esm', 'cjs'], packageExports: true }, null, 2) + '\n',
+  )
   if (!browser) return
   const directory = resolve(output, 'browser')
   await mkdir(directory, { recursive: true })
   const coreApi = await import(pathToFileURL(resolve(snapshot, 'es/table/core/index.mjs')))
-  const hydrateProps = { columns: [{ title: 'Hydrated', dataIndex: 'name', width: 150 }], data: [{ key: 'h', name: 'Hydration row' }] }
+  const hydrateProps = {
+    columns: [{ title: 'Hydrated', dataIndex: 'name', width: 150 }],
+    data: [{ key: 'h', name: 'Hydration row' }],
+  }
   const app = require('vue').createSSRApp(coreApi.default, hydrateProps)
   app.config.idPrefix = 'core-hydration'
   const html = await require('@vue/server-renderer').renderToString(app)
   const entry = resolve(consumer, 'browser.mjs')
-  await writeFile(entry, `
+  await writeFile(
+    entry,
+    `
 import { createApp, createSSRApp, h, ref } from 'vue'
 import Core from '@cedar-design/ui-vue/table/core'
 import Table from '@cedar-design/ui-vue/table'
@@ -92,8 +137,24 @@ const app = createApp({ setup() {
 }})
 app.config.warnHandler = message => window.fixtureWarnings.push(message)
 app.mount('#app')
-`)
-  await build({ root: consumer, configFile: false, logLevel: 'warn', define: { 'process.env.NODE_ENV': JSON.stringify('production') },
-    build: { outDir: directory, emptyOutDir: false, copyPublicDir: false, minify: 'esbuild', lib: { entry, formats: ['es'], fileName: () => 'fixture.mjs' }, rollupOptions: { output: { assetFileNames: 'fixture.[ext]' } } } })
-  await writeFile(resolve(directory, 'index.html'), `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="fixture.css"><style>body{margin:16px;font-family:system-ui}button{margin:4px}section{margin-top:16px}</style></head><body><div id="app"></div><div id="hydrate">${html}</div><script type="module" src="fixture.mjs"></script></body></html>`)
+`,
+  )
+  await build({
+    root: consumer,
+    configFile: false,
+    logLevel: 'warn',
+    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    build: {
+      outDir: directory,
+      emptyOutDir: false,
+      copyPublicDir: false,
+      minify: 'esbuild',
+      lib: { entry, formats: ['es'], fileName: () => 'fixture.mjs' },
+      rollupOptions: { output: { assetFileNames: 'fixture.[ext]' } },
+    },
+  })
+  await writeFile(
+    resolve(directory, 'index.html'),
+    `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="fixture.css"><style>body{margin:16px;font-family:system-ui}button{margin:4px}section{margin-top:16px}</style></head><body><div id="app"></div><div id="hydrate">${html}</div><script type="module" src="fixture.mjs"></script></body></html>`,
+  )
 }

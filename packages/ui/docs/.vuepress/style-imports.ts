@@ -1,7 +1,11 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import ts from 'typescript-js'
 import type { Plugin, ViteDevServer } from 'vite'
+import { isImportDeclaration, isStringLiteral } from 'typescript/ast'
+import { API } from 'typescript/sync'
+import type { ImportDeclaration, StringLiteral } from 'typescript/ast'
+
+const api = new API()
 
 /** Inline import-only style facades; CSS still uses Vite's normal pipeline. */
 export function flattenStyleImports(sourceDir: string): Plugin {
@@ -20,7 +24,8 @@ export function flattenStyleImports(sourceDir: string): Plugin {
       for (const file of dependencies.get(id) ?? []) importers.get(file)?.delete(id)
       dependencies.delete(id)
       if (!code.includes('/style')) return
-      const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, false)
+      using sourceFile = api.createSourceFile(id, code)
+      const source = sourceFile.sourceFile
       const edges = new Set<string>()
       dependencies.set(id, edges)
       const memo = new Map<string, string[] | undefined>()
@@ -34,16 +39,17 @@ export function flattenStyleImports(sourceDir: string): Plugin {
         users.add(id) // Track before reading, including edits during a transform.
         this.addWatchFile(file)
         const text = await readFile(file, 'utf8')
-        const parsed = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false)
-        if (parsed.statements.some(statement => !ts.isImportDeclaration(statement)
-          || statement.importClause || statement.attributes || !ts.isStringLiteral(statement.moduleSpecifier))) {
+        using parsedFile = api.createSourceFile(file, text)
+        const parsed = parsedFile.sourceFile
+        if (parsed.statements.some(statement => !isImportDeclaration(statement)
+          || statement.importClause || statement.attributes || !isStringLiteral(statement.moduleSpecifier))) {
           memo.set(file, undefined)
           return
         }
         const next = new Set([...stack, file])
         const imports: string[] = []
         for (const statement of parsed.statements) {
-          const value = (statement as ts.ImportDeclaration).moduleSpecifier as ts.StringLiteral
+          const value = (statement as ImportDeclaration).moduleSpecifier as StringLiteral
           const target = await this.resolve(value.text, file, { skipSelf: true })
           if (!target) return
           const nested = !target.external && isFacade(target.id) ? await expand(target.id, next) : undefined
@@ -56,7 +62,7 @@ export function flattenStyleImports(sourceDir: string): Plugin {
       }
       const edits: Array<{ start: number; end: number; value: string }> = []
       for (const statement of source.statements) {
-        if (!ts.isImportDeclaration(statement) || statement.importClause || statement.attributes || !ts.isStringLiteral(statement.moduleSpecifier)) continue
+        if (!isImportDeclaration(statement) || statement.importClause || statement.attributes || !isStringLiteral(statement.moduleSpecifier)) continue
         const found = await this.resolve(statement.moduleSpecifier.text, id, { skipSelf: true })
         if (!found || found.external || !isFacade(found.id)) continue
         let imports: string[] | undefined

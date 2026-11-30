@@ -2,9 +2,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, relative, resolve } from 'node:path'
-import ts from 'typescript-js'
+import { isImportDeclaration, isStringLiteral, LanguageVariant, SyntaxKind } from 'typescript/ast'
+import { createScanner } from 'typescript/ast/scanner'
+import { API } from 'typescript/sync'
 import { beforeAll, expect, it } from 'vitest'
 import Themes from '../../themes'
+
+const api = new API()
 
 const root = resolve(process.cwd(), 'src')
 const less = createRequire(resolve(process.cwd(), 'package.json'))('less')
@@ -23,11 +27,11 @@ const references = (value: string) =>
 const withoutScriptComments = (source: string) => {
   const strip = (script: string) => {
     if (!script.includes('var(')) return script
-    const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.JSX, script)
+    const scanner = createScanner(false, LanguageVariant.JSX, script)
     const comments: [number, number][] = []
-    for (let kind = scanner.scan(); kind !== ts.SyntaxKind.EndOfFileToken; kind = scanner.scan()) {
-      if (kind === ts.SyntaxKind.SingleLineCommentTrivia || kind === ts.SyntaxKind.MultiLineCommentTrivia) {
-        comments.push([scanner.getTokenPos(), scanner.getTextPos()])
+    for (let kind = scanner.scan(); kind !== SyntaxKind.EndOfFile; kind = scanner.scan()) {
+      if (kind === SyntaxKind.SingleLineCommentTrivia || kind === SyntaxKind.MultiLineCommentTrivia) {
+        comments.push([scanner.getTokenStart(), scanner.getTokenEnd()])
       }
     }
     for (const [start, end] of comments.reverse()) {
@@ -78,12 +82,13 @@ beforeAll(async () => {
       })
       return
     }
-    const module = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
+    using moduleFile = api.createSourceFile(file, source)
+    const module = moduleFile.sourceFile
     for (const statement of module.statements) {
       if (
-        !ts.isImportDeclaration(statement) ||
+        !isImportDeclaration(statement) ||
         statement.importClause?.isTypeOnly ||
-        !ts.isStringLiteral(statement.moduleSpecifier)
+        !isStringLiteral(statement.moduleSpecifier)
       ) {
         continue
       }

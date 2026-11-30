@@ -1,40 +1,101 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
+import { getChildren, isComputedPropertyName, isStringLiteral, isTypeLiteralNode } from 'typescript/ast'
+import { isPropertySignatureDeclaration } from 'typescript/ast/is'
+import { getLeadingCommentRanges, getTrailingCommentRanges } from 'typescript/ast/scanner'
+import { API } from 'typescript/sync'
 
-const require = createRequire(new URL('../../packages/ui/package.json', import.meta.url))
-const ts = require('typescript-js')
+const api = new API()
+
+export function withoutTableSourceComments(tree) {
+  const { text } = tree
+  const comments = new Map()
+  function visit(node) {
+    for (const range of getLeadingCommentRanges(text, node.pos) ?? []) comments.set(range.pos, range.end)
+    for (const range of getTrailingCommentRanges(text, node.end) ?? []) comments.set(range.pos, range.end)
+    getChildren(node, tree).forEach(visit)
+  }
+  visit(tree)
+  let result = ''
+  let start = 0
+  for (const [pos, end] of [...comments].sort(([a], [b]) => a - b)) {
+    if (pos < start) continue
+    result += text.slice(start, pos) + text.slice(pos, end).replace(/[^\r\n\u2028\u2029]/g, ' ')
+    start = end
+  }
+  return result + text.slice(start)
+}
 
 // TS inference can reorder properties of default-prop type literals when code
 // moves between files. Only normalize unordered property signatures: overloads,
 // tuples, unions, optionality, readonly flags and every type remain untouched.
 export function canonicalTableDeclaration(source) {
-  const tree = ts.createSourceFile('table.d.ts', source, ts.ScriptTarget.Latest, true)
-  const result = ts.transform(tree, [
-    (context) => (root) => {
-      const visit = (node) => {
-        node = ts.visitEachChild(node, visit, context)
-        if (
-          ts.isTypeLiteralNode(node) &&
-          node.members.every((member) => ts.isPropertySignature(member) && !ts.isComputedPropertyName(member.name))
-        ) {
-          const names = node.members.map((member) => member.name.getText(tree))
-          if (new Set(names).size === names.length) {
-            return ts.factory.updateTypeLiteralNode(
-              node,
-              [...node.members].sort((a, b) => a.name.getText(tree).localeCompare(b.name.getText(tree))),
-            )
-          }
+  using input = api.createSourceFile('table.d.ts', source)
+  const text = withoutTableSourceComments(input.sourceFile)
+  using parsed = api.createSourceFile('table.d.ts', text)
+  const tree = parsed.sourceFile
+  const edits = []
+
+  function visit(node) {
+    const firstEdit = edits.length
+    getChildren(node, tree).forEach(visit)
+    if (
+      !isTypeLiteralNode(node) ||
+      !node.members.every((member) => isPropertySignatureDeclaration(member) && !isComputedPropertyName(member.name))
+    )
+      return
+
+    const members = node.members.map((member) => ({ member, name: member.name.getText(tree) }))
+    if (new Set(members.map(({ name }) => name)).size !== members.length) return
+    const sorted = [...members].sort((a, b) => a.name.localeCompare(b.name))
+    if (sorted.every((item, index) => item === members[index])) return
+
+    const nested = edits.splice(firstEdit)
+    const replacement = sorted
+      .map(({ member }) => {
+        const start = member.getStart(tree)
+        let value = text.slice(start, member.end)
+        for (const edit of [...nested].reverse()) {
+          if (edit.start >= start && edit.end <= member.end)
+            value = value.slice(0, edit.start - start) + edit.text + value.slice(edit.end - start)
         }
-        return node
-      }
-      return ts.visitNode(root, visit)
-    },
-  ])
-  try {
-    return ts.createPrinter({ removeComments: true }).printFile(result.transformed[0])
-  } finally {
-    result.dispose()
+        // Move separators with the member, adding one when the original last member had none.
+        return /[;,]$/.test(value) ? value : value + ';'
+      })
+      .join('\n')
+    edits.push({ start: node.members[0].getStart(tree), end: node.members.at(-1).end, text: replacement })
   }
+
+  visit(tree)
+  let normalized = text
+  for (const edit of edits.reverse())
+    normalized = normalized.slice(0, edit.start) + edit.text + normalized.slice(edit.end)
+  using output = api.createSourceFile('table.d.ts', normalized)
+  const printed = api.printer.printFile(output.sourceFile)
+  using formatted = api.createSourceFile('table.d.ts', printed)
+
+  // The native printer can re-escape string literals. Keep their source spelling
+  // so declaration comparisons use the same bytes as the captured baseline.
+  function stringLiterals(file) {
+    const literals = []
+    function collect(node) {
+      if (isStringLiteral(node)) literals.push(node)
+      else getChildren(node, file).forEach(collect)
+    }
+    collect(file)
+    return literals
+  }
+  const originals = stringLiterals(output.sourceFile)
+  const formattedLiterals = stringLiterals(formatted.sourceFile)
+  assert.equal(formattedLiterals.length, originals.length)
+  let result = printed
+  for (let i = formattedLiterals.length - 1; i >= 0; i--) {
+    const literal = formattedLiterals[i]
+    assert.equal(literal.text, originals[i].text)
+    const raw = originals[i].getText(output.sourceFile)
+    if (raw !== literal.getText(formatted.sourceFile))
+      result = result.slice(0, literal.getStart(formatted.sourceFile)) + raw + result.slice(literal.end)
+  }
+  return result
 }
 
 /** Compare captured release consumers, never silently refresh the reference. */
