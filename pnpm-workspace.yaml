@@ -15,10 +15,9 @@ catalog:
 patchedDependencies:
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch
 
-# 全仓只保留 catalog 里的一版 TypeScript（7.x Go 版）。
-# 作用：vuepress 文档链（vuepress-theme-hope / vuepress-shared / @vuepress/helper）
-# 对 typescript 是可选 peer，pnpm 会从历史 lock 里挑一个旧实例（6.0.3）挂上，
-# 导致锁文件里长期游荡着一份 TS6。这里统一收敛到 catalog。
+# 全仓强制统一到 catalog 的 TypeScript 7.1.0-beta，不允许任何旧版本残留。
+# vuepress 文档链对 typescript 是可选 peer，pnpm 会从历史 lock 里挑旧实例挂上，
+# 导致锁文件里长期游荡一份 TS6；这里一律收敛到 catalog，不留例外。
 overrides:
   typescript: 'catalog:'
 
