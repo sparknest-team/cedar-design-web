@@ -1,5 +1,26 @@
 # @cedar-design/ui-vue
 
+## 1.4.10
+
+### Patch Changes
+
+- [#50](https://github.com/sparknest-team/cedar-design-web/pull/50) [`79ecfd6`](https://github.com/sparknest-team/cedar-design-web/commit/79ecfd6793162a76ce0880e9c8562f55b515b65f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复键盘焦点不可见的问题：组件此前统一 `outline: none` 且缺少替代视觉，键盘用户在表单与按钮上无法判断焦点位置（不满足 WCAG 2.4.7）。
+
+  现在按标准区分两种交互：鼠标点击不显示焦点指示，键盘操作显示。实现分两类——
+
+  - `Button`、`Tabs`：使用已有状态遮罩层（`hover-overlay` 的 0.12 focusing 透明度 / tabs 的 12% 主色 state layer），不占布局、带过渡。
+  - 其余组件：使用 2px 内缩焦点环（`outline-offset: -2px`），画在元素内部，不溢出、不撑开布局。
+
+  同时修正 `Switch` 上的 `:focus { outline: none }`，它此前会吃掉键盘焦点样式。
+
+- [#50](https://github.com/sparknest-team/cedar-design-web/pull/50) [`79ecfd6`](https://github.com/sparknest-team/cedar-design-web/commit/79ecfd6793162a76ce0880e9c8562f55b515b65f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 表单控件统一 `xs | sm | md | lg | xl` 五档尺寸：`Input`、`Select` 透传 `mergedSize`，`FieldPresentation` 的展示态文本按同档位对齐高度与字号，避免「展示态 → 编辑态」切换时控件高度跳动。
+
+- [#50](https://github.com/sparknest-team/cedar-design-web/pull/50) [`79ecfd6`](https://github.com/sparknest-team/cedar-design-web/commit/79ecfd6793162a76ce0880e9c8562f55b515b65f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Form 新增 `item-divider` 属性：开启后在相邻表单项之间渲染分隔线。分隔线使用相邻兄弟选择器实现，首尾项不加线；间距随 `size` 档位缩放（xs/sm/md/lg/xl 对应 space-2/3/4/5/6）。动态增删表单项时自动重算。
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.4.10
+  - @cedar-design/shared-vue@1.4.10
+  - @cedar-design/use-vue@1.4.10
+
 ## 1.4.9
 
 ### Patch Changes
