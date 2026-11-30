@@ -409,7 +409,6 @@ try {
     await verifyTableCoreConsumers({
       snapshot,
       require,
-      ts,
       build,
       output,
       browser: args.includes('--browser-fixture'),
