@@ -17,16 +17,9 @@ packageExtensions:
     dependencies:
       typescript: 6.0.3
 
-overrides:
-  # 文档链路的这两个包仍用本地候选包：它们带入的 vuepress 栈会额外复制 vue 运行时，
-  # 待 design-ui 把 vuepress 依赖降为 peer 后再切 npm。
-  '@sparknest/ui-doc-preview-vue': file:vendor/sparknest/ui-doc-preview-vue-candidate.tgz
-  '@sparknest/vuepress-plugins-vue': file:vendor/sparknest/vuepress-plugins-vue-candidate.2.tgz
-
 patchedDependencies:
   vue@3.5.46: patches/vue-compiler-sfc-register-typescript.patch
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch
-  'source-map-js@1.2.2': patches/source-map-js@1.2.2.patch
 
 onlyBuiltDependencies:
   - '@parcel/watcher'
