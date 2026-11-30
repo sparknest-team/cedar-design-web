@@ -40,7 +40,7 @@
     "@cedar-design/shared-vue": "workspace:*"
   },
   "devDependencies": {
-    "@sparknest/ui-build-vue": "^1.6.1",
+    "@sparknest/ui-build-vue": "^1.7.0",
     "@types/node": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
