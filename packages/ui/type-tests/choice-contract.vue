@@ -2,7 +2,10 @@
 import { ref } from 'vue'
 import { Checkbox, CheckboxGroup, Radio, RadioGroup } from '@cedar-design/ui-vue'
 
-const checked = ref<boolean | null>(null),
+// Checkbox's modelValue is one union covering both the boolean and the array
+// mode, so v-model requires the full union here; a narrow boolean ref cannot
+// round-trip the array branch the component may emit.
+const checked = ref<boolean | (string | number | boolean)[] | null>(null),
   selected = ref<(string | number | boolean)[] | null>(null),
   radio = ref<string | number | boolean | null>(null)
 function failed(error: unknown) {

@@ -58,7 +58,7 @@
     "watch": "pnpm --filter @cedar-design/ui-vue watch"
   },
   "nano-staged": {
-    "packages/ui/src/**/*.{vue,ts,tsx,js}": "eslint --fix --no-warn-ignored --config packages/ui/eslint.config.mjs",
+    "packages/ui/src/**/*.{vue,ts,tsx,js}": "oxlint --fix -c packages/ui/.oxlintrc.json",
     "*.{vue,ts,tsx,js,mjs,cjs,less,css,md,json,yaml,yml}": "prettier --write --ignore-unknown"
   },
   "devDependencies": {

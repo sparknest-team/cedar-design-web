@@ -115,4 +115,4 @@ src/<component>/
 
 ## 提交与合并
 
-本地 commit 只对**暂存的文件**执行格式化（`nano-staged`：`eslint --fix` + `prettier --write`）与提交信息检查，不重排未暂存内容、不跑全仓格式化；`.prettierignore` 覆盖的生成产物（`dist/ es/ lib/ umd/ components/ types/`、`docs/`、`src/*/README.md`、`artifacts/`、`pnpm-lock.yaml`）不会被改写。完整校验放到 PR Quality。提交推送任务不重复运行完整 quality，合并使用根目录 `pnpm pr:merge <PR编号>`。流程见根目录 `PR_WORKFLOW.md`。
+本地 commit 只对**暂存的文件**执行格式化（`nano-staged`：`oxlint --fix` + `prettier --write`）与提交信息检查，不重排未暂存内容、不跑全仓格式化；`.prettierignore` 覆盖的生成产物（`dist/ es/ lib/ umd/ components/ types/`、`docs/`、`src/*/README.md`、`artifacts/`、`pnpm-lock.yaml`）不会被改写。完整校验放到 PR Quality。提交推送任务不重复运行完整 quality，合并使用根目录 `pnpm pr:merge <PR编号>`。流程见根目录 `PR_WORKFLOW.md`。

@@ -2,11 +2,12 @@
 import vue from '@vitejs/plugin-vue'
 import jsx from '@vitejs/plugin-vue-jsx'
 import { defineConfig } from 'vitest/config'
+import { sfcFs } from './scripts/testing/sfc-fs.mjs'
 import { createTestIconSourceImports, testSourceAliases } from './scripts/testing/source-dependencies.mjs'
 
 export default defineConfig({
   resolve: { alias: testSourceAliases },
-  plugins: [vue(), jsx(), createTestIconSourceImports()],
+  plugins: [vue({ script: { fs: sfcFs } }), jsx(), createTestIconSourceImports()],
   server: { host: '127.0.0.1' },
   css: {
     preprocessorOptions: {
