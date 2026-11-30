@@ -1,36 +1,54 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import ts from 'typescript-js'
 import type { Plugin } from 'vite'
 import { CedarResolver } from '@cedar-design/resolver-vue'
+import {
+  SyntaxKind,
+  isExportDeclaration,
+  isFunctionDeclaration,
+  isIdentifier,
+  isImportDeclaration,
+  isNamedExports,
+  isNamedImports,
+  isStringLiteral,
+  isVariableStatement,
+} from 'typescript/ast'
+import { API, ScriptKind } from 'typescript/sync'
+
+const api = new API()
 
 /** Resolve docs imports through the public component entries, avoiding the runtime barrel. */
 export function readSiteExports(sourceDir: string) {
   const modules = new Map<string, string>()
   function read(filename: string, target?: string) {
-    const source = ts.createSourceFile(filename, readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true)
+    using sourceFile = api.createSourceFile(filename, readFileSync(filename, 'utf8'))
+    const source = sourceFile.sourceFile
     for (const statement of source.statements) {
-      if (ts.isExportDeclaration(statement) && !statement.isTypeOnly) {
-        if (statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+      if (isExportDeclaration(statement) && !statement.isTypeOnly) {
+        if (statement.exportClause && isNamedExports(statement.exportClause)) {
           for (const item of statement.exportClause.elements) {
             if (!item.isTypeOnly && item.name.text !== 'default') {
-              const from = target ?? (statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
+              const from = target ?? (statement.moduleSpecifier && isStringLiteral(statement.moduleSpecifier)
                 ? resolve(sourceDir, statement.moduleSpecifier.text) : undefined)
               if (from) modules.set(item.name.text, from)
             }
           }
-        } else if (!target && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
+        } else if (!target && statement.moduleSpecifier && isStringLiteral(statement.moduleSpecifier)) {
           const from = resolve(sourceDir, statement.moduleSpecifier.text)
           const entry = ['index.ts', 'index.tsx', 'index.js'].map(file => resolve(from, file)).find(existsSync)
           if (!entry) throw new Error(`[Cedar docs] Missing component entry: ${from}`)
           read(entry, from)
         }
-      } else if (target && ts.canHaveModifiers(statement) && ts.getModifiers(statement)?.some(item => item.kind === ts.SyntaxKind.ExportKeyword)) {
-        if (ts.isVariableStatement(statement)) {
+      } else if (
+        target &&
+        (isVariableStatement(statement) || isFunctionDeclaration(statement)) &&
+        statement.modifiers?.some(item => item.kind === SyntaxKind.ExportKeyword)
+      ) {
+        if (isVariableStatement(statement)) {
           for (const declaration of statement.declarationList.declarations) {
-            if (ts.isIdentifier(declaration.name)) modules.set(declaration.name.text, target)
+            if (isIdentifier(declaration.name)) modules.set(declaration.name.text, target)
           }
-        } else if (ts.isFunctionDeclaration(statement) && statement.name) {
+        } else if (statement.name) {
           modules.set(statement.name.text, target)
         }
       }
@@ -72,11 +90,12 @@ export function getSiteComponentExcludes(sourceDir: string) {
 
 function readSiteIconExports(sourceDir: string) {
   const filename = resolve(sourceDir, '../../icons/src/index.ts')
-  const source = ts.createSourceFile(filename, readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true)
+  using sourceFile = api.createSourceFile(filename, readFileSync(filename, 'utf8'))
+  const source = sourceFile.sourceFile
   const icons = new Map<string, string>()
   for (const statement of source.statements) {
-    if (!ts.isExportDeclaration(statement) || !statement.moduleSpecifier || !ts.isStringLiteral(statement.moduleSpecifier)
-      || !statement.moduleSpecifier.text.startsWith('./icon-') || !statement.exportClause || !ts.isNamedExports(statement.exportClause)) continue
+    if (!isExportDeclaration(statement) || !statement.moduleSpecifier || !isStringLiteral(statement.moduleSpecifier)
+      || !statement.moduleSpecifier.text.startsWith('./icon-') || !statement.exportClause || !isNamedExports(statement.exportClause)) continue
     for (const item of statement.exportClause.elements) {
       icons.set(item.name.text, `@cedar-design/icons-vue/${statement.moduleSpecifier.text.slice(2)}`)
     }
@@ -91,10 +110,13 @@ export function createSiteImportPlugin(sourceDir: string, modules = readSiteExpo
     enforce: 'post',
     transform(code, id) {
       if (!/\.(?:[cm]?[jt]sx?|vue|md)(?:\?|$)/.test(id) || (!code.includes('@cedar-design/ui-vue') && !code.includes('@cedar-design/icons-vue'))) return
-      const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, true)
+      using sourceFile = api.createSourceFile(id, code, {
+        scriptKind: /\.[jt]sx(?:\?|$)/.test(id) ? ScriptKind.TSX : ScriptKind.TS,
+      })
+      const source = sourceFile.sourceFile
       const edits: Array<{start: number; end: number; value: string}> = []
       for (const statement of source.statements) {
-        if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || !statement.importClause || statement.importClause.isTypeOnly || statement.importClause.name || !statement.importClause.namedBindings || !ts.isNamedImports(statement.importClause.namedBindings)) continue
+        if (!isImportDeclaration(statement) || !isStringLiteral(statement.moduleSpecifier) || !statement.importClause || statement.importClause.isTypeOnly || statement.importClause.name || !statement.importClause.namedBindings || !isNamedImports(statement.importClause.namedBindings)) continue
         const targets = statement.moduleSpecifier.text === '@cedar-design/ui-vue' ? modules
           : statement.moduleSpecifier.text === '@cedar-design/icons-vue' ? icons : undefined
         if (!targets) continue

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import test from 'node:test'
+import { isImportDeclaration, isVariableStatement, ScriptTarget } from 'typescript/ast'
+import { API, ModuleKind } from 'typescript/sync'
+
+const api = new API()
 
 const root = new URL('../../', import.meta.url)
-const require = createRequire(new URL('packages/ui/package.json', root))
-const ts = require('typescript-js')
 const reference = new URL('artifacts/table-layout-refactor/original-layout/', root)
 const manifest = JSON.parse(readFileSync(new URL('manifest.json', reference), 'utf8'))
 const historical = JSON.parse(readFileSync(new URL('artifacts/table-layout-refactor/before/report.json', root), 'utf8'))
@@ -30,22 +31,23 @@ function original(file) {
 }
 
 function load(source, names) {
-  const tree = ts.createSourceFile('layout.ts', source, ts.ScriptTarget.Latest, true)
+  using treeFile = api.createSourceFile('layout.ts', source)
+  const tree = treeFile.sourceFile
   const statements = tree.statements.filter(
     (node) =>
-      !ts.isImportDeclaration(node) &&
-      (!names || (ts.isVariableStatement(node) && names.has(node.declarationList.declarations[0].name.getText()))),
+      !isImportDeclaration(node) &&
+      (!names || (isVariableStatement(node) && names.has(node.declarationList.declarations[0].name.getText(tree)))),
   )
-  const code = ts.transpileModule(statements.map((node) => node.getText(tree)).join('\n'), {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+  const code = api.transpileModule(statements.map((node) => node.getText(tree)).join('\n'), {
+    compilerOptions: { target: ScriptTarget.ES2022, module: ModuleKind.CommonJS },
   }).outputText
   const exports = {}
   // Evaluate only the locally captured arithmetic, with explicit identity/predicate
   // adapters. No UI module or browser is loaded by this differential oracle.
   const declaresNumber = statements.some(
     (node) =>
-      ts.isVariableStatement(node) &&
-      node.declarationList.declarations.some((item) => item.name.getText() === 'isNumber'),
+      isVariableStatement(node) &&
+      node.declarationList.declarations.some((item) => item.name.getText(tree) === 'isNumber'),
   )
   new Function(
     'exports',

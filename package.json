@@ -74,6 +74,7 @@
     "picomatch": "4.0.7",
     "playwright": "1.65.1",
     "tinyexec": "1.4.0",
+    "typescript": "catalog:",
     "vue": "catalog:",
     "vue-compat-min": "npm:vue@3.2.47",
     "yaml": "2.9.1"

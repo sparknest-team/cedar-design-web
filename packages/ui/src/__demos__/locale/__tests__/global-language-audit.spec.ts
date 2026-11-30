@@ -3,9 +3,22 @@ import { globSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse as parseTemplate } from '@vue/compiler-dom'
 import { compileScript, compileTemplate, parse } from '@vue/compiler-sfc'
-import ts from 'typescript-js'
+import {
+  getChildren,
+  isBinaryExpression,
+  isCallExpression,
+  isIdentifier,
+  isNoSubstitutionTemplateLiteral,
+  isStringLiteral,
+  SyntaxKind,
+} from 'typescript/ast'
+import type { Node } from 'typescript/ast'
+import { isStringLiteralLikeNode } from 'typescript/ast/is'
+import { API, ScriptKind } from 'typescript/sync'
 import { describe, expect, it } from 'vitest'
 import normalizedDemos from './normalized-demos.json'
+
+const api = new API()
 
 const root = resolve(import.meta.dirname, '../../../..')
 const localizedDemos = globSync('src/**/__demos__/**/*.en-US.vue', { cwd: root })
@@ -22,34 +35,35 @@ function bilingual(value: string) {
 const languageName = /^(?:english|isEnglish|isEn|lang|language|locale)$/i
 
 const siteLanguages = new Set(['zh-CN', 'en-US'])
-const equalityOperators = new Set<ts.SyntaxKind>([
-  ts.SyntaxKind.EqualsEqualsToken,
-  ts.SyntaxKind.EqualsEqualsEqualsToken,
-  ts.SyntaxKind.ExclamationEqualsToken,
-  ts.SyntaxKind.ExclamationEqualsEqualsToken,
+const equalityOperators = new Set<SyntaxKind>([
+  SyntaxKind.EqualsEqualsToken,
+  SyntaxKind.EqualsEqualsEqualsToken,
+  SyntaxKind.ExclamationEqualsToken,
+  SyntaxKind.ExclamationEqualsEqualsToken,
 ])
 
 function inspectScript(code: string, report: (reason: string) => void) {
-  const tree = ts.createSourceFile('demo.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
-  function script(node: ts.Node) {
-    if (ts.isIdentifier(node) && node.text === 'useDemoLocale')
+  using treeFile = api.createSourceFile('demo.tsx', code, { scriptKind: ScriptKind.TSX })
+  const tree = treeFile.sourceFile
+  function script(node: Node) {
+    if (isIdentifier(node) && node.text === 'useDemoLocale')
       report('private demo language helper: the document route selects the localized example')
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && bilingual(node.text))
+    if ((isStringLiteral(node) || isNoSubstitutionTemplateLiteral(node)) && bilingual(node.text))
       report('mixed bilingual literal')
-    if (ts.isIdentifier(node) && languageName.test(node.text)) report(`local language identifier ${node.text}`)
+    if (isIdentifier(node) && languageName.test(node.text)) report(`local language identifier ${node.text}`)
     if (
-      ts.isCallExpression(node) &&
-      ts.isIdentifier(node.expression) &&
+      isCallExpression(node) &&
+      isIdentifier(node.expression) &&
       ['useLocale', 'addI18nMessages'].includes(node.expression.text)
     )
       report('local language mutation')
     if (
-      ts.isBinaryExpression(node) &&
+      isBinaryExpression(node) &&
       equalityOperators.has(node.operatorToken.kind) &&
-      [node.left, node.right].some((operand) => ts.isStringLiteralLike(operand) && siteLanguages.has(operand.text))
+      [node.left, node.right].some((operand) => isStringLiteralLikeNode(operand) && siteLanguages.has(operand.text))
     )
       report('local language comparison: the site selects the language')
-    ts.forEachChild(node, script)
+    getChildren(node).forEach(script)
   }
   script(tree)
 }

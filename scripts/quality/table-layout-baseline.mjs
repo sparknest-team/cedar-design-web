@@ -7,17 +7,20 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
+import { getChildren, isImportDeclaration, isObjectLiteralExpression, isVariableStatement } from 'typescript/ast'
+import { API } from 'typescript/sync'
 import { buildLibrary } from '../../../design-ui/packages/ui-build/src/index.mjs'
 import { verifyTableCoreConsumers } from './table-core-consumers.mjs'
-import { assertTableLayoutContract } from './table-layout-contract.mjs'
+import { assertTableLayoutContract, withoutTableSourceComments } from './table-layout-contract.mjs'
 import { buildTableOrchestrationBrowser } from './table-orchestration-browser.mjs'
 import { captureTableOrchestration } from './table-orchestration-consumers.mjs'
+
+const api = new API()
 
 // Build a private release snapshot, never the es/lib/types used by a running dev server.
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const ui = resolve(root, 'packages/ui')
 const require = createRequire(resolve(ui, 'package.json'))
-const ts = require('typescript-js')
 // Resolve the same binaries as the UI release build.
 process.env.PATH = resolve(ui, 'node_modules/.bin') + delimiter + (process.env.PATH ?? '')
 const { build } = await import(pathToFileURL(require.resolve('vite')).href)
@@ -63,24 +66,26 @@ const layoutNames = new Set([
   'getFixedNumber',
   'getOperationStyle',
 ])
-const variableName = (node) =>
-  ts.isVariableStatement(node) ? node.declarationList.declarations[0].name.getText() : undefined
-const isKernelImport = (node) => ts.isImportDeclaration(node) && node.moduleSpecifier.text === './kernel/frozen-columns'
+const variableName = (node, tree) =>
+  isVariableStatement(node) ? node.declarationList.declarations[0].name.getText(tree) : undefined
+const isKernelImport = (node) => isImportDeclaration(node) && node.moduleSpecifier.text === './kernel/frozen-columns'
 
 function originalFrozenFunctions(current, original) {
-  const oldTree = ts.createSourceFile('utils.ts', original, ts.ScriptTarget.Latest, true)
-  const tree = ts.createSourceFile('utils.ts', current, ts.ScriptTarget.Latest, true)
+  using oldTreeFile = api.createSourceFile('utils.ts', original)
+  const oldTree = oldTreeFile.sourceFile
+  using treeFile = api.createSourceFile('utils.ts', current)
+  const tree = treeFile.sourceFile
   const old = new Map(
     oldTree.statements
-      .filter((node) => layoutNames.has(variableName(node)))
-      .map((node) => [variableName(node), node.getText(oldTree)]),
+      .filter((node) => layoutNames.has(variableName(node, oldTree)))
+      .map((node) => [variableName(node, oldTree), node.getText(oldTree)]),
   )
   const helpers = ['getOperationColumnIndex', 'getFirstDataColumn', 'getLastDataColumn']
     .map((name) => old.get(name))
     .join('\n\n')
   const edits = []
   for (const node of tree.statements) {
-    const name = variableName(node)
+    const name = variableName(node, tree)
     if (['getOperationFixedNumber', 'getFixedNumber', 'getOperationStyle'].includes(name)) {
       edits.push({
         start: node.getStart(tree),
@@ -100,12 +105,35 @@ function originalFrozenFunctions(current, original) {
 }
 
 function nonLayoutUtilities(source) {
-  const tree = ts.createSourceFile('utils.ts', source, ts.ScriptTarget.Latest, true)
-  const printer = ts.createPrinter({ removeComments: true })
-  return tree.statements
-    .filter((node) => !layoutNames.has(variableName(node)) && !isKernelImport(node))
-    .map((node) => printer.printNode(ts.EmitHint.Unspecified, node, tree))
-    .join('\n')
+  using original = api.createSourceFile('utils.ts', source)
+  using treeFile = api.createSourceFile('utils.ts', withoutTableSourceComments(original.sourceFile))
+  const tree = treeFile.sourceFile
+  const statements = tree.statements.filter(
+    (node) => !layoutNames.has(variableName(node, tree)) && !isKernelImport(node),
+  )
+  let printed = statements.map((node) => api.printer.printNode(node)).join('\n')
+  using formatted = api.createSourceFile('utils.ts', printed)
+
+  function objectLiterals(nodes, sourceFile) {
+    const objects = []
+    function visit(node) {
+      if (isObjectLiteralExpression(node)) objects.push(node)
+      getChildren(node, sourceFile).forEach(visit)
+    }
+    nodes.forEach(visit)
+    return objects
+  }
+  // Keep object-literal trailing commas that are part of the saved context hash.
+  const inputObjects = objectLiterals(statements, tree)
+  const outputObjects = objectLiterals(formatted.sourceFile.statements, formatted.sourceFile)
+  assert.equal(outputObjects.length, inputObjects.length)
+  const commas = []
+  for (const [index, { properties }] of inputObjects.entries()) {
+    const output = outputObjects[index].properties
+    if (properties.hasTrailingComma && !output.hasTrailingComma) commas.push(output.at(-1).end)
+  }
+  for (const end of commas.sort((a, b) => b - a)) printed = printed.slice(0, end) + ',' + printed.slice(end)
+  return printed
 }
 
 async function files(directory) {
@@ -268,9 +296,9 @@ try {
     )
       continue
     const text = await readFile(file, 'utf8')
-    const canonical = ts
-      .createPrinter({ removeComments: true })
-      .printFile(ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true))
+    using declaration = api.createSourceFile(name, text)
+    using uncommented = api.createSourceFile(name, withoutTableSourceComments(declaration.sourceFile))
+    const canonical = api.printer.printFile(uncommented.sourceFile)
     declarations[name] = { sha256: hash(canonical), text }
   }
   const runtime = { esm: await runtimeContract('esm'), cjs: await runtimeContract('cjs') }
@@ -381,7 +409,6 @@ try {
     await verifyTableCoreConsumers({
       snapshot,
       require,
-      ts,
       build,
       output,
       browser: args.includes('--browser-fixture'),

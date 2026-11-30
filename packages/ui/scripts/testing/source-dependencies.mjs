@@ -1,6 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import ts from 'typescript-js'
+import {
+  isExportDeclaration,
+  isImportDeclaration,
+  isNamedExports,
+  isNamedImports,
+  isStringLiteral,
+} from 'typescript/ast'
+import { API, ScriptKind } from 'typescript/sync'
+
+const api = new API()
 
 const source = (directory) => fileURLToPath(new URL(`../../../${directory}/src/`, import.meta.url))
 const iconSource = source('icons')
@@ -23,21 +32,17 @@ export const testSourceAliases = [
 
 /** @returns {import("vite").Plugin} */
 export function createTestIconSourceImports() {
-  const entry = ts.createSourceFile(
-    'icons.ts',
-    readFileSync(iconSource + 'index.ts', 'utf8'),
-    ts.ScriptTarget.Latest,
-    true,
-  )
+  using entryFile = api.createSourceFile('icons.ts', readFileSync(iconSource + 'index.ts', 'utf8'))
+  const entry = entryFile.sourceFile
   const icons = new Map()
   for (const statement of entry.statements) {
     if (
-      !ts.isExportDeclaration(statement) ||
+      !isExportDeclaration(statement) ||
       !statement.moduleSpecifier ||
-      !ts.isStringLiteral(statement.moduleSpecifier) ||
+      !isStringLiteral(statement.moduleSpecifier) ||
       !statement.moduleSpecifier.text.startsWith('./icon-') ||
       !statement.exportClause ||
-      !ts.isNamedExports(statement.exportClause)
+      !isNamedExports(statement.exportClause)
     )
       continue
     for (const item of statement.exportClause.elements)
@@ -48,18 +53,21 @@ export function createTestIconSourceImports() {
     enforce: 'post',
     transform(code, id) {
       if (!/\.(?:[cm]?[jt]sx?|vue)(?:\?|$)/.test(id) || !code.includes('@cedar-design/icons-vue')) return
-      const tree = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, true)
+      using treeFile = api.createSourceFile(id, code, {
+        scriptKind: /\.[jt]sx(?:\?|$)/.test(id) ? ScriptKind.TSX : ScriptKind.TS,
+      })
+      const tree = treeFile.sourceFile
       const edits = []
       for (const statement of tree.statements) {
         if (
-          !ts.isImportDeclaration(statement) ||
-          !ts.isStringLiteral(statement.moduleSpecifier) ||
+          !isImportDeclaration(statement) ||
+          !isStringLiteral(statement.moduleSpecifier) ||
           statement.moduleSpecifier.text !== '@cedar-design/icons-vue' ||
           statement.importClause?.isTypeOnly
         )
           continue
         const clause = statement.importClause
-        if (!clause?.namedBindings || !ts.isNamedImports(clause.namedBindings)) continue
+        if (!clause?.namedBindings || !isNamedImports(clause.namedBindings)) continue
         if (
           !clause.namedBindings.elements.some(
             (item) => !item.isTypeOnly && icons.has((item.propertyName ?? item.name).text),
