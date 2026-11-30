@@ -1,27 +1,34 @@
+import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { rm } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import {
-  browserTargets,
-  downlevelVueDeclarations,
-  normalizeVueTypeFiles,
-  writeDualDeclarations,
-} from '@sparknest/ui-build-vue'
+import { readdir, rm, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { browserTargets, normalizeVueTypeFiles } from '@sparknest/ui-build-vue'
 import vue from '@vitejs/plugin-vue'
-import ts from 'typescript-js'
+import {
+  getChildren,
+  isExportDeclaration,
+  isExternalModuleReference,
+  isImportDeclaration,
+  isImportEqualsDeclaration,
+  isImportTypeNode,
+  isLiteralTypeNode,
+  isStringLiteral,
+} from 'typescript/ast'
+import { API } from 'typescript/sync'
 import { build } from 'vite'
 
 const root = resolve(import.meta.dirname, '..')
 
-function generateTypes() {
+function run(command, args) {
   return new Promise((resolvePromise, reject) => {
-    const child = spawn('tsc', ['--runExternalCode', '-p', 'tsconfig.build.json'], {
+    const child = spawn(command, args, {
       cwd: root,
       stdio: 'inherit',
     })
     child.on('error', reject)
     child.on('exit', (code) =>
-      code === 0 ? resolvePromise() : reject(new Error(`TypeScript exited with code ${code}`)),
+      code === 0 ? resolvePromise() : reject(new Error(`${command} exited with code ${code}`)),
     )
   })
 }
@@ -55,8 +62,68 @@ async function buildModules(format, outDir, extension) {
   })
 }
 
-await generateTypes()
+async function writeIconDeclarations(directory) {
+  using api = new API()
+  const entries = await readdir(directory, { recursive: true, withFileTypes: true })
+  const directories = new Set([
+    directory,
+    ...entries.filter((entry) => entry.isDirectory()).map((entry) => join(entry.parentPath, entry.name)),
+  ])
+  const files = new Map(
+    entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.d.ts'))
+      .map((entry) => {
+        const file = join(entry.parentPath, entry.name)
+        return [file, { uri: pathToFileURL(file).href }]
+      }),
+  )
+  using program = api.createProgram([...files.values()], { noEmit: true, types: [] })
+  const outputs = []
+  for (const [file, document] of files) {
+    const tree = program.getSourceFile(document)
+    assert.ok(tree, `Cannot read declaration: ${file}`)
+    const [diagnostic] = program.getSyntacticDiagnostics(document)
+    if (diagnostic) throw new Error(`Cannot parse declaration: ${file}: ${diagnostic.text}`)
+    const { text } = tree
+    const edits = []
+
+    function add(literal) {
+      if (!literal || !isStringLiteral(literal) || !literal.text.startsWith('.')) return
+      let specifier = literal.text
+      const target = resolve(dirname(file), specifier)
+      if (directories.has(target)) specifier = specifier === '.' ? './index' : `${specifier}/index`
+      if (!files.has(resolve(dirname(file), `${specifier}.d.ts`)))
+        throw new Error(`Unresolved declaration ${literal.text} in ${relative(directory, file)}`)
+      edits.push({ start: literal.getStart(tree) + 1, end: literal.end - 1, specifier })
+    }
+
+    function visit(node) {
+      if (isImportDeclaration(node) || isExportDeclaration(node)) add(node.moduleSpecifier)
+      else if (isImportTypeNode(node) && isLiteralTypeNode(node.argument)) add(node.argument.literal)
+      else if (isImportEqualsDeclaration(node) && isExternalModuleReference(node.moduleReference)) {
+        add(node.moduleReference.expression)
+      }
+      getChildren(node, tree).forEach(visit)
+    }
+
+    visit(tree)
+    edits.sort((a, b) => b.start - a.start)
+    for (const [suffix, extension] of [
+      ['.d.ts', 'js'],
+      ['.d.cts', 'cjs'],
+    ]) {
+      let result = text
+      for (const { start, end, specifier } of edits)
+        result = result.slice(0, start) + `${specifier}.${extension}` + result.slice(end)
+      outputs.push([file.slice(0, -'.d.ts'.length) + suffix, result])
+    }
+  }
+  for (const [file, text] of outputs) await writeFile(file, text)
+}
+
+await run('tsc', ['--runExternalCode', '-p', 'tsconfig.build.json'])
 await Promise.all([buildModules('es', 'es', 'mjs'), buildModules('cjs', 'lib', 'cjs')])
 await normalizeVueTypeFiles(resolve(root, 'types'))
-downlevelVueDeclarations(root, 'types', ts)
-writeDualDeclarations(resolve(root, 'types'), ts)
+// The build package owns the Vue 3.2 transform and its compiler dependency.
+await run('ui-compat-declarations', ['types'])
+await writeIconDeclarations(resolve(root, 'types'))
