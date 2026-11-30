@@ -1,5 +1,15 @@
 # @cedar-design/cli-vue
 
+## 1.4.11
+
+### Patch Changes
+
+- [#59](https://github.com/sparknest-team/cedar-design-web/pull/59) [`c8b7098`](https://github.com/sparknest-team/cedar-design-web/commit/c8b7098d335d637bdfe921b003dffa7cd9ee7147) Thanks [@sparknest-team](https://github.com/sparknest-team)! - `@sparknest/ui-build-vue` 运行时依赖下限由 `^1.6.1` 提升到 `^1.7.0`（对齐已发布版本）。
+
+  同时修正 `checks/style-vars-contract.mjs` 的日志：`@sparknest/theme-contract-vue@1.7.0` 移除了值级校验，`checkThemeContract()` 不再返回 `systemValueCount` / `componentValueCount` / `platform*ValueCount`，原日志会打印 `undefined`。现在只输出 `systemCount` 与 `componentCount`。
+
+  其余 `@sparknest/*`（`ui-doc-preview-vue`、`vuepress-plugins-vue`）为开发依赖，一并升到 `^1.7.0`，不改变发布产物。
+
 ## 1.4.10
 
 No changes in this release.

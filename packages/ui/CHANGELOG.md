@@ -1,5 +1,14 @@
 # @cedar-design/ui-vue
 
+## 1.4.11
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.4.11
+  - @cedar-design/shared-vue@1.4.11
+  - @cedar-design/use-vue@1.4.11
+
 ## 1.4.10
 
 ### Patch Changes
