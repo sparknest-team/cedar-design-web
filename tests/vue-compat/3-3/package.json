@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "vue": "3.3.13",
-    "@vue/server-renderer": "3.3.13"
+    "@vue/server-renderer": "3.3.13",
+    "vue": "3.3.13"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
   }
 }

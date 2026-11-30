@@ -12,14 +12,15 @@ catalog:
   tsup: 9.0.0
   '@types/node': ^26.6.11
 
-packageExtensions:
-  '@vue/compiler-sfc@3.5.46':
-    dependencies:
-      typescript: 6.0.3
-
 patchedDependencies:
-  vue@3.5.46: patches/vue-compiler-sfc-register-typescript.patch
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch
+
+# 全仓只保留 catalog 里的一版 TypeScript（7.x Go 版）。
+# 作用：vuepress 文档链（vuepress-theme-hope / vuepress-shared / @vuepress/helper）
+# 对 typescript 是可选 peer，pnpm 会从历史 lock 里挑一个旧实例（6.0.3）挂上，
+# 导致锁文件里长期游荡着一份 TS6。这里统一收敛到 catalog。
+overrides:
+  typescript: 'catalog:'
 
 onlyBuiltDependencies:
   - '@parcel/watcher'
