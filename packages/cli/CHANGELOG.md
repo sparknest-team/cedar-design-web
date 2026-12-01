@@ -1,5 +1,9 @@
 # @cedar-design/cli-vue
 
+## 1.4.12
+
+No changes in this release.
+
 ## 1.4.11
 
 ### Patch Changes
