@@ -1,5 +1,11 @@
 # @cedar-design/shared-vue
 
+## 1.4.12
+
+### Patch Changes
+
+- [#64](https://github.com/sparknest-team/cedar-design-web/pull/64) [`66ebf96`](https://github.com/sparknest-team/cedar-design-web/commit/66ebf96d89dacd2364c61102ce655f9b63ffc8b7) Thanks [@sparknest-team](https://github.com/sparknest-team)! - perf: 还原 shared 里的紧凑实现（camelize / kebabCase / pascalCase / predicates / namespace.n / classes），修复 Maple 图标入口 bundle 超出体积预算；与 Maple 侧源码保持一致
+
 ## 1.4.11
 
 No changes in this release.
