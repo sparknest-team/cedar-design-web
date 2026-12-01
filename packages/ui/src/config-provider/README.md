@@ -24,6 +24,12 @@ permalink: /components/config-provider/
 
 主题统一交给 [ThemeProvider](/components/theme-provider/)；ConfigProvider 只负责语言、尺寸、方向与公共内容。
 
+## 使用说明
+
+### 配置说明
+
+原生 `dir="auto"` 或 `<bdi>` 容器中的控件会跟随浏览器计算的文本方向。输入框作为弹层参考元素时，键入文字会更新弹层方向。脚本直接修改 `input.value` 或 `textarea.value` 时，共享定时器会在后续检查中同步方向。封闭 ShadowRoot 的内部插槽设置了方向时，请在传入插槽的元素上同步设置原生 `dir`。
+
 ## API
 
 ### ConfigProvider Props
@@ -66,13 +72,11 @@ import type { ConfigProviderProps, ConfigProviderInstance, ConfigProviderSlots }
 
 组件子入口也提供上述类型，以及 configProviderProps。内部注入上下文不是公开配置方法。
 
-
 ## 阅读方向
 
 使用 `<c-config-provider dir="rtl">` 设置局部 RTL；省略 dir 时继承父级，可嵌套 `dir="ltr"` 切回 LTR。普通原生 DOM dir 容器同样有效。Provider 使用 display: contents 的 div 承载方向，不增加布局盒子；请放在允许 div 的 HTML 上下文中。它不会修改整个 document。发布前将原 rtl 布尔配置统一收敛为 dir；明确表示物理左右的方位 API 保持原意。
-## CSS Variables
 
-原生 `dir="auto"` 或 `<bdi>` 容器中的控件会跟随浏览器计算的文本方向。输入框作为弹层参考元素时，键入文字会更新弹层方向。脚本直接修改 `input.value` 或 `textarea.value` 时，共享定时器会在后续检查中同步方向。封闭 ShadowRoot 的内部插槽设置了方向时，请在传入插槽的元素上同步设置原生 `dir`。
+## CSS Variables
 
 <!-- component-css-variables:start -->
 
