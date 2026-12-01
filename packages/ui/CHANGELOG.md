@@ -1,5 +1,15 @@
 # @cedar-design/ui-vue
 
+## 1.4.12
+
+### Patch Changes
+
+- [#63](https://github.com/sparknest-team/cedar-design-web/pull/63) [`159af73`](https://github.com/sparknest-team/cedar-design-web/commit/159af73a21700c09ddfaa267f1e3fe699d85ca38) Thanks [@sparknest-team](https://github.com/sparknest-team)! - docs: 同步 slider 与 config-provider 的行为说明段落位置，修复 public-docs-check 文档漂移
+- Updated dependencies [[`66ebf96`](https://github.com/sparknest-team/cedar-design-web/commit/66ebf96d89dacd2364c61102ce655f9b63ffc8b7)]:
+  - @cedar-design/shared-vue@1.4.12
+  - @cedar-design/use-vue@1.4.12
+  - @cedar-design/icons-vue@1.4.12
+
 ## 1.4.11
 
 ### Patch Changes
