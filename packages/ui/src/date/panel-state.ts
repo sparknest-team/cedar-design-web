@@ -9,6 +9,7 @@ export interface DatePanelOptions extends DateRules {
   abbreviation?: boolean
   showCurrent?: boolean
   showNowButton?: boolean
+  rangeGrouping?: 'endpoint' | 'part'
   exchangeTime?: boolean
   shortcuts?: DateShortcut[]
   shortcutsPosition?: DateShortcutsPosition

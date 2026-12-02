@@ -13,6 +13,8 @@ catalog:
   '@types/node': ^26.6.11
 
 patchedDependencies:
+  '@sparknest/vuepress-plugins-vue@1.8.2': patches/ui-docs-authored-check.patch
+  '@sparknest/ui-build-vue@1.8.2': patches/ui-build-content-mapper-workers.patch
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch
 
 # 全仓强制统一到 catalog 的 TypeScript 7.1.0-beta，不允许任何旧版本残留。

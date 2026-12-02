@@ -10,6 +10,12 @@ permalink: /components/time-range/
 
 纯面板请使用 [`TimeRangePicker`](/components/time-range-picker/)（默认无触发器）。
 
+## 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+<demo src="./__demos__/range-grouping.vue"></demo>
+
 ## 基础示例
 
 ### 基本用法
@@ -222,6 +228,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
@@ -285,6 +292,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
 | `disable-confirm` | 有效选择后立即提交；字段还请求关闭 | `boolean` | `false` |
 | `disabled` | 禁用面板选择和确认 | `boolean` | `false` |

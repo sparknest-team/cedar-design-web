@@ -1,7 +1,7 @@
 import type { PropType } from 'vue'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../../_utils/public-props'
+import type { TimeDisabledRules, TimeStep } from '../time-rules'
 import type { TimeValue } from '../time-value'
-import type { TimeStep, TimeDisabledRules } from '../time-rules'
 
 /** Inclusive 24-hour clock bounds, independent of display format. */
 const panelProps = {
@@ -30,6 +30,7 @@ export const timePickerProps = {
 }
 
 export const timeRangePickerProps = {
+  rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
   ...panelProps,
   modelValue: Array as PropType<TimeValue[]>,
   defaultValue: Array as PropType<TimeValue[]>,

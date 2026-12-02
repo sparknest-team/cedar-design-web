@@ -10,6 +10,12 @@ permalink: /components/time-range-picker/
 
 表单字段请使用 [`TimeRange`](/components/time-range/)。单时间面板请使用 [`TimePicker`](/components/time-picker/)。
 
+## 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
+
 ## 基础示例
 
 ### 基本用法
@@ -21,12 +27,14 @@ permalink: /components/time-range-picker/
 ### 定制格式
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `format` | 展示格式 | 定制格式、十二小时制 |
-| `use12-hours` | 12 小时制 | 十二小时制 |
+| 配置          | 作用      | 相关示例             |
+| ------------- | --------- | -------------------- |
+| `format`      | 展示格式  | 定制格式、十二小时制 |
+| `use12-hours` | 12 小时制 | 十二小时制           |
+
 <!-- demo-config-notes:end -->
 
 <demo src="./__demos__/picker/format.vue"></demo>
@@ -40,15 +48,17 @@ permalink: /components/time-range-picker/
 ### 禁用部分时间
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `format` | 展示格式 | 时间上下限、纯面板确认与禁用选项 |
-| `disable-confirm` | 跳过确认 | 跳过确认、纯面板确认与禁用选项 |
-| `step` | 时分秒步长 | 定制步长 |
-| `show-next-day` | 结束早于开始时显示「次日」，并关闭确认时的起止交换 | 次日标记 |
-| `hide-disabled-options` | 隐藏禁用时间选项 | 纯面板确认与禁用选项 |
+| 配置                    | 作用                                               | 相关示例                         |
+| ----------------------- | -------------------------------------------------- | -------------------------------- |
+| `format`                | 展示格式                                           | 时间上下限、纯面板确认与禁用选项 |
+| `disable-confirm`       | 跳过确认                                           | 跳过确认、纯面板确认与禁用选项   |
+| `step`                  | 时分秒步长                                         | 定制步长                         |
+| `show-next-day`         | 结束早于开始时显示「次日」，并关闭确认时的起止交换 | 次日标记                         |
+| `hide-disabled-options` | 隐藏禁用时间选项                                   | 纯面板确认与禁用选项             |
+
 <!-- demo-config-notes:end -->
 
 <demo src="./__demos__/picker/disabled-parts.vue"></demo>
@@ -105,19 +115,20 @@ permalink: /components/time-range-picker/
 
 单时间事件值为格式化字符串及 Date；范围事件值为对应数组。纯面板不再派发 `open-change`、`update:open` 或 `clear`。
 
-
 ### TimeRangePicker Props
 
-| 参数 | 说明 | 类型 | 默认值 |
-| --- | --- | --- | --- |
-| `model-value` | 绑定值 | `(string \| number \| Date)[]` | `-` |
-| `format` | 展示格式 | `string` | `-` |
-| `use12-hours` | 12 小时制 | `boolean` | `false` |
-| `hide-disabled-options` | 隐藏禁用时间选项 | `boolean` | `false` |
-| `show-next-day` | 结束早于开始时显示「次日」，并关闭确认时的起止交换 | `boolean` | `false` |
-| `disable-confirm` | 跳过确认 | `boolean` | `false` |
-| `disabled` | 禁用 | `boolean` | `false` |
-| `step` | 时分秒步长 | `object` | `-` |
+| 参数                    | 说明                                                         | 类型                           | 默认值  |
+| ----------------------- | ------------------------------------------------------------ | ------------------------------ | ------- |
+| `range-grouping`        | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part`             | `part`  |
+| `model-value`           | 绑定值                                                       | `(string \| number \| Date)[]` | `-`     |
+| `format`                | 展示格式                                                     | `string`                       | `-`     |
+| `use12-hours`           | 12 小时制                                                    | `boolean`                      | `false` |
+| `hide-disabled-options` | 隐藏禁用时间选项                                             | `boolean`                      | `false` |
+| `show-next-day`         | 结束早于开始时显示「次日」，并关闭确认时的起止交换           | `boolean`                      | `false` |
+| `disable-confirm`       | 跳过确认                                                     | `boolean`                      | `false` |
+| `disabled`              | 禁用                                                         | `boolean`                      | `false` |
+| `step`                  | 时分秒步长                                                   | `object`                       | `-`     |
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

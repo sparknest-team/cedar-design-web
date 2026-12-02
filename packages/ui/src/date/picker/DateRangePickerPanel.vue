@@ -2,8 +2,87 @@
   <div :class="classNames">
     <PanelShortcuts v-if="showShortcuts && shortcutsPosition === 'left'" v-bind="shortcutsProps" />
     <div :class="`${prefixCls}-range-panel-wrapper`">
-      <!-- panel -->
-      <div :class="`${prefixCls}-range`">
+      <div v-if="rangeGrouping === 'endpoint'" class="c-range-grouping-summary">
+        <CButton
+          v-for="index in [0, 1]"
+          :key="index"
+          variant="text"
+          :aria-pressed="activeIndex === index"
+          :aria-label="[endpointLabel(index), value[index]?.format(displayFormat ?? format)].filter(Boolean).join(' ')"
+          :disabled="disabled[index]"
+          @click="$emit('activate', index)"
+        >
+          <span>{{ summaryValue(index) || endpointLabel(index) }}</span>
+          <strong v-if="showTime && value[index]">{{
+            value[index]?.format(timePickerProps?.format || 'HH:mm:ss')
+          }}</strong>
+        </CButton>
+      </div>
+      <template v-if="rangeGrouping">
+        <div v-if="!showTime || currentDateView === 'date'" :class="`${prefixCls}-range`">
+          <div
+            @mouseleave="$emit('range-mouse-leave')"
+            :class="[`${prefixCls}-range-wrapper`, { 'c-range-calendar-with-time': showQuickTime }]"
+          >
+            <component
+              v-for="(calendar, side) in groupedCalendars"
+              :key="side"
+              :is="calendar.component"
+              v-bind="calendar.bindings"
+              :day-start-of-week="dayStartOfWeek"
+              :abbreviation="abbreviation"
+            />
+            <TimeColumn
+              v-if="showQuickTime"
+              class="c-range-quick-time"
+              prefix-cls="c-timepicker"
+              :ariaLabel="endpointLabel(activeIndex)"
+              :list="quickTimes"
+              :value="quickScrollValue"
+              :visible="visible"
+              @select="selectQuickTime"
+            />
+          </div>
+        </div>
+        <div v-else class="c-grouped-time-columns">
+          <div v-for="index in timeIndexes" :key="index" role="group" :aria-label="endpointLabel(index)">
+            <TimePanel
+              v-bind="timeBindings(index)"
+              :value="value[index]"
+              :disabled="disabled[index]"
+              visible
+              hide-footer
+              @select="(time) => $emit('time-picker-select', time, index ? 'end' : 'start')"
+            />
+          </div>
+        </div>
+        <div
+          v-if="showTime || mode === 'quarter'"
+          class="c-grouped-date-current"
+          :class="{ 'c-grouped-date-current--inline': showTime }"
+        >
+          <span class="c-grouped-date-caption">
+            <small class="c-grouped-date-label">{{ endpointLabel(activeIndex) }}</small>
+            <small v-if="showTime" class="c-grouped-date-short-label">{{ shortLabels[activeIndex] }}</small>
+            <span
+              >{{ summaryValue(activeIndex) || '—'
+              }}<template v-if="showTime && value[activeIndex]">{{
+                ' ' + value[activeIndex]?.format(timePickerProps?.format || 'HH:mm:ss')
+              }}</template></span
+            >
+          </span>
+          <div v-if="showTime" class="c-grouped-date-clock">
+            <CButton
+              variant="text"
+              :aria-label="currentDateView === 'date' ? t('datePicker.selectTime') : t('datePicker.placeholder.date')"
+              @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'"
+            >
+              <template #icon> <IconClockCircle v-if="currentDateView === 'date'" /><IconCalendar v-else /> </template>
+            </CButton>
+          </div>
+        </div>
+      </template>
+      <div v-else :class="`${prefixCls}-range`">
         <div :class="`${prefixCls}-range-wrapper`" @mouseleave="$emit('range-mouse-leave')">
           <template v-if="startHeaderMode || endHeaderMode">
             <YearPanel v-if="startHeaderMode === 'year'" v-bind="startPanelProps" />
@@ -87,35 +166,46 @@
   </div>
 </template>
 <script lang="ts">
-import { createNamespace } from '../../_utils/global-config'
 import { computed, defineComponent, PropType, reactive, ref, toRefs, watch } from 'vue'
+import { IconCalendar, IconClockCircle } from '@cedar-design/icons-vue'
 import type { Dayjs } from 'dayjs'
-import { isArray, isFunction } from '../../_utils/is'
+import { usePickerRangeLabels } from '../../_components/picker-field/range-labels'
+import RenderFunction, { RenderFunc } from '../../_components/render-function'
 import { getDayjsValue } from '../../_utils/date'
+import { createNamespace } from '../../_utils/global-config'
+import { isArray, isFunction } from '../../_utils/is'
 import pick from '../../_utils/pick'
+import CButton from '../../button/base'
+import { useI18n } from '../../locale'
+import TimePanel from '../../time/picker/Panel.vue'
+import TimeColumn from '../../time/picker/TimeColumn.vue'
+import DatePanel from './panels/date/Index.vue'
+import PanelFooter from './panels/Footer.vue'
+import MonthPanel from './panels/month/Index.vue'
+import QuarterPanel from './panels/quarter/Index.vue'
+import PanelShortcuts from './panels/Shortcuts.vue'
+import WeekPanel from './panels/week/Index.vue'
+import YearPanel from './panels/year/Index.vue'
 import type {
-  ShortcutType,
+  CalendarValue,
   DateRangePickerProps,
   Mode,
-  RangeDisabledTime,
   RangeDisabledDate,
-  CalendarValue,
-  WeekStart,
+  RangeDisabledTime,
+  ShortcutType,
   StartHeaderProps,
+  WeekStart,
 } from './types'
-import PanelShortcuts from './panels/Shortcuts.vue'
-import PanelFooter from './panels/Footer.vue'
-import DatePanel from './panels/date/Index.vue'
-import WeekPanel from './panels/week/Index.vue'
-import MonthPanel from './panels/month/Index.vue'
-import YearPanel from './panels/year/Index.vue'
-import QuarterPanel from './panels/quarter/Index.vue'
-import RenderFunction, { RenderFunc } from '../../_components/render-function'
 import { normalizeRangeValue } from './utils'
 
 export default defineComponent({
   name: createNamespace('date-range-picker-panel').name,
   components: {
+    CButton,
+    TimeColumn,
+    TimePanel,
+    IconClockCircle,
+    IconCalendar,
     PanelShortcuts,
     PanelFooter,
     RenderFunction,
@@ -126,6 +216,9 @@ export default defineComponent({
     QuarterPanel,
   },
   props: {
+    quickTimeDisabled: Function as PropType<(date: Date, side: 'start' | 'end') => boolean>,
+    rangeGrouping: String as PropType<'endpoint' | 'part'>,
+    activeIndex: { type: Number, default: 0 },
     mode: {
       type: String as PropType<Mode>,
       default: 'date',
@@ -158,6 +251,7 @@ export default defineComponent({
       type: String as PropType<DateRangePickerProps['shortcutsPosition']>,
       default: 'bottom',
     },
+    displayFormat: String,
     format: {
       type: String,
       required: true,
@@ -210,6 +304,7 @@ export default defineComponent({
     },
   },
   emits: [
+    'activate',
     'cell-click',
     'cell-mouse-enter',
     'range-mouse-leave',
@@ -317,7 +412,8 @@ export default defineComponent({
     function getDisabledDateFunc(index: 0 | 1) {
       return (current: Date) =>
         (props.disabled[0] && props.disabled[1]) ||
-        (isFunction(disabledDate?.value) && disabledDate.value!(current, index === 0 ? 'start' : 'end')) || false
+        (isFunction(disabledDate?.value) && disabledDate.value!(current, index === 0 ? 'start' : 'end')) ||
+        false
     }
 
     function getDisabledTimeFunc(index: 0 | 1) {
@@ -366,7 +462,112 @@ export default defineComponent({
       onHeaderLabelClick: onEndPanelHeaderLabelClick,
     }))
 
+    const { t } = useI18n()
+    const calendars = { date: DatePanel, week: WeekPanel, month: MonthPanel, year: YearPanel, quarter: QuarterPanel }
+    const groupedCalendars = computed(() => {
+      const endpoint = props.activeIndex === 1 ? 1 : 0
+      const selection = {
+        value: props.value[endpoint],
+        rangeValues: props.rangeGrouping === 'part' ? props.value : undefined,
+        disabledDate: getDisabledDateFunc(endpoint),
+        dateRender: getDateRenderFunc(endpoint),
+      }
+      const first = {
+        component: calendars[startHeaderMode.value || props.mode],
+        bindings: { ...startPanelProps.value, ...selection },
+      }
+      if (props.rangeGrouping === 'endpoint') {
+        return [
+          {
+            ...first,
+            bindings: {
+              ...first.bindings,
+              headerOperations: {
+                ...props.startHeaderProps.headerOperations,
+                ...props.endHeaderProps.headerOperations,
+              },
+            },
+          },
+        ]
+      }
+      return [
+        first,
+        { component: calendars[endHeaderMode.value || props.mode], bindings: { ...endPanelProps.value, ...selection } },
+      ]
+    })
+    const showQuickTime = computed(() => props.rangeGrouping === 'endpoint' && props.showTime && props.mode === 'date')
+    const quickTimeDate = computed(() => props.value[props.activeIndex] ?? props.startHeaderProps.headerValue)
+    const quickTimes = computed(() => {
+      const index = props.activeIndex
+      const step = props.timePickerProps?.step
+      return Array.from({ length: 48 }, (_, slot) => {
+        const hour = Math.floor(slot / 2)
+        const minute = (slot % 2) * 30
+        const candidate = quickTimeDate.value.hour(hour).minute(minute).second(0).millisecond(0)
+        const label = String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0')
+        const disabled =
+          props.disabled[index] ||
+          candidate.hour() !== hour ||
+          hour % (step?.hour || 1) !== 0 ||
+          minute % (step?.minute || 1) !== 0 ||
+          props.quickTimeDisabled?.(candidate.toDate(), index ? 'end' : 'start')
+        return {
+          label,
+          value: label,
+          candidate,
+          disabled,
+          selected: !!props.value[index] && candidate.isSame(props.value[index], 'second'),
+        }
+      }).filter((item) => !item.disabled || !props.timePickerProps?.hideDisabledOptions)
+    })
+    const quickScrollValue = computed(() => {
+      const current = props.value[props.activeIndex] ?? props.timePickerValue?.[props.activeIndex]
+      if (!current) return undefined
+      const target = current.hour() * 60 + current.minute()
+      return (
+        quickTimes.value.find((item) => item.candidate.hour() * 60 + item.candidate.minute() >= target)?.value ??
+        quickTimes.value[quickTimes.value.length - 1]?.value
+      )
+    })
+    function selectQuickTime(label: string | number) {
+      const item = quickTimes.value.find((item) => item.value === label)
+      if (item && !item.disabled) emit('time-picker-select', item.candidate, props.activeIndex ? 'end' : 'start')
+    }
     return {
+      t,
+      groupedCalendars,
+      shortLabels: usePickerRangeLabels(() => 'time'),
+      showQuickTime,
+      quickTimes,
+      quickScrollValue,
+      selectQuickTime,
+      summaryValue: (index: number) =>
+        props.value[index]?.format(
+          props.mode === 'quarter'
+            ? 'YYYY-[Q]Q'
+            : props.showTime
+              ? 'YYYY-MM-DD'
+              : (props.displayFormat ?? props.format),
+        ),
+      timeIndexes: computed(() => (props.rangeGrouping === 'part' ? [0, 1] : [props.activeIndex])),
+      timeBindings: (index: number) => ({
+        format: props.timePickerProps?.format,
+        step: props.timePickerProps?.step,
+        use12Hours: props.timePickerProps?.use12Hours,
+        hideDisabledOptions: props.timePickerProps?.hideDisabledOptions,
+        ...props.disabledTime?.(
+          (props.value[index] ?? props.startHeaderProps.headerValue).toDate(),
+          index ? 'end' : 'start',
+        ),
+      }),
+      endpointLabel: (index: number) =>
+        t(
+          props.showTime
+            ? index
+              ? 'datePicker.endTime'
+              : 'datePicker.startTime'
+            : `datePicker.rangePlaceholder.${props.mode}.${index}`,
+        ),
       pick,
       classNames,
       showShortcuts,

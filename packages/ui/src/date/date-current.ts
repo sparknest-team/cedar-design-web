@@ -12,7 +12,7 @@ export const dateNowProps = {
 }
 export const dateRangeInteractionProps = {
   /** 交互候选反序时，是否连同日期交换时间；模型/手输/快捷项不重排。 */
-  exchangeTime: { type: Boolean, default: true },
+  exchangeTime: { type: Boolean, default: undefined },
 }
 export function provideDateCurrent(value: () => boolean) {
   provide(currentKey, computed(value))

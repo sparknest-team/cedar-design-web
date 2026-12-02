@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
+import { buildLibrary } from '@sparknest/ui-build-vue'
 import { getChildren, isImportDeclaration, isObjectLiteralExpression, isVariableStatement } from 'typescript/ast'
 import { API } from 'typescript/sync'
-import { buildLibrary } from '../../../design-ui/packages/ui-build/src/index.mjs'
 import { verifyTableCoreConsumers } from './table-core-consumers.mjs'
 import { assertTableLayoutContract, withoutTableSourceComments } from './table-layout-contract.mjs'
 import { buildTableOrchestrationBrowser } from './table-orchestration-browser.mjs'
@@ -273,7 +273,6 @@ try {
   await cp(resolve(sourceUi, 'reset'), resolve(snapshot, 'reset'), { recursive: true })
   await symlink(resolve(ui, 'node_modules'), resolve(snapshot, 'node_modules'))
   await symlink(resolve(root, 'node_modules'), resolve(workspace, 'cedar-design-web/node_modules'))
-  await symlink(resolve(dirname(root), 'design-ui'), resolve(workspace, 'design-ui'))
   // The release declaration transform discovers the same minimum Vue runtime.
   await buildLibrary({
     root: snapshot,
@@ -447,7 +446,7 @@ try {
       ).version,
       vue: require('vue/package.json').version,
       lockfile: hash(await readFile(resolve(root, 'pnpm-lock.yaml'))),
-      buildCore: hash(await readFile(resolve(dirname(root), 'design-ui/packages/ui-build/src/index.mjs'))),
+      buildCore: hash(await readFile(new URL(import.meta.resolve('@sparknest/ui-build-vue')))),
     },
     external: ['vue', '@vue/shared'],
     note: 'Production package consumers with Vue/@vue/shared external. full/basicProps/frozenProps use the complete Table and table/style. Optional core fixtures use the explicit Core and core/style entries; state and client algorithms are measured separately. These bytes do not establish device performance.',

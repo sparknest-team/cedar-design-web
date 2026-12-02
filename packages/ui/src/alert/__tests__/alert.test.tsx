@@ -1,6 +1,6 @@
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
-import { describe, test, expect, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { Alert } from '../index'
 
 describe('Alert', () => {
@@ -24,17 +24,19 @@ describe('Alert', () => {
     }
   })
 
-  test('default type hides built-in icon', async () => {
+  test('default status shows built-in icon', async () => {
     const wrapper = mount(Alert, { props: { status: 'default' } })
-    expect(wrapper.find('.c-alert__icon').exists()).toBe(false)
+    expect(wrapper.find('.c-alert__icon svg').exists()).toBe(true)
   })
 
-  test('default type shows custom icon slot', async () => {
+  test('showIcon controls the custom icon for default status', async () => {
     const wrapper = mount(Alert, {
       props: { status: 'default' },
       slots: { icon: () => <i class="custom-icon" /> },
     })
     expect(wrapper.find('.c-alert__icon .custom-icon').exists()).toBe(true)
+    await wrapper.setProps({ showIcon: false })
+    expect(wrapper.find('.c-alert__icon').exists()).toBe(false)
   })
 
   test('showIcon=false hides icon', async () => {

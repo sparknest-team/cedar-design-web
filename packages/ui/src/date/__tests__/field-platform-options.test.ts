@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { dateProps } from '../props'
 import { dateRangeProps } from '../../date-range/props'
+import { dateProps } from '../props'
 
 describe('desktop date field presentation boundaries', () => {
   it('does not expose no-op mobile view options', () => {
@@ -8,7 +8,8 @@ describe('desktop date field presentation boundaries', () => {
     expect(dateRangeProps).not.toHaveProperty('pickerProps')
     expect(dateRangeProps).not.toHaveProperty('datePickerProps')
     expect(dateProps).toHaveProperty('datePickerProps')
-    expect(dateRangeProps).toHaveProperty('dateRangePickerProps')
+    expect(dateRangeProps).not.toHaveProperty('dateRangePickerProps')
+    expect(dateRangeProps).toHaveProperty('shortcutsPosition')
     expect(dateProps).toHaveProperty('timePickerProps')
     expect(dateRangeProps).toHaveProperty('timePickerProps')
   })

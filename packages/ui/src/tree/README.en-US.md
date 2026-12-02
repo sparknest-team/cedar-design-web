@@ -157,7 +157,7 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 
 - `data`: Pass in `data` to generate the corresponding tree structure
 
-<demo src="./__demos__/search.vue"></demo>
+<demo src="./__demos__/en-US/search.vue"></demo>
 
 ### Draggable
 
@@ -176,13 +176,13 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 
 #### Configuration reference for this comparison
 
-| Configuration        | Purpose                                                                                                                  | Related examples   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| `data`               | Pass in `data` to generate the corresponding tree structure                                                              | Load More, Virtual |
-| `load-more`          | A callback for loading data asynchronously, returning a `Promise`                                                        | Load More          |
-| `block-node`         | Whether the node occupies a row                                                                                          | Virtual            |
-| `checkable`          | Add a checkbox before nodes                                                                                              | Virtual            |
-| `virtual-list-props` | Pass virtual list properties, pass in this parameter to turn on virtual scrolling, [VirtualListProps](#virtuallistprops) | Virtual            |
+| Configuration        | Purpose                                                                 | Related examples   |
+| -------------------- | ----------------------------------------------------------------------- | ------------------ |
+| `data`               | Pass in `data` to generate the corresponding tree structure             | Load More, Virtual |
+| `load-more`          | A callback for loading data asynchronously, returning a `Promise`       | Load More          |
+| `block-node`         | Whether the node occupies a row                                         | Virtual            |
+| `checkable`          | Add a checkbox before nodes                                             | Virtual            |
+| `virtual-list-props` | Pass [VirtualListProps](#virtuallistprops) to enable virtual scrolling. | Virtual            |
 
 <!-- demo-config-notes:end -->
 
@@ -228,7 +228,7 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 | allow-drop                        | Whether to allow release on a node when dragging                                                                                                                                         | `(options: {  dropNode: TreeNodeData;  dropPosition: -1 \| 0 \| 1;}) => boolean`                               |   `-`   |
 | filter-tree-node                  | Filter nodes and retain ancestors of matches                                                                                                                                             | `(node: TreeNodeData) => boolean`                                                                              |   `-`   |
 | search-value                      | Search node labels case-insensitively                                                                                                                                                    | `string`                                                                                                       |  `''`   |
-| virtual-list-props                | Pass virtual list properties, pass in this parameter to turn on virtual scrolling, [VirtualListProps](#virtuallistprops)                                                                 | `VirtualListProps`                                                                                             |   `-`   |
+| virtual-list-props                | Pass [VirtualListProps](#virtuallistprops) to enable virtual scrolling.                                                                                                                  | `VirtualListProps`                                                                                             |   `-`   |
 | default-expand-selected           | Whether to expand the parent node of the selected node by default                                                                                                                        | `boolean`                                                                                                      | `false` |
 | default-expand-checked            | Whether to expand the parent node of the checked node by default                                                                                                                         | `boolean`                                                                                                      | `false` |
 | auto-expand-parent                | Whether to automatically expand the parent node of the expanded node                                                                                                                     | `boolean`                                                                                                      | `true`  |

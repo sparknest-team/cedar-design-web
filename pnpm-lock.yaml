@@ -28,9 +28,13 @@ catalogs:
 overrides:
   typescript: 7.1.0-beta
 
-pnpmfileChecksum: sha256-ycTtdlPWxhwC77x3j3suXB0IABrI76OytB2pUU12xrQ=
-
 patchedDependencies:
+  '@sparknest/ui-build-vue@1.8.2':
+    hash: 5daba801ccdd52fc54fa5ef99773da187028e276555f04a2acfa1670481064d2
+    path: patches/ui-build-content-mapper-workers.patch
+  '@sparknest/vuepress-plugins-vue@1.8.2':
+    hash: c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87
+    path: patches/ui-docs-authored-check.patch
   '@vuepress/bundler-vite@2.0.0-rc.32':
     hash: 4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d
     path: patches/vuepress-bundler-vite-main-entry.patch
@@ -52,8 +56,14 @@ importers:
         specifier: ^0.1.5
         version: 0.1.5(@vue/compiler-sfc@3.5.46)(prettier@3.10.1)
       '@sparknest/theme-contract-vue':
-        specifier: ^1.7.1
-        version: 1.7.1
+        specifier: ^1.8.2
+        version: 1.8.2
+      '@sparknest/ui-build-vue':
+        specifier: 1.8.2
+        version: 1.8.2(patch_hash=5daba801ccdd52fc54fa5ef99773da187028e276555f04a2acfa1670481064d2)(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+      '@sparknest/vuepress-plugins-vue':
+        specifier: 1.8.2
+        version: 1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(4bb9c48cf4393f0926f53e7c8273b473)
       '@vue/compiler-sfc':
         specifier: 'catalog:'
         version: 3.5.46
@@ -94,8 +104,8 @@ importers:
         specifier: ^8.8.1
         version: 8.8.1(@types/node@26.6.11)
       '@sparknest/ui-build-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: ^1.8.2
+        version: 1.8.2(patch_hash=5daba801ccdd52fc54fa5ef99773da187028e276555f04a2acfa1670481064d2)(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       conventional-changelog:
         specifier: ^8.1.3
         version: 8.1.3
@@ -121,8 +131,8 @@ importers:
   packages/icons:
     devDependencies:
       '@sparknest/ui-build-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: ^1.8.2
+        version: 1.8.2(patch_hash=5daba801ccdd52fc54fa5ef99773da187028e276555f04a2acfa1670481064d2)(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@vitejs/plugin-vue':
         specifier: 6.0.11
         version: 6.0.11(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
@@ -288,11 +298,11 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
       '@sparknest/ui-doc-preview-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(vue@3.5.46(typescript@7.1.0-beta))
+        specifier: ^1.8.2
+        version: 1.8.2(vue@3.5.46(typescript@7.1.0-beta))
       '@sparknest/vuepress-plugins-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(4bb9c48cf4393f0926f53e7c8273b473)
+        specifier: ^1.8.2
+        version: 1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(4bb9c48cf4393f0926f53e7c8273b473)
       '@types/fs-extra':
         specifier: ^11.0.4
         version: 11.0.4
@@ -487,7 +497,7 @@ importers:
         version: 2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.62.2)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
       vuepress-plugin-md-enhance:
         specifier: ^2.0.0-rc.111
-        version: 2.0.0-rc.111(aca95ed7c2349cc440635d77cb40946d)
+        version: 2.0.0-rc.111(ea04b2ce88e439551a18a2d2c45acb00)
       vuepress-theme-hope:
         specifier: ^2.0.0-rc.111
         version: 2.0.0-rc.111(64f8c98dc7b7a2f68c3567abd1dbf509)
@@ -499,8 +509,8 @@ importers:
         version: link:../shared
     devDependencies:
       '@sparknest/ui-build-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: ^1.8.2
+        version: 1.8.2(patch_hash=5daba801ccdd52fc54fa5ef99773da187028e276555f04a2acfa1670481064d2)(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -2415,13 +2425,13 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
-  '@sparknest/theme-contract-vue@1.7.1':
-    resolution: {integrity: sha512-Ppbo059B7CtdOLs4XxywmGXr2GErwnV8SFJqnWTnQUegDeuHtgcLl8L8snQ1NTipil6A2WffH75ky3wwyl/Z3Q==}
+  '@sparknest/theme-contract-vue@1.8.2':
+    resolution: {integrity: sha512-LS0BeBUThHJ8JAR0twAgglrJAbGvHkR0EDQ9w/M2d5wpgZ/14DDeYG1BnoQhPmk9LoeDrKLmp5GtKKsJLXAXtw==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@sparknest/ui-build-vue@1.7.1':
-    resolution: {integrity: sha512-4pAiCEzwa8l7WqCLRVv6yNEtNbHz07wbDbPd+RE+XwlGBiA3XDJmM23zEcI7a3Ncb4D5/eIhdFp/Vs49fWUzng==}
+  '@sparknest/ui-build-vue@1.8.2':
+    resolution: {integrity: sha512-diQhWLhJvj6OtO8W8MpFw0kUov/yNvJNrRE4MCnyHUItAG2M5bjxx2YJG6z70yP2AK+UXeE6BPMDf8sZ+hSa7Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2431,13 +2441,13 @@ packages:
       typescript:
         optional: true
 
-  '@sparknest/ui-doc-preview-vue@1.7.1':
-    resolution: {integrity: sha512-c687aJPm5Apcan1EMLCun8/apHN1uln2IuGXoP6Ia1Mi1SzlXIJS3OgeErvtZZik3SFY/VsMT8fYqnLGxP7z2w==}
+  '@sparknest/ui-doc-preview-vue@1.8.2':
+    resolution: {integrity: sha512-WFEDo2xpDQDhzZfY+VAWY8BQ8thwR4HOCLMqjAutsoetlwpAi8zS8PJgCCDSpjI9yxDEf/6cQnBvof26Rn/V7Q==}
     peerDependencies:
       vue: '>=3.2'
 
-  '@sparknest/vuepress-plugins-vue@1.7.1':
-    resolution: {integrity: sha512-OWlyx7s8hawauxKLpIYMFxPdJMW+wJJxrmUQ33/R7YcUm4Du5C1R+n9ZpYUM2sUng53+aYYky838arheYEW4Lg==}
+  '@sparknest/vuepress-plugins-vue@1.8.2':
+    resolution: {integrity: sha512-cWGqXyLBL/7c13RX9qEVlc4uX+z81quTytdxenGJmeQbHSJjPjJ/jkPclISFtGVX4oNurPOxjnOu/wefDk6B6w==}
     hasBin: true
     peerDependencies:
       vue: ^3.5.46
@@ -6353,6 +6363,7 @@ packages:
       sass: ^1.108.2
       sass-embedded: ^1.108.2
       sass-loader: ^17.1.0
+      typescript: 7.1.0-beta
       vuepress: 2.0.0-rc.32
     peerDependenciesMeta:
       '@vue/repl':
@@ -6366,6 +6377,8 @@ packages:
       sass-embedded:
         optional: true
       sass-loader:
+        optional: true
+      typescript:
         optional: true
 
   vuepress-shared@2.0.0-rc.111:
@@ -8216,9 +8229,9 @@ snapshots:
 
   '@sindresorhus/merge-streams@4.0.0': {}
 
-  '@sparknest/theme-contract-vue@1.7.1': {}
+  '@sparknest/theme-contract-vue@1.8.2': {}
 
-  '@sparknest/ui-build-vue@1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)':
+  '@sparknest/ui-build-vue@1.8.2(patch_hash=5daba801ccdd52fc54fa5ef99773da187028e276555f04a2acfa1670481064d2)(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)':
     dependencies:
       '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
       '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
@@ -8242,11 +8255,11 @@ snapshots:
       - tsx
       - yaml
 
-  '@sparknest/ui-doc-preview-vue@1.7.1(vue@3.5.46(typescript@7.1.0-beta))':
+  '@sparknest/ui-doc-preview-vue@1.8.2(vue@3.5.46(typescript@7.1.0-beta))':
     dependencies:
       vue: 3.5.46(typescript@7.1.0-beta)
 
-  '@sparknest/vuepress-plugins-vue@1.7.1(4bb9c48cf4393f0926f53e7c8273b473)':
+  '@sparknest/vuepress-plugins-vue@1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(4bb9c48cf4393f0926f53e7c8273b473)':
     dependencies:
       '@mdit-vue/shared': 4.0.0
       '@vuepress/core': 2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.62.2)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -12787,7 +12800,7 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  vuepress-plugin-md-enhance@2.0.0-rc.111(aca95ed7c2349cc440635d77cb40946d):
+  vuepress-plugin-md-enhance@2.0.0-rc.111(ea04b2ce88e439551a18a2d2c45acb00):
     dependencies:
       '@mdit/helper': 1.2.1(markdown-it@15.0.3)
       '@mdit/plugin-container': 2.2.0(markdown-it@15.0.3)
@@ -12797,7 +12810,6 @@ snapshots:
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@7.1.0-beta))
       balloon-css: 1.2.0
       js-yaml: 5.5.0
-      typescript: 7.1.0-beta
       vue: 3.5.46(typescript@7.1.0-beta)
       vuepress: 2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.62.2)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
       vuepress-shared: 2.0.0-rc.111(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(typescript@7.1.0-beta)(vuepress@2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.62.2)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta)))
@@ -12807,6 +12819,7 @@ snapshots:
       sandpack-vue3: 3.1.12(vue@3.5.46(typescript@7.1.0-beta))
       sass: 1.108.2
       sass-embedded: 1.108.2
+      typescript: 7.1.0-beta
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
       - '@vuepress/bundler-vite'
@@ -12869,7 +12882,7 @@ snapshots:
       vue: 3.5.46(typescript@7.1.0-beta)
       vuepress: 2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.62.2)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
       vuepress-plugin-components: 2.0.0-rc.111(b8ce83ba218b5763cb27f24c7784b4b0)
-      vuepress-plugin-md-enhance: 2.0.0-rc.111(aca95ed7c2349cc440635d77cb40946d)
+      vuepress-plugin-md-enhance: 2.0.0-rc.111(ea04b2ce88e439551a18a2d2c45acb00)
       vuepress-shared: 2.0.0-rc.111(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(typescript@7.1.0-beta)(vuepress@2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(@vuepress/bundler-vite@2.0.0-rc.32(patch_hash=4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d)(@types/markdown-it@14.2.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.62.2)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.6.1)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta)))
     optionalDependencies:
       '@vuepress/plugin-prismjs': 2.0.0-rc.139(bf0a039362afa5667b54f7d9935c1c4c)

@@ -1,8 +1,11 @@
 # alert Specification
 
 ## Purpose
+
 TBD - created by archiving change align-alert-spec. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Alert 渲染基础结构
 
 `Alert` 组件 SHALL 渲染一个 `role="alert"` 的根容器，按出现顺序包含可选的 `icon` 槽、内容区（`title` + `default` slot 或 `message` prop）、可选 `action` 槽、可选 `close-icon` 槽。
@@ -19,20 +22,20 @@ TBD - created by archiving change align-alert-spec. Update Purpose after archive
 - **WHEN** 使用方同时传 `message="A"` 和默认 slot 内容 `B`
 - **THEN** 渲染默认 slot 内容 `B`，不渲染 `message`
 
-### Requirement: type 枚举与配色
+### Requirement: status 枚举与配色
 
-`Alert` 的 `type` prop SHALL 接受 `'info' | 'success' | 'warning' | 'danger' | 'default'` 五个取值，默认 `'info'`。每个取值对应一组颜色 token 与默认图标（`default` 类型不渲染默认图标）。
+`Alert` 的 `status` prop SHALL 接受 `'info' | 'success' | 'warning' | 'danger' | 'default'` 五个取值，默认 `'info'`。每个取值对应一组颜色 token 与默认图标。
 
-#### Scenario: 五种 type 各自渲染对应 modifier 类
+#### Scenario: 五种 status 各自渲染对应 modifier 类
 
-- **WHEN** `type` 分别为 `info` / `success` / `warning` / `danger` / `default`
+- **WHEN** `status` 分别为 `info` / `success` / `warning` / `danger` / `default`
 - **THEN** 根元素分别带 `c-alert--info` / `c-alert--success` / `c-alert--warning` / `c-alert--danger` / `c-alert--default`（PC 端；移动端前缀为 `mp-alert--`）
 
-#### Scenario: type='default' 不渲染默认图标
+#### Scenario: status='default' 默认展示中性信息图标
 
-- **WHEN** `type='default'` 且使用方未提供 `icon` slot
-- **THEN** 不渲染 icon 容器
-- **WHEN** `type='default'` 且使用方提供了 `icon` slot
+- **WHEN** `status='default'` 且使用方未提供 `icon` slot
+- **THEN** 渲染中性信息图标
+- **WHEN** `status='default'` 且使用方提供了 `icon` slot
 - **THEN** 渲染 icon 容器并展示 slot 内容
 
 ### Requirement: variant 三态外观
@@ -67,7 +70,7 @@ TBD - created by archiving change align-alert-spec. Update Purpose after archive
 
 ### Requirement: showIcon 控制图标显示
 
-`Alert` 的 `showIcon` prop SHALL 默认为 `true`。值为 `false` 时不渲染 icon 容器（即使有默认图标）；值为 `true` 时按 type 渲染默认图标，可由 `icon` slot 覆盖。
+`Alert` 的 `showIcon` prop SHALL 默认为 `true`。值为 `false` 时不渲染 icon 容器（即使有默认图标）；值为 `true` 时按 status 渲染默认图标，可由 `icon` slot 覆盖。
 
 #### Scenario: showIcon=false 隐藏图标
 
@@ -146,4 +149,3 @@ TBD - created by archiving change align-alert-spec. Update Purpose after archive
 - **WHEN** 检查任一端 `alert.vue` / `Alert.vue`
 - **THEN** 不存在 `defineOptions({ name: 'CAlert' })` / `defineOptions({ name: 'MpAlert' })` / `defineOptions({ name: 'Alert' })` 这类硬编码
 - **AND** 存在 `defineOptions({ name: createNamespace('alert').name })`
-

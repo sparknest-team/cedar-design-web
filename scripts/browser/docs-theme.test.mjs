@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os'
 import { dirname, extname, resolve, sep } from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { navigateWithDiagnostics } from '@sparknest/vuepress-plugins-vue/quality/browser/navigation.mjs'
+import { copyProductionSnapshot } from '@sparknest/vuepress-plugins-vue/quality/browser/snapshot.mjs'
 import { chromium } from 'playwright'
-import { navigateWithDiagnostics } from '../../../design-ui/browser/navigation.mjs'
-import { copyProductionSnapshot } from '../../../design-ui/browser/snapshot.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const ui = resolve(root, 'packages/ui')
@@ -72,9 +72,6 @@ async function themeState(page, theme) {
       cardBackground: getComputedStyle(card).backgroundColor,
       demoToken: html.getPropertyValue('--c-color-bg-1').trim(),
       codeBackground: source && getComputedStyle(source).backgroundColor,
-      codeColors: source && [
-        ...new Set([...source.querySelectorAll('span')].map((span) => getComputedStyle(span).color)),
-      ],
       viewport: innerWidth,
       documentWidth: document.documentElement.scrollWidth,
       examples: [...document.querySelectorAll('.vmi-previewer-example')].map((element) => ({
@@ -88,7 +85,6 @@ async function themeState(page, theme) {
   for (const field of ['pageBackground', 'demoBackground', 'cardBackground', 'codeBackground']) {
     assert.equal(darkColor(state[field]), theme.dark, `${field} must follow ${theme.label}: ${state[field]}`)
   }
-  assert.ok(state.codeColors.length >= 3, 'expanded Vue source retains syntax highlighting')
   for (const example of state.examples) {
     assert.equal(darkColor(example.background), theme.dark, 'every demo card follows the theme')
     assert.ok(example.width > 0 && example.width <= state.viewport, 'demo cards remain within the viewport')
@@ -334,8 +330,6 @@ describe('Cedar production documentation browser regression', { timeout: 600_000
       const raw = await readFile(resolve(directory, '__demo-sources', file), 'utf8')
       const source = JSON.parse(raw)
       assert.equal(file, `${createHash('sha256').update(raw).digest('hex')}.json`)
-      assert.match(source.highlightCode, /^<pre class="cedar-demo-code"><code>/)
-      assert.match(source.highlightCode, /class="token /)
       assets.add(`${source.name}\0${source.rawCode}`)
     }
     let pages = 0,

@@ -12,9 +12,21 @@ permalink: /components/date-range-picker/
 
 离开快捷项后的100ms是交互宽限，不是CSS动画结束时间，不提交模型。新预览／单元格选择／配置或模型变化、停用卸载会使旧等待失效；旧回调不能清新预览或输入草稿。表头渲染等待按原预览归属一次消费，离开后的宽限期仍可正常显示预览表头；激活不恢复旧任务。
 
-
-
 表单字段请使用 [`DateRange`](/components/date-range/)。单日期面板请使用 [`DatePicker`](/components/date-picker/)。
+
+## 范围分组
+
+`endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
+
+起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
+
+### 季度范围
+
+`endpoint` 显示一个年份，`part` 并排显示两个年份。设置 `range-grouping="part"` 可跨年依次选起止季度。设置 `range-grouping="endpoint"` 可只改选中的一端。
+
+<demo src="./__demos__/picker/quarter-range.vue"></demo>
 
 ## 基础示例
 
@@ -27,13 +39,15 @@ permalink: /components/date-range-picker/
 ### 选择类型
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `type` | 面板类型 | 选择类型、窄屏与组合面板 |
-| `disable-confirm` | 选择后立即提交 | 窄屏与组合面板 |
-| `show-time` | 选择时间 | 窄屏与组合面板 |
+| 配置              | 作用           | 相关示例                 |
+| ----------------- | -------------- | ------------------------ |
+| `type`            | 面板类型       | 选择类型、窄屏与组合面板 |
+| `disable-confirm` | 选择后立即提交 | 窄屏与组合面板           |
+| `show-time`       | 选择时间       | 窄屏与组合面板           |
+
 <!-- demo-config-notes:end -->
 
 通过 `type` 切换日 / 周 / 月 / 年 / 季度范围。
@@ -51,15 +65,17 @@ permalink: /components/date-range-picker/
 ### 禁用部分日期
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `disabled-date` | 禁用日期 | 禁用部分日期 |
-| `show-time` | 选择时间 | 带时间 |
-| `default-value` | 非受控初始值，仅初始化读取 | 带时间 |
-| `disable-confirm` | 选择后立即提交 | 端点锁定 |
-| `disabled` | 禁用 | 端点锁定 |
+| 配置              | 作用                       | 相关示例     |
+| ----------------- | -------------------------- | ------------ |
+| `disabled-date`   | 禁用日期                   | 禁用部分日期 |
+| `show-time`       | 选择时间                   | 带时间       |
+| `default-value`   | 非受控初始值，仅初始化读取 | 带时间       |
+| `disable-confirm` | 选择后立即提交             | 端点锁定     |
+| `disabled`        | 禁用                       | 端点锁定     |
+
 <!-- demo-config-notes:end -->
 
 <demo src="./__demos__/picker/disabled-parts.vue"></demo>
@@ -89,13 +105,15 @@ permalink: /components/date-range-picker/
 ### 字段与嵌入式面板
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
+| 配置                | 作用                            | 相关示例         |
+| ------------------- | ------------------------------- | ---------------- |
 | `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 字段与嵌入式面板 |
-| `disable-confirm` | 选择后立即提交 | 字段与嵌入式面板 |
-| `disabled-date` | 禁用日期 | 字段与嵌入式面板 |
+| `disable-confirm`   | 选择后立即提交                  | 字段与嵌入式面板 |
+| `disabled-date`     | 禁用日期                        | 字段与嵌入式面板 |
+
 <!-- demo-config-notes:end -->
 
 字段管理输入与浮层，纯面板直接嵌入页面。日历周起点统一为 day-start-of-week（数字 0～6，0 为周日），动态修改立即生效。
@@ -118,17 +136,19 @@ The “disable day 20 as the end” switch changes `disabled-date` dynamically. 
 
 纯面板不接收 open/default-open、popup-container、placement、trigger-props、placeholder、variant、clearable 等字段/浮层属性。浮层配置请使用 Date/DateRange 的 popup-props；输入可编辑性使用字段 input-editable。确认区只由 disable-confirm 控制。
 
-| 参数                | 说明                            | 类型                                       | 默认值  |
-| ------------------- | ------------------------------- | ------------------------------------------ | ------- |
-| `model-value`       | 绑定值                          | `(Date \| string \| number)[]`             | `-`     |
-| `type`              | 面板类型                        | `date \| week \| month \| year \| quarter` | `date`  |
-| `format`            | 展示格式                        | `string`                                   | `-`     |
-| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | `DateWeekStart`                            | `0`     |
-| `readonly`          | 只读，不更改选择                | `boolean`                                  | `false` |
-| `time-picker-props` | 本库时间面板展示选项            | `Partial<TimePickerProps>`                 | `-`     |
-| `show-time`         | 选择时间                        | `boolean`                                  | `false` |
-| `disabled`          | 禁用                            | `boolean \| boolean[]`                     | `-`     |
-| `disabled-date`     | 禁用日期                        | `Function`                                 | `-`     |
+| 参数                | 说明                                                                                                                                                                                                   | 类型                                       | 默认值  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ | ------- |
+| `show-now-button`   | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端                                                                                                                                                       | `boolean`                                  | `true`  |
+| `range-grouping`    | `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part`                         | `part`  |
+| `model-value`       | 绑定值                                                                                                                                                                                                 | `(Date \| string \| number)[]`             | `-`     |
+| `type`              | 面板类型                                                                                                                                                                                               | `date \| week \| month \| year \| quarter` | `date`  |
+| `format`            | 展示格式                                                                                                                                                                                               | `string`                                   | `-`     |
+| `day-start-of-week` | 每周第一天（仅日历），整数 0～6                                                                                                                                                                        | `DateWeekStart`                            | `0`     |
+| `readonly`          | 只读，不更改选择                                                                                                                                                                                       | `boolean`                                  | `false` |
+| `time-picker-props` | 本库时间面板展示选项                                                                                                                                                                                   | `Partial<TimePickerProps>`                 | `-`     |
+| `show-time`         | 选择时间                                                                                                                                                                                               | `boolean`                                  | `false` |
+| `disabled`          | 禁用                                                                                                                                                                                                   | `boolean \| boolean[]`                     | `-`     |
+| `disabled-date`     | 禁用日期                                                                                                                                                                                               | `Function`                                 | `-`     |
 
 ### 日期族统一契约
 
@@ -136,8 +156,8 @@ The “disable day 20 as the end” switch changes `disabled-date` dynamically. 
 | ----------------- | ------------------------------------------------------- | ------------------------------------------------ | ------- |
 | `default-value`   | 非受控初始值，仅初始化读取                              | DateValue / DateValue[]                          | —       |
 | `value-format`    | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | string                                           | 随 type |
-| `min` | 最小日期，包含端点；字符串按 value-format 解析 | DateValue | — |
-| `max` | 最大日期，包含端点；字符串按 value-format 解析 | DateValue | — |
+| `min`             | 最小日期，包含端点；字符串按 value-format 解析          | DateValue                                        | —       |
+| `max`             | 最大日期，包含端点；字符串按 value-format 解析          | DateValue                                        | —       |
 | `disabled-time`   | 当前日期、端点的时间禁用列表                            | (date: Date, side: DateSide) => DateDisabledTime | —       |
 | `disable-confirm` | 选择后立即提交                                          | boolean                                          | true    |
 
@@ -170,7 +190,7 @@ The “disable day 20 as the end” switch changes `disabled-date` dynamically. 
 
 ### 交互时间交换
 
-exchange-time 默认 true，反序交互交换整个日期时间端点；false 只交换日期，保留起止位置的时间。重排后继续校验端点规则、时间禁用和锁定端点；模型、手输与快捷项不自动重排。show-current 仅控制当前日期高亮，范围面板不提供 show-now-button。详见 [当前日期与范围策略](/components/date-picker/#当前日期与范围策略)。
+exchange-time 默认 true，反序交互交换整个日期时间端点；false 只交换日期，保留起止位置的时间。重排后继续校验端点规则、时间禁用和锁定端点；模型、手输与快捷项不自动重排。show-current 仅控制当前日期高亮，范围面板默认显示“此刻”，可用 `:show-now-button="false"` 隐藏。详见 [当前日期与范围策略](/components/date-picker/#当前日期与范围策略)。
 
 ### 语言与嵌套日历参数
 

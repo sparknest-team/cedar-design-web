@@ -117,7 +117,7 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Period Text
 
-<demo src="./picker/__demos__/period-text.vue"></demo>
+<demo src="./picker/__demos__/period-text.en-US.vue"></demo>
 
 ### Text Entry
 
@@ -152,7 +152,9 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Field Panel Tools
 
-<demo src="./picker/__demos__/field-panel-tools.vue"></demo>
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
+<demo src="./picker/__demos__/field-panel-tools.en-US.vue"></demo>
 
 ### Field Protocol
 
@@ -381,7 +383,7 @@ Field default replaces the trigger; prefix/selected/suffix replace content, and 
 
 actions receives confirm/disabled/selectNow/nowDisabled, with both actions returning void. It has no Time-panel canConfirm/value arguments. disabled=true prevents confirmation. Standalone panels can replace the action region; the outer editing shell owns final saving in hosted editing, while the panel contributes auxiliary actions. Panel confirm is not the outer-save method.
 
-Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
+Range panels show Now by default. It updates the active endpoint draft. Click Confirm to apply it.
 
 Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; extra adds content. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
@@ -389,7 +391,7 @@ loading-icon is not wired to date fields or pure panels and is not available mer
 
 ### Presentation configuration and ranges
 
-datePickerProps/dateRangePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
+Date.datePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
 
 A range placeholder string applies to both endpoints; arrays configure each and missing entries are empty. readonly is separate from disabled; unset field state inherits Form. Cedar range-panel exchangeTime only handles reversed interactive candidates: true swaps their times, false retains endpoint times. It does not reorder external model/text/shortcut values. Maple does not expose this property.
 

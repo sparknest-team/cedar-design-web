@@ -7,6 +7,12 @@ permalink: /en/components/time-range-picker/
 
 Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
 
+## Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+<demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
+
 ## Basic examples
 
 ### Basic usage
@@ -20,14 +26,15 @@ Preview configuration: `:default-value="['09:00:00', '18:00:00']"`.
 ### Format
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `format` | Display format | Format, Use12Hours |
-| `use12-hours` | 12-hour clock | Use12Hours |
-<!-- demo-config-notes:end -->
+| Configuration | Purpose        | Related examples   |
+| ------------- | -------------- | ------------------ |
+| `format`      | Display format | Format, Use12Hours |
+| `use12-hours` | 12-hour clock  | Use12Hours         |
 
+<!-- demo-config-notes:end -->
 
 - `format`: Controls the displayed format.
 
@@ -44,17 +51,18 @@ Preview configuration: `:default-value="['09:00:00', '18:00:00']"`.
 ### Disabled Parts
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `format` | Display format | Bounds, Panel Behavior |
-| `disable-confirm` | Skip confirmation | No Confirm, Panel Behavior |
-| `step` | Hour/minute/second steps | Step |
-| `show-next-day` | Show next day when end precedes start, disabling endpoint exchange on confirmation | Show Next Day |
-| `hide-disabled-options` | Hide disabled time options | Panel Behavior |
-<!-- demo-config-notes:end -->
+| Configuration           | Purpose                                                                            | Related examples           |
+| ----------------------- | ---------------------------------------------------------------------------------- | -------------------------- |
+| `format`                | Display format                                                                     | Bounds, Panel Behavior     |
+| `disable-confirm`       | Skip confirmation                                                                  | No Confirm, Panel Behavior |
+| `step`                  | Hour/minute/second steps                                                           | Step                       |
+| `show-next-day`         | Show next day when end precedes start, disabling endpoint exchange on confirmation | Show Next Day              |
+| `hide-disabled-options` | Hide disabled time options                                                         | Panel Behavior             |
 
+<!-- demo-config-notes:end -->
 
 Preview configuration: `:default-value="['09:00:00', '18:00:00']"`, `:disabled-hours="() => [1, 2, 4, 14]"`, `:disabled-minutes="() => [1, 2, 3, 4, 14, 15, 16, 20, 50]"`, `:disabled-seconds="() => [1, 2, 3, 4, 5, 6, 7, 10, 14]"`.
 
@@ -113,19 +121,19 @@ The panel owns one draft/confirmation state, reused by its presentation. Example
 
 Single-time events carry formatted strings and Date objects; range events carry corresponding arrays. Use field `open-change` and `update:open` to manage the popup, and field `clear` for clearing the value.
 
-
 ### TimeRangePicker Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| `model-value` | Bound value | `(string \| number \| Date)[]` | `-` |
-| `format` | Display format | `string` | `-` |
-| `use12-hours` | 12-hour clock | `boolean` | `false` |
-| `hide-disabled-options` | Hide disabled time options | `boolean` | `false` |
-| `show-next-day` | Show next day when end precedes start, disabling endpoint exchange on confirmation | `boolean` | `false` |
-| `disable-confirm` | Skip confirmation | `boolean` | `false` |
-| `disabled` | Disable interaction | `boolean` | `false` |
-| `step` | Hour/minute/second steps | `object` | `-` |
+| Prop                    | Description                                                                            | Type                           | Default |
+| ----------------------- | -------------------------------------------------------------------------------------- | ------------------------------ | ------- |
+| `range-grouping`        | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part`             | `part`  |
+| `model-value`           | Bound value                                                                            | `(string \| number \| Date)[]` | `-`     |
+| `format`                | Display format                                                                         | `string`                       | `-`     |
+| `use12-hours`           | 12-hour clock                                                                          | `boolean`                      | `false` |
+| `hide-disabled-options` | Hide disabled time options                                                             | `boolean`                      | `false` |
+| `show-next-day`         | Show next day when end precedes start, disabling endpoint exchange on confirmation     | `boolean`                      | `false` |
+| `disable-confirm`       | Skip confirmation                                                                      | `boolean`                      | `false` |
+| `disabled`              | Disable interaction                                                                    | `boolean`                      | `false` |
+| `step`                  | Hour/minute/second steps                                                               | `object`                       | `-`     |
 
 ## CSS Variables
 

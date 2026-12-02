@@ -13,6 +13,7 @@ const reserved = new Set([
   'valueFormat',
   'timeZone',
   'showTime',
+  'rangeGrouping',
   'dateFields',
   'timeFields',
   'min',

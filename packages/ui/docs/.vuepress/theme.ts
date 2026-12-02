@@ -14,9 +14,6 @@ export default hopeTheme(
       name: '孟帅、吴甲明',
     },
 
-    // Navigation and component icons are bundled SVGs. Do not load the unused
-    // Font Awesome CDN scripts: scripts inserted before load can block it.
-
     logo: '/logo.svg',
 
     repo: 'https://github.com/sparknest-team/cedar-design-web',
@@ -50,6 +47,8 @@ export default hopeTheme(
     },
 
     plugins: {
+      // Cedar supplies its own SVG icons; the theme icon plugin loads Iconify from a CDN.
+      icon: false,
       activeHeaderLinks: false,
       redirect: { switchLocale: false },
       photoSwipe: false,

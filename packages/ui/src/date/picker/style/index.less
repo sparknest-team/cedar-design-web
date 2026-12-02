@@ -51,12 +51,22 @@
   box-shadow: none;
   max-width: 100%;
   min-width: 0;
-  .c-picker-header { flex-wrap: wrap; }
-  .c-picker-cell { min-width: 0; }
-  .c-picker-date-value { min-width: 0; max-width: 100%; }
-  .c-panel-date .c-picker-date-value { width: var(--c-date-picker-panel-cell-circle-height); }
-  .c-panel-year .c-picker-date { padding-inline: 0; }
-
+  .c-picker-header {
+    flex-wrap: wrap;
+  }
+  .c-picker-cell {
+    min-width: 0;
+  }
+  .c-picker-date-value {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .c-panel-date .c-picker-date-value {
+    width: var(--c-date-picker-panel-cell-circle-height);
+  }
+  .c-panel-year .c-picker-date {
+    padding-inline: 0;
+  }
 }
 .c-picker-container-panel-only .c-panel-date-inner,
 .c-picker-range-container-panel-only .c-panel-date-inner {
@@ -68,7 +78,10 @@
 
 .c-picker-container-panel-only .c-panel-date {
   flex-wrap: wrap;
-  .c-panel-date-inner { flex: 1 1 var(--c-date-picker-panel-date-width); min-width: 0; }
+  .c-panel-date-inner {
+    flex: 1 1 var(--c-date-picker-panel-date-width);
+    min-width: 0;
+  }
   .c-panel-date-timepicker {
     box-sizing: border-box;
     flex: 1 1 var(--c-date-picker-time-panel-min-width);
@@ -79,9 +92,13 @@
 .c-picker-container-panel-only .c-panel-year,
 .c-picker-container-panel-only .c-panel-quarter,
 .c-picker-container-panel-only .c-panel-week-inner,
-.c-picker-range-container-panel-only .c-panel-week-inner { max-width: 100%; }
+.c-picker-range-container-panel-only .c-panel-week-inner {
+  max-width: 100%;
+}
 .c-picker-container-panel-only .c-panel-date-with-view-tabs,
-.c-picker-range-container-panel-only .c-panel-date-with-view-tabs { min-width: 0; }
+.c-picker-range-container-panel-only .c-panel-date-with-view-tabs {
+  min-width: 0;
+}
 
 // Embedded calendars share the available width; narrow hosts stack the pair.
 .c-picker-range-container-panel-only {
@@ -106,8 +123,7 @@
 .c-picker {
   &-header {
     display: flex;
-    padding: var(~'--c-date-picker-header-padding-vertical')
-      var(~'--c-date-picker-header-padding-horizontal');
+    padding: var(~'--c-date-picker-header-padding-vertical') var(~'--c-date-picker-header-padding-horizontal');
     border-bottom: 1px solid var(~'--c-date-picker-panel-border-color');
 
     &-title {
@@ -137,7 +153,8 @@
       border: none;
       border-radius: var(~'--c-date-picker-switch-icon-border-radius');
       outline: none;
-      transition: all var(~'--c-date-picker-transition-duration-1') var(~'--c-date-picker-transition-timing-function-linear');
+      transition: all var(~'--c-date-picker-transition-duration-1')
+        var(~'--c-date-picker-transition-timing-function-linear');
       user-select: none;
       -webkit-appearance: none;
       appearance: none;
@@ -172,16 +189,14 @@
   }
 
   &-body {
-    padding: var(~'--c-date-picker-body-padding-vertical')
-      var(~'--c-date-picker-body-padding-horizontal');
+    padding: var(~'--c-date-picker-body-padding-vertical') var(~'--c-date-picker-body-padding-horizontal');
   }
 
   &-week-list {
     display: flex;
     box-sizing: border-box;
     width: 100%;
-    padding: var(~'--c-date-picker-body-padding-vertical')
-      var(~'--c-date-picker-body-padding-horizontal') 0
+    padding: var(~'--c-date-picker-body-padding-vertical') var(~'--c-date-picker-body-padding-horizontal') 0
       var(~'--c-date-picker-body-padding-horizontal');
 
     &-item {
@@ -233,12 +248,13 @@
   &-cell-selected &-date-value {
     color: var(~'--c-date-picker-panel-cell-text-color-selected');
     background-color: var(~'--c-date-picker-panel-cell-bg-selected');
-    transition: background-color var(~'--c-date-picker-transition-duration-1') var(~'--c-date-picker-transition-timing-function-linear');
+    transition: background-color var(~'--c-date-picker-transition-duration-1')
+      var(~'--c-date-picker-transition-timing-function-linear');
   }
 
-  &-cell-in-view:not(&-cell-selected):not(&-cell-range-start):not(&-cell-range-end):not(&-cell-hover-range-start):not(&-cell-hover-range-end):not(&-cell-disabled):not(
-      &-cell-week
-    )
+  &-cell-in-view:not(&-cell-selected):not(&-cell-range-start):not(&-cell-range-end):not(&-cell-hover-range-start):not(
+      &-cell-hover-range-end
+    ):not(&-cell-disabled):not(&-cell-week)
     &-date-value:hover {
     color: var(~'--c-date-picker-panel-cell-text-color-hover');
     background-color: var(~'--c-date-picker-panel-cell-bg-hover');
@@ -396,16 +412,19 @@
   align-items: flex-start;
   &--bottom {
     flex-direction: column;
-    > .c-date-shortcuts { order: 1; }
   }
-  &--right > .c-date-shortcuts { order: 1; }
+  &--right > .c-date-shortcuts {
+    order: 1;
+  }
 }
 .c-date-panel__main {
   min-width: 0;
   width: 100%;
   flex: 1 1 var(--c-date-picker-panel-date-width);
 }
-.c-date-panel__layout--bottom > .c-date-panel__main { flex-basis: auto; }
+.c-date-panel__layout--bottom > .c-date-panel__main {
+  flex-basis: auto;
+}
 .c-date-shortcuts {
   max-width: 100%;
   display: flex;
@@ -417,7 +436,20 @@
     overflow-wrap: anywhere;
     height: auto;
   }
-  &--left, &--right { flex-direction: column; }
+  &--bottom {
+    box-sizing: border-box;
+    margin-inline: var(--c-spacing-6);
+    padding-block: var(--c-sys-space-2);
+    border-block-start: 1px solid var(--c-date-picker-panel-border);
+    gap: var(--c-sys-space-2);
+    .c-button {
+      min-height: var(--c-size-6);
+    }
+  }
+  &--left,
+  &--right {
+    flex-direction: column;
+  }
 }
 
 .c-date-panel-actions {
@@ -445,8 +477,12 @@
 }
 
 .c-date-panel__main > .c-picker-container-panel-only,
-.c-date-panel__main > .c-picker-range-container-panel-only { border: 0; }
-.c-date-panel-actions { padding: var(--c-date-picker-actions-padding); }
+.c-date-panel__main > .c-picker-range-container-panel-only {
+  border: 0;
+}
+.c-date-panel-actions {
+  padding: var(--c-date-picker-actions-padding);
+}
 
 // Give floating panels a preferred width before applying narrow-host wrapping.
 // Each calendar uses the same width, with a separate column for single-date time selection.
@@ -474,17 +510,26 @@
   display: flex;
   flex-direction: column;
   max-height: var(--c-date-picker-popover-max-height);
-  > :first-child { min-height: 0; overflow: auto; }
-  > .c-date-panel-actions { flex-shrink: 0; }
+  > :first-child {
+    min-height: 0;
+    overflow: auto;
+  }
+  > .c-date-panel-actions {
+    flex-shrink: 0;
+  }
 }
 
-.c-date-panel-actions > .c-button--variant-text { margin-inline-end: auto; }
+.c-date-panel-actions > .c-button--variant-text {
+  margin-inline-end: auto;
+}
 
 // Shared preferred dimensions for independent and floating calendar panels.
 .c-date-panel__layout--standalone {
   width: var(--c-date-picker-panel-preferred-width);
   max-width: 100%;
-  > .c-date-panel__main { flex-basis: auto; }
+  > .c-date-panel__main {
+    flex-basis: auto;
+  }
 }
 .c-date-panel__layout--standalone.c-date-panel__layout--time {
   --c-date-picker-panel-preferred-width: var(--c-date-picker-datetime-popover-width);
@@ -498,13 +543,106 @@
 .c-date-panel__layout--standalone.c-date-panel__layout--range.c-date-panel__layout--week {
   --c-date-picker-panel-preferred-width: var(--c-date-picker-week-range-popover-width);
 }
+.c-date-panel__layout--endpoint {
+  --c-date-range-endpoint-width: var(--c-date-picker-popover-width);
+  &.c-date-panel__layout--week {
+    --c-date-range-endpoint-width: var(--c-date-picker-week-popover-width);
+  }
+}
+.c-date-panel__layout--standalone.c-date-panel__layout--range.c-date-panel__layout--endpoint {
+  --c-date-picker-panel-preferred-width: var(--c-date-range-endpoint-width);
+}
+.c-date-field-popover .c-date-field-panel--range:has(.c-date-panel__layout--endpoint) {
+  width: var(--c-date-picker-popover-width);
+  &.c-date-field-panel--week {
+    width: var(--c-date-picker-week-popover-width);
+  }
+}
+.c-date-panel__layout--endpoint.c-date-panel__layout--time {
+  --c-date-range-endpoint-width: calc(var(--c-date-picker-popover-width) + var(--c-date-picker-quick-time-width));
+}
+.c-date-field-popover .c-date-field-panel--range:has(.c-date-panel__layout--endpoint.c-date-panel__layout--time) {
+  width: calc(var(--c-date-picker-popover-width) + var(--c-date-picker-quick-time-width));
+}
+.c-picker-range-container-panel-only .c-range-calendar-with-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--c-date-picker-quick-time-width);
+  > :is(.c-panel-date, .c-panel-month, .c-panel-year),
+  :is(.c-panel-date-inner, .c-panel-month-inner, .c-panel-year-inner) {
+    display: contents;
+  }
+  .c-picker-header {
+    grid-column: 1 / -1;
+  }
+  .c-picker-week-list,
+  .c-picker-body {
+    grid-column: 1;
+  }
+  > .c-range-quick-time {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: stretch;
+    contain: size;
+    height: auto;
+    width: auto;
+    margin-inline-end: var(--c-spacing-6);
+    min-width: 0;
+    overflow-y: auto;
+    background: var(--c-color-fill-1);
+    border-radius: var(--c-border-radius-lg);
+    scrollbar-width: thin;
+    // TimeColumn scrolls to the option offset within the list. The spacers keep it centered.
+    &::before,
+    &::after {
+      content: '';
+      display: block;
+      height: calc(50% - var(--c-time-picker-cell-height) / 2 - var(--c-time-picker-cell-spacing));
+    }
+    ul {
+      position: relative;
+    }
+    ul::after {
+      display: none;
+    }
+    .c-timepicker-cell-inner {
+      margin-inline: var(--c-spacing-2);
+      padding-inline: 0;
+      border-radius: var(--c-border-radius-md);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .c-timepicker-cell:not(.c-timepicker-cell-disabled) {
+      color: var(--c-color-text-2);
+    }
+    .c-timepicker-cell-selected .c-timepicker-cell-inner {
+      background: var(--c-color-primary-light-1);
+      color: var(--c-color-text-1);
+      font-weight: var(--c-font-weight-600);
+    }
+  }
+}
 .c-date-panel__layout--standalone.c-date-panel__layout--side-shortcuts {
-  width: calc(var(--c-date-picker-panel-preferred-width) + var(--c-date-picker-shortcuts-column-width) + var(--c-sys-space-2));
-  > .c-date-panel__main { flex: 1 1 calc(var(--c-date-picker-panel-preferred-width) - 2px); width: auto; }
-  > .c-date-shortcuts { flex: 1 1 var(--c-date-picker-shortcuts-column-width); min-width: 0; }
+  width: calc(
+    var(--c-date-picker-panel-preferred-width) + var(--c-date-picker-shortcuts-column-width) + var(--c-sys-space-2)
+  );
+  > .c-date-panel__main {
+    flex: 1 1 calc(var(--c-date-picker-panel-preferred-width) - 2px);
+    width: auto;
+  }
+  > .c-date-shortcuts {
+    flex: 1 1 var(--c-date-picker-shortcuts-column-width);
+    min-width: 0;
+  }
 }
 
-.c-picker-header > button:dir(rtl) > svg { transform: rotate(180deg); }
-.c-date-panel__layout--left:dir(rtl), .c-date-panel__layout--right:dir(rtl),
-.c-picker-container-shortcuts-placement-left:dir(rtl), .c-picker-container-shortcuts-placement-right:dir(rtl),
-.c-picker-range-container-shortcuts-placement-left:dir(rtl), .c-picker-range-container-shortcuts-placement-right:dir(rtl) { flex-direction: row-reverse; }
+.c-picker-header > button:dir(rtl) > svg {
+  transform: rotate(180deg);
+}
+.c-date-panel__layout--left:dir(rtl),
+.c-date-panel__layout--right:dir(rtl),
+.c-picker-container-shortcuts-placement-left:dir(rtl),
+.c-picker-container-shortcuts-placement-right:dir(rtl),
+.c-picker-range-container-shortcuts-placement-left:dir(rtl),
+.c-picker-range-container-shortcuts-placement-right:dir(rtl) {
+  flex-direction: row-reverse;
+}

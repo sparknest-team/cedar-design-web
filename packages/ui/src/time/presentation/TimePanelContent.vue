@@ -2,7 +2,7 @@
   <div @keydown="onColumnsKeydown" v-bind="$attrs" :class="`${prefixCls}-container`">
     <component
       :is="isRange ? 'RangePanel' : 'Panel'"
-      v-bind="{ ...panelProps, ...(isRange ? { showNextDay } : {}) }"
+      v-bind="{ ...panelProps, ...(isRange ? { showNextDay, rangeGrouping: options.rangeGrouping } : {}) }"
       :value="panelValue"
       :visible="true"
       :format="computedFormat"
@@ -30,15 +30,15 @@
 </template>
 
 <script lang="ts">
-import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
-import { defineComponent, toRefs, type PropType, type ExtractPropTypes } from 'vue'
+import { defineComponent, toRefs, type ExtractPropTypes, type PropType } from 'vue'
 import { createNamespace } from '../../_utils/global-config'
+import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import Panel from '../picker/Panel.vue'
-import RangePanel from '../picker/RangePanel.vue'
 import { timePickerProps } from '../picker/props'
-import type { usePanelContent } from './use-panel-content'
+import RangePanel from '../picker/RangePanel.vue'
 import type { TimeValue } from '../time-value'
 import type { TimePanelValue } from '../use-time-panel'
+import type { usePanelContent } from './use-panel-content'
 
 type ContentState = ReturnType<typeof usePanelContent<TimePanelValue>> | ReturnType<typeof usePanelContent<TimeValue[]>>
 
@@ -47,7 +47,12 @@ export default defineComponent({
   components: { Panel, RangePanel },
   inheritAttrs: false,
   props: {
-    options: { type: Object as PropType<Readonly<Omit<ExtractPropTypes<typeof timePickerProps>, 'type'>>>, required: true },
+    options: {
+      type: Object as PropType<
+        Readonly<Omit<ExtractPropTypes<typeof timePickerProps>, 'type'> & { rangeGrouping?: 'endpoint' | 'part' }>
+      >,
+      required: true,
+    },
     state: { type: Object as PropType<ContentState>, required: true },
   },
   setup(props) {

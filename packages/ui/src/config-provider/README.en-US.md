@@ -25,6 +25,12 @@ Supported descendants consume empty/loading slots; the provider does not render 
 
 Use [ThemeProvider](/en/components/theme-provider/) for themes. ConfigProvider handles locale, size, direction and shared content.
 
+## Usage notes
+
+### Configuration
+
+Inside a native `dir="auto"` or `<bdi>` scope, controls follow the text direction computed by the browser. For an input used as a popup reference, typing updates the popup direction. Direct assignments to `input.value` or `textarea.value` are detected on a shared timer, so the update can occur later. If a closed shadow root sets the direction on an internal slot, mirror that direction on the element passed into the slot.
+
 ## API
 
 ### ConfigProvider Props
@@ -72,8 +78,6 @@ Component subpath entries also export these types and configProviderProps. The i
 Use `<c-config-provider dir="rtl">` to scope right-to-left layout. Omit `dir` to inherit, or nest `dir="ltr"` for a local override. Native DOM `dir` containers work too. The provider renders a `display: contents` div to carry direction to ordinary descendants without adding a layout box; place it in an HTML context that permits a div. It does not change the document direction. The former boolean `rtl` option is replaced by `dir` before release. Physical left/right placements retain their meaning.
 
 ## CSS Variables
-
-Inside a native `dir="auto"` or `<bdi>` scope, controls follow the text direction computed by the browser. For an input used as a popup reference, typing updates the popup direction. Direct assignments to `input.value` or `textarea.value` are detected on a shared timer, so the update can occur later. If a closed shadow root sets the direction on an internal slot, mirror that direction on the element passed into the slot.
 
 <!-- component-css-variables:start -->
 

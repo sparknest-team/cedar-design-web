@@ -7,6 +7,7 @@
         [Boolean(hostActions), n('layout--embedded')],
         [!hostActions, n('layout--standalone')],
         [isRange, n('layout--range')],
+        [isRange && options.rangeGrouping === 'endpoint', n('layout--endpoint')],
         [options.showTime, n('layout--time')],
         [String(options.type) === 'week', n('layout--week')],
         ['presentation' in options && options.presentation === 'calendarClock', n('layout--clock')],
@@ -18,10 +19,8 @@
     "
   >
     <DateShortcuts
-      v-if="options.shortcuts?.length"
-      :shortcuts="options.shortcuts"
-      :position="options.shortcutsPosition ?? 'bottom'"
-      :blocked="blocked"
+      v-if="shortcutProps.shortcuts.length && shortcutProps.position !== 'bottom'"
+      v-bind="shortcutProps"
       @choose="tools.choose"
       @preview="tools.preview"
     />
@@ -39,10 +38,17 @@
       >
         <template v-for="name in forwardedSlots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
       </DatePanelContent>
+      <p v-if="orderError" :class="n('order-error')" role="alert">{{ orderError }}</p>
+      <DateShortcuts
+        v-if="shortcutProps.shortcuts.length && shortcutProps.position === 'bottom'"
+        v-bind="shortcutProps"
+        @choose="tools.choose"
+        @preview="tools.preview"
+      />
       <DatePanelActions
         v-if="!hostActions"
         :show-now="showNow"
-        :show-confirm="options.disableConfirm === false"
+        :show-confirm="options.disableConfirm === false || pendingNow"
         :now-disabled="nowDisabled"
         :can-confirm="selection.canConfirm.value"
         @select-now="selectNow"
@@ -54,15 +60,16 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed, h, inject, onBeforeUnmount, provide, useSlots, type PropType } from 'vue'
+import { computed, h, inject, onBeforeUnmount, provide, ref, useSlots, type PropType } from 'vue'
 import { editorAuxiliaryActions } from '../_components/field-presentation/editor-actions'
 import { provideRangePanel } from '../_components/picker-field/range-field-context'
 import { useFieldValue } from '../_components/picker-field/use-field-value'
 import { resolveEmptyValue } from '../_utils/empty-value'
 import { createNamespace } from '../_utils/global-config'
+import { useI18n } from '../locale'
 import { currentDateValue, provideDateCurrent } from './date-current'
 import { provideDateLocale, scopeDateOptions } from './date-locale'
-import { dateEventPayload } from './date-value'
+import { dateEventPayload, parseDateValue } from './date-value'
 import DatePanelActions from './DatePanelActions.vue'
 import DateShortcuts from './DateShortcuts.vue'
 import type { DatePanelOptions } from './panel-state'
@@ -91,13 +98,17 @@ const emit = defineEmits([
 ])
 const { n, classes } = createNamespace('date-panel')
 const language = useDateLocale()
-const options = computed(() => scopeDateOptions(props.options, language.value, props.options.dayStartOfWeek ?? 0))
+const options = computed(() => {
+  const options = props.options
+  return scopeDateOptions(options, language.value, options.dayStartOfWeek ?? 0)
+})
 provideDateLocale(() => options.value)
 const hostActions = inject(editorAuxiliaryActions, undefined)
 provide(simultaneousDateLayout, !hostActions)
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
-provideRangePanel()
+const rangeIndex = provideRangePanel()
+const pendingNow = ref(false)
 provideDateCurrent(() => options.value.showCurrent !== false)
 const isRange = computed(() => props.range || Boolean(options.value.range))
 const model = useFieldValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>({
@@ -110,6 +121,11 @@ const blocked = computed(() =>
     (Array.isArray(options.value.disabled) ? options.value.disabled.every(Boolean) : options.value.disabled),
   ),
 )
+const shortcutProps = computed(() => ({
+  shortcuts: options.value.shortcuts ?? [],
+  position: options.value.shortcutsPosition ?? 'bottom',
+  blocked: blocked.value,
+}))
 const selection = useDateSelection({
   emptyValue: () =>
     resolveEmptyValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
@@ -119,6 +135,7 @@ const selection = useDateSelection({
   value: () => model.value.value,
   rules: () => options.value,
   range: () => isRange.value,
+  allowReversedDraft: () => pendingNow.value || options.value.rangeGrouping === 'endpoint',
   multiple: () => Boolean(options.value.multiple),
   blocked: () => blocked.value,
   disabledParts: () => (Array.isArray(options.value.disabled) ? options.value.disabled : []),
@@ -133,10 +150,22 @@ const selection = useDateSelection({
     emit('change', value, payload.dates, payload.texts)
   },
   onConfirm: () => {
+    pendingNow.value = false
     const value = selection.draft.value
     const payload = dateEventPayload(value, options.value)
     emit('confirm', value, payload.dates, payload.texts)
   },
+})
+const { t } = useI18n()
+const orderError = computed(() => {
+  const draft = selection.draft.value
+  if (!isRange.value || (!pendingNow.value && options.value.rangeGrouping !== 'endpoint') || !Array.isArray(draft))
+    return ''
+  const start = parseDateValue(draft[0], options.value)
+  const end = parseDateValue(draft[1], options.value)
+  return start && end && start.isAfter(end)
+    ? t(options.value.showTime ? 'datePicker.dateTimeRangeOrderError' : 'datePicker.dateRangeOrderError')
+    : ''
 })
 const tools = useDatePanelTools({
   options: () => options.value,
@@ -144,7 +173,7 @@ const tools = useDatePanelTools({
   value: () => selection.draft.value,
   blocked: () => blocked.value,
   valid: selection.valid,
-  select: (value) => selection.select(value, options.value.disableConfirm !== false),
+  select: (value) => selection.select(value, options.value.disableConfirm !== false && !pendingNow.value),
   onShortcut: (shortcut) => emit('select-shortcut', shortcut),
   onNavigate: (value) => {
     const payload = dateEventPayload(value, options.value)
@@ -154,17 +183,38 @@ const tools = useDatePanelTools({
 })
 function select(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
   tools.endPreview()
-  selection.select(value, options.value.disableConfirm !== false)
+  selection.select(value, options.value.disableConfirm !== false && !pendingNow.value)
 }
 
-const showNow = computed(() => !isRange.value && !options.value.multiple && options.value.showNowButton !== false)
-const nowDisabled = computed(() => blocked.value || !selection.valid(currentDateValue(options.value)))
+const showNow = computed(() => !options.value.multiple && options.value.showNowButton !== false)
+const activeIndex = computed(() => {
+  const index = rangeIndex.value
+  const locked = options.value.disabled
+  return Array.isArray(locked) && locked[index] && !locked[1 - index] ? 1 - index : index
+})
+function nowCandidate() {
+  const now = currentDateValue(options.value)
+  if (!isRange.value) return now
+  const draft = selection.draft.value
+  const next = Array.isArray(draft) ? [draft[0], draft[1]] : [undefined, undefined]
+  next[activeIndex.value] = now
+  return next
+}
+function canSelectNow(candidate: ReturnType<typeof nowCandidate>) {
+  if (blocked.value) return false
+  if (!isRange.value) return selection.valid(candidate)
+  const locked = options.value.disabled
+  return !(Array.isArray(locked) && locked[activeIndex.value]) && selection.editable(candidate, true)
+}
+const nowDisabled = computed(() => !canSelectNow(nowCandidate()))
 function selectNow() {
-  if (!showNow.value) {
+  const candidate = nowCandidate()
+  if (!showNow.value || !canSelectNow(candidate)) {
     return false
   }
   tools.endPreview()
-  return selection.select(currentDateValue(options.value), options.value.disableConfirm !== false)
+  pendingNow.value = isRange.value
+  return selection.select(candidate, options.value.disableConfirm !== false && !pendingNow.value)
 }
 // Render the same action component in the host footer instead of a second panel footer.
 const auxiliary = () =>

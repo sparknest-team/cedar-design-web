@@ -61,7 +61,10 @@ export function useDateSelection(options: DateSelectionOptions) {
         : isDateSelectionValid(value, options.rules(), options.range(), options.multiple?.())) && unlocked(value)
     )
   }
-  function editable(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
+  function editable(
+    value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined,
+    allowReversed = options.allowReversedDraft?.() === true,
+  ) {
     if (valid(value)) {
       return true
     }
@@ -72,7 +75,7 @@ export function useDateSelection(options: DateSelectionOptions) {
     // Incomplete or reversed ranges are editing drafts; endpoint restrictions still apply.
     return (
       present.length > 0 &&
-      (present.length === 2 ? options.allowReversedDraft?.() === true : !options.disabledParts?.().some(Boolean)) &&
+      (present.length === 2 ? allowReversed : !options.disabledParts?.().some(Boolean)) &&
       value.every(
         (part, index) =>
           part === undefined || part === '' || !isDateDisabled(part, options.rules(), index === 0 ? 'start' : 'end'),

@@ -94,7 +94,7 @@ body {
 
 // Markdown API tables scroll locally; component demo tables keep their own layout.
 @media (max-width: 719px) {
-  .theme-hope-content:not(.custom) > table,
+  #markdown-content > table,
   .theme-default-content > table {
     display: block;
     max-width: 100%;

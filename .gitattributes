@@ -1,2 +1,5 @@
 # Unified diff context lines begin with a space before upstream tabs.
 patches/vuepress-bundler-vite-main-entry.patch whitespace=-space-before-tab
+
+# Unified diff context for an empty source line is a single space.
+patches/ui-docs-authored-check.patch whitespace=-blank-at-eol

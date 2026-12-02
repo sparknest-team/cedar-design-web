@@ -10,11 +10,25 @@ permalink: /components/date-range/
 
 纯面板请使用 [`DateRangePicker`](/components/date-range-picker/)（默认无触发器）。
 
-字段通过 `date-picker-props`（Date）或 `date-range-picker-props`（DateRange）配置面板的该选项。
+`DateRange` 直接接收面板属性；单值 `Date` 字段通过 `date-picker-props` 配置面板。
 
 `abbreviation`（boolean，默认 `true`）控制日历月份网格的缩写；`false` 使用当前 Locale 的完整月份名。运行时修改立即生效，不改变值，也不触发选择事件。此开关不影响星期标签、标题、滚轮列或值格式。范围日历以顶层选项为准，嵌套日历参数不能覆盖。
 
 选中的范围包含开始和结束两个值。使用格式字符串时，每个值是字符串；`value-format="Date"` 时是日期对象；`value-format="timestamp"` 时是数字时间戳。清空时返回配置的空值。
+
+## 范围分组
+
+`endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
+
+起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
+
+<demo src="./__demos__/range-grouping.vue"></demo>
+
+### 季度范围
+
+`endpoint` 显示一个年份，`part` 并排显示两个年份。设置 `range-grouping="part"` 可跨年依次选起止季度。设置 `range-grouping="endpoint"` 可只改选中的一端。
+
+<demo src="./__demos__/quarter-range.vue"></demo>
 
 ## 基础示例
 
@@ -75,6 +89,7 @@ permalink: /components/date-range/
 | --------------- | ------------------------------------------------------- | ---------------------- |
 | `format`        | 展示格式                                                | 带时间、边界和端点禁用 |
 | `show-time`     | 选择时间                                                | 带时间                 |
+| `range-grouping` | 切换按起止编辑或在同一时间面板编辑两端 | 带时间 |
 | `clearable`     | 可清除                                                  | 带时间                 |
 | `value-format`  | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 边界和端点禁用         |
 | `disabled-date` | 禁用日期                                                | 边界和端点禁用         |
@@ -103,7 +118,7 @@ Embedded time edits update the outer range draft, not the committed model. Confi
 
 ### 真实端侧能力
 
-Cedar 字段使用桌面日历，通过 `date-picker-props` 或 `date-range-picker-props` 配置面板。Maple 保留这些真实扩展，使用 DateWheelOptions 与 DateRangeCalendarOptions。两端通过 `Date.datePickerProps` / `DateRange.dateRangePickerProps` 配置完整面板，`timePickerProps` 配置内嵌时间展示。初始日期时间放在顶层 `defaultValue`，不要放在 `timePickerProps.defaultValue` 中。
+Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple 保留这些真实扩展，使用 DateWheelOptions 与 DateRangeCalendarOptions。单值字段通过 `Date.datePickerProps` 配置面板，范围字段直接接收面板属性，`timePickerProps` 配置内嵌时间展示。初始日期时间放在顶层 `defaultValue`，不要放在 `timePickerProps.defaultValue` 中。
 
 ### 日期语言的实例隔离
 
@@ -156,7 +171,7 @@ Cedar 字段使用桌面日历，通过 `date-picker-props` 或 `date-range-pick
 | 配置                      | 作用                                                    | 相关示例                             |
 | ------------------------- | ------------------------------------------------------- | ------------------------------------ |
 | `open`                    | 弹层显隐                                                | 受控关闭被拒绝、透传配置边界与优先级 |
-| `date-range-picker-props` | 面板展示选项                                            | 字段视口与快捷项事件、字段与面板边界 |
+| `shortcuts` | 预设范围列表                                            | 字段视口与快捷项事件、字段与面板边界 |
 | `value-format`            | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 交互状态对比                         |
 | `readonly`                | 只读                                                    | 交互状态对比                         |
 | `format`                  | 展示格式                                                | 字段视口与快捷项事件                 |
@@ -185,7 +200,9 @@ Cedar 字段使用桌面日历，通过 `date-picker-props` 或 `date-range-pick
 
 ### 字段视口与快捷项事件
 
-字段通过嵌套 `date-range-picker-props` 配置 `pickerValue`、`defaultPickerValue` 和快捷项，不新增第二套顶层视口 Prop。嵌套配置里的监听器不会透传；在字段组件上监听以下事件并回写嵌套 `pickerValue`。
+字段和独立 Picker 使用相同写法。例如 `:shortcuts="shortcuts" shortcuts-position="left"` 会把预设列表显示在左侧。
+
+在字段上监听 `update:picker-value` 并回写 `picker-value`，即可控制日历显示的月份。翻页只更新视口。
 
 | 事件                  | 说明                             | 参数                              |
 | --------------------- | -------------------------------- | --------------------------------- |
@@ -193,17 +210,19 @@ Cedar 字段使用桌面日历，通过 `date-picker-props` 或 `date-range-pick
 | `picker-value-change` | 已请求的视口及展示通知           | value, date(s), formatted text(s) |
 | `select-shortcut`     | 接受的快捷项，仍遵守字段确认策略 | shortcut: DateShortcut            |
 
-受控视口拒绝更新时保持原月份，后续回写才更新；快捷项选择先进入字段草稿，默认确认后提交。滚轮/时钟没有日历月份导航能力。
+翻月时更新显示月份，保留已选日期；快捷项选择先进入字段草稿，默认确认后提交。滚轮/时钟没有日历月份导航能力。
+
+点击日历箭头即可翻月。选择快捷项后，点击确定提交。
 
 <demo src="./__demos__/field-panel-tools.vue"></demo>
 
 ### 展示模式的所有权
 
-Cedar 只实现桌面日历，不公开移动 `edit-mode`。Maple 在字段/纯面板根选择真实展示模式；字段嵌套 `DatePickerOptions` / `DateRangePickerOptions` 不包含 presentation，两库复制的过滤器均拒绝嵌套选择器，不通过隐式覆盖保留无效 API。
+Cedar 只实现桌面日历，不公开移动 `edit-mode`。Maple 在字段/纯面板根选择真实展示模式；DateRange 字段直接接收周起始、视口和快捷项属性。
 
 ### 周起始日的响应式展示
 
-`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。纯面板使用根属性，字段通过 `datePickerProps` / `dateRangePickerProps` 配置；滚轮视图不使用星期列。
+`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。日期范围字段和面板均直接使用 `day-start-of-week`，单值字段使用 `datePickerProps`；滚轮视图不使用星期列。
 
 ### 动态日期限制
 
@@ -290,10 +309,18 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
-| `date-range-picker-props` | 范围面板展示选项，根拥有模型、规则和类型 | `DateRangePickerOptions` | `{}` |
+| `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
+| `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
+| `preview-shortcut` | 悬停/聚焦快捷项时预览，不提交 | `boolean` | `true` |
+| `picker-value` | 受控日历视口，不是选中值；范围视口含两个日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
+| `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
+| `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
+| `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
+| `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
 | `default-open` | 非受控初始开关，仅创建时读取 | `boolean` | `false` |
 | `default-value` | 非受控初始值，仅创建时读取 | `(DateValue \| undefined)[]` | `undefined` |
 | `disable-confirm` | 选择后立即提交；false 保留草稿待确认 | `boolean` | `false` |
@@ -365,6 +392,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
 | `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
 | `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
 | `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
@@ -384,6 +412,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-picker-props` | Cedar 日期内时间面板展示配置，不接管日期模型/规则 | `DateTimePickerOptions` | `{}` |
@@ -456,7 +485,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+范围面板默认显示“此刻”。点击后只更新当前端的草稿，点击确定后提交。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；extra 是附加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -464,7 +493,7 @@ loading-icon 尚未接通到日期字段或纯面板，不因底层装饰器支�
 
 ### 展示配置与日期范围
 
-datePickerProps/dateRangePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
+Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
 
 范围 placeholder 字符串重复用于两端，数组分别指定起止且缺项为空；readonly 与 disabled 分开，未设置字段值时继承表单。Cedar 范围面板 exchangeTime 只处理交互候选反序：true 连时间交换，false 保留端点时间；不会重排外部模型、手输或快捷值。Maple 未公开该属性。
 
