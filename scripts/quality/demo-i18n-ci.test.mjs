@@ -21,7 +21,7 @@ function assertMergeGate(workflow, scripts) {
     workflow.match(/^\s*needs:.*$/gm)?.map((line) => line.trim()),
     ['needs: [checks, test-shards]'],
   )
-  assert.equal((workflow.match(/install --frozen-lockfile/g) ?? []).length, 3)
+  assert.equal((workflow.match(/install --frozen-lockfile/g) ?? []).length, 2)
   assert.doesNotMatch(workflow.split('  push:')[0], /^\s*branches:/m, 'PRs cannot be branch-filtered')
   const quality = job(workflow, 'quality')
   assert.match(quality, /^    needs: \[checks, test-shards\]$/m)
@@ -107,7 +107,6 @@ function assertMergeGate(workflow, scripts) {
     [
       'node --test scripts/quality/demo-i18n-ci.test.mjs',
       'pnpm check:test-environment',
-      'node --test ../design-ui/bin/compose-demo-comparison.test.mjs ../design-ui/bin/demo-config-comparison.test.mjs',
       'pnpm --dir packages/ui exec vitest run src/__demos__/locale --maxWorkers=1 --no-file-parallelism',
     ],
     'gate must run CI wiring, loader regressions, generators and all locale tests without filtering or allowing failures',
@@ -117,17 +116,7 @@ function assertMergeGate(workflow, scripts) {
     'node --test scripts/quality/test-environment.test.mjs packages/ui/scripts/testing/source-dependencies.test.mjs',
   )
   assert.ok(scripts.quality.split(' && ').includes('pnpm check:doc-pipeline'))
-  for (const file of [
-    'compose-demo-comparison.test.mjs',
-    'demo-config-comparison.test.mjs',
-    'demo-content-parity.test.mjs',
-    'api-documentation-locales.test.mjs',
-  ]) {
-    assert.ok(
-      scripts['check:doc-pipeline'].includes(`../design-ui/bin/${file}`),
-      `${file} must remain in the documentation gate`,
-    )
-  }
+  assert.ok(scripts['check:doc-pipeline'].split(' && ').includes('ui-docs-check public-docs-check cedar'))
 }
 
 test('Demo i18n checks are mandatory in PR and merge queue quality runs', () => {
@@ -224,10 +213,7 @@ test('rejects missing, filtered or failure-tolerant locale checks', () => {
   assert.throws(() =>
     assertMergeGate(workflow, {
       ...scripts,
-      'check:doc-pipeline': scripts['check:doc-pipeline'].replace(
-        '../design-ui/bin/api-documentation-locales.test.mjs',
-        '',
-      ),
+      'check:doc-pipeline': scripts['check:doc-pipeline'].replace('ui-docs-check public-docs-check cedar', ''),
     }),
   )
 })

@@ -2,9 +2,12 @@
   <RangeContent
     v-if="range"
     v-bind="{ ...$attrs, ...bindings }"
-    :model-value="rangeValue"
+    :model-value="
+      options.rangeGrouping && Array.isArray(calendarValue) ? calendarValue.map((part) => part ?? '') : rangeValue
+    "
     :picker-value="rangePickerValue"
     :disabled="options.disabled"
+    @grouped-select="selectGrouped"
     @select="selectDraft"
     @change="select"
     @update:picker-value="navigate"
@@ -28,7 +31,7 @@ import { computed, shallowRef, useSlots, watch } from 'vue'
 import dayjs from 'dayjs'
 import { createNamespace } from '../../_utils/global-config'
 import { calendarValueFormat, fromCalendarValue, toCalendarValue } from '../calendar-value'
-import { isCalendarDateDisabled } from '../date-rules'
+import { isCalendarDateDisabled, isDateDisabled } from '../date-rules'
 import { dateTimeDisabledRules } from '../date-time-rules'
 import { dateDisplayFormat, dateUsesSeconds, parseDateValue, sameDateSelection, type DateSide } from '../date-value'
 import { normalizeDateRange } from '../normalize-date-range'
@@ -64,6 +67,9 @@ const bindings = computed(() => {
       : date
   return {
     ...options,
+    ...(props.range
+      ? { quickTimeDisabled: (date: Date, side: DateSide) => isDateDisabled(instant(date), options, side) }
+      : {}),
     timePickerProps: {
       ...dateTimePickerOptions(
         'timePickerProps' in options ? (options.timePickerProps as Record<string, unknown>) : undefined,
@@ -110,6 +116,16 @@ watch(
 const singleValue = computed(() => (typeof calendarValue.value === 'string' ? calendarValue.value : undefined))
 function navigate(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
   emit('navigate', fromCalendarValue(value, props.options))
+}
+function selectGrouped(value: (Date | string | number | undefined)[], part: 'date' | 'time') {
+  const candidate = fromCalendarValue(value, props.options, props.value)
+  const locked = Array.isArray(props.options.disabled) && props.options.disabled.some(Boolean)
+  emit(
+    'select',
+    props.options.rangeGrouping === 'part' && !locked
+      ? normalizeDateRange(candidate, { ...props.options, exchangeTime: props.options.exchangeTime ?? part === 'time' })
+      : candidate,
+  )
 }
 function selectDraft(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
   const candidate = fromCalendarValue(value, props.options, props.value)

@@ -46,13 +46,6 @@ jobs:
             await resolve({ github, context, core });
       - uses: actions/checkout@v4
         with:
-          repository: sparknest-team/design-ui
-          path: design-ui
-          ref: ${{ fromJSON(steps.linked.outputs.refs)['design-ui'] }}
-          token: ${{ secrets.DESIGN_SYSTEM_CI_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           repository: sparknest-team/maple-design-mobile
           path: maple-design-mobile
           ref: ${{ fromJSON(steps.linked.outputs.refs)['maple-design-mobile'] }}
@@ -68,23 +61,18 @@ jobs:
           cache-dependency-path: |
             cedar-design-web/pnpm-lock.yaml
             maple-design-mobile/pnpm-lock.yaml
-            design-ui/pnpm-lock.yaml
-      - run: npm exec --yes --package="$(node -p "require('./package.json').packageManager.split('+')[0]")" -- pnpm install --frozen-lockfile
-        working-directory: design-ui
       - run: pnpm install --frozen-lockfile
         working-directory: maple-design-mobile
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium firefox webkit
-      - run: node ../design-ui/bin/ci-toolchain-check.mjs
-      - run: node ../design-ui/bin/case-paths-check.mjs
+      - run: pnpm exec ui-build-check ci-toolchain-check
+      - run: pnpm exec ui-build-check case-paths-check
       - run: node --test scripts/quality/demo-i18n-ci.test.mjs
         name: Verify mandatory Demo i18n CI wiring
-      - run: node --test ../design-ui/bin/ci-contract.test.mjs ../design-ui/bin/ci-toolchain-check.test.mjs ../design-ui/bin/shared-source-contract.test.mjs ../design-ui/bin/case-paths-check.test.mjs ../design-ui/packages/ui-build/test/environment.test.mjs ../design-ui/browser/inventory.test.mjs ../design-ui/browser/navigation.test.mjs ../design-ui/browser/compatibility.test.mjs ../design-ui/browser/native-acceptance.test.mjs
       - name: Check changeset coverage
         if: steps.linked.outputs.pr != '' && steps.linked.outputs.release != 'true'
         run: pnpm exec changeset status --since=origin/main
       # PR 由 fast 通道跑静态检查和构建，单测由独立 job 分片运行，目标 10 分钟内出结果。
-      # 文档站、浏览器回归、三引擎兼容性由 quality-slow.yml 每日跑，以及 main/merge_group 的完整通道兜底。
+      # 文档站构建由 quality-slow.yml 每日跑，以及 main/merge_group 的完整通道兜底。
       # 注意：两个 step 的 `run:` 必须写在第一行，demo-i18n-ci.test.mjs 用 `step.split('\n')[0]` 匹配。
       - run: pnpm quality:fast
         name: Fast quality checks (PR gate)
@@ -107,12 +95,6 @@ jobs:
           name: ci-linked-prs-cedar-design-web
           path: ${{ runner.temp }}/linked-prs.json
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: cedar-design-web-production-browser
-          path: cedar-design-web/artifacts/docs-components
-          if-no-files-found: warn
   test-shards:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -142,13 +124,6 @@ jobs:
             await resolve({ github, context, core });
       - uses: actions/checkout@v4
         with:
-          repository: sparknest-team/design-ui
-          path: design-ui
-          ref: ${{ fromJSON(steps.linked.outputs.refs)['design-ui'] }}
-          token: ${{ secrets.DESIGN_SYSTEM_CI_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           repository: sparknest-team/maple-design-mobile
           path: maple-design-mobile
           ref: ${{ fromJSON(steps.linked.outputs.refs)['maple-design-mobile'] }}
@@ -164,10 +139,7 @@ jobs:
           cache-dependency-path: |
             cedar-design-web/pnpm-lock.yaml
             maple-design-mobile/pnpm-lock.yaml
-            design-ui/pnpm-lock.yaml
       # Keep frozen installs while preserving the shared contract's three canonical install commands in checks.
-      - run: npm exec --yes --package="$(node -p "require('./package.json').packageManager.split('+')[0]")" -- pnpm --config.frozen-lockfile=true install
-        working-directory: design-ui
       - run: pnpm --config.frozen-lockfile=true install
         working-directory: maple-design-mobile
       - run: pnpm --config.frozen-lockfile=true install

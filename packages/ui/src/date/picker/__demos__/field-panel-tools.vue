@@ -1,30 +1,27 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DateShortcut } from "@cedar-design/ui-vue";
+import { ref } from 'vue'
+import type { DateShortcut } from '@cedar-design/ui-vue'
 
-const selected = ref("2025-01-15");
-const viewport = ref("2025-01-01");
-const acceptNavigation = ref(true);
-const notice = ref("");
-const shortcutNotice = ref("");
+const selected = ref('2025-01-15')
+const viewport = ref('2025-01-01')
+const notice = ref('')
+const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
-  { label: "下个月", value: "2025-02-15" },
-  { label: "不可选", value: "2025-03-01", disabled: true },
-];
+  { label: '下个月', value: '2025-02-15' },
+  { label: '不可选', value: '2025-03-01', disabled: true },
+]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === "string")
-    viewport.value = value;
+  if (typeof value === 'string') viewport.value = value
 }
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
-  notice.value = String(texts);
+  notice.value = String(texts)
 }
 function choose(shortcut: DateShortcut) {
-  shortcutNotice.value = String(shortcut.label);
+  shortcutNotice.value = String(shortcut.label)
 }
 </script>
 
 <template>
-  <c-checkbox v-model="acceptNavigation"> 接受视口请求</c-checkbox>
   <c-date
     v-model="selected"
     :input-editable="false"
@@ -36,7 +33,5 @@ function choose(shortcut: DateShortcut) {
   />
   <p>选择模型：{{ selected }}；受控视口：{{ viewport }}</p>
   <p>视口通知：{{ notice }}；快捷项通知：{{ shortcutNotice }}</p>
-  <p>
-    导航不改变选择模型；拒绝视口请求后，日历仍显示原月份。快捷项先选择草稿，确认后提交。
-  </p>
+  <p>翻月时保留已选日期。快捷项先选择草稿，确认后提交。</p>
 </template>

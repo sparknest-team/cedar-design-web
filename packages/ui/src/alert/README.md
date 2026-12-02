@@ -18,6 +18,8 @@ permalink: /components/alert/
 
 ### 外观配置对比
 
+标题和正文分别使用主、次文本色，状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。CSS 变量表列出 :root 默认值，不含主题覆盖值。
+
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
 <details>
@@ -33,7 +35,7 @@ permalink: /components/alert/
 
 #### 提示类型
 
-警告提示有 `info`、`success`、`warning`、`danger`、`default` 五种类型。`default` 类型下默认不展示图标，可通过 `#icon` 插槽自定义。
+警告提示有 `info`、`success`、`warning`、`danger`、`default` 五种类型。五种状态均默认展示图标。
 
 </details>
 
@@ -78,6 +80,8 @@ permalink: /components/alert/
 <demo src="./__demos__/content-comparison.vue"></demo>
 
 ### 隐藏图标
+
+用 `#icon` 替换内置图标，或用 `:show-icon="false"` 隐藏图标。
 
 通过设置 `:show-icon="false"` 来隐藏图标。
 
@@ -178,8 +182,6 @@ import type {
 
 ## 使用说明
 
-`type="default"` 不渲染内置图标；需要图标时用 `#icon`。
-
 
 
 关闭按钮支持键盘操作；close 只触发一次，closed 在离场动画完成后触发。
@@ -201,8 +203,6 @@ import type {
 }
 ```
 
-彩色标题、正文、图标及 outline 描边使用可读 system content。standard 与 tonal 使用同一第 1 阶浅底，前者额外带弱装饰描边；默认标题为 content-primary，正文、图标为 content-secondary。content 变量同时控制根容器继承色，关闭图标及未显式设色的操作内容跟随它。Maple 暗色继承同一套颜色，但保留原有几何覆盖（内边距 16px、图标 22px、图标/关闭间距 12px、正文行高 1.5）。color 仅改背景，调用方须同时验证前景对比度。下表为 :root 默认值，不是主题覆盖值。
-
 <!-- component-css-variables:start -->
 
 通过以下变量定制组件外观。默认值随表中注明的主题或选择器条件变化；变量仅在对应的尺寸、变体和交互状态下生效。
@@ -223,76 +223,76 @@ import type {
 | `--c-alert-icon-size` | `16px` | `font-size` |
 | `--c-alert-line-height` | `1.5715` | `line-height` |
 | `--c-alert-line-height-title` | `1.5` | `line-height` |
-| `--c-alert-outline-danger-border` | `var(--c-sys-color-content-danger)` | `border-color` |
-| `--c-alert-outline-danger-content` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-outline-danger-icon` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-outline-danger-title` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-alert-outline-danger-border` | `var(--c-sys-color-status-danger)` | `border-color` |
+| `--c-alert-outline-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-alert-outline-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-alert-outline-default-border` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-alert-outline-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-outline-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-outline-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-outline-info-border` | `var(--c-sys-color-content-info)` | `border-color` |
-| `--c-alert-outline-info-content` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-outline-info-icon` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-outline-info-title` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-outline-success-border` | `var(--c-sys-color-content-success)` | `border-color` |
-| `--c-alert-outline-success-content` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-outline-success-icon` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-outline-success-title` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-outline-warning-border` | `var(--c-sys-color-content-warning)` | `border-color` |
-| `--c-alert-outline-warning-content` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-outline-warning-icon` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-outline-warning-title` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-alert-outline-info-border` | `var(--c-sys-color-status-info)` | `border-color` |
+| `--c-alert-outline-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-info-icon` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-alert-outline-info-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-outline-success-border` | `var(--c-sys-color-status-success)` | `border-color` |
+| `--c-alert-outline-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-success-icon` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-alert-outline-success-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-outline-warning-border` | `var(--c-sys-color-status-warning)` | `border-color` |
+| `--c-alert-outline-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
+| `--c-alert-outline-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-alert-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
 | `--c-alert-padding-horizontal-with-title` | `var(--c-sys-space-6)` | `padding` |
 | `--c-alert-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
 | `--c-alert-padding-vertical-with-title` | `var(--c-sys-space-6)` | `padding` |
-| `--c-alert-standard-danger-bg` | `rgb(var(--c-danger-1))` | `background-color` |
+| `--c-alert-standard-danger-bg` | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-danger-border` | `rgb(var(--c-danger-3))` | `border-color` |
-| `--c-alert-standard-danger-content` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-standard-danger-icon` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-standard-danger-title` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-standard-default-bg` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-alert-standard-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-alert-standard-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-standard-default-bg` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-default-border` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-alert-standard-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-info-bg` | `rgb(var(--c-blue-1))` | `background-color` |
+| `--c-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-info-border` | `rgb(var(--c-blue-3))` | `border-color` |
-| `--c-alert-standard-info-content` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-standard-info-icon` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-standard-info-title` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-standard-success-bg` | `rgb(var(--c-success-1))` | `background-color` |
+| `--c-alert-standard-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-info-icon` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-alert-standard-info-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-standard-success-bg` | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-success-border` | `rgb(var(--c-success-3))` | `border-color` |
-| `--c-alert-standard-success-content` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-standard-success-icon` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-standard-success-title` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-standard-warning-bg` | `rgb(var(--c-warning-1))` | `background-color` |
+| `--c-alert-standard-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-success-icon` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-alert-standard-success-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-standard-warning-bg` | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-warning-border` | `rgb(var(--c-warning-3))` | `border-color` |
-| `--c-alert-standard-warning-content` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-standard-warning-icon` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-standard-warning-title` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-bottom` |
-| `--c-alert-tonal-danger-bg` | `rgb(var(--c-danger-1))` | `background-color` |
-| `--c-alert-tonal-danger-content` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-tonal-danger-icon` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-tonal-danger-title` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-tonal-default-bg` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-alert-standard-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
+| `--c-alert-standard-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-top` |
+| `--c-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-alert-tonal-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-tonal-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-info-bg` | `rgb(var(--c-blue-1))` | `background-color` |
-| `--c-alert-tonal-info-content` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-tonal-info-icon` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-tonal-info-title` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-tonal-success-bg` | `rgb(var(--c-success-1))` | `background-color` |
-| `--c-alert-tonal-success-content` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-tonal-success-icon` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-tonal-success-title` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-tonal-warning-bg` | `rgb(var(--c-warning-1))` | `background-color` |
-| `--c-alert-tonal-warning-content` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-tonal-warning-icon` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-tonal-warning-title` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-info-icon` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-alert-tonal-info-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-success-icon` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-alert-tonal-success-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
+| `--c-alert-tonal-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 

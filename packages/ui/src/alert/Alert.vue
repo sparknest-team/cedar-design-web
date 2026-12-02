@@ -16,12 +16,12 @@
       "
       :style="rootStyle"
     >
-      <div v-if="showIconNode()" :class="n('icon')">
+      <div v-if="showIcon" :class="n('icon')">
         <slot name="icon">
           <icon-check-circle-fill v-if="status === 'success'" />
           <icon-exclamation-circle-fill v-else-if="status === 'warning'" />
           <icon-close-circle-fill v-else-if="status === 'danger'" />
-          <icon-info-circle-fill v-else-if="status === 'info'" />
+          <icon-info-circle-fill v-else />
         </slot>
       </div>
 
@@ -61,8 +61,16 @@
 <script lang="ts" setup>
 import { computed, ref, useSlots, type CSSProperties } from 'vue'
 import { createNamespace, formatElevation } from '../_utils/global-config'
+import {
+  IconCheckCircleFill,
+  IconClose,
+  IconCloseCircleFill,
+  IconExclamationCircleFill,
+  IconInfoCircleFill,
+  transitionName,
+  useAlertLocale,
+} from './platform'
 import { alertProps } from './props'
-import { IconClose, IconInfoCircleFill, IconCheckCircleFill, IconExclamationCircleFill, IconCloseCircleFill, transitionName, useAlertLocale } from './platform'
 
 defineOptions({
   name: createNamespace('alert').name,
@@ -80,12 +88,6 @@ const closeLabel = useAlertLocale()
 const visible = ref(true)
 
 const hasTitle = () => Boolean(props.title || slots.title)
-
-const showIconNode = () => {
-  if (!props.showIcon) return false
-  if (slots.icon) return true
-  return props.status !== 'default'
-}
 
 const rootStyle = computed<CSSProperties>(() => {
   return props.color ? { backgroundColor: props.color } : {}

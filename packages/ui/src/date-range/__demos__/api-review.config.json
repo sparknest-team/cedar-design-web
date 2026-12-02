@@ -14,13 +14,7 @@
       "type": "'date' | 'month' | 'year' | 'week' | 'quarter'",
       "defaultValue": "'date'",
       "kind": "enum",
-      "options": [
-        "date",
-        "month",
-        "year",
-        "week",
-        "quarter"
-      ],
+      "options": ["date", "month", "year", "week", "quarter"],
       "initial": "date"
     },
     {
@@ -58,13 +52,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
@@ -73,11 +61,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "'filled'",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -117,24 +101,12 @@
       "kind": "boolean"
     },
     {
-      "name": "date-range-picker-props",
-      "description": "面板展示选项",
-      "type": "DateRangePickerOptions",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -317,19 +289,7 @@
     {
       "name": "disabled-date",
       "kind": "prop",
-      "demos": [
-        "boundaries.vue",
-        "entry-boundary.vue",
-        "picker/disabled-parts.vue"
-      ]
-    },
-    {
-      "name": "date-range-picker-props",
-      "kind": "prop",
-      "demos": [
-        "entry-boundary.vue",
-        "field-panel-tools.vue"
-      ]
+      "demos": ["boundaries.vue", "entry-boundary.vue", "picker/disabled-parts.vue"]
     },
     {
       "name": "before-commit",
@@ -339,18 +299,12 @@
     {
       "name": "min",
       "kind": "prop",
-      "demos": [
-        "boundaries.vue",
-        "entry-boundary.vue"
-      ]
+      "demos": ["boundaries.vue", "entry-boundary.vue"]
     },
     {
       "name": "max",
       "kind": "prop",
-      "demos": [
-        "boundaries.vue",
-        "entry-boundary.vue"
-      ]
+      "demos": ["boundaries.vue", "entry-boundary.vue"]
     },
     {
       "name": "disabled-time",
@@ -360,10 +314,7 @@
     {
       "name": "default-value",
       "kind": "prop",
-      "demos": [
-        "picker/basic.vue",
-        "picker/show-time.vue"
-      ]
+      "demos": ["picker/basic.vue", "picker/show-time.vue"]
     },
     {
       "name": "popup-props",
