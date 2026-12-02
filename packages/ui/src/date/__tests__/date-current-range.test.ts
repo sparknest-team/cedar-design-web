@@ -136,11 +136,16 @@ describe('date current action and interaction range policy', () => {
       wrapper.unmount()
     },
   )
-  it('does not provide single-current selection for a range', () => {
-    const wrapper = mountPanel({}, true)
-    expect(wrapper.getComponent(DatePanelActions).props('showNow')).toBe(false)
+  it('stages Now for the start endpoint until confirmed even with immediate selection', async () => {
+    const wrapper = mountPanel({ modelValue: ['2025-01-01', '2025-01-20'], disableConfirm: true }, true)
+    expect(wrapper.getComponent(DatePanelActions).props('showNow')).toBe(true)
     wrapper.getComponent(DatePanelActions).vm.$emit('select-now')
     expect(wrapper.emitted('change')).toBeUndefined()
+    await nextTick()
+    expect(wrapper.getComponent(Content).props('value')).toEqual(['2025-01-15', '2025-01-20'])
+    expect(wrapper.getComponent(DatePanelActions).props('showConfirm')).toBe(true)
+    wrapper.getComponent(DatePanelActions).vm.$emit('confirm')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['2025-01-15', '2025-01-20']])
     wrapper.unmount()
   })
 })

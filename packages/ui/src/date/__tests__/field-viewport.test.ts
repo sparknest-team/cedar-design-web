@@ -15,7 +15,7 @@ describe('desktop field real calendar viewport', () => {
       const global = { stubs: { TemporalTrigger: Surface } }
       const wrapper = range
         ? mount(DateRange, {
-            props: { defaultOpen: true, modelValue: ['2025-01-15', '2025-01-20'], dateRangePickerProps: nested },
+            props: { defaultOpen: true, modelValue: ['2025-01-15', '2025-01-20'], ...nested },
             global,
           })
         : mount(DateInput, { props: { defaultOpen: true, modelValue: '2025-01-15', datePickerProps: nested }, global })
@@ -32,7 +32,7 @@ describe('desktop field real calendar viewport', () => {
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       if (range) {
         expect(Array.isArray(request)).toBe(true)
-        await wrapper.setProps({ dateRangePickerProps: { pickerValue: request as string[] } })
+        await wrapper.setProps({ pickerValue: request as string[] })
       } else {
         expect(request).toBe('2024-12-01')
         await wrapper.setProps({ datePickerProps: { pickerValue: request as string } })

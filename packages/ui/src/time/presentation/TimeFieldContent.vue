@@ -99,6 +99,7 @@ const panelProps = computed(() => {
       : undefined
   return {
     ...getTimePanelPresentationProps(nested),
+    ...('rangeGrouping' in options ? { rangeGrouping: options.rangeGrouping } : {}),
     ...Object.fromEntries(
       Object.keys(timePickerProps)
         .filter((key) => key in options)

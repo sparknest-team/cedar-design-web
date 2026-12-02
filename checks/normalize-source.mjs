@@ -1,87 +1,80 @@
-import { createRequire } from "node:module";
-import { normalizeBoundImports } from "./normalize-bound-imports.mjs";
+import { createRequire } from 'node:module'
+import { isImportDeclaration, isStringLiteral } from 'typescript/ast'
+import { API } from 'typescript/sync'
+import { normalizeBoundImports } from './normalize-bound-imports.mjs'
 
-const require = createRequire(
-  new URL("../packages/ui/package.json", import.meta.url),
-);
-const ts = require("typescript");
-const prettier = require("prettier");
+const require = createRequire(new URL('../packages/ui/package.json', import.meta.url))
+const { parsers } = require('prettier/plugins/typescript')
+const prettier = require('prettier')
+
+const api = new API()
 
 /** Map only the known platform-specific empty-value import, never literals. */
 export function normalizeSelectionEmptyValueImports(source, vue = false) {
   if (vue) {
-    return source.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g,
-      (_, start, script, end) => start + normalizeSelectionEmptyValueImports(script) + end)
+    return source.replace(
+      /(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g,
+      (_, start, script, end) => start + normalizeSelectionEmptyValueImports(script) + end,
+    )
   }
-  const file = ts.createSourceFile('source.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  using parsed = api.createSourceFile('source.tsx', source)
+  const file = parsed.sourceFile
   const replacements = []
   for (const node of file.statements) {
-    if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier)) continue
+    if (!isImportDeclaration(node) || !isStringLiteral(node.moduleSpecifier)) continue
     const specifier = node.moduleSpecifier
     const mapped = specifier.text.replace(/^((?:\.\.\/)+)_utils\/empty-value$/, '$1utils/empty-value')
-    if (mapped !== specifier.text) replacements.push({ start: specifier.getStart(file) + 1, end: specifier.end - 1, mapped })
+    if (mapped !== specifier.text)
+      replacements.push({ start: specifier.getStart(file) + 1, end: specifier.end - 1, mapped })
   }
-  for (const { start, end, mapped } of replacements.reverse()) source = source.slice(0, start) + mapped + source.slice(end)
+  for (const { start, end, mapped } of replacements.reverse())
+    source = source.slice(0, start) + mapped + source.slice(end)
   return source
+}
+
+// Normalize branch braces on Prettier's syntax tree, before it attaches comments.
+const comparisonParser = {
+  ...parsers.typescript,
+  async parse(source, options) {
+    const tree = await parsers.typescript.parse(source, options)
+    tree.comments = []
+    function wrapBranch(node, key) {
+      const branch = node[key]
+      if (branch && branch.type !== 'BlockStatement') {
+        node[key] = { type: 'BlockStatement', body: [branch], range: branch.range, loc: branch.loc }
+      }
+    }
+    function visit(node) {
+      if (!node || typeof node.type !== 'string') return
+      if (node.type === 'IfStatement') {
+        wrapBranch(node, 'consequent')
+        wrapBranch(node, 'alternate')
+      } else if (
+        ['ForStatement', 'ForInStatement', 'ForOfStatement', 'WhileStatement', 'DoWhileStatement'].includes(node.type)
+      ) {
+        wrapBranch(node, 'body')
+      }
+      for (const child of Object.values(node)) {
+        if (Array.isArray(child)) child.forEach(visit)
+        else if (child?.type) visit(child)
+      }
+    }
+    tree.body.forEach(visit)
+    return tree
+  },
 }
 
 /** Canonicalize formatter-only differences; retain literals, operators and control flow. */
 export async function normalizeTypeScript(source, { sortBoundImports = true } = {}) {
-  let file = ts.createSourceFile(
-    "source.tsx",
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  );
-  let tsx = true
-  if (file.parseDiagnostics.length) {
-    const plain = ts.createSourceFile('source.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
-    if (!plain.parseDiagnostics.length) {
-      file = plain
-      tsx = false
-    }
-  }
-  if (file.parseDiagnostics.length) {
-    throw new Error("Cannot compare invalid TypeScript source");
-  }
-  const result = ts.transform(file, [
-    (context) => {
-      const block = (statement) =>
-        ts.isBlock(statement)
-          ? statement
-          : ts.factory.createBlock([statement], true);
-      const visit = (node) => {
-        node = ts.visitEachChild(node, visit, context);
-        if (ts.isIfStatement(node)) {
-          return ts.factory.updateIfStatement(
-            node,
-            node.expression,
-            block(node.thenStatement),
-            node.elseStatement ? block(node.elseStatement) : undefined,
-          );
-        }
-        return node;
-      };
-      return (node) => ts.visitNode(node, visit);
-    },
-  ]);
-  try {
-    const printed = ts
-      .createPrinter({ removeComments: true })
-      .printFile(result.transformed[0]);
-    const formatted = await prettier.format(printed, {
-      parser: "typescript",
-      filepath: tsx ? "source.tsx" : "source.ts",
-      singleQuote: true,
-      semi: false,
-      printWidth: 100,
-      objectWrap: "collapse",
-    });
-    return sortBoundImports ? normalizeBoundImports(formatted) : formatted;
-  } finally {
-    result.dispose();
-  }
+  const formatted = await prettier.format(source, {
+    parser: 'cedar-comparison',
+    plugins: [{ parsers: { 'cedar-comparison': comparisonParser } }],
+    singleQuote: true,
+    semi: false,
+    printWidth: 100,
+    objectWrap: 'collapse',
+  })
+  return sortBoundImports ? normalizeBoundImports(formatted) : formatted
 }
 
 /** Canonicalize Less formatting while preserving selectors, values and quoted content. */
@@ -90,12 +83,26 @@ export async function normalizeLessSource(source) {
 }
 
 export async function normalizeVueSource(source) {
-  return normalizeBoundImports(await prettier.format(source, { parser: 'vue', singleQuote: true, semi: false, printWidth: 100, objectWrap: 'collapse' }))
+  return normalizeBoundImports(
+    await prettier.format(source, {
+      parser: 'vue',
+      singleQuote: true,
+      semi: false,
+      printWidth: 100,
+      objectWrap: 'collapse',
+    }),
+  )
 }
 
 /** Canonicalize SFC script syntax while retaining the formatted template. */
 export async function normalizeVueSyntaxSource(source, options = {}) {
-  const formatted = await prettier.format(source, { parser: 'vue', singleQuote: true, semi: false, printWidth: 100, objectWrap: 'collapse' })
+  const formatted = await prettier.format(source, {
+    parser: 'vue',
+    singleQuote: true,
+    semi: false,
+    printWidth: 100,
+    objectWrap: 'collapse',
+  })
   const pattern = /(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g
   const matches = [...formatted.matchAll(pattern)]
   let result = formatted

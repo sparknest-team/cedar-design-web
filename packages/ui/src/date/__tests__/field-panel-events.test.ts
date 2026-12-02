@@ -24,7 +24,7 @@ function setup(range: boolean) {
     stubs: { DatePanelContent: Content, TemporalTrigger: Surface, Trigger: Surface, MpTrigger: Surface },
   }
   const wrapper = range
-    ? mount(DateRange, { props: { ...common, modelValue: selected as string[], dateRangePickerProps: nested }, global })
+    ? mount(DateRange, { props: { ...common, modelValue: selected as string[], ...nested }, global })
     : mount(DateInput, { props: { ...common, modelValue: selected as string, datePickerProps: nested }, global })
   wrappers.push(wrapper)
   return { wrapper, initial, candidate, selected, value, nested }
@@ -50,7 +50,7 @@ describe('date field panel event chain', () => {
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.emitted('select')).toBeUndefined()
       if (range) {
-        await wrapper.setProps({ dateRangePickerProps: { ...nested, pickerValue: candidate } })
+        await wrapper.setProps({ ...nested, pickerValue: candidate })
       } else {
         await wrapper.setProps({ datePickerProps: { ...nested, pickerValue: candidate } })
       }

@@ -104,10 +104,10 @@ DatePicker / DateRangePicker 独立使用时自带表面背景和操作区；act
 
 <demo src="./__demos__/current-range.vue"></demo>
 
-| 属性              | 说明                                               | 默认值 |
-| ----------------- | -------------------------------------------------- | ------ |
-| `show-current`    | 日历中高亮当前日/月/年，不产生选择或提交           | true   |
-| `show-now-button` | DatePicker 单选面板的选择当前按钮，多选/范围不显示 | true   |
+| 属性              | 说明                                                          | 默认值 |
+| ----------------- | ------------------------------------------------------------- | ------ |
+| `show-current`    | 日历中高亮当前日/月/年，不产生选择或提交                      | true   |
+| `show-now-button` | DatePicker 单选面板的选择当前按钮，多选不显示，范围更新当前端 | true   |
 
 选择当前按面板 type、时间精度与 value-format 生成候选，遵守 disabled/readonly、min/max、日期和时间禁用规则及 disable-confirm。disable-confirm=false 时只选择草稿，确认才提交；挂载或改变高亮均不写模型。字段通过 date-picker-props 配置。
 
@@ -144,6 +144,8 @@ DateRangePicker 的 `exchange-time` 默认 true。反序交互日期在 true 时
 <demo src="./__demos__/footer.vue"></demo>
 
 ### 快捷选项与日历视口
+
+点击日历箭头即可翻月。选择快捷项后，点击确定提交。
 
 <demo src="./__demos__/panel-tools.vue"></demo>
 

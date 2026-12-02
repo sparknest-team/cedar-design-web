@@ -3,7 +3,8 @@
     <Button
       v-for="(shortcut, index) in shortcuts"
       :key="index"
-      variant="text"
+      :variant="position === 'bottom' ? 'tonal' : 'text'"
+      :size="position === 'bottom' ? 'xs' : undefined"
       :disabled="blocked || shortcut.disabled"
       @click="emit('choose', shortcut)"
       @mouseenter="emit('preview', shortcut)"

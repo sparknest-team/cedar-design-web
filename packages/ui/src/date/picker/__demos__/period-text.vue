@@ -12,6 +12,6 @@ const range = ref(['2020-12-28', '2021-01-04'])
   <p>周模型：{{ week }}</p>
   <c-date v-model="quarter" type="quarter" />
   <p>季度输入 2025-Q2，模型为季度首月：{{ quarter }}</p>
-  <c-date-range v-model="range" type="week" :date-range-picker-props="{ dayStartOfWeek: 1 }" />
+  <c-date-range v-model="range" type="week" :day-start-of-week="1" />
   <p>周范围不自动交换手输端点：{{ range }}</p>
 </template>

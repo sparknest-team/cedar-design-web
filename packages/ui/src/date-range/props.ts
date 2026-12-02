@@ -1,37 +1,31 @@
+import type { PropType } from 'vue'
+import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
 import { rangeInputAttrsProp } from '../_components/picker-field/props'
-import { fieldLoadingProps } from '../field-decorator/props'
-import { openTriggerTargetProp } from "../_components/picker-field/open-trigger";
-import type { PropType } from "vue";
-import { fieldPresentationProps } from "../_components/field-presentation/props";
-import {
-  popupContainerProp,
-  type PopupContainer,
-} from "../_utils/popup-container";
-import { dateRangeValueProps, dateRuleProps } from "../date/core-props";
-import type { DateTimePickerOptions } from "../date/time-picker-options";
-import { fieldDecoratorProps } from "../field-decorator/props";
-import type { DateRangePickerOptions } from "./picker-props";
+import { popupContainerProp, type PopupContainer } from '../_utils/popup-container'
+import { dateRangeValueProps } from '../date/core-props'
+import { dateNowProps } from '../date/date-current'
+import { datePanelProps } from '../date/panel-props'
+import type { DateTimePickerOptions } from '../date/time-picker-options'
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
 
 export const dateRangeProps = {
   ...fieldLoadingProps,
   inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   ...fieldPresentationProps,
-  ...dateRuleProps,
+  ...datePanelProps,
   ...dateRangeValueProps,
+  ...dateNowProps,
+  exchangeTime: { type: Boolean, default: undefined },
+  rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
 
   open: { type: Boolean, default: undefined },
   defaultOpen: Boolean,
   disableConfirm: Boolean,
   popupContainer: popupContainerProp,
   popupProps: {
-    type: Object as PropType<
-      Record<string, unknown> & { popupContainer?: PopupContainer }
-    >,
-    default: () => ({}),
-  },
-  dateRangePickerProps: {
-    type: Object as PropType<DateRangePickerOptions>,
+    type: Object as PropType<Record<string, unknown> & { popupContainer?: PopupContainer }>,
     default: () => ({}),
   },
   timePickerProps: {
@@ -47,16 +41,14 @@ export const dateRangeProps = {
   error: { type: Boolean, default: undefined },
   clearable: { type: Boolean, default: true },
   placeholder: [String, Array] as PropType<string | string[]>,
-  separator: { type: String, default: " ~ " },
+  separator: { type: String, default: ' ~ ' },
   size: fieldDecoratorProps.size,
-  variant: { ...fieldDecoratorProps.variant, default: "outline" },
+  variant: { ...fieldDecoratorProps.variant, default: 'outline' },
   hint: fieldDecoratorProps.hint,
   line: fieldDecoratorProps.line,
   textColor: fieldDecoratorProps.textColor,
   focusColor: fieldDecoratorProps.focusColor,
   blurColor: fieldDecoratorProps.blurColor,
-};
-export type DateRangeProps = import('../_utils/public-props').CompatiblePublicProps<
-  typeof dateRangeProps
->;
-export type DateRangeType = NonNullable<DateRangeProps["type"]>;
+}
+export type DateRangeProps = import('../_utils/public-props').CompatiblePublicProps<typeof dateRangeProps>
+export type DateRangeType = NonNullable<DateRangeProps['type']>

@@ -1,16 +1,22 @@
 import { defineComponent } from 'vue'
 import { shallowMount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
+import { useLocale } from '../../locale'
 import DateField from '../DateField.vue'
 import type { DateFieldProps, DateFieldState } from '../field-state'
-import { useLocale } from '../../locale'
 
 const Content = defineComponent({ props: ['state'], template: '<div />' })
 const wrappers: ReturnType<typeof shallowMount>[] = []
-afterEach(() => { wrappers.splice(0).forEach(wrapper => wrapper.unmount()); useLocale('zh-CN') })
+afterEach(() => {
+  wrappers.splice(0).forEach((wrapper) => wrapper.unmount())
+  useLocale('zh-CN')
+})
 
 function mountField(fieldProps: DateFieldProps, range = false) {
-  const wrapper = shallowMount(DateField, { props: { fieldProps, range }, global: { stubs: { DateFieldContent: Content } } })
+  const wrapper = shallowMount(DateField, {
+    props: { fieldProps, range },
+    global: { stubs: { DateFieldContent: Content } },
+  })
   wrappers.push(wrapper)
   return { wrapper, state: wrapper.getComponent(Content).props('state') as DateFieldState }
 }
@@ -36,7 +42,7 @@ describe('week text owner submission', () => {
   })
   it('strictly validates week ranges without silently reordering endpoints', () => {
     useLocale('zh-CN')
-    const { wrapper, state } = mountField({ type: 'week', dateRangePickerProps: { dayStartOfWeek: 1 } }, true)
+    const { wrapper, state } = mountField({ type: 'week', dayStartOfWeek: 1 }, true)
     state.commitText(['2021-2周', '2021-1周'])
     expect(wrapper.emitted('change')).toBeUndefined()
     state.commitText(['2020-53周', '2021-1周'])

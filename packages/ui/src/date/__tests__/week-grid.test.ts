@@ -23,7 +23,7 @@ describe('calendar week grid reactivity', () => {
                   ...common,
                   modelValue: ['2025-02-12', '2025-02-15'],
                   defaultOpen: true,
-                  dateRangePickerProps: { dayStartOfWeek: 1 },
+                  dayStartOfWeek: 1,
                 },
                 global,
               })
@@ -66,7 +66,7 @@ describe('calendar week grid reactivity', () => {
           await wrapper.setProps(
             field
               ? range
-                ? { dateRangePickerProps: { dayStartOfWeek: week } }
+                ? { dayStartOfWeek: week }
                 : { datePickerProps: { dayStartOfWeek: week } }
               : { dayStartOfWeek: week },
           )

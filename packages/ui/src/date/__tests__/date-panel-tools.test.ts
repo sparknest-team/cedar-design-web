@@ -42,6 +42,10 @@ describe('date panel tools', () => {
     expect(tools.displayValue.value).toEqual(['2027-02-02', '2027-02-05'])
     expect(tools.pickerValue.value).toEqual(['2027-02-02', '2027-03-02'])
     expect(onNavigate).not.toHaveBeenCalled()
+    tools.choose({ label: 'same month', value: ['2027-02-02', '2027-02-05'] })
+    tools.endPreview()
+    expect(tools.pickerValue.value).toEqual(['2027-02-02', '2027-03-02'])
+    expect(onNavigate).toHaveBeenCalledTimes(1)
   })
   it('previews lazily without selecting and restores the draft', async () => {
     const { tools, select, onShortcut } = setup()

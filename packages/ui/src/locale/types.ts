@@ -118,8 +118,22 @@ export interface CedarLang {
   navMenu?: { more: string }
   breadcrumb?: { label: string; ellipsis: string }
   tabs?: { close: string; add: string; previous: string; next: string }
-  peopleSelect?: {call:string;chat:string}
-  fieldPresentation?: { rangeStart?: string; rangeEnd?: string; clickEdit?: string; doubleClickEdit?: string; edit: string; close: string; search: string; selected: string; limit: string; selectionCount: string; selectionRemove: string; selectionBack: string; selectionEmpty: string }
+  peopleSelect?: { call: string; chat: string }
+  fieldPresentation?: {
+    rangeStart?: string
+    rangeEnd?: string
+    clickEdit?: string
+    doubleClickEdit?: string
+    edit: string
+    close: string
+    search: string
+    selected: string
+    limit: string
+    selectionCount: string
+    selectionRemove: string
+    selectionBack: string
+    selectionEmpty: string
+  }
 
   search: { search: string; cancel: string; history: string }
   locale: string
@@ -223,8 +237,8 @@ export interface CedarLang {
     goto: string
   }
   upload: {
-    replace: string;
-    duration: string;
+    replace: string
+    duration: string
     download: string
     close: string
     start: string
@@ -265,6 +279,8 @@ export interface CedarLang {
       quarter: [string, string]
       time: [string, string]
     }
+    dateRangeOrderError?: string
+    dateTimeRangeOrderError?: string
     selectTime: string
     today: string
     now: string

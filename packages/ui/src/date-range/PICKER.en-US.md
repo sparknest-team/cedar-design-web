@@ -7,6 +7,20 @@ permalink: /en/components/date-range-picker/
 
 Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
 
+## Range grouping
+
+With `endpoint`, one calendar edits the active endpoint. With `part`, two calendars let you select the start and end in sequence. With time enabled, the endpoint calendar offers half-hour shortcuts on the right. Use the clock below for precise time selection. The default is `part`. Only `endpoint` shows the start/end switcher.
+
+Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
+
+<demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
+
+### Quarter range
+
+The endpoint layout shows one year and the part layout shows two. Use `endpoint` to edit one endpoint or `part` to select the start and end quarters across either year. The arrows move one year at a time.
+
+<demo src="./__demos__/picker/quarter-range.en-US.vue"></demo>
+
 ## Basic examples
 
 ### Basic usage
@@ -20,15 +34,16 @@ Preview configuration: `:default-value="['2019-08-01', '2020-06-01']"`.
 ### Mode
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `type` | Panel type | Mode, Responsive Panels |
-| `disable-confirm` | Commit immediately | Responsive Panels |
-| `show-time` | Include time selection | Responsive Panels |
-<!-- demo-config-notes:end -->
+| Configuration     | Purpose                | Related examples        |
+| ----------------- | ---------------------- | ----------------------- |
+| `type`            | Panel type             | Mode, Responsive Panels |
+| `disable-confirm` | Commit immediately     | Responsive Panels       |
+| `show-time`       | Include time selection | Responsive Panels       |
 
+<!-- demo-config-notes:end -->
 
 Preview configuration: `type="week"`, `type="month"`, `type="year"`, `type="quarter"`.
 
@@ -45,17 +60,18 @@ Preview configuration: `aria-label="独立面板快捷位置"`, `:options="posit
 ### Disabled Parts
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `disabled-date` | Return true to disable a date | Disabled Parts |
-| `show-time` | Include time selection | Show Time |
-| `default-value` | Uncontrolled initial value, read once | Show Time |
-| `disable-confirm` | Commit immediately | Endpoint Lock |
-| `disabled` | Disable interaction | Endpoint Lock |
-<!-- demo-config-notes:end -->
+| Configuration     | Purpose                               | Related examples |
+| ----------------- | ------------------------------------- | ---------------- |
+| `disabled-date`   | Return true to disable a date         | Disabled Parts   |
+| `show-time`       | Include time selection                | Show Time        |
+| `default-value`   | Uncontrolled initial value, read once | Show Time        |
+| `disable-confirm` | Commit immediately                    | Endpoint Lock    |
+| `disabled`        | Disable interaction                   | Endpoint Lock    |
 
+<!-- demo-config-notes:end -->
 
 Preview configuration: `:disabled-date="(current) => dayjs(current).day() === 0"`.
 
@@ -78,15 +94,16 @@ Preview configuration: `show-time`, `:default-value="['2019-08-01 09:00:00', '20
 ### Entry Boundary
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `day-start-of-week` | First weekday, calendar only; integer 0–6 | Entry Boundary |
-| `disable-confirm` | Commit immediately | Entry Boundary |
-| `disabled-date` | Return true to disable a date | Entry Boundary |
-<!-- demo-config-notes:end -->
+| Configuration       | Purpose                                   | Related examples |
+| ------------------- | ----------------------------------------- | ---------------- |
+| `day-start-of-week` | First weekday, calendar only; integer 0–6 | Entry Boundary   |
+| `disable-confirm`   | Commit immediately                        | Entry Boundary   |
+| `disabled-date`     | Return true to disable a date             | Entry Boundary   |
 
+<!-- demo-config-notes:end -->
 
 - `min`: Sets the lower bound.
 - `max`: Sets the upper bound.
@@ -101,30 +118,32 @@ Range values remain `[start, end]`; changing reading direction does not swap end
 
 ### DateRangePicker Props
 
-Pure panels do not accept field/popup props such as open/default-open, popup-container, placement, trigger-props, placeholder, variant or clearable. Configure popups through Date/DateRange popup-props, and typing through input-editable. disable-confirm alone controls confirmation tools; 
+Pure panels do not accept field/popup props such as open/default-open, popup-container, placement, trigger-props, placeholder, variant or clearable. Configure popups through Date/DateRange popup-props, and typing through input-editable. Use `disable-confirm` to control the confirmation tools.
 
-| Prop | Description | Type | Default |
-| ------------------- | ------------------------------- | ------------------------------------------ | ------- |
-| `model-value` | Bound value | `(Date \| string \| number)[]` | `-` |
-| `type` | Panel type | `date \| week \| month \| year \| quarter` | `date` |
-| `format` | Display format | `string` | `-` |
-| `day-start-of-week` | First weekday, calendar only; integer 0–6 | `DateWeekStart` | `0` |
-| `readonly` | Readonly; does not change selection | `boolean` | `false` |
-| `time-picker-props` | Local time-panel display options | `Partial<TimePickerProps>` | `-` |
-| `show-time` | Include time selection | `boolean` | `false` |
-| `disabled` | Disable interaction | `boolean \| boolean[]` | `-` |
-| `disabled-date` | Return true to disable a date | `Function` | `-` |
+| Prop                | Description                                                                                                                                                                                                                                                                                                                              | Type                                       | Default |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------- |
+| `show-now-button`   | Show Now to stage the current date or time for the active endpoint                                                                                                                                                                                                                                                                       | `boolean`                                  | `true`  |
+| `range-grouping`    | With `endpoint`, one calendar edits the active endpoint. With `part`, two calendars let you select the start and end in sequence. With time enabled, the endpoint calendar offers half-hour shortcuts on the right. Use the clock below for precise time selection. The default is `part`. Only `endpoint` shows the start/end switcher. | `endpoint \| part`                         | `part`  |
+| `model-value`       | Bound value                                                                                                                                                                                                                                                                                                                              | `(Date \| string \| number)[]`             | `-`     |
+| `type`              | Panel type                                                                                                                                                                                                                                                                                                                               | `date \| week \| month \| year \| quarter` | `date`  |
+| `format`            | Display format                                                                                                                                                                                                                                                                                                                           | `string`                                   | `-`     |
+| `day-start-of-week` | First weekday, calendar only; integer 0–6                                                                                                                                                                                                                                                                                                | `DateWeekStart`                            | `0`     |
+| `readonly`          | Readonly; does not change selection                                                                                                                                                                                                                                                                                                      | `boolean`                                  | `false` |
+| `time-picker-props` | Local time-panel display options                                                                                                                                                                                                                                                                                                         | `Partial<TimePickerProps>`                 | `-`     |
+| `show-time`         | Include time selection                                                                                                                                                                                                                                                                                                                   | `boolean`                                  | `false` |
+| `disabled`          | Disable interaction                                                                                                                                                                                                                                                                                                                      | `boolean \| boolean[]`                     | `-`     |
+| `disabled-date`     | Return true to disable a date                                                                                                                                                                                                                                                                                                            | `Function`                                 | `-`     |
 
 ### Shared date-family contract
 
-| Prop | Description | Type | Default |
-| ----------------- | ------------------------------------------------------- | ------------------------------------------------ | ------- |
-| `default-value` | Uncontrolled initial value, read once | DateValue / DateValue[] | — |
-| `value-format` | Model and event value format: a date format string, Date, or timestamp | string | Follows type |
-| `min` | Inclusive minimum date; string bounds use value-format | DateValue | — |
-| `max` | Inclusive maximum date; string bounds use value-format | DateValue | — |
-| `disabled-time` | Disabled times for the current date and endpoint | (date: Date, side: DateSide) => DateDisabledTime | — |
-| `disable-confirm` | Commit immediately | boolean | true |
+| Prop              | Description                                                            | Type                                             | Default      |
+| ----------------- | ---------------------------------------------------------------------- | ------------------------------------------------ | ------------ |
+| `default-value`   | Uncontrolled initial value, read once                                  | DateValue / DateValue[]                          | —            |
+| `value-format`    | Model and event value format: a date format string, Date, or timestamp | string                                           | Follows type |
+| `min`             | Inclusive minimum date; string bounds use value-format                 | DateValue                                        | —            |
+| `max`             | Inclusive maximum date; string bounds use value-format                 | DateValue                                        | —            |
+| `disabled-time`   | Disabled times for the current date and endpoint                       | (date: Date, side: DateSide) => DateDisabledTime | —            |
+| `disable-confirm` | Commit immediately                                                     | boolean                                          | true         |
 
 `DateValue = Date | string | number`. Clearing a single value produces undefined; clearing a range produces [].
 The date argument of `disabledDate(date, side)` and `disabledTime(date, side)` is always a Date; side is start/end.
@@ -134,12 +153,12 @@ Nested panel props configure presentation only; they must not override top-level
 
 ### DateRangePicker Events
 
-| Event | Description | Arguments |
-| -------------------- | ----------------------- | --------------------------------- |
-| `update:model-value` | Request a model update | value |
-| `select` | Select a draft; does not imply submission | value, date(s), formatted text(s) |
-| `change` | Committed value changes | value, date(s), formatted text(s) |
-| `confirm` | Confirm valid selection; does not use ok | value, date(s), formatted text(s) |
+| Event                | Description                               | Arguments                         |
+| -------------------- | ----------------------------------------- | --------------------------------- |
+| `update:model-value` | Request a model update                    | value                             |
+| `select`             | Select a draft; does not imply submission | value, date(s), formatted text(s) |
+| `change`             | Committed value changes                   | value, date(s), formatted text(s) |
+| `confirm`            | Confirm valid selection; does not use ok  | value, date(s), formatted text(s) |
 
 Set `:disable-confirm="false"` to show confirmation tools. The `actions` slot provides `{ confirm, disabled }`; custom `actions` must still call confirm to validate.
 
@@ -155,7 +174,7 @@ Range values and picker-value each contain two dates. Shortcuts cannot overwrite
 
 ### Interactive time exchange
 
-exchange-time defaults to true: reversed interactive selection swaps complete date/time endpoints. false swaps dates only, retaining each position's time. Reordering revalidates endpoint rules, disabled times and locks. Model assignments, typed input and shortcuts are not reordered automatically. show-current controls current-date highlighting only; range panels have no show-now-button. See [Current date and range policies](/en/components/date-picker/#current-date-and-range-policies).
+exchange-time defaults to true: reversed interactive selection swaps complete date/time endpoints. false swaps dates only, retaining each position's time. Reordering revalidates endpoint rules, disabled times and locks. Model assignments, typed input and shortcuts are not reordered automatically. show-current controls current-date highlighting only; range panels show Now by default. Set `:show-now-button="false"` to hide it. See [Current date and range policies](/en/components/date-picker/#current-date-and-range-policies).
 
 ### Locale and nested calendar options
 

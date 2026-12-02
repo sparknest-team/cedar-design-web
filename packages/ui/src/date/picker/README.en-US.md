@@ -140,7 +140,9 @@ Preview configuration: `showTime`.
 - `picker-value`: The date displayed in the default panel
 - `shortcuts`: Quick selection of preset time range
 
-<demo src="./__demos__/panel-tools.vue"></demo>
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
+<demo src="./__demos__/panel-tools.en-US.vue"></demo>
 
 ### Entry Boundary
 
@@ -158,7 +160,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 ### DatePicker Props
 
-Pure panels do not accept field/popup props such as open/default-open, popup-container, placement, trigger-props, placeholder, variant or clearable. Configure popups through Date/DateRange popup-props, and typing through input-editable. disable-confirm alone controls confirmation tools;
+Pure panels do not accept field/popup props such as open/default-open, popup-container, placement, trigger-props, placeholder, variant or clearable. Configure popups through Date/DateRange popup-props, and typing through input-editable. Use `disable-confirm` to control the confirmation tools.
 
 | Prop                   | Description                                                                                 | Type                                                                                                 | Default behavior             |
 | ---------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------- |

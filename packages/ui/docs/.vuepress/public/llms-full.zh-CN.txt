@@ -437,6 +437,8 @@ Example source: src/alert/__demos__/basic.vue
 
 ### 外观配置对比
 
+标题和正文分别使用主、次文本色，状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。CSS 变量表列出 :root 默认值，不含主题覆盖值。
+
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
 <details>
@@ -452,7 +454,7 @@ Example source: src/alert/__demos__/basic.vue
 
 #### 提示类型
 
-警告提示有 `info`、`success`、`warning`、`danger`、`default` 五种类型。`default` 类型下默认不展示图标，可通过 `#icon` 插槽自定义。
+警告提示有 `info`、`success`、`warning`、`danger`、`default` 五种类型。五种状态均默认展示图标。
 
 </details>
 
@@ -662,6 +664,8 @@ Example source: src/alert/__demos__/content-comparison.vue
 ```
 
 ### 隐藏图标
+
+用 `#icon` 替换内置图标，或用 `:show-icon="false"` 隐藏图标。
 
 通过设置 `:show-icon="false"` 来隐藏图标。
 
@@ -907,8 +911,6 @@ import type {
 
 ## 使用说明
 
-`type="default"` 不渲染内置图标；需要图标时用 `#icon`。
-
 
 
 关闭按钮支持键盘操作；close 只触发一次，closed 在离场动画完成后触发。
@@ -930,8 +932,6 @@ import type {
 }
 ```
 
-彩色标题、正文、图标及 outline 描边使用可读 system content。standard 与 tonal 使用同一第 1 阶浅底，前者额外带弱装饰描边；默认标题为 content-primary，正文、图标为 content-secondary。content 变量同时控制根容器继承色，关闭图标及未显式设色的操作内容跟随它。Maple 暗色继承同一套颜色，但保留原有几何覆盖（内边距 16px、图标 22px、图标/关闭间距 12px、正文行高 1.5）。color 仅改背景，调用方须同时验证前景对比度。下表为 :root 默认值，不是主题覆盖值。
-
 <!-- component-css-variables:start -->
 
 通过以下变量定制组件外观。默认值随表中注明的主题或选择器条件变化；变量仅在对应的尺寸、变体和交互状态下生效。
@@ -952,76 +952,76 @@ import type {
 | `--c-alert-icon-size` | `16px` | `font-size` |
 | `--c-alert-line-height` | `1.5715` | `line-height` |
 | `--c-alert-line-height-title` | `1.5` | `line-height` |
-| `--c-alert-outline-danger-border` | `var(--c-sys-color-content-danger)` | `border-color` |
-| `--c-alert-outline-danger-content` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-outline-danger-icon` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-outline-danger-title` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-alert-outline-danger-border` | `var(--c-sys-color-status-danger)` | `border-color` |
+| `--c-alert-outline-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-alert-outline-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-alert-outline-default-border` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-alert-outline-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-outline-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-outline-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-outline-info-border` | `var(--c-sys-color-content-info)` | `border-color` |
-| `--c-alert-outline-info-content` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-outline-info-icon` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-outline-info-title` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-outline-success-border` | `var(--c-sys-color-content-success)` | `border-color` |
-| `--c-alert-outline-success-content` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-outline-success-icon` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-outline-success-title` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-outline-warning-border` | `var(--c-sys-color-content-warning)` | `border-color` |
-| `--c-alert-outline-warning-content` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-outline-warning-icon` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-outline-warning-title` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-alert-outline-info-border` | `var(--c-sys-color-status-info)` | `border-color` |
+| `--c-alert-outline-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-info-icon` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-alert-outline-info-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-outline-success-border` | `var(--c-sys-color-status-success)` | `border-color` |
+| `--c-alert-outline-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-success-icon` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-alert-outline-success-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-outline-warning-border` | `var(--c-sys-color-status-warning)` | `border-color` |
+| `--c-alert-outline-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-outline-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
+| `--c-alert-outline-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-alert-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
 | `--c-alert-padding-horizontal-with-title` | `var(--c-sys-space-6)` | `padding` |
 | `--c-alert-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
 | `--c-alert-padding-vertical-with-title` | `var(--c-sys-space-6)` | `padding` |
-| `--c-alert-standard-danger-bg` | `rgb(var(--c-danger-1))` | `background-color` |
+| `--c-alert-standard-danger-bg` | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-danger-border` | `rgb(var(--c-danger-3))` | `border-color` |
-| `--c-alert-standard-danger-content` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-standard-danger-icon` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-standard-danger-title` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-standard-default-bg` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-alert-standard-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-alert-standard-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-standard-default-bg` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-default-border` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-alert-standard-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-info-bg` | `rgb(var(--c-blue-1))` | `background-color` |
+| `--c-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-info-border` | `rgb(var(--c-blue-3))` | `border-color` |
-| `--c-alert-standard-info-content` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-standard-info-icon` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-standard-info-title` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-standard-success-bg` | `rgb(var(--c-success-1))` | `background-color` |
+| `--c-alert-standard-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-info-icon` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-alert-standard-info-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-standard-success-bg` | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-success-border` | `rgb(var(--c-success-3))` | `border-color` |
-| `--c-alert-standard-success-content` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-standard-success-icon` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-standard-success-title` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-standard-warning-bg` | `rgb(var(--c-warning-1))` | `background-color` |
+| `--c-alert-standard-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-success-icon` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-alert-standard-success-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-standard-warning-bg` | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-warning-border` | `rgb(var(--c-warning-3))` | `border-color` |
-| `--c-alert-standard-warning-content` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-standard-warning-icon` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-standard-warning-title` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-bottom` |
-| `--c-alert-tonal-danger-bg` | `rgb(var(--c-danger-1))` | `background-color` |
-| `--c-alert-tonal-danger-content` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-tonal-danger-icon` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-tonal-danger-title` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-alert-tonal-default-bg` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-alert-standard-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-standard-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
+| `--c-alert-standard-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-top` |
+| `--c-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-alert-tonal-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-tonal-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-info-bg` | `rgb(var(--c-blue-1))` | `background-color` |
-| `--c-alert-tonal-info-content` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-tonal-info-icon` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-tonal-info-title` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-alert-tonal-success-bg` | `rgb(var(--c-success-1))` | `background-color` |
-| `--c-alert-tonal-success-content` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-tonal-success-icon` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-tonal-success-title` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-alert-tonal-warning-bg` | `rgb(var(--c-warning-1))` | `background-color` |
-| `--c-alert-tonal-warning-content` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-tonal-warning-icon` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-alert-tonal-warning-title` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-info-icon` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-alert-tonal-info-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-success-icon` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-alert-tonal-success-title` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-alert-tonal-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
+| `--c-alert-tonal-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 
@@ -11997,6 +11997,12 @@ Example source: src/config-provider/__demos__/content-overrides.vue
 
 主题统一交给 [ThemeProvider](llms/zh-CN/components/theme-provider.md)；ConfigProvider 只负责语言、尺寸、方向与公共内容。
 
+## 使用说明
+
+### 配置说明
+
+原生 `dir="auto"` 或 `<bdi>` 容器中的控件会跟随浏览器计算的文本方向。输入框作为弹层参考元素时，键入文字会更新弹层方向。脚本直接修改 `input.value` 或 `textarea.value` 时，共享定时器会在后续检查中同步方向。封闭 ShadowRoot 的内部插槽设置了方向时，请在传入插槽的元素上同步设置原生 `dir`。
+
 ## API
 
 ### ConfigProvider Props
@@ -12039,13 +12045,11 @@ import type { ConfigProviderProps, ConfigProviderInstance, ConfigProviderSlots }
 
 组件子入口也提供上述类型，以及 configProviderProps。内部注入上下文不是公开配置方法。
 
-
 ## 阅读方向
 
 使用 `<c-config-provider dir="rtl">` 设置局部 RTL；省略 dir 时继承父级，可嵌套 `dir="ltr"` 切回 LTR。普通原生 DOM dir 容器同样有效。Provider 使用 display: contents 的 div 承载方向，不增加布局盒子；请放在允许 div 的 HTML 上下文中。它不会修改整个 document。发布前将原 rtl 布尔配置统一收敛为 dir；明确表示物理左右的方位 API 保持原意。
-## CSS Variables
 
-原生 `dir="auto"` 或 `<bdi>` 容器中的控件会跟随浏览器计算的文本方向。输入框作为弹层参考元素时，键入文字会更新弹层方向。脚本直接修改 `input.value` 或 `textarea.value` 时，共享定时器会在后续检查中同步方向。封闭 ShadowRoot 的内部插槽设置了方向时，请在传入插槽的元素上同步设置原生 `dir`。
+## CSS Variables
 
 <!-- component-css-variables:start -->
 
@@ -12780,14 +12784,16 @@ Example source: src/date/picker/__demos__/basic.vue
 ### 选择类型
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `type` | 面板类型 | 选择类型、月份标签、日期语言的实例隔离 |
-| `disable-confirm` | 选择后立即提交 | 月份标签、窄屏与组合面板 |
-| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 日期语言的实例隔离 |
-| `show-time` | 选择时间 | 窄屏与组合面板 |
+| 配置                | 作用                            | 相关示例                               |
+| ------------------- | ------------------------------- | -------------------------------------- |
+| `type`              | 面板类型                        | 选择类型、月份标签、日期语言的实例隔离 |
+| `disable-confirm`   | 选择后立即提交                  | 月份标签、窄屏与组合面板               |
+| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 日期语言的实例隔离                     |
+| `show-time`         | 选择时间                        | 窄屏与组合面板                         |
+
 <!-- demo-config-notes:end -->
 
 通过 `type` 切换面板类型。
@@ -12940,16 +12946,18 @@ const rangeShortcuts = [
 ### 带时间
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `show-time` | 选择时间 | 带时间、禁用部分日期、内嵌时间与滚轮展示 |
-| `format` | 展示格式 | 带时间、内嵌时间与滚轮展示 |
-| `value-format` | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 当前日期与范围策略、内嵌时间与滚轮展示 |
-| `default-value` | 非受控初始值，仅初始化读取 | 带时间 |
-| `disabled-date` | 禁用日期 | 禁用部分日期 |
-| `disabled-time` | 当前日期、端点的时间禁用列表 | 禁用部分日期 |
+| 配置            | 作用                                                    | 相关示例                                 |
+| --------------- | ------------------------------------------------------- | ---------------------------------------- |
+| `show-time`     | 选择时间                                                | 带时间、禁用部分日期、内嵌时间与滚轮展示 |
+| `format`        | 展示格式                                                | 带时间、内嵌时间与滚轮展示               |
+| `value-format`  | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 当前日期与范围策略、内嵌时间与滚轮展示   |
+| `default-value` | 非受控初始值，仅初始化读取                              | 带时间                                   |
+| `disabled-date` | 禁用日期                                                | 禁用部分日期                             |
+| `disabled-time` | 当前日期、端点的时间禁用列表                            | 禁用部分日期                             |
+
 <!-- demo-config-notes:end -->
 
 Example source: src/date/picker/__demos__/show-time.vue
@@ -13098,13 +13106,15 @@ const timeOptions = { step: { minute: 15 }, hideDisabledOptions: true }
 ### 预设快捷选择
 
 <!-- demo-config-notes:start -->
+
 #### 本组配置对照
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `disable-confirm` | 选择后立即提交 | 快捷选项与日历视口、字段与嵌入式面板 |
-| `show-time` | 选择时间 | 预设快捷选择 |
-| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 字段与嵌入式面板 |
+| 配置                | 作用                            | 相关示例                             |
+| ------------------- | ------------------------------- | ------------------------------------ |
+| `disable-confirm`   | 选择后立即提交                  | 快捷选项与日历视口、字段与嵌入式面板 |
+| `show-time`         | 选择时间                        | 预设快捷选择                         |
+| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 字段与嵌入式面板                     |
+
 <!-- demo-config-notes:end -->
 
 Example source: src/date/picker/__demos__/short-cuts.vue
@@ -13223,20 +13233,22 @@ Example source: src/date/picker/__demos__/entry-boundary.vue
 
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-const limited = ref(true);
-const fieldValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>("2025-02-12");
-const panelValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>("2025-02-12");
-const week = ref<0 | 1 | 6>(1);
+const limited = ref(true)
+const fieldValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
+  '2025-02-12',
+)
+const panelValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
+  '2025-02-12',
+)
+const week = ref<0 | 1 | 6>(1)
 </script>
 
 <template>
   <div class="entry-demo">
     <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-    <c-button @click="limited = !limited">{{
-      limited ? "移除日期限制" : "恢复日期限制"
-    }}</c-button>
+    <c-button @click="limited = !limited">{{ limited ? '移除日期限制' : '恢复日期限制' }}</c-button>
     <c-space wrap>
       <c-button @click="week = 0">周日起始</c-button>
       <c-button @click="week = 1">周一起始</c-button>
@@ -13285,46 +13297,46 @@ const week = ref<0 | 1 | 6>(1);
 
 纯面板不接收 open/default-open、popup-container、placement、trigger-props、placeholder、variant、clearable 等字段/浮层属性。浮层配置请使用 Date/DateRange 的 popup-props；输入可编辑性使用字段 input-editable。确认区只由 disable-confirm 控制。
 
-| 参数 | 说明 | 类型 | 缺省说明 |
-| --- | --- | --- | --- |
-| `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
-| `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
-| `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `default-value` | 非受控初始值，仅创建时读取 | `DateValue` | `undefined` |
-| `disable-confirm` | 选择后立即提交；false 保留草稿待确认 | `boolean` | `true` |
-| `disabled` | 禁用面板选择和提交 | `boolean` | `false` |
-| `disabled-date` | 返回 true 禁用当前日期，side 为 start/end | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `disabled-time` | 按日期与端点返回禁用小时、分钟、秒列表 | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `empty-value` | 清空输出或同步工厂，不改变 emptyValues 识别 | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
-| `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
-| `max` | 包含上界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
-| `min` | 包含下界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
-| `model-value` | 外部日期值；undefined 为非受控，null 为显式空值 | `DateValue \| null` | `undefined` |
-| `picker-value` | 受控日历视口，不是选中值；范围视口含两个日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `preview-shortcut` | 悬停/聚焦快捷项时预览，不提交 | `boolean` | `true` |
-| `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
-| `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
-| `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
-| `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
-| `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
-| `time-picker-props` | Cedar 日期内时间面板展示配置，不接管日期模型/规则 | `DateTimePickerOptions` | `{}` |
-| `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
-| `type` | 日期精度；Cedar 支持周/季度，Maple 支持日期/月/年 | `date \| month \| year \| week \| quarter` | `date` |
-| `value-format` | 序列化模型格式，支持 Date、timestamp 或格式字符串；独立于 format | `string` | 按精度/时间配置 |
+| 参数                   | 说明                                                             | 类型                                                                                                 | 缺省说明        |
+| ---------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------- |
+| `abbreviation`         | 月份网格使用缩写，false 使用完整月份名                           | `boolean`                                                                                            | `true`          |
+| `day-start-of-week`    | 每周第一天，仅日历展示，整数 0～6                                | `DateWeekStart`                                                                                      | `0`             |
+| `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期             | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined`     |
+| `default-value`        | 非受控初始值，仅创建时读取                                       | `DateValue`                                                                                          | `undefined`     |
+| `disable-confirm`      | 选择后立即提交；false 保留草稿待确认                             | `boolean`                                                                                            | `true`          |
+| `disabled`             | 禁用面板选择和提交                                               | `boolean`                                                                                            | `false`         |
+| `disabled-date`        | 返回 true 禁用当前日期，side 为 start/end                        | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'`                            | `undefined`     |
+| `disabled-time`        | 按日期与端点返回禁用小时、分钟、秒列表                           | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'`                   | `undefined`     |
+| `empty-value`          | 清空输出或同步工厂，不改变 emptyValues 识别                      | `DateValue \| null \| (() => DateValue \| null \| undefined)`                                        | `undefined`     |
+| `format`               | 显示与手输格式；函数只展示，无反向手输解析                       | `string \| ((date: Date) => string)`                                                                 | 按精度/时间配置 |
+| `max`                  | 包含上界，非法的已提供边界不会被静默忽略                         | `DateValue`                                                                                          | `undefined`     |
+| `min`                  | 包含下界，非法的已提供边界不会被静默忽略                         | `DateValue`                                                                                          | `undefined`     |
+| `model-value`          | 外部日期值；undefined 为非受控，null 为显式空值                  | `DateValue \| null`                                                                                  | `undefined`     |
+| `picker-value`         | 受控日历视口，不是选中值；范围视口含两个日期                     | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined`     |
+| `preview-shortcut`     | 悬停/聚焦快捷项时预览，不提交                                    | `boolean`                                                                                            | `true`          |
+| `readonly`             | 只读面板，不改变候选或提交                                       | `boolean`                                                                                            | `false`         |
+| `shortcuts`            | 快捷项；值或按需执行的同步值工厂，可含 format/disabled           | `DateShortcut[]`                                                                                     | `[]`            |
+| `shortcuts-position`   | 快捷项位置                                                       | `left \| bottom \| right`                                                                            | `bottom`        |
+| `show-current`         | 仅高亮当前日期，不改变选择或模型                                 | `boolean`                                                                                            | `true`          |
+| `show-now-button`      | 显示此刻操作；范围能力按各端实际面板定义                         | `boolean`                                                                                            | `true`          |
+| `show-time`            | 启用时刻精度和时间选择，可见精度由格式决定                       | `boolean`                                                                                            | `false`         |
+| `time-picker-props`    | Cedar 日期内时间面板展示配置，不接管日期模型/规则                | `DateTimePickerOptions`                                                                              | `{}`            |
+| `time-zone`            | IANA 时区；无效时区不会回退成有效可选值                          | `string`                                                                                             | 系统本地时区    |
+| `type`                 | 日期精度；Cedar 支持周/季度，Maple 支持日期/月/年                | `date \| month \| year \| week \| quarter`                                                           | `date`          |
+| `value-format`         | 序列化模型格式，支持 Date、timestamp 或格式字符串；独立于 format | `string`                                                                                             | 按精度/时间配置 |
 
 桌面日历展示能力（快捷选择、页脚和单元格插槽）保留在独立的 presentation 实现中。
 
 ### 日期族统一契约
 
-| 参数              | 说明                                                    | 类型                                             | 默认值  |
-| ----------------- | ------------------------------------------------------- | ------------------------------------------------ | ------- |
-| `default-value`   | 非受控初始值，仅初始化读取                              | DateValue / DateValue[]                          | —       |
-| `value-format`    | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | string                                           | 随 type |
-| `min` | 最小日期，包含端点；字符串按 value-format 解析 | DateValue | — |
-| `max` | 最大日期，包含端点；字符串按 value-format 解析 | DateValue | — |
+| 参数              | 说明                                                    | 类型                                                                             | 默认值  |
+| ----------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- | ------- |
+| `default-value`   | 非受控初始值，仅初始化读取                              | DateValue / DateValue[]                                                          | —       |
+| `value-format`    | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | string                                                                           | 随 type |
+| `min`             | 最小日期，包含端点；字符串按 value-format 解析          | DateValue                                                                        | —       |
+| `max`             | 最大日期，包含端点；字符串按 value-format 解析          | DateValue                                                                        | —       |
 | `disabled-time`   | 当前日期、端点的时间禁用列表                            | (date: Date, side: DateSide) => DateDisabledTime<br>`DateSide: 'end' \| 'start'` | —       |
-| `disable-confirm` | 选择后立即提交                                          | boolean                                          | true    |
+| `disable-confirm` | 选择后立即提交                                          | boolean                                                                          | true    |
 
 `DateValue = Date | string | number`。单值清除为 undefined，范围清除为 []。
 `disabledDate(date, side)` 和 `disabledTime(date, side)` 的 date 始终为 Date，side 为 start/end。
@@ -13334,15 +13346,15 @@ const week = ref<0 | 1 | 6>(1);
 
 ### DatePicker Events
 
-| 事件 | 参数 |
-| --- | --- |
-| `update:modelValue` | `DatePickerEmits['update:modelValue']` |
-| `change` | `DatePickerEmits['change']` |
-| `select` | `DatePickerEmits['select']` |
-| `confirm` | `DatePickerEmits['confirm']` |
-| `update:pickerValue` | `DatePickerEmits['update:pickerValue']` |
+| 事件                  | 参数                                     |
+| --------------------- | ---------------------------------------- |
+| `update:modelValue`   | `DatePickerEmits['update:modelValue']`   |
+| `change`              | `DatePickerEmits['change']`              |
+| `select`              | `DatePickerEmits['select']`              |
+| `confirm`             | `DatePickerEmits['confirm']`             |
+| `update:pickerValue`  | `DatePickerEmits['update:pickerValue']`  |
 | `picker-value-change` | `DatePickerEmits['picker-value-change']` |
-| `select-shortcut` | `DatePickerEmits['select-shortcut']` |
+| `select-shortcut`     | `DatePickerEmits['select-shortcut']`     |
 
 设置 `:disable-confirm="false"` 显示确认区；`actions` 插槽提供 `{ confirm, disabled }`，自定义操作仍须调用 confirm 完成校验。
 
@@ -13366,107 +13378,107 @@ const week = ref<0 | 1 | 6>(1);
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| 变量 | 默认值／条件 | 影响的样式 |
-| --- | --- | --- |
-| `--c-date-picker-actions-padding` | `8px 12px` | `padding` |
-| `--c-date-picker-body-padding-horizontal` | `var(--c-spacing-7)` | `padding` |
-| `--c-date-picker-body-padding-vertical` | `14px` | `padding` |
-| `--c-date-picker-box-shadow` | `var(--c-shadow1-down)` | `box-shadow` |
-| `--c-date-picker-btn-confirm-margin-vertical` | `5px` | `margin` |
-| `--c-date-picker-cell-bg-disabled` | `var(--c-color-fill-1)` | `background-color` |
-| `--c-date-picker-cell-bg-hover-in-range` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-date-picker-cell-bg-in-range` | `var(--c-color-primary-light-1)` | `background-color` |
-| `--c-date-picker-cell-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-date-picker-cell-font-weight-in-view` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-date-picker-cell-hover-range-boundary-bg` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-cell-range-boundary-bg` | `rgb(var(--c-primary-6))` | `background-color` |
-| `--c-date-picker-cell-range-boundary-text-color` | `var(--c-color-white)` | `color` |
-| `--c-date-picker-cell-text-color-in-view` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-cell-text-color-not-in-view` | `var(--c-color-text-4)` | `color` |
-| `--c-date-picker-container-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-date-picker-container-min-height` | `var(--c-size-15)` | `min-height` |
-| `--c-date-picker-datetime-popover-width` | `calc(var(--c-date-picker-panel-date-width) + var(--c-date-picker-time-panel-min-width) + 2px)` | `flex`, `width` |
-| `--c-date-picker-footer-btn-wrapper-padding-horizontal` | `var(--c-spacing-4)` | `padding` |
-| `--c-date-picker-footer-btn-wrapper-padding-vertical` | `3px` | `padding` |
-| `--c-date-picker-footer-extra-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-date-picker-footer-extra-padding-horizontal` | `var(--c-spacing-9)` | `padding` |
-| `--c-date-picker-footer-extra-padding-vertical` | `var(--c-spacing-4)` | `padding` |
-| `--c-date-picker-footer-now-height` | `var(--c-size-9)` | `height`, `line-height` |
-| `--c-date-picker-header-label-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
-| `--c-date-picker-header-label-padding` | `var(--c-spacing-1)` | `padding` |
-| `--c-date-picker-header-padding-horizontal` | `var(--c-spacing-7)` | `padding` |
-| `--c-date-picker-header-padding-vertical` | `var(--c-spacing-4)` | `padding` |
-| `--c-date-picker-header-title-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-date-picker-header-title-line-height` | `var(--c-size-6)` | `line-height` |
-| `--c-date-picker-panel-background` | `var(--c-sys-color-surface-overlay)` | `background` |
-| `--c-date-picker-panel-border` | `var(--c-color-border-2)` | `border` |
-| `--c-date-picker-panel-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-left`, `border-right`, `border-top` |
-| `--c-date-picker-panel-cell-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-date-picker-panel-cell-bg-selected` | `rgb(var(--c-primary-6))` | `background-color` |
-| `--c-date-picker-panel-cell-border-radius` | `var(--c-date-picker-panel-cell-circle-height)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-date-picker-panel-cell-boundary-border-radius` | `var(--c-date-picker-panel-cell-circle-height)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-date-picker-panel-cell-circle-height` | `var(--c-size-6)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `height`, `line-height`, `min-width`, `width` |
-| `--c-date-picker-panel-cell-padding-vertical` | `var(--c-spacing-2)` | `padding`, `padding-inline-end`, `padding-inline-start` |
-| `--c-date-picker-panel-cell-selected-border-radius` | `var(--c-border-radius-circle)` | `border-radius` |
-| `--c-date-picker-panel-cell-text-color-hover` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-panel-cell-text-color-selected` | `var(--c-color-white)` | `color` |
-| `--c-date-picker-panel-current-time-dot-color` | `rgb(var(--c-primary-6))` | `background-color` |
-| `--c-date-picker-panel-date-width` | `265px` | `flex`, `min-width`, `width` |
-| `--c-date-picker-panel-label-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-date-picker-panel-month-width` | `265px` | `width` |
-| `--c-date-picker-panel-preferred-width` | `var(--c-date-picker-popover-width)` | `flex`, `width` |
-| `--c-date-picker-panel-quarter-width` | `265px` | `width` |
-| `--c-date-picker-panel-radius` | `8px` | `border-radius` |
-| `--c-date-picker-panel-time-cell-spacing-horizontal` | `var(--c-spacing-2)` | `padding` |
-| `--c-date-picker-panel-time-cell-width` | `var(--c-size-9)` | `width` |
-| `--c-date-picker-panel-time-padding` | `var(--c-spacing-3)` | `padding` |
-| `--c-date-picker-panel-time-padding-horizontal` | `var(--c-spacing-5)` | `padding-inline-start` |
-| `--c-date-picker-panel-week-width` | `298px` | `flex`, `width` |
-| `--c-date-picker-panel-year-width` | `265px` | `width` |
-| `--c-date-picker-popover-gap` | `32px` | `max-height`, `max-width` |
-| `--c-date-picker-popover-max-height` | `calc(100dvh - var(--c-date-picker-popover-gap))` | `max-height` |
-| `--c-date-picker-popover-width` | `calc(var(--c-date-picker-panel-date-width) + 2px)` | `flex`, `width` |
-| `--c-date-picker-preview-outline` | `1px dashed var(--c-color-primary)` | `outline` |
-| `--c-date-picker-range-panel-min-width` | `224px` | `min-width` |
-| `--c-date-picker-range-popover-width` | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width` |
-| `--c-date-picker-row-padding-vertical` | `var(--c-spacing-1)` | `padding` |
-| `--c-date-picker-shortcuts-active-text-color` | `var(--c-sys-color-action-primary)` | `color` |
-| `--c-date-picker-shortcuts-column-width` | `128px` | `flex`, `width` |
-| `--c-date-picker-shortcuts-inline-item-margin-right` | `var(--c-spacing-5)` | `margin-inline` |
-| `--c-date-picker-shortcuts-inline-item-margin-vertical` | `5px` | `margin-block` |
-| `--c-date-picker-shortcuts-item-padding-horizontal` | `var(--c-spacing-7)` | `padding` |
-| `--c-date-picker-shortcuts-item-padding-vertical` | `var(--c-spacing-3)` | `padding` |
-| `--c-date-picker-shortcuts-margin-top` | `var(--c-spacing-5)` | `margin` |
-| `--c-date-picker-shortcuts-max-height` | `300px` | `max-height` |
-| `--c-date-picker-shortcuts-placement-item-margin-vertical` | `5px` | `margin` |
-| `--c-date-picker-shortcuts-placement-padding-horizontal` | `var(--c-spacing-4)` | `padding` |
-| `--c-date-picker-shortcuts-placement-padding-vertical` | `5px` | `padding` |
-| `--c-date-picker-shortcuts-width` | `106px` | `width` |
-| `--c-date-picker-switch-icon-bg` | `var(--c-color-bg-popup)` | `background-color` |
-| `--c-date-picker-switch-icon-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-date-picker-switch-icon-border-radius` | `var(--c-border-radius-circle)` | `border-radius` |
-| `--c-date-picker-switch-icon-color` | `var(--c-color-text-2)` | `color` |
-| `--c-date-picker-switch-icon-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-date-picker-switch-icon-margin` | `var(--c-spacing-1)` | `margin-left`, `margin-right` |
-| `--c-date-picker-switch-icon-size` | `var(--c-size-6)` | `height`, `width` |
-| `--c-date-picker-time-panel-min-width` | `160px` | `flex`, `min-width`, `width` |
-| `--c-date-picker-timepicker-height` | `276px` | `height` |
-| `--c-date-picker-timepicker-title-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-date-picker-timepicker-title-height` | `var(--c-size-10)` | `height`, `line-height` |
-| `--c-date-picker-today-dot-offset` | `var(--c-spacing-1)` | `bottom`, `margin-left` |
-| `--c-date-picker-today-dot-size` | `var(--c-spacing-2)` | `height`, `width` |
-| `--c-date-picker-transition-duration-1` | `var(--c-transition-duration-1)` | `transition` |
-| `--c-date-picker-transition-timing-function-linear` | `var(--c-transition-timing-function-linear)` | `transition` |
-| `--c-date-picker-view-tab-pane-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-date-picker-view-tab-pane-text-color-active` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-view-tab-pane-text-color-inactive` | `var(--c-color-text-4)` | `color` |
-| `--c-date-picker-view-tab-pane-text-icon-spacing` | `var(--c-spacing-4)` | `margin-inline-start` |
-| `--c-date-picker-view-tabs-height` | `50px` | `height`, `line-height` |
-| `--c-date-picker-week-list-item-color` | `var(--c-color-text-3)` | `color` |
-| `--c-date-picker-week-list-item-height` | `var(--c-size-8)` | `height`, `line-height` |
-| `--c-date-picker-week-popover-width` | `calc(var(--c-date-picker-panel-week-width) + 2px)` | `flex`, `width` |
-| `--c-date-picker-week-range-popover-width` | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)` | `flex`, `width` |
+| 变量                                                       | 默认值／条件                                                                                    | 影响的样式                                                                                                                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--c-date-picker-actions-padding`                          | `8px 12px`                                                                                      | `padding`                                                                                                                                                                  |
+| `--c-date-picker-body-padding-horizontal`                  | `var(--c-spacing-7)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-body-padding-vertical`                    | `14px`                                                                                          | `padding`                                                                                                                                                                  |
+| `--c-date-picker-box-shadow`                               | `var(--c-shadow1-down)`                                                                         | `box-shadow`                                                                                                                                                               |
+| `--c-date-picker-btn-confirm-margin-vertical`              | `5px`                                                                                           | `margin`                                                                                                                                                                   |
+| `--c-date-picker-cell-bg-disabled`                         | `var(--c-color-fill-1)`                                                                         | `background-color`                                                                                                                                                         |
+| `--c-date-picker-cell-bg-hover-in-range`                   | `var(--c-color-fill-2)`                                                                         | `background-color`                                                                                                                                                         |
+| `--c-date-picker-cell-bg-in-range`                         | `var(--c-color-primary-light-1)`                                                                | `background-color`                                                                                                                                                         |
+| `--c-date-picker-cell-font-size`                           | `var(--c-font-size-body-3)`                                                                     | `font-size`                                                                                                                                                                |
+| `--c-date-picker-cell-font-weight-in-view`                 | `var(--c-font-weight-500)`                                                                      | `font-weight`                                                                                                                                                              |
+| `--c-date-picker-cell-hover-range-boundary-bg`             | `var(--c-color-fill-2)`                                                                         | `background-color`                                                                                                                                                         |
+| `--c-date-picker-cell-hover-range-boundary-text-color`     | `var(--c-color-text-1)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-cell-range-boundary-bg`                   | `rgb(var(--c-primary-6))`                                                                       | `background-color`                                                                                                                                                         |
+| `--c-date-picker-cell-range-boundary-text-color`           | `var(--c-color-white)`                                                                          | `color`                                                                                                                                                                    |
+| `--c-date-picker-cell-text-color-in-view`                  | `var(--c-color-text-1)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-cell-text-color-not-in-view`              | `var(--c-color-text-4)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-container-border-radius`                  | `var(--c-border-radius-md)`                                                                     | `border-radius`                                                                                                                                                            |
+| `--c-date-picker-container-min-height`                     | `var(--c-size-15)`                                                                              | `min-height`                                                                                                                                                               |
+| `--c-date-picker-datetime-popover-width`                   | `calc(var(--c-date-picker-panel-date-width) + var(--c-date-picker-time-panel-min-width) + 2px)` | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-footer-btn-wrapper-padding-horizontal`    | `var(--c-spacing-4)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-footer-btn-wrapper-padding-vertical`      | `3px`                                                                                           | `padding`                                                                                                                                                                  |
+| `--c-date-picker-footer-extra-font-size`                   | `var(--c-font-size-body-1)`                                                                     | `font-size`                                                                                                                                                                |
+| `--c-date-picker-footer-extra-padding-horizontal`          | `var(--c-spacing-9)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-footer-extra-padding-vertical`            | `var(--c-spacing-4)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-footer-now-height`                        | `var(--c-size-9)`                                                                               | `height`, `line-height`                                                                                                                                                    |
+| `--c-date-picker-header-label-border-radius`               | `var(--c-border-radius-sm)`                                                                     | `border-radius`                                                                                                                                                            |
+| `--c-date-picker-header-label-padding`                     | `var(--c-spacing-1)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-header-padding-horizontal`                | `var(--c-spacing-7)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-header-padding-vertical`                  | `var(--c-spacing-4)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-header-title-font-size`                   | `var(--c-font-size-body-3)`                                                                     | `font-size`                                                                                                                                                                |
+| `--c-date-picker-header-title-line-height`                 | `var(--c-size-6)`                                                                               | `line-height`                                                                                                                                                              |
+| `--c-date-picker-panel-background`                         | `var(--c-sys-color-surface-overlay)`                                                            | `background`                                                                                                                                                               |
+| `--c-date-picker-panel-border`                             | `var(--c-color-border-2)`                                                                       | `border`                                                                                                                                                                   |
+| `--c-date-picker-panel-border-color`                       | `var(--c-color-neutral-3)`                                                                      | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-left`, `border-right`, `border-top`                                                         |
+| `--c-date-picker-panel-cell-bg-hover`                      | `var(--c-color-fill-3)`                                                                         | `background-color`                                                                                                                                                         |
+| `--c-date-picker-panel-cell-bg-selected`                   | `rgb(var(--c-primary-6))`                                                                       | `background-color`                                                                                                                                                         |
+| `--c-date-picker-panel-cell-border-radius`                 | `var(--c-date-picker-panel-cell-circle-height)`                                                 | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius`                                                                 |
+| `--c-date-picker-panel-cell-boundary-border-radius`        | `var(--c-date-picker-panel-cell-circle-height)`                                                 | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`                                                |
+| `--c-date-picker-panel-cell-circle-height`                 | `var(--c-size-6)`                                                                               | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `height`, `line-height`, `min-width`, `width` |
+| `--c-date-picker-panel-cell-padding-vertical`              | `var(--c-spacing-2)`                                                                            | `padding`, `padding-inline-end`, `padding-inline-start`                                                                                                                    |
+| `--c-date-picker-panel-cell-selected-border-radius`        | `var(--c-border-radius-circle)`                                                                 | `border-radius`                                                                                                                                                            |
+| `--c-date-picker-panel-cell-text-color-hover`              | `var(--c-color-text-1)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-panel-cell-text-color-selected`           | `var(--c-color-white)`                                                                          | `color`                                                                                                                                                                    |
+| `--c-date-picker-panel-current-time-dot-color`             | `rgb(var(--c-primary-6))`                                                                       | `background-color`                                                                                                                                                         |
+| `--c-date-picker-panel-date-width`                         | `265px`                                                                                         | `flex`, `min-width`, `width`                                                                                                                                               |
+| `--c-date-picker-panel-label-bg-hover`                     | `var(--c-color-fill-3)`                                                                         | `background-color`                                                                                                                                                         |
+| `--c-date-picker-panel-month-width`                        | `265px`                                                                                         | `width`                                                                                                                                                                    |
+| `--c-date-picker-panel-preferred-width`                    | `var(--c-date-picker-popover-width)`                                                            | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-panel-quarter-width`                      | `265px`                                                                                         | `width`                                                                                                                                                                    |
+| `--c-date-picker-panel-radius`                             | `8px`                                                                                           | `border-radius`                                                                                                                                                            |
+| `--c-date-picker-panel-time-cell-spacing-horizontal`       | `var(--c-spacing-2)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-panel-time-cell-width`                    | `var(--c-size-9)`                                                                               | `width`                                                                                                                                                                    |
+| `--c-date-picker-panel-time-padding`                       | `var(--c-spacing-3)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-panel-time-padding-horizontal`            | `var(--c-spacing-5)`                                                                            | `padding-inline-start`                                                                                                                                                     |
+| `--c-date-picker-panel-week-width`                         | `298px`                                                                                         | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-panel-year-width`                         | `265px`                                                                                         | `width`                                                                                                                                                                    |
+| `--c-date-picker-popover-gap`                              | `32px`                                                                                          | `max-height`, `max-width`                                                                                                                                                  |
+| `--c-date-picker-popover-max-height`                       | `calc(100dvh - var(--c-date-picker-popover-gap))`                                               | `max-height`                                                                                                                                                               |
+| `--c-date-picker-popover-width`                            | `calc(var(--c-date-picker-panel-date-width) + 2px)`                                             | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-preview-outline`                          | `1px dashed var(--c-color-primary)`                                                             | `outline`                                                                                                                                                                  |
+| `--c-date-picker-range-panel-min-width`                    | `224px`                                                                                         | `min-width`                                                                                                                                                                |
+| `--c-date-picker-range-popover-width`                      | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)`                                         | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-row-padding-vertical`                     | `var(--c-spacing-1)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-shortcuts-active-text-color`              | `var(--c-sys-color-action-primary)`                                                             | `color`                                                                                                                                                                    |
+| `--c-date-picker-shortcuts-column-width`                   | `128px`                                                                                         | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-shortcuts-inline-item-margin-right`       | `var(--c-spacing-5)`                                                                            | `margin-inline`                                                                                                                                                            |
+| `--c-date-picker-shortcuts-inline-item-margin-vertical`    | `5px`                                                                                           | `margin-block`                                                                                                                                                             |
+| `--c-date-picker-shortcuts-item-padding-horizontal`        | `var(--c-spacing-7)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-shortcuts-item-padding-vertical`          | `var(--c-spacing-3)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-shortcuts-margin-top`                     | `var(--c-spacing-5)`                                                                            | `margin`                                                                                                                                                                   |
+| `--c-date-picker-shortcuts-max-height`                     | `300px`                                                                                         | `max-height`                                                                                                                                                               |
+| `--c-date-picker-shortcuts-placement-item-margin-vertical` | `5px`                                                                                           | `margin`                                                                                                                                                                   |
+| `--c-date-picker-shortcuts-placement-padding-horizontal`   | `var(--c-spacing-4)`                                                                            | `padding`                                                                                                                                                                  |
+| `--c-date-picker-shortcuts-placement-padding-vertical`     | `5px`                                                                                           | `padding`                                                                                                                                                                  |
+| `--c-date-picker-shortcuts-width`                          | `106px`                                                                                         | `width`                                                                                                                                                                    |
+| `--c-date-picker-switch-icon-bg`                           | `var(--c-color-bg-popup)`                                                                       | `background-color`                                                                                                                                                         |
+| `--c-date-picker-switch-icon-bg-hover`                     | `var(--c-color-fill-3)`                                                                         | `background-color`                                                                                                                                                         |
+| `--c-date-picker-switch-icon-border-radius`                | `var(--c-border-radius-circle)`                                                                 | `border-radius`                                                                                                                                                            |
+| `--c-date-picker-switch-icon-color`                        | `var(--c-color-text-2)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-switch-icon-font-size`                    | `var(--c-font-size-body-1)`                                                                     | `font-size`                                                                                                                                                                |
+| `--c-date-picker-switch-icon-margin`                       | `var(--c-spacing-1)`                                                                            | `margin-left`, `margin-right`                                                                                                                                              |
+| `--c-date-picker-switch-icon-size`                         | `var(--c-size-6)`                                                                               | `height`, `width`                                                                                                                                                          |
+| `--c-date-picker-time-panel-min-width`                     | `160px`                                                                                         | `flex`, `min-width`, `width`                                                                                                                                               |
+| `--c-date-picker-timepicker-height`                        | `276px`                                                                                         | `height`                                                                                                                                                                   |
+| `--c-date-picker-timepicker-title-font-size`               | `var(--c-font-size-body-3)`                                                                     | `font-size`                                                                                                                                                                |
+| `--c-date-picker-timepicker-title-height`                  | `var(--c-size-10)`                                                                              | `height`, `line-height`                                                                                                                                                    |
+| `--c-date-picker-today-dot-offset`                         | `var(--c-spacing-1)`                                                                            | `bottom`, `margin-left`                                                                                                                                                    |
+| `--c-date-picker-today-dot-size`                           | `var(--c-spacing-2)`                                                                            | `height`, `width`                                                                                                                                                          |
+| `--c-date-picker-transition-duration-1`                    | `var(--c-transition-duration-1)`                                                                | `transition`                                                                                                                                                               |
+| `--c-date-picker-transition-timing-function-linear`        | `var(--c-transition-timing-function-linear)`                                                    | `transition`                                                                                                                                                               |
+| `--c-date-picker-view-tab-pane-font-size`                  | `var(--c-font-size-body-3)`                                                                     | `font-size`                                                                                                                                                                |
+| `--c-date-picker-view-tab-pane-text-color-active`          | `var(--c-color-text-1)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-view-tab-pane-text-color-inactive`        | `var(--c-color-text-4)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-view-tab-pane-text-icon-spacing`          | `var(--c-spacing-4)`                                                                            | `margin-inline-start`                                                                                                                                                      |
+| `--c-date-picker-view-tabs-height`                         | `50px`                                                                                          | `height`, `line-height`                                                                                                                                                    |
+| `--c-date-picker-week-list-item-color`                     | `var(--c-color-text-3)`                                                                         | `color`                                                                                                                                                                    |
+| `--c-date-picker-week-list-item-height`                    | `var(--c-size-8)`                                                                               | `height`, `line-height`                                                                                                                                                    |
+| `--c-date-picker-week-popover-width`                       | `calc(var(--c-date-picker-panel-week-width) + 2px)`                                             | `flex`, `width`                                                                                                                                                            |
+| `--c-date-picker-week-range-popover-width`                 | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)`                                         | `flex`, `width`                                                                                                                                                            |
 
 </div>
 
@@ -13499,6 +13511,81 @@ Document: llms/zh-CN/components/date-range.md
 `abbreviation`（boolean，默认 `true`）控制日历月份网格的缩写；`false` 使用当前 Locale 的完整月份名。运行时修改立即生效，不改变值，也不触发选择事件。此开关不影响星期标签、标题、滚轮列或值格式。范围日历以顶层选项为准，嵌套日历参数不能覆盖。
 
 选中的范围包含开始和结束两个值。使用格式字符串时，每个值是字符串；`value-format="Date"` 时是日期对象；`value-format="timestamp"` 时是数字时间戳。清空时返回配置的空值。
+
+## 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。
+
+Example source: src/date-range/__demos__/range-grouping.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { DateRange, DateRangePicker } from '@cedar-design/ui-vue'
+
+const grouping = ref<'endpoint' | 'part'>('part')
+const withTime = ref(false)
+const dates = ref(['2026-12-02', '2026-12-05'])
+const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
+</script>
+
+<template>
+  <div class="grouping-example">
+    <div>
+      <button type="button" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</button>
+      <button type="button" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">共用日历</button>
+    </div>
+    <label><input v-model="withTime" type="checkbox" /> 包含时间</label>
+    <template v-if="withTime">
+      <DateRange v-model="datesWithTime" :range-grouping="grouping" show-time />
+      <DateRangePicker v-model="datesWithTime" :range-grouping="grouping" show-time />
+    </template>
+    <template v-else>
+      <DateRange v-model="dates" :range-grouping="grouping" />
+      <DateRangePicker v-model="dates" :range-grouping="grouping" />
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+button[aria-pressed="true"] { font-weight: bold; }
+</style>
+```
+
+### 季度范围
+
+默认在同一面板依次选起止季度，箭头按年翻页。设置 `range-grouping="endpoint"` 可只改选中的一端。
+
+Example source: src/date-range/__demos__/quarter-range.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { DateRange, DateRangePicker } from '@cedar-design/ui-vue'
+
+const grouping = ref<'endpoint' | 'part'>('part')
+const quarters = ref(['2026-01', '2026-07'])
+</script>
+
+<template>
+  <div class="quarter-range-example">
+    <div>
+      <button type="button" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</button>
+      <button type="button" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">共用季度面板</button>
+    </div>
+    <DateRange v-model="quarters" type="quarter" :range-grouping="grouping" />
+    <DateRangePicker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
+      <template #extra><small>报表按自然季度汇总。</small></template>
+    </DateRangePicker>
+  </div>
+</template>
+
+<style scoped>
+.quarter-range-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+button[aria-pressed="true"] { font-weight: bold; }
+</style>
+```
 
 ## 基础示例
 
@@ -14230,6 +14317,7 @@ const value = ref(["2026-10-27", "2026-10-28"]);
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。 | `endpoint \| part` | — |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
@@ -14305,6 +14393,7 @@ const value = ref(["2026-10-27", "2026-10-28"]);
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。 | `endpoint \| part` | — |
 | `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
 | `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
 | `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
@@ -15354,20 +15443,22 @@ Example source: src/date/picker/__demos__/entry-boundary.vue
 
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-const limited = ref(true);
-const fieldValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>("2025-02-12");
-const panelValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>("2025-02-12");
-const week = ref<0 | 1 | 6>(1);
+const limited = ref(true)
+const fieldValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
+  '2025-02-12',
+)
+const panelValue = ref<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
+  '2025-02-12',
+)
+const week = ref<0 | 1 | 6>(1)
 </script>
 
 <template>
   <div class="entry-demo">
     <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-    <c-button @click="limited = !limited">{{
-      limited ? "移除日期限制" : "恢复日期限制"
-    }}</c-button>
+    <c-button @click="limited = !limited">{{ limited ? '移除日期限制' : '恢复日期限制' }}</c-button>
     <c-space wrap>
       <c-button @click="week = 0">周日起始</c-button>
       <c-button @click="week = 1">周一起始</c-button>
@@ -20731,75 +20822,128 @@ Example source: src/form/__demos__/section.vue
 
 ```vue
 <script setup lang="ts">
-import type { SectionVariant } from "../../section/props";
-import { computed, reactive, ref } from "vue";
+import { computed, reactive, ref } from 'vue'
+import type { SectionVariant } from '../../section/props'
+
 const copy = {
   text: {
-    event: "事件类型",
-    level: "事件级别",
-    tags: "标签",
-    remote: "远程处置SOP",
-    section: "现场处置",
-    onsite: "现场处置SOP",
-    safety: "安全须知",
-    points: "处置要点",
-    skill: "技能等级",
-    certificates: "作业证",
-    review: "审核",
-    abnormal: "多元异常"
+    event: '事件类型',
+    level: '事件级别',
+    tags: '标签',
+    remote: '远程处置SOP',
+    section: '现场处置',
+    onsite: '现场处置SOP',
+    safety: '安全须知',
+    points: '处置要点',
+    skill: '技能等级',
+    certificates: '作业证',
+    review: '审核',
+    abnormal: '多元异常',
   },
   variants: {
-    "heading-line": "标题线",
-    plain: "仅标题",
-    outline: "描边分区"
+    'heading-line': '标题线',
+    plain: '仅标题',
+    outline: '描边分区',
   },
-  lowVoltage: "低压电工证",
-  entryPermit: "进仓许可",
-  workAtHeight: "登高证",
-  highVoltage: "高压电工证",
-  levelThree: "三级"
-};
+  lowVoltage: '低压电工证',
+  entryPermit: '进仓许可',
+  workAtHeight: '登高证',
+  highVoltage: '高压电工证',
+  levelThree: '三级',
+}
 
-const variant = ref<SectionVariant>("heading-line");
-const showMarker = ref(true);
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
+const sizeOptions = sizes.map((value) => ({ value, label: value.toUpperCase() }))
+const size = ref<(typeof sizes)[number]>('md')
+const editModeOptions = [
+  { value: 'direct' as const, label: '直接编辑' },
+  { value: 'click' as const, label: '单击编辑' },
+  { value: 'dblclick' as const, label: '双击编辑' },
+]
+const editMode = ref<(typeof editModeOptions)[number]['value']>('direct')
+const variant = ref<SectionVariant>('heading-line')
+const itemDivider = ref(true)
+const showDetails = ref(true)
+const showMarker = ref(true)
 const variantOptions = computed(() =>
-  (["heading-line", "plain", "outline"] as const).map((value) => ({
+  (['heading-line', 'plain', 'outline'] as const).map((value) => ({
     value,
     label: copy.variants[value],
   })),
-);
+)
 
 const model = reactive({
-  event: "abnormal",
-  level: "3",
+  event: '',
+  level: '3',
   tags: [],
-  remote: ["review"],
-  onsite: ["review"],
-  safety: "1",
-  points: "1",
-  skill: "L3",
-  certificates: ["electric", "entry", "height", "high"],
-});
+  remote: ['review'],
+  onsite: ['review'],
+  safety: '',
+  points: '1',
+  skill: 'L3',
+  certificates: ['electric', 'entry', 'height', 'high'],
+})
+const eventOptions = [
+  { value: 'abnormal', label: '多元异常' },
+  { value: 'equipment', label: '设备故障' },
+  { value: 'network', label: '网络中断' },
+  { value: 'power', label: '电力中断' },
+  { value: 'sensor', label: '传感器告警' },
+]
+const levelOptions = [
+  { value: '1', label: '一级' },
+  { value: '2', label: '二级' },
+  { value: '3', label: '三级' },
+  { value: '4', label: '四级' },
+  { value: '5', label: '五级' },
+]
+const tagsOptions = [
+  { value: 'review', label: '待审核' },
+  { value: 'urgent', label: '紧急' },
+  { value: 'repeat', label: '重复发生' },
+  { value: 'external', label: '外部协作' },
+  { value: 'followup', label: '待回访' },
+]
+const remoteOptions = [
+  { value: 'review', label: '复核告警' },
+  { value: 'logs', label: '检查日志' },
+  { value: 'metrics', label: '核对指标' },
+  { value: 'contact', label: '联系值班员' },
+  { value: 'dispatch', label: '派发工单' },
+]
+const onsiteOptions = [
+  { value: 'review', label: '现场核验' },
+  { value: 'inspect', label: '巡检设备' },
+  { value: 'isolate', label: '隔离故障' },
+  { value: 'replace', label: '更换部件' },
+  { value: 'retest', label: '恢复测试' },
+]
+const skillOptions = ['L1', 'L2', 'L3', 'L4', 'L5'].map((value) => ({ value, label: value }))
 const certificateOptions = computed(() => [
-  { value: "electric", label: copy.lowVoltage },
-  { value: "entry", label: copy.entryPermit },
-  { value: "height", label: copy.workAtHeight },
-  { value: "high", label: copy.highVoltage },
-]);
+  { value: 'electric', label: copy.lowVoltage },
+  { value: 'entry', label: copy.entryPermit },
+  { value: 'height', label: copy.workAtHeight },
+  { value: 'high', label: copy.highVoltage },
+  { value: 'welding', label: '焊接作业证' },
+])
 </script>
 
 <template>
   <div data-form-section-demo="variants">
     <c-form layout="vertical">
+      <c-form-item label="表单尺寸">
+        <c-radio-group v-model="size" :options="sizeOptions" aria-label="表单尺寸" />
+      </c-form-item>
+      <c-form-item label="编辑模式">
+        <c-radio-group v-model="editMode" :options="editModeOptions" aria-label="编辑模式" />
+      </c-form-item>
       <c-form-item label="分组风格">
-        <c-radio-group
-          v-model="variant"
-          :options="variantOptions"
-          aria-label="分组风格"
-        />
+        <c-radio-group v-model="variant" :options="variantOptions" aria-label="分组风格" />
       </c-form-item>
       <c-form-item label="展示选项">
         <c-space wrap>
+          <c-checkbox v-model="itemDivider">字段分割线</c-checkbox>
+          <c-checkbox v-model="showDetails">显示处置要点</c-checkbox>
           <c-checkbox v-model="showMarker">显示标题标记</c-checkbox>
         </c-space>
       </c-form-item>
@@ -20807,80 +20951,46 @@ const certificateOptions = computed(() => [
     <p>切换风格会保留已填内容。描边分区使用外框表示分组范围。</p>
 
     <c-form
+      :size="size"
+      :item-divider="itemDivider"
       :model="model"
       layout="horizontal"
       label-col-flex="7rem"
-      edit-mode="direct"
+      :edit-mode="editMode"
     >
-      <c-form-item field="event" label="事件类型" required>
-        <c-select
-          v-model="model.event"
-          :options="[{ value: 'abnormal', label: copy.text.abnormal }]"
-        />
+      <c-form-item field="event" :rules="[{ required: true, message: '请选择事件类型' }]" label="事件类型" required>
+        <c-select clearable v-model="model.event" :options="eventOptions" />
       </c-form-item>
-      <c-form-item field="level" label="事件级别" required>
-        <c-select
-          v-model="model.level"
-          :options="[{ value: '3', label: copy.levelThree }]"
-        />
+      <c-form-item field="level" :rules="[{ required: true, message: '请选择事件级别' }]" label="事件级别" required>
+        <c-select v-model="model.level" :options="levelOptions" />
       </c-form-item>
       <c-form-item field="tags" label="标签">
-        <c-select
-          v-model="model.tags"
-          multiple
-          :options="[{ value: 'review', label: copy.text.review }]"
-        />
+        <c-select v-model="model.tags" multiple :options="tagsOptions" />
       </c-form-item>
       <c-form-item field="remote" label="远程处置SOP">
-        <c-select
-          v-model="model.remote"
-          multiple
-          :options="[{ value: 'review', label: copy.text.review }]"
-        />
+        <c-select v-model="model.remote" multiple :options="remoteOptions" />
       </c-form-item>
 
-      <c-section
-        title="现场处置"
-        :variant="variant"
-        :show-marker="showMarker"
-      >
+      <c-section title="现场处置" :variant="variant" :show-marker="showMarker">
         <c-form-item field="onsite" label="现场处置SOP">
-          <c-select
-            v-model="model.onsite"
-            multiple
-            :options="[{ value: 'review', label: copy.text.review }]"
-          />
+          <c-select v-model="model.onsite" multiple :options="onsiteOptions" />
         </c-form-item>
-        <c-form-item field="safety" label="安全须知">
-          <c-textarea
-            v-model="model.safety"
-            :max-length="200"
-            show-word-limit
-          />
+        <c-form-item field="safety" required :rules="[{ required: true, message: '请填写安全须知' }]" label="安全须知">
+          <c-textarea v-model="model.safety" :max-length="200" show-word-limit />
         </c-form-item>
-        <c-form-item field="points" label="处置要点">
-          <c-textarea
-            v-model="model.points"
-            :max-length="200"
-            show-word-limit
-          />
+        <c-form-item v-if="showDetails" field="points" label="处置要点">
+          <c-textarea v-model="model.points" :max-length="200" show-word-limit />
         </c-form-item>
       </c-section>
       <c-divider v-if="variant !== 'outline'" />
 
       <c-form-item field="skill" label="技能等级">
-        <c-select
-          v-model="model.skill"
-          :options="[{ value: 'L3', label: 'L3' }]"
-        />
+        <c-select v-model="model.skill" :options="skillOptions" />
       </c-form-item>
       <c-form-item field="certificates" label="作业证">
-        <c-select
-          v-model="model.certificates"
-          multiple
-          :options="certificateOptions"
-        />
+        <c-select v-model="model.certificates" multiple :options="certificateOptions" />
       </c-form-item>
+      <c-button html-type="submit" status="primary">提交</c-button>
     </c-form>
   </div>
 </template>
@@ -20969,7 +21079,7 @@ function clearSection() {
 </script>
 <template>
   <div data-form-section-demo="actions">
-    <c-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
+    <c-form item-divider :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
       <c-section title="现场处置" description="引用模板填充本分区；清空后，分区外的技能等级保持不变。" show-marker>
         <template #extra>
           <c-space size="sm" wrap>
@@ -20986,7 +21096,7 @@ function clearSection() {
         /></c-form-item>
       </c-section>
       <c-divider />
-      <c-form-item field="skill" label="技能等级"><c-input v-model="model.skill" /></c-form-item>
+      <c-form-item edit-mode="click" field="skill" label="技能等级"><c-input v-model="model.skill" /></c-form-item>
     </c-form>
     <p v-if="feedback" role="status">{{ copy[feedback] }}</p>
   </div>
@@ -23815,6 +23925,7 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | label-align       | 标签的对齐方向                                                                                          | `'start' \| 'end' \| 'left' \| 'right'`                        |       `'end'`       |
 | `content-align`   | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`            |       `'start'`        |
 | `read-pretty`     | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                  |          `-`          |
+| `item-divider` | 在同一组相邻的表单项之间显示分割线 | `boolean` | `false` |
 | `edit-mode`       | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'click' \| 'dblclick'`        |          `-`          |
 | disabled          | 是否禁用表单                                                                                            | `boolean`                                  |          `-`          |
 | readonly          | 是否将表单控件设为只读                                                                                  | `boolean`                                  |          `-`          |
@@ -36218,7 +36329,7 @@ import type { PaginationProps, PaginationInstance, PaginationPageSizeProps } fro
 | `--c-pagination-disabled-color` | `var(--c-color-text-4)` | `color` |
 | `--c-pagination-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
 | `--c-pagination-focus-offset` | `1px` | `outline-offset` |
-| `--c-pagination-focus-space` | `3px` | `padding` |
+| `--c-pagination-focus-space` | `4px` | `padding` |
 | `--c-pagination-focus-width` | `2px` | `outline` |
 | `--c-pagination-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-pagination-gap` | `var(--c-sys-space-5)` | `gap` |
@@ -51135,6 +51246,10 @@ Document: llms/zh-CN/components/slider.md
 
 在有限数值范围内选择单值或区间。
 
+在原生 `dir="auto"` 或 `<bdi>` 作用域中，文本方向变化后，滑块的位置和左右键会随之更新。
+
+水平滑块会跟随开放 ShadowRoot 中插槽的阅读方向，重新分配插槽后也会更新。滑块直接挂载在封闭 ShadowRoot 内时，会跟随根内祖先的方向。如果滑块从外部传入该根，且方向由内部插槽设置，请在传入该插槽的元素上同步设置原生 `dir`，使滑块位置和左右键保持一致。
+
 ## 基础示例
 
 ### 基础用法
@@ -51150,10 +51265,6 @@ Example source: src/slider/__demos__/basic.vue
 ```
 
 ## 布局与排列
-
-在原生 `dir="auto"` 或 `<bdi>` 作用域中，文本方向变化后，滑块的位置和左右键会随之更新。
-
-水平滑块会跟随开放 ShadowRoot 中插槽的阅读方向，重新分配插槽后也会更新。滑块直接挂载在封闭 ShadowRoot 内时，会跟随根内祖先的方向。如果滑块从外部传入该根，且方向由内部插槽设置，请在传入该插槽的元素上同步设置原生 `dir`，使滑块位置和左右键保持一致。
 
 ### 垂直方向
 
@@ -53994,9 +54105,9 @@ Document: llms/zh-CN/components/style/atomic-css.md
 
 Cedar 提供两套能力：
 
-| 能力             | 包 / 入口                                                | 何时用                           |
-| ---------------- | -------------------------------------------------------- | -------------------------------- |
-| 固定工具类 `c-*` | `@cedar-design/ui-vue` 的 `style/utilities/index.less`            | 不接 Uno/TW 时使用               |
+| 能力             | 包 / 入口                                                                  | 何时用                           |
+| ---------------- | -------------------------------------------------------------------------- | -------------------------------- |
+| 固定工具类 `c-*` | `@cedar-design/ui-vue` 的 `style/utilities/index.less`                     | 不接 Uno/TW 时使用               |
 | Uno / TW preset  | `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` | 使用带 `c-` 前缀的完整原子化体系 |
 
 Preset **不是组件**，是构建期配置：装好后即可写 `c-flex`、`c-p-16`、`c-bg-primary`、`c-text-md` 等。主题切换（暗色 / ThemeProvider）只改 CSS 变量，类名不变。日常分类速查见 [常用写法](llms/zh-CN/components/style/atomic-usage.md)。
@@ -54019,16 +54130,12 @@ UnoCSS 和 Tailwind **二选一配置**，但组件里的类名完全相同。�
     <h3 class="c-m-0 c-text-lg c-text-primary">第一张原子化卡片</h3>
     <p class="c-m-0 c-text-sm">组合小类完成布局，不需要另外写组件样式。</p>
 
-    <div
-      class="c-flex c-items-center c-justify-between c-gap-8 c-rounded-md c-bg-gray-100 c-p-12"
-    >
+    <div class="c-flex c-items-center c-justify-between c-gap-8 c-rounded-md c-bg-gray-100 c-p-12">
       <code>c-flex c-items-center c-gap-8</code>
       <span class="c-text-success">Success</span>
     </div>
 
-    <c-button
-      class="c-rounded-md c-border-0 c-bg-primary c-px-16 c-py-8 c-text-white hover:c-opacity-80"
-    >
+    <c-button class="c-rounded-md c-border-0 c-bg-primary c-px-16 c-py-8 c-text-white hover:c-opacity-80">
       保存
     </c-button>
   </div>
@@ -54603,9 +54710,7 @@ const rows = [
 <template>
   <div class="c-bg-body c-text-md">
     <span class="c-text-primary">primary</span>
-    <div class="c-bg-primary c-text-lg sm:c-bg-info md:c-bg-warning">
-      responsive
-    </div>
+    <div class="c-bg-primary c-text-lg sm:c-bg-info md:c-bg-warning">responsive</div>
   </div>
 </template>
 ```
@@ -54726,12 +54831,12 @@ pnpm add -D @cedar-design/preset-unocss-vue unocss
 
 ```js
 // uno.config.ts
-import { defineConfig } from "unocss";
-import { presetCedar } from "@cedar-design/preset-unocss-vue";
+import { presetCedar } from '@cedar-design/preset-unocss-vue'
+import { defineConfig } from 'unocss'
 
 export default defineConfig({
   presets: [presetCedar()],
-});
+})
 ```
 
 可选参数：`presetCedar({ colors, fontSize, breakpoints })`，设为 `false` 可关闭某一块。
@@ -54739,7 +54844,8 @@ export default defineConfig({
 ### 需已加载主题变量
 
 ```js
-import "@cedar-design/ui-vue/style";
+import '@cedar-design/ui-vue/style'
+
 // 或自行引入含 --c-* 的主题样式
 ```
 
@@ -54757,28 +54863,28 @@ pnpm add -D @cedar-design/preset-tailwindcss-vue tailwindcss
 
 ```js
 // tailwind.config.js
-import { presetCedar } from "@cedar-design/preset-tailwindcss-vue";
+import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
 
 export default {
-  content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   presets: [presetCedar()],
-};
+}
 ```
 
 ### Tailwind v4
 
 ```js
 // tailwind.config.js
-import { presetCedar } from "@cedar-design/preset-tailwindcss-vue";
+import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
 
 export default {
   presets: [presetCedar({ tailwindVersion: 4 })],
-};
+}
 ```
 
 ```css
 /* src/style.css */
-@import "tailwindcss";
+@import 'tailwindcss';
 @config '../tailwind.config.js';
 ```
 
@@ -54798,7 +54904,7 @@ presetCedar({
   breakpoints: true,
   // TW:
   // screens: true,
-});
+})
 ```
 
 ### 自定义主题映射
@@ -54808,13 +54914,13 @@ presetCedar({
 ```js
 presetCedar({
   colors: {
-    primary: "var(--app-color-brand)",
-    danger: "var(--app-color-error)",
+    primary: 'var(--app-color-brand)',
+    danger: 'var(--app-color-error)',
   },
   fontSize: {
-    md: "15px",
+    md: '15px',
   },
-});
+})
 ```
 
 设为 `false` 会关闭 Cedar 对应的主题映射。生成器自身的默认 utility 仍可能存在，但与 Cedar CSS 变量相互独立。
@@ -54826,12 +54932,12 @@ presetCedar({
 Maple 的 UnoCSS preset 已内置带 `mp-` 前缀的 `presetUno`：
 
 ```js
-import { defineConfig } from "unocss";
-import { presetMaple } from "@nio-pow/preset-unocss";
+import { presetMaple } from '@nio-pow/preset-unocss'
+import { defineConfig } from 'unocss'
 
 export default defineConfig({
   presets: [presetMaple()],
-});
+})
 ```
 
 UnoCSS 和 Tailwind CSS 两套 Maple preset 均生成 `mp-bg-primary`、`mp-text-primary`、`mp-border mp-border-primary` 等类，不提供无前缀别名。
@@ -64806,6 +64912,38 @@ Document: llms/zh-CN/components/time-range.md
 
 纯面板请使用 [`TimeRangePicker`](components/time-range-picker)（默认无触发器）。
 
+## 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+Example source: src/time-range/__demos__/range-grouping.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { TimeRange, TimeRangePicker } from '@cedar-design/ui-vue'
+
+const grouping = ref<'endpoint' | 'part'>('part')
+const times = ref(['09:00:00', '18:00:00'])
+</script>
+
+<template>
+  <div class="grouping-example">
+    <div>
+      <button type="button" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</button>
+      <button type="button" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">双组时间列</button>
+    </div>
+    <TimeRange v-model="times" :range-grouping="grouping" />
+    <TimeRangePicker v-model="times" :range-grouping="grouping" />
+  </div>
+</template>
+
+<style scoped>
+.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+button[aria-pressed="true"] { font-weight: bold; }
+</style>
+```
+
 ## 基础示例
 
 ### 基本用法
@@ -65490,6 +65628,7 @@ const value = ref(["09:30:00", "10:30:00"]);
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | — |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
@@ -65553,6 +65692,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | — |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
 | `disable-confirm` | 有效选择后立即提交；字段还请求关闭 | `boolean` | `false` |
 | `disabled` | 禁用面板选择和确认 | `boolean` | `false` |
@@ -74577,82 +74717,82 @@ Document: llms/zh-CN/guide/design-token-reference.md
 | `--c-alert-close-duration` | 公开 | `var(--c-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 | `--c-alert-close-margin-left` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`margin-inline-start` |
 | `--c-alert-font-size-content` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
-| `--c-alert-font-size-title` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size` |
+| `--c-alert-font-size-title` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size`、`min-height` |
 | `--c-alert-font-weight-title` | 公开 | `var(--c-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
 | `--c-alert-icon-margin-right` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`margin-inline-end` |
 | `--c-alert-icon-size` | 公开 | `16px` | 本组件 CSS<br>`font-size` |
 | `--c-alert-line-height` | 公开 | `1.5715` | 本组件 CSS<br>`line-height` |
-| `--c-alert-line-height-title` | 公开 | `1.5` | 本组件 CSS<br>`line-height` |
-| `--c-alert-outline-danger-border` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-danger-content` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-danger-icon` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-danger-title` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-line-height-title` | 公开 | `1.5` | 本组件 CSS<br>`line-height`、`min-height` |
+| `--c-alert-outline-danger-border` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-default-border` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--c-alert-outline-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-info-border` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-info-content` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-info-icon` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-info-title` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-success-border` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-success-content` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-success-icon` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-success-title` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-warning-border` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-warning-content` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-warning-icon` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-warning-title` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-info-border` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-success-border` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-warning-border` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-alert-padding-horizontal` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding` |
 | `--c-alert-padding-horizontal-with-title` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding` |
 | `--c-alert-padding-vertical` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--c-alert-padding-vertical-with-title` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding` |
-| `--c-alert-standard-danger-bg` | 公开 | `rgb(var(--c-danger-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-danger-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-danger-border` | 公开 | `rgb(var(--c-danger-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-danger-content` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-danger-icon` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-danger-title` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-default-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-default-border` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--c-alert-standard-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-bg` | 公开 | `rgb(var(--c-blue-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-info-border` | 公开 | `rgb(var(--c-blue-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-info-content` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-icon` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-title` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-success-bg` | 公开 | `rgb(var(--c-success-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-success-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-success-border` | 公开 | `rgb(var(--c-success-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-success-content` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-success-icon` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-success-title` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-warning-bg` | 公开 | `rgb(var(--c-warning-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-warning-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-warning-border` | 公开 | `rgb(var(--c-warning-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-warning-content` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-warning-icon` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-warning-title` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-title-margin-bottom` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`margin-bottom` |
-| `--c-alert-tonal-danger-bg` | 公开 | `rgb(var(--c-danger-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-danger-content` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-danger-icon` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-danger-title` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-default-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-title-margin-bottom` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`margin-top` |
+| `--c-alert-tonal-danger-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-bg` | 公开 | `rgb(var(--c-blue-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-info-content` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-icon` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-title` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-bg` | 公开 | `rgb(var(--c-success-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-success-content` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-icon` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-title` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-bg` | 公开 | `rgb(var(--c-warning-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-warning-content` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-icon` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-title` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-success-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-warning-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 
 </div>
 

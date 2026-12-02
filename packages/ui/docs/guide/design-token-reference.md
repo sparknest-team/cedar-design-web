@@ -123,82 +123,82 @@ permalink: /guide/design-token-reference/
 | `--c-alert-close-duration` | 公开 | `var(--c-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 | `--c-alert-close-margin-left` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`margin-inline-start` |
 | `--c-alert-font-size-content` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
-| `--c-alert-font-size-title` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size` |
+| `--c-alert-font-size-title` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size`、`min-height` |
 | `--c-alert-font-weight-title` | 公开 | `var(--c-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
 | `--c-alert-icon-margin-right` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`margin-inline-end` |
 | `--c-alert-icon-size` | 公开 | `16px` | 本组件 CSS<br>`font-size` |
 | `--c-alert-line-height` | 公开 | `1.5715` | 本组件 CSS<br>`line-height` |
-| `--c-alert-line-height-title` | 公开 | `1.5` | 本组件 CSS<br>`line-height` |
-| `--c-alert-outline-danger-border` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-danger-content` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-danger-icon` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-danger-title` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-line-height-title` | 公开 | `1.5` | 本组件 CSS<br>`line-height`、`min-height` |
+| `--c-alert-outline-danger-border` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-default-border` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--c-alert-outline-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-info-border` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-info-content` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-info-icon` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-info-title` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-success-border` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-success-content` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-success-icon` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-success-title` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-warning-border` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`border-color` |
-| `--c-alert-outline-warning-content` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-warning-icon` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-outline-warning-title` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-info-border` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-success-border` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-warning-border` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`border-color` |
+| `--c-alert-outline-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-outline-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-alert-padding-horizontal` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding` |
 | `--c-alert-padding-horizontal-with-title` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding` |
 | `--c-alert-padding-vertical` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--c-alert-padding-vertical-with-title` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding` |
-| `--c-alert-standard-danger-bg` | 公开 | `rgb(var(--c-danger-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-danger-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-danger-border` | 公开 | `rgb(var(--c-danger-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-danger-content` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-danger-icon` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-danger-title` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-default-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-default-border` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--c-alert-standard-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-bg` | 公开 | `rgb(var(--c-blue-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-info-border` | 公开 | `rgb(var(--c-blue-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-info-content` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-icon` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-title` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-success-bg` | 公开 | `rgb(var(--c-success-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-success-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-success-border` | 公开 | `rgb(var(--c-success-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-success-content` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-success-icon` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-success-title` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-warning-bg` | 公开 | `rgb(var(--c-warning-1))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-warning-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-warning-border` | 公开 | `rgb(var(--c-warning-3))` | 本组件 CSS<br>`border-color` |
-| `--c-alert-standard-warning-content` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-warning-icon` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-warning-title` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-title-margin-bottom` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`margin-bottom` |
-| `--c-alert-tonal-danger-bg` | 公开 | `rgb(var(--c-danger-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-danger-content` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-danger-icon` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-danger-title` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-default-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-standard-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-title-margin-bottom` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`margin-top` |
+| `--c-alert-tonal-danger-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-bg` | 公开 | `rgb(var(--c-blue-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-info-content` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-icon` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-title` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-bg` | 公开 | `rgb(var(--c-success-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-success-content` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-icon` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-title` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-bg` | 公开 | `rgb(var(--c-warning-1))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-tonal-warning-content` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-icon` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-title` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-success-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-warning-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
+| `--c-alert-tonal-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 
 </div>
 

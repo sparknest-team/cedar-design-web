@@ -1,0 +1,3 @@
+- [x] Expose the range grouping option on fields and standalone panels.
+- [x] Preserve the existing default layout, selection rules and confirmation ownership.
+- [x] Add bilingual examples and exercise both groupings through the public components.

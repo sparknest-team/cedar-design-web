@@ -1,26 +1,23 @@
+import type { PropType } from 'vue'
+import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
 import { rangeInputAttrsProp } from '../_components/picker-field/props'
-import { fieldLoadingProps } from '../field-decorator/props'
-import { openTriggerTargetProp } from "../_components/picker-field/open-trigger";
-import { emptyValueProp } from "../_utils/empty-value";
+import type { ComponentSize } from '../_utils/constant'
+import { componentSizes } from '../_utils/constant'
+import { emptyValueProp } from '../_utils/empty-value'
+import type { FormControlVariant } from '../_utils/form-control'
+import { formControlVariants } from '../_utils/form-control'
+import { popupContainerProp } from '../_utils/popup-container'
 import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
-import type { PropType } from "vue";
-import { fieldPresentationProps } from "../_components/field-presentation/props";
-import type { ComponentSize } from "../_utils/constant";
-import { componentSizes } from "../_utils/constant";
-import type { FormControlVariant } from "../_utils/form-control";
-import { formControlVariants } from "../_utils/form-control";
-import { popupContainerProp } from "../_utils/popup-container";
-import { fieldDecoratorProps } from "../field-decorator/props";
-import type { TimeRangePickerProps } from "../time/picker/props";
-import type {
-  TimePanelPresentationProps,
-  TimePopupPresentationProps,
-} from "../time/presentation-props";
-import type { TriggerProps } from "../trigger/props";
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
+import type { TimeRangePickerProps } from '../time/picker/props'
+import type { TimePanelPresentationProps, TimePopupPresentationProps } from '../time/presentation-props'
+import type { TriggerProps } from '../trigger/props'
 
 /** Inclusive 24-hour clock bounds, independent of display format. */
 export const timeRangeProps = {
   ...fieldLoadingProps,
+  rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
   inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   ...fieldPresentationProps,
@@ -34,7 +31,7 @@ export const timeRangeProps = {
     default: () => ({}),
   },
   /** 开始和结束时间之间的分隔文字，允许空字符串。 */
-  separator: { type: String, default: " ~ " },
+  separator: { type: String, default: ' ~ ' },
   /** 浮动提示；有 Form 外置标签时不启用。 */
   hint: fieldDecoratorProps.hint,
   /** 是否显示边框或底线。 */
@@ -78,9 +75,8 @@ export const timeRangeProps = {
    */
   variant: {
     type: String as PropType<FormControlVariant>,
-    default: "outline",
-    validator: (value: FormControlVariant) =>
-      formControlVariants.includes(value),
+    default: 'outline',
+    validator: (value: FormControlVariant) => formControlVariants.includes(value),
   },
   placeholder: {
     type: [String, Array] as PropType<string | string[]>,
@@ -89,9 +85,9 @@ export const timeRangeProps = {
   use12Hours: Boolean,
   step: {
     type: Object as PropType<{
-      hour?: number;
-      minute?: number;
-      second?: number;
+      hour?: number
+      minute?: number
+      second?: number
     }>,
   },
   disabledHours: {
@@ -101,23 +97,17 @@ export const timeRangeProps = {
     type: Function as PropType<(selectedHour?: number) => number[]>,
   },
   disabledSeconds: {
-    type: Function as PropType<
-      (selectedHour?: number, selectedMinute?: number) => number[]
-    >,
+    type: Function as PropType<(selectedHour?: number, selectedMinute?: number) => number[]>,
   },
   disableConfirm: Boolean,
   error: { type: Boolean, default: undefined },
   showNextDay: Boolean,
   timeRangePickerProps: {
     type: Object as PropType<
-      TimePanelPresentationProps<
-        TimeRangePickerProps & { class?: unknown; style?: StyleValue }
-      >
+      TimePanelPresentationProps<TimeRangePickerProps & { class?: unknown; style?: StyleValue }>
     >,
     default: () => ({}),
   },
-};
+}
 
-export type TimeRangeProps = import('../_utils/public-props').CompatiblePublicProps<
-  typeof timeRangeProps
->;
+export type TimeRangeProps = import('../_utils/public-props').CompatiblePublicProps<typeof timeRangeProps>
