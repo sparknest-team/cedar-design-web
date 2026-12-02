@@ -1,5 +1,18 @@
 # @cedar-design/ui-vue
 
+## 1.5.0
+
+### Minor Changes
+
+- [`e9f9578`](https://github.com/sparknest-team/cedar-design-web/commit/e9f9578face6e8ff58223213429b4d155b39b005) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Add endpoint and part grouping for range editors and update date, quarter, and time range panels. DateRange now accepts picker options such as shortcuts and pickerValue directly. Migrate values previously passed in dateRangePickerProps to field props.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.5.0
+  - @cedar-design/shared-vue@1.5.0
+  - @cedar-design/use-vue@1.5.0
+
 ## 1.4.12
 
 ### Patch Changes
