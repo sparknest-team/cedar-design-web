@@ -108,7 +108,7 @@ Preview configuration: `show-time`, `:default-value="['2019-08-01 09:00:00', '20
 - `min`: Sets the lower bound.
 - `max`: Sets the upper bound.
 
-<demo src="./__demos__/entry-boundary.vue"></demo>
+<demo src="./__demos__/entry-boundary.en-US.vue"></demo>
 
 ## Reading direction
 
