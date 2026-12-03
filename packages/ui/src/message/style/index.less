@@ -1,5 +1,24 @@
-@import "../../_components/icon-hover/style/mixins.less";
-@import "./token.less";
+@import '../../style/standard-surface.less';
+@import '../../_components/icon-hover/style/mixins.less';
+@import './token.less';
+
+.c-message-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--c-sys-color-scrim);
+  z-index: ~'calc(max(var(--c-message-z-index), var(--c-internal-message-z-index, 0)) - 1)';
+  pointer-events: auto;
+}
+
+.c-message-overlay + .c-message:not(.c-message-list *):not(.c-message-standalone) {
+  position: relative;
+  z-index: ~'max(var(--c-message-z-index), var(--c-internal-message-z-index, 0))';
+}
+
+/* The list already owns a stacking context. Keep queued messages above its overlay. */
+.c-message-list .c-message-overlay {
+  z-index: -1;
+}
 
 .c-message-list {
   position: fixed;
@@ -10,22 +29,28 @@
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: 0 var(~"--c-message-wrapper-padding-horizontal");
+  padding: 0 var(~'--c-message-wrapper-padding-horizontal');
   text-align: center;
   pointer-events: none;
   left: 0;
 
   &-top {
-    top: var(~"--c-message-wrapper-margin-top");
+    top: var(~'--c-message-wrapper-margin-top');
   }
 
   &-bottom {
-    bottom: var(~"--c-message-wrapper-margin-bottom");
+    bottom: var(~'--c-message-wrapper-margin-bottom');
   }
 
   &-center {
     top: 50%;
     transform: translateY(-50%);
+
+    &:has(.c-message-overlay) {
+      inset-block: 0;
+      transform: none;
+      justify-content: center;
+    }
   }
 }
 
@@ -33,19 +58,17 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin-bottom: var(~"--c-message-margin-bottom");
-  padding: var(~"--c-message-padding-top") var(~"--c-message-padding-right")
-    var(~"--c-message-padding-bottom") var(~"--c-message-padding-left");
+  margin-bottom: var(~'--c-message-margin-bottom');
+  padding: var(~'--c-message-padding-top') var(~'--c-message-padding-right') var(~'--c-message-padding-bottom')
+    var(~'--c-message-padding-left');
   overflow: hidden;
   line-height: 1;
   text-align: center;
   list-style: none;
-  border: var(~"--c-message-border-width") var(~"--c-message-border-style")
-    transparent;
-  border-radius: var(~"--c-message-border-radius");
-  box-shadow: var(~"--c-message-box-shadow");
-  transition: all var(~"--c-message-transition-duration")
-    var(~"--c-message-transition-timing-function");
+  border: var(~'--c-message-border-width') var(~'--c-message-border-style') transparent;
+  border-radius: var(~'--c-message-border-radius');
+  box-shadow: var(~'--c-message-box-shadow');
+  transition: all var(~'--c-message-transition-duration') var(~'--c-message-transition-timing-function');
   pointer-events: auto;
 
   &-standalone {
@@ -57,7 +80,7 @@
   }
 
   &-standalone-top {
-    top: var(~"--c-message-wrapper-margin-top");
+    top: var(~'--c-message-wrapper-margin-top');
   }
 
   &-standalone-center {
@@ -66,45 +89,45 @@
   }
 
   &-standalone-bottom {
-    bottom: var(~"--c-message-wrapper-margin-bottom");
+    bottom: var(~'--c-message-wrapper-margin-bottom');
   }
 
   &-icon {
-    display: inline-block;
-    margin-inline-end: var(~"--c-message-icon-margin-right");
-    font-size: var(~"--c-message-icon-font-size");
-    vertical-align: middle;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-inline-end: var(~'--c-message-icon-margin-right');
+    font-size: var(~'--c-message-icon-font-size');
     animation:
-      ~"c-msg-fade" var(~"--c-message-transition-duration")
-        var(~"--c-message-transition-timing-function"),
-      ~"c-msg-fade" var(~"--c-message-transition-duration-icon")
-        var(~"--c-message-transition-timing-function-icon");
+      ~'c-msg-fade' var(~'--c-message-transition-duration') var(~'--c-message-transition-timing-function'),
+      ~'c-msg-fade' var(~'--c-message-transition-duration-icon') var(~'--c-message-transition-timing-function-icon');
   }
 
   &-content {
-    font-size: var(~"--c-message-content-font-size");
+    font-size: var(~'--c-message-content-font-size');
     vertical-align: middle;
   }
 
   &-action {
     display: inline-flex;
     align-items: center;
-    margin-inline-start: var(~"--c-message-icon-margin-right");
+    margin-inline-start: var(~'--c-message-icon-margin-right');
   }
 
   &-close-btn {
     padding: 0;
     border: 0;
     background: transparent;
-    margin-inline-start: var(~"--c-message-close-btn-margin-left");
+    margin-inline-start: var(~'--c-message-close-btn-margin-left');
     font: inherit;
     color: inherit;
-    font-size: var(~"--c-message-close-icon-font-size");
+    font-size: var(~'--c-message-close-icon-font-size');
   }
 
   .icon-hover(
-    ~"c-message",
-    var(~"--c-message-close-icon-hover-size")
+    ~'c-message',
+    var(~'--c-message-close-icon-hover-size')
   );
 }
 
@@ -125,8 +148,7 @@
 
 .fade-message-enter-active,
 .fade-message-appear-active {
-  transition: opacity var(~"--c-message-transition-duration")
-    var(~"--c-message-transition-timing-function");
+  transition: opacity var(~'--c-message-transition-duration') var(~'--c-message-transition-timing-function');
 }
 
 .fade-message-leave-from {
@@ -142,8 +164,7 @@
 }
 
 .fade-message-leave-active {
-  transition: opacity var(~"--c-message-transition-duration")
-    var(~"--c-message-transition-timing-function");
+  transition: opacity var(~'--c-message-transition-duration') var(~'--c-message-transition-timing-function');
 }
 
 .flip-list-move {
@@ -160,89 +181,89 @@
   }
 }
 
-.c-message--variant-neutral.c-message-default {
-  background-color: var(--c-message-neutral-default-bg);
-  color: var(--c-message-neutral-default-content-color);
-  border-color: var(--c-message-neutral-default-border-color);
+.c-message--variant-text.c-message-default {
+  background-color: var(--c-message-text-default-bg);
+  color: var(--c-message-text-default-content-color);
+  border-color: var(--c-message-text-default-border-color);
 }
-.c-message--variant-neutral.c-message-default .c-message-icon {
-  color: var(--c-message-neutral-default-icon-color);
+.c-message--variant-text.c-message-default .c-message-icon {
+  color: var(--c-message-text-default-icon-color);
 }
-.c-message--variant-neutral.c-message-default .c-message-content {
-  color: var(--c-message-neutral-default-content-color);
+.c-message--variant-text.c-message-default .c-message-content {
+  color: var(--c-message-text-default-content-color);
 }
-.c-message--variant-neutral.c-message-default .c-message-close-btn {
-  color: var(--c-message-neutral-default-close-color);
+.c-message--variant-text.c-message-default .c-message-close-btn {
+  color: var(--c-message-text-default-close-color);
 }
-.c-message--variant-neutral.c-message-info {
-  background-color: var(--c-message-neutral-info-bg);
-  color: var(--c-message-neutral-info-content-color);
-  border-color: var(--c-message-neutral-info-border-color);
+.c-message--variant-text.c-message-primary {
+  background-color: var(--c-message-text-primary-bg);
+  color: var(--c-message-text-primary-content-color);
+  border-color: var(--c-message-text-primary-border-color);
 }
-.c-message--variant-neutral.c-message-info .c-message-icon {
-  color: var(--c-message-neutral-info-icon-color);
+.c-message--variant-text.c-message-primary .c-message-icon {
+  color: var(--c-message-text-primary-icon-color);
 }
-.c-message--variant-neutral.c-message-info .c-message-content {
-  color: var(--c-message-neutral-info-content-color);
+.c-message--variant-text.c-message-primary .c-message-content {
+  color: var(--c-message-text-primary-content-color);
 }
-.c-message--variant-neutral.c-message-info .c-message-close-btn {
-  color: var(--c-message-neutral-info-close-color);
+.c-message--variant-text.c-message-primary .c-message-close-btn {
+  color: var(--c-message-text-primary-close-color);
 }
-.c-message--variant-neutral.c-message-success {
-  background-color: var(--c-message-neutral-success-bg);
-  color: var(--c-message-neutral-success-content-color);
-  border-color: var(--c-message-neutral-success-border-color);
+.c-message--variant-text.c-message-info {
+  background-color: var(--c-message-text-info-bg);
+  color: var(--c-message-text-info-content-color);
+  border-color: var(--c-message-text-info-border-color);
 }
-.c-message--variant-neutral.c-message-success .c-message-icon {
-  color: var(--c-message-neutral-success-icon-color);
+.c-message--variant-text.c-message-info .c-message-icon {
+  color: var(--c-message-text-info-icon-color);
 }
-.c-message--variant-neutral.c-message-success .c-message-content {
-  color: var(--c-message-neutral-success-content-color);
+.c-message--variant-text.c-message-info .c-message-content {
+  color: var(--c-message-text-info-content-color);
 }
-.c-message--variant-neutral.c-message-success .c-message-close-btn {
-  color: var(--c-message-neutral-success-close-color);
+.c-message--variant-text.c-message-info .c-message-close-btn {
+  color: var(--c-message-text-info-close-color);
 }
-.c-message--variant-neutral.c-message-warning {
-  background-color: var(--c-message-neutral-warning-bg);
-  color: var(--c-message-neutral-warning-content-color);
-  border-color: var(--c-message-neutral-warning-border-color);
+.c-message--variant-text.c-message-success {
+  background-color: var(--c-message-text-success-bg);
+  color: var(--c-message-text-success-content-color);
+  border-color: var(--c-message-text-success-border-color);
 }
-.c-message--variant-neutral.c-message-warning .c-message-icon {
-  color: var(--c-message-neutral-warning-icon-color);
+.c-message--variant-text.c-message-success .c-message-icon {
+  color: var(--c-message-text-success-icon-color);
 }
-.c-message--variant-neutral.c-message-warning .c-message-content {
-  color: var(--c-message-neutral-warning-content-color);
+.c-message--variant-text.c-message-success .c-message-content {
+  color: var(--c-message-text-success-content-color);
 }
-.c-message--variant-neutral.c-message-warning .c-message-close-btn {
-  color: var(--c-message-neutral-warning-close-color);
+.c-message--variant-text.c-message-success .c-message-close-btn {
+  color: var(--c-message-text-success-close-color);
 }
-.c-message--variant-neutral.c-message-danger {
-  background-color: var(--c-message-neutral-danger-bg);
-  color: var(--c-message-neutral-danger-content-color);
-  border-color: var(--c-message-neutral-danger-border-color);
+.c-message--variant-text.c-message-warning {
+  background-color: var(--c-message-text-warning-bg);
+  color: var(--c-message-text-warning-content-color);
+  border-color: var(--c-message-text-warning-border-color);
 }
-.c-message--variant-neutral.c-message-danger .c-message-icon {
-  color: var(--c-message-neutral-danger-icon-color);
+.c-message--variant-text.c-message-warning .c-message-icon {
+  color: var(--c-message-text-warning-icon-color);
 }
-.c-message--variant-neutral.c-message-danger .c-message-content {
-  color: var(--c-message-neutral-danger-content-color);
+.c-message--variant-text.c-message-warning .c-message-content {
+  color: var(--c-message-text-warning-content-color);
 }
-.c-message--variant-neutral.c-message-danger .c-message-close-btn {
-  color: var(--c-message-neutral-danger-close-color);
+.c-message--variant-text.c-message-warning .c-message-close-btn {
+  color: var(--c-message-text-warning-close-color);
 }
-.c-message--variant-neutral.c-message-loading {
-  background-color: var(--c-message-neutral-loading-bg);
-  color: var(--c-message-neutral-loading-content-color);
-  border-color: var(--c-message-neutral-loading-border-color);
+.c-message--variant-text.c-message-danger {
+  background-color: var(--c-message-text-danger-bg);
+  color: var(--c-message-text-danger-content-color);
+  border-color: var(--c-message-text-danger-border-color);
 }
-.c-message--variant-neutral.c-message-loading .c-message-icon {
-  color: var(--c-message-neutral-loading-icon-color);
+.c-message--variant-text.c-message-danger .c-message-icon {
+  color: var(--c-message-text-danger-icon-color);
 }
-.c-message--variant-neutral.c-message-loading .c-message-content {
-  color: var(--c-message-neutral-loading-content-color);
+.c-message--variant-text.c-message-danger .c-message-content {
+  color: var(--c-message-text-danger-content-color);
 }
-.c-message--variant-neutral.c-message-loading .c-message-close-btn {
-  color: var(--c-message-neutral-loading-close-color);
+.c-message--variant-text.c-message-danger .c-message-close-btn {
+  color: var(--c-message-text-danger-close-color);
 }
 .c-message--variant-tonal.c-message-default {
   background-color: var(--c-message-tonal-default-bg);
@@ -257,6 +278,20 @@
 }
 .c-message--variant-tonal.c-message-default .c-message-close-btn {
   color: var(--c-message-tonal-default-close-color);
+}
+.c-message--variant-tonal.c-message-primary {
+  background-color: var(--c-message-tonal-primary-bg);
+  color: var(--c-message-tonal-primary-content-color);
+  border-color: var(--c-message-tonal-primary-border-color);
+}
+.c-message--variant-tonal.c-message-primary .c-message-icon {
+  color: var(--c-message-tonal-primary-icon-color);
+}
+.c-message--variant-tonal.c-message-primary .c-message-content {
+  color: var(--c-message-tonal-primary-content-color);
+}
+.c-message--variant-tonal.c-message-primary .c-message-close-btn {
+  color: var(--c-message-tonal-primary-close-color);
 }
 .c-message--variant-tonal.c-message-info {
   background-color: var(--c-message-tonal-info-bg);
@@ -314,103 +349,89 @@
 .c-message--variant-tonal.c-message-danger .c-message-close-btn {
   color: var(--c-message-tonal-danger-close-color);
 }
-.c-message--variant-tonal.c-message-loading {
-  background-color: var(--c-message-tonal-loading-bg);
-  color: var(--c-message-tonal-loading-content-color);
-  border-color: var(--c-message-tonal-loading-border-color);
+.c-message--variant-default.c-message-default {
+  background-color: var(--c-message-default-default-bg);
+  color: var(--c-message-default-default-content-color);
+  border-color: var(--c-message-default-default-border-color);
 }
-.c-message--variant-tonal.c-message-loading .c-message-icon {
-  color: var(--c-message-tonal-loading-icon-color);
+.c-message--variant-default.c-message-default .c-message-icon {
+  color: var(--c-message-default-default-icon-color);
 }
-.c-message--variant-tonal.c-message-loading .c-message-content {
-  color: var(--c-message-tonal-loading-content-color);
+.c-message--variant-default.c-message-default .c-message-content {
+  color: var(--c-message-default-default-content-color);
 }
-.c-message--variant-tonal.c-message-loading .c-message-close-btn {
-  color: var(--c-message-tonal-loading-close-color);
+.c-message--variant-default.c-message-default .c-message-close-btn {
+  color: var(--c-message-default-default-close-color);
 }
-.c-message--variant-solid.c-message-default {
-  background-color: var(--c-message-solid-default-bg);
-  color: var(--c-message-solid-default-content-color);
-  border-color: var(--c-message-solid-default-border-color);
+.c-message--variant-default.c-message-primary {
+  background-color: var(--c-message-default-primary-bg);
+  color: var(--c-message-default-primary-content-color);
+  border-color: var(--c-message-default-primary-border-color);
 }
-.c-message--variant-solid.c-message-default .c-message-icon {
-  color: var(--c-message-solid-default-icon-color);
+.c-message--variant-default.c-message-primary .c-message-icon {
+  color: var(--c-message-default-primary-icon-color);
 }
-.c-message--variant-solid.c-message-default .c-message-content {
-  color: var(--c-message-solid-default-content-color);
+.c-message--variant-default.c-message-primary .c-message-content {
+  color: var(--c-message-default-primary-content-color);
 }
-.c-message--variant-solid.c-message-default .c-message-close-btn {
-  color: var(--c-message-solid-default-close-color);
+.c-message--variant-default.c-message-primary .c-message-close-btn {
+  color: var(--c-message-default-primary-close-color);
 }
-.c-message--variant-solid.c-message-info {
-  background-color: var(--c-message-solid-info-bg);
-  color: var(--c-message-solid-info-content-color);
-  border-color: var(--c-message-solid-info-border-color);
+.c-message--variant-default.c-message-info {
+  background-color: var(--c-message-default-info-bg);
+  color: var(--c-message-default-info-content-color);
+  border-color: var(--c-message-default-info-border-color);
 }
-.c-message--variant-solid.c-message-info .c-message-icon {
-  color: var(--c-message-solid-info-icon-color);
+.c-message--variant-default.c-message-info .c-message-icon {
+  color: var(--c-message-default-info-icon-color);
 }
-.c-message--variant-solid.c-message-info .c-message-content {
-  color: var(--c-message-solid-info-content-color);
+.c-message--variant-default.c-message-info .c-message-content {
+  color: var(--c-message-default-info-content-color);
 }
-.c-message--variant-solid.c-message-info .c-message-close-btn {
-  color: var(--c-message-solid-info-close-color);
+.c-message--variant-default.c-message-info .c-message-close-btn {
+  color: var(--c-message-default-info-close-color);
 }
-.c-message--variant-solid.c-message-success {
-  background-color: var(--c-message-solid-success-bg);
-  color: var(--c-message-solid-success-content-color);
-  border-color: var(--c-message-solid-success-border-color);
+.c-message--variant-default.c-message-success {
+  background-color: var(--c-message-default-success-bg);
+  color: var(--c-message-default-success-content-color);
+  border-color: var(--c-message-default-success-border-color);
 }
-.c-message--variant-solid.c-message-success .c-message-icon {
-  color: var(--c-message-solid-success-icon-color);
+.c-message--variant-default.c-message-success .c-message-icon {
+  color: var(--c-message-default-success-icon-color);
 }
-.c-message--variant-solid.c-message-success .c-message-content {
-  color: var(--c-message-solid-success-content-color);
+.c-message--variant-default.c-message-success .c-message-content {
+  color: var(--c-message-default-success-content-color);
 }
-.c-message--variant-solid.c-message-success .c-message-close-btn {
-  color: var(--c-message-solid-success-close-color);
+.c-message--variant-default.c-message-success .c-message-close-btn {
+  color: var(--c-message-default-success-close-color);
 }
-.c-message--variant-solid.c-message-warning {
-  background-color: var(--c-message-solid-warning-bg);
-  color: var(--c-message-solid-warning-content-color);
-  border-color: var(--c-message-solid-warning-border-color);
+.c-message--variant-default.c-message-warning {
+  background-color: var(--c-message-default-warning-bg);
+  color: var(--c-message-default-warning-content-color);
+  border-color: var(--c-message-default-warning-border-color);
 }
-.c-message--variant-solid.c-message-warning .c-message-icon {
-  color: var(--c-message-solid-warning-icon-color);
+.c-message--variant-default.c-message-warning .c-message-icon {
+  color: var(--c-message-default-warning-icon-color);
 }
-.c-message--variant-solid.c-message-warning .c-message-content {
-  color: var(--c-message-solid-warning-content-color);
+.c-message--variant-default.c-message-warning .c-message-content {
+  color: var(--c-message-default-warning-content-color);
 }
-.c-message--variant-solid.c-message-warning .c-message-close-btn {
-  color: var(--c-message-solid-warning-close-color);
+.c-message--variant-default.c-message-warning .c-message-close-btn {
+  color: var(--c-message-default-warning-close-color);
 }
-.c-message--variant-solid.c-message-danger {
-  background-color: var(--c-message-solid-danger-bg);
-  color: var(--c-message-solid-danger-content-color);
-  border-color: var(--c-message-solid-danger-border-color);
+.c-message--variant-default.c-message-danger {
+  background-color: var(--c-message-default-danger-bg);
+  color: var(--c-message-default-danger-content-color);
+  border-color: var(--c-message-default-danger-border-color);
 }
-.c-message--variant-solid.c-message-danger .c-message-icon {
-  color: var(--c-message-solid-danger-icon-color);
+.c-message--variant-default.c-message-danger .c-message-icon {
+  color: var(--c-message-default-danger-icon-color);
 }
-.c-message--variant-solid.c-message-danger .c-message-content {
-  color: var(--c-message-solid-danger-content-color);
+.c-message--variant-default.c-message-danger .c-message-content {
+  color: var(--c-message-default-danger-content-color);
 }
-.c-message--variant-solid.c-message-danger .c-message-close-btn {
-  color: var(--c-message-solid-danger-close-color);
-}
-.c-message--variant-solid.c-message-loading {
-  background-color: var(--c-message-solid-loading-bg);
-  color: var(--c-message-solid-loading-content-color);
-  border-color: var(--c-message-solid-loading-border-color);
-}
-.c-message--variant-solid.c-message-loading .c-message-icon {
-  color: var(--c-message-solid-loading-icon-color);
-}
-.c-message--variant-solid.c-message-loading .c-message-content {
-  color: var(--c-message-solid-loading-content-color);
-}
-.c-message--variant-solid.c-message-loading .c-message-close-btn {
-  color: var(--c-message-solid-loading-close-color);
+.c-message--variant-default.c-message-danger .c-message-close-btn {
+  color: var(--c-message-default-danger-close-color);
 }
 
 @keyframes ~ 'c-msg-scale' {
@@ -434,3 +455,25 @@
     animation: none !important;
   }
 }
+
+.message-bordered(@status, @palette, @accent) {
+  .c-message--variant-standard.c-message-@{status} {
+    border: 1px solid;
+    .standard-surface(@palette);
+    color: var(--c-sys-color-content-primary);
+  }
+  .c-message--variant-outline.c-message-@{status} {
+    border: 1px solid @accent;
+    background-color: var(--c-sys-color-surface-overlay);
+    color: @accent;
+  }
+  .c-message--variant-standard.c-message-@{status} .c-message-icon {
+    color: @accent;
+  }
+}
+.message-bordered(default, neutral, var(--c-sys-color-content-primary));
+.message-bordered(primary, primary, var(--c-sys-color-action-primary));
+.message-bordered(info, blue, var(--c-sys-color-status-info));
+.message-bordered(success, success, var(--c-sys-color-status-success));
+.message-bordered(warning, warning, var(--c-sys-color-status-warning));
+.message-bordered(danger, danger, var(--c-sys-color-status-danger));

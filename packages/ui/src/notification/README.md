@@ -14,6 +14,12 @@ permalink: /components/notification/
 
 <demo src="./__demos__/basic.vue"></demo>
 
+### 外观
+
+调用方法决定状态：`Notification.default()`、`.info()`、`.success()`、`.warning()` 或 `.error()`。选项 `variant` 可取 `default`、`standard`、`text`、`outline`、`tonal`。省略该选项时使用原有的通知浮层外观。
+
+<demo src="./__demos__/variants.vue"></demo>
+
 ## 阅读方向
 
 继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。弹出角落显式命名的 left/right 保持物理侧；图标、内容、关闭与底部动作采用阅读方向。函数式调用应使用明确方向或文档方向，不借用其他应用实例的上下文。
@@ -59,6 +65,7 @@ Notification._context = app._context
 
 | 参数名  | 描述                   | 类型                                                                                             | 默认值 |
 | ------- | ---------------------- | ------------------------------------------------------------------------------------------------ | :----: |
+| default | 显示普通通知 | `(config: string \| NotificationConfig, appContext?: AppContext) => NotificationReturn` | `-` |
 | info    | 显示信息提醒框         | `(    config: string \| NotificationConfig,    appContext?: AppContext  ) => NotificationReturn` |  `-`   |
 | success | 显示成功提醒框         | `(    config: string \| NotificationConfig,    appContext?: AppContext  ) => NotificationReturn` |  `-`   |
 | warning | 显示警告提醒框         | `(    config: string \| NotificationConfig,    appContext?: AppContext  ) => NotificationReturn` |  `-`   |
@@ -77,6 +84,7 @@ Notification._context = app._context
 | style            | 样式                        | `CSSProperties`                                      |   `-`   |        |
 | class            | 样式类名                    | `ClassName`                                          |   `-`   |        |
 | position         | 通知自身在可视区域中的物理角落，默认 top-right；四角使用上下在前的 kebab-case 拼写 | `'top-left'\|'top-right'\|'bottom-left'\|'bottom-right'` | `top-right` |        |
+| variant | 视觉变体 | `NotificationVariant` | 原有通知浮层 | |
 | showIcon         | 是否显示图标                | `boolean`                                            | `true`  |        |
 | closable         | 是否可关闭                  | `boolean`                                            | `false` |        |
 | duration         | 显示的持续时间，单位为 `ms` | `number`                                             | `3000`  |        |
@@ -86,7 +94,7 @@ Notification._context = app._context
 | closeButtonAriaLabel | 关闭按钮的无障碍名称 | `string` | `Close notification` | |
 | onClose          | 关闭时的回调函数            | `(id: number \| string) => void`                     |   `-`   |        |
 
-`NotificationConfig` 是服务调用配置；`NotificationProps` 对应底层视图的 `type`、`showIcon`、`closable`、`duration`、`resetOnUpdate` 和 `closeButtonAriaLabel`，不等同于服务配置。同一 ID 的通知更新时，仅显式传入 `duration` 会重启计时；未传时继续当前计时。
+`NotificationConfig` 是服务调用配置；`NotificationProps` 对应底层视图的 `type`（默认 `default`）、`variant`、`showIcon`、`closable`、`duration`、`resetOnUpdate` 和 `closeButtonAriaLabel`，不等同于服务配置。同一 ID 的通知更新时，仅显式传入 `duration` 会重启计时；未传时继续当前计时。
 
 ### NotificationReturn
 
@@ -97,12 +105,12 @@ Notification._context = app._context
 组件导出以下类型定义
 
 ```ts
-import type { NotificationInstance, NotificationConfig, NotificationReturn } from '@cedar-design/ui-vue'
+import type { NotificationInstance, NotificationConfig, NotificationReturn, NotificationType, NotificationVariant } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
 
-面板使用 surface-overlay，正文／标题使用 content-primary，关闭按钮使用 content-secondary，边框使用 border-default。状态图标使用可读 content 状态色；info 使用信息状态色，loading 使用 content-brand。颜色变量按状态分组；自定义背景须同时检查内容、图标与关闭按钮。纯文本 action／footer 继承面板正文色；自带样式的插槽内容由业务负责。
+省略 variant 时，面板使用 surface-overlay，正文／标题使用 content-primary，关闭按钮使用 content-secondary，边框使用 border-default。状态图标使用可读 content 状态色；info 使用信息状态色，default 使用中性内容色。颜色变量按状态分组；自定义背景须同时检查内容、图标与关闭按钮。纯文本 action／footer 继承面板正文色；自带样式的插槽内容由业务负责。
 
 wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局；icon-*、title-*、content-* 控制各部分排版；close-* 控制关闭按钮；border-*、box-shadow 控制边框／阴影；transition-* 控制动效；z-index 控制层级。本阶段保留几何与动效默认值。下表列出实际声明，未声明所有历史几何变量均已验证消费。
 

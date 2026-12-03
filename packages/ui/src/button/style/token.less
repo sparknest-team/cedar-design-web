@@ -1,4 +1,4 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 // Public Button appearance tokens. Typography and structural details use system roles.
 :root {
   --c-button-border-radius: var(--c-sys-radius-md);
@@ -7,7 +7,7 @@
   --c-button-danger-disabled-color: rgb(var(--c-danger-3));
   --c-button-danger-foreground-color: var(--c-button-danger-color);
   --c-button-danger-tonal-color: rgb(var(--c-danger-1));
-  --c-button-default-color: var(--c-sys-color-surface-default);
+  --c-button-default-color: var(--c-color-black);
   --c-button-default-foreground-color: var(--c-sys-color-content-primary);
   --c-button-default-tonal-color: var(--c-sys-color-surface-muted);
   --c-button-disabled-color: var(--c-color-fill-2);
@@ -64,7 +64,7 @@
   --c-button-xs-padding: 0 var(--c-sys-space-4);
 }
 
-:root[cedar-theme="dark"] {
+:root[cedar-theme='dark'] {
   --c-button-disabled-solid-text-color: rgba(255, 255, 255, 0.3);
   --c-button-info-disabled-color: rgba(var(--c-blue-6), 0.5);
   --c-button-danger-disabled-color: rgba(var(--c-danger-6), 0.5);

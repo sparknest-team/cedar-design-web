@@ -1,112 +1,60 @@
 <script setup lang="ts">
-import { reactive as __demoReactive } from "vue";
-import { ref } from "vue";
-const open = ref(false);
-const __demoAppearance = __demoReactive({
-  variant: "neutral",
-  status: "default",
-});
+import { ref } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
-const demoCompareFields = [
-  { name: "variant", values: ["neutral", "tonal", "solid"] },
-  {
-    name: "status",
-    values: ["default", "info", "success", "warning", "danger", "loading"],
-  },
-];
-const demoCompareAxis = demoRef("variant");
-const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
+const statuses = ['default', 'primary', 'info', 'success', 'warning', 'danger'] as const
+const variant = ref<(typeof variants)[number]>('default')
+const loading = ref(false)
+const overlay = ref(false)
+const overlayOpacity = ref<number | null>(0.6)
+const loadingSeconds = ref<number | null>(3)
+const status = ref<(typeof statuses)[number]>('default')
+
+function showMessage() {
+  const options = {
+    id: 'appearance',
+    variant: variant.value,
+    status: status.value,
+    content: 'Message preview',
+    overlay: overlay.value,
+    overlayStyle: { backgroundColor: `rgba(0, 0, 0, ${overlayOpacity.value ?? 0.6})` },
+    closable: true,
+    resetOnUpdate: true,
+  }
+  if (loading.value) {
+    Message.loading({ ...options, duration: (loadingSeconds.value ?? 0) * 1000 })
+  } else {
+    Message(options)
+  }
+}
 </script>
+
 <template>
-  <c-space direction="column" :size="16">
-    <c-form layout="vertical">
-      <c-form-item layout="vertical" size="sm" label="variant">
-        <c-radio-group
-          v-model="__demoAppearance['variant']"
-          aria-label="variant"
-          :options="[
-            { label: 'neutral', value: 'neutral' },
-            { label: 'tonal', value: 'tonal' },
-            { label: 'solid', value: 'solid' },
-          ]"
-          variant="button"
-          size="sm"
-        />
-      </c-form-item>
-      <c-form-item layout="vertical" size="sm" label="status">
-        <c-select
-          v-model="__demoAppearance['status']"
-          :clearable="false"
-          :options="[
-            { label: 'default', value: 'default' },
-            { label: 'info', value: 'info' },
-            { label: 'success', value: 'success' },
-            { label: 'warning', value: 'warning' },
-            { label: 'danger', value: 'danger' },
-            { label: 'loading', value: 'loading' },
-          ]"
-          aria-label="status"
-        />
-      </c-form-item>
-    </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+  <c-space direction="column">
     <c-radio-group
-      v-model="demoCompareAxis"
-      aria-label="Compare configuration"
-      :options="
-        demoCompareFields.map((field) => ({
-          label: field.name,
-          value: field.name,
-        }))
-      "
+      v-model="variant"
+      aria-label="Message variant"
+      :options="variants.map((value) => ({ label: value, value }))"
     />
-    <c-space wrap
-      ><c-button
-        v-for="sample in demoComparedOptions"
-        :key="String(sample)"
-        @click="
-          () => {
-            __demoAppearance[demoCompareAxis] = sample;
-            open = true;
-          }
-        "
-        >{{ demoCompareAxis }}={{ sample }}</c-button
-      ></c-space
-    >
-    <c-message
-      v-model:open="open"
-      position="center"
-      closable
-      :duration="0"
-      v-bind="__demoAppearance"
-    >
-      Declarative message
-      <template #action>
-        <c-button size="sm" variant="text" @click="open = false"
-          >Close</c-button
-        >
-      </template>
-    </c-message>
+    <c-radio-group
+      v-model="status"
+      aria-label="Message status"
+      :options="statuses.map((value) => ({ label: value, value }))"
+    />
+    <c-checkbox v-model="loading">Show loading icon</c-checkbox>
+    <c-form-item v-if="loading" label="Loading duration (seconds, 0 keeps the message open)">
+      <c-input-number
+        v-model="loadingSeconds"
+        :min="0"
+        :step="0.5"
+        aria-label="Loading duration (seconds, 0 keeps the message open)"
+      />
+    </c-form-item>
+    <c-checkbox v-model="overlay">Show overlay</c-checkbox>
+    <c-form-item v-if="overlay" label="Overlay opacity">
+      <c-input-number v-model="overlayOpacity" :min="0" :max="1" :step="0.1" aria-label="Overlay opacity" />
+    </c-form-item>
+    <c-button @click="showMessage">Show message</c-button>
   </c-space>
 </template>
-
-<style scoped>
-.demo-config-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 20px;
-  min-width: 0;
-  max-width: 100%;
-}
-.demo-config-comparison > section {
-  min-width: 0;
-}
-.demo-config-comparison p {
-  margin: 0 0 8px;
-}
-</style>

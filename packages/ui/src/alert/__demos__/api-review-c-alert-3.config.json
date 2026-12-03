@@ -6,26 +6,16 @@
       "type": "'info' | 'success' | 'warning' | 'danger' | 'default'",
       "defaultValue": "'info'",
       "kind": "enum",
-      "options": [
-        "info",
-        "success",
-        "warning",
-        "danger",
-        "default"
-      ],
+      "options": ["info", "success", "warning", "danger", "default"],
       "initial": "info"
     },
     {
       "name": "variant",
       "description": "视觉变体",
-      "type": "'tonal' | 'outline' | 'standard'",
+      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
       "defaultValue": "'standard'",
       "kind": "enum",
-      "options": [
-        "tonal",
-        "outline",
-        "standard"
-      ],
+      "options": ["default", "standard", "text", "outline", "tonal"],
       "initial": "standard"
     },
     {
@@ -88,16 +78,8 @@
     }
   ],
   "methodNames": [],
-  "events": [
-    "close",
-    "closed"
-  ],
-  "slotNames": [
-    "close-icon",
-    "icon",
-    "title",
-    "action"
-  ],
+  "events": ["close", "closed"],
+  "slotNames": ["close-icon", "icon", "title", "action"],
   "slotDefaults": {
     "close-icon": true,
     "icon": false,

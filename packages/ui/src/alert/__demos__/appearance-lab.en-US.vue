@@ -1,25 +1,22 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
 const __demoAppearance = __demoReactive({
-  variant: "tonal",
-  status: "default",
-});
+  variant: 'tonal',
+  status: 'info',
+})
 
-import { computed as demoComputed, ref as demoRef } from "vue";
 const demoCompareFields = [
-  { name: "variant", values: ["tonal", "outline", "standard"] },
+  { name: 'variant', values: ['default', 'standard', 'text', 'outline', 'tonal'] },
   {
-    name: "status",
-    values: ["info", "success", "warning", "danger", "default"],
+    name: 'status',
+    values: ['default', 'info', 'success', 'warning', 'danger'],
   },
-];
-const demoCompareAxis = demoRef("variant");
+]
+const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -29,6 +26,8 @@ const demoComparedOptions = demoComputed(
           v-model="__demoAppearance['variant']"
           aria-label="variant"
           :options="[
+            { label: 'default', value: 'default' },
+            { label: 'text', value: 'text' },
             { label: 'tonal', value: 'tonal' },
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
@@ -42,18 +41,21 @@ const demoComparedOptions = demoComputed(
           v-model="__demoAppearance['status']"
           aria-label="status"
           :options="[
+            { label: 'default', value: 'default' },
             { label: 'info', value: 'info' },
             { label: 'success', value: 'success' },
             { label: 'warning', value: 'warning' },
             { label: 'danger', value: 'danger' },
-            { label: 'default', value: 'default' },
           ]"
           variant="button"
           size="sm"
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -69,9 +71,7 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <c-alert v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-          >This is an info alert.</c-alert
-        >
+        <c-alert v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">This is an info alert.</c-alert>
       </section>
     </div>
   </c-space>

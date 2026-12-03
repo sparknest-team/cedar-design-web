@@ -3,6 +3,7 @@
     role="alert"
     :class="[
       prefixCls,
+      variant && `${prefixCls}--variant-${variant}`,
       `${prefixCls}-${type}`,
       { [`${prefixCls}-closable`]: closable },
     ]"
@@ -10,7 +11,7 @@
     <div v-if="showIcon" :class="`${prefixCls}-left`">
       <div :class="`${prefixCls}-icon`">
         <slot name="icon">
-          <icon-info-circle-fill v-if="type === 'info'" />
+          <icon-info-circle-fill v-if="type === 'default' || type === 'info'" />
           <icon-check-circle-fill v-else-if="type === 'success'" />
           <icon-exclamation-circle-fill v-else-if="type === 'warning'" />
           <icon-close-circle-fill v-else-if="type === 'error'" />
@@ -47,84 +48,73 @@
 </template>
 
 <script setup lang="ts">
-import {
-  onActivated,
-  onBeforeUnmount,
-  onDeactivated,
-  onMounted,
-  onUpdated,
-} from "vue";
-import { createNamespace, getPrefixCls } from "../_utils/global-config";
-import AIconHover from "../_components/IconHover.vue";
-import { IconClose } from "@cedar-design/icons-vue/icon-close";
-import { IconInfoCircleFill } from "@cedar-design/icons-vue/icon-info-circle-fill";
-import { IconCheckCircleFill } from "@cedar-design/icons-vue/icon-check-circle-fill";
-import { IconExclamationCircleFill } from "@cedar-design/icons-vue/icon-exclamation-circle-fill";
-import { IconCloseCircleFill } from "@cedar-design/icons-vue/icon-close-circle-fill";
-import { notificationProps } from "./props";
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, onUpdated } from 'vue'
+import { IconCheckCircleFill } from '@cedar-design/icons-vue/icon-check-circle-fill'
+import { IconClose } from '@cedar-design/icons-vue/icon-close'
+import { IconCloseCircleFill } from '@cedar-design/icons-vue/icon-close-circle-fill'
+import { IconExclamationCircleFill } from '@cedar-design/icons-vue/icon-exclamation-circle-fill'
+import { IconInfoCircleFill } from '@cedar-design/icons-vue/icon-info-circle-fill'
+import AIconHover from '../_components/IconHover.vue'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { notificationProps } from './props'
 
 defineOptions({
-  name: createNamespace("notification").name,
-});
-const props = defineProps(notificationProps);
-const emit = defineEmits(["close"]);
-const prefixCls = getPrefixCls("notification");
-let timer: number | undefined;
-let generation = 0;
-let active = false;
-let closed = false;
+  name: createNamespace('notification').name,
+})
+const props = defineProps(notificationProps)
+const emit = defineEmits(['close'])
+const prefixCls = getPrefixCls('notification')
+let timer: number | undefined
+let generation = 0
+let active = false
+let closed = false
 
 const clearTimer = () => {
-  generation += 1;
+  generation += 1
   if (timer !== undefined) {
-    window.clearTimeout(timer);
-    timer = undefined;
+    window.clearTimeout(timer)
+    timer = undefined
   }
-};
+}
 const handleClose = () => {
   if (!active || closed) {
-    return;
+    return
   }
-  closed = true;
-  clearTimer();
-  emit("close");
-};
+  closed = true
+  clearTimer()
+  emit('close')
+}
 const startTimer = () => {
-  clearTimer();
-  if (
-    !active ||
-    closed ||
-    !Number.isFinite(props.duration) ||
-    props.duration <= 0
-  ) {
-    return;
+  clearTimer()
+  if (!active || closed || !Number.isFinite(props.duration) || props.duration <= 0) {
+    return
   }
-  const version = generation;
+  const version = generation
   timer = window.setTimeout(() => {
     if (version === generation && active && !closed) {
-      timer = undefined;
-      handleClose();
+      timer = undefined
+      handleClose()
     }
-  }, props.duration);
-};
+  }, props.duration)
+}
 const activate = () => {
   if (active) {
-    return;
+    return
   }
-  active = true;
-  startTimer();
-};
+  active = true
+  startTimer()
+}
 const deactivate = () => {
-  active = false;
-  clearTimer();
-};
-onMounted(activate);
-onActivated(activate);
-onDeactivated(deactivate);
-onBeforeUnmount(deactivate);
+  active = false
+  clearTimer()
+}
+onMounted(activate)
+onActivated(activate)
+onDeactivated(deactivate)
+onBeforeUnmount(deactivate)
 onUpdated(() => {
   if (props.resetOnUpdate && active && !closed) {
-    startTimer();
+    startTimer()
   }
-});
+})
 </script>

@@ -1,20 +1,13 @@
 <script setup lang="ts">
-import { Message } from "@cedar-design/ui-vue";
+import { Message } from '@cedar-design/ui-vue'
 
-const variants = ["neutral", "tonal", "solid"] as const;
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
 </script>
 
 <template>
   <c-space wrap>
-    <c-button
-      @click="Message.success({ content: 'neutral (default)', closable: true })"
-      >neutral (default)</c-button
-    >
-    <c-button
-      v-for="variant in variants"
-      :key="variant"
-      @click="Message.success({ content: variant, variant, closable: true })"
-      >{{ variant }}</c-button
-    >
+    <c-button v-for="variant in variants" :key="variant" @click="Message.success({ variant, content: '修改已保存' })">{{
+      variant
+    }}</c-button>
   </c-space>
 </template>

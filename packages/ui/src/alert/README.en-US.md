@@ -5,6 +5,8 @@ permalink: /en/components/alert/
 
 # Alert
 
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
+
 Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
 
 ## Basic examples
@@ -17,7 +19,9 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Appearance configuration comparison
 
-Titles and body text use primary and secondary text colors. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The CSS variables table lists the :root defaults before theme overrides.
+The status options start with `default`.
+
+Standard, tonal and outline alerts use primary text for the title and secondary text for the body. Filled alerts use light text, and text alerts use the status color. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The CSS variables table lists the :root defaults before theme overrides.
 
 Choose an axis to compare its available values with the same content and model. Other settings remain unchanged while comparing.
 
@@ -92,7 +96,7 @@ Operate the default and custom dismiss controls to compare the same dismissal be
 | Prop      | Description                                                         | Type                                                        | Default      |
 | --------- | ------------------------------------------------------------------- | ----------------------------------------------------------- | ------------ |
 | status    | Alert status                                                        | `'info' \| 'success' \| 'warning' \| 'danger' \| 'default'` | `'info'`     |
-| variant   | Visual variant                                                      | `'standard' \| 'tonal' \| 'outline'`                        | `'standard'` |
+| variant   | Visual variant                                                      | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'standard'` |
 | color     | Custom background color; overrides the background derived from type | `string`                                                    | -            |
 | title     | Alert title                                                         | `string`                                                    | -            |
 | message   | Content text; the default slot can also supply it                   | `string`                                                    | -            |
