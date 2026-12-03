@@ -1,5 +1,18 @@
 # @cedar-design/ui-vue
 
+## 1.7.0
+
+### Minor Changes
+
+- [#72](https://github.com/sparknest-team/cedar-design-web/pull/72) [`6bd0b8e`](https://github.com/sparknest-team/cedar-design-web/commit/6bd0b8ed322f1e0785cab64b77039dcd040d10ca) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align Button, Alert and Message appearances across five variants. Message supports independent loading and overlay controls. This 1.x release removes three previously supported Message values. Migrate variant `solid` to `default`, variant `neutral` to `text`, and status `loading` to the boolean `loading` option. Omitting the Message variant now selects the filled appearance. Notification also supports the five appearances and the default notification type.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.7.0
+  - @cedar-design/shared-vue@1.7.0
+  - @cedar-design/use-vue@1.7.0
+
 ## 1.6.0
 
 ### Minor Changes
