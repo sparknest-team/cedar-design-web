@@ -1,7 +1,7 @@
 import { defineAsyncComponent, defineComponent, h, nextTick, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import Trigger from '..'
+import { SemanticTrigger as Trigger } from '../trigger'
 
 it('tracks a component slot that resolves late and subsequently replaces its native root', async () => {
   const useLink = ref(false)
@@ -9,7 +9,9 @@ it('tracks a component slot that resolves late and subsequently replaces its nat
     setup: () => () => h(useLink.value ? 'a' : 'button', { 'aria-describedby': 'inside' }, 'Anchor'),
   })
   let resolve!: (component: typeof button) => void
-  const pending = new Promise<typeof button>((done) => { resolve = done })
+  const pending = new Promise<typeof button>((done) => {
+    resolve = done
+  })
   const asyncButton = defineAsyncComponent(() => pending)
   const wrapper = mount(Trigger, {
     props: { trigger: 'manual', popupContainer: false, referenceAttrs: { 'aria-describedby': 'auto' } },

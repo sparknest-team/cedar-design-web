@@ -10,7 +10,11 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
-      :input-attrs="{ 'aria-label': label(0), 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, 'aria-description': ariaDescription, 'aria-invalid': ariaInvalid }"
+      :aria-label="label(0)"
+      :aria-labelledby="ariaLabelledby"
+      :aria-describedby="ariaDescribedby"
+      :aria-description="ariaDescription"
+      :aria-invalid="ariaInvalid"
       @change="(value) => emit('change', 0, value ?? undefined)"
       @focus="emit('focus')"
       @blur="emit('blur')"
@@ -24,7 +28,11 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
-      :input-attrs="{ 'aria-label': label(1), 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, 'aria-description': ariaDescription, 'aria-invalid': ariaInvalid }"
+      :aria-label="label(1)"
+      :aria-labelledby="ariaLabelledby"
+      :aria-describedby="ariaDescribedby"
+      :aria-description="ariaDescription"
+      :aria-invalid="ariaInvalid"
       @change="(value) => emit('change', 1, value ?? undefined)"
       @focus="emit('focus')"
       @blur="emit('blur')"
@@ -33,8 +41,8 @@
 </template>
 <script setup lang="ts">
 import type { HTMLAttributes, PropType } from 'vue'
-import InputNumber from '../input-number'
 import { createNamespace } from '../_utils/global-config'
+import InputNumber from '../input-number'
 import { useSliderInputForm } from './use-slider-input-form'
 
 defineOptions({ name: createNamespace('slider-input').name })

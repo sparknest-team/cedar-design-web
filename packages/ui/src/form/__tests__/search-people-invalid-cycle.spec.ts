@@ -1,8 +1,8 @@
 import { h, nextTick, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
-import Search from '../../search'
 import PeopleSelect from '../../people-select'
+import Search from '../../search'
 import Form from '../Form.vue'
 import FormItem from '../FormItem.vue'
 
@@ -13,9 +13,17 @@ for (const kind of ['search', 'people'] as const) {
     const wrapper = mount(Form, {
       props: { editMode: 'direct', model: { value: '' } },
       slots: {
-        default: () => h(FormItem, { field: 'value', label: 'Value' }, () => kind === 'search'
-          ? h(Search, { editMode: 'direct', inputAttrs: { 'aria-invalid': invalid.value, 'aria-describedby': description.value } })
-          : h(PeopleSelect, { editMode: 'direct', options: [{ label: 'Alice', value: 'a' }], 'aria-invalid': invalid.value, 'aria-describedby': description.value })),
+        default: () =>
+          h(FormItem, { field: 'value', label: 'Value' }, () =>
+            kind === 'search'
+              ? h(Search, { editMode: 'direct', 'aria-invalid': invalid.value, 'aria-describedby': description.value })
+              : h(PeopleSelect, {
+                  editMode: 'direct',
+                  options: [{ label: 'Alice', value: 'a' }],
+                  'aria-invalid': invalid.value,
+                  'aria-describedby': description.value,
+                }),
+          ),
       },
     })
     try {
@@ -36,10 +44,11 @@ for (const kind of ['search', 'people'] as const) {
       await nextTick()
       expect(input().attributes('aria-invalid')).toBe('grammar')
       expect(input().attributes('aria-describedby')).toBe('external-two')
-    } finally { wrapper.unmount() }
+    } finally {
+      wrapper.unmount()
+    }
   })
 }
-
 
 test('Search click editor follows dynamic caller descriptions and Form errors', async () => {
   const invalid = ref<boolean | string>(false)
@@ -47,10 +56,17 @@ test('Search click editor follows dynamic caller descriptions and Form errors', 
   const wrapper = mount(Form, {
     attachTo: document.body,
     props: { editMode: 'direct', model: { value: '' } },
-    slots: { default: () => h(FormItem, { field: 'value', label: 'Value' }, () => h(Search, {
-      editMode: 'click', recentSearches: ['previous'],
-      inputAttrs: { 'aria-invalid': invalid.value, 'aria-describedby': description.value },
-    })) },
+    slots: {
+      default: () =>
+        h(FormItem, { field: 'value', label: 'Value' }, () =>
+          h(Search, {
+            editMode: 'click',
+            recentSearches: ['previous'],
+            'aria-invalid': invalid.value,
+            'aria-describedby': description.value,
+          }),
+        ),
+    },
   })
   try {
     await wrapper.get('button.c-field-presentation__reference').trigger('click')
@@ -73,5 +89,7 @@ test('Search click editor follows dynamic caller descriptions and Form errors', 
     await nextTick()
     expect(input().getAttribute('aria-invalid')).toBe('grammar')
     expect(input().getAttribute('aria-describedby')).toBe('external-two')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

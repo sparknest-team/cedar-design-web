@@ -20,7 +20,11 @@ async function fixture(extra: Record<string, unknown> = {}) {
       recentSearches: ['candidate'],
       defaultValue: 'initial',
       label: 'Keywords',
-      inputAttrs: { id: 'query-control', name: 'q', form: form.id, required: true, 'aria-describedby': 'query-help' },
+      id: 'query-control',
+      name: 'q',
+      form: form.id,
+      required: true,
+      'aria-describedby': 'query-help',
       ...extra,
     },
   })
@@ -96,7 +100,7 @@ test('explicit keyword aria-label takes priority when a field selector is shown'
 })
 test('a replaced native id follows the keyword input', async () => {
   const { owner, input } = await fixture()
-  await owner.setProps({ inputAttrs: { id: 'replacement-query' } })
+  await owner.setProps({ id: 'replacement-query' })
   expect(input.attributes('id')).toBe('replacement-query')
   expect(document.querySelectorAll('#query-control')).toHaveLength(0)
 })
@@ -113,7 +117,7 @@ test('named and default Search entries are the same public component', async () 
 })
 
 test('keyword input preserves explicit false native busy metadata', async () => {
-  const { owner, input } = await fixture({ inputAttrs: { id: 'query-control', 'aria-busy': false } })
+  const { owner, input } = await fixture({ id: 'query-control', 'aria-busy': false })
   for (const loading of [false, true, false]) {
     await owner.setProps({ loading })
     expect(input.attributes('aria-busy')).toBe(String(loading))

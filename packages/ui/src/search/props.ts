@@ -1,22 +1,19 @@
-import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
-import { fieldLoadingProps } from '../field-decorator/props'
-import { emptyValueProp } from "../_utils/empty-value";
-import type {
-  ExtractPropTypes,
-  PropType,
-} from "vue";
+import type { ExtractPropTypes, PropType } from 'vue'
+import { emptyValueProp } from '../_utils/empty-value'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
-import type { ButtonProps } from "../button";
-import { inputProps } from "../input/props";
+import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
+import type { ButtonProps } from '../button'
+import { fieldLoadingProps } from '../field-decorator/props'
+import { inputProps } from '../input/props'
 
-export type SearchShape = "square" | "round";
-export type { FieldEditMode as SearchEditMode } from "../_components/field-presentation/context";
-export type SearchActionType = "cancel" | "search";
+export type SearchShape = 'square' | 'round'
+export type { FieldEditMode as SearchEditMode } from '../_components/field-presentation/context'
+export type SearchActionType = 'cancel' | 'search'
 
 export interface SearchField {
-  value: string;
-  label: string;
-  placeholder?: string;
+  value: string
+  label: string
+  placeholder?: string
 }
 
 export const searchProps = {
@@ -29,7 +26,7 @@ export const searchProps = {
   /** 搜索关键词 */
   modelValue: String as PropType<string | null>,
   /** 默认搜索关键词（非受控状态） */
-  defaultValue: { type: String, default: "" },
+  defaultValue: { type: String, default: '' },
   /** 当前搜索字段 */
   modelField: String,
   /** 默认搜索字段（非受控状态） */
@@ -68,7 +65,7 @@ export const searchProps = {
   /** 内层搜索框形状 */
   shape: {
     type: String as PropType<SearchShape>,
-    default: "square",
+    default: 'square',
   },
   /** 外层背景色 */
   background: String,
@@ -79,14 +76,14 @@ export const searchProps = {
   /** 移动端操作按钮类型 */
   actionType: {
     type: String as PropType<SearchActionType>,
-    default: "cancel",
+    default: 'cancel',
   },
   /** 是否显示移动端操作按钮 */
   showAction: Boolean,
   /** 搜索图标名称 */
   searchIcon: {
     type: String,
-    default: "search",
+    default: 'search',
   },
   modelModifiers: inputProps.modelModifiers,
   type: inputProps.type,
@@ -101,12 +98,11 @@ export const searchProps = {
   focusColor: inputProps.focusColor,
   blurColor: inputProps.blurColor,
   size: inputProps.size,
-  variant: { ...inputProps.variant, default: "outline" },
+  variant: { ...inputProps.variant, default: 'outline' },
   /** 是否允许清空 */
   clearable: { type: Boolean, default: false },
-  inputAttrs: inputProps.inputAttrs,
   error: inputProps.error,
-};
+}
 
-export type SearchProps = ExtractPublicPropTypes<typeof searchProps>;
-export type SearchResolvedProps = ExtractPropTypes<typeof searchProps>;
+export type SearchProps = ExtractPublicPropTypes<typeof searchProps>
+export type SearchResolvedProps = ExtractPropTypes<typeof searchProps>

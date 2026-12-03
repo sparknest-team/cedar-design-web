@@ -1,0 +1,3 @@
+- [x] Replace the server helper and remove the runtime parser.
+- [x] Forward and document the reference slot.
+- [x] Cover SSR, hydration and nested native references.

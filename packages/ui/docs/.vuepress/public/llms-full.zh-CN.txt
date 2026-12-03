@@ -1751,7 +1751,6 @@ const options = ['Cedar', 'Maple']
 | `disabled`    | 禁用；未设置时继承，显式 false 覆盖          | 交互状态对比               |
 | `readonly`    | 只读，可聚焦复制，不展开候选                 | 交互状态对比               |
 | `error`       | 错误状态；未设置时继承 FormItem              | 交互状态对比               |
-| `input-attrs` | 原生 input 属性，combobox 状态由组件维护     | 键盘与无障碍               |
 
 <!-- demo-config-notes:end -->
 
@@ -1807,7 +1806,8 @@ Example source: src/auto-complete/__demos__/accessibility.vue
   <c-auto-complete
     v-model="value"
     :options="options"
-    :input-attrs="{ id: inputId, 'aria-describedby': helpId }"
+    :id="inputId"
+    :aria-describedby="helpId"
     style="width: 100%; max-width: 320px"
   />
   <p :id="helpId">使用方向键浏览建议，Enter 选择，Escape 关闭。</p>
@@ -1993,7 +1993,6 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | `show-word-limit`    | 显示字数统计                                        | `boolean`                                                                                | `false`                      |
 | `word-length`        | 自定义长度计算                                      | `(value: string) => number`                                                              | `—`                          |
 | `word-slice`         | 自定义截断                                          | `(value: string, maxLength: number) => string`                                           | `—`                          |
-| `input-attrs`        | 原生 input 属性，combobox 状态由组件维护            | `Record<string, unknown>`                                                                | `—`                          |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | empty-value | 清空输出；显式 null 原样提交 | `string \| null \| (() => string \| null)` | `''` |
@@ -13063,10 +13062,10 @@ const range = ref(['2025-01-05 09:00', '2025-01-10 18:00'])
 </template>
 ```
 
-| 属性              | 说明                                               | 默认值 |
-| ----------------- | -------------------------------------------------- | ------ |
-| `show-current`    | 日历中高亮当前日/月/年，不产生选择或提交           | true   |
-| `show-now-button` | DatePicker 单选面板的选择当前按钮，多选/范围不显示 | true   |
+| 属性              | 说明                                                          | 默认值 |
+| ----------------- | ------------------------------------------------------------- | ------ |
+| `show-current`    | 日历中高亮当前日/月/年，不产生选择或提交                      | true   |
+| `show-now-button` | DatePicker 单选面板的选择当前按钮，多选不显示，范围更新当前端 | true   |
 
 选择当前按面板 type、时间精度与 value-format 生成候选，遵守 disabled/readonly、min/max、日期和时间禁用规则及 disable-confirm。disable-confirm=false 时只选择草稿，确认才提交；挂载或改变高亮均不写模型。字段通过 date-picker-props 配置。
 
@@ -13178,28 +13177,28 @@ export default defineComponent({
 
 ### 快捷选项与日历视口
 
+点击日历箭头即可翻月。选择快捷项后，点击确定提交。
+
 Example source: src/date/picker/__demos__/panel-tools.vue
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue";
-const selected = ref("2025-01-15");
-const viewport = ref("2025-01-01");
-const acceptNavigation = ref(true);
+import { ref } from 'vue'
+
+const selected = ref('2025-01-15')
+const viewport = ref('2025-01-01')
 const shortcuts = [
-  { label: "月初", value: "2025-01-01" },
-  { label: "下个月", value: () => "2025-02-01" },
-  { label: "不可选", value: "2025-03-01", disabled: true },
-];
+  { label: '月初', value: '2025-01-01' },
+  { label: '下个月', value: () => '2025-02-01' },
+  { label: '不可选', value: '2025-03-01', disabled: true },
+]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === "string")
-    viewport.value = value;
+  if (typeof value === 'string') viewport.value = value
 }
 </script>
 <template>
   <div>
     <p>选择值：{{ selected }}；视口：{{ viewport }}</p>
-    <c-checkbox v-model="acceptNavigation"> 接受视口导航</c-checkbox>
     <c-date-picker
       v-model="selected"
       :picker-value="viewport"
@@ -13318,7 +13317,7 @@ const week = ref<0 | 1 | 6>(1)
 | `shortcuts`            | 快捷项；值或按需执行的同步值工厂，可含 format/disabled           | `DateShortcut[]`                                                                                     | `[]`            |
 | `shortcuts-position`   | 快捷项位置                                                       | `left \| bottom \| right`                                                                            | `bottom`        |
 | `show-current`         | 仅高亮当前日期，不改变选择或模型                                 | `boolean`                                                                                            | `true`          |
-| `show-now-button`      | 显示此刻操作；范围能力按各端实际面板定义                         | `boolean`                                                                                            | `true`          |
+| `show-now-button`      | 显示“此刻”按钮，多选模式下隐藏                         | `boolean`                                                                                            | `true`          |
 | `show-time`            | 启用时刻精度和时间选择，可见精度由格式决定                       | `boolean`                                                                                            | `false`         |
 | `time-picker-props`    | Cedar 日期内时间面板展示配置，不接管日期模型/规则                | `DateTimePickerOptions`                                                                              | `{}`            |
 | `time-zone`            | IANA 时区；无效时区不会回退成有效可选值                          | `string`                                                                                             | 系统本地时区    |
@@ -13506,7 +13505,7 @@ Document: llms/zh-CN/components/date-range.md
 
 纯面板请使用 [`DateRangePicker`](components/date-range-picker)（默认无触发器）。
 
-字段通过 `date-picker-props`（Date）或 `date-range-picker-props`（DateRange）配置面板的该选项。
+`DateRange` 直接接收面板属性；单值 `Date` 字段通过 `date-picker-props` 配置面板。
 
 `abbreviation`（boolean，默认 `true`）控制日历月份网格的缩写；`false` 使用当前 Locale 的完整月份名。运行时修改立即生效，不改变值，也不触发选择事件。此开关不影响星期标签、标题、滚轮列或值格式。范围日历以顶层选项为准，嵌套日历参数不能覆盖。
 
@@ -13514,14 +13513,15 @@ Document: llms/zh-CN/components/date-range.md
 
 ## 范围分组
 
-`endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。
+`endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
+
+起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
 
 Example source: src/date-range/__demos__/range-grouping.vue
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DateRange, DateRangePicker } from '@cedar-design/ui-vue'
 
 const grouping = ref<'endpoint' | 'part'>('part')
 const withTime = ref(false)
@@ -13532,37 +13532,46 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 <template>
   <div class="grouping-example">
     <div>
-      <button type="button" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</button>
-      <button type="button" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">共用日历</button>
+      <c-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</c-button
+      >
+      <c-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >依次选起止</c-button
+      >
     </div>
     <label><input v-model="withTime" type="checkbox" /> 包含时间</label>
-    <template v-if="withTime">
-      <DateRange v-model="datesWithTime" :range-grouping="grouping" show-time />
-      <DateRangePicker v-model="datesWithTime" :range-grouping="grouping" show-time />
-    </template>
-    <template v-else>
-      <DateRange v-model="dates" :range-grouping="grouping" />
-      <DateRangePicker v-model="dates" :range-grouping="grouping" />
-    </template>
+    <c-date-range v-if="withTime" v-model="datesWithTime" :range-grouping="grouping" show-time />
+    <c-date-range v-else v-model="dates" :range-grouping="grouping" />
   </div>
 </template>
 
 <style scoped>
-.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
-button[aria-pressed="true"] { font-weight: bold; }
+.grouping-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
 ### 季度范围
 
-默认在同一面板依次选起止季度，箭头按年翻页。设置 `range-grouping="endpoint"` 可只改选中的一端。
+`endpoint` 显示一个年份，`part` 并排显示两个年份。设置 `range-grouping="part"` 可跨年依次选起止季度。设置 `range-grouping="endpoint"` 可只改选中的一端。
 
 Example source: src/date-range/__demos__/quarter-range.vue
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DateRange, DateRangePicker } from '@cedar-design/ui-vue'
 
 const grouping = ref<'endpoint' | 'part'>('part')
 const quarters = ref(['2026-01', '2026-07'])
@@ -13571,19 +13580,32 @@ const quarters = ref(['2026-01', '2026-07'])
 <template>
   <div class="quarter-range-example">
     <div>
-      <button type="button" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</button>
-      <button type="button" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">共用季度面板</button>
+      <c-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</c-button
+      >
+      <c-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >依次选起止</c-button
+      >
     </div>
-    <DateRange v-model="quarters" type="quarter" :range-grouping="grouping" />
-    <DateRangePicker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
-      <template #extra><small>报表按自然季度汇总。</small></template>
-    </DateRangePicker>
+    <c-date-range v-model="quarters" type="quarter" :range-grouping="grouping" />
   </div>
 </template>
 
 <style scoped>
-.quarter-range-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
-button[aria-pressed="true"] { font-weight: bold; }
+.quarter-range-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -13792,6 +13814,7 @@ const range = ref()
 | --------------- | ------------------------------------------------------- | ---------------------- |
 | `format`        | 展示格式                                                | 带时间、边界和端点禁用 |
 | `show-time`     | 选择时间                                                | 带时间                 |
+| `range-grouping` | 切换按起止编辑或在同一时间面板编辑两端 | 带时间 |
 | `clearable`     | 可清除                                                  | 带时间                 |
 | `value-format`  | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 边界和端点禁用         |
 | `disabled-date` | 禁用日期                                                | 边界和端点禁用         |
@@ -13801,22 +13824,50 @@ const range = ref()
 Example source: src/date-range/__demos__/show-time.vue
 
 ```vue
-<template>
-  <c-date-range
-    v-model="range"
-    style="width: 380px"
-    show-time
-    format="YYYY-MM-DD HH:mm:ss"
-    clearable
-  />
-  <p role="status" aria-label="Date-time range model">{{ JSON.stringify(range) ?? 'undefined' }}</p>
-</template>
-
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
-const range = ref()
+const grouping = ref<'endpoint' | 'part'>('endpoint')
+const range = ref<string[]>()
 </script>
+
+<template>
+  <div class="show-time-example">
+    <div role="group" aria-label="范围分组">
+      <c-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</c-button
+      >
+      <c-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >按日期和时间</c-button
+      >
+    </div>
+    <c-date-range
+      v-model="range"
+      :range-grouping="grouping"
+      style="width: 380px; max-width: 100%"
+      show-time
+      format="YYYY-MM-DD HH:mm:ss"
+      clearable
+    />
+    <p role="status" aria-label="日期时间范围的绑定值">{{ JSON.stringify(range) ?? 'undefined' }}</p>
+  </div>
+</template>
+
+<style scoped>
+.show-time-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+</style>
 ```
 
 ### 边界和端点禁用
@@ -13859,7 +13910,7 @@ Embedded time edits update the outer range draft, not the committed model. Confi
 
 ### 真实端侧能力
 
-Cedar 字段使用桌面日历，通过 `date-picker-props` 或 `date-range-picker-props` 配置面板。Maple 保留这些真实扩展，使用 DateWheelOptions 与 DateRangeCalendarOptions。两端通过 `Date.datePickerProps` / `DateRange.dateRangePickerProps` 配置完整面板，`timePickerProps` 配置内嵌时间展示。初始日期时间放在顶层 `defaultValue`，不要放在 `timePickerProps.defaultValue` 中。
+Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple 保留这些真实扩展，使用 DateWheelOptions 与 DateRangeCalendarOptions。单值字段通过 `Date.datePickerProps` 配置面板，范围字段直接接收面板属性，`timePickerProps` 配置内嵌时间展示。初始日期时间放在顶层 `defaultValue`，不要放在 `timePickerProps.defaultValue` 中。
 
 ### 日期语言的实例隔离
 
@@ -13956,7 +14007,7 @@ const panelOnly = ref(false)
 | 配置                      | 作用                                                    | 相关示例                             |
 | ------------------------- | ------------------------------------------------------- | ------------------------------------ |
 | `open`                    | 弹层显隐                                                | 受控关闭被拒绝、透传配置边界与优先级 |
-| `date-range-picker-props` | 面板展示选项                                            | 字段视口与快捷项事件、字段与面板边界 |
+| `shortcuts` | 预设范围列表                                            | 字段视口与快捷项事件、字段与面板边界 |
 | `value-format`            | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 交互状态对比                         |
 | `readonly`                | 只读                                                    | 交互状态对比                         |
 | `format`                  | 展示格式                                                | 字段视口与快捷项事件                 |
@@ -14047,7 +14098,9 @@ function requestOpen(next) {
 
 ### 字段视口与快捷项事件
 
-字段通过嵌套 `date-range-picker-props` 配置 `pickerValue`、`defaultPickerValue` 和快捷项，不新增第二套顶层视口 Prop。嵌套配置里的监听器不会透传；在字段组件上监听以下事件并回写嵌套 `pickerValue`。
+字段和独立 Picker 使用相同写法。例如 `:shortcuts="shortcuts" shortcuts-position="left"` 会把预设列表显示在左侧。
+
+在字段上监听 `update:picker-value` 并回写 `picker-value`，即可控制日历显示的月份。翻页只更新视口。
 
 | 事件                  | 说明                             | 参数                              |
 | --------------------- | -------------------------------- | --------------------------------- |
@@ -14055,67 +14108,61 @@ function requestOpen(next) {
 | `picker-value-change` | 已请求的视口及展示通知           | value, date(s), formatted text(s) |
 | `select-shortcut`     | 接受的快捷项，仍遵守字段确认策略 | shortcut: DateShortcut            |
 
-受控视口拒绝更新时保持原月份，后续回写才更新；快捷项选择先进入字段草稿，默认确认后提交。滚轮/时钟没有日历月份导航能力。
+翻月时更新显示月份，保留已选日期；快捷项选择先进入字段草稿，默认确认后提交。滚轮/时钟没有日历月份导航能力。
+
+点击日历箭头即可翻月。选择快捷项后，点击确定提交。
 
 Example source: src/date-range/__demos__/field-panel-tools.vue
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DateShortcut } from "@cedar-design/ui-vue";
+import { ref } from 'vue'
+import type { DateShortcut } from '@cedar-design/ui-vue'
 
-const selected = ref(["2025-01-15", "2025-01-20"]);
-const viewport = ref(["2025-01-01", "2025-02-01"]);
-const acceptNavigation = ref(true);
-const notice = ref("");
-const shortcutNotice = ref("");
+const selected = ref(['2025-01-15', '2025-01-20'])
+const viewport = ref(['2025-01-01', '2025-02-01'])
+const notice = ref('')
+const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
-  { label: "下个月", value: ["2025-02-15", "2025-02-20"] },
-  { label: "不可选", value: ["2025-03-01", "2025-03-05"], disabled: true },
-];
+  { label: '下个月', value: ['2025-02-15', '2025-02-20'] },
+  { label: '不可选', value: ['2025-03-01', '2025-03-05'], disabled: true },
+]
 function navigate(value: unknown) {
-  if (
-    acceptNavigation.value &&
-    Array.isArray(value) &&
-    value.length === 2 &&
-    value.every((part) => typeof part === "string")
-  )
-    viewport.value = value;
+  if (Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === 'string'))
+    viewport.value = value
 }
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
-  notice.value = String(texts);
+  notice.value = String(texts)
 }
 function choose(shortcut: DateShortcut) {
-  shortcutNotice.value = String(shortcut.label);
+  shortcutNotice.value = String(shortcut.label)
 }
 </script>
 
 <template>
-  <c-checkbox v-model="acceptNavigation"> 接受视口请求</c-checkbox>
   <c-date-range
     v-model="selected"
     :input-editable="false"
     format="DD/MM/YYYY"
-    :date-range-picker-props="{ pickerValue: viewport, shortcuts }"
+    :picker-value="viewport"
+    :shortcuts="shortcuts"
     @update:picker-value="navigate"
     @picker-value-change="observe"
     @select-shortcut="choose"
   />
   <p>选择模型：{{ selected }}；受控视口：{{ viewport }}</p>
   <p>视口通知：{{ notice }}；快捷项通知：{{ shortcutNotice }}</p>
-  <p>
-    导航不改变选择模型；拒绝视口请求后，日历仍显示原月份。快捷项先选择草稿，确认后提交。
-  </p>
+  <p>翻月时保留已选日期。快捷项先选择草稿，确认后提交。</p>
 </template>
 ```
 
 ### 展示模式的所有权
 
-Cedar 只实现桌面日历，不公开移动 `edit-mode`。Maple 在字段/纯面板根选择真实展示模式；字段嵌套 `DatePickerOptions` / `DateRangePickerOptions` 不包含 presentation，两库复制的过滤器均拒绝嵌套选择器，不通过隐式覆盖保留无效 API。
+Cedar 只实现桌面日历，不公开移动 `edit-mode`。Maple 在字段/纯面板根选择真实展示模式；DateRange 字段直接接收周起始、视口和快捷项属性。
 
 ### 周起始日的响应式展示
 
-`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。纯面板使用根属性，字段通过 `datePickerProps` / `dateRangePickerProps` 配置；滚轮视图不使用星期列。
+`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。日期范围字段和面板均直接使用 `day-start-of-week`，单值字段使用 `datePickerProps`；滚轮视图不使用星期列。
 
 ### 动态日期限制
 
@@ -14149,36 +14196,32 @@ Example source: src/date-range/__demos__/entry-boundary.vue
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DateValue } from "@cedar-design/ui-vue";
-const limited = ref(true);
-const blockEnd20 = ref(false);
-const disabledEnd = (date: Date, side: "start" | "end") =>
-  side === "end" && blockEnd20.value && date.getDate() === 20;
-const fieldValue = ref<DateValue[]>(["2025-02-12", "2025-02-14"]);
-const panelValue = ref<DateValue[]>(["2025-02-12", "2025-02-14"]);
+import { ref } from 'vue'
+import type { DateValue } from '@cedar-design/ui-vue'
+
+const limited = ref(true)
+const blockEnd20 = ref(false)
+const disabledEnd = (date: Date, side: 'start' | 'end') => side === 'end' && blockEnd20.value && date.getDate() === 20
+const fieldValue = ref<DateValue[]>(['2025-02-12', '2025-02-14'])
+const panelValue = ref<DateValue[]>(['2025-02-12', '2025-02-14'])
 </script>
 
 <template>
   <div class="entry-demo">
     <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-    <c-button @click="limited = !limited">{{
-      limited ? "移除日期限制" : "恢复日期限制"
-    }}</c-button>
+    <c-button @click="limited = !limited">{{ limited ? '移除日期限制' : '恢复日期限制' }}</c-button>
     <div>
       <p>范围字段：管理输入、浮层和确认流程。</p>
       <c-date-range
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
         v-model="fieldValue"
-        :date-range-picker-props="{ dayStartOfWeek: 1 }"
+        :day-start-of-week="1"
       />
     </div>
     <div>
       <p>范围面板：日历从周一开始，点击确认后才提交。</p>
-      <c-checkbox v-model="blockEnd20">
-        禁用20日结束（不改已提交值）</c-checkbox
-      >
+      <c-checkbox v-model="blockEnd20"> 禁用20日结束（不改已提交值）</c-checkbox>
       <c-date-range-picker
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
@@ -14188,12 +14231,10 @@ const panelValue = ref<DateValue[]>(["2025-02-12", "2025-02-14"]);
         :disabled-date="disabledEnd"
       >
         <template #actions="{ confirm, disabled }">
-          <c-button :disabled="disabled" @click="confirm"
-            >提交日期范围</c-button
-          >
+          <c-button :disabled="disabled" @click="confirm">提交日期范围</c-button>
         </template>
       </c-date-range-picker>
-      <p>已提交：{{ panelValue.join(" ~ ") }}</p>
+      <p>已提交：{{ panelValue.join(' ~ ') }}</p>
     </div>
   </div>
 </template>
@@ -14311,17 +14352,25 @@ const value = ref(["2026-10-27", "2026-10-28"]);
 
 ### DateRange Props
 
-`input-attrs` 作用于两个直接输入框。例如 `:input-attrs="[{ 'aria-label': '出发' }, { 'aria-label': '返回' }]"` 可分别命名起止输入。值、禁用、只读、占位符、角色和弹层状态由组件管理；公共描述、单项描述和表单错误会合并到对应输入中；组件报错时优先标记无效，否则保留单项 `aria-invalid`。`RangeInputAttributes` 从组件子入口及库根入口导出，包含原生属性和 `Once` 事件类型。
+使用 `:placeholder="['开始', '结束']"` 分别设置两端的占位文本。
 
-当 FormItem 的 `label-attrs.for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；`input-attrs` 或字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
+当 FormItem 的 `for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。 | `endpoint \| part` | — |
+| `range-grouping` | `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
-| `date-range-picker-props` | 范围面板展示选项，根拥有模型、规则和类型 | `DateRangePickerOptions` | `{}` |
+| `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
+| `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
+| `preview-shortcut` | 悬停/聚焦快捷项时预览，不提交 | `boolean` | `true` |
+| `picker-value` | 受控日历视口，不是选中值；范围视口含两个日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
+| `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
+| `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
+| `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
+| `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
 | `default-open` | 非受控初始开关，仅创建时读取 | `boolean` | `false` |
 | `default-value` | 非受控初始值，仅创建时读取 | `(DateValue \| undefined)[]` | `undefined` |
 | `disable-confirm` | 选择后立即提交；false 保留草稿待确认 | `boolean` | `false` |
@@ -14337,7 +14386,7 @@ const value = ref(["2026-10-27", "2026-10-28"]);
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-| `input-attrs` | 按顺序设置起点、终点原生输入属性；单项名称优先于公共名称 | `RangeInputAttributes[]` | `undefined` |
+
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
 | `loading-mode` | 字段加载展示模式 | `default \| line` | default |
@@ -14393,7 +14442,7 @@ const value = ref(["2026-10-27", "2026-10-28"]);
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。 | `endpoint \| part` | — |
+| `range-grouping` | `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
 | `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
 | `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
 | `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
@@ -14413,6 +14462,7 @@ const value = ref(["2026-10-27", "2026-10-28"]);
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-picker-props` | Cedar 日期内时间面板展示配置，不接管日期模型/规则 | `DateTimePickerOptions` | `{}` |
@@ -14485,7 +14535,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+范围面板默认显示“此刻”。点击后只更新当前端的草稿，点击确定后提交。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；extra 是附加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -14493,7 +14543,7 @@ loading-icon 尚未接通到日期字段或纯面板，不因底层装饰器支�
 
 ### 展示配置与日期范围
 
-datePickerProps/dateRangePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
+Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
 
 范围 placeholder 字符串重复用于两端，数组分别指定起止且缺项为空；readonly 与 disabled 分开，未设置字段值时继承表单。Cedar 范围面板 exchangeTime 只处理交互候选反序：true 连时间交换，false 保留端点时间；不会重排外部模型、手输或快捷值。Maple 未公开该属性。
 
@@ -14972,7 +15022,7 @@ const quarter = ref()
 
 ### 月份标签
 
-字段通过 `date-picker-props`（Date）或 `date-range-picker-props`（DateRange）配置面板的该选项。
+`DateRange` 直接接收面板属性；单值 `Date` 字段通过 `date-picker-props` 配置面板。
 
 `abbreviation`（boolean，默认 `true`）控制日历月份网格的缩写；`false` 使用当前 Locale 的完整月份名。运行时修改立即生效，不改变值，也不触发选择事件。此开关不影响星期标签、标题、滚轮列或值格式。范围日历以顶层选项为准，嵌套日历参数不能覆盖。
 
@@ -15093,7 +15143,7 @@ const timeOptions = { step: { minute: 15 }, hideDisabledOptions: true }
 
 ### 真实端侧能力
 
-Cedar 字段使用桌面日历，通过 `date-picker-props` 或 `date-range-picker-props` 配置面板。Maple 保留这些真实扩展，使用 DateWheelOptions 与 DateRangeCalendarOptions。两端通过 `Date.datePickerProps` / `DateRange.dateRangePickerProps` 配置完整面板，`timePickerProps` 配置内嵌时间展示。初始日期时间放在顶层 `defaultValue`，不要放在 `timePickerProps.defaultValue` 中。
+Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple 保留这些真实扩展，使用 DateWheelOptions 与 DateRangeCalendarOptions。单值字段通过 `Date.datePickerProps` 配置面板，范围字段直接接收面板属性，`timePickerProps` 配置内嵌时间展示。初始日期时间放在顶层 `defaultValue`，不要放在 `timePickerProps.defaultValue` 中。
 
 ## 值模型与输入
 
@@ -15187,7 +15237,7 @@ const range = ref(['2020-12-28', '2021-01-04'])
   <p>周模型：{{ week }}</p>
   <c-date v-model="quarter" type="quarter" />
   <p>季度输入 2025-Q2，模型为季度首月：{{ quarter }}</p>
-  <c-date-range v-model="range" type="week" :date-range-picker-props="{ dayStartOfWeek: 1 }" />
+  <c-date-range v-model="range" type="week" :day-start-of-week="1" />
   <p>周范围不自动交换手输端点：{{ range }}</p>
 </template>
 ```
@@ -15329,38 +15379,37 @@ function requestOpen(next) {
 | `picker-value-change` | 已请求的视口及展示通知           | value, date(s), formatted text(s) |
 | `select-shortcut`     | 接受的快捷项，仍遵守字段确认策略 | shortcut: DateShortcut            |
 
-受控视口拒绝更新时保持原月份，后续回写才更新；快捷项选择先进入字段草稿，默认确认后提交。滚轮/时钟没有日历月份导航能力。
+翻月时更新显示月份，保留已选日期；快捷项选择先进入字段草稿，默认确认后提交。滚轮/时钟没有日历月份导航能力。
+
+点击日历箭头即可翻月。选择快捷项后，点击确定提交。
 
 Example source: src/date/picker/__demos__/field-panel-tools.vue
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DateShortcut } from "@cedar-design/ui-vue";
+import { ref } from 'vue'
+import type { DateShortcut } from '@cedar-design/ui-vue'
 
-const selected = ref("2025-01-15");
-const viewport = ref("2025-01-01");
-const acceptNavigation = ref(true);
-const notice = ref("");
-const shortcutNotice = ref("");
+const selected = ref('2025-01-15')
+const viewport = ref('2025-01-01')
+const notice = ref('')
+const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
-  { label: "下个月", value: "2025-02-15" },
-  { label: "不可选", value: "2025-03-01", disabled: true },
-];
+  { label: '下个月', value: '2025-02-15' },
+  { label: '不可选', value: '2025-03-01', disabled: true },
+]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === "string")
-    viewport.value = value;
+  if (typeof value === 'string') viewport.value = value
 }
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
-  notice.value = String(texts);
+  notice.value = String(texts)
 }
 function choose(shortcut: DateShortcut) {
-  shortcutNotice.value = String(shortcut.label);
+  shortcutNotice.value = String(shortcut.label)
 }
 </script>
 
 <template>
-  <c-checkbox v-model="acceptNavigation"> 接受视口请求</c-checkbox>
   <c-date
     v-model="selected"
     :input-editable="false"
@@ -15372,19 +15421,17 @@ function choose(shortcut: DateShortcut) {
   />
   <p>选择模型：{{ selected }}；受控视口：{{ viewport }}</p>
   <p>视口通知：{{ notice }}；快捷项通知：{{ shortcutNotice }}</p>
-  <p>
-    导航不改变选择模型；拒绝视口请求后，日历仍显示原月份。快捷项先选择草稿，确认后提交。
-  </p>
+  <p>翻月时保留已选日期。快捷项先选择草稿，确认后提交。</p>
 </template>
 ```
 
 ### 展示模式的所有权
 
-Cedar 只实现桌面日历，不公开移动 `edit-mode`。Maple 在字段/纯面板根选择真实展示模式；字段嵌套 `DatePickerOptions` / `DateRangePickerOptions` 不包含 presentation，两库复制的过滤器均拒绝嵌套选择器，不通过隐式覆盖保留无效 API。
+Cedar 只实现桌面日历，不公开移动 `edit-mode`。Maple 在字段/纯面板根选择真实展示模式；DateRange 字段直接接收周起始、视口和快捷项属性。
 
 ### 周起始日的响应式展示
 
-`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。纯面板使用根属性，字段通过 `datePickerProps` / `dateRangePickerProps` 配置；滚轮视图不使用星期列。
+`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。日期范围字段和面板均直接使用 `day-start-of-week`，单值字段使用 `datePickerProps`；滚轮视图不使用星期列。
 
 ### 动态日期限制
 
@@ -15701,7 +15748,7 @@ Date 字段默认从输入框下方 bottom-start 打开。需要时通过 popupP
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”按钮，多选模式下隐藏 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-picker-props` | Cedar 日期内时间面板展示配置，不接管日期模型/规则 | `DateTimePickerOptions` | `{}` |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
@@ -15765,7 +15812,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+范围面板默认显示“此刻”。点击后只更新当前端的草稿，点击确定后提交。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；extra 是附加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -15773,7 +15820,7 @@ loading-icon 尚未接通到日期字段或纯面板，不因底层装饰器支�
 
 ### 展示配置与日期范围
 
-datePickerProps/dateRangePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
+Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
 
 范围 placeholder 字符串重复用于两端，数组分别指定起止且缺项为空；readonly 与 disabled 分开，未设置字段值时继承表单。Cedar 范围面板 exchangeTime 只处理交互候选反序：true 连时间交换，false 保留端点时间；不会重排外部模型、手输或快捷值。Maple 未公开该属性。
 
@@ -20405,7 +20452,7 @@ Document: llms/zh-CN/components/form.md
 
 ## 字段名称
 
-客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `label-attrs.for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。同时传入 `for` 和 `htmlFor` 时优先使用 `for`；只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
+客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
 
 显式 `validate-status="error"` 且没有自动校验错误时，字段会通过 `aria-describedby` 关联可见的 `help` 文案或插槽；业务已有的描述会保留。自动错误出现时优先关联自动错误。
 
@@ -20419,7 +20466,7 @@ Document: llms/zh-CN/components/form.md
 
 FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态下关联触发按钮，打开后关联原生输入框。加入第二个输入框时，请分别提供字段名称，FormItem 标签用于命名整组。
 
-直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `label-attrs` 中的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；仍需通过 `input-attrs` 分别提供能够区分起止端点的名称。若 `label-attrs.for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
+直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；组件提供本地化的起止名称。若 `for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
 
 单独使用的 Transfer 和 ColorPicker 可沿用 FormItem 标签。客户端识别到同一项中的多个字段时，标签用于整组。混合使用时可将它们分别放入单独的 FormItem，或为每个控件提供明确名称，并为其他字段分别关联标签。
 
@@ -20475,10 +20522,11 @@ const contactLabelId = useId()
 </script>
 
 <template>
-  <c-form-item label="Contact" label-component="span" :label-attrs="{ id: contactLabelId }">
+  <c-form-item label-component="span">
+    <template #label><span :id="contactLabelId">联系方式</span></template>
     <div role="group" :aria-labelledby="contactLabelId">
-      <c-input aria-label="Email" />
-      <input aria-label="Phone" />
+      <c-input aria-label="邮箱" />
+      <input aria-label="电话" />
     </div>
   </c-form-item>
 </template>
@@ -20762,10 +20810,11 @@ const model = reactive({ name: '', notes: '' })
 
 <template>
   <c-form :model="model" layout="vertical">
-    <c-form-item field="name" label="公开名称" required show-colon tooltip="名称将展示在个人主页。" :label-attrs="{ for: `${demoId}-name` }">
+    <c-form-item field="name" label="公开名称" required show-colon tooltip="名称将展示在个人主页。" :for="`${demoId}-name`">
       <c-input :id="`${demoId}-name`" v-model="model.name" placeholder="输入公开名称" />
     </c-form-item>
-    <c-form-item field="notes" label="备注" label-component="div" :label-attrs="{ id: `${demoId}-notes-label` }" :content-flex="false" content-class="decoration-grid">
+    <c-form-item field="notes" label-component="div"  :content-flex="false" content-class="decoration-grid">
+    <template #label><span :id="`${demoId}-notes-label`">备注</span></template>
       <c-input :aria-labelledby="`${demoId}-notes-label`" v-model="model.notes" placeholder="支持自定义内容布局" />
       <small>content-flex=false 后由业务自行布局。</small>
     </c-form-item>
@@ -22156,7 +22205,7 @@ function reset() {
       <c-form-item
         field="source"
         label="源代码"
-        :label-attrs="{ for: id + '-source' }"
+        :for="id + '-source'"
         :rules="sourceRules"
         :validate-trigger="[]"
         feedback
@@ -22166,7 +22215,7 @@ function reset() {
       <c-form-item
         field="confirmation"
         label="确认代码"
-        :label-attrs="{ for: id + '-confirmation' }"
+        :for="id + '-confirmation'"
         :rules="confirmationRules"
         :validate-trigger="[]"
         feedback
@@ -22830,7 +22879,7 @@ export default defineComponent({
 
 本地模拟异步校验，用户名输入 `admin` 后提交通过，其他值显示错误；不访问外部接口。原生提交/重置按钮使用 `html-type`。重置会取消本例的模拟校验并忽略旧提交结果，卸载或停用也会清理计时器。
 
-外层标签通过 `label-attrs.for` 对应 Input 的 `id`；多个示例实例使用独立 ID，便于点击标签聚焦和辅助技术识别。
+外层标签通过 `for` 对应 Input 的 `id`；多个示例实例使用独立 ID，便于点击标签聚焦和辅助技术识别。
 
 Example source: src/form/__demos__/async-validate-form.vue
 
@@ -22847,7 +22896,7 @@ Example source: src/form/__demos__/async-validate-form.vue
       <c-form-item
         field="name"
         label="用户名"
-        :label-attrs="{ for: `${demoId}-name` }"
+        :for="`${demoId}-name`"
         :rules="rules"
         feedback
       >
@@ -22860,7 +22909,7 @@ Example source: src/form/__demos__/async-validate-form.vue
       <c-form-item
         field="post"
         label="岗位"
-        :label-attrs="{ for: `${demoId}-post` }"
+        :for="`${demoId}-post`"
       >
         <c-input
           :id="`${demoId}-post`"
@@ -23075,7 +23124,7 @@ onDeactivated(cleanup);
       <c-form-item
         field="name"
         label="用户名"
-        :label-attrs="{ for: id + '-name' }"
+        :for="id + '-name'"
         :rules="nameRules"
         :validate-trigger="[]"
         feedback
@@ -23085,7 +23134,7 @@ onDeactivated(cleanup);
       <c-form-item
         field="code"
         label="代码"
-        :label-attrs="{ for: id + '-code' }"
+        :for="id + '-code'"
         :rules="codeRules"
         :validate-trigger="[]"
         feedback
@@ -23292,7 +23341,7 @@ Example source: src/form/__demos__/async-race.vue
         v-if="mounted"
         field="name"
         label="用户名"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback
@@ -23553,7 +23602,7 @@ onDeactivated(cleanup);
       <c-form-item
         field="name"
         label="Name"
-        :label-attrs="{ for: id }"
+        :for="id"
         :rules="rules"
         :validate-trigger="[]"
         feedback
@@ -23616,7 +23665,7 @@ function submitted(data) {
       <c-form-item
         :field="field"
         :label="field ? 'Field ' + field.toUpperCase() : 'Unbound'"
-        :label-attrs="{ for: id }"
+        :for="id"
         required
         feedback
         :validate-trigger="[]"
@@ -23993,7 +24042,7 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | label-col-flex    | 设置标签 `Col` 组件的 flex 属性。设置时表单 `Col` 组件的 flex 属性会被设置为 `auto`。                   | `number\|string`                                      |       `-`        |
 | feedback          | 是否显示表单控件的反馈图标                                                                              | `boolean`                                             |     `false`      |
 | label-component   | 表单项标签渲染的元素                                                                                    | `string`                                              |    `'label'`     |
-| label-attrs       | 标签原生属性；for 指向控件真实 id                                                                       | `object`                                              |       `-`        |
+| for | 标签所关联控件的 ID | `string` | - |
 
 ### FormItem Slots
 
@@ -27820,7 +27869,6 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | clearable | 是否允许清空输入框 | `boolean` | `false` |
 | model-event | 模型通知时机；change 始终表示提交 | `'change' \| 'input'` | `'change'` |
 | readonly | 是否只读，可继承 Form | `boolean` | `-` |
-| input-attrs | 原生补充属性；受控值、状态、ARIA 范围和组件事件由组件管理 | `Record<string, unknown>` | `undefined` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / click / dblclick` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合，显式配置完整替换继承值 | `readonly unknown[]` | 继承组件族策略 |
@@ -29320,7 +29368,7 @@ const variant = ref('filled')
 </script>
 ```
 
-`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `label-attrs.for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
+`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
 
 ### 组合状态继承
 
@@ -29696,7 +29744,6 @@ const value = ref("加载时仍可编辑");
 | show-word-limit           | 是否显示字数统计                                           | `boolean`                                           |   `false`   |
 | word-length               | 字符长度的计算方法                                         | `(value: string) => number`                         |     `-`     |
 | word-slice                | 字符截取方法，同 wordLength 一起使用                       | `(value: string, maxLength: number) => string`      |     `-`     |
-| input-attrs               | 内部 input 元素的属性                                      | `object`                                            |     `-`     |
 | `type` | 输入类型：text/password/number/tel/email | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `edit-mode` | 编辑模式；继承 FormItem/Form | `direct / click / dblclick` | `undefined` |
 | `read-pretty` | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
@@ -29705,7 +29752,7 @@ const value = ref("加载时仍可编辑");
 | `before-commit` | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | `popup-container` | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 
-`disabled / readonly / size` 按子项 → InputGroup → FormItem/Form → 库默认值继承；Cedar 的尺寸还支持 ConfigProvider。`clearable` 只对非空且可编辑的输入生效：PC 在悬浮或焦点进入时显示，触控设备与 Maple 常驻显示。原生 `name / id / aria-* / data-*` 会透传给 input；`class / style` 留在外壳，`input-attrs` 不能覆盖受控值、类型、禁用、只读和长度策略。
+`disabled / readonly / size` 按子项 → InputGroup → FormItem/Form → 库默认值继承；Cedar 的尺寸还支持 ConfigProvider。`clearable` 只对非空且可编辑的输入生效：PC 在悬浮或焦点进入时显示，触控设备与 Maple 常驻显示。原生 `name / id / aria-* / data-*` 会透传给 input；`class / style` 留在外壳，组件负责受控值、类型、禁用、只读和长度策略。
 
 ### Input Events
 
@@ -33112,6 +33159,7 @@ Example source: src/menu/__demos__/footer.vue
 | 插槽名 | 描述 | 参数 |
 | --- | --- | --- |
 | default | 触发元素 | - |
+| reference | 在嵌套的原生触发按钮上使用 `v-bind="bindReference()"` | `{ bindReference }` |
 | content | 追加手写内容，适合与 `MenuOption` 组合 | - |
 | footer | 页脚 | - |
 | option-label | 统一渲染选项主内容 | `{ option, active, level }` |
@@ -37419,8 +37467,11 @@ placement 直接使用 TriggerPlacement / triggerPlacements。
 | 插槽名  | 描述 | 参数 |
 | ------- | :--: | ---- |
 | default | 触发确认框的参考元素 | - |
+| reference | 显式指定原生触发元素 | `{ bindReference }` |
 | icon    | 图标 | -    |
 | content | 内容 | -    |
+
+触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
 
 ## Types
 
@@ -37566,9 +37617,11 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | unmount-on-close | 关闭后卸载内容；默认保留交互草稿 | `boolean` | `false` |
 | close-on-click-reference | 再次点击触发元素时关闭 | `boolean` | `true` |
 
-事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`title` 和 `content`。属性内容与插槽同时存在时插槽优先。
+事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`reference`、`title` 和 `content`。属性内容与插槽同时存在时插槽优先。
 
-实际面板包含统一的 content/title/body 三层。触发元素通过 `aria-controls`、`aria-expanded` 与面板关联；外部 reference 和 SVG 同样支持。面板为普通 group，默认不声明 aria-haspopup；如果通过 reference-attrs 显式设置弹出类型，调用方需要确保与实际内容语义一致。
+触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
+
+实际面板包含统一的 content/title/body 三层。触发元素通过 `aria-controls`、`aria-expanded` 与面板关联；外部 reference 和 SVG 同样支持。面板为普通 group，默认不声明 aria-haspopup；如果在触发元素上显式设置弹出类型，调用方需要确保与实际内容语义一致。
 
 ## 使用说明
 
@@ -38952,7 +39005,7 @@ const options = [
 
 <!-- demo-config-notes:end -->
 
-两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label/input-attrs 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
+两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label 等原生属性 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
 
 Example source: src/radio/__demos__/native-control.vue
 
@@ -38965,7 +39018,7 @@ const value = ref<string | number | boolean | null>('email')
   <section class="native-radio-demo">
     <p>图标与原生 input 属性</p>
     <c-radio-group v-model="value" name="channel" aria-label="通知方式">
-      <c-radio value="email" :icon-size="24" checked-color="rebeccapurple" :input-attrs="{ id: 'radio-email' }">
+      <c-radio value="email" :icon-size="24" checked-color="rebeccapurple" id="radio-email">
         <template #checked-icon><span aria-hidden="true">●</span></template>
         <template #unchecked-icon><span aria-hidden="true">○</span></template>
         邮件
@@ -39224,7 +39277,7 @@ onUnmounted(cleanup);
 
 原生监听的 Once / Capture / Passive 修饰符保留在 input，不会因插槽中嵌套按钮而错误触发。原生键盘监听 preventDefault() 可以阻止 Enter / Space 的组件激活及 RadioGroup 方向键导航；被取消的 Space 不留下延迟释放动作。组件仍管理 checked、disabled、输入类型及分组的 Tab 焦点规则。
 
-input-attrs 保留原生属性别名；与顶层原生属性重叠时别名优先，但不能覆盖组件管理的状态。Radio 的选中状态由原生 `checked` 属性管理，传入的 `aria-checked` 不覆盖组件状态；tabindex 继续由组件管理，组内仍遵守单一 Tab 入口。
+原生表单属性直接写在 Radio 上。Radio 的选中状态由原生 `checked` 属性管理，传入的 `aria-checked` 不覆盖组件状态；tabindex 继续由组件管理，组内仍遵守单一 Tab 入口。
 
 ## API
 
@@ -39279,7 +39332,6 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | icon-size | 正长度；非法值诊断并回退主题 | number \| string | undefined |
 | ripple | 是否启用波纹 | boolean | true |
 | name | 原生字段名，未设置时继承 Group | string | undefined |
-| input-attrs | 原生属性别名，不能覆盖组件管理的状态 | InputHTMLAttributes | undefined |
 | aria-label | 无可见标签时的无障碍名称 | string | undefined |
 | uninject-group-context | 挂载时决定是否脱离分组，仍参与 Form | boolean | false |
 
@@ -39388,7 +39440,6 @@ import type { RadioProps, RadioGroupProps, RadioEmits, RadioGroupEmits, RadioSlo
 | ------------------ | ------------------------------- | ------------------------------------------ | ------------------- | --------- |
 | Radio / RadioGroup | name                            | 原生字段名，子项覆盖分组                   | string              | undefined |
 | Radio              | aria-label                      | 原生控件的无障碍名称                       | string              | undefined |
-| Radio              | input-attrs                     | 原生 input 属性                            | InputHTMLAttributes | undefined |
 | Radio | checked-color | 实例选中色；错误 / 禁用状态优先 | string | undefined |
 | Radio | unchecked-color | 实例未选中色；错误 / 禁用状态优先 | string | undefined |
 | Radio              | icon-size                       | 图标长度，number 为 px；string 为 CSS 长度 | number \| string    | undefined |
@@ -39748,7 +39799,7 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
-在 FormItem 中，`label-attrs.for` 与 Rate 的 `id` 匹配时，评分控件会使用表单标签作为无障碍名称；显式 `aria-label` 或 `aria-labelledby` 优先。默认的原生标签可在点击后聚焦未禁用的评分控件；阻止标签点击默认行为可取消该聚焦。
+在 FormItem 中，`for` 与 Rate 的 `id` 匹配时，评分控件会使用表单标签作为无障碍名称；显式 `aria-label` 或 `aria-labelledby` 优先。默认的原生标签可在点击后聚焦未禁用的评分控件；阻止标签点击默认行为可取消该聚焦。
 
 ## API
 
@@ -47770,7 +47821,7 @@ function search(next: SearchResult) {
 
 活动关键词输入独占配置的 id；外侧参照和关闭后缓存的输入使用不同内部 id，并退出辅助技术和 Tab 顺序。可见 label 关联对应输入，ariaLabel 优先于标签文案；字段选择器提供字段选择语义，关键词输入使用独立名称。
 
-关键词输入框通过 inputAttrs.name 参与原生表单提交。
+关键词输入框通过 `name` 参与原生表单提交。
 
 direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 dblclick 模式确认后更新关键词。cancel 结束历史界面，业务负责取消自己的请求。非空 recent-searches 才会打开历史界面，切换为阅读模式会释放历史状态。loading 由业务控制，编辑仍可用，重复搜索被阻止；普通 search/change 通知返回的 Promise 不控制等待。
 
@@ -47816,13 +47867,11 @@ function submit() {
         :recent-searches="['report', 'invoice']"
         :loading="waiting"
         :loading-mode="loadingMode"
-        :input-attrs="{
-          id: inputId,
-          name: 'keyword',
-          form: formId,
-          required: true,
-          'aria-describedby': helpId,
-        }"
+        :id="inputId"
+        name="keyword"
+        :form="formId"
+        :required="true"
+        :aria-describedby="helpId"
         @search="searchEvents++"
       />
       <p :id="helpId">输入即时更新；HTML 必填校验关联此表单。</p>
@@ -47904,7 +47953,6 @@ function submit() {
 | `text-color` | 关键词文字颜色 | `string` | `undefined` |
 | `focus-color` | 聚焦提示和支持的边框颜色 | `string` | `undefined` |
 | `blur-color` | 未聚焦提示颜色 | `string` | `undefined` |
-| `input-attrs` | 原生输入属性；活动编辑器身份和单份表单提交由组件管理 | `Record<string, unknown>` | `undefined` |
 | `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 
@@ -47986,7 +48034,7 @@ function submit() {
 
 ### Input 属性透传
 
-inputAttrs 的原生 name、form、ARIA 和数据属性按编辑器归属传递；autocomplete 沿用 Input 的 off 策略。组件管理 id、name、tabindex、aria-hidden 和等待状态，保证活动输入和缓存输入不争用原生身份。
+顶层的原生 name、form、ARIA 和数据属性按编辑器归属传递；autocomplete 沿用 Input 的 off 策略。组件管理 id、name、tabindex、aria-hidden 和等待状态，保证活动输入和缓存输入不争用原生身份。
 
 ## CSS Variables
 
@@ -64068,7 +64116,7 @@ const errorOnly = ref("超过长度的内容会保留");
 
 ### 原生属性与无障碍
 
-通过 `textarea-attrs` 补充 `name`、`inputmode`、`aria-describedby` 等原生属性。组件管理的值、禁用、只读、行数、长度、核心事件和错误态具有更高优先级。
+直接传入 `name`、`inputmode`、`aria-describedby` 等原生属性。组件管理的值、禁用、只读、行数、长度、核心事件和错误态具有更高优先级。
 
 Example source: src/textarea/__demos__/native-attrs.vue
 
@@ -64079,12 +64127,10 @@ Example source: src/textarea/__demos__/native-attrs.vue
     v-model="value"
     aria-label="反馈内容"
     :rows="4"
-    :textarea-attrs="{
-      id: 'feedback',
-      name: 'feedback',
-      autocomplete: 'off',
-      'aria-describedby': 'feedback-help',
-    }"
+    id="feedback"
+    name="feedback"
+    autocomplete="off"
+    aria-describedby="feedback-help"
   />
   <p id="feedback-help">请勿填写密码或其他敏感信息。</p>
 </template>
@@ -64215,16 +64261,14 @@ function fill() {
       <c-textarea
         v-model="boundedContent"
         :auto-size="{ minRows: 2, maxRows }"
-        :textarea-attrs="{
-          'aria-label': '限制行数：' + box,
-          style: {
+        :aria-label="'限制行数：' + box"
+        :style="{
             boxSizing: box,
             lineHeight: '20px',
             padding: '4px',
             borderStyle: 'solid',
             borderWidth: '1px 2px 3px 4px',
-          },
-        }"
+          }"
       />
     </template>
   </c-space>
@@ -64434,7 +64478,6 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 | rows | 原生正整数行数，支持数字字符串；非法值提示并恢复原生默认行数，实际高度仍受主题约束 | `string \| number` | 原生默认 `2` |
 | resize | 允许纵向调整高度；有效自动高度期间忽略 | `boolean` | `true` |
 | auto-size | 自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量 | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
-| textarea-attrs | 原生 textarea 补充属性；不能覆盖受控值、状态、行数、长度策略或组件事件 | `Record<string, unknown>` | `undefined` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / click / dblclick` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合；显式配置完整覆盖继承值 | `readonly unknown[]` | 继承组件族策略 |
@@ -64921,7 +64964,6 @@ Example source: src/time-range/__demos__/range-grouping.vue
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { TimeRange, TimeRangePicker } from '@cedar-design/ui-vue'
 
 const grouping = ref<'endpoint' | 'part'>('part')
 const times = ref(['09:00:00', '18:00:00'])
@@ -64930,17 +64972,32 @@ const times = ref(['09:00:00', '18:00:00'])
 <template>
   <div class="grouping-example">
     <div>
-      <button type="button" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</button>
-      <button type="button" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">双组时间列</button>
+      <c-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</c-button
+      >
+      <c-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >双组时间列</c-button
+      >
     </div>
-    <TimeRange v-model="times" :range-grouping="grouping" />
-    <TimeRangePicker v-model="times" :range-grouping="grouping" />
+    <c-time-range v-model="times" :range-grouping="grouping" />
   </div>
 </template>
 
 <style scoped>
-.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
-button[aria-pressed="true"] { font-weight: bold; }
+.grouping-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -65622,13 +65679,13 @@ const value = ref(["09:30:00", "10:30:00"]);
 
 ### TimeRange Props
 
-`input-attrs` 作用于两个直接输入框。例如 `:input-attrs="[{ 'aria-label': '出发' }, { 'aria-label': '返回' }]"` 可分别命名起止输入。值、禁用、只读、占位符、角色和弹层状态由组件管理；公共描述、单项描述和表单错误会合并到对应输入中；组件报错时优先标记无效，否则保留单项 `aria-invalid`。`RangeInputAttributes` 从组件子入口及库根入口导出，包含原生属性和 `Once` 事件类型。
+使用 `:placeholder="['开始', '结束']"` 分别设置两端的占位文本。
 
-当 FormItem 的 `label-attrs.for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；`input-attrs` 或字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
+当 FormItem 的 `for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | — |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
@@ -65649,7 +65706,7 @@ const value = ref(["09:30:00", "10:30:00"]);
 | `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置 | `boolean` | `false` |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-| `input-attrs` | 按顺序设置起点、终点原生输入属性；单项名称优先于公共名称 | `RangeInputAttributes[]` | `undefined` |
+
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
 | `loading-mode` | 字段加载展示模式 | `default \| line` | `default` |
@@ -65692,7 +65749,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | — |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
 | `disable-confirm` | 有效选择后立即提交；字段还请求关闭 | `boolean` | `false` |
 | `disabled` | 禁用面板选择和确认 | `boolean` | `false` |
@@ -68224,9 +68281,11 @@ Tooltip 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | popup-offset | 沿方位主轴的距离 | `number` | `10` |
 | unmount-on-close | 关闭后卸载内容 | `boolean` | `true` |
 
-事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default` 和 `content`。公开 `open`、`close`、`resize`、`allowClose`、`getReference`、`setReference`、`focusReference`。
+事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`reference` 和 `content`。公开 `open`、`close`、`resize`、`allowClose`、`getReference`、`setReference`、`focusReference`。
 
-Tooltip 内容具有 `role="tooltip"`，打开时会把内容 ID 写入实际触发元素的 `aria-describedby`；与原有描述及 reference-attrs 中的描述合并去重；关闭、更换外部 reference 或卸载时移除提示 ID 并保留原有描述。
+触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
+
+Tooltip 内容具有 `role="tooltip"`，打开时会把内容 ID 写入实际触发元素的 `aria-describedby`；与触发元素自身的描述合并去重；关闭、更换外部 reference 或卸载时移除提示 ID 并保留原有描述。
 
 ## 使用说明
 
@@ -71079,7 +71138,6 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 | duration | 过渡时长 | `number \| { enter: number; leave: number }` | `-` |
 | auto-fit-transform-origin | 根据最终方位设置动画原点 | `boolean` | `false` |
 | opened-class | 打开时合并给默认插槽的首个节点；外部 reference 不添加该类 | `ClassName` | `-` |
-| reference-attrs | 写入实际参考元素的属性，或接收 open 的函数；属性撤销、引用替换或卸载时恢复原属性 | `TriggerReferenceAttrs \| ((open: boolean) => TriggerReferenceAttrs)` | `-` |
 | popup-class | 定位层自定义类名 | `ClassName` | `-` |
 | popup-style | 定位层的自定义样式 | `CSSProperties` | `-` |
 | content-class | 内容层的自定义类名 | `ClassName` | `-` |
@@ -71112,6 +71170,7 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 | 插槽 | 说明 |
 | --- | --- |
 | default | 参考节点 |
+| reference | 显式指定原生触发元素，`{ bindReference }` |
 | content | 浮层内容 |
 
 ### Trigger Methods
@@ -71128,9 +71187,9 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 `click`、`mouseenter`、`mouseleave`、`focusin`、`focusout`、`contextmenu` 的原生监听器和 `.once`、`.capture`、`.passive` 均绑定到实际参考元素，不会落到浮层。`.once` 按原生元素的监听生命周期执行；更新回调不重新启用已消费的监听，换参考元素或移除后重加监听才开始新的周期。停用和卸载会解绑。普通监听器只通知，返回 Promise 不驱动打开或加载，异常进入 Vue 的事件错误处理链。
 
-`reference-attrs` 的 `aria-describedby` 与参考元素已有描述 ID 合并去重；清理或更换引用时恢复原始属性。
+语义组件贡献的 `aria-describedby` 与参考元素已有描述 ID 合并去重；清理或更换引用时恢复原始属性。
 
-默认插槽中的参考元素在服务端渲染时就会带上传入的 `aria-*` 和 `data-*` 属性。插槽传入组件时，属性作用于组件渲染出的首个元素。已有的 `aria-describedby` 会与 Trigger 提供的描述 ID 合并；切换参考元素时保留业务自己的 ID。指定外部参考元素时，客户端挂载后将属性写入该元素。
+默认插槽可直接使用原生元素，或将属性透传到触发根元素的组件。外部 reference 在挂载后绑定。触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
 
 多个 Trigger 共用同一元素时，描述 ID 会合并。卸载其中一个会移除它独有的 ID；最后一个卸载后恢复业务侧最新写入的属性值。
 
@@ -80469,9 +80528,9 @@ Dialog、Message 或 Cedar Drawer 在首屏打开并使用默认挂载目标 `bo
 
 ## 构建工具兼容范围
 
-Cedar / Maple 暂不承诺兼容 Webpack 4，也不提供该工具链的持续兼容验证。ESM 产物保留 `import` / `export`，其中也可能包含可选链（`?.`）和空值合并（`??`）等现代 JavaScript 语法；ESM 模块格式不等于 ES5 语法兼容。
+Cedar 的 ui-vue、shared-vue、use-vue 和 icons-vue 以 ES2019 为 JavaScript 发布目标。可选链（`?.`）和空值合并（`??`）在发布前转译，ESM 入口保留 `import` 和 `export`。
 
-Webpack 4 无法直接解析 `?.` / `??`。如需接入，由使用方将组件库及相关依赖纳入 Babel 转译范围，并在自己的工程中验证。浏览器兼容范围与构建工具的解析能力是两个独立条件。
+Webpack 4 项目使用 ESM 入口时，可将 `.mjs` 设为 `javascript/auto`，以便从 CommonJS 依赖导入具名成员。第三方依赖的语法和样式入口仍需在业务构建中验证。下方示例也适用于旧版组件库。
 
 ### Webpack 4 完整最小配置
 
@@ -83105,7 +83164,7 @@ Example source: src/form/__demos__/async-race.vue
         v-if="mounted"
         field="name"
         label="用户名"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback

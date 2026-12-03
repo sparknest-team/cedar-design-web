@@ -5,7 +5,10 @@ import { expect, test } from 'vitest'
 import Radio from '..'
 
 test('native radio owns its checked state even when a conflicting ARIA value is supplied', async () => {
-  const wrapper = mount(Radio, { props: { editMode: 'direct', modelValue: false, inputAttrs: { 'aria-checked': 'true' } }, attrs: { 'aria-checked': 'true' } })
+  const wrapper = mount(Radio, {
+    props: { editMode: 'direct', modelValue: false, 'aria-checked': 'true' },
+    attrs: { 'aria-checked': 'true' },
+  })
   try {
     const input = wrapper.get('input').element as HTMLInputElement
     expect(input.hasAttribute('aria-checked')).toBe(false)
@@ -13,7 +16,9 @@ test('native radio owns its checked state even when a conflicting ARIA value is 
     await wrapper.setProps({ modelValue: true })
     expect(input.checked).toBe(true)
     expect(input.hasAttribute('aria-checked')).toBe(false)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 test('server-rendered checked state survives hydration without ARIA overrides', async () => {
@@ -30,5 +35,8 @@ test('server-rendered checked state survives hydration without ARIA overrides', 
     await nextTick()
     expect(container.querySelector('input')).toBe(input)
     expect(input.checked).toBe(true)
-  } finally { app.unmount(); container.remove() }
+  } finally {
+    app.unmount()
+    container.remove()
+  }
 })

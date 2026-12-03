@@ -1,10 +1,12 @@
 import { withInstall } from '../_utils/global-config'
+import type { WithNativeFieldAttributes } from '../input/native-attrs'
 import { searchProps } from './props'
 import _Search from './search.vue'
 
-const Search: import('../_utils/global-config').ComponentWithInstall<typeof _Search> = withInstall(_Search, Object.assign(_Search, {}), {
-  components: [_Search],
-})
+const Search: import('../_utils/global-config').ComponentWithInstall<WithNativeFieldAttributes<typeof _Search>> =
+  withInstall(_Search as WithNativeFieldAttributes<typeof _Search>, Object.assign(_Search, {}), {
+    components: [_Search],
+  })
 
 export * from './props'
 export * from './result'

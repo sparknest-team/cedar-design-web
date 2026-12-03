@@ -14,10 +14,6 @@
     "*.less"
   ],
   "exports": {
-    "./trigger/server": {
-      "browser": "./trigger-server-browser.mjs",
-      "default": "./trigger-server.cjs"
-    },
     ".": {
       "types": "./types/index.d.ts",
       "import": "./es/index.mjs",
@@ -84,9 +80,6 @@
   "types": "types/index.d.ts",
   "style": "es/cedar.css",
   "files": [
-    "trigger-server.cjs",
-    "trigger-server.mjs",
-    "trigger-server-browser.mjs",
     "es",
     "lib",
     "types",
@@ -96,7 +89,7 @@
   "scripts": {
     "build": "pnpm build:lib && pnpm build:doc",
     "build:doc": "node --max-old-space-size=6144 ./node_modules/vuepress/bin/vuepress.js build docs --dest dist",
-    "build:lib": "cedar-cli compile ui-build.config.mjs",
+    "build:lib": "cedar-cli compile ui-build.config.mjs && node scripts/build-model-snapshot.mjs",
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -r 2",
     "clean-cache": "rm -rf docs/.vuepress/.cache docs/.vuepress/.cache-build docs/.vuepress/.temp docs/.vuepress/.temp-build node_modules/.vite",
     "coverage": "vitest run --coverage",
@@ -140,7 +133,6 @@
     "lodash": "^4.18.1",
     "lodash-es": "^4.18.1",
     "number-precision": "^1.6.0",
-    "parse5": "^8.1.1",
     "resize-observer-polyfill": "^1.5.1",
     "rrule": "^2.8.1",
     "scroll-into-view-if-needed": "^3.2.1",

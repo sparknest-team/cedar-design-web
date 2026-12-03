@@ -65,10 +65,7 @@
       "type": "'absolute' | 'fixed'",
       "defaultValue": "'absolute'",
       "kind": "enum",
-      "options": [
-        "absolute",
-        "fixed"
-      ],
+      "options": ["absolute", "fixed"],
       "initial": "absolute"
     },
     {
@@ -325,29 +322,11 @@
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "{}"
-    },
-    {
-      "name": "reference-attrs",
-      "type": "TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)",
-      "defaultValue": "undefined",
-      "description": "写入实际触发元素的属性；函数参数为当前打开状态。",
-      "kind": "callback"
     }
   ],
   "methodNames": [],
-  "events": [
-    "update:open",
-    "open-change",
-    "open",
-    "close",
-    "opened",
-    "closed",
-    "click-outside",
-    "resize"
-  ],
-  "slotNames": [
-    "content"
-  ],
+  "events": ["update:open", "open-change", "open", "close", "opened", "closed", "click-outside", "resize"],
+  "slotNames": ["content"],
   "slotDefaults": {
     "content": true
   },

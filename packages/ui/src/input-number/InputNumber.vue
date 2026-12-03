@@ -164,7 +164,6 @@ const nativeAttrs = computed(
   () =>
     ({
       ...splitAttrs.value.native,
-      ...props.inputAttrs,
     }) as InputHTMLAttributes,
 )
 const generatedId = useId()

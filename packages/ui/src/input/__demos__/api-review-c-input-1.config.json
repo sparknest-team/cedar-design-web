@@ -28,11 +28,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -41,13 +37,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -174,24 +164,12 @@
       "kind": "callback"
     },
     {
-      "name": "input-attrs",
-      "description": "内部 input 元素的属性",
-      "type": "object",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -236,34 +214,13 @@
       "defaultValue": "'text'",
       "description": "输入类型，number 使用文本输入与归一化。",
       "kind": "enum",
-      "options": [
-        "text",
-        "password",
-        "number",
-        "tel",
-        "email"
-      ],
+      "options": ["text", "password", "number", "tel", "email"],
       "initial": "text"
     }
   ],
-  "methodNames": [
-    "focus",
-    "blur",
-    "select"
-  ],
-  "events": [
-    "input",
-    "change",
-    "press-enter",
-    "clear",
-    "focus",
-    "blur"
-  ],
-  "slotNames": [
-    "prefix",
-    "suffix",
-    "clear-icon"
-  ],
+  "methodNames": ["focus", "blur", "select"],
+  "events": ["input", "change", "press-enter", "clear", "focus", "blur"],
+  "slotNames": ["prefix", "suffix", "clear-icon"],
   "slotDefaults": {
     "prefix": true,
     "suffix": true,

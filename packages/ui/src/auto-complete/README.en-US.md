@@ -42,13 +42,12 @@ Choose a suggestion to commit immediately, or confirm custom text.
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ----------- | -------------------------------------------- | ------------ |
-| `options` | Suggestions, including groups; unique values become strings on selection | Appearance configuration comparison |
-| `clearable` | Allow clearing a nonempty editable value | Appearance configuration comparison |
+| Configuration | Purpose                                                                  | Related examples                    |
+| ------------- | ------------------------------------------------------------------------ | ----------------------------------- |
+| `options`     | Suggestions, including groups; unique values become strings on selection | Appearance configuration comparison |
+| `clearable`   | Allow clearing a nonempty editable value                                 | Appearance configuration comparison |
 
 <!-- demo-config-notes:end -->
-
 
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
@@ -62,17 +61,16 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ---------------- | --------------------------------------------------- | ------------------------------------ |
-| `options` | Suggestions, including groups; unique values become strings on selection | Opening Policy, Case Sensitive, Group Spacing |
-| `placeholder` | Placeholder or floating hint text | Opening Policy, Case Sensitive, Group Spacing |
-| `should-open` | Opening policy; does not filter candidates | Opening Policy, Group Spacing, Virtual List |
-| `filter-option` | Filter by label; false for remote filtering | Opening Policy |
-| `case-sensitive` | Case-sensitive built-in matching | Case Sensitive |
-| `trigger-props` | Trigger configuration; cannot override owned opening and disabled state | Group Spacing |
+| Configuration    | Purpose                                                                  | Related examples                              |
+| ---------------- | ------------------------------------------------------------------------ | --------------------------------------------- |
+| `options`        | Suggestions, including groups; unique values become strings on selection | Opening Policy, Case Sensitive, Group Spacing |
+| `placeholder`    | Placeholder or floating hint text                                        | Opening Policy, Case Sensitive, Group Spacing |
+| `should-open`    | Opening policy; does not filter candidates                               | Opening Policy, Group Spacing, Virtual List   |
+| `filter-option`  | Filter by label; false for remote filtering                              | Opening Policy                                |
+| `case-sensitive` | Case-sensitive built-in matching                                         | Case Sensitive                                |
+| `trigger-props`  | Trigger configuration; cannot override owned opening and disabled state  | Group Spacing                                 |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/opening-policy.vue"></demo>
 
@@ -96,16 +94,15 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ------------- | -------------------------------------------- | -------------------------------- |
-| `options` | Suggestions, including groups; unique values become strings on selection | Footer, Decorator |
-| `placeholder` | Placeholder or floating hint text | Footer, Decorator |
-| `field-names` | Map value, label, disabled and other fields | Footer |
-| `variant` | Input variant; inherits Group when unset | Decorator |
-| `clearable` | Allow clearing a nonempty editable value | Decorator |
+| Configuration | Purpose                                                                  | Related examples  |
+| ------------- | ------------------------------------------------------------------------ | ----------------- |
+| `options`     | Suggestions, including groups; unique values become strings on selection | Footer, Decorator |
+| `placeholder` | Placeholder or floating hint text                                        | Footer, Decorator |
+| `field-names` | Map value, label, disabled and other fields                              | Footer            |
+| `variant`     | Input variant; inherits Group when unset                                 | Decorator         |
+| `clearable`   | Allow clearing a nonempty editable value                                 | Decorator         |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/footer.vue"></demo>
 
@@ -121,17 +118,15 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ------------- | -------------------------------------------- | -------------------------- |
-| `options` | Suggestions, including groups; unique values become strings on selection | Api Review, Accessibility |
-| `clearable` | Allow clearing a nonempty editable value | Api Review |
-| `disabled` | Disabled; inherited when unset, explicit false overrides | Api Review |
-| `readonly` | Readonly; focus/copy allowed, suggestions stay closed | Api Review |
-| `error` | Error state; inherits FormItem when unset | Api Review |
-| `input-attrs` | Native input attributes; combobox state is owned by the component | Accessibility |
+| Configuration | Purpose                                                                  | Related examples          |
+| ------------- | ------------------------------------------------------------------------ | ------------------------- |
+| `options`     | Suggestions, including groups; unique values become strings on selection | Api Review, Accessibility |
+| `clearable`   | Allow clearing a nonempty editable value                                 | Api Review                |
+| `disabled`    | Disabled; inherited when unset, explicit false overrides                 | Api Review                |
+| `readonly`    | Readonly; focus/copy allowed, suggestions stay closed                    | Api Review                |
+| `error`       | Error state; inherits FormItem when unset                                | Api Review                |
 
 <!-- demo-config-notes:end -->
-
 
 </details>
 
@@ -149,17 +144,16 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --------------- | --------------------------------------------------- | ------------------------------ |
-| `options` | Suggestions, including groups; unique values become strings on selection | Remote, Passthrough Options |
-| `filter-option` | Filter by label; false for remote filtering | Remote |
-| `placeholder` | Placeholder or floating hint text | Remote |
-| `disabled` | Disabled; inherited when unset, explicit false overrides | Passthrough Options |
-| `should-open` | Opening policy; does not filter candidates | Passthrough Options |
-| `trigger-props` | Trigger configuration; cannot override owned opening and disabled state | Passthrough Options |
+| Configuration   | Purpose                                                                  | Related examples            |
+| --------------- | ------------------------------------------------------------------------ | --------------------------- |
+| `options`       | Suggestions, including groups; unique values become strings on selection | Remote, Passthrough Options |
+| `filter-option` | Filter by label; false for remote filtering                              | Remote                      |
+| `placeholder`   | Placeholder or floating hint text                                        | Remote                      |
+| `disabled`      | Disabled; inherited when unset, explicit false overrides                 | Passthrough Options         |
+| `should-open`   | Opening policy; does not filter candidates                               | Passthrough Options         |
+| `trigger-props` | Trigger configuration; cannot override owned opening and disabled state  | Passthrough Options         |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/remote.vue"></demo>
 
@@ -199,75 +193,74 @@ Clearing does not emit search or reopen candidates, including when focus returns
 
 `empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
 
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
+| Prop         | Type               | Default and scope                                                           |
+| ------------ | ------------------ | --------------------------------------------------------------------------- |
 | empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
+| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### AutoComplete Props
 
-| Prop | Description | Type | Default |
-| -------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------- |
-| need-confirm | Applies only to overlay editing. Choosing a suggestion commits and closes by default; true keeps a draft until confirmation. Submission still runs form validation and before-commit; rejection keeps the editor open. AutoComplete typing does not auto-submit; a changed text draft provides a confirmation button, while choosing a suggestion completes selection immediately. | `boolean` | `false` |
-| `model-value` | Controlled text | `string \| null` | `—` |
-| `default-value` | Initial uncontrolled text | `string` | `''` |
-| `options` | Suggestions, including groups; unique values become strings on selection | `(AutoCompleteOption \| SelectOptionGroup)[]` / `(query, { signal }) => Array / Promise` | `undefined` |
-| `field-names` | Map value, label, disabled and other fields | `AutoCompleteFieldNames` | `—` |
-| `should-open` | Opening policy; does not filter candidates | `(value: string) => boolean` | `value.length > 0` |
-| `filter-option` | Filter by label; false for remote filtering | `AutoCompleteFilterOption` | Automatic: enabled for arrays, disabled for loader functions |
-| `case-sensitive` | Case-sensitive built-in matching | `boolean` | `false` |
-| `popup-container` | Popup container; same contract as Trigger | `PopupContainer` | `—` |
-| `trigger-props` | Trigger configuration; cannot override owned opening and disabled state | `TriggerProps` | `—` |
-| `virtual-list-props` | Enable and configure virtual scrolling | `VirtualListProps` | `—` |
-| `size` | Five sizes; inherit Group / Form / global configuration when unset | `xs \| sm \| md \| lg \| xl` | `md` |
-| `variant` | Input variant; inherits Group when unset | `filled \| outline \| standard` | `outline` |
-| `disabled` | Disabled; inherited when unset, explicit false overrides | `boolean` | `undefined` |
-| `readonly` | Readonly; focus/copy allowed, suggestions stay closed | `boolean` | `undefined` |
-| `error` | Error state; inherits FormItem when unset | `boolean` | `undefined` |
-| `clearable` | Allow clearing a nonempty editable value | `boolean` | `false` |
-| `placeholder` | Placeholder or floating hint text | `string` | `—` |
-| `hint` | Enable Input floating hint | `boolean` | `undefined` |
-| `line` | Show border or underline | `boolean` | `true` |
-| `text-color` | Instance text color | `string` | `—` |
-| `focus-color` | Instance focus color | `string` | `—` |
-| `blur-color` | Instance unfocused hint color | `string` | `—` |
-| `enterkeyhint` | Virtual keyboard action hint | `InputHTMLAttributes['enterKeyHint']` | `—` |
-| `aria-label` | Accessible input name | `string` | `—` |
-| `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| { length: number; errorOnly?: boolean }` | `0` |
-| `show-word-limit` | Display word count | `boolean` | `false` |
-| `word-length` | Custom length calculation | `(value: string) => number` | `—` |
-| `word-slice` | Custom slicing | `(value: string, maxLength: number) => string` | `—` |
-| `input-attrs` | Native input attributes; combobox state is owned by the component | `Record<string, unknown>` | `—` |
-| edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
-| read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
-| empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form | `readonly unknown[]` | `-` |
-| empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
-| before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
-| open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
-| default-open | Initial visibility of an uncontrolled editor | `boolean` | `false` |
-| search-delay | Query debounce in milliseconds for an explicit options loader; search notifications are not delayed | number | 250 |
-| search-fields | Built-in search fields, mapped through field-names | `readonly ('label' \| 'value')[]` | `['label']` |
-| loading | Manual waiting feedback; does not implicitly disable text editing | boolean | false |
-| loading-mode | Field waiting feedback style | default \| line | default |
+| Prop                 | Description                                                                                                                                                                                                                                                                                                                                                                        | Type                                                                                                                                                                                     | Default                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| need-confirm         | Applies only to overlay editing. Choosing a suggestion commits and closes by default; true keeps a draft until confirmation. Submission still runs form validation and before-commit; rejection keeps the editor open. AutoComplete typing does not auto-submit; a changed text draft provides a confirmation button, while choosing a suggestion completes selection immediately. | `boolean`                                                                                                                                                                                | `false`                                                      |
+| `model-value`        | Controlled text                                                                                                                                                                                                                                                                                                                                                                    | `string \| null`                                                                                                                                                                         | `—`                                                          |
+| `default-value`      | Initial uncontrolled text                                                                                                                                                                                                                                                                                                                                                          | `string`                                                                                                                                                                                 | `''`                                                         |
+| `options`            | Suggestions, including groups; unique values become strings on selection                                                                                                                                                                                                                                                                                                           | `(AutoCompleteOption \| SelectOptionGroup)[]` / `(query, { signal }) => Array / Promise`                                                                                                 | `undefined`                                                  |
+| `field-names`        | Map value, label, disabled and other fields                                                                                                                                                                                                                                                                                                                                        | `AutoCompleteFieldNames`                                                                                                                                                                 | `—`                                                          |
+| `should-open`        | Opening policy; does not filter candidates                                                                                                                                                                                                                                                                                                                                         | `(value: string) => boolean`                                                                                                                                                             | `value.length > 0`                                           |
+| `filter-option`      | Filter by label; false for remote filtering                                                                                                                                                                                                                                                                                                                                        | `AutoCompleteFilterOption`                                                                                                                                                               | Automatic: enabled for arrays, disabled for loader functions |
+| `case-sensitive`     | Case-sensitive built-in matching                                                                                                                                                                                                                                                                                                                                                   | `boolean`                                                                                                                                                                                | `false`                                                      |
+| `popup-container`    | Popup container; same contract as Trigger                                                                                                                                                                                                                                                                                                                                          | `PopupContainer`                                                                                                                                                                         | `—`                                                          |
+| `trigger-props`      | Trigger configuration; cannot override owned opening and disabled state                                                                                                                                                                                                                                                                                                            | `TriggerProps`                                                                                                                                                                           | `—`                                                          |
+| `virtual-list-props` | Enable and configure virtual scrolling                                                                                                                                                                                                                                                                                                                                             | `VirtualListProps`                                                                                                                                                                       | `—`                                                          |
+| `size`               | Five sizes; inherit Group / Form / global configuration when unset                                                                                                                                                                                                                                                                                                                 | `xs \| sm \| md \| lg \| xl`                                                                                                                                                             | `md`                                                         |
+| `variant`            | Input variant; inherits Group when unset                                                                                                                                                                                                                                                                                                                                           | `filled \| outline \| standard`                                                                                                                                                          | `outline`                                                    |
+| `disabled`           | Disabled; inherited when unset, explicit false overrides                                                                                                                                                                                                                                                                                                                           | `boolean`                                                                                                                                                                                | `undefined`                                                  |
+| `readonly`           | Readonly; focus/copy allowed, suggestions stay closed                                                                                                                                                                                                                                                                                                                              | `boolean`                                                                                                                                                                                | `undefined`                                                  |
+| `error`              | Error state; inherits FormItem when unset                                                                                                                                                                                                                                                                                                                                          | `boolean`                                                                                                                                                                                | `undefined`                                                  |
+| `clearable`          | Allow clearing a nonempty editable value                                                                                                                                                                                                                                                                                                                                           | `boolean`                                                                                                                                                                                | `false`                                                      |
+| `placeholder`        | Placeholder or floating hint text                                                                                                                                                                                                                                                                                                                                                  | `string`                                                                                                                                                                                 | `—`                                                          |
+| `hint`               | Enable Input floating hint                                                                                                                                                                                                                                                                                                                                                         | `boolean`                                                                                                                                                                                | `undefined`                                                  |
+| `line`               | Show border or underline                                                                                                                                                                                                                                                                                                                                                           | `boolean`                                                                                                                                                                                | `true`                                                       |
+| `text-color`         | Instance text color                                                                                                                                                                                                                                                                                                                                                                | `string`                                                                                                                                                                                 | `—`                                                          |
+| `focus-color`        | Instance focus color                                                                                                                                                                                                                                                                                                                                                               | `string`                                                                                                                                                                                 | `—`                                                          |
+| `blur-color`         | Instance unfocused hint color                                                                                                                                                                                                                                                                                                                                                      | `string`                                                                                                                                                                                 | `—`                                                          |
+| `enterkeyhint`       | Virtual keyboard action hint                                                                                                                                                                                                                                                                                                                                                       | `InputHTMLAttributes['enterKeyHint']`                                                                                                                                                    | `—`                                                          |
+| `aria-label`         | Accessible input name                                                                                                                                                                                                                                                                                                                                                              | `string`                                                                                                                                                                                 | `—`                                                          |
+| `max-length`         | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit                                                                                                                                                                                                                                                           | `number \| { length: number; errorOnly?: boolean }`                                                                                                                                      | `0`                                                          |
+| `show-word-limit`    | Display word count                                                                                                                                                                                                                                                                                                                                                                 | `boolean`                                                                                                                                                                                | `false`                                                      |
+| `word-length`        | Custom length calculation                                                                                                                                                                                                                                                                                                                                                          | `(value: string) => number`                                                                                                                                                              | `—`                                                          |
+| `word-slice`         | Custom slicing                                                                                                                                                                                                                                                                                                                                                                     | `(value: string, maxLength: number) => string`                                                                                                                                           | `—`                                                          |
+| edit-mode            | Editing mode, inherited from FormItem and Form                                                                                                                                                                                                                                                                                                                                     | `'direct' \| 'click' \| 'dblclick'`                                                                                                                                                      | `'direct'`                                                   |
+| read-pretty          | Independent read presentation; explicit false overrides the parent                                                                                                                                                                                                                                                                                                                 | `boolean`                                                                                                                                                                                | `false`                                                      |
+| empty-value          | Clear output; explicit null is submitted unchanged                                                                                                                                                                                                                                                                                                                                 | `string \| null \| (() => string \| null)`                                                                                                                                               | `''`                                                         |
+| empty-values         | Empty-value recognition; field takes precedence over FormItem and Form                                                                                                                                                                                                                                                                                                             | `readonly unknown[]`                                                                                                                                                                     | `-`                                                          |
+| empty-text           | Read empty text; an explicit empty string is valid                                                                                                                                                                                                                                                                                                                                 | `string`                                                                                                                                                                                 | `'-'`                                                        |
+| before-commit        | Guard before saving a deferred edit; return a boolean or Promise, or complete via done                                                                                                                                                                                                                                                                                             | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-`                                                          |
+| open                 | Controlled editor visibility, separate from native input focus                                                                                                                                                                                                                                                                                                                     | `boolean`                                                                                                                                                                                | `-`                                                          |
+| default-open         | Initial visibility of an uncontrolled editor                                                                                                                                                                                                                                                                                                                                       | `boolean`                                                                                                                                                                                | `false`                                                      |
+| search-delay         | Query debounce in milliseconds for an explicit options loader; search notifications are not delayed                                                                                                                                                                                                                                                                                | number                                                                                                                                                                                   | 250                                                          |
+| search-fields        | Built-in search fields, mapped through field-names                                                                                                                                                                                                                                                                                                                                 | `readonly ('label' \| 'value')[]`                                                                                                                                                        | `['label']`                                                  |
+| loading              | Manual waiting feedback; does not implicitly disable text editing                                                                                                                                                                                                                                                                                                                  | boolean                                                                                                                                                                                  | false                                                        |
+| loading-mode         | Field waiting feedback style                                                                                                                                                                                                                                                                                                                                                       | default \| line                                                                                                                                                                          | default                                                      |
 
 ### AutoComplete Events
 
-| Event | Arguments |
-| --- | --- |
-| keydown | event: KeyboardEvent |
-| update:modelValue | value: string \| null |
-| input | value: string, event: Event |
-| search | value: string, event: Event |
-| change | value: string \| null, event: Event |
-| select | value: string, option: AutoCompleteOptionInfo, event: Event |
-| clear | event: Event |
-| focus / blur | event: FocusEvent |
-| dropdown-scroll / dropdown-reach-bottom | event: Event |
-| load-error | error: unknown |
-| update:open / open-change | open: boolean |
+| Event                                   | Arguments                                                   |
+| --------------------------------------- | ----------------------------------------------------------- |
+| keydown                                 | event: KeyboardEvent                                        |
+| update:modelValue                       | value: string \| null                                       |
+| input                                   | value: string, event: Event                                 |
+| search                                  | value: string, event: Event                                 |
+| change                                  | value: string \| null, event: Event                         |
+| select                                  | value: string, option: AutoCompleteOptionInfo, event: Event |
+| clear                                   | event: Event                                                |
+| focus / blur                            | event: FocusEvent                                           |
+| dropdown-scroll / dropdown-reach-bottom | event: Event                                                |
+| load-error                              | error: unknown                                              |
+| update:open / open-change               | open: boolean                                               |
 
 `keydown` notifies before the internal keyboard action; call `preventDefault()` to suppress it.
 When suggestions are embedded in the editor, Escape closes the editor. When suggestions are a separate popup, Escape closes that popup first.
@@ -278,24 +271,24 @@ options is an explicit data loader accepting query and { signal }; it may return
 
 ### AutoComplete Slots
 
-| Slot | Description and arguments |
-| --- | --- |
-| option | data: AutoCompleteOptionInfo |
-| empty | Empty candidate content inside the field editor; no arguments. Cedar shows it with its native input; Maple shows it in the editor candidate area. |
-| footer | Menu footer |
-| prefix / suffix | Input prefix / suffix |
-| clear-icon | clear(event?: Event): void |
-| read | value: string \| null, text: string; preserves the raw empty model |
+| Slot            | Description and arguments                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| option          | data: AutoCompleteOptionInfo                                                                                                                      |
+| empty           | Empty candidate content inside the field editor; no arguments. Cedar shows it with its native input; Maple shows it in the editor candidate area. |
+| footer          | Menu footer                                                                                                                                       |
+| prefix / suffix | Input prefix / suffix                                                                                                                             |
+| clear-icon      | clear(event?: Event): void                                                                                                                        |
+| read            | value: string \| null, text: string; preserves the raw empty model                                                                                |
 
 default does not replace the input. option customizes candidates, read customizes reading content, and empty customizes the field editor with no candidates. Ordinary direct input closes the menu when no candidates match.
 
 ### AutoComplete Methods
 
-| Method | Arguments | Returns |
-| --- | --- | --- |
-| focus | - | void |
-| blur | - | void |
-| refresh | - | `Promise<void>` |
+| Method  | Arguments | Returns         |
+| ------- | --------- | --------------- |
+| focus   | -         | void            |
+| blur    | -         | void            |
+| refresh | -         | `Promise<void>` |
 
 Arrow keys reopen the popup after Escape closes it: ArrowDown activates the first enabled candidate and ArrowUp the last, without committing the model; Enter selects. Composition, canceled keyboard events, readonly/disabled and should-open conditions are respected; Tab retains native focus navigation. Vue useId provides stable SSR identifiers. While candidates are open, aria-controls links the input to the list; the reference is removed on close. When virtualization unmounts the active item, its reference is temporarily removed and restored after remounting.
 
@@ -303,14 +296,14 @@ Arrow keys reopen the popup after Escape closes it: ArrowDown activates the firs
 
 ```ts
 import type {
-  AutoCompleteProps,
+  AutoCompleteFieldNames,
+  AutoCompleteFilterOption,
   AutoCompleteInstance,
   AutoCompleteOption,
   AutoCompleteOptionData,
   AutoCompleteOptionInfo,
-  AutoCompleteFieldNames,
-  AutoCompleteFilterOption,
-} from "@cedar-design/ui-vue";
+  AutoCompleteProps,
+} from '@cedar-design/ui-vue'
 ```
 
 ### Type imports
@@ -349,26 +342,26 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-auto-complete-option-bg-default` | `var(--c-select-popup-option-bg)` | `background-color` |
-| `--c-auto-complete-option-bg-disabled` | `var(--c-select-popup-option-bg-disabled)` | `background-color` |
-| `--c-auto-complete-option-bg-hover` | `var(--c-select-popup-option-bg-hover)` | `background-color` |
-| `--c-auto-complete-option-bg-selected` | `var(--c-select-popup-option-bg-selected)` | `background-color` |
-| `--c-auto-complete-option-font-weight-selected` | `var(--c-select-popup-option-font-weight-selected)` | `font-weight` |
-| `--c-auto-complete-option-height` | `var(--c-select-popup-option-height)` | `line-height` |
-| `--c-auto-complete-option-padding-horizontal` | `var(--c-select-popup-option-padding-horizontal)` | `padding-inline` |
-| `--c-auto-complete-option-text-color-default` | `var(--c-select-popup-option-text-color)` | `color` |
-| `--c-auto-complete-option-text-color-disabled` | `var(--c-select-popup-option-text-color-disabled)` | `color` |
-| `--c-auto-complete-option-text-color-hover` | `var(--c-select-popup-option-text-color-hover)` | `color` |
-| `--c-auto-complete-option-text-color-selected` | `var(--c-select-popup-option-text-color-selected)` | `color` |
-| `--c-auto-complete-popup-bg` | `var(--c-select-popup-bg)` | `background-color` |
-| `--c-auto-complete-popup-border-color` | `var(--c-select-popup-border-color)` | `border` |
-| `--c-auto-complete-popup-border-radius` | `var(--c-select-popup-border-radius)` | `border-radius` |
-| `--c-auto-complete-popup-box-shadow` | `var(--c-select-popup-box-shadow)` | `box-shadow` |
-| `--c-auto-complete-popup-font-size` | `var(--c-select-popup-font-size)` | `font-size` |
-| `--c-auto-complete-popup-max-height` | `var(--c-select-popup-max-height)` | `max-height` |
-| `--c-auto-complete-popup-padding-vertical` | `var(--c-select-popup-padding-vertical)` | `padding-block` |
+| Variable                                        | Default / condition                                 | Affected styles    |
+| ----------------------------------------------- | --------------------------------------------------- | ------------------ |
+| `--c-auto-complete-option-bg-default`           | `var(--c-select-popup-option-bg)`                   | `background-color` |
+| `--c-auto-complete-option-bg-disabled`          | `var(--c-select-popup-option-bg-disabled)`          | `background-color` |
+| `--c-auto-complete-option-bg-hover`             | `var(--c-select-popup-option-bg-hover)`             | `background-color` |
+| `--c-auto-complete-option-bg-selected`          | `var(--c-select-popup-option-bg-selected)`          | `background-color` |
+| `--c-auto-complete-option-font-weight-selected` | `var(--c-select-popup-option-font-weight-selected)` | `font-weight`      |
+| `--c-auto-complete-option-height`               | `var(--c-select-popup-option-height)`               | `line-height`      |
+| `--c-auto-complete-option-padding-horizontal`   | `var(--c-select-popup-option-padding-horizontal)`   | `padding-inline`   |
+| `--c-auto-complete-option-text-color-default`   | `var(--c-select-popup-option-text-color)`           | `color`            |
+| `--c-auto-complete-option-text-color-disabled`  | `var(--c-select-popup-option-text-color-disabled)`  | `color`            |
+| `--c-auto-complete-option-text-color-hover`     | `var(--c-select-popup-option-text-color-hover)`     | `color`            |
+| `--c-auto-complete-option-text-color-selected`  | `var(--c-select-popup-option-text-color-selected)`  | `color`            |
+| `--c-auto-complete-popup-bg`                    | `var(--c-select-popup-bg)`                          | `background-color` |
+| `--c-auto-complete-popup-border-color`          | `var(--c-select-popup-border-color)`                | `border`           |
+| `--c-auto-complete-popup-border-radius`         | `var(--c-select-popup-border-radius)`               | `border-radius`    |
+| `--c-auto-complete-popup-box-shadow`            | `var(--c-select-popup-box-shadow)`                  | `box-shadow`       |
+| `--c-auto-complete-popup-font-size`             | `var(--c-select-popup-font-size)`                   | `font-size`        |
+| `--c-auto-complete-popup-max-height`            | `var(--c-select-popup-max-height)`                  | `max-height`       |
+| `--c-auto-complete-popup-padding-vertical`      | `var(--c-select-popup-padding-vertical)`            | `padding-block`    |
 
 </div>
 

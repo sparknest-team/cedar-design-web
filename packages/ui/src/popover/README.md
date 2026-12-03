@@ -47,9 +47,11 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | unmount-on-close | 关闭后卸载内容；默认保留交互草稿 | `boolean` | `false` |
 | close-on-click-reference | 再次点击触发元素时关闭 | `boolean` | `true` |
 
-事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`title` 和 `content`。属性内容与插槽同时存在时插槽优先。
+事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`reference`、`title` 和 `content`。属性内容与插槽同时存在时插槽优先。
 
-实际面板包含统一的 content/title/body 三层。触发元素通过 `aria-controls`、`aria-expanded` 与面板关联；外部 reference 和 SVG 同样支持。面板为普通 group，默认不声明 aria-haspopup；如果通过 reference-attrs 显式设置弹出类型，调用方需要确保与实际内容语义一致。
+触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
+
+实际面板包含统一的 content/title/body 三层。触发元素通过 `aria-controls`、`aria-expanded` 与面板关联；外部 reference 和 SVG 同样支持。面板为普通 group，默认不声明 aria-haspopup；如果在触发元素上显式设置弹出类型，调用方需要确保与实际内容语义一致。
 
 ## 使用说明
 

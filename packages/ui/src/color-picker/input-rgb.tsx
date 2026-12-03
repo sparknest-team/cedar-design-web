@@ -1,13 +1,13 @@
-import { defineComponent, PropType, toRefs } from "vue";
-import { getPrefixCls, createNamespace } from "../_utils/global-config";
-import { Color, HSV, RGB } from "./types";
-import { rgbToHsv } from "../_utils/color";
-import { InputGroup } from "../input";
-import InputNumber from "../input-number";
-import InputAlpha from "./input-alpha";
+import { defineComponent, PropType, toRefs } from 'vue'
+import { rgbToHsv } from '../_utils/color'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { InputGroup } from '../input'
+import InputNumber from '../input-number'
 import { useI18n } from '../locale'
+import InputAlpha from './input-alpha'
+import { Color, HSV, RGB } from './types'
 
-const { name } = createNamespace("input-rgb");
+const { name } = createNamespace('input-rgb')
 
 export default defineComponent({
   name,
@@ -26,21 +26,21 @@ export default defineComponent({
     onAlphaChange: Function as PropType<(value: number) => void>,
   },
   setup(props) {
-    const prefixCls = getPrefixCls("color-picker");
+    const prefixCls = getPrefixCls('color-picker')
     const { t } = useI18n()
-    const { color } = toRefs(props);
+    const { color } = toRefs(props)
 
     const handleChange = (value: Partial<RGB>) => {
-      const newRGB = { ...color.value.rgb, ...value };
-      const hsv = rgbToHsv(newRGB.r, newRGB.g, newRGB.b);
-      props.onHsvChange?.(hsv);
-    };
+      const newRGB = { ...color.value.rgb, ...value }
+      const hsv = rgbToHsv(newRGB.r, newRGB.g, newRGB.b)
+      props.onHsvChange?.(hsv)
+    }
 
     return () => (
       <InputGroup class={`${prefixCls}-input-group`}>
-        {(["r", "g", "b"] as Array<keyof RGB>).map((channel) => (
+        {(['r', 'g', 'b'] as Array<keyof RGB>).map((channel) => (
           <InputNumber
-            inputAttrs={{ 'aria-label': t(`colorPicker.${{ r: 'red', g: 'green', b: 'blue' }[channel]}`) }}
+            aria-label={t(`colorPicker.${{ r: 'red', g: 'green', b: 'blue' }[channel]}`)}
             key={channel}
             size="xs"
             min={0}
@@ -52,13 +52,9 @@ export default defineComponent({
           />
         ))}
         {!props.disabledAlpha && (
-          <InputAlpha
-            disabled={props.disabled}
-            value={props.alpha}
-            onChange={props.onAlphaChange}
-          />
+          <InputAlpha disabled={props.disabled} value={props.alpha} onChange={props.onAlphaChange} />
         )}
       </InputGroup>
-    );
+    )
   },
-});
+})

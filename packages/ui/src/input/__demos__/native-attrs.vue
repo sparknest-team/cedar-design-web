@@ -2,13 +2,11 @@
   <c-space direction="column">
     <label for="cedar-email">邮箱地址</label>
     <c-input
-      :input-attrs="{
-        id: 'cedar-email',
-        name: 'email',
-        'aria-describedby': 'cedar-email-help',
-        autocomplete: 'email',
-        inputmode: 'email',
-      }"
+      id="cedar-email"
+      name="email"
+      aria-describedby="cedar-email-help"
+      autocomplete="email"
+      inputmode="email"
       placeholder="name@example.com"
       type="email"
     />

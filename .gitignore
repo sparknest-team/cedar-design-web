@@ -53,3 +53,5 @@ packages/ui/docs/.vuepress/public/llms-full.txt
 .vitest/
 .vitest-cache/
 packages/ui/coverage/
+
+/packages/icons/icon-*.js

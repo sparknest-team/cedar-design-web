@@ -25,17 +25,16 @@ Enter a keyword and press Enter. The first example has one input and one submitt
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ----------------- | -------------------- | ------------------------------------------ |
-| `placeholder` | Placeholder | Search button, With Fields, Controlled history |
-| `search-button` | Whether to show the shared search button | Search button, With Fields |
-| `recent-searches` | Controlled search history | With Fields, Controlled history |
-| `button-text` | Shared search button text | Search button |
-| `fields` | Search field options | With Fields |
-| `select-style` | Field selector style | With Fields |
+| Configuration     | Purpose                                  | Related examples                               |
+| ----------------- | ---------------------------------------- | ---------------------------------------------- |
+| `placeholder`     | Placeholder                              | Search button, With Fields, Controlled history |
+| `search-button`   | Whether to show the shared search button | Search button, With Fields                     |
+| `recent-searches` | Controlled search history                | With Fields, Controlled history                |
+| `button-text`     | Shared search button text                | Search button                                  |
+| `fields`          | Search field options                     | With Fields                                    |
+| `select-style`    | Field selector style                     | With Fields                                    |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/en-US/search-button.vue"></demo>
 
@@ -55,14 +54,14 @@ Enter a keyword and press Enter. The first example has one input and one submitt
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ----------------- | ------------------------------------------------- | -------------- |
-| `edit-mode` | Keyword editing mode, inherited from FormItem/Form when omitted | History presentation and slots |
-| `recent-searches` | Controlled search history | History presentation and slots |
-| `label` | Label contents; the outer label associates with the keyword input | History presentation and slots |
-| `placeholder` | Placeholder | History presentation and slots |
-| `clearable` | Whether the value can be cleared | History presentation and slots |
-| `show-action` | Whether to show the mobile action | History presentation and slots |
+| Configuration     | Purpose                                                           | Related examples               |
+| ----------------- | ----------------------------------------------------------------- | ------------------------------ |
+| `edit-mode`       | Keyword editing mode, inherited from FormItem/Form when omitted   | History presentation and slots |
+| `recent-searches` | Controlled search history                                         | History presentation and slots |
+| `label`           | Label contents; the outer label associates with the keyword input | History presentation and slots |
+| `placeholder`     | Placeholder                                                       | History presentation and slots |
+| `clearable`       | Whether the value can be cleared                                  | History presentation and slots |
+| `show-action`     | Whether to show the mobile action                                 | History presentation and slots |
 
 <!-- demo-config-notes:end -->
 
@@ -76,17 +75,16 @@ Enter a keyword and press Enter. The first example has one input and one submitt
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --------------- | -------------------------------- | -------------------- |
-| `placeholder` | Placeholder | State Lab, Loading |
-| `loading` | Loading state; submission is blocked while loading | State Lab, Loading |
-| `readonly` | Whether readonly | State Lab, Loading |
-| `search-button` | Whether to show the shared search button | Loading, Controlled Fields |
-| `disabled` | Whether disabled | State Lab |
-| `default-value` | Uncontrolled default keyword | Loading |
+| Configuration   | Purpose                                            | Related examples           |
+| --------------- | -------------------------------------------------- | -------------------------- |
+| `placeholder`   | Placeholder                                        | State Lab, Loading         |
+| `loading`       | Loading state; submission is blocked while loading | State Lab, Loading         |
+| `readonly`      | Whether readonly                                   | State Lab, Loading         |
+| `search-button` | Whether to show the shared search button           | Loading, Controlled Fields |
+| `disabled`      | Whether disabled                                   | State Lab                  |
+| `default-value` | Uncontrolled default keyword                       | Loading                    |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/state-lab.vue"></demo>
 
@@ -108,7 +106,7 @@ Enter a keyword and press Enter. The first example has one input and one submitt
 
 The active keyword input exclusively owns its configured id. References and cached closed editors use distinct internal ids and leave the accessibility/Tab order. Visible labels associate with their input; ariaLabel takes precedence over label text. Field selectors describe field choice, while keyword inputs have their own accessible name.
 
-Use inputAttrs.name to include the keyword in native form submission.
+Use `name` to include the keyword in native form submission.
 
 Direct mode updates the keyword immediately and supports inline history. Click and double-click editors update the keyword on confirmation. cancel ends the history interface; business code cancels its own requests. A nonempty recent-searches list is required to open history. Switching to reading releases history state. Business state controls loading: editing stays available and repeat searches are blocked. Ordinary search/change listener Promises do not control waiting.
 
@@ -120,113 +118,112 @@ Direct mode updates the keyword immediately and supports inline history. Click a
 
 `empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
 
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
+| Prop         | Type               | Default and scope                                                           |
+| ------------ | ------------------ | --------------------------------------------------------------------------- |
 | empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
+| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Search Props
 
-| Prop | Description | Type | Default |
-| -------------------------- | ------------------------------------------------- | ------------------------- | -------------------------- |
-| `v-model` | Search keyword | `string \| null` | `-` |
-| `default-value` | Uncontrolled default keyword | _string_ | `''` |
-| `v-model:model-field` | Current search field | _string_ | `-` |
-| `default-field` | Uncontrolled default field | _string_ | `-` |
-| `v-model:model` | Object updated by field in field-search mode | _Record<string, unknown>_ | `-` |
-| `fields` | Search field options | _SearchField[]_ | `[]` |
-| `select-style` | Field selector style | _StyleValue_ | `-` |
-| `recent-searches` | Controlled search history | _string[]_ | `[]` |
-| `max-search-history-count` | Maximum items in the next history list | _number_ | `5` |
-| `edit-mode` | Keyword editing mode, inherited from FormItem/Form when omitted | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
-| `search-button` | Whether to show the shared search button | _boolean_ | `false` |
-| `button-text` | Shared search button text | _string_ | `-` |
-| `button-props` | Shared search button props | _ButtonProps_ | `-` |
-| `loading` | Manual waiting feedback; keeps editing available and blocks repeat search | _boolean_ | `false` |
-| `clearable` | Whether the value can be cleared | _boolean_ | `false` |
-| `variant` | Input variant: `filled`, `outline`, or `standard` | _string_ | `outline` |
-| `size` | Input size inherited from Form / ConfigProvider | `xs / sm / md / lg / xl` | `md` |
-| `placeholder` | Placeholder | _string_ | `-` |
-| `disabled` | Inherits FormItem/Form when omitted; explicit false overrides | _boolean_ | `undefined` |
-| `readonly` | Inherits FormItem/Form when omitted; explicit false overrides | _boolean_ | `undefined` |
-| `label` | Keyword label; supplies a name fallback in field-selector mode | _string_ | `-` |
-| `shape` | Inner field shape: `round` or `square` | _string_ | `square` |
-| `background` | Outer background color | _string_ | `-` |
-| `input-background` | Inner field background color | _string_ | `-` |
-| `show-action` | Whether to show the mobile action | _boolean_ | `false` |
-| `action-text` | Action button text | `string` | Follows global locale and action-type |
-| `action-type` | Action type: `cancel` or `search` | _string_ | `cancel` |
-| `search-icon` | Search icon name | _string_ | `search` |
-| `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `InputMaxLength` | `0` |
-| `enterkeyhint` | Virtual keyboard Enter hint | _string_ | `search` |
-| `read-pretty` | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| `loading-mode` | Editing indicator or bottom loading line; reading mode uses shared waiting feedback | `default / line` | `default` |
-| `model-modifiers` | Model modifiers; follows Input trim behavior | `{ trim?: boolean }` | `{}` |
-| `type` | Keyword input type; follows Input type constraints | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
-| `aria-label` | Accessible keyword name; takes precedence over label | `string` | `undefined` |
-| `autofocus` | Initially focus the input | `boolean` | `false` |
-| `text-color` | Keyword text color | `string` | `undefined` |
-| `focus-color` | Focused hint and supported border color | `string` | `undefined` |
-| `blur-color` | Unfocused hint color | `string` | `undefined` |
-| `input-attrs` | Native input attributes; component manages editor identity and a single form value | `Record<string, unknown>` | `undefined` |
-| `error` | Error state; inherits FormItem | `boolean` | `undefined` |
-| `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
+| Prop                       | Description                                                                                                              | Type                                                                  | Default                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------- |
+| `v-model`                  | Search keyword                                                                                                           | `string \| null`                                                      | `-`                                   |
+| `default-value`            | Uncontrolled default keyword                                                                                             | _string_                                                              | `''`                                  |
+| `v-model:model-field`      | Current search field                                                                                                     | _string_                                                              | `-`                                   |
+| `default-field`            | Uncontrolled default field                                                                                               | _string_                                                              | `-`                                   |
+| `v-model:model`            | Object updated by field in field-search mode                                                                             | _Record<string, unknown>_                                             | `-`                                   |
+| `fields`                   | Search field options                                                                                                     | _SearchField[]_                                                       | `[]`                                  |
+| `select-style`             | Field selector style                                                                                                     | _StyleValue_                                                          | `-`                                   |
+| `recent-searches`          | Controlled search history                                                                                                | _string[]_                                                            | `[]`                                  |
+| `max-search-history-count` | Maximum items in the next history list                                                                                   | _number_                                                              | `5`                                   |
+| `edit-mode`                | Keyword editing mode, inherited from FormItem/Form when omitted                                                          | `'direct' \| 'click' \| 'dblclick'`                                   | `'direct'`                            |
+| `search-button`            | Whether to show the shared search button                                                                                 | _boolean_                                                             | `false`                               |
+| `button-text`              | Shared search button text                                                                                                | _string_                                                              | `-`                                   |
+| `button-props`             | Shared search button props                                                                                               | _ButtonProps_                                                         | `-`                                   |
+| `loading`                  | Manual waiting feedback; keeps editing available and blocks repeat search                                                | _boolean_                                                             | `false`                               |
+| `clearable`                | Whether the value can be cleared                                                                                         | _boolean_                                                             | `false`                               |
+| `variant`                  | Input variant: `filled`, `outline`, or `standard`                                                                        | _string_                                                              | `outline`                             |
+| `size`                     | Input size inherited from Form / ConfigProvider                                                                          | `xs / sm / md / lg / xl`                                              | `md`                                  |
+| `placeholder`              | Placeholder                                                                                                              | _string_                                                              | `-`                                   |
+| `disabled`                 | Inherits FormItem/Form when omitted; explicit false overrides                                                            | _boolean_                                                             | `undefined`                           |
+| `readonly`                 | Inherits FormItem/Form when omitted; explicit false overrides                                                            | _boolean_                                                             | `undefined`                           |
+| `label`                    | Keyword label; supplies a name fallback in field-selector mode                                                           | _string_                                                              | `-`                                   |
+| `shape`                    | Inner field shape: `round` or `square`                                                                                   | _string_                                                              | `square`                              |
+| `background`               | Outer background color                                                                                                   | _string_                                                              | `-`                                   |
+| `input-background`         | Inner field background color                                                                                             | _string_                                                              | `-`                                   |
+| `show-action`              | Whether to show the mobile action                                                                                        | _boolean_                                                             | `false`                               |
+| `action-text`              | Action button text                                                                                                       | `string`                                                              | Follows global locale and action-type |
+| `action-type`              | Action type: `cancel` or `search`                                                                                        | _string_                                                              | `cancel`                              |
+| `search-icon`              | Search icon name                                                                                                         | _string_                                                              | `search`                              |
+| `max-length`               | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `InputMaxLength`                                                      | `0`                                   |
+| `enterkeyhint`             | Virtual keyboard Enter hint                                                                                              | _string_                                                              | `search`                              |
+| `read-pretty`              | Reading presentation; inherits FormItem/Form                                                                             | `boolean`                                                             | `undefined`                           |
+| `loading-mode`             | Editing indicator or bottom loading line; reading mode uses shared waiting feedback                                      | `default / line`                                                      | `default`                             |
+| `model-modifiers`          | Model modifiers; follows Input trim behavior                                                                             | `{ trim?: boolean }`                                                  | `{}`                                  |
+| `type`                     | Keyword input type; follows Input type constraints                                                                       | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text`                                |
+| `aria-label`               | Accessible keyword name; takes precedence over label                                                                     | `string`                                                              | `undefined`                           |
+| `autofocus`                | Initially focus the input                                                                                                | `boolean`                                                             | `false`                               |
+| `text-color`               | Keyword text color                                                                                                       | `string`                                                              | `undefined`                           |
+| `focus-color`              | Focused hint and supported border color                                                                                  | `string`                                                              | `undefined`                           |
+| `blur-color`               | Unfocused hint color                                                                                                     | `string`                                                              | `undefined`                           |
+| `error`                    | Error state; inherits FormItem                                                                                           | `boolean`                                                             | `undefined`                           |
+| `empty-value`              | Clear output; omission uses an empty string, null or a factory is supported                                              | `string \| null \| (() => string \| null)`                            | `undefined`                           |
 
 ### Search Events
 
-| Event | Description | Callback arguments |
-| ------------------- | ---------------------------------------- | ------------------------------------ |
-| `update:modelValue` | Emitted when the keyword updates | `value: string \| null` |
-| `update:modelField` | Emitted when the field updates | `field: string` |
-| `update:model` | Emitted when the field model updates | `model: Record<string, unknown>` |
-| `input` | Emitted during live editing | `value: string, event: Event` |
-| `change` | Emitted on blur, Enter commit, or field change | `value: string \| null, event: Event` |
-| `clear` | Emitted when clearing | `event: Event` |
-| `search` | Emitted by the icon, button, Enter, or history selection | `result: SearchResult, event: Event` |
-| `focus` | Emitted on focus | `event: FocusEvent` |
-| `blur` | Emitted on blur | `event: FocusEvent` |
-| `cancel` | Emitted by the mobile cancel action | `event: Event` |
+| Event               | Description                                              | Callback arguments                    |
+| ------------------- | -------------------------------------------------------- | ------------------------------------- |
+| `update:modelValue` | Emitted when the keyword updates                         | `value: string \| null`               |
+| `update:modelField` | Emitted when the field updates                           | `field: string`                       |
+| `update:model`      | Emitted when the field model updates                     | `model: Record<string, unknown>`      |
+| `input`             | Emitted during live editing                              | `value: string, event: Event`         |
+| `change`            | Emitted on blur, Enter commit, or field change           | `value: string \| null, event: Event` |
+| `clear`             | Emitted when clearing                                    | `event: Event`                        |
+| `search`            | Emitted by the icon, button, Enter, or history selection | `result: SearchResult, event: Event`  |
+| `focus`             | Emitted on focus                                         | `event: FocusEvent`                   |
+| `blur`              | Emitted on blur                                          | `event: FocusEvent`                   |
+| `cancel`            | Emitted by the mobile cancel action                      | `event: Event`                        |
 
 ### Search Slots
 
-| Name | Description | Arguments |
-| ---------------- | ------------------------------------ | ----------- |
-| `prefix` | Input prefix; replaces the default search icon | `-` |
-| `suffix` | Input suffix | `-` |
-| `clear-icon` | Clear icon | `{ clear: (event?: Event) => void }` |
-| `button-default` | Shared search button content | `-` |
-| `button-icon` | Shared search button icon | `-` |
-| `label` | Label contents; the outer label associates with the keyword input | `-` |
-| `action` | Action content | `-` |
-| `read` | Custom reading content | `{ value: string \| null, text: string }` |
+| Name             | Description                                                       | Arguments                                 |
+| ---------------- | ----------------------------------------------------------------- | ----------------------------------------- |
+| `prefix`         | Input prefix; replaces the default search icon                    | `-`                                       |
+| `suffix`         | Input suffix                                                      | `-`                                       |
+| `clear-icon`     | Clear icon                                                        | `{ clear: (event?: Event) => void }`      |
+| `button-default` | Shared search button content                                      | `-`                                       |
+| `button-icon`    | Shared search button icon                                         | `-`                                       |
+| `label`          | Label contents; the outer label associates with the keyword input | `-`                                       |
+| `action`         | Action content                                                    | `-`                                       |
+| `read`           | Custom reading content                                            | `{ value: string \| null, text: string }` |
 
 ### Search Methods
 
-| Method | Description | Arguments | Returns |
-| ------- | ---- | ---- | ------ |
-| `focus` | Focus | `-` | `-` |
-| `blur` | Blur | `-` | `-` |
+| Method  | Description | Arguments | Returns |
+| ------- | ----------- | --------- | ------- |
+| `focus` | Focus       | `-`       | `-`     |
+| `blur`  | Blur        | `-`       | `-`     |
 
 ## Types
 
 ### SearchField
 
-| Prop | Description | Type |
-| ------------- | ------------------------------------------ | -------- |
-| `label` | Label contents; the outer label associates with the keyword input | _string_ |
-| `value` | Field value | _string_ |
-| `placeholder` | Field `placeholder`; overrides Search `placeholder` | _string_ |
+| Prop          | Description                                                       | Type     |
+| ------------- | ----------------------------------------------------------------- | -------- |
+| `label`       | Label contents; the outer label associates with the keyword input | _string_ |
+| `value`       | Field value                                                       | _string_ |
+| `placeholder` | Field `placeholder`; overrides Search `placeholder`               | _string_ |
 
 ### SearchResult
 
-| Prop | Description | Type |
-| ---------------- | -------------- | -------------------------------------- |
-| `modelField` | Search field | _string \| undefined_ |
-| `modelValue` | Raw search keyword | `string \| null` |
-| `model` | Field model object | _Record<string, unknown> \| undefined_ |
-| `recentSearches` | Next search history | _string[]_ |
+| Prop             | Description         | Type                                   |
+| ---------------- | ------------------- | -------------------------------------- |
+| `modelField`     | Search field        | _string \| undefined_                  |
+| `modelValue`     | Raw search keyword  | `string \| null`                       |
+| `model`          | Field model object  | _Record<string, unknown> \| undefined_ |
+| `recentSearches` | Next search history | _string[]_                             |
 
 Input event contract: editing emits `input` before `update:modelValue`; committing on blur emits `change` only for a changed value. Clearing emits `clear → input → update:modelValue → change` once, updates the search field model once, and does not submit a search.
 
@@ -252,7 +249,7 @@ Standalone searches default to direct editing. Cedar also supports click and dou
 
 ### Forwarded Input props
 
-Native name, form, ARIA and data attributes in inputAttrs follow editor ownership. autocomplete retains Input off behavior. The component manages id, name, tabindex, aria-hidden and busy state so active and cached inputs do not compete for native identity.
+Native name, form, ARIA and data attributes on Search follow editor ownership. autocomplete retains Input off behavior. The component manages id, name, tabindex, aria-hidden and busy state so active and cached inputs do not compete for native identity.
 
 ## CSS Variables
 
@@ -262,33 +259,33 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-search-action-color-text` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-search-action-font-size` | `16px` | `font-size` |
-| `--c-search-action-spacing-inline-start` | `16px` | `margin-inline-start` |
-| `--c-search-color-bg` | `var(--c-sys-color-surface-default)` | `background` |
-| `--c-search-color-icon` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-search-field-color-bg` | `var(--c-sys-color-surface-muted)` | `background` |
-| `--c-search-field-radius` | `4px` | `border-radius` |
-| `--c-search-field-size-min-height` | `32px` | `border-radius`, `min-height` |
-| `--c-search-field-spacing-padding` | `0` | `padding` |
-| `--c-search-history-item-color-border` | `var(--c-sys-color-border-default)` | `border-bottom` |
-| `--c-search-history-item-color-text` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-search-history-item-size-min-height` | `44px` | `min-height` |
-| `--c-search-history-spacing-padding` | `8px 16px 24px` | `padding` |
-| `--c-search-icon-spacing` | `8px` | `margin-inline-end` |
-| `--c-search-label-color-text` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-search-label-font-size` | `16px` | `font-size` |
-| `--c-search-label-spacing-inline-end` | `10px` | `margin-inline-end` |
-| `--c-search-opacity-disabled` | `0.6` | `opacity` |
-| `--c-search-select-icon-size` | `18px` | `font-size` |
-| `--c-search-select-icon-spacing` | `2px` | `margin-inline-start` |
-| `--c-search-select-size-max-width` | `120px` | `max-width` |
-| `--c-search-select-size-min-width` | `96px` | `min-width` |
-| `--c-search-size-icon` | `16px` | `font-size` |
-| `--c-search-size-min-height` | `32px` | `min-height` |
-| `--c-search-spacing-padding` | `0` | `padding` |
+| Variable                                  | Default / condition                    | Affected styles               |
+| ----------------------------------------- | -------------------------------------- | ----------------------------- |
+| `--c-search-action-color-text`            | `var(--c-sys-color-content-primary)`   | `color`                       |
+| `--c-search-action-font-size`             | `16px`                                 | `font-size`                   |
+| `--c-search-action-spacing-inline-start`  | `16px`                                 | `margin-inline-start`         |
+| `--c-search-color-bg`                     | `var(--c-sys-color-surface-default)`   | `background`                  |
+| `--c-search-color-icon`                   | `var(--c-sys-color-content-secondary)` | `color`                       |
+| `--c-search-field-color-bg`               | `var(--c-sys-color-surface-muted)`     | `background`                  |
+| `--c-search-field-radius`                 | `4px`                                  | `border-radius`               |
+| `--c-search-field-size-min-height`        | `32px`                                 | `border-radius`, `min-height` |
+| `--c-search-field-spacing-padding`        | `0`                                    | `padding`                     |
+| `--c-search-history-item-color-border`    | `var(--c-sys-color-border-default)`    | `border-bottom`               |
+| `--c-search-history-item-color-text`      | `var(--c-sys-color-content-primary)`   | `color`                       |
+| `--c-search-history-item-size-min-height` | `44px`                                 | `min-height`                  |
+| `--c-search-history-spacing-padding`      | `8px 16px 24px`                        | `padding`                     |
+| `--c-search-icon-spacing`                 | `8px`                                  | `margin-inline-end`           |
+| `--c-search-label-color-text`             | `var(--c-sys-color-content-primary)`   | `color`                       |
+| `--c-search-label-font-size`              | `16px`                                 | `font-size`                   |
+| `--c-search-label-spacing-inline-end`     | `10px`                                 | `margin-inline-end`           |
+| `--c-search-opacity-disabled`             | `0.6`                                  | `opacity`                     |
+| `--c-search-select-icon-size`             | `18px`                                 | `font-size`                   |
+| `--c-search-select-icon-spacing`          | `2px`                                  | `margin-inline-start`         |
+| `--c-search-select-size-max-width`        | `120px`                                | `max-width`                   |
+| `--c-search-select-size-min-width`        | `96px`                                 | `min-width`                   |
+| `--c-search-size-icon`                    | `16px`                                 | `font-size`                   |
+| `--c-search-size-min-height`              | `32px`                                 | `min-height`                  |
+| `--c-search-spacing-padding`              | `0`                                    | `padding`                     |
 
 </div>
 

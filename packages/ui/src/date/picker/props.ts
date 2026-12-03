@@ -505,8 +505,8 @@ export const datePickerProps = {
     type: Function as PropType<(current: Date) => DisabledTimeProps>,
   },
   /**
-   * @zh 是否显示 `showTime` 时，选择当前时间的按钮
-   * @en Whether to display the now button when showTime
+   * @zh 是否显示“此刻”按钮
+   * @en Whether to show the Now button
    */
   showNowButton: {
     type: Boolean,

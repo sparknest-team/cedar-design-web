@@ -64,10 +64,10 @@
 <script lang="ts" setup>
 import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { IconDownCircle, IconUpCircle } from '@cedar-design/icons-vue'
-import { cloneDeep, isEqual } from 'lodash-es'
 import { getValueByPath, setValueByPath } from '../_utils/get-value-by-path'
 import { createNamespace } from '../_utils/global-config'
 import { isString } from '../_utils/is'
+import { cloneDeep, isEqual } from '../_utils/model-snapshot'
 import { useElementResize } from '../_utils/resize-observer'
 import Form, { FormItem, type FormInstance } from '../form'
 import Grid, { GridItem } from '../grid'
@@ -121,28 +121,15 @@ function measureActions() {
   const actionGap = parseFloat(view.getComputedStyle(actions).columnGap) || 0
   const children = Array.from(actions.children)
   const requiredWidth =
-    children.reduce(
-      (width, child) => width + child.getBoundingClientRect().width,
-      0,
-    ) +
+    children.reduce((width, child) => width + child.getBoundingClientRect().width, 0) +
     Math.max(0, children.length - 1) * actionGap
   const columnWidth = (width - (cols - 1) * colGap) / cols
   // Include internal column gaps and tolerate subpixel layout rounding.
-  actionSpan.value = Math.min(
-    cols,
-    Math.max(
-      1,
-      Math.ceil((requiredWidth + colGap - 0.5) / (columnWidth + colGap)),
-    ),
-  )
+  actionSpan.value = Math.min(cols, Math.max(1, Math.ceil((requiredWidth + colGap - 0.5) / (columnWidth + colGap))))
 }
 
 useElementResize(
-  () => [
-    actionsRef.value?.closest('.c-grid'),
-    actionsRef.value,
-    ...Array.from(actionsRef.value?.children ?? []),
-  ],
+  () => [actionsRef.value?.closest('.c-grid'), actionsRef.value, ...Array.from(actionsRef.value?.children ?? [])],
   () => showSuffixItem.value,
   measureActions,
 )

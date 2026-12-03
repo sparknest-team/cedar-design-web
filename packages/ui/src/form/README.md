@@ -9,7 +9,7 @@ permalink: /components/form/
 
 ## 字段名称
 
-客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `label-attrs.for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。同时传入 `for` 和 `htmlFor` 时优先使用 `for`；只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
+客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
 
 显式 `validate-status="error"` 且没有自动校验错误时，字段会通过 `aria-describedby` 关联可见的 `help` 文案或插槽；业务已有的描述会保留。自动错误出现时优先关联自动错误。
 
@@ -23,7 +23,7 @@ permalink: /components/form/
 
 FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态下关联触发按钮，打开后关联原生输入框。加入第二个输入框时，请分别提供字段名称，FormItem 标签用于命名整组。
 
-直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `label-attrs` 中的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；仍需通过 `input-attrs` 分别提供能够区分起止端点的名称。若 `label-attrs.for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
+直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；组件提供本地化的起止名称。若 `for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
 
 单独使用的 Transfer 和 ColorPicker 可沿用 FormItem 标签。客户端识别到同一项中的多个字段时，标签用于整组。混合使用时可将它们分别放入单独的 FormItem，或为每个控件提供明确名称，并为其他字段分别关联标签。
 
@@ -79,10 +79,11 @@ const contactLabelId = useId()
 </script>
 
 <template>
-  <c-form-item label="Contact" label-component="span" :label-attrs="{ id: contactLabelId }">
+  <c-form-item label-component="span">
+    <template #label><span :id="contactLabelId">联系方式</span></template>
     <div role="group" :aria-labelledby="contactLabelId">
-      <c-input aria-label="Email" />
-      <input aria-label="Phone" />
+      <c-input aria-label="邮箱" />
+      <input aria-label="电话" />
     </div>
   </c-form-item>
 </template>
@@ -377,7 +378,7 @@ Form、FormItem、Input 和 Select 支持 edit-mode 继承，优先级为字段 
 
 本地模拟异步校验，用户名输入 `admin` 后提交通过，其他值显示错误；不访问外部接口。原生提交/重置按钮使用 `html-type`。重置会取消本例的模拟校验并忽略旧提交结果，卸载或停用也会清理计时器。
 
-外层标签通过 `label-attrs.for` 对应 Input 的 `id`；多个示例实例使用独立 ID，便于点击标签聚焦和辅助技术识别。
+外层标签通过 `for` 对应 Input 的 `id`；多个示例实例使用独立 ID，便于点击标签聚焦和辅助技术识别。
 
 <demo src="./__demos__/async-validate-form.vue"></demo>
 
@@ -579,7 +580,7 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | label-col-flex    | 设置标签 `Col` 组件的 flex 属性。设置时表单 `Col` 组件的 flex 属性会被设置为 `auto`。                   | `number\|string`                                      |       `-`        |
 | feedback          | 是否显示表单控件的反馈图标                                                                              | `boolean`                                             |     `false`      |
 | label-component   | 表单项标签渲染的元素                                                                                    | `string`                                              |    `'label'`     |
-| label-attrs       | 标签原生属性；for 指向控件真实 id                                                                       | `object`                                              |       `-`        |
+| for | 标签所关联控件的 ID | `string` | - |
 
 ### FormItem Slots
 

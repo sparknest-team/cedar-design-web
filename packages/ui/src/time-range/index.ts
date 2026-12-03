@@ -7,9 +7,12 @@ import { timeRangeProps } from './props'
 export type { TimeRangeProps } from './props'
 export type { TimeRangePickerProps } from '../time/picker/props'
 
-const TimeRangePicker: import('../_utils/global-config').ComponentWithInstall<typeof _TimeRangePicker> = withInstall(_TimeRangePicker)
+const TimeRangePicker: import('../_utils/global-config').ComponentWithInstall<typeof _TimeRangePicker> =
+  withInstall(_TimeRangePicker)
 
-const TimeRange: import('../_utils/global-config').ComponentWithInstall<typeof _TimeRange & { Picker: typeof TimeRangePicker }> = withInstall(
+const TimeRange: import('../_utils/global-config').ComponentWithInstall<
+  typeof _TimeRange & { Picker: typeof TimeRangePicker }
+> = withInstall(
   _TimeRange,
   Object.assign(_TimeRange, {
     Picker: TimeRangePicker,
@@ -26,9 +29,13 @@ export const _TimeRangePickerComponent: typeof TimeRangePicker = TimeRangePicker
 
 export default TimeRange
 
-export type { TimeRangeModelValue, TimeRangeEmits, TimeRangeReadScope, TimeRangeActionsScope, TimeRangeExpose } from '../time/public-types'
+export type {
+  TimeRangeModelValue,
+  TimeRangeEmits,
+  TimeRangeReadScope,
+  TimeRangeActionsScope,
+  TimeRangeExpose,
+} from '../time/public-types'
 export type { TimeRangeSlots } from './slots'
 
 export type { TimeRangePickerEmits, TimeRangePickerSlots } from '../time/picker-contract'
-
-export type { RangeInputAttributes } from '../_components/picker-field/props'

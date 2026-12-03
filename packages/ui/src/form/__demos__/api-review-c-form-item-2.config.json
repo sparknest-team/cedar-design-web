@@ -76,10 +76,7 @@
       "type": "'start' | 'end'",
       "defaultValue": "'start'",
       "kind": "enum",
-      "options": [
-        "start",
-        "end"
-      ],
+      "options": ["start", "end"],
       "initial": "start"
     },
     {
@@ -96,12 +93,7 @@
       "type": "'success' | 'warning' | 'error' | 'validating'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "success",
-        "warning",
-        "error",
-        "validating"
-      ],
+      "options": ["success", "warning", "error", "validating"],
       "initial": "success"
     },
     {
@@ -110,13 +102,7 @@
       "type": "'change' | 'input' | 'focus' | 'blur' | 'clear'",
       "defaultValue": "'change'",
       "kind": "enum",
-      "options": [
-        "change",
-        "input",
-        "focus",
-        "blur",
-        "clear"
-      ],
+      "options": ["change", "input", "focus", "blur", "clear"],
       "initial": "change"
     },
     {
@@ -125,13 +111,7 @@
       "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -140,11 +120,7 @@
       "type": "'horizontal' | 'vertical' | 'inline'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical",
-        "inline"
-      ],
+      "options": ["horizontal", "vertical", "inline"],
       "initial": "horizontal"
     },
     {
@@ -153,10 +129,7 @@
       "type": "'left' | 'right'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "left",
-        "right"
-      ],
+      "options": ["left", "right"],
       "initial": "left"
     },
     {
@@ -258,35 +231,14 @@
       "kind": "string"
     },
     {
-      "name": "label-attrs",
-      "description": "标签原生属性；for 指向控件真实 id",
-      "type": "object",
-      "defaultValue": "-",
-      "kind": "string",
-      "initial": "review-class"
-    },
-    {
       "name": "FieldRule.type",
       "description": "rules.0 · 校验的值的类型，默认为 'string'",
       "type": "'string'    | 'number'    | 'boolean'    | 'array'    | 'object'    | 'email'    | 'url'    | 'ip'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "string",
-        "number",
-        "boolean",
-        "array",
-        "object",
-        "email",
-        "url",
-        "ip"
-      ],
+      "options": ["string", "number", "boolean", "array", "object", "email", "url", "ip"],
       "initial": "string",
-      "path": [
-        "rules",
-        0,
-        "type"
-      ]
+      "path": ["rules", 0, "type"]
     },
     {
       "name": "FieldRule.required",
@@ -294,11 +246,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "required"
-      ]
+      "path": ["rules", 0, "required"]
     },
     {
       "name": "FieldRule.message",
@@ -306,11 +254,7 @@
       "type": "string",
       "defaultValue": "-",
       "kind": "string",
-      "path": [
-        "rules",
-        0,
-        "message"
-      ]
+      "path": ["rules", 0, "message"]
     },
     {
       "name": "FieldRule.length",
@@ -318,11 +262,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        0,
-        "length"
-      ]
+      "path": ["rules", 0, "length"]
     },
     {
       "name": "FieldRule.max-length",
@@ -330,11 +270,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        0,
-        "maxLength"
-      ]
+      "path": ["rules", 0, "maxLength"]
     },
     {
       "name": "FieldRule.min-length",
@@ -342,11 +278,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        0,
-        "minLength"
-      ]
+      "path": ["rules", 0, "minLength"]
     },
     {
       "name": "FieldRule.match",
@@ -355,11 +287,7 @@
       "defaultValue": "-",
       "kind": "regexp",
       "initial": "^[A-Z]",
-      "path": [
-        "rules",
-        0,
-        "match"
-      ]
+      "path": ["rules", 0, "match"]
     },
     {
       "name": "FieldRule.uppercase",
@@ -367,11 +295,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "uppercase"
-      ]
+      "path": ["rules", 0, "uppercase"]
     },
     {
       "name": "FieldRule.lowercase",
@@ -379,11 +303,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "lowercase"
-      ]
+      "path": ["rules", 0, "lowercase"]
     },
     {
       "name": "FieldRule.min",
@@ -391,11 +311,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        0,
-        "min"
-      ]
+      "path": ["rules", 0, "min"]
     },
     {
       "name": "FieldRule.max",
@@ -403,11 +319,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        0,
-        "max"
-      ]
+      "path": ["rules", 0, "max"]
     },
     {
       "name": "FieldRule.equal",
@@ -415,11 +327,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        0,
-        "equal"
-      ]
+      "path": ["rules", 0, "equal"]
     },
     {
       "name": "FieldRule.positive",
@@ -427,11 +335,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "positive"
-      ]
+      "path": ["rules", 0, "positive"]
     },
     {
       "name": "FieldRule.negative",
@@ -439,11 +343,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "negative"
-      ]
+      "path": ["rules", 0, "negative"]
     },
     {
       "name": "FieldRule.true",
@@ -451,11 +351,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "true"
-      ]
+      "path": ["rules", 0, "true"]
     },
     {
       "name": "FieldRule.false",
@@ -463,11 +359,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "false"
-      ]
+      "path": ["rules", 0, "false"]
     },
     {
       "name": "FieldRule.includes",
@@ -476,11 +368,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "[]",
-      "path": [
-        "rules",
-        0,
-        "includes"
-      ]
+      "path": ["rules", 0, "includes"]
     },
     {
       "name": "FieldRule.deep-equal",
@@ -489,11 +377,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "null",
-      "path": [
-        "rules",
-        0,
-        "deepEqual"
-      ]
+      "path": ["rules", 0, "deepEqual"]
     },
     {
       "name": "FieldRule.empty",
@@ -501,11 +385,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        0,
-        "empty"
-      ]
+      "path": ["rules", 0, "empty"]
     },
     {
       "name": "FieldRule.has-keys",
@@ -514,11 +394,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "[]",
-      "path": [
-        "rules",
-        0,
-        "hasKeys"
-      ]
+      "path": ["rules", 0, "hasKeys"]
     },
     {
       "name": "FieldRule.validator",
@@ -526,20 +402,12 @@
       "type": "(    value: FieldValue | undefined,    callback: (error?: string) => void  ) => void",
       "defaultValue": "-",
       "kind": "callback",
-      "path": [
-        "rules",
-        0,
-        "validator"
-      ]
+      "path": ["rules", 0, "validator"]
     }
   ],
   "methodNames": [],
   "events": [],
-  "slotNames": [
-    "label",
-    "help",
-    "extra"
-  ],
+  "slotNames": ["label", "help", "extra"],
   "slotDefaults": {
     "label": false,
     "help": false,

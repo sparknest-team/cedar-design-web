@@ -1,10 +1,10 @@
 import { h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
+import ColorPicker from '..'
+import Color from '../../color'
 import Form from '../../form/Form.vue'
 import FormItem from '../../form/FormItem.vue'
-import Color from '../../color'
-import ColorPicker from '..'
 
 for (const component of [Color, ColorPicker]) {
   test(`${component.name} keeps the explicit label associated with the trigger`, async () => {
@@ -13,8 +13,18 @@ for (const component of [Color, ColorPicker]) {
     const wrapper = mount(Form, {
       attachTo: document.body,
       props: { editMode: 'direct', model: { color: '#ffffff' } },
-      slots: { default: () => h(FormItem, { field: 'color', label: 'Accent color', labelAttrs: { for: id.value } }, () =>
-        h(component, { id: id.value, 'aria-label': name.value, hideTrigger: false, editMode: 'direct', triggerProps: { open: true, popupContainer: false } })) },
+      slots: {
+        default: () =>
+          h(FormItem, { field: 'color', label: 'Accent color', for: id.value }, () =>
+            h(component, {
+              id: id.value,
+              'aria-label': name.value,
+              hideTrigger: false,
+              editMode: 'direct',
+              triggerProps: { open: true, popupContainer: false },
+            }),
+          ),
+      },
     })
     try {
       const label = () => wrapper.get('label').element as HTMLLabelElement
@@ -31,12 +41,18 @@ for (const component of [Color, ColorPicker]) {
       await nextTick()
       expect(button().getAttribute('aria-label')).toBe('Custom name')
       expect(button().hasAttribute('aria-labelledby')).toBe(false)
-    } finally { wrapper.unmount() }
+    } finally {
+      wrapper.unmount()
+    }
   })
 }
 
 test('moving between inline and trigger modes keeps the caller id unique', async () => {
-  const wrapper = mount(ColorPicker, { attachTo: document.body, props: { hideTrigger: true }, attrs: { id: 'color-field' } })
+  const wrapper = mount(ColorPicker, {
+    attachTo: document.body,
+    props: { hideTrigger: true },
+    attrs: { id: 'color-field' },
+  })
   try {
     expect(wrapper.get('.c-color-picker-panel').attributes('id')).toBe('color-field')
     await wrapper.setProps({ hideTrigger: false })
@@ -44,5 +60,7 @@ test('moving between inline and trigger modes keeps the caller id unique', async
     expect(document.querySelectorAll('[id="color-field"]')).toHaveLength(1)
     await wrapper.setProps({ hideTrigger: true })
     expect(wrapper.get('.c-color-picker-panel').attributes('id')).toBe('color-field')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

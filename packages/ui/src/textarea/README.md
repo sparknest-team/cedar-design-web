@@ -78,7 +78,7 @@ Textarea 是用于多行纯文本编辑的基础表单控件，适合评论、�
 
 ### 原生属性与无障碍
 
-通过 `textarea-attrs` 补充 `name`、`inputmode`、`aria-describedby` 等原生属性。组件管理的值、禁用、只读、行数、长度、核心事件和错误态具有更高优先级。
+直接传入 `name`、`inputmode`、`aria-describedby` 等原生属性。组件管理的值、禁用、只读、行数、长度、核心事件和错误态具有更高优先级。
 
 <demo src="./__demos__/native-attrs.vue"></demo>
 
@@ -240,7 +240,6 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 | rows | 原生正整数行数，支持数字字符串；非法值提示并恢复原生默认行数，实际高度仍受主题约束 | `string \| number` | 原生默认 `2` |
 | resize | 允许纵向调整高度；有效自动高度期间忽略 | `boolean` | `true` |
 | auto-size | 自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量 | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
-| textarea-attrs | 原生 textarea 补充属性；不能覆盖受控值、状态、行数、长度策略或组件事件 | `Record<string, unknown>` | `undefined` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / click / dblclick` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合；显式配置完整覆盖继承值 | `readonly unknown[]` | 继承组件族策略 |

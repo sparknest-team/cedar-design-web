@@ -20,9 +20,9 @@ When rendering an initially open Dialog, Message or Cedar Drawer into its defaul
 
 ## Build tool compatibility
 
-Cedar / Maple do not currently guarantee Webpack 4 compatibility or continuously validate that toolchain. ESM output preserves `import` / `export` and may also contain modern JavaScript syntax such as optional chaining (`?.`) and nullish coalescing (`??`). ESM describes the module format, not ES5 syntax compatibility.
+Cedar compiles ui-vue, shared-vue, use-vue and icons-vue to ES2019. Published JavaScript contains no optional chaining or nullish coalescing operators. ESM entries preserve `import` and `export`.
 
-Webpack 4 cannot parse `?.` / `??` directly. Applications that need this toolchain must transpile the library and relevant dependencies with Babel and validate their own integration. Browser compatibility and build tool parsing capabilities are separate requirements.
+Webpack 4 projects can use `javascript/auto` for `.mjs` to import named exports from CommonJS dependencies. Check third-party syntax and stylesheet resolution in your application. The example below also covers older releases.
 
 ### Complete minimal Webpack 4 configuration
 

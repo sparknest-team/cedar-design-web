@@ -82,13 +82,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -97,11 +91,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -221,24 +211,12 @@
       "kind": "callback"
     },
     {
-      "name": "input-attrs",
-      "description": "原生 input 属性，combobox 状态由组件维护",
-      "type": "Record<string, unknown>",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -312,47 +290,32 @@
     {
       "name": "field-names",
       "kind": "prop",
-      "demos": [
-        "footer.vue"
-      ]
+      "demos": ["footer.vue"]
     },
     {
       "name": "should-open",
       "kind": "prop",
-      "demos": [
-        "group-spacing.vue",
-        "opening-policy.vue",
-        "virtual-list.vue"
-      ]
+      "demos": ["group-spacing.vue", "opening-policy.vue", "virtual-list.vue"]
     },
     {
       "name": "filter-option",
       "kind": "prop",
-      "demos": [
-        "opening-policy.vue",
-        "remote.vue"
-      ]
+      "demos": ["opening-policy.vue", "remote.vue"]
     },
     {
       "name": "trigger-props",
       "kind": "prop",
-      "demos": [
-        "group-spacing.vue"
-      ]
+      "demos": ["group-spacing.vue"]
     },
     {
       "name": "virtual-list-props",
       "kind": "prop",
-      "demos": [
-        "virtual-list.vue"
-      ]
+      "demos": ["virtual-list.vue"]
     },
     {
       "name": "enterkeyhint",
       "kind": "prop",
-      "demos": [
-        "decorator.vue"
-      ]
+      "demos": ["decorator.vue"]
     },
     {
       "name": "max-length",
@@ -368,13 +331,6 @@
       "name": "word-slice",
       "kind": "prop",
       "demos": []
-    },
-    {
-      "name": "input-attrs",
-      "kind": "prop",
-      "demos": [
-        "accessibility.vue"
-      ]
     },
     {
       "name": "before-commit",
@@ -401,9 +357,7 @@
     {
       "name": "footer",
       "kind": "slot",
-      "demos": [
-        "footer.vue"
-      ]
+      "demos": ["footer.vue"]
     },
     {
       "name": "clear-icon",
@@ -411,13 +365,7 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "option",
-    "footer",
-    "prefix",
-    "suffix",
-    "clear-icon"
-  ],
+  "slotNames": ["option", "footer", "prefix", "suffix", "clear-icon"],
   "slotDefaults": {
     "option": false,
     "footer": false,

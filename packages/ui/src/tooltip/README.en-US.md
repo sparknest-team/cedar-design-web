@@ -22,15 +22,16 @@ Preview configuration: `content="This is tooltip content"`, `content="This is a 
 ### Status
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | Hint content | Status, Appearance configuration comparison |
-| `color` | Background color | Status, Appearance configuration comparison |
-| `status` | Panel intent | Status |
-<!-- demo-config-notes:end -->
+| Configuration | Purpose          | Related examples                            |
+| ------------- | ---------------- | ------------------------------------------- |
+| `content`     | Hint content     | Status, Appearance configuration comparison |
+| `color`       | Background color | Status, Appearance configuration comparison |
+| `status`      | Panel intent     | Status                                      |
 
+<!-- demo-config-notes:end -->
 
 - `status`: Selects the semantic state.
 - `color`: Overrides the color.
@@ -50,14 +51,15 @@ Choose an axis to compare its available values with the same content and model. 
 ### Placement
 
 <!-- demo-config-notes:start -->
+
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | Hint content | Placement |
-| `placement` | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement |
-<!-- demo-config-notes:end -->
+| Configuration | Purpose                                                                                                                                                                                                            | Related examples |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| `content`     | Hint content                                                                                                                                                                                                       | Placement        |
+| `placement`   | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement        |
 
+<!-- demo-config-notes:end -->
 
 - `placement`: Chooses the position relative to the trigger.
 
@@ -83,22 +85,24 @@ The directive opens on hover or focus and allows the pointer to enter the toolti
 
 Tooltip inherits Trigger positioning, container, controlled state, and `close` policies. Its defaults are `hide-empty=true` and `auto-fit-transform-origin=true`; an omitted `animation-name` uses the Tooltip animation. Empty content hides only the tooltip and does not change `open`; component nodes count as content even when they render no content, producing an empty tooltip and description relationship. Conditionally render the component node in the slot when its content may be empty. The instance exposes seven methods: `open`, `close`, `resize`, `allowClose`, `getReference`, `focusReference`, and `setReference`.
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| content | Hint content | `string` | — |
-| status | Panel intent | `default \| primary \| info \| success \| warning \| danger` | `default` |
-| size | Implemented sizes | `xs \| md` | `md` |
-| color | Background color | `string` | — |
-| text-color | Custom text color | `string` | — |
-| trigger | Interaction | `TriggerEvent \| TriggerEvent[]`<br>`TriggerEvent: 'manual' \| 'hover' \| 'click' \| 'focus' \| 'contextMenu'` | `['hover', 'focus']` |
-| placement | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | `TriggerPlacement`<br>`'left' \| 'right' \| 'bottom' \| 'top' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end' \| 'left-start' \| 'left-end' \| 'right-start' \| 'right-end'` | `top` |
-| show-arrow | Show the arrow | `boolean` | `true` |
-| popup-offset | Main-axis distance | `number` | `10` |
-| unmount-on-close | Unmount after close | `boolean` | `true` |
+| Prop             | Description                                                                                                                                                                                                        | Type                                                                                                                                                                                       | Default              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| content          | Hint content                                                                                                                                                                                                       | `string`                                                                                                                                                                                   | —                    |
+| status           | Panel intent                                                                                                                                                                                                       | `default \| primary \| info \| success \| warning \| danger`                                                                                                                               | `default`            |
+| size             | Implemented sizes                                                                                                                                                                                                  | `xs \| md`                                                                                                                                                                                 | `md`                 |
+| color            | Background color                                                                                                                                                                                                   | `string`                                                                                                                                                                                   | —                    |
+| text-color       | Custom text color                                                                                                                                                                                                  | `string`                                                                                                                                                                                   | —                    |
+| trigger          | Interaction                                                                                                                                                                                                        | `TriggerEvent \| TriggerEvent[]`<br>`TriggerEvent: 'manual' \| 'hover' \| 'click' \| 'focus' \| 'contextMenu'`                                                                             | `['hover', 'focus']` |
+| placement        | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | `TriggerPlacement`<br>`'left' \| 'right' \| 'bottom' \| 'top' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end' \| 'left-start' \| 'left-end' \| 'right-start' \| 'right-end'` | `top`                |
+| show-arrow       | Show the arrow                                                                                                                                                                                                     | `boolean`                                                                                                                                                                                  | `true`               |
+| popup-offset     | Main-axis distance                                                                                                                                                                                                 | `number`                                                                                                                                                                                   | `10`                 |
+| unmount-on-close | Unmount after close                                                                                                                                                                                                | `boolean`                                                                                                                                                                                  | `true`               |
 
-Events: `update:open`, `open-change`, `open`, `opened`, `close`, `closed`, `click-outside`. Slots: `default`, `content`. Exposes `open`, `close`, `resize`, `allowClose`, `getReference`, `setReference` and `focusReference`.
+Events: `update:open`, `open-change`, `open`, `opened`, `close`, `closed`, `click-outside`. Slots: `default`, `reference`, `content`. Exposes `open`, `close`, `resize`, `allowClose`, `getReference`, `setReference` and `focusReference`.
 
-Tooltip content has `role="tooltip"` and its ID is added to the actual reference’s `aria-describedby` while open. Existing and reference-attrs descriptions are merged without duplicates; closing, changing references or unmounting removes the tooltip ID and preserves existing descriptions.
+For a nested button or a multi-root component, use `#reference="{ bindReference }"` and place `v-bind="bindReference()"` on one native reference element. Pass its own attributes to `bindReference(attrs)` to merge description IDs during server rendering.
+
+Tooltip content has `role="tooltip"` and its ID is added to the actual reference’s `aria-describedby` while open. Existing and tooltip descriptions are merged without duplicates; closing, changing references or unmounting removes the tooltip ID and preserves existing descriptions.
 
 ## Usage notes
 
@@ -120,31 +124,31 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-tooltip-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
-| `--c-tooltip-background` | `var(--c-sys-color-surface-tooltip)` | `background-color` |
-| `--c-tooltip-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-tooltip-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-tooltip-line-height` | `var(--c-line-height)` | `line-height` |
-| `--c-tooltip-max-width` | `350px` | `max-width` |
-| `--c-tooltip-opacity` | `1` | `opacity` |
-| `--c-tooltip-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
-| `--c-tooltip-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
-| `--c-tooltip-size-xs-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
-| `--c-tooltip-size-xs-padding-horizontal` | `var(--c-sys-space-4)` | `padding` |
-| `--c-tooltip-size-xs-padding-vertical` | `var(--c-sys-space-2)` | `padding` |
-| `--c-tooltip-status-danger-background` | `var(--c-sys-color-status-danger)` | `background-color` |
-| `--c-tooltip-status-danger-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-tooltip-status-info-background` | `var(--c-sys-color-status-info)` | `background-color` |
-| `--c-tooltip-status-info-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-tooltip-status-primary-background` | `var(--c-sys-color-action-primary)` | `background-color` |
-| `--c-tooltip-status-primary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-tooltip-status-success-background` | `var(--c-sys-color-status-success)` | `background-color` |
-| `--c-tooltip-status-success-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-tooltip-status-warning-background` | `var(--c-sys-color-status-warning)` | `background-color` |
-| `--c-tooltip-status-warning-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-tooltip-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| Variable                                 | Default / condition                     | Affected styles    |
+| ---------------------------------------- | --------------------------------------- | ------------------ |
+| `--c-tooltip-animation-duration`         | `var(--c-sys-motion-duration-standard)` | `transition`       |
+| `--c-tooltip-background`                 | `var(--c-sys-color-surface-tooltip)`    | `background-color` |
+| `--c-tooltip-border-radius`              | `var(--c-sys-radius-md)`                | `border-radius`    |
+| `--c-tooltip-font-size`                  | `var(--c-sys-font-size-md)`             | `font-size`        |
+| `--c-tooltip-line-height`                | `var(--c-line-height)`                  | `line-height`      |
+| `--c-tooltip-max-width`                  | `350px`                                 | `max-width`        |
+| `--c-tooltip-opacity`                    | `1`                                     | `opacity`          |
+| `--c-tooltip-padding-horizontal`         | `var(--c-sys-space-6)`                  | `padding`          |
+| `--c-tooltip-padding-vertical`           | `var(--c-sys-space-4)`                  | `padding`          |
+| `--c-tooltip-size-xs-font-size`          | `var(--c-sys-font-size-xs)`             | `font-size`        |
+| `--c-tooltip-size-xs-padding-horizontal` | `var(--c-sys-space-4)`                  | `padding`          |
+| `--c-tooltip-size-xs-padding-vertical`   | `var(--c-sys-space-2)`                  | `padding`          |
+| `--c-tooltip-status-danger-background`   | `var(--c-sys-color-status-danger)`      | `background-color` |
+| `--c-tooltip-status-danger-text-color`   | `var(--c-sys-color-content-on-dark)`    | `color`            |
+| `--c-tooltip-status-info-background`     | `var(--c-sys-color-status-info)`        | `background-color` |
+| `--c-tooltip-status-info-text-color`     | `var(--c-sys-color-content-on-dark)`    | `color`            |
+| `--c-tooltip-status-primary-background`  | `var(--c-sys-color-action-primary)`     | `background-color` |
+| `--c-tooltip-status-primary-text-color`  | `var(--c-sys-color-content-on-dark)`    | `color`            |
+| `--c-tooltip-status-success-background`  | `var(--c-sys-color-status-success)`     | `background-color` |
+| `--c-tooltip-status-success-text-color`  | `var(--c-sys-color-content-on-dark)`    | `color`            |
+| `--c-tooltip-status-warning-background`  | `var(--c-sys-color-status-warning)`     | `background-color` |
+| `--c-tooltip-status-warning-text-color`  | `var(--c-sys-color-content-on-dark)`    | `color`            |
+| `--c-tooltip-text-color`                 | `var(--c-sys-color-content-on-dark)`    | `color`            |
 
 </div>
 

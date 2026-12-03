@@ -22,7 +22,8 @@
         :show-colon="showColon"
         :asterisk-position="asteriskPosition"
         :component="labelComponent"
-        :attrs="resolvedLabelAttrs"
+        :id="labelContextId"
+        :for="labelTarget"
         :tooltip="tooltip"
       >
         <slot v-if="$slots.label || label" name="label">{{ label }}</slot>
@@ -34,7 +35,7 @@
           ref="contentRef"
           :style="contentStyle"
           :role="nativeGroup ? 'group' : undefined"
-          :aria-labelledby="nativeGroup ? resolvedLabelAttrs.id : undefined"
+          :aria-labelledby="nativeGroup ? labelContextId : undefined"
           :class="[
             `${prefixCls}-content`,
             {
@@ -81,13 +82,13 @@ import {
   watch,
 } from 'vue'
 import { Schema } from 'b-validate'
-import { cloneDeep } from 'lodash-es'
 import { provideItemPresentation } from '../_components/field-presentation/context'
 // @ts-ignore
 import { createRequestGuard } from '../_utils/async-request'
 import { provideEmptyValues } from '../_utils/empty-value'
 import { getValueByPath, setValueByPath } from '../_utils/get-value-by-path'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { cloneDeep } from '../_utils/model-snapshot'
 import { Data } from '../_utils/types'
 import Col from '../col'
 import { useI18n } from '../locale'
@@ -219,26 +220,18 @@ export default defineComponent({
       generated: labelId,
       noStyle: () => props.noStyle,
       visible: () => !props.hideLabel && Boolean(props.label || slots.label),
-      attributes: () => props.labelAttrs,
+      target: () => props.for,
     })
     const contentRef = ref<HTMLElement>()
     const nativeGroup = labelContext.group
     const nativeTarget = useNativeLabel(contentRef, nativeGroup, `.${prefixCls}`, () =>
-      props.labelComponent === 'label' &&
-      !presentationState.readPretty.value &&
-      props.labelAttrs?.for === undefined &&
-      props.labelAttrs?.htmlFor === undefined
+      props.labelComponent === 'label' && !presentationState.readPretty.value && props.for === undefined
         ? labelContext.ownId.value
         : undefined,
     )
-    const resolvedLabelAttrs = computed(() => {
-      const { for: explicitFor, htmlFor, ...attrs } = props.labelAttrs ?? {}
-      return {
-        ...attrs,
-        ...(labelContext.ownId.value ? { id: labelContext.ownId.value } : {}),
-        for: presentationState.readPretty.value ? undefined : (explicitFor ?? htmlFor ?? nativeTarget.value),
-      }
-    })
+    const labelTarget = computed(() =>
+      presentationState.readPretty.value ? undefined : (props.for ?? nativeTarget.value),
+    )
 
     const mergedRules = computed(() => {
       const baseRules = ([] as FieldRule[]).concat(props.rules ?? formCtx?.rules?.[props.field] ?? [])
@@ -607,7 +600,8 @@ export default defineComponent({
 
     return {
       presentationState,
-      resolvedLabelAttrs,
+      labelContextId: labelContext.ownId,
+      labelTarget,
       nativeGroup,
       contentRef,
       prefixCls,

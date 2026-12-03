@@ -1,14 +1,14 @@
-import { fieldLoadingProps } from '../field-decorator/props'
 import type { PropType, RenderFunction } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { VirtualListProps } from '../_components/virtual-list-v2/interface'
 import type { OptionsLoader } from '../_hooks/use-option-request'
-import { inputProps } from '../input/props'
-import type { SelectFieldNames, SelectOptionGroup } from '../select/types'
-import type { TriggerProps } from '../trigger'
 import { emptyValueProp } from '../_utils/empty-value'
 import type { OptionSearchField } from '../_utils/option-data'
 import { popupContainerProp } from '../_utils/popup-container'
+import { fieldLoadingProps } from '../field-decorator/props'
+import { inputProps } from '../input/props'
+import type { SelectFieldNames, SelectOptionGroup } from '../select/types'
+import type { TriggerProps } from '../trigger'
 
 export interface AutoCompleteOptionData {
   value?: string | number
@@ -108,8 +108,6 @@ export const autoCompleteProps = {
   wordLength: inputProps.wordLength,
   /** 自定义截断。 */
   wordSlice: inputProps.wordSlice,
-  /** 原生 input 属性，combobox 状态由组件维护。 */
-  inputAttrs: inputProps.inputAttrs,
 }
 
 export type AutoCompleteProps = import('../_utils/public-props').CompatiblePublicProps<typeof autoCompleteProps>

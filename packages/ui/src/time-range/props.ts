@@ -1,7 +1,6 @@
 import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
-import { rangeInputAttrsProp } from '../_components/picker-field/props'
 import type { ComponentSize } from '../_utils/constant'
 import { componentSizes } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
@@ -18,7 +17,6 @@ import type { TriggerProps } from '../trigger/props'
 export const timeRangeProps = {
   ...fieldLoadingProps,
   rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
-  inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   ...fieldPresentationProps,
   emptyValue: emptyValueProp<(string | number | Date)[] | undefined>(),

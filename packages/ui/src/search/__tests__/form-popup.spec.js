@@ -1,10 +1,11 @@
 import { nextTick } from 'vue'
 import { mount as rawMount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import Search from '../index'
-import FieldSelect from '../FieldSelect.vue'
-import Select from '../../select'
 import { formItemInjectionKey } from '../../form/context'
+import Select from '../../select'
+import FieldSelect from '../FieldSelect.vue'
+import Search from '../index'
+
 const wrappers = []
 const mount = (...args) => {
   const wrapper = rawMount(...args)
@@ -12,7 +13,9 @@ const mount = (...args) => {
   return wrapper
 }
 afterEach(() => {
-  wrappers.splice(0).forEach(wrapper => { if (wrapper.exists()) wrapper.unmount() })
+  wrappers.splice(0).forEach((wrapper) => {
+    if (wrapper.exists()) wrapper.unmount()
+  })
   document.body.innerHTML = ''
 })
 function formContext(onChange) {
@@ -21,20 +24,30 @@ function formContext(onChange) {
 describe('Search form interaction', () => {
   test('cancel consumes an uncommitted edit without a second blur change', async () => {
     const onChange = vi.fn()
-    const wrapper = mount(Search, { attachTo: document.body, props: { defaultValue: 'before', showAction: true },
-      global: { provide: formContext(onChange) } })
+    const wrapper = mount(Search, {
+      attachTo: document.body,
+      props: { defaultValue: 'before', showAction: true },
+      global: { provide: formContext(onChange) },
+    })
     const input = wrapper.get('input.c-input__inner')
     input.element.focus()
     await input.setValue('draft')
     await wrapper.vm.$.setupState.state.handleCancel(new Event('click'))
-    expect(wrapper.emitted('change').map(args => args[0])).toEqual([''])
+    expect(wrapper.emitted('change').map((args) => args[0])).toEqual([''])
     expect(onChange).toHaveBeenCalledTimes(1)
   })
-  test('native inputAttrs and error reach the keyword input', async () => {
-    const wrapper = mount(Search, { attachTo: document.body, props: {
-      editMode: 'direct', recentSearches: ['x'], error: true,
-      inputAttrs: { name: 'query', autocomplete: 'off', 'aria-describedby': 'query-help' },
-    } })
+  test('native attributes and error reach the keyword input', async () => {
+    const wrapper = mount(Search, {
+      attachTo: document.body,
+      props: {
+        editMode: 'direct',
+        recentSearches: ['x'],
+        error: true,
+        name: 'query',
+        autocomplete: 'off',
+        'aria-describedby': 'query-help',
+      },
+    })
     const outer = wrapper.get('input.c-input__inner')
     expect(outer.attributes('name')).toBe('query')
     expect(outer.attributes('aria-invalid')).toBe('true')
@@ -46,8 +59,18 @@ describe('Search form interaction', () => {
 
   test('typing, cancel, fields and history notify the Form once per committed action', async () => {
     const onChange = vi.fn()
-    const wrapper = mount(Search, { props: { defaultValue: 'before', showAction: true, fields: [{ value: 'name', label: 'Name' }, { value: 'id', label: 'ID' }], editMode: 'direct' },
-      global: { provide: formContext(onChange) } })
+    const wrapper = mount(Search, {
+      props: {
+        defaultValue: 'before',
+        showAction: true,
+        fields: [
+          { value: 'name', label: 'Name' },
+          { value: 'id', label: 'ID' },
+        ],
+        editMode: 'direct',
+      },
+      global: { provide: formContext(onChange) },
+    })
     const state = wrapper.vm.$.setupState.state
     const input = wrapper.get('input.c-input__inner')
     await input.trigger('focus')
@@ -61,7 +84,7 @@ describe('Search form interaction', () => {
     expect(onChange).toHaveBeenCalledTimes(3)
     await state.handleHistorySelect('history', new Event('click'))
     expect(onChange).toHaveBeenCalledTimes(4)
-    expect(wrapper.emitted('change').map(args => args[0])).toEqual(['typed', '', '', 'history'])
+    expect(wrapper.emitted('change').map((args) => args[0])).toEqual(['typed', '', '', 'history'])
     expect(wrapper.emitted('cancel')).toHaveLength(1)
     expect(wrapper.emitted('search')).toHaveLength(1)
     const child = wrapper.findComponent(FieldSelect).findComponent(Select)
@@ -70,8 +93,11 @@ describe('Search form interaction', () => {
   })
   test('public focus and blur target the keyword input; cancel clears once', async () => {
     const onChange = vi.fn()
-    const wrapper = mount(Search, { attachTo: document.body, props: { defaultValue: 'before', showAction: true, editMode: 'direct', recentSearches: ['before'] },
-      global: { provide: formContext(onChange) } })
+    const wrapper = mount(Search, {
+      attachTo: document.body,
+      props: { defaultValue: 'before', showAction: true, editMode: 'direct', recentSearches: ['before'] },
+      global: { provide: formContext(onChange) },
+    })
     await wrapper.get('input.c-input__inner').trigger('focus')
     await nextTick()
     const inner = wrapper.get('input').element

@@ -3,7 +3,7 @@
     <Input
       ref="inputRef"
       :model-value="text"
-      :input-attrs="inputAttrs"
+      v-bind="$attrs"
       @blur="onBlur"
       @input="onChange"
       @press-enter="onPressEnter"
@@ -18,6 +18,7 @@ import Input from '../input'
 
 export default defineComponent({
   name: createNamespace('typography-edit-content').name,
+  inheritAttrs: false,
   components: {
     Input,
   },
@@ -26,7 +27,6 @@ export default defineComponent({
       type: String,
       required: true,
     },
-    inputAttrs: { type: Object, default: () => ({}) },
   },
   emits: ['change', 'end', 'update:text'],
   setup(_, { emit }) {

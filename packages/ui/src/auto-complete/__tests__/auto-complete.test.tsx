@@ -1,8 +1,8 @@
-import VirtualList from '../../_components/virtual-list-v2'
 import { createApp, createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import { DOMWrapper, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
+import VirtualList from '../../_components/virtual-list-v2'
 import { InputGroup } from '../../input'
 import { formHost } from '../../input-number/__tests__/form-host'
 import { AutoComplete } from '../index'
@@ -151,7 +151,7 @@ describe('AutoComplete', () => {
   })
   test('renders shared defaults and editable combobox semantics', () => {
     const wrapper = mountAutoComplete({
-      props: { options, inputAttrs: { 'aria-label': 'City' } },
+      props: { options, 'aria-label': 'City' },
     })
     const input = wrapper.get('input.c-input__inner')
 
@@ -500,7 +500,7 @@ describe('aligned autocomplete boundaries', () => {
   })
   test('updates root class and input attrs reactively', async () => {
     const wrapper = mountAutoComplete({ attrs: { class: 'first' } })
-    await wrapper.setProps({ class: 'second', inputAttrs: { 'aria-label': 'Changed' } })
+    await wrapper.setProps({ class: 'second', 'aria-label': 'Changed' })
     expect(wrapper.find('.second').exists()).toBe(true)
     expect(wrapper.get('input').attributes('aria-label')).toBe('Changed')
   })

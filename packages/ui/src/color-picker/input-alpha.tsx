@@ -1,8 +1,7 @@
 import { defineComponent, PropType } from 'vue'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import InputNumber from '../input-number'
 import { useI18n } from '../locale'
-
 
 const { name } = createNamespace('input-alpha')
 
@@ -22,7 +21,7 @@ export default defineComponent({
 
     return () => (
       <InputNumber
-        inputAttrs={{ 'aria-label': t('colorPicker.opacity') }}
+        aria-label={t('colorPicker.opacity')}
         class={`${prefixCls}-input-alpha`}
         size="xs"
         v-slots={{ suffix: () => '%' }}

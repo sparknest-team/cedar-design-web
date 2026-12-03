@@ -1,9 +1,12 @@
 import { withInstall } from '../_utils/global-config'
-import _Trigger from './trigger'
 import { triggerProps } from './props'
+import _Trigger from './trigger'
 
-const Trigger: import('../_utils/global-config').ComponentWithInstall<typeof _Trigger> = withInstall(_Trigger, Object.assign(_Trigger, {
-}), { components: [_Trigger] })
+const Trigger: import('../_utils/global-config').ComponentWithInstall<typeof _Trigger> = withInstall(
+  _Trigger,
+  Object.assign(_Trigger, {}),
+  { components: [_Trigger] },
+)
 
 export interface TriggerExposed {
   setReference(reference?: import('./reference').Reference): void
@@ -19,8 +22,8 @@ export interface TriggerExposed {
 export type TriggerInstance = InstanceType<typeof _Trigger> & TriggerExposed
 export type { TriggerEvent, TriggerPlacement } from './contract'
 export type { Reference } from './reference'
-export type { TriggerProps, TriggerReferenceAttrs } from './props'
-export type { TriggerPopupTranslate, TriggerStrategy } from './types'
+export type { TriggerProps } from './props'
+export type { TriggerPopupTranslate, TriggerStrategy, TriggerSlots, TriggerReferenceScope } from './types'
 export { Trigger }
 
 export const _TriggerComponent: typeof Trigger = Trigger

@@ -220,6 +220,7 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOptio
 | 插槽名 | 描述 | 参数 |
 | --- | --- | --- |
 | default | 触发元素 | - |
+| reference | 在嵌套的原生触发按钮上使用 `v-bind="bindReference()"` | `{ bindReference }` |
 | content | 追加手写内容，适合与 `MenuOption` 组合 | - |
 | footer | 页脚 | - |
 | option-label | 统一渲染选项主内容 | `{ option, active, level }` |

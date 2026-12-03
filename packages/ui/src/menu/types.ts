@@ -1,6 +1,8 @@
 import type { CSSProperties, HTMLAttributes, VNodeChild } from 'vue'
-export type { MenuFieldNames } from './selection'
 import type { TriggerProps } from '../trigger'
+
+export type { MenuFieldNames } from './selection'
+
 export type { TriggerPlacement as MenuPlacement, Reference as MenuReference } from '../trigger'
 export type MenuSubmenuTrigger = 'click' | 'hover'
 export type MenuStrategy = NonNullable<TriggerProps['strategy']>
@@ -30,6 +32,7 @@ export interface MenuOptionData {
 }
 
 export interface MenuSlots {
+  reference?: (scope: import('../trigger/types').TriggerReferenceScope) => VNodeChild
   default?: () => VNodeChild
   content?: () => VNodeChild
   footer?: () => VNodeChild

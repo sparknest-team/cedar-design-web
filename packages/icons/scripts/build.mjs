@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 import { readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { browserTargets, normalizeVueTypeFiles } from '@sparknest/ui-build-vue'
+import { normalizeVueTypeFiles } from '@sparknest/ui-build-vue'
 import vue from '@vitejs/plugin-vue'
 import {
   getChildren,
@@ -41,7 +41,7 @@ async function buildModules(format, outDir, extension) {
     logLevel: 'warn',
     plugins: [vue()],
     build: {
-      target: [...browserTargets],
+      target: 'es2019',
       emptyOutDir: false,
       copyPublicDir: false,
       minify: false,
@@ -127,3 +127,15 @@ await normalizeVueTypeFiles(resolve(root, 'types'))
 // The build package owns the Vue 3.2 transform and its compiler dependency.
 await run('ui-compat-declarations', ['types'])
 await writeIconDeclarations(resolve(root, 'types'))
+
+// Webpack 4 resolves public icon subpaths from the filesystem.
+const icons = (await readdir(resolve(root, 'es'), { withFileTypes: true }))
+  .filter((entry) => entry.isDirectory() && entry.name.startsWith('icon-'))
+  .map((entry) => entry.name)
+const entries = new Set(icons.map((name) => name + '.js'))
+for (const name of await readdir(root)) {
+  if (/^icon-[a-z0-9-]+\.js$/.test(name) && !entries.has(name)) await rm(resolve(root, name))
+}
+await Promise.all(
+  icons.map((name) => writeFile(resolve(root, name + '.js'), `export * from './es/${name}/index.mjs'\n`)),
+)

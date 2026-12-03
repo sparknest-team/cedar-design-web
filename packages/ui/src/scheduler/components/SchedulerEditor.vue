@@ -30,8 +30,7 @@
             :model-value="draft.title"
             @update:model-value="draft.title = $event ?? ''"
             :placeholder="messages.untitled"
-            :input-attrs="{ 'aria-label': messages.titleLabel }"
-            :ariaLabel="messages.titleLabel"
+            :aria-label="messages.titleLabel"
             :disabled="readonly || pending"
           />
         </CFormItem>
@@ -95,7 +94,7 @@
               :model-value="draft.resourceDetails?.[id]?.units ?? 1"
               :min="0"
               :step="0.5"
-              :input-attrs="{ 'aria-label': messages.assignmentUnits }"
+              :aria-label="messages.assignmentUnits"
               :disabled="readonly || pending"
               @update:model-value="setDetails(id, 'units', $event)"
             />

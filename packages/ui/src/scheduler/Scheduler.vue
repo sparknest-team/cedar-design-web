@@ -167,9 +167,8 @@
           <CInput
             :model-value="query"
             @update:model-value="query = $event ?? ''"
-            :input-attrs="{ 'aria-label': messages.search }"
+            :aria-label="messages.search"
             :placeholder="messages.search"
-            :ariaLabel="messages.search"
             :disabled="disabled"
             clearable
           />

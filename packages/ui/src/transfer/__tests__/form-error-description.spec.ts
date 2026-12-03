@@ -1,14 +1,19 @@
 import { h, nextTick, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
+import Transfer from '..'
 import Form from '../../form/Form.vue'
 import FormItem from '../../form/FormItem.vue'
-import Transfer from '..'
 
 test('the transfer owns the form error without applying it to its internal controls', async () => {
   const wrapper = mount(Form, {
     props: { editMode: 'direct', model: { value: [] } },
-    slots: { default: () => h(FormItem, { field: 'value', label: 'Items' }, () => h(Transfer, { editMode: 'direct', data: [{ label: 'A', value: 'a' }], 'aria-describedby': 'external' })) },
+    slots: {
+      default: () =>
+        h(FormItem, { field: 'value', label: 'Items' }, () =>
+          h(Transfer, { editMode: 'direct', data: [{ label: 'A', value: 'a' }], 'aria-describedby': 'external' }),
+        ),
+    },
   })
   try {
     ;(wrapper.vm as any).setFields({ value: { message: 'Choose items' } })
@@ -18,8 +23,11 @@ test('the transfer owns the form error without applying it to its internal contr
     expect(group.attributes('role')).toBe('group')
     expect(group.attributes('aria-describedby')?.split(/\s+/)).toEqual(['external', id])
     expect(group.findAll('input').length).toBeGreaterThan(0)
-    for (const input of group.findAll('input')) expect(input.attributes('aria-describedby')?.split(/\s+/) ?? []).not.toContain(id)
-  } finally { wrapper.unmount() }
+    for (const input of group.findAll('input'))
+      expect(input.attributes('aria-describedby')?.split(/\s+/) ?? []).not.toContain(id)
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 test('explicit transfer role and description remain owned by the caller', () => {
@@ -27,16 +35,22 @@ test('explicit transfer role and description remain owned by the caller', () => 
   try {
     expect(wrapper.get('.c-transfer').attributes('role')).toBe('region')
     expect(wrapper.get('.c-transfer').attributes('aria-describedby')).toBe('external')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 test('the transfer group can use its FormItem label without overriding explicit names or targets', async () => {
-  const labelAttrs = ref<Record<string, string>>({})
+  const labelTarget = ref<string>()
   const supplied = ref<Record<string, string>>({})
   const wrapper = mount(Form, {
     props: { editMode: 'direct', model: { value: [] } },
-    slots: { default: () => h(FormItem, { field: 'value', label: 'Items', labelAttrs: labelAttrs.value }, () =>
-      h(Transfer, { editMode: 'direct', data: [], ...supplied.value })) },
+    slots: {
+      default: () =>
+        h(FormItem, { field: 'value', label: 'Items', for: labelTarget.value }, () =>
+          h(Transfer, { editMode: 'direct', data: [], ...supplied.value }),
+        ),
+    },
   })
   try {
     const group = () => wrapper.get('.c-transfer')
@@ -51,22 +65,26 @@ test('the transfer group can use its FormItem label without overriding explicit 
     await nextTick()
     expect(group().attributes('aria-labelledby')).toBe('custom-label')
     supplied.value = {}
-    labelAttrs.value = { for: 'other-control' }
+    labelTarget.value = 'other-control'
     await nextTick()
     expect(group().attributes('aria-labelledby')).toBeUndefined()
-    labelAttrs.value = {}
+    labelTarget.value = undefined
     supplied.value = { role: 'presentation' }
     await nextTick()
     expect(group().attributes('role')).toBe('presentation')
     expect(group().attributes('aria-labelledby')).toBeUndefined()
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 test('a mixed native input and transfer follows explicit label target changes', async () => {
   const mixed = ref(true)
   const wrapper = mount(FormItem, {
     props: { label: 'Items', editMode: 'direct' },
-    slots: { default: () => [mixed.value ? h('input', { id: 'other' }) : null, h(Transfer, { data: [], editMode: 'direct' })] },
+    slots: {
+      default: () => [mixed.value ? h('input', { id: 'other' }) : null, h(Transfer, { data: [], editMode: 'direct' })],
+    },
   })
   try {
     const group = () => wrapper.get('.c-transfer')
@@ -74,15 +92,17 @@ test('a mixed native input and transfer follows explicit label target changes', 
     await flushPromises()
     expect(group().attributes('aria-labelledby')).toBeUndefined()
     expect(wrapper.get('[role=group]').attributes('aria-labelledby')).toBe(labelId)
-    await wrapper.setProps({ labelAttrs: { for: 'other' } })
+    await wrapper.setProps({ for: 'other' })
     expect(wrapper.get('label').attributes('for')).toBe('other')
     expect(group().attributes('aria-labelledby')).toBeUndefined()
-    await wrapper.setProps({ labelAttrs: {} })
+    await wrapper.setProps({ for: undefined })
     await flushPromises()
     expect(group().attributes('aria-labelledby')).toBeUndefined()
     expect(wrapper.get('[role=group]').attributes('aria-labelledby')).toBe(labelId)
     mixed.value = false
     await flushPromises()
     expect(group().attributes('aria-labelledby')).toBe(labelId)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

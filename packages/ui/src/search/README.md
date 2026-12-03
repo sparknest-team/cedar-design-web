@@ -109,7 +109,7 @@ permalink: /components/search/
 
 活动关键词输入独占配置的 id；外侧参照和关闭后缓存的输入使用不同内部 id，并退出辅助技术和 Tab 顺序。可见 label 关联对应输入，ariaLabel 优先于标签文案；字段选择器提供字段选择语义，关键词输入使用独立名称。
 
-关键词输入框通过 inputAttrs.name 参与原生表单提交。
+关键词输入框通过 `name` 参与原生表单提交。
 
 direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 dblclick 模式确认后更新关键词。cancel 结束历史界面，业务负责取消自己的请求。非空 recent-searches 才会打开历史界面，切换为阅读模式会释放历史状态。loading 由业务控制，编辑仍可用，重复搜索被阻止；普通 search/change 通知返回的 Promise 不控制等待。
 
@@ -171,7 +171,6 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 | `text-color` | 关键词文字颜色 | `string` | `undefined` |
 | `focus-color` | 聚焦提示和支持的边框颜色 | `string` | `undefined` |
 | `blur-color` | 未聚焦提示颜色 | `string` | `undefined` |
-| `input-attrs` | 原生输入属性；活动编辑器身份和单份表单提交由组件管理 | `Record<string, unknown>` | `undefined` |
 | `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 
@@ -253,7 +252,7 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 
 ### Input 属性透传
 
-inputAttrs 的原生 name、form、ARIA 和数据属性按编辑器归属传递；autocomplete 沿用 Input 的 off 策略。组件管理 id、name、tabindex、aria-hidden 和等待状态，保证活动输入和缓存输入不争用原生身份。
+顶层的原生 name、form、ARIA 和数据属性按编辑器归属传递；autocomplete 沿用 Input 的 off 策略。组件管理 id、name、tabindex、aria-hidden 和等待状态，保证活动输入和缓存输入不争用原生身份。
 
 ## CSS Variables
 

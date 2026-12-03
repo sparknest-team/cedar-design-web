@@ -31,9 +31,6 @@ test('workspace dependencies resolve to existing source without es/lib build art
   assert.equal(resolveSource('@cedar-design/icons-vue-extra'), undefined)
 })
 test('UI package entry points resolve to source without a package build', () => {
-  const triggerServer = resolveSource('@cedar-design/ui-vue/trigger/server')
-  assert.ok(triggerServer.endsWith('/ui/trigger-server.cjs'))
-  assert.ok(existsSync(triggerServer))
   for (const entry of ['', '/scheduler/core', '/table/core', '/table/core/style', '/button/style']) {
     const target = resolveSource('@cedar-design/ui-vue' + entry)
     assert.ok(target, entry)

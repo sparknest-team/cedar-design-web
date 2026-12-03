@@ -95,7 +95,6 @@ const currentOptions: DatePickerOptions = { showNowButton: false }
 const rangeInteraction: DateRangePickerProps = { exchangeTime: false, showCurrent: false }
 // @ts-expect-error Removed pre-release current action name.
 const oldNow: DatePickerProps = { showNowBtn: true }
-// @ts-expect-error Range panels do not offer single-current selection.
 const rangeNow: DateRangePickerProps = { showNowButton: true }
 void [currentPanel, currentOptions, rangeInteraction, oldNow, rangeNow]
 

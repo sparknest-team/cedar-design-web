@@ -8,11 +8,19 @@ import FormItem from '../FormItem.vue'
 it('keeps an explicitly named mixed group and independent control names as controls change', async () => {
   const showNative = ref(true)
   const wrapper = mount({
-    setup: () => () => h(FormItem, { label: 'Contact', labelComponent: 'span', labelAttrs: { id: 'contact-label' } }, () =>
-      h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
-        h(Input, { 'aria-label': 'Email' }),
-        showNative.value ? h('input', { 'aria-label': 'Phone' }) : null,
-      ])),
+    setup: () => () =>
+      h(
+        FormItem,
+        { labelComponent: 'span' },
+        {
+          label: () => h('span', { id: 'contact-label' }, 'Contact'),
+          default: () =>
+            h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
+              h(Input, { 'aria-label': 'Email' }),
+              showNative.value ? h('input', { 'aria-label': 'Phone' }) : null,
+            ]),
+        },
+      ),
   })
   try {
     expect(wrapper.get('[role="group"]').attributes('aria-labelledby')).toBe('contact-label')
@@ -30,11 +38,23 @@ it('keeps an explicitly named mixed group and independent control names as contr
 })
 
 it('renders the mixed group and its control names on the server', async () => {
-  const html = await renderToString(createSSRApp({ render: () =>
-    h(FormItem, { label: 'Contact', labelComponent: 'span', labelAttrs: { id: 'contact-label' } }, () =>
-      h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
-        h(Input, { 'aria-label': 'Email' }), h('input', { 'aria-label': 'Phone' }),
-      ])) }))
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(
+          FormItem,
+          { labelComponent: 'span' },
+          {
+            label: () => h('span', { id: 'contact-label' }, 'Contact'),
+            default: () =>
+              h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
+                h(Input, { 'aria-label': 'Email' }),
+                h('input', { 'aria-label': 'Phone' }),
+              ]),
+          },
+        ),
+    }),
+  )
   const container = document.createElement('div')
   container.innerHTML = html
   expect(container.querySelector('#contact-label')?.textContent).toContain('Contact')

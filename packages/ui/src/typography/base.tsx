@@ -1,35 +1,35 @@
 import {
-  defineComponent,
-  VNode,
-  toRefs,
   computed,
-  ref,
-  onBeforeUnmount,
+  defineComponent,
   onActivated,
+  onBeforeUnmount,
   onDeactivated,
-  VNodeTypes,
-  watch,
-  reactive,
   onMounted,
   onUpdated,
+  reactive,
+  ref,
+  toRefs,
+  VNode,
+  VNodeTypes,
+  watch,
 } from 'vue'
 import type { CSSProperties } from 'vue'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
+import ResizeObserver from '../_components/resize-observer'
+import useMergeState from '../_hooks/use-merge-state'
+import { clipboard } from '../_utils/clipboard'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isObject } from '../_utils/is'
-import type { EllipsisConfig, EllipsisInternalConfig } from './types'
+import { omit } from '../_utils/omit'
+import { caf, raf } from '../_utils/raf'
+import { useI18n } from '../locale'
+import Popover from '../popover'
+import Tooltip from '../tooltip'
 import EditContent from './EditContent.vue'
 import Operations from './Operations.vue'
-import ResizeObserver from '../_components/resize-observer'
-import { omit } from '../_utils/omit'
-import useMergeState from '../_hooks/use-merge-state'
-import measure from './utils/measure'
-import { clipboard } from '../_utils/clipboard'
-import { caf, raf } from '../_utils/raf'
-import Tooltip from '../tooltip'
-import Popover from '../popover'
-import { useI18n } from '../locale'
 import { typographyBaseInternalProps } from './props'
 import type { TypographyBaseProps } from './props'
+import type { EllipsisConfig, EllipsisInternalConfig } from './types'
+import measure from './utils/measure'
 
 interface BaseInternalProps extends TypographyBaseProps {
   component?: keyof HTMLElementTagNameMap
@@ -104,7 +104,7 @@ export default defineComponent({
      * @zh 开始编辑
      * @en Edit start
      */
-    "edit-start": () => true,
+    'edit-start': () => true,
     /**
      * @zh 编辑内容变化
      * @en Edit content change
@@ -116,7 +116,7 @@ export default defineComponent({
      * @zh 编辑结束
      * @en Edit end
      */
-    "edit-end": () => true,
+    'edit-end': () => true,
     'update:editing': (editing: boolean) => true,
     /**
      * @zh 复制
@@ -235,7 +235,12 @@ export default defineComponent({
             if (cancelled) return
             cleanup()
             if (!available() || mergeEditing.value || !rootRef.value?.isConnected) return
-            if (doc.activeElement !== doc.body && doc.activeElement !== doc.documentElement && doc.activeElement !== previousFocus) return
+            if (
+              doc.activeElement !== doc.body &&
+              doc.activeElement !== doc.documentElement &&
+              doc.activeElement !== previousFocus
+            )
+              return
             const button = rootRef.value.querySelector<HTMLButtonElement>(`.${prefixCls}-operation-edit`)
             if (button && !button.disabled) button.focus()
           }, 0)
@@ -276,12 +281,17 @@ export default defineComponent({
       emit('copy', text)
       if (!current()) return
 
-      copyTimer = setTimeout(() => {
-        if (!current()) return
-        copyGeneration++
-        copyTimer = null
-        isCopied.value = false
-      }, Number.isFinite(copyDelay.value) && copyDelay.value >= 0 && copyDelay.value <= 2147483647 ? copyDelay.value : 3000)
+      copyTimer = setTimeout(
+        () => {
+          if (!current()) return
+          copyGeneration++
+          copyTimer = null
+          isCopied.value = false
+        },
+        Number.isFinite(copyDelay.value) && copyDelay.value >= 0 && copyDelay.value <= 2147483647
+          ? copyDelay.value
+          : 3000,
+      )
     }
 
     watch([copyable, copyDelay, () => props.disabled], cancelCopy, { flush: 'sync' })
@@ -361,7 +371,13 @@ export default defineComponent({
 
     function calEllipsis(generation: number) {
       const element = wrapperRef.value
-      const current = () => available() && generation === measureGeneration && element === wrapperRef.value && !!ellipsis.value && !expanded.value && !mergeEditing.value
+      const current = () =>
+        available() &&
+        generation === measureGeneration &&
+        element === wrapperRef.value &&
+        !!ellipsis.value &&
+        !expanded.value &&
+        !mergeEditing.value
       if (!element || !current()) return
 
       const { ellipsis: measuredEllipsis, text } = measure(
@@ -387,7 +403,8 @@ export default defineComponent({
 
     function resizeOnNextFrame() {
       cancelMeasurement()
-      const needCalEllipsis = available() && ellipsis.value && !expanded.value && !mergeEditing.value && !ellipsisConfig.value.css
+      const needCalEllipsis =
+        available() && ellipsis.value && !expanded.value && !mergeEditing.value && !ellipsisConfig.value.css
       if (!needCalEllipsis) return
 
       const generation = measureGeneration
@@ -432,17 +449,22 @@ export default defineComponent({
       () => [ellipsisConfig.value, expanded.value, mergeEditing.value],
       () => {
         resizeOnNextFrame()
-      }, { flush: 'sync' },
+      },
+      { flush: 'sync' },
     )
 
-    watch(ellipsis, (newVal) => {
-      if (newVal) {
-        resizeOnNextFrame()
-      } else {
-        cancelMeasurement()
-        isEllipsis.value = false
-      }
-    }, { flush: 'sync' })
+    watch(
+      ellipsis,
+      (newVal) => {
+        if (newVal) {
+          resizeOnNextFrame()
+        } else {
+          cancelMeasurement()
+          isEllipsis.value = false
+        }
+      },
+      { flush: 'sync' },
+    )
 
     let children: VNode[] = []
 
@@ -469,16 +491,36 @@ export default defineComponent({
       }
     }
 
-    onMounted(() => { observeContent(); updateFullText() })
-    onUpdated(() => { observeContent(); updateFullText() })
+    onMounted(() => {
+      observeContent()
+      updateFullText()
+    })
+    onUpdated(() => {
+      observeContent()
+      updateFullText()
+    })
     const showCSSTooltip = ref(false)
 
     const calTooltip = () => {
-      if (available() && !expanded.value && !mergeEditing.value && ellipsisConfig.value.css && wrapperRef.value && contentRef.value) {
+      if (
+        available() &&
+        !expanded.value &&
+        !mergeEditing.value &&
+        ellipsisConfig.value.css &&
+        wrapperRef.value &&
+        contentRef.value
+      ) {
         const generation = measureGeneration
-        const wrapper = wrapperRef.value, content = contentRef.value
+        const wrapper = wrapperRef.value,
+          content = contentRef.value
         const _show = content.offsetHeight > wrapper.offsetHeight
-        if (!available() || generation !== measureGeneration || wrapper !== wrapperRef.value || content !== contentRef.value) return
+        if (
+          !available() ||
+          generation !== measureGeneration ||
+          wrapper !== wrapperRef.value ||
+          content !== contentRef.value
+        )
+          return
         if (_show !== showCSSTooltip.value) {
           showCSSTooltip.value = _show
           emit('ellipsis', _show)
@@ -526,17 +568,24 @@ export default defineComponent({
 
         return (
           <Component ref={rootRef} class={classNames.value} {...attrs}>
-          <span ref={contentRef} aria-hidden="true" inert={true} style={{ position: 'fixed', top: '-100000px', left: '-100000px', pointerEvents: 'none' }}>{children}</span>
-          <EditContent
-            text={_editText}
-            inputAttrs={inputAttrs}
-            onChange={(text: string) => {
-              if (text !== _editText) {
-                onEditChange(text)
-              }
-            }}
-            onEnd={onEditEnd}
-          />
+            <span
+              ref={contentRef}
+              aria-hidden="true"
+              inert={true}
+              style={{ position: 'fixed', top: '-100000px', left: '-100000px', pointerEvents: 'none' }}
+            >
+              {children}
+            </span>
+            <EditContent
+              text={_editText}
+              {...inputAttrs}
+              onChange={(text: string) => {
+                if (text !== _editText) {
+                  onEditChange(text)
+                }
+              }}
+              onEnd={onEditEnd}
+            />
           </Component>
         )
       }
@@ -575,13 +624,27 @@ export default defineComponent({
 
       return (
         <ResizeObserver onResize={createResizeHandler()}>
-          <Component class={classNames.value} ref={(element) => { rootRef.value = element as HTMLElement; wrapperRef.value = element }} {...titleAttrs} {...attrs}>
+          <Component
+            class={classNames.value}
+            ref={(element) => {
+              rootRef.value = element as HTMLElement
+              wrapperRef.value = element
+            }}
+            {...titleAttrs}
+            {...attrs}
+          >
             <span
               ref={contentRef}
               aria-hidden={showEllipsis ? 'true' : undefined}
               inert={showEllipsis ? true : undefined}
-              style={showEllipsis ? { position: 'fixed', top: '-100000px', left: '-100000px', pointerEvents: 'none' } : undefined}
-            >{Content}</span>
+              style={
+                showEllipsis
+                  ? { position: 'fixed', top: '-100000px', left: '-100000px', pointerEvents: 'none' }
+                  : undefined
+              }
+            >
+              {Content}
+            </span>
             {showEllipsis && showTooltip ? (
               <TooltipComponent
                 {...tooltipProps}
@@ -591,7 +654,9 @@ export default defineComponent({
               >
                 <span>{Truncated}</span>
               </TooltipComponent>
-            ) : showEllipsis ? Truncated : null}
+            ) : showEllipsis ? (
+              Truncated
+            ) : null}
             {showEllipsis ? ellipsisStr : null}
             {suffix}
             {renderOperations()}

@@ -1,6 +1,7 @@
 <template>
   <MenuView :options="viewOptions">
     <template v-if="$slots.default" #default><slot /></template>
+    <template v-if="$slots.reference" #reference="scope"><slot name="reference" v-bind="scope" /></template>
     <template v-if="$slots.content" #content><slot name="content" /></template>
     <template v-if="$slots.footer" #footer><slot name="footer" /></template>
   </MenuView>
@@ -11,7 +12,7 @@ import { computed, h, nextTick, provide, ref, watch } from 'vue'
 import { createNamespace } from '../_utils/global-config'
 import type { TriggerInstance } from '../trigger'
 import { useTriggerState } from '../trigger/state'
-import Trigger from '../trigger/trigger'
+import { SemanticTrigger as Trigger } from '../trigger/trigger'
 import { rootTriggerAppearance } from './appearance'
 import { menuInjectionKey } from './context'
 import { useMenuKeyboard } from './keyboard'

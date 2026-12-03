@@ -3,42 +3,58 @@ import Affix from '../src/affix'
 import OriginalAffix from '../src/affix/Affix.vue'
 import Alert from '../src/alert'
 import OriginalAlert from '../src/alert/Alert.vue'
+import Anchor from '../src/anchor'
+import OriginalAnchor from '../src/anchor/Anchor.vue'
+import OriginalAnchorLink from '../src/anchor/AnchorLink.vue'
 import Badge from '../src/badge'
 import OriginalBadge from '../src/badge/Badge.vue'
-import Card from '../src/card'
-import OriginalCard from '../src/card/Card.vue'
-import Divider from '../src/divider'
-import OriginalDivider from '../src/divider/Divider.vue'
-import Empty from '../src/empty'
-import OriginalEmpty from '../src/empty/Empty.vue'
-import Link from '../src/link'
-import OriginalLink from '../src/link/Link.vue'
-import Paper from '../src/paper'
-import OriginalPaper from '../src/paper/Paper.vue'
-import Progress from '../src/progress'
-import OriginalProgress from '../src/progress/Progress.vue'
-import Rate from '../src/rate'
-import OriginalRate from '../src/rate/presentation'
 import Calendar from '../src/calendar'
 import OriginalCalendar from '../src/calendar/calendar'
+import Card from '../src/card'
+import OriginalCard from '../src/card/Card.vue'
 import Color from '../src/color'
-import OriginalColor from '../src/color/presentation'
 import ColorPicker from '../src/color-picker'
 import OriginalColorPicker from '../src/color-picker/color-picker'
+import OriginalColor from '../src/color/presentation'
 import ConfigProvider from '../src/config-provider'
 import OriginalConfigProvider from '../src/config-provider/ConfigProvider.vue'
 import CountTo from '../src/count-to'
 import OriginalCountTo from '../src/count-to/CountTo.vue'
 import Countdown from '../src/countdown'
 import OriginalCountdown from '../src/countdown/Countdown.vue'
+import Descriptions from '../src/descriptions'
+import OriginalDescriptions from '../src/descriptions/descriptions'
+import OriginalDescriptionsDescriptionsItem from '../src/descriptions/DescriptionsItem.vue'
+import Divider from '../src/divider'
+import OriginalDivider from '../src/divider/Divider.vue'
+import Drawer, { _DrawerComponent } from '../src/drawer'
+import type { DrawerMethod } from '../src/drawer'
+import Empty from '../src/empty'
+import OriginalEmpty from '../src/empty/Empty.vue'
 import FieldDecorator from '../src/field-decorator'
 import OriginalFieldDecorator from '../src/field-decorator/FieldDecorator.vue'
 import FilterForm from '../src/filter-form'
 import OriginalFilterForm from '../src/filter-form/FilterForm.vue'
 import Icon from '../src/icon'
 import OriginalIcon from '../src/icon/Icon.vue'
+import InfiniteScroll from '../src/infinite-scroll'
+import OriginalInfiniteScroll from '../src/infinite-scroll/infinite-scroll.vue'
 import InputNumber from '../src/input-number'
 import OriginalInputNumber from '../src/input-number/presentation'
+import type { WithNativeFieldAttributes } from '../src/input/native-attrs'
+import Layout from '../src/layout'
+import OriginalLayoutContent from '../src/layout/Content.vue'
+import OriginalLayoutFooter from '../src/layout/Footer.vue'
+import OriginalLayoutHeader from '../src/layout/Header.vue'
+import OriginalLayout from '../src/layout/Layout.vue'
+import OriginalLayoutSider from '../src/layout/Sider.vue'
+import Link from '../src/link'
+import OriginalLink from '../src/link/Link.vue'
+import Loading from '../src/loading'
+import OriginalLoading from '../src/loading/Loading.vue'
+import Map from '../src/map'
+import OriginalMap from '../src/map/map'
+import OriginalMapSelect from '../src/map/map-select'
 import OverflowList from '../src/overflow-list'
 import OriginalOverflowList from '../src/overflow-list/overflow-list'
 import Overlay from '../src/overlay'
@@ -47,59 +63,18 @@ import PageHeader from '../src/page-header'
 import OriginalPageHeader from '../src/page-header/PageHeader.vue'
 import Pagination from '../src/pagination'
 import OriginalPagination from '../src/pagination/Pagination.vue'
-import Slider from '../src/slider'
-import OriginalSlider from '../src/slider/presentation'
-import Switch from '../src/switch'
-import OriginalSwitch from '../src/switch/presentation'
-import Textarea from '../src/textarea'
-import OriginalTextarea from '../src/textarea/presentation'
-import TreeSelect from '../src/tree-select'
-import OriginalTreeSelect from '../src/tree-select/presentation'
-import VerificationCode from '../src/verification-code'
-import OriginalVerificationCode from '../src/verification-code/presentation'
-import Watermark from '../src/watermark'
-import OriginalWatermark from '../src/watermark/watermark'
-import Anchor from '../src/anchor'
-import OriginalAnchor from '../src/anchor/Anchor.vue'
-import OriginalAnchorLink from '../src/anchor/AnchorLink.vue'
-import Descriptions from '../src/descriptions'
-import OriginalDescriptions from '../src/descriptions/descriptions'
-import OriginalDescriptionsDescriptionsItem from '../src/descriptions/DescriptionsItem.vue'
-import Layout from '../src/layout'
-import OriginalLayout from '../src/layout/Layout.vue'
-import OriginalLayoutHeader from '../src/layout/Header.vue'
-import OriginalLayoutContent from '../src/layout/Content.vue'
-import OriginalLayoutFooter from '../src/layout/Footer.vue'
-import OriginalLayoutSider from '../src/layout/Sider.vue'
-import Map from '../src/map'
-import OriginalMap from '../src/map/map'
-import OriginalMapSelect from '../src/map/map-select'
-import Table from '../src/table'
-import OriginalTable from '../src/table/table'
-import OriginalTableThead from '../src/table/table-thead'
-import OriginalTableTbody from '../src/table/table-tbody'
-import OriginalTableTr from '../src/table/table-tr'
-import OriginalTableTh from '../src/table/table-th'
-import OriginalTableTd from '../src/table/table-td'
-import OriginalTableColumn from '../src/table/table-column'
-import Timeline from '../src/timeline'
-import OriginalTimeline from '../src/timeline/timeline'
-import OriginalTimelineItem from '../src/timeline/Item.vue'
-import Typography from '../src/typography'
-import OriginalTypography from '../src/typography/Typography.vue'
-import OriginalTypographyParagraph from '../src/typography/paragraph'
-import OriginalTypographyTitle from '../src/typography/title'
-import OriginalTypographyText from '../src/typography/text'
-import InfiniteScroll from '../src/infinite-scroll'
-import OriginalInfiniteScroll from '../src/infinite-scroll/infinite-scroll.vue'
-import Loading from '../src/loading'
-import OriginalLoading from '../src/loading/Loading.vue'
+import Paper from '../src/paper'
+import OriginalPaper from '../src/paper/Paper.vue'
 import Popconfirm from '../src/popconfirm'
 import OriginalPopconfirm from '../src/popconfirm/Popconfirm.vue'
 import Popover from '../src/popover'
 import OriginalPopover from '../src/popover/Popover.vue'
+import Progress from '../src/progress'
 import ProgressGroup from '../src/progress-group'
 import OriginalProgressGroup from '../src/progress-group/ProgressGroup.vue'
+import OriginalProgress from '../src/progress/Progress.vue'
+import Rate from '../src/rate'
+import OriginalRate from '../src/rate/presentation'
 import ResizeBox from '../src/resize-box'
 import OriginalResizeBox from '../src/resize-box/ResizeBox.vue'
 import Result from '../src/result'
@@ -112,27 +87,53 @@ import Search from '../src/search'
 import OriginalSearch from '../src/search/search.vue'
 import Segmented from '../src/segmented'
 import OriginalSegmented from '../src/segmented/segmented'
+import Slider from '../src/slider'
+import OriginalSlider from '../src/slider/presentation'
 import Space from '../src/space'
 import OriginalSpace from '../src/space/space'
+import Split from '../src/split'
 import SplitButton from '../src/split-button'
 import OriginalSplitButton from '../src/split-button/SplitButton.vue'
-import Split from '../src/split'
 import OriginalSplit from '../src/split/Split.vue'
 import Statistic from '../src/statistic'
 import OriginalStatistic from '../src/statistic/Statistic.vue'
+import Switch from '../src/switch'
+import OriginalSwitch from '../src/switch/presentation'
+import Table from '../src/table'
+import OriginalTable from '../src/table/table'
+import OriginalTableColumn from '../src/table/table-column'
+import OriginalTableTbody from '../src/table/table-tbody'
+import OriginalTableTd from '../src/table/table-td'
+import OriginalTableTh from '../src/table/table-th'
+import OriginalTableThead from '../src/table/table-thead'
+import OriginalTableTr from '../src/table/table-tr'
 import Tag from '../src/tag'
 import OriginalTag from '../src/tag/Tag.vue'
-import Tooltip from '../src/tooltip'
+import Textarea from '../src/textarea'
+import OriginalTextarea from '../src/textarea/presentation'
+import Timeline from '../src/timeline'
+import OriginalTimelineItem from '../src/timeline/Item.vue'
+import OriginalTimeline from '../src/timeline/timeline'
+import Tooltip, { vTooltip as OriginalTooltipDirective } from '../src/tooltip'
 import OriginalTooltip from '../src/tooltip/Tooltip.vue'
-import { vTooltip as OriginalTooltipDirective } from '../src/tooltip'
 import Transfer from '../src/transfer'
 import OriginalTransfer from '../src/transfer/presentation'
 import Tree from '../src/tree'
+import TreeSelect from '../src/tree-select'
+import OriginalTreeSelect from '../src/tree-select/presentation'
 import OriginalTree from '../src/tree/Tree.vue'
 import Trigger from '../src/trigger'
 import OriginalTrigger from '../src/trigger/trigger'
-import Drawer, { _DrawerComponent } from '../src/drawer'
-import type { DrawerMethod } from '../src/drawer'
+import Typography from '../src/typography'
+import OriginalTypographyParagraph from '../src/typography/paragraph'
+import OriginalTypographyText from '../src/typography/text'
+import OriginalTypographyTitle from '../src/typography/title'
+import OriginalTypography from '../src/typography/Typography.vue'
+import VerificationCode from '../src/verification-code'
+import OriginalVerificationCode from '../src/verification-code/presentation'
+import Watermark from '../src/watermark'
+import OriginalWatermark from '../src/watermark/watermark'
+
 type Assert<T extends true> = T
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
 const inferAffix = () => withInstall(OriginalAffix, Object.assign(OriginalAffix, {}), { components: [OriginalAffix] })
@@ -147,7 +148,8 @@ export type _BadgeCompatibility = BadgeCompatibility
 const inferCard = () => withInstall(OriginalCard, Object.assign(OriginalCard, {}), { components: [OriginalCard] })
 type CardCompatibility = Assert<Same<ReturnType<typeof inferCard>, typeof Card>>
 export type _CardCompatibility = CardCompatibility
-const inferDivider = () => withInstall(OriginalDivider, Object.assign(OriginalDivider, {}), { components: [OriginalDivider] })
+const inferDivider = () =>
+  withInstall(OriginalDivider, Object.assign(OriginalDivider, {}), { components: [OriginalDivider] })
 type DividerCompatibility = Assert<Same<ReturnType<typeof inferDivider>, typeof Divider>>
 export type _DividerCompatibility = DividerCompatibility
 const inferEmpty = () => withInstall(OriginalEmpty, Object.assign(OriginalEmpty, {}), { components: [OriginalEmpty] })
@@ -159,7 +161,8 @@ export type _LinkCompatibility = LinkCompatibility
 const inferPaper = () => withInstall(OriginalPaper)
 type PaperCompatibility = Assert<Same<ReturnType<typeof inferPaper>, typeof Paper>>
 export type _PaperCompatibility = PaperCompatibility
-const inferProgress = () => withInstall(OriginalProgress, Object.assign(OriginalProgress, {}), { components: [OriginalProgress] })
+const inferProgress = () =>
+  withInstall(OriginalProgress, Object.assign(OriginalProgress, {}), { components: [OriginalProgress] })
 type ProgressCompatibility = Assert<Same<ReturnType<typeof inferProgress>, typeof Progress>>
 export type _ProgressCompatibility = ProgressCompatibility
 const inferRate = () => withInstall(OriginalRate, Object.assign(OriginalRate, {}), { components: [OriginalRate] })
@@ -203,23 +206,58 @@ export type _TextareaCompatibility = Assert<Same<ReturnType<typeof inferTextarea
 const inferTreeSelect = () => withInstall(OriginalTreeSelect, Object.assign(OriginalTreeSelect, {}))
 export type _TreeSelectCompatibility = Assert<Same<ReturnType<typeof inferTreeSelect>, typeof TreeSelect>>
 const inferVerificationCode = () => withInstall(OriginalVerificationCode, Object.assign(OriginalVerificationCode, {}))
-export type _VerificationCodeCompatibility = Assert<Same<ReturnType<typeof inferVerificationCode>, typeof VerificationCode>>
+export type _VerificationCodeCompatibility = Assert<
+  Same<ReturnType<typeof inferVerificationCode>, typeof VerificationCode>
+>
 const inferWatermark = () => withInstall(OriginalWatermark, Object.assign(OriginalWatermark, {}))
 export type _WatermarkCompatibility = Assert<Same<ReturnType<typeof inferWatermark>, typeof Watermark>>
 
 const inferAnchor = () => withInstall(OriginalAnchor, Object.assign(OriginalAnchor, { Link: OriginalAnchorLink }))
 export type _AnchorCompatibility = Assert<Same<ReturnType<typeof inferAnchor>, typeof Anchor>>
-const inferDescriptions = () => withInstall(OriginalDescriptions, Object.assign(OriginalDescriptions, { DescriptionsItem: OriginalDescriptionsDescriptionsItem }))
+const inferDescriptions = () =>
+  withInstall(
+    OriginalDescriptions,
+    Object.assign(OriginalDescriptions, { DescriptionsItem: OriginalDescriptionsDescriptionsItem }),
+  )
 export type _DescriptionsCompatibility = Assert<Same<ReturnType<typeof inferDescriptions>, typeof Descriptions>>
-const inferLayout = () => withInstall(OriginalLayout, Object.assign(OriginalLayout, { Header: OriginalLayoutHeader, Content: OriginalLayoutContent, Footer: OriginalLayoutFooter, Sider: OriginalLayoutSider }))
+const inferLayout = () =>
+  withInstall(
+    OriginalLayout,
+    Object.assign(OriginalLayout, {
+      Header: OriginalLayoutHeader,
+      Content: OriginalLayoutContent,
+      Footer: OriginalLayoutFooter,
+      Sider: OriginalLayoutSider,
+    }),
+  )
 export type _LayoutCompatibility = Assert<Same<ReturnType<typeof inferLayout>, typeof Layout>>
 const inferMap = () => withInstall(OriginalMap, Object.assign(OriginalMap, { Select: OriginalMapSelect }))
 export type _MapCompatibility = Assert<Same<ReturnType<typeof inferMap>, typeof Map>>
-const inferTable = () => withInstall(OriginalTable, Object.assign(OriginalTable, { Thead: OriginalTableThead, Tbody: OriginalTableTbody, Tr: OriginalTableTr, Th: OriginalTableTh, Td: OriginalTableTd, Column: OriginalTableColumn }))
+const inferTable = () =>
+  withInstall(
+    OriginalTable,
+    Object.assign(OriginalTable, {
+      Thead: OriginalTableThead,
+      Tbody: OriginalTableTbody,
+      Tr: OriginalTableTr,
+      Th: OriginalTableTh,
+      Td: OriginalTableTd,
+      Column: OriginalTableColumn,
+    }),
+  )
 export type _TableCompatibility = Assert<Same<ReturnType<typeof inferTable>, typeof Table>>
-const inferTimeline = () => withInstall(OriginalTimeline, Object.assign(OriginalTimeline, { Item: OriginalTimelineItem }))
+const inferTimeline = () =>
+  withInstall(OriginalTimeline, Object.assign(OriginalTimeline, { Item: OriginalTimelineItem }))
 export type _TimelineCompatibility = Assert<Same<ReturnType<typeof inferTimeline>, typeof Timeline>>
-const inferTypography = () => withInstall(OriginalTypography, Object.assign(OriginalTypography, { Paragraph: OriginalTypographyParagraph, Title: OriginalTypographyTitle, Text: OriginalTypographyText }))
+const inferTypography = () =>
+  withInstall(
+    OriginalTypography,
+    Object.assign(OriginalTypography, {
+      Paragraph: OriginalTypographyParagraph,
+      Title: OriginalTypographyTitle,
+      Text: OriginalTypographyText,
+    }),
+  )
 export type _TypographyCompatibility = Assert<Same<ReturnType<typeof inferTypography>, typeof Typography>>
 
 const inferInfiniteScroll = () => withInstall(OriginalInfiniteScroll, Object.assign(OriginalInfiniteScroll, {}))
@@ -240,7 +278,7 @@ const inferScheduler = () => withInstall(OriginalScheduler)
 export type _SchedulerCompatibility = Assert<Same<ReturnType<typeof inferScheduler>, typeof Scheduler>>
 const inferScrollbar = () => withInstall(OriginalScrollbar, Object.assign(OriginalScrollbar, {}))
 export type _ScrollbarCompatibility = Assert<Same<ReturnType<typeof inferScrollbar>, typeof Scrollbar>>
-const inferSearch = () => withInstall(OriginalSearch, Object.assign(OriginalSearch, {}))
+const inferSearch = () => withInstall(OriginalSearch as WithNativeFieldAttributes<typeof OriginalSearch>)
 export type _SearchCompatibility = Assert<Same<ReturnType<typeof inferSearch>, typeof Search>>
 const inferSegmented = () => withInstall(OriginalSegmented, Object.assign(OriginalSegmented, {}))
 export type _SegmentedCompatibility = Assert<Same<ReturnType<typeof inferSegmented>, typeof Segmented>>
@@ -254,7 +292,8 @@ const inferStatistic = () => withInstall(OriginalStatistic)
 export type _StatisticCompatibility = Assert<Same<ReturnType<typeof inferStatistic>, typeof Statistic>>
 const inferTag = () => withInstall(OriginalTag, Object.assign(OriginalTag, {}))
 export type _TagCompatibility = Assert<Same<ReturnType<typeof inferTag>, typeof Tag>>
-const inferTooltip = () => withInstall(OriginalTooltip, Object.assign(OriginalTooltip, { directive: OriginalTooltipDirective }))
+const inferTooltip = () =>
+  withInstall(OriginalTooltip, Object.assign(OriginalTooltip, { directive: OriginalTooltipDirective }))
 export type _TooltipCompatibility = Assert<Same<ReturnType<typeof inferTooltip>, typeof Tooltip>>
 const inferTransfer = () => withInstall(OriginalTransfer, Object.assign(OriginalTransfer, {}))
 export type _TransferCompatibility = Assert<Same<ReturnType<typeof inferTransfer>, typeof Transfer>>
