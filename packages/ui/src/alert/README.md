@@ -27,9 +27,6 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 <details>
 <summary>配置说明与使用限制</summary>
 
-#### 视觉变体
-
-
 #### 外观组合
 
 状态选项从 `default` 开始。
