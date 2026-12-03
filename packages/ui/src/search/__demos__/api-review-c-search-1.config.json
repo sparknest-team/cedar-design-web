@@ -73,11 +73,7 @@
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "'direct'",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -129,13 +125,7 @@
       "type": "xs / sm / md / lg / xl",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -172,10 +162,7 @@
       "type": "'square' | 'round'",
       "defaultValue": "'square'",
       "kind": "enum",
-      "options": [
-        "square",
-        "round"
-      ],
+      "options": ["square", "round"],
       "initial": "square"
     },
     {
@@ -212,10 +199,7 @@
       "type": "'cancel' | 'search'",
       "defaultValue": "'cancel'",
       "kind": "enum",
-      "options": [
-        "cancel",
-        "search"
-      ],
+      "options": ["cancel", "search"],
       "initial": "cancel"
     },
     {
@@ -296,14 +280,6 @@
       "initial": "{}"
     },
     {
-      "name": "input-attrs",
-      "type": "inputProps.inputAttrs",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "error",
       "type": "inputProps.error",
       "defaultValue": "undefined",
@@ -317,11 +293,7 @@
       "type": "string",
       "defaultValue": "",
       "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "label"
-      ]
+      "path": ["fields", 0, "label"]
     },
     {
       "name": "SearchField.value",
@@ -329,11 +301,7 @@
       "type": "string",
       "defaultValue": "",
       "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "value"
-      ]
+      "path": ["fields", 0, "value"]
     },
     {
       "name": "SearchField.placeholder",
@@ -341,17 +309,10 @@
       "type": "string",
       "defaultValue": "",
       "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "placeholder"
-      ]
+      "path": ["fields", 0, "placeholder"]
     }
   ],
-  "methodNames": [
-    "focus",
-    "blur"
-  ],
+  "methodNames": ["focus", "blur"],
   "events": [
     "update:modelValue",
     "update:modelField",
@@ -364,15 +325,7 @@
     "blur",
     "cancel"
   ],
-  "slotNames": [
-    "prefix",
-    "suffix",
-    "clear-icon",
-    "button-default",
-    "button-icon",
-    "label",
-    "action"
-  ],
+  "slotNames": ["prefix", "suffix", "clear-icon", "button-default", "button-icon", "label", "action"],
   "slotDefaults": {
     "prefix": true,
     "suffix": true,

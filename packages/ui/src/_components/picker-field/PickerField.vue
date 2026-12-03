@@ -22,7 +22,7 @@
           <span v-if="explicitRangeLabel" :id="endpointLabelId(index)" hidden>{{ endpointLabels[index] }}</span>
           <input
             v-bind="inputAttributes(index)"
-            :id="props.inputAttrs?.[index]?.id ?? (index === 0 ? controlId : controlId + '-' + index)"
+            :id="index === 0 ? controlId : controlId + '-' + index"
             :ref="(element) => setInput(element, index)"
             :class="[n('input'), (hint || !placeholders[index]) && n('input--hide-placeholder')]"
             :value="editing[index] ?? ''"
@@ -69,16 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  computed,
-  mergeProps,
-  nextTick,
-  ref,
-  useAttrs,
-  watch,
-  type ComponentPublicInstance,
-  type InputHTMLAttributes,
-} from 'vue'
+import { computed, nextTick, ref, useAttrs, watch, type ComponentPublicInstance, type InputHTMLAttributes } from 'vue'
 import { IconCalendar, IconClockCircle } from '@cedar-design/icons-vue'
 import { createNamespace } from '../../_utils/global-config'
 import type { WithNativeListeners } from '../../_utils/native-listener-types'
@@ -106,30 +97,8 @@ const hasFormLabel = Boolean(formLabel)
 const props = defineProps(pickerFieldProps)
 const attrs = useAttrs()
 function inputAttributes(index: number): InputHTMLAttributes & Record<string, unknown> {
-  const part = { ...(props.inputAttrs?.[index] ?? {}) }
-  for (const key of ['aria-label', 'aria-labelledby'] as const) {
-    if (part[key] === undefined || part[key] === null) {
-      delete part[key]
-    }
-  }
-  const common = splitInputAttrs(attrs).native
-  const merged = mergeProps(
-    common,
-    props.popupId ? { 'aria-controls': props.popupId } : {},
-    part as Record<string, unknown>,
-  )
-  const descriptions = [common['aria-describedby'], part['aria-describedby']].flatMap((value) =>
-    typeof value === 'string' ? value.split(/[ \t\n\f\r]+/).filter(Boolean) : [],
-  )
-  if (descriptions.length) {
-    merged['aria-describedby'] = [...new Set(descriptions)].join(' ')
-  }
-  if ('aria-label' in part && !('aria-labelledby' in part)) {
-    delete merged['aria-labelledby']
-  }
-  if ('aria-labelledby' in part && !('aria-label' in part)) {
-    delete merged['aria-label']
-  }
+  const merged = splitInputAttrs(attrs).native
+  if (props.popupId) merged['aria-controls'] = props.popupId
   if (
     explicitRangeLabel.value &&
     (merged['aria-label'] === undefined || merged['aria-label'] === null) &&
@@ -163,7 +132,7 @@ const groupLabelId = computed(() => {
   if (!label) {
     return undefined
   }
-  const ids = [props.inputAttrs?.[0]?.id ?? controlId.value, props.inputAttrs?.[1]?.id ?? `${controlId.value}-1`]
+  const ids = [controlId.value, `${controlId.value}-1`]
   return !label.target || ids.includes(label.target) ? label.id : undefined
 })
 const explicitRangeLabel = computed(() => (props.range && formLabel?.value?.target ? groupLabelId.value : undefined))

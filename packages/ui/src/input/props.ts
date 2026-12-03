@@ -1,9 +1,9 @@
 import type { PropType } from 'vue'
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { beforeFieldCommitProp, fieldEditModeProp, readPrettyProp } from '../_components/field-presentation/context'
 import { componentSizes, type ComponentSize } from '../_utils/constant'
 import { emptyTextProp, emptyValueProp, emptyValuesProp } from '../_utils/empty-value'
 import { popupContainerProp } from '../_utils/popup-container'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { isValidTextInputMaxLength, type TextInputMaxLength } from '../_utils/text-input-value'
 import { fieldLoadingProps, fieldVariants, type FieldDecoratorVariant } from '../field-decorator/props'
 
@@ -86,8 +86,6 @@ export const inputProps = {
   wordLength: Function as PropType<WordLength>,
   /** 自定义截断。 */
   wordSlice: Function as PropType<WordSlice>,
-  /** 原生 input 属性，受控字段由组件决定。 */
-  inputAttrs: Object as PropType<Record<string, unknown>>,
 }
 
 export const inputGroupProps = {

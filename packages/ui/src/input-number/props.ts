@@ -1,8 +1,8 @@
 import type { PropType } from 'vue'
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { ComponentSize } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldLoadingProps } from '../field-decorator/props'
 import { inputProps, type InputVariant } from '../input/props'
 import { isValidNumberMax, isValidNumberMin } from './number-value'
@@ -92,7 +92,5 @@ export const inputNumberProps = {
   },
   /** 未设置时继承 Group / FormItem / Form。 */
   readonly: inputProps.readonly,
-  /** 原生 input 补充属性，受控状态由组件决定。 */
-  inputAttrs: inputProps.inputAttrs,
 }
 export type InputNumberProps = ExtractPublicPropTypes<typeof inputNumberProps>

@@ -99,9 +99,11 @@ Tooltip 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | popup-offset | 沿方位主轴的距离 | `number` | `10` |
 | unmount-on-close | 关闭后卸载内容 | `boolean` | `true` |
 
-事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default` 和 `content`。公开 `open`、`close`、`resize`、`allowClose`、`getReference`、`setReference`、`focusReference`。
+事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`reference` 和 `content`。公开 `open`、`close`、`resize`、`allowClose`、`getReference`、`setReference`、`focusReference`。
 
-Tooltip 内容具有 `role="tooltip"`，打开时会把内容 ID 写入实际触发元素的 `aria-describedby`；与原有描述及 reference-attrs 中的描述合并去重；关闭、更换外部 reference 或卸载时移除提示 ID 并保留原有描述。
+触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
+
+Tooltip 内容具有 `role="tooltip"`，打开时会把内容 ID 写入实际触发元素的 `aria-describedby`；与触发元素自身的描述合并去重；关闭、更换外部 reference 或卸载时移除提示 ID 并保留原有描述。
 
 ## 使用说明
 

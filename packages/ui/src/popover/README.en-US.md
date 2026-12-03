@@ -39,20 +39,22 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 Popover inherits Trigger positioning, container, controlled state and `close` policies. `auto-fit-transform-origin` defaults to true; an omitted `animation-name` uses the Popover animation. `content-class` and `content-style` apply to the content panel; `popup-class` and `popup-style` apply to the outer positioning node. The instance exposes seven methods: `open`, `close`, `resize`, `allowClose`, `getReference`, `focusReference`, and `setReference`. Focus remains on the trigger when opening. The panel is non-modal and Tab order depends on its actual DOM mount location; provide an accessible keyboard path for interactive content.
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| title | Title | `string` | — |
-| content | Body | `string` | — |
-| trigger | Interaction | `TriggerEvent \| TriggerEvent[]`<br>`TriggerEvent: 'manual' \| 'hover' \| 'click' \| 'focus' \| 'contextMenu'` | `click` |
-| placement | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | `TriggerPlacement`<br>`'left' \| 'right' \| 'bottom' \| 'top' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end' \| 'left-start' \| 'left-end' \| 'right-start' \| 'right-end'` | `bottom` |
-| show-arrow | Show the arrow | `boolean` | `true` |
-| popup-offset | Main-axis distance | `number` | `10` |
-| unmount-on-close | Unmount content after closing; interaction drafts are retained by default | `boolean` | `false` |
-| close-on-click-reference | Close when the trigger is clicked again | `boolean` | `true` |
+| Prop                     | Description                                                                                                                                                                                                           | Type                                                                                                                                                                                       | Default  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| title                    | Title                                                                                                                                                                                                                 | `string`                                                                                                                                                                                   | —        |
+| content                  | Body                                                                                                                                                                                                                  | `string`                                                                                                                                                                                   | —        |
+| trigger                  | Interaction                                                                                                                                                                                                           | `TriggerEvent \| TriggerEvent[]`<br>`TriggerEvent: 'manual' \| 'hover' \| 'click' \| 'focus' \| 'contextMenu'`                                                                             | `click`  |
+| placement                | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | `TriggerPlacement`<br>`'left' \| 'right' \| 'bottom' \| 'top' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end' \| 'left-start' \| 'left-end' \| 'right-start' \| 'right-end'` | `bottom` |
+| show-arrow               | Show the arrow                                                                                                                                                                                                        | `boolean`                                                                                                                                                                                  | `true`   |
+| popup-offset             | Main-axis distance                                                                                                                                                                                                    | `number`                                                                                                                                                                                   | `10`     |
+| unmount-on-close         | Unmount content after closing; interaction drafts are retained by default                                                                                                                                             | `boolean`                                                                                                                                                                                  | `false`  |
+| close-on-click-reference | Close when the trigger is clicked again                                                                                                                                                                               | `boolean`                                                                                                                                                                                  | `true`   |
 
-Events: `update:open`, `open-change`, `open`, `opened`, `close`, `closed`, `click-outside`. Slots: `default`, `title`, `content`. Slots override same-name `content` props.
+Events: `update:open`, `open-change`, `open`, `opened`, `close`, `closed`, `click-outside`. Slots: `default`, `reference`, `title`, `content`. Slots override same-name `content` props.
 
-Panels have consistent content/title/body layers. Triggers are associated through `aria-controls`/`aria-expanded`; external references and SVG are also supported. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type through reference-attrs, ensure it matches the actual content semantics.
+For a nested button or a multi-root component, use `#reference="{ bindReference }"` and place `v-bind="bindReference()"` on one native reference element. Pass its own attributes to `bindReference(attrs)` to merge description IDs during server rendering.
+
+Panels have consistent content/title/body layers. Triggers are associated through `aria-controls`/`aria-expanded`; external references and SVG are also supported. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type on the reference element, ensure it matches the actual content semantics.
 
 ## Usage notes
 
@@ -74,24 +76,24 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-popover-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
-| `--c-popover-arrow-z-index` | `1` | `z-index` |
-| `--c-popover-background` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-popover-border-color` | `var(--c-sys-color-border-default)` | `border` |
-| `--c-popover-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-popover-border-width` | `1px` | `border` |
-| `--c-popover-box-shadow` | `var(--c-shadow2-down)` | `box-shadow` |
-| `--c-popover-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-popover-line-height` | `var(--c-line-height)` | `line-height` |
-| `--c-popover-padding-horizontal` | `var(--c-sys-space-7)` | `padding` |
-| `--c-popover-padding-vertical` | `var(--c-sys-space-6)` | `padding` |
-| `--c-popover-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-popover-title-content-gap` | `var(--c-sys-space-2)` | `margin-top` |
-| `--c-popover-title-font-size` | `var(--c-sys-font-size-lg)` | `font-size` |
-| `--c-popover-title-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
-| `--c-popover-title-text-color` | `var(--c-sys-color-content-primary)` | `color` |
+| Variable                         | Default / condition                     | Affected styles    |
+| -------------------------------- | --------------------------------------- | ------------------ |
+| `--c-popover-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition`       |
+| `--c-popover-arrow-z-index`      | `1`                                     | `z-index`          |
+| `--c-popover-background`         | `var(--c-sys-color-surface-overlay)`    | `background-color` |
+| `--c-popover-border-color`       | `var(--c-sys-color-border-default)`     | `border`           |
+| `--c-popover-border-radius`      | `var(--c-sys-radius-md)`                | `border-radius`    |
+| `--c-popover-border-width`       | `1px`                                   | `border`           |
+| `--c-popover-box-shadow`         | `var(--c-shadow2-down)`                 | `box-shadow`       |
+| `--c-popover-font-size`          | `var(--c-sys-font-size-md)`             | `font-size`        |
+| `--c-popover-line-height`        | `var(--c-line-height)`                  | `line-height`      |
+| `--c-popover-padding-horizontal` | `var(--c-sys-space-7)`                  | `padding`          |
+| `--c-popover-padding-vertical`   | `var(--c-sys-space-6)`                  | `padding`          |
+| `--c-popover-text-color`         | `var(--c-sys-color-content-secondary)`  | `color`            |
+| `--c-popover-title-content-gap`  | `var(--c-sys-space-2)`                  | `margin-top`       |
+| `--c-popover-title-font-size`    | `var(--c-sys-font-size-lg)`             | `font-size`        |
+| `--c-popover-title-font-weight`  | `var(--c-sys-font-weight-medium)`       | `font-weight`      |
+| `--c-popover-title-text-color`   | `var(--c-sys-color-content-primary)`    | `color`            |
 
 </div>
 

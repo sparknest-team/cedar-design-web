@@ -16,8 +16,8 @@ import { computed, ref, type PropType } from 'vue'
 import { provideRangeField } from '../_components/picker-field/range-field-context'
 import { useFieldOpen } from '../_components/picker-field/use-field-open'
 import { cloneFieldValue, useFieldValue } from '../_components/picker-field/use-field-value'
-import { createNamespace } from '../_utils/global-config'
 import { resolveEmptyValue, useEmptyValues } from '../_utils/empty-value'
+import { createNamespace } from '../_utils/global-config'
 import { resolveTimeFieldPlaceholders } from './field-placeholders'
 import type { TimeFieldControlProps, TimeFieldProps, TimeFieldState } from './field-state'
 import { initializeTimeFieldDraft } from './presentation/initialize-field-draft'
@@ -103,7 +103,6 @@ const controlProps = computed<TimeFieldControlProps>(() => {
   return {
     kind: 'time',
     openTriggerTarget: options.openTriggerTarget,
-    inputAttrs: 'inputAttrs' in options ? options.inputAttrs : undefined,
     range: props.range,
     texts: values.map((part) => formatTimeValue(part, options) ?? ''),
     placeholders,

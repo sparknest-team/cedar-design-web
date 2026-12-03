@@ -194,7 +194,7 @@ DateRangePicker 的 `exchange-time` 默认 true。反序交互日期在 true 时
 | `shortcuts`            | 快捷项；值或按需执行的同步值工厂，可含 format/disabled           | `DateShortcut[]`                                                                                     | `[]`            |
 | `shortcuts-position`   | 快捷项位置                                                       | `left \| bottom \| right`                                                                            | `bottom`        |
 | `show-current`         | 仅高亮当前日期，不改变选择或模型                                 | `boolean`                                                                                            | `true`          |
-| `show-now-button`      | 显示此刻操作；范围能力按各端实际面板定义                         | `boolean`                                                                                            | `true`          |
+| `show-now-button`      | 显示“此刻”按钮，多选模式下隐藏                                   | `boolean`                                                                                            | `true`          |
 | `show-time`            | 启用时刻精度和时间选择，可见精度由格式决定                       | `boolean`                                                                                            | `false`         |
 | `time-picker-props`    | Cedar 日期内时间面板展示配置，不接管日期模型/规则                | `DateTimePickerOptions`                                                                              | `{}`            |
 | `time-zone`            | IANA 时区；无效时区不会回退成有效可选值                          | `string`                                                                                             | 系统本地时区    |

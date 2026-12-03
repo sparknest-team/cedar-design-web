@@ -10,15 +10,23 @@ it('names an explicitly targeted range group without replacing endpoint names', 
   const role = ref<string | undefined>()
   const label = ref('Price range')
   const wrapper = mount({
-    setup: () => () => h(FormItem, { label: label.value, labelAttrs: { id: 'price-label', for: target.value } }, () =>
-      h(Slider, { id: 'range', range: true, showInput: true, ariaLabel: ['Minimum', 'Maximum'], role: role.value })),
+    setup: () => () =>
+      h(FormItem, { label: label.value, for: target.value }, () =>
+        h(Slider, { id: 'range', range: true, showInput: true, ariaLabel: ['Minimum', 'Maximum'], role: role.value }),
+      ),
   })
   try {
     const group = () => wrapper.get('#range')
     expect(group().attributes('role')).toBe('group')
-    expect(group().attributes('aria-labelledby')).toBe('price-label')
-    expect(wrapper.findAll('[role="slider"]').map(node => node.attributes('aria-label'))).toEqual(['Minimum', 'Maximum'])
-    expect(wrapper.findAll('[role="spinbutton"]').map(node => node.attributes('aria-label'))).toEqual(['Minimum', 'Maximum'])
+    expect(group().attributes('aria-labelledby')).toBe(wrapper.get('label').attributes('id'))
+    expect(wrapper.findAll('[role="slider"]').map((node) => node.attributes('aria-label'))).toEqual([
+      'Minimum',
+      'Maximum',
+    ])
+    expect(wrapper.findAll('[role="spinbutton"]').map((node) => node.attributes('aria-label'))).toEqual([
+      'Minimum',
+      'Maximum',
+    ])
     target.value = 'other'
     await nextTick()
     expect(group().attributes('role')).toBeUndefined()
@@ -34,13 +42,18 @@ it('names an explicitly targeted range group without replacing endpoint names', 
 })
 
 it('renders the explicitly targeted range group in SSR', async () => {
-  const html = await renderToString(createSSRApp({ render: () =>
-    h(FormItem, { label: 'Price range', labelAttrs: { id: 'price-label', for: 'range' } }, () =>
-      h(Slider, { id: 'range', range: true, ariaLabel: ['Minimum', 'Maximum'] })) }))
+  const html = await renderToString(
+    createSSRApp({
+      render: () =>
+        h(FormItem, { label: 'Price range', for: 'range' }, () =>
+          h(Slider, { id: 'range', range: true, ariaLabel: ['Minimum', 'Maximum'] }),
+        ),
+    }),
+  )
   const container = document.createElement('div')
   container.innerHTML = html
   expect(container.querySelector('#range')?.getAttribute('role')).toBe('group')
-  expect(container.querySelector('#range')?.getAttribute('aria-labelledby')).toBe('price-label')
+  expect(container.querySelector('#range')?.getAttribute('aria-labelledby')).toBe(container.querySelector('label')?.id)
 })
 
 it('preserves root attrs, classes, styles and once listeners', async () => {

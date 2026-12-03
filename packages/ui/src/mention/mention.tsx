@@ -15,13 +15,13 @@ import {
   toRefs,
   watch,
 } from 'vue'
-import { useId } from '../_utils/vue-compat'
 import ResizeObserver from '../_components/resize-observer'
 import { useFormItem } from '../_hooks/use-form-item'
 import { useOptionRequest } from '../_hooks/use-option-request'
 import { resolveEmptyValue } from '../_utils/empty-value'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isFunction, isNull, isUndefined } from '../_utils/is'
+import { useId } from '../_utils/vue-compat'
 import Input from '../input'
 import { useSelect } from '../select/hooks/use-select'
 import OptGroup from '../select/Optgroup.vue'
@@ -32,14 +32,21 @@ import { getKeyFromValue, isGroupOptionInfo } from '../select/utils'
 import Textarea from '../textarea'
 import { getSizeStyles } from '../textarea/utils'
 import Trigger from '../trigger'
-import { mentionProps } from './props'
 import { mentionEmits } from './emits'
+import { mentionProps } from './props'
+import { mentionKey, mentionLabelsKey, syncMentionLabels } from './selected-labels'
+import { parseMentionParts, serializeMentionParts, type MentionPart, type MentionTokenValue } from './token-codec'
+import {
+  diffMentionText,
+  projectMentionParts,
+  remapMentionOffset,
+  replaceMentionRange,
+  sliceMentionRange,
+  type MentionSpan,
+} from './token-edit'
+import { resolveMentionLabel } from './token-label'
 import { MeasureInfo } from './types'
 import { getLastMeasureIndex, getTextBeforeSelection, isValidSearch } from './utils'
-import { parseMentionParts, serializeMentionParts, type MentionPart, type MentionTokenValue } from './token-codec'
-import { diffMentionText, projectMentionParts, remapMentionOffset, replaceMentionRange, sliceMentionRange, type MentionSpan } from './token-edit'
-import { resolveMentionLabel } from './token-label'
-import { mentionKey, mentionLabelsKey, syncMentionLabels } from './selected-labels'
 
 const { name } = createNamespace('mention')
 
@@ -92,40 +99,53 @@ export default defineComponent({
     const computedValue = computed(() => (props.modelValue === null ? '' : (props.modelValue ?? _value.value ?? '')))
     const labelOwner = inject(mentionLabelsKey, undefined)
     const selectedLabels = labelOwner?.labels ?? reactive(new Map<string, string>())
-    const selectedParts = computed(() => props.atomic ? parseMentionParts(computedValue.value) : [])
+    const selectedParts = computed(() => (props.atomic ? parseMentionParts(computedValue.value) : []))
     const syncSelectedLabels = () => {
-      syncMentionLabels(selectedLabels, props.atomic ? computedValue.value : '', source.options.value, labelOwner?.preservedModel())
+      syncMentionLabels(
+        selectedLabels,
+        props.atomic ? computedValue.value : '',
+        source.options.value,
+        labelOwner?.preservedModel(),
+      )
     }
     watch([selectedParts, source.options], syncSelectedLabels, { immediate: true, deep: true, flush: 'sync' })
-    const mentionLabel = (value: MentionTokenValue) => resolveMentionLabel(value, source.options.value, props.fallbackOption, selectedLabels.get(mentionKey(value)))
+    const mentionLabel = (value: MentionTokenValue) =>
+      resolveMentionLabel(value, source.options.value, props.fallbackOption, selectedLabels.get(mentionKey(value)))
     const retainSelectedLabel = (value: MentionTokenValue, label: string) => {
       const key = mentionKey(value)
       nextTick(() => {
-        if (selectedParts.value.some(part => part.type === 'mention' && mentionKey(part.value) === key)) selectedLabels.set(key, label)
+        if (selectedParts.value.some((part) => part.type === 'mention' && mentionKey(part.value) === key))
+          selectedLabels.set(key, label)
         syncSelectedLabels()
       })
     }
-    const atomicSpans = computed(() => props.atomic
-      ? projectMentionParts(selectedParts.value, mentionLabel)
-      : [])
-    const displayValue = computed(() => props.atomic ? atomicSpans.value.map(span => span.text).join('') : computedValue.value)
+    const atomicSpans = computed(() => (props.atomic ? projectMentionParts(selectedParts.value, mentionLabel) : []))
+    const displayValue = computed(() =>
+      props.atomic ? atomicSpans.value.map((span) => span.text).join('') : computedValue.value,
+    )
     let activeInput: HTMLInputElement | HTMLTextAreaElement | undefined
     const composing = ref(false)
     let projectedModel = computedValue.value
     let selectionGeneration = 0
     let editGeneration = 0
-    watch(atomicSpans, (next, previous) => {
-      const sameModel = projectedModel === computedValue.value
-      projectedModel = computedValue.value
-      const input = activeInput
-      if (!props.atomic || composing.value || !sameModel || !input || input.ownerDocument.activeElement !== input) return
-      const start = remapMentionOffset(previous, next, input.selectionStart ?? 0)
-      const end = remapMentionOffset(previous, next, input.selectionEnd ?? start)
-      const generation = ++selectionGeneration
-      nextTick(() => {
-        if (available() && generation === selectionGeneration && input.ownerDocument.activeElement === input) input.setSelectionRange(start, end)
-      })
-    }, { flush: 'sync' })
+    watch(
+      atomicSpans,
+      (next, previous) => {
+        const sameModel = projectedModel === computedValue.value
+        projectedModel = computedValue.value
+        const input = activeInput
+        if (!props.atomic || composing.value || !sameModel || !input || input.ownerDocument.activeElement !== input)
+          return
+        const start = remapMentionOffset(previous, next, input.selectionStart ?? 0)
+        const end = remapMentionOffset(previous, next, input.selectionEnd ?? start)
+        const generation = ++selectionGeneration
+        nextTick(() => {
+          if (available() && generation === selectionGeneration && input.ownerDocument.activeElement === input)
+            input.setSelectionRange(start, end)
+        })
+      },
+      { flush: 'sync' },
+    )
     const atomicRoot = ref<HTMLElement>()
     const atomicOverlay = ref<HTMLElement>()
     const atomicOverlayStyle = ref<Record<string, string>>({})
@@ -134,13 +154,18 @@ export default defineComponent({
     const undoHistory: HistoryEntry[] = []
     const redoHistory: HistoryEntry[] = []
     let lastWritten: string | null | undefined
-    watch(() => props.atomic, () => {
-      undoHistory.length = 0
-      redoHistory.length = 0
-      selectionGeneration++
-      editGeneration++
-    })
-    const showAtomicOverlay = computed(() => props.atomic && !composing.value && atomicSpans.value.some(span => span.part.type === 'mention'))
+    watch(
+      () => props.atomic,
+      () => {
+        undoHistory.length = 0
+        redoHistory.length = 0
+        selectionGeneration++
+        editGeneration++
+      },
+    )
+    const showAtomicOverlay = computed(
+      () => props.atomic && !composing.value && atomicSpans.value.some((span) => span.part.type === 'mention'),
+    )
 
     const syncAtomicOverlay = () => {
       if (!available()) return
@@ -153,30 +178,46 @@ export default defineComponent({
       const style = input.ownerDocument.defaultView?.getComputedStyle(input)
       if (!style) return
       atomicOverlayStyle.value = {
-        left: `${rect.left - parent.left}px`, top: `${rect.top - parent.top}px`,
-        width: `${rect.width}px`, height: `${rect.height}px`,
-        font: style.font, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing,
-        padding: style.padding, textAlign: style.textAlign, direction: style.direction,
-        wordBreak: style.wordBreak, overflowWrap: style.overflowWrap, tabSize: style.tabSize,
+        left: `${rect.left - parent.left}px`,
+        top: `${rect.top - parent.top}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+        font: style.font,
+        lineHeight: style.lineHeight,
+        letterSpacing: style.letterSpacing,
+        padding: style.padding,
+        textAlign: style.textAlign,
+        direction: style.direction,
+        wordBreak: style.wordBreak,
+        overflowWrap: style.overflowWrap,
+        tabSize: style.tabSize,
         whiteSpace: props.type === 'textarea' ? 'pre-wrap' : 'pre',
       }
       overlay.scrollLeft = input.scrollLeft
       overlay.scrollTop = input.scrollTop
     }
-    watch([displayValue, showAtomicOverlay, () => props.type, effectiveLoading, mergedDisabled, mergedReadonly], () => {
-      if (props.atomic) nextTick(syncAtomicOverlay)
-    }, { flush: 'post' })
-    watch([atomicRoot, () => props.type, () => props.atomic], ([root, , enabled]) => {
-      atomicResizeObserver?.disconnect()
-      atomicResizeObserver = undefined
-      if (!enabled || !root) return
-      const Observer = root.ownerDocument.defaultView?.ResizeObserver
-      if (!Observer) return
-      atomicResizeObserver = new Observer(syncAtomicOverlay)
-      atomicResizeObserver.observe(root)
-      const input = root.querySelector('input,textarea')
-      if (input) atomicResizeObserver.observe(input)
-    }, { flush: 'post' })
+    watch(
+      [displayValue, showAtomicOverlay, () => props.type, effectiveLoading, mergedDisabled, mergedReadonly],
+      () => {
+        if (props.atomic) nextTick(syncAtomicOverlay)
+      },
+      { flush: 'post' },
+    )
+    watch(
+      [atomicRoot, () => props.type, () => props.atomic],
+      ([root, , enabled]) => {
+        atomicResizeObserver?.disconnect()
+        atomicResizeObserver = undefined
+        if (!enabled || !root) return
+        const Observer = root.ownerDocument.defaultView?.ResizeObserver
+        if (!Observer) return
+        atomicResizeObserver = new Observer(syncAtomicOverlay)
+        atomicResizeObserver.observe(root)
+        const input = root.querySelector('input,textarea')
+        if (input) atomicResizeObserver.observe(input)
+      },
+      { flush: 'post' },
+    )
     onMounted(() => {
       if (props.atomic) nextTick(syncAtomicOverlay)
       window.addEventListener('resize', syncAtomicOverlay)
@@ -186,24 +227,36 @@ export default defineComponent({
       window.removeEventListener('resize', syncAtomicOverlay)
     })
 
-    const renderAtomicOverlay = () => showAtomicOverlay.value && (
-      <div ref={atomicOverlay} class={`${prefixCls}-atomic-overlay`} style={atomicOverlayStyle.value} aria-hidden="true">
-        {atomicSpans.value.map(span => span.part.type === 'mention'
-          ? <span class={`${prefixCls}-atomic-token`}>{span.text}</span>
-          : span.text)}
-      </div>
-    )
+    const renderAtomicOverlay = () =>
+      showAtomicOverlay.value && (
+        <div
+          ref={atomicOverlay}
+          class={`${prefixCls}-atomic-overlay`}
+          style={atomicOverlayStyle.value}
+          aria-hidden="true"
+        >
+          {atomicSpans.value.map((span) =>
+            span.part.type === 'mention' ? <span class={`${prefixCls}-atomic-token`}>{span.text}</span> : span.text,
+          )}
+        </div>
+      )
     const atomicEvents = {
       onScrollCapture: syncAtomicOverlay,
       onCompositionstartCapture: (event: CompositionEvent) => {
         composing.value = true
         const input = event.target as HTMLInputElement | HTMLTextAreaElement
         compositionRange = {
-          start: input.selectionStart ?? 0, end: input.selectionEnd ?? 0,
-          display: displayValue.value, model: computedValue.value, spans: atomicSpans.value,
+          start: input.selectionStart ?? 0,
+          end: input.selectionEnd ?? 0,
+          display: displayValue.value,
+          model: computedValue.value,
+          spans: atomicSpans.value,
         }
       },
-      onCompositionendCapture: () => { composing.value = false; nextTick(syncAtomicOverlay) },
+      onCompositionendCapture: () => {
+        composing.value = false
+        nextTick(syncAtomicOverlay)
+      },
       onBeforeinputCapture: (event: InputEvent) => {
         if (!props.atomic || mergedDisabled.value || mergedReadonly.value) return
         if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
@@ -213,22 +266,42 @@ export default defineComponent({
         }
         if (event.isComposing || composing.value) return
         const input = event.target as HTMLInputElement | HTMLTextAreaElement
-        let start = input.selectionStart ?? 0, end = input.selectionEnd ?? start
-        if (start === end && (event.inputType === 'deleteContentBackward' || event.inputType === 'deleteContentForward')) {
-          const span = atomicSpans.value.find(item => item.part.type === 'mention' &&
-            (event.inputType === 'deleteContentBackward' ? item.start < start && start <= item.end : item.start <= start && start < item.end))
-          if (span) { start = span.start; end = span.end }
+        let start = input.selectionStart ?? 0,
+          end = input.selectionEnd ?? start
+        if (
+          start === end &&
+          (event.inputType === 'deleteContentBackward' || event.inputType === 'deleteContentForward')
+        ) {
+          const span = atomicSpans.value.find(
+            (item) =>
+              item.part.type === 'mention' &&
+              (event.inputType === 'deleteContentBackward'
+                ? item.start < start && start <= item.end
+                : item.start <= start && start < item.end),
+          )
+          if (span) {
+            start = span.start
+            end = span.end
+          }
         }
-        const intersects = atomicSpans.value.some(span => span.part.type === 'mention' &&
-          ((start < span.end && end > span.start) || (start === end && start > span.start && start < span.end)))
+        const intersects = atomicSpans.value.some(
+          (span) =>
+            span.part.type === 'mention' &&
+            ((start < span.end && end > span.start) || (start === end && start > span.start && start < span.end)),
+        )
         if (!intersects) return
         const deleting = event.inputType.startsWith('delete')
         const inserting = event.inputType === 'insertText' && event.data !== null
         if (deleting || inserting) {
           activeInput = input
           event.preventDefault()
-          const inserted = inserting ? event.data ?? '' : ''
-          const edit = replaceMentionRange(atomicSpans.value, start, end, inserted ? [{ type: 'text', text: inserted }] : [])
+          const inserted = inserting ? (event.data ?? '') : ''
+          const edit = replaceMentionRange(
+            atomicSpans.value,
+            start,
+            end,
+            inserted ? [{ type: 'text', text: inserted }] : [],
+          )
           updateAtomic(edit.parts, edit.start + inserted.length)
           updateAtomicSearch(edit.parts, edit.start + inserted.length)
         }
@@ -241,7 +314,11 @@ export default defineComponent({
     const applyAtomicValue = (value: string, caret: number, record: boolean) => {
       if (value === computedValue.value) return
       if (record) {
-        undoHistory.push({ value: computedValue.value, caret: activeInput?.selectionStart ?? caret, labels: [...selectedLabels] })
+        undoHistory.push({
+          value: computedValue.value,
+          caret: activeInput?.selectionStart ?? caret,
+          labels: [...selectedLabels],
+        })
         if (undoHistory.length > 100) undoHistory.shift()
         redoHistory.length = 0
       }
@@ -257,11 +334,13 @@ export default defineComponent({
         // Input/Textarea restores its own native selection in the same tick.
         // Apply the atomic edit's expanded range after that restoration.
         nextTick(() => {
-          if (available() && generation === editGeneration && input && input.ownerDocument.activeElement === input) input.setSelectionRange(caret, caret)
+          if (available() && generation === editGeneration && input && input.ownerDocument.activeElement === input)
+            input.setSelectionRange(caret, caret)
         })
       })
     }
-    const updateAtomic = (parts: MentionPart[], caret: number) => applyAtomicValue(serializeMentionParts(parts), caret, true)
+    const updateAtomic = (parts: MentionPart[], caret: number) =>
+      applyAtomicValue(serializeMentionParts(parts), caret, true)
     const restoreHistory = (redo: boolean) => {
       const source = redo ? redoHistory : undoHistory
       const target = redo ? undoHistory : redoHistory
@@ -278,11 +357,12 @@ export default defineComponent({
     const copyAtomic = (event: ClipboardEvent, cut: boolean) => {
       if (!props.atomic || !event.clipboardData || (cut && (mergedDisabled.value || mergedReadonly.value))) return
       const input = event.target as HTMLInputElement | HTMLTextAreaElement
-      const start = input.selectionStart ?? 0, end = input.selectionEnd ?? start
+      const start = input.selectionStart ?? 0,
+        end = input.selectionEnd ?? start
       if (start === end) return
       const selected = sliceMentionRange(atomicSpans.value, start, end)
       const visible = projectMentionParts(selected, mentionLabel)
-      event.clipboardData.setData('text/plain', visible.map(item => item.text).join(''))
+      event.clipboardData.setData('text/plain', visible.map((item) => item.text).join(''))
       event.clipboardData.setData('application/x-cedar-mention', serializeMentionParts(selected))
       event.preventDefault()
       if (cut) {
@@ -296,9 +376,13 @@ export default defineComponent({
       if (!props.atomic || mergedDisabled.value || mergedReadonly.value) return
       const markup = event.clipboardData?.getData('application/x-cedar-mention')
       const input = event.target as HTMLInputElement | HTMLTextAreaElement
-      const start = input.selectionStart ?? 0, end = input.selectionEnd ?? start
-      const intersects = atomicSpans.value.some(span => span.part.type === 'mention' &&
-        ((start < span.end && end > span.start) || (start === end && start > span.start && start < span.end)))
+      const start = input.selectionStart ?? 0,
+        end = input.selectionEnd ?? start
+      const intersects = atomicSpans.value.some(
+        (span) =>
+          span.part.type === 'mention' &&
+          ((start < span.end && end > span.start) || (start === end && start > span.start && start < span.end)),
+      )
       if (!markup && !intersects) return
       const text = event.clipboardData?.getData('text/plain') ?? ''
       const parts: MentionPart[] = markup ? parseMentionParts(markup) : text ? [{ type: 'text', text }] : []
@@ -340,10 +424,16 @@ export default defineComponent({
       navigatedOptions.value = false
     }
 
-    let compositionRange: { start: number; end: number; display: string; model: string; spans: MentionSpan[] } | undefined
+    let compositionRange:
+      { start: number; end: number; display: string; model: string; spans: MentionSpan[] } | undefined
     const updateSearch = (text: string, spans = atomicSpans.value) => {
       const lastMeasure = getLastMeasureIndex(text, props.prefix)
-      const withinMention = props.atomic && spans.some(span => span.part.type === 'mention' && lastMeasure.location >= span.start && lastMeasure.location < span.end)
+      const withinMention =
+        props.atomic &&
+        spans.some(
+          (span) =>
+            span.part.type === 'mention' && lastMeasure.location >= span.start && lastMeasure.location < span.end,
+        )
       if (lastMeasure.location > -1 && !withinMention) {
         const query = text.slice(lastMeasure.location + lastMeasure.prefix.length)
         if (isValidSearch(query, props.split)) {
@@ -352,7 +442,8 @@ export default defineComponent({
             resetMeasureInfo()
             return
           }
-          if (query !== measureInfo.value.text || lastMeasure.prefix !== measureInfo.value.prefix) navigatedOptions.value = false
+          if (query !== measureInfo.value.text || lastMeasure.prefix !== measureInfo.value.prefix)
+            navigatedOptions.value = false
           _open.value = true
           measureInfo.value = { measuring: true, text: query, ...lastMeasure }
           emit('search', query, lastMeasure.prefix)
@@ -360,11 +451,20 @@ export default defineComponent({
           return
         }
       }
-      if (measureInfo.value.location > -1) { source.cancel(); resetMeasureInfo() }
+      if (measureInfo.value.location > -1) {
+        source.cancel()
+        resetMeasureInfo()
+      }
     }
     const updateAtomicSearch = (parts: MentionPart[], caret: number) => {
       const spans = projectMentionParts(parts, mentionLabel)
-      updateSearch(spans.map(span => span.text).join('').slice(0, caret), spans)
+      updateSearch(
+        spans
+          .map((span) => span.text)
+          .join('')
+          .slice(0, caret),
+        spans,
+      )
     }
 
     const inputRef = ref<{
@@ -403,8 +503,8 @@ export default defineComponent({
         if (range) {
           // Labels can resolve while the native IME is active. Its offsets refer
           // to the pre-composition display, not to the newly resolved display.
-          const before = projectMentionParts(edit.parts, id => {
-            const previousSpan = spans.find(span => span.part.type === 'mention' && Object.is(span.part.value, id))
+          const before = projectMentionParts(edit.parts, (id) => {
+            const previousSpan = spans.find((span) => span.part.type === 'mention' && Object.is(span.part.value, id))
             return previousSpan && previousSpan.part.type === 'mention'
               ? previousSpan.text.slice((previousSpan.part.prefix ?? '@').length)
               : String(id)
@@ -430,7 +530,11 @@ export default defineComponent({
       if (!available() || mergedDisabled.value || mergedReadonly.value) return
       const next = resolveEmptyValue(props, '')
       if (props.atomic && computedValue.value !== next) {
-        undoHistory.push({ value: computedValue.value, caret: activeInput?.selectionStart ?? 0, labels: [...selectedLabels] })
+        undoHistory.push({
+          value: computedValue.value,
+          caret: activeInput?.selectionStart ?? 0,
+          labels: [...selectedLabels],
+        })
         if (undoHistory.length > 100) undoHistory.shift()
         redoHistory.length = 0
         lastWritten = next
@@ -476,8 +580,17 @@ export default defineComponent({
       _open.value = open
     }
 
-    const insertAtomicMention = (value: MentionTokenValue, label: string, prefix: string, start: number, end: number) => {
-      const following = atomicSpans.value.map(span => span.text).join('').slice(end, end + 1)
+    const insertAtomicMention = (
+      value: MentionTokenValue,
+      label: string,
+      prefix: string,
+      start: number,
+      end: number,
+    ) => {
+      const following = atomicSpans.value
+        .map((span) => span.text)
+        .join('')
+        .slice(end, end + 1)
       const addSpace = !following || !/\s/.test(following)
       const parts: MentionPart[] = [{ type: 'mention', value, ...(prefix === '@' ? {} : { prefix }) }]
       if (addSpace) parts.push({ type: 'text', text: ' ' })
@@ -493,7 +606,11 @@ export default defineComponent({
       const measureStart = measureInfo.value.location
       const measureEnd = measureInfo.value.location + measureInfo.value.prefix.length + measureInfo.value.text.length
       if (props.atomic) {
-        if ((typeof value !== 'string' && typeof value !== 'number' && typeof value !== 'boolean') || (typeof value === 'number' && !Number.isFinite(value))) return
+        if (
+          (typeof value !== 'string' && typeof value !== 'number' && typeof value !== 'boolean') ||
+          (typeof value === 'number' && !Number.isFinite(value))
+        )
+          return
         selectedLabels.set(mentionKey(value), String(option.label ?? value))
         const prefix = measureInfo.value.prefix
         emit('select', value)
@@ -534,31 +651,53 @@ export default defineComponent({
       enterToOpen: false,
     })
 
-    watch([validOptionInfos, effectiveLoading, measureInfo], () => {
-      if (!props.autoCommitSingle || effectiveLoading.value || !_open.value || !measureInfo.value.measuring ||
-          !available() || mergedDisabled.value || mergedReadonly.value || composing.value ||
-          !activeInput || activeInput.ownerDocument.activeElement !== activeInput ||
-          activeInput.selectionStart !== measureInfo.value.location + measureInfo.value.prefix.length + measureInfo.value.text.length ||
+    watch(
+      [validOptionInfos, effectiveLoading, measureInfo],
+      () => {
+        if (
+          !props.autoCommitSingle ||
+          effectiveLoading.value ||
+          !_open.value ||
+          !measureInfo.value.measuring ||
+          !available() ||
+          mergedDisabled.value ||
+          mergedReadonly.value ||
+          composing.value ||
+          !activeInput ||
+          activeInput.ownerDocument.activeElement !== activeInput ||
+          activeInput.selectionStart !==
+            measureInfo.value.location + measureInfo.value.prefix.length + measureInfo.value.text.length ||
           activeInput.selectionEnd !== activeInput.selectionStart ||
-          (source.remote.value && source.query.value !== measureInfo.value.text)) return
-      const candidates = validOptionInfos.value.filter(option => !option.disabled)
-      if (candidates.length === 1) handleSelect(candidates[0].key, new Event('auto-commit'))
-    }, { flush: 'post' })
-    watch(() => props.minSearchLength, () => {
-      if (activeInput && activeInput.ownerDocument.activeElement === activeInput && !composing.value) {
-        updateSearch(getTextBeforeSelection(activeInput))
-      }
-    })
+          (source.remote.value && source.query.value !== measureInfo.value.text)
+        )
+          return
+        const candidates = validOptionInfos.value.filter((option) => !option.disabled)
+        if (candidates.length === 1) handleSelect(candidates[0].key, new Event('auto-commit'))
+      },
+      { flush: 'post' },
+    )
+    watch(
+      () => props.minSearchLength,
+      () => {
+        if (activeInput && activeInput.ownerDocument.activeElement === activeInput && !composing.value) {
+          updateSearch(getTextBeforeSelection(activeInput))
+        }
+      },
+    )
 
-    const suggestionAttrs = computed(() => ({
-      role: props.type === 'input' ? 'combobox' : 'textbox',
-      'aria-multiline': props.type === 'textarea' ? true : undefined,
-      'aria-autocomplete': 'list',
-      'aria-haspopup': 'listbox',
-      'aria-expanded': props.type === 'input' ? computedOpen.value : undefined,
-      'aria-controls': computedOpen.value ? listboxId : undefined,
-      'aria-activedescendant': computedOpen.value && !effectiveLoading.value && activeKey.value ? optionId(activeKey.value) : undefined,
-    } as const))
+    const suggestionAttrs = computed(
+      () =>
+        ({
+          role: props.type === 'input' ? 'combobox' : 'textbox',
+          'aria-multiline': props.type === 'textarea' ? true : undefined,
+          'aria-autocomplete': 'list',
+          'aria-haspopup': 'listbox',
+          'aria-expanded': props.type === 'input' ? computedOpen.value : undefined,
+          'aria-controls': computedOpen.value ? listboxId : undefined,
+          'aria-activedescendant':
+            computedOpen.value && !effectiveLoading.value && activeKey.value ? optionId(activeKey.value) : undefined,
+        }) as const,
+    )
 
     const mirrorStyle = ref()
 
@@ -600,7 +739,15 @@ export default defineComponent({
     }
 
     const renderDropdown = () => {
-      return <SelectDropdown ref={dropdownRef} loading={effectiveLoading.value} {...({ id: listboxId, role: 'listbox', 'aria-busy': effectiveLoading.value || undefined } as any)}>{validOptions.value.map(renderOption)}</SelectDropdown>
+      return (
+        <SelectDropdown
+          ref={dropdownRef}
+          loading={effectiveLoading.value}
+          {...({ id: listboxId, role: 'listbox', 'aria-busy': effectiveLoading.value || undefined } as any)}
+        >
+          {validOptions.value.map(renderOption)}
+        </SelectDropdown>
+      )
     }
 
     const mirrorRef = ref<HTMLElement>()
@@ -684,11 +831,25 @@ export default defineComponent({
       if (available()) inputRef.value?.blur?.()
     }
     const onKeydown = (event: KeyboardEvent) => {
-      if (props.atomic && available() && !mergedDisabled.value && !mergedReadonly.value &&
-        !event.isComposing && event.keyCode !== 229 && event.key === 'Enter' &&
-        !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey &&
-        _open.value && measureInfo.value.measuring && measureText.value && validOptionInfos.value.length === 0 &&
-        !effectiveLoading.value && props.fallbackOption) {
+      if (
+        props.atomic &&
+        available() &&
+        !mergedDisabled.value &&
+        !mergedReadonly.value &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        event.key === 'Enter' &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !event.shiftKey &&
+        _open.value &&
+        measureInfo.value.measuring &&
+        measureText.value &&
+        validOptionInfos.value.length === 0 &&
+        !effectiveLoading.value &&
+        props.fallbackOption
+      ) {
         const value = measureText.value
         const option = props.fallbackOption(value)
         if (option) {
@@ -705,13 +866,32 @@ export default defineComponent({
           return
         }
       }
-      if (available() && !mergedDisabled.value && !mergedReadonly.value && !effectiveLoading.value && !event.isComposing && event.keyCode !== 229 && computedOpen.value) {
+      if (
+        available() &&
+        !mergedDisabled.value &&
+        !mergedReadonly.value &&
+        !effectiveLoading.value &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        computedOpen.value
+      ) {
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') navigatedOptions.value = true
-        if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey && !navigatedOptions.value && !source.remote.value) {
+        if (
+          event.key === 'Enter' &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey &&
+          !event.shiftKey &&
+          !navigatedOptions.value &&
+          !source.remote.value
+        ) {
           const query = measureText.value.toLowerCase()
-          const exact = validOptionInfos.value.filter(item => !item.disabled &&
-            (typeof item.value === 'string' || typeof item.value === 'number' || typeof item.value === 'boolean') &&
-            String(item.value).toLowerCase() === query)
+          const exact = validOptionInfos.value.filter(
+            (item) =>
+              !item.disabled &&
+              (typeof item.value === 'string' || typeof item.value === 'number' || typeof item.value === 'boolean') &&
+              String(item.value).toLowerCase() === query,
+          )
           if (exact.length === 1) {
             event.preventDefault()
             handleSelect(exact[0].key, event)
@@ -719,7 +899,14 @@ export default defineComponent({
           }
         }
       }
-      if (props.atomic && !event.isComposing && event.keyCode !== 229 && !mergedDisabled.value && !mergedReadonly.value && (event.metaKey || event.ctrlKey)) {
+      if (
+        props.atomic &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        !mergedDisabled.value &&
+        !mergedReadonly.value &&
+        (event.metaKey || event.ctrlKey)
+      ) {
         const key = event.key.toLowerCase()
         if (key === 'z' || key === 'y') {
           activeInput = event.target as HTMLInputElement | HTMLTextAreaElement
@@ -728,14 +915,26 @@ export default defineComponent({
           return
         }
       }
-      if (props.atomic && !event.isComposing && event.keyCode !== 229 && !mergedDisabled.value && !mergedReadonly.value && (event.key === 'Backspace' || event.key === 'Delete')) {
+      if (
+        props.atomic &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        !mergedDisabled.value &&
+        !mergedReadonly.value &&
+        (event.key === 'Backspace' || event.key === 'Delete')
+      ) {
         const input = event.target as HTMLInputElement | HTMLTextAreaElement
         activeInput = input
         const start = input.selectionStart ?? 0
         const end = input.selectionEnd ?? start
         if (start === end) {
-          const span = atomicSpans.value.find(item => item.part.type === 'mention' &&
-            (event.key === 'Backspace' ? item.start < start && start <= item.end : item.start <= start && start < item.end))
+          const span = atomicSpans.value.find(
+            (item) =>
+              item.part.type === 'mention' &&
+              (event.key === 'Backspace'
+                ? item.start < start && start <= item.end
+                : item.start <= start && start < item.end),
+          )
           if (span) {
             event.preventDefault()
             const edit = replaceMentionRange(atomicSpans.value, span.start, span.end, [])
@@ -745,14 +944,26 @@ export default defineComponent({
           }
         }
       }
-      if (props.atomic && !event.isComposing && event.keyCode !== 229 && !event.shiftKey && !event.metaKey && !event.ctrlKey && !event.altKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      if (
+        props.atomic &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        !event.shiftKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+      ) {
         const input = event.target as HTMLInputElement | HTMLTextAreaElement
         const start = input.selectionStart ?? 0
         if (start === input.selectionEnd) {
           const rtl = input.ownerDocument.defaultView?.getComputedStyle(input).direction === 'rtl'
           const backward = (event.key === 'ArrowLeft') !== rtl
-          const span = atomicSpans.value.find(item => item.part.type === 'mention' &&
-            (backward ? item.start < start && start <= item.end : item.start <= start && start < item.end))
+          const span = atomicSpans.value.find(
+            (item) =>
+              item.part.type === 'mention' &&
+              (backward ? item.start < start && start <= item.end : item.start <= start && start < item.end),
+          )
           if (span) {
             event.preventDefault()
             const position = backward ? span.start : span.end
@@ -761,7 +972,15 @@ export default defineComponent({
           }
         }
       }
-      if (available() && !mergedDisabled.value && !mergedReadonly.value && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229) handleKeyDown(event)
+      if (
+        available() &&
+        !mergedDisabled.value &&
+        !mergedReadonly.value &&
+        !event.defaultPrevented &&
+        !event.isComposing &&
+        event.keyCode !== 229
+      )
+        handleKeyDown(event)
     }
 
     const onFocus = (ev: FocusEvent) => {
@@ -780,7 +999,16 @@ export default defineComponent({
       const epoch = lifecycleEpoch.value
       if (props.type === 'textarea') {
         return (
-          <div ref={atomicRoot} class={[prefixCls, props.atomic && `${prefixCls}-atomic`, showAtomicOverlay.value && `${prefixCls}-atomic--overlay`, props.atomic && mergedDisabled.value && `${prefixCls}-atomic--disabled`]} {...(props.atomic ? atomicEvents : {})}>
+          <div
+            ref={atomicRoot}
+            class={[
+              prefixCls,
+              props.atomic && `${prefixCls}-atomic`,
+              showAtomicOverlay.value && `${prefixCls}-atomic--overlay`,
+              props.atomic && mergedDisabled.value && `${prefixCls}-atomic--disabled`,
+            ]}
+            {...(props.atomic ? atomicEvents : {})}
+          >
             <ResizeObserver
               onResize={() => {
                 if (epoch === lifecycleEpoch.value) handleResize()
@@ -789,7 +1017,7 @@ export default defineComponent({
               <Textarea
                 v-slots={{ 'clear-icon': slots['clear-icon'] }}
                 {...attrs}
-                textareaAttrs={{ ...(attrs.textareaAttrs as object), ...suggestionAttrs.value }}
+                {...suggestionAttrs.value}
                 loading={effectiveLoading.value}
                 ref={inputRef}
                 clearable={props.clearable}
@@ -848,7 +1076,7 @@ export default defineComponent({
             loading={effectiveLoading.value}
             v-slots={slots}
             {...attrs}
-            inputAttrs={{ ...(attrs.inputAttrs as object), ...suggestionAttrs.value }}
+            {...suggestionAttrs.value}
             ref={inputRef}
             clearable={props.clearable}
             emptyValue={props.emptyValue}
@@ -864,9 +1092,22 @@ export default defineComponent({
           />
         </Trigger>
       )
-      return props.atomic
-        ? <div ref={atomicRoot} class={[`${prefixCls}-atomic`, showAtomicOverlay.value && `${prefixCls}-atomic--overlay`, mergedDisabled.value && `${prefixCls}-atomic--disabled`]} {...atomicEvents}>{inputNode}{renderAtomicOverlay()}</div>
-        : inputNode
+      return props.atomic ? (
+        <div
+          ref={atomicRoot}
+          class={[
+            `${prefixCls}-atomic`,
+            showAtomicOverlay.value && `${prefixCls}-atomic--overlay`,
+            mergedDisabled.value && `${prefixCls}-atomic--disabled`,
+          ]}
+          {...atomicEvents}
+        >
+          {inputNode}
+          {renderAtomicOverlay()}
+        </div>
+      ) : (
+        inputNode
+      )
     }
 
     return {

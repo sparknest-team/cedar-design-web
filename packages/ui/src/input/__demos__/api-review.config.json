@@ -28,11 +28,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -41,13 +37,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -174,24 +164,12 @@
       "kind": "callback"
     },
     {
-      "name": "input-attrs",
-      "description": "内部 input 元素的属性",
-      "type": "object",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -236,26 +214,11 @@
       "defaultValue": "'text'",
       "description": "输入类型，number 使用文本输入与归一化。",
       "kind": "enum",
-      "options": [
-        "text",
-        "password",
-        "number",
-        "tel",
-        "email"
-      ],
+      "options": ["text", "password", "number", "tel", "email"],
       "initial": "text"
     }
   ],
-  "events": [
-    "input",
-    "change",
-    "press-enter",
-    "clear",
-    "focus",
-    "blur",
-    "update:modelValue",
-    "update:open"
-  ],
+  "events": ["input", "change", "press-enter", "clear", "focus", "blur", "update:modelValue", "update:open"],
   "scenarios": [
     {
       "name": "model-modifiers",
@@ -265,9 +228,7 @@
     {
       "name": "max-length",
       "kind": "prop",
-      "demos": [
-        "word-limit.vue"
-      ]
+      "demos": ["word-limit.vue"]
     },
     {
       "name": "word-length",
@@ -280,14 +241,6 @@
       "demos": []
     },
     {
-      "name": "input-attrs",
-      "kind": "prop",
-      "demos": [
-        "accessibility.vue",
-        "native-attrs.vue"
-      ]
-    },
-    {
       "name": "before-commit",
       "kind": "prop",
       "demos": []
@@ -295,24 +248,17 @@
     {
       "name": "suffix",
       "kind": "slot",
-      "demos": [
-        "prefix.vue"
-      ]
+      "demos": ["prefix.vue"]
     },
     {
       "name": "prefix",
       "kind": "slot",
-      "demos": [
-        "floating-hint.vue",
-        "prefix.vue"
-      ]
+      "demos": ["floating-hint.vue", "prefix.vue"]
     },
     {
       "name": "clear-icon",
       "kind": "slot",
-      "demos": [
-        "prefix.vue"
-      ]
+      "demos": ["prefix.vue"]
     },
     {
       "name": "focus",
@@ -322,31 +268,19 @@
     {
       "name": "blur",
       "kind": "method",
-      "demos": [
-        "form.vue"
-      ]
+      "demos": ["form.vue"]
     },
     {
       "name": "select",
       "kind": "method",
-      "demos": [
-        "group.vue"
-      ]
+      "demos": ["group.vue"]
     }
   ],
-  "slotNames": [
-    "suffix",
-    "prefix",
-    "clear-icon"
-  ],
+  "slotNames": ["suffix", "prefix", "clear-icon"],
   "slotDefaults": {
     "suffix": false,
     "prefix": false,
     "clear-icon": false
   },
-  "methodNames": [
-    "focus",
-    "blur",
-    "select"
-  ]
+  "methodNames": ["focus", "blur", "select"]
 }

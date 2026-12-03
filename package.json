@@ -39,7 +39,7 @@
     "icons:build": "pnpm --filter @cedar-design/icons-vue build",
     "icons:check": "pnpm --filter @cedar-design/icons-vue generate:check",
     "lint": "pnpm --filter @cedar-design/ui-vue lint",
-    "package:check": "ui-build-check package-check --package packages/ui --max-kb 50000 && node scripts/quality/native-esm-check.mjs",
+    "package:check": "ui-build-check package-check --package packages/ui --max-kb 50000 && node scripts/quality/native-esm-check.mjs && node scripts/quality/published-syntax-check.mjs",
     "pr:merge": "node scripts/pr-merge.mjs",
     "prepare": "node scripts/git-hooks.mjs install",
     "preview": "pnpm --filter @cedar-design/ui-vue preview",

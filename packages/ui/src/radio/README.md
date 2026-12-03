@@ -164,7 +164,7 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 
 <!-- demo-config-notes:end -->
 
-两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label/input-attrs 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
+两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label 等原生属性 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
 
 <demo src="./__demos__/native-control.vue"></demo>
 
@@ -194,7 +194,7 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 
 原生监听的 Once / Capture / Passive 修饰符保留在 input，不会因插槽中嵌套按钮而错误触发。原生键盘监听 preventDefault() 可以阻止 Enter / Space 的组件激活及 RadioGroup 方向键导航；被取消的 Space 不留下延迟释放动作。组件仍管理 checked、disabled、输入类型及分组的 Tab 焦点规则。
 
-input-attrs 保留原生属性别名；与顶层原生属性重叠时别名优先，但不能覆盖组件管理的状态。Radio 的选中状态由原生 `checked` 属性管理，传入的 `aria-checked` 不覆盖组件状态；tabindex 继续由组件管理，组内仍遵守单一 Tab 入口。
+原生表单属性直接写在 Radio 上。Radio 的选中状态由原生 `checked` 属性管理，传入的 `aria-checked` 不覆盖组件状态；tabindex 继续由组件管理，组内仍遵守单一 Tab 入口。
 
 ## API
 
@@ -249,7 +249,6 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | icon-size | 正长度；非法值诊断并回退主题 | number \| string | undefined |
 | ripple | 是否启用波纹 | boolean | true |
 | name | 原生字段名，未设置时继承 Group | string | undefined |
-| input-attrs | 原生属性别名，不能覆盖组件管理的状态 | InputHTMLAttributes | undefined |
 | aria-label | 无可见标签时的无障碍名称 | string | undefined |
 | uninject-group-context | 挂载时决定是否脱离分组，仍参与 Form | boolean | false |
 
@@ -358,7 +357,6 @@ import type { RadioProps, RadioGroupProps, RadioEmits, RadioGroupEmits, RadioSlo
 | ------------------ | ------------------------------- | ------------------------------------------ | ------------------- | --------- |
 | Radio / RadioGroup | name                            | 原生字段名，子项覆盖分组                   | string              | undefined |
 | Radio              | aria-label                      | 原生控件的无障碍名称                       | string              | undefined |
-| Radio              | input-attrs                     | 原生 input 属性                            | InputHTMLAttributes | undefined |
 | Radio | checked-color | 实例选中色；错误 / 禁用状态优先 | string | undefined |
 | Radio | unchecked-color | 实例未选中色；错误 / 禁用状态优先 | string | undefined |
 | Radio              | icon-size                       | 图标长度，number 为 px；string 为 CSS 长度 | number \| string    | undefined |

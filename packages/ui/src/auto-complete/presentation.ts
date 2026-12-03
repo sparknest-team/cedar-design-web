@@ -1,8 +1,9 @@
-import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
 import { h, normalizeStyle } from 'vue'
 import { defaultSelectionPresentation } from '../_components/field-presentation/context'
 import { withFieldPresentation } from '../_components/field-presentation/with-field-presentation'
 import SelectionEditor from '../_components/selected-options/SelectionEditor.vue'
+import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
+import type { WithNativeFieldAttributes } from '../input/native-attrs'
 import Base from './auto-complete'
 
 const Presented: typeof Base = withFieldPresentation(Base, {
@@ -44,4 +45,4 @@ const Presented: typeof Base = withFieldPresentation(Base, {
   },
 })
 
-export default Presented
+export default Presented as WithNativeFieldAttributes<typeof Presented>

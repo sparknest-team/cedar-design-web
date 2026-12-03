@@ -65,10 +65,7 @@
       "type": "'absolute' | 'fixed'",
       "defaultValue": "'absolute'",
       "kind": "enum",
-      "options": [
-        "absolute",
-        "fixed"
-      ],
+      "options": ["absolute", "fixed"],
       "initial": "absolute"
     },
     {
@@ -325,34 +322,14 @@
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "{}"
-    },
-    {
-      "name": "reference-attrs",
-      "type": "TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)",
-      "defaultValue": "undefined",
-      "description": "写入实际触发元素的属性；函数参数为当前打开状态。",
-      "kind": "callback"
     }
   ],
-  "events": [
-    "update:open",
-    "open-change",
-    "open",
-    "close",
-    "opened",
-    "closed",
-    "click-outside",
-    "resize"
-  ],
+  "events": ["update:open", "open-change", "open", "close", "opened", "closed", "click-outside", "resize"],
   "scenarios": [
     {
       "name": "trigger",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "controlled.vue",
-        "placement.vue"
-      ]
+      "demos": ["basic.vue", "controlled.vue", "placement.vue"]
     },
     {
       "name": "reference",
@@ -362,9 +339,7 @@
     {
       "name": "popup-translate",
       "kind": "prop",
-      "demos": [
-        "controlled.vue"
-      ]
+      "demos": ["controlled.vue"]
     },
     {
       "name": "duration",
@@ -392,32 +367,17 @@
       "demos": []
     },
     {
-      "name": "reference-attrs",
-      "kind": "prop",
-      "demos": []
-    },
-    {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "controlled.vue",
-        "placement.vue"
-      ]
+      "demos": ["basic.vue", "controlled.vue", "placement.vue"]
     },
     {
       "name": "content",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "controlled.vue",
-        "placement.vue"
-      ]
+      "demos": ["basic.vue", "controlled.vue", "placement.vue"]
     }
   ],
-  "slotNames": [
-    "content"
-  ],
+  "slotNames": ["content"],
   "slotDefaults": {
     "content": true
   },

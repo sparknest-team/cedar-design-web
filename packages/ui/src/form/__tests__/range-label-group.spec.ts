@@ -1,45 +1,78 @@
 import { defineComponent, h, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import Form from '../Form.vue'
-import FormItem from '../FormItem.vue'
 import { isolateEditorForm } from '../../_components/field-presentation/form-bridge'
 import DateRange from '../../date-range'
 import TimeRange from '../../time-range'
+import Form from '../Form.vue'
+import FormItem from '../FormItem.vue'
 
-describe.each([['DateRange', DateRange], ['TimeRange', TimeRange]])('%s form label group', (_name, Component) => {
+describe.each([
+  ['DateRange', DateRange],
+  ['TimeRange', TimeRange],
+])('%s form label group', (_name, Component) => {
   it('associates the group with the form label while preserving endpoint names', async () => {
-    const wrapper = mount(Form, { props: { model: { period: [] }, editMode: 'direct' }, slots: {
-      default: () => h(FormItem, { field: 'period', label: 'Period', labelAttrs: { id: 'period-label', for: 'start' } }, () => h(Component as any, {
-        inputAttrs: [{ id: 'start', 'aria-label': 'Start' }, { id: 'end', 'aria-label': 'End' }],
-      })),
-    } })
+    const wrapper = mount(Form, {
+      props: { model: { period: [] }, editMode: 'direct' },
+      slots: {
+        default: () =>
+          h(FormItem, { field: 'period', label: 'Period', for: 'start' }, () =>
+            h(Component as any, {
+              id: 'start',
+            }),
+          ),
+      },
+    })
     try {
-      const label = wrapper.get('#period-label')
+      const label = wrapper.get('label')
       const group = wrapper.get('[role="group"]')
       expect(group.attributes('aria-labelledby')).toBe(label.attributes('id'))
-      expect(group.findAll('input').map(input => input.attributes('aria-label'))).toEqual(['Start', 'End'])
+      expect(
+        group.findAll('input').every((input) => input.attributes('aria-labelledby')?.includes(label.attributes('id'))),
+      ).toBe(true)
       expect(label.attributes('for')).toBe('start')
-    } finally { wrapper.unmount() }
+    } finally {
+      wrapper.unmount()
+    }
   })
 
   it('retargets an explicit label between a native sibling and a range endpoint', async () => {
     const wrapper = mount(FormItem, {
-      props: { label: 'Period', labelAttrs: { id: 'period-label', for: 'other' } },
-      slots: { default: () => [h('input', { id: 'other' }), h(Component as any, { editMode: 'direct', inputAttrs: [{ id: 'start' }, { id: 'end' }] })] },
+      props: { label: 'Period', for: 'other' },
+      slots: { default: () => [h('input', { id: 'other' }), h(Component as any, { editMode: 'direct', id: 'start' })] },
     })
     try {
-      expect(wrapper.findComponent(Component as any).find('[role="group"]').exists()).toBe(false)
-      await wrapper.setProps({ labelAttrs: { id: 'period-label', for: 'start' } })
-      expect(wrapper.findComponent(Component as any).get('[role="group"]').attributes('aria-labelledby')).toBe('period-label')
-      await wrapper.setProps({ labelAttrs: { id: 'period-label', for: 'other' } })
-      expect(wrapper.findComponent(Component as any).find('[role="group"]').exists()).toBe(false)
-    } finally { wrapper.unmount() }
+      expect(
+        wrapper
+          .findComponent(Component as any)
+          .find('[role="group"]')
+          .exists(),
+      ).toBe(false)
+      await wrapper.setProps({ for: 'start' })
+      expect(
+        wrapper
+          .findComponent(Component as any)
+          .get('[role="group"]')
+          .attributes('aria-labelledby'),
+      ).toBe(wrapper.get('label').attributes('id'))
+      await wrapper.setProps({ for: 'other' })
+      expect(
+        wrapper
+          .findComponent(Component as any)
+          .find('[role="group"]')
+          .exists(),
+      ).toBe(false)
+    } finally {
+      wrapper.unmount()
+    }
   })
 })
 
 it('uses a stable generated label and updates when the label or visibility changes', async () => {
-  const wrapper = mount(FormItem, { props: { label: 'Period' }, slots: { default: () => h(DateRange, { editMode: 'direct' }) } })
+  const wrapper = mount(FormItem, {
+    props: { label: 'Period' },
+    slots: { default: () => h(DateRange, { editMode: 'direct' }) },
+  })
   try {
     const label = wrapper.get('label')
     const id = label.attributes('id')
@@ -53,7 +86,9 @@ it('uses a stable generated label and updates when the label or visibility chang
     await wrapper.setProps({ hideLabel: false })
     expect(wrapper.get('label').attributes('id')).toBe(id)
     expect(wrapper.get('[role="group"]').attributes('aria-labelledby')).toBe(id)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 it('inherits through an unstyled item but not through an independently styled item', () => {
@@ -64,20 +99,26 @@ it('inherits through an unstyled item but not through an independently styled it
     const ranges = wrapper.findAllComponents(DateRange)
     expect(ranges[0].get('[role="group"]').attributes('aria-labelledby')).toBe(id)
     expect(ranges[1].find('[role="group"]').exists()).toBe(false)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 it('does not apply a label explicitly targeting an unrelated control to the range', async () => {
   const wrapper = mount(FormItem, {
-    props: { label: 'Account', labelAttrs: { for: 'account' } },
-    slots: { default: () => [h('input', { id: 'account' }), h(DateRange, { editMode: 'direct', inputAttrs: [{ id: 'start' }, { id: 'end' }] })] },
+    props: { label: 'Account', for: 'account' },
+    slots: { default: () => [h('input', { id: 'account' }), h(DateRange, { editMode: 'direct', id: 'start' })] },
   })
   try {
     expect(wrapper.get('label').attributes('for')).toBe('account')
     expect(wrapper.findComponent(DateRange).find('[role="group"]').exists()).toBe(false)
-    await wrapper.setProps({ labelAttrs: { for: 'start' } })
-    expect(wrapper.findComponent(DateRange).get('[role="group"]').attributes('aria-labelledby')).toBe(wrapper.get('label').attributes('id'))
-  } finally { wrapper.unmount() }
+    await wrapper.setProps({ for: 'start' })
+    expect(wrapper.findComponent(DateRange).get('[role="group"]').attributes('aria-labelledby')).toBe(
+      wrapper.get('label').attributes('id'),
+    )
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 it('does not leak the outer label into an isolated editor', () => {
@@ -90,14 +131,23 @@ it('does not leak the outer label into an isolated editor', () => {
   const wrapper = mount(FormItem, { props: { label: 'Outer' }, slots: { default: () => h(Editor) } })
   try {
     expect(wrapper.findComponent(DateRange).find('[role="group"]').exists()).toBe(false)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 it('moves the implicit label from a range to the mixed group and restores it', async () => {
   const mixed = ref(false)
-  const wrapper = mount(FormItem, { attachTo: document.body, props: { label: 'Period' }, slots: {
-    default: () => [h(DateRange, { editMode: 'direct' }), mixed.value ? h('input', { 'aria-label': 'Reason' }) : null],
-  } })
+  const wrapper = mount(FormItem, {
+    attachTo: document.body,
+    props: { label: 'Period' },
+    slots: {
+      default: () => [
+        h(DateRange, { editMode: 'direct' }),
+        mixed.value ? h('input', { 'aria-label': 'Reason' }) : null,
+      ],
+    },
+  })
   try {
     await flushPromises()
     const range = wrapper.getComponent(DateRange)
@@ -110,5 +160,7 @@ it('moves the implicit label from a range to the mixed group and restores it', a
     mixed.value = false
     await flushPromises()
     expect(range.get('[role=group]').attributes('aria-labelledby')).toBe(labelId)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

@@ -35,11 +35,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -48,13 +44,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -158,14 +148,6 @@
       "kind": "string"
     },
     {
-      "name": "textarea-attrs",
-      "description": "内部 textarea 元素的补充原生属性",
-      "type": "Record<string, unknown>",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "hint",
       "description": "浮动提示，未设置时继承 InputGroup/库默认",
       "type": "boolean",
@@ -209,11 +191,7 @@
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -253,23 +231,9 @@
       "initial": "\"body\""
     }
   ],
-  "methodNames": [
-    "focus",
-    "blur"
-  ],
-  "events": [
-    "input",
-    "change",
-    "keydown",
-    "clear",
-    "focus",
-    "blur"
-  ],
-  "slotNames": [
-    "prefix",
-    "suffix",
-    "clear-icon"
-  ],
+  "methodNames": ["focus", "blur"],
+  "events": ["input", "change", "keydown", "clear", "focus", "blur"],
+  "slotNames": ["prefix", "suffix", "clear-icon"],
   "slotDefaults": {
     "prefix": true,
     "suffix": true,

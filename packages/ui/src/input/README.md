@@ -123,7 +123,7 @@ permalink: /components/input/
 
 <demo src="./__demos__/group.vue"></demo>
 
-`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `label-attrs.for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
+`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
 
 ### 组合状态继承
 
@@ -255,7 +255,6 @@ permalink: /components/input/
 | show-word-limit           | 是否显示字数统计                                           | `boolean`                                           |   `false`   |
 | word-length               | 字符长度的计算方法                                         | `(value: string) => number`                         |     `-`     |
 | word-slice                | 字符截取方法，同 wordLength 一起使用                       | `(value: string, maxLength: number) => string`      |     `-`     |
-| input-attrs               | 内部 input 元素的属性                                      | `object`                                            |     `-`     |
 | `type` | 输入类型：text/password/number/tel/email | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `edit-mode` | 编辑模式；继承 FormItem/Form | `direct / click / dblclick` | `undefined` |
 | `read-pretty` | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
@@ -264,7 +263,7 @@ permalink: /components/input/
 | `before-commit` | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | `popup-container` | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 
-`disabled / readonly / size` 按子项 → InputGroup → FormItem/Form → 库默认值继承；Cedar 的尺寸还支持 ConfigProvider。`clearable` 只对非空且可编辑的输入生效：PC 在悬浮或焦点进入时显示，触控设备与 Maple 常驻显示。原生 `name / id / aria-* / data-*` 会透传给 input；`class / style` 留在外壳，`input-attrs` 不能覆盖受控值、类型、禁用、只读和长度策略。
+`disabled / readonly / size` 按子项 → InputGroup → FormItem/Form → 库默认值继承；Cedar 的尺寸还支持 ConfigProvider。`clearable` 只对非空且可编辑的输入生效：PC 在悬浮或焦点进入时显示，触控设备与 Maple 常驻显示。原生 `name / id / aria-* / data-*` 会透传给 input；`class / style` 留在外壳，组件负责受控值、类型、禁用、只读和长度策略。
 
 ### Input Events
 
