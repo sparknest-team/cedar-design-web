@@ -189,55 +189,55 @@ A `placeholder` string applies to both endpoints; arrays provide start/end text,
 
 ### TimeRange Props
 
-`input-attrs` applies to the two direct input elements. For example, `:input-attrs="[{ 'aria-label': 'Departure' }, { 'aria-label': 'Return' }]"` names each endpoint. The field owns its value, disabled, readonly, placeholder, role and popup state; shared descriptions, per-input descriptions and form errors are merged for each input. Component errors take precedence; otherwise each input retains its `aria-invalid`. `RangeInputAttributes` is exported from the component and root entries and includes native attributes and `Once` event types.
+Use `:placeholder="['Start', 'End']"` to set each endpoint’s placeholder.
 
-When FormItem's `label-attrs.for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied through `input-attrs` or the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
+When FormItem's `for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied on the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
 
-| Prop                      | Description                                                                                              | Type                                                              | Default behavior          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------- |
-| `range-grouping`          | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.                   | `endpoint \| part`                                                | `part`                    |
-| `before-commit`           | Explicit field-save guard using payload, done and context                                                | `BeforeFieldCommit`                                               | `undefined`               |
-| `blur-color`              | Color while unfocused                                                                                    | `string`                                                          | Theme default             |
-| `clearable`               | Allow clearing with disabled, readonly and pending guards                                                | `boolean`                                                         | `true`                    |
-| `default-open`            | Initial uncontrolled opening, read only at creation                                                      | `boolean`                                                         | `false`                   |
-| `default-value`           | Initial uncontrolled value, read only at creation                                                        | `TimeValue[]`                                                     | `undefined`               |
-| `disable-confirm`         | Commit a valid selection immediately; fields also request closing                                        | `boolean`                                                         | `false`                   |
-| `disabled`                | Disable interaction; fields inherit FormItem/Form when unset                                             | `boolean`                                                         | Inherited, finally false  |
-| `disabled-hours`          | Return disabled hours in the 0–23 clock                                                                  | `() => number[]`                                                  | `undefined`               |
-| `disabled-minutes`        | Return disabled minutes for the selected hour                                                            | `(hour?: number) => number[]`                                     | `undefined`               |
-| `disabled-seconds`        | Return disabled seconds for the selected hour and minute                                                 | `(hour?: number, minute?: number) => number[]`                    | `undefined`               |
-| `edit-mode`               | Field editing mode, inherited from FormItem/Form when unset                                              | `FieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'`            | Inherited, finally direct |
-| `empty-text`              | Empty text in read-pretty mode                                                                           | `string`                                                          | Inherited, finally '-'    |
-| `empty-value`             | Clear output or factory, independent of empty-value recognition                                          | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined`               |
-| `empty-values`            | Empty-value recognition list, replaced rather than merged                                                | `readonly unknown[]`                                              | Inherited/family default  |
-| `error`                   | Field error presentation, inherited when unset                                                           | `boolean`                                                         | Inherited, finally false  |
-| `focus-color`             | Color while focused                                                                                      | `string`                                                          | Theme default             |
-| `format`                  | String parsing, display and output format; 12-hour defaults include a                                    | `string`                                                          | From use12Hours           |
-| `hide-disabled-options`   | Hide disabled time options; clocks retain tick positions                                                 | `boolean`                                                         | `false`                   |
-| `hint`                    | Floating placeholder hint, suppressed by an outer Form label                                             | `boolean`                                                         | `false`                   |
-| `input-editable`          | Allow text input without removing panel selection                                                        | `boolean`                                                         | `true`                    |
-| `input-attrs`             | Native attributes for the start and end inputs, in order; per-input names override shared names          | `RangeInputAttributes[]`                                          | `undefined`               |
-| `line`                    | Show the field border or underline                                                                       | `boolean`                                                         | `true`                    |
-| `loading`                 | Manual loading feedback, independent of event return values                                              | `boolean`                                                         | `false`                   |
-| `loading-mode`            | Field loading presentation mode                                                                          | `default \| line`                                                 | `default`                 |
-| `max`                     | Maximum inclusive clock time in HH:mm or HH:mm:ss                                                        | `string`                                                          | `undefined`               |
-| `min`                     | Minimum inclusive clock time in HH:mm or HH:mm:ss                                                        | `string`                                                          | `undefined`               |
-| `model-value`             | External value; numbers and Dates retain their input kind, while normal commits output formatted strings | `TimeRangeModelValue`                                             | `undefined`               |
-| `open`                    | Controlled field editor opening                                                                          | `boolean`                                                         | `undefined`               |
-| `open-trigger-target`     | Open by field or icon click, without restricting keyboard opening                                        | `field \| icon`                                                   | `field`                   |
-| `placeholder`             | Placeholder text; ranges also accept start/end arrays                                                    | `string \| string[]`                                              | `undefined`               |
-| `popup-container`         | Editor container; false renders in place                                                                 | `PopupContainer`                                                  | Shared container default  |
-| `popup-props`             | Popup presentation options, excluding model, state and owned events                                      | `TimePopupPresentationProps`                                      | `{}`                      |
-| `read-pretty`             | Read-pretty presentation without an editor, independent of readonly                                      | `boolean`                                                         | Inherited, finally false  |
-| `readonly`                | Readonly; fields allow focus/copy without value changes or opening editing                               | `boolean`                                                         | Inherited, finally false  |
-| `separator`               | Range separator text, including an empty string                                                          | `string`                                                          | `~`                       |
-| `show-next-day`           | Ranges only: allow an earlier end time as next day without swapping endpoints                            | `boolean`                                                         | `false`                   |
-| `size`                    | Five sizes, following field Form inheritance                                                             | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`         | Inherited, finally md     |
-| `step`                    | Hour/minute/second steps from midnight; invalid steps fall back to 1                                     | `TimeStep`                                                        | Effective steps are all 1 |
-| `text-color`              | Content text color                                                                                       | `string`                                                          | Theme default             |
-| `time-range-picker-props` | Range-panel presentation options; model, rules and state remain owned by the field                       | `TimePanelPresentationProps`                                      | `{}`                      |
-| `use12-hours`             | 12-hour panel; disabled-hour callbacks still use 0–23                                                    | `boolean`                                                         | `false`                   |
-| `variant`                 | Field appearance                                                                                         | `filled \| outline \| standard`                                   | `outline`                 |
+| Prop                    | Description                                                                            | Type                                                              | Default behavior          |
+| ----------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------- |
+| `range-grouping`        | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part`                                                | `part`                    |
+| `before-commit`         | Explicit field-save guard using payload, done and context                              | `BeforeFieldCommit`                                               | `undefined`               |
+| `blur-color`            | Color while unfocused                                                                  | `string`                                                          | Theme default             |
+| `clearable`             | Allow clearing with disabled, readonly and pending guards                              | `boolean`                                                         | `true`                    |
+| `default-open`          | Initial uncontrolled opening, read only at creation                                    | `boolean`                                                         | `false`                   |
+| `default-value`         | Initial uncontrolled value, read only at creation                                      | `TimeValue[]`                                                     | `undefined`               |
+| `disable-confirm`       | Commit a valid selection immediately; fields also request closing                      | `boolean`                                                         | `false`                   |
+| `disabled`              | Disable interaction; fields inherit FormItem/Form when unset                           | `boolean`                                                         | Inherited, finally false  |
+| `disabled-hours`        | Return disabled hours in the 0–23 clock                                                | `() => number[]`                                                  | `undefined`               |
+| `disabled-minutes`      | Return disabled minutes for the selected hour                                          | `(hour?: number) => number[]`                                     | `undefined`               |
+| `disabled-seconds`      | Return disabled seconds for the selected hour and minute                               | `(hour?: number, minute?: number) => number[]`                    | `undefined`               |
+| `edit-mode`             | Field editing mode, inherited from FormItem/Form when unset                            | `FieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'`            | Inherited, finally direct |
+| `empty-text`            | Empty text in read-pretty mode                                                         | `string`                                                          | Inherited, finally '-'    |
+| `empty-value`           | Clear output or factory, independent of empty-value recognition                        | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined`               |
+| `empty-values`          | Empty-value recognition list, replaced rather than merged                              | `readonly unknown[]`                                              | Inherited/family default  |
+| `error`                 | Field error presentation, inherited when unset                                         | `boolean`                                                         | Inherited, finally false  |
+| `focus-color`           | Color while focused                                                                    | `string`                                                          | Theme default             |
+| `format`                | String parsing, display and output format; 12-hour defaults include a                  | `string`                                                          | From use12Hours           |
+| `hide-disabled-options` | Hide disabled time options; clocks retain tick positions                               | `boolean`                                                         | `false`                   |
+| `hint`                  | Floating placeholder hint, suppressed by an outer Form label                           | `boolean`                                                         | `false`                   |
+| `input-editable`        | Allow text input without removing panel selection                                      | `boolean`                                                         | `true`                    |
+
+| `line` | Show the field border or underline | `boolean` | `true` |
+| `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
+| `loading-mode` | Field loading presentation mode | `default \| line` | `default` |
+| `max` | Maximum inclusive clock time in HH:mm or HH:mm:ss | `string` | `undefined` |
+| `min` | Minimum inclusive clock time in HH:mm or HH:mm:ss | `string` | `undefined` |
+| `model-value` | External value; numbers and Dates retain their input kind, while normal commits output formatted strings | `TimeRangeModelValue` | `undefined` |
+| `open` | Controlled field editor opening | `boolean` | `undefined` |
+| `open-trigger-target` | Open by field or icon click, without restricting keyboard opening | `field \| icon` | `field` |
+| `placeholder` | Placeholder text; ranges also accept start/end arrays | `string \| string[]` | `undefined` |
+| `popup-container` | Editor container; false renders in place | `PopupContainer` | Shared container default |
+| `popup-props` | Popup presentation options, excluding model, state and owned events | `TimePopupPresentationProps` | `{}` |
+| `read-pretty` | Read-pretty presentation without an editor, independent of readonly | `boolean` | Inherited, finally false |
+| `readonly` | Readonly; fields allow focus/copy without value changes or opening editing | `boolean` | Inherited, finally false |
+| `separator` | Range separator text, including an empty string | `string` | `~` |
+| `show-next-day` | Ranges only: allow an earlier end time as next day without swapping endpoints | `boolean` | `false` |
+| `size` | Five sizes, following field Form inheritance | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited, finally md |
+| `step` | Hour/minute/second steps from midnight; invalid steps fall back to 1 | `TimeStep` | Effective steps are all 1 |
+| `text-color` | Content text color | `string` | Theme default |
+| `time-range-picker-props` | Range-panel presentation options; model, rules and state remain owned by the field | `TimePanelPresentationProps` | `{}` |
+| `use12-hours` | 12-hour panel; disabled-hour callbacks still use 0–23 | `boolean` | `false` |
+| `variant` | Field appearance | `filled \| outline \| standard` | `outline` |
 
 ### Editing and confirmation
 

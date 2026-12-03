@@ -13,14 +13,7 @@
       "type": "default | primary | info | success | warning | danger",
       "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "default",
-        "primary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
+      "options": ["default", "primary", "info", "success", "warning", "danger"],
       "initial": "default"
     },
     {
@@ -29,10 +22,7 @@
       "type": "xs | md",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "md"
-      ],
+      "options": ["xs", "md"],
       "initial": "md"
     },
     {
@@ -65,16 +55,7 @@
       "type": "TriggerPlacement",
       "defaultValue": "'top'",
       "kind": "enum",
-      "options": [
-        "top",
-        "bottom",
-        "left",
-        "right",
-        "top-start",
-        "top-end",
-        "bottom-start",
-        "bottom-end"
-      ],
+      "options": ["top", "bottom", "left", "right", "top-start", "top-end", "bottom-start", "bottom-end"],
       "initial": "bottom"
     },
     {
@@ -252,10 +233,7 @@
       "defaultValue": "'absolute'",
       "description": "定位策略；fixed 相对可视视口定位。",
       "kind": "enum",
-      "options": [
-        "absolute",
-        "fixed"
-      ],
+      "options": ["absolute", "fixed"],
       "initial": "absolute"
     },
     {
@@ -346,13 +324,6 @@
       "initial": "review-class"
     },
     {
-      "name": "reference-attrs",
-      "type": "TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)",
-      "defaultValue": "undefined",
-      "description": "写入实际触发元素的属性；函数参数为当前打开状态。",
-      "kind": "callback"
-    },
-    {
       "name": "auto-fit-position",
       "type": "boolean",
       "defaultValue": "true",
@@ -381,9 +352,7 @@
       "kind": "number"
     }
   ],
-  "events": [
-    "update:open"
-  ],
+  "events": ["update:open"],
   "scenarios": [
     {
       "name": "trigger",
@@ -393,10 +362,7 @@
     {
       "name": "placement",
       "kind": "prop",
-      "demos": [
-        "appearance-lab.vue",
-        "placement.vue"
-      ]
+      "demos": ["appearance-lab.vue", "placement.vue"]
     },
     {
       "name": "reference",
@@ -430,11 +396,6 @@
     },
     {
       "name": "opened-class",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "reference-attrs",
       "kind": "prop",
       "demos": []
     }

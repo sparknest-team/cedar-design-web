@@ -1,23 +1,31 @@
 import { h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
+import FieldPresentation from '../../_components/field-presentation/FieldPresentation.vue'
 import DateField from '../../date'
 import Select from '../../select'
-import FieldPresentation from '../../_components/field-presentation/FieldPresentation.vue'
 import Form from '../Form.vue'
 import FormItem from '../FormItem.vue'
 
-const cases = [['date', DateField], ['select', Select]] as const
+const cases = [
+  ['date', DateField],
+  ['select', Select],
+] as const
 
 test.each(cases)('%s associates an explicit label with the icon editor button', async (_name, component) => {
   const id = ref('field-a')
   const wrapper = mount(Form, {
     attachTo: document.body,
     props: { model: { value: null } },
-    slots: { default: () => h(FormItem, { field: 'value', label: 'Field', labelAttrs: { for: id.value } }, () => h(component as any, { id: id.value, editMode: 'click', openTriggerTarget: 'icon' })) },
+    slots: {
+      default: () =>
+        h(FormItem, { field: 'value', label: 'Field', for: id.value }, () =>
+          h(component as any, { id: id.value, editMode: 'click', openTriggerTarget: 'icon' }),
+        ),
+    },
   })
   try {
-    const button = () => wrapper.get('button.c-field-presentation__'+"edit")
+    const button = () => wrapper.get('button.c-field-presentation__' + 'edit')
     const label = () => wrapper.get('label').element as HTMLLabelElement
     expect(label().control).toBe(button().element)
     ;(wrapper.getComponent(FieldPresentation).vm as any).focus()
@@ -27,7 +35,9 @@ test.each(cases)('%s associates an explicit label with the icon editor button', 
     await nextTick()
     expect(label().control).toBe(button().element)
     expect(wrapper.findAll('[id="field-b"]')).toHaveLength(1)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 test('Select public focus reaches the icon editor trigger', async () => {
@@ -40,5 +50,7 @@ test('Select public focus reaches the icon editor trigger', async () => {
     await nextTick()
     await nextTick()
     expect(document.activeElement).toBe(wrapper.get('button.c-field-presentation__edit').element)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

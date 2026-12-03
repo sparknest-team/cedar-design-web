@@ -19,7 +19,7 @@
       :hint="false"
       :variant="editor ? 'outline' : undefined"
       :ariaLabel="texts.search.value"
-      :input-attrs="{ 'aria-controls': optionsId }"
+      :aria-controls="optionsId"
       :placeholder="texts.search.value"
       clearable
       @update:model-value="controller.handleInputValueChange"

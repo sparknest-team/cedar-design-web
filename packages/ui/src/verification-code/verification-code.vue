@@ -36,11 +36,9 @@
             :focus-color="focusColor"
             :blur-color="blurColor"
             :ariaLabel="ariaLabel ? `${ariaLabel} ${index + 1}/${lengthValue}` : undefined"
-            :input-attrs="{
-              inputmode: resolvedType === 'digit' ? 'numeric' : 'text',
-              autocomplete: index === 0 ? 'one-time-code' : 'off',
-              'aria-invalid': $attrs['aria-invalid'] as AriaAttributes['aria-invalid'],
-            }"
+            :inputmode="resolvedType === 'digit' ? 'numeric' : 'text'"
+            :autocomplete="index === 0 ? 'one-time-code' : 'off'"
+            :aria-invalid="$attrs['aria-invalid'] as AriaAttributes['aria-invalid']"
             @input="(value, event) => handleInput(index, value, event)"
             @keydown="(event) => handleKeydown(index, event)"
             @focus="(event) => handleFocus(index, event)"

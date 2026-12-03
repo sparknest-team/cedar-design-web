@@ -1,11 +1,7 @@
 <template>
   <c-space direction="column">
     <label for="cedar-account">账号</label>
-    <c-input
-      clearable
-      default-value="cedar-user"
-      :input-attrs="{ id: 'cedar-account', 'aria-describedby': 'cedar-account-help' }"
-    />
+    <c-input clearable default-value="cedar-user" id="cedar-account" aria-describedby="cedar-account-help" />
     <span id="cedar-account-help" class="accessibility-demo__help">可使用 Tab 聚焦，Enter 或 Space 清空。</span>
   </c-space>
 </template>

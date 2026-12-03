@@ -11,8 +11,10 @@ export default defineConfig({
   name: '@cedar-design/ui-vue',
   globalName: 'Cedar',
   bundleName: 'cedar',
+  jsTarget: 'es2019',
+  minifyUmd: true,
   umdExternal: ['vue'],
-  external: ['@cedar-design/ui-vue/trigger/server', 'vue', '@vue/shared', ...Object.keys(pkg.dependencies ?? {})],
+  external: ['vue', '@vue/shared', ...Object.keys(pkg.dependencies ?? {})],
   globals: {
     vue: 'Vue',
     '@vue/shared': 'VueShared',

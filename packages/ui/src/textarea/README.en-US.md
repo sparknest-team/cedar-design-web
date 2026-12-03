@@ -27,17 +27,16 @@ The textarea inherits source `dir`, aligns text to inline start and its counter 
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| --------------- | --------------------------------- | ---------- |
-| `placeholder` | Placeholder text | Status |
-| `variant` | `filled` / `outline` / `standard` | Status |
-| `default-value` | Uncontrolled initial value | Status |
-| `readonly` | Whether readonly | Status |
-| `disabled` | Whether disabled | Status |
-| `error` | Show the error state | Status |
+| Configuration   | Purpose                           | Related examples |
+| --------------- | --------------------------------- | ---------------- |
+| `placeholder`   | Placeholder text                  | Status           |
+| `variant`       | `filled` / `outline` / `standard` | Status           |
+| `default-value` | Uncontrolled initial value        | Status           |
+| `readonly`      | Whether readonly                  | Status           |
+| `disabled`      | Whether disabled                  | Status           |
+| `error`         | Show the error state              | Status           |
 
 <!-- demo-config-notes:end -->
-
 
 - `variant`: Selects the visual variant.
 - `readonly`: Displays the current value without allowing edits.
@@ -57,17 +56,16 @@ The textarea inherits source `dir`, aligns text to inline start and its counter 
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ----------------- | ---------------------------------------- | ---------------- |
-| `placeholder` | Placeholder text | Max Length |
-| `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | Max Length |
-| `clearable` | Enables the clear action | Max Length |
-| `show-word-limit` | Show the character counter | Max Length |
-| `aria-label` | Accessible name when no visible label exists | Native Attrs |
-| `rows` | Native visible row count | Native Attrs |
+| Configuration     | Purpose                                                                                                                  | Related examples |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| `placeholder`     | Placeholder text                                                                                                         | Max Length       |
+| `max-length`      | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | Max Length       |
+| `clearable`       | Enables the clear action                                                                                                 | Max Length       |
+| `show-word-limit` | Show the character counter                                                                                               | Max Length       |
+| `aria-label`      | Accessible name when no visible label exists                                                                             | Native Attrs     |
+| `rows`            | Native visible row count                                                                                                 | Native Attrs     |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/max-length.vue"></demo>
 
@@ -85,13 +83,12 @@ The textarea inherits source `dir`, aligns text to inline start and its counter 
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ------------- | ------------ | -------------------- |
-| `clearable` | Enables the clear action | Slots |
-| `placeholder` | Placeholder text | Slots |
+| Configuration | Purpose                  | Related examples |
+| ------------- | ------------------------ | ---------------- |
+| `clearable`   | Enables the clear action | Slots            |
+| `placeholder` | Placeholder text         | Slots            |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/slots.vue"></demo>
 
@@ -103,17 +100,16 @@ The textarea inherits source `dir`, aligns text to inline start and its counter 
 
 #### Configuration reference for this comparison
 
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------------------------------- | -------------------------------------------------- |
-| `placeholder` | Placeholder text | Auto Size, Interaction, Body Contract |
-| `rows` | Native visible row count | Auto Size, Body Contract |
-| `auto-size` | Automatic height, optionally with minimum/maximum rows | Auto Size, Body Contract |
-| `clearable` | Enables the clear action | Interaction, Body Contract |
-| `disabled` | Whether disabled | State Lab |
-| `readonly` | Whether readonly | State Lab |
+| Configuration | Purpose                                                | Related examples                      |
+| ------------- | ------------------------------------------------------ | ------------------------------------- |
+| `placeholder` | Placeholder text                                       | Auto Size, Interaction, Body Contract |
+| `rows`        | Native visible row count                               | Auto Size, Body Contract              |
+| `auto-size`   | Automatic height, optionally with minimum/maximum rows | Auto Size, Body Contract              |
+| `clearable`   | Enables the clear action                               | Interaction, Body Contract            |
+| `disabled`    | Whether disabled                                       | State Lab                             |
+| `readonly`    | Whether readonly                                       | State Lab                             |
 
 <!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/state-lab.vue"></demo>
 
@@ -188,54 +184,53 @@ Both counters sit outside the textarea. counter-margin-top controls their gap an
 
 `empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
 
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
+| Prop         | Type               | Default and scope                                                           |
+| ------------ | ------------------ | --------------------------------------------------------------------------- |
 | empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
+| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Textarea Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| empty-value | Clear output; omission clears to an empty string and manual deletion is unchanged | `string \| null \| (() => string \| null)` | `undefined` |
-| model-value | Bound value | `string \| null` | `-` |
-| model-modifiers | `v-model` modifiers; supports `trim` | `{ trim?: boolean }` | `{}` |
-| default-value | Uncontrolled initial value; read only at creation, never written into the parent | `string` | `''` |
-| placeholder | Hint text | `string` | `-` |
-| disabled | Disabled state; can inherit from Form | `boolean` | `-` |
-| readonly | Readonly state; can inherit from Form | `boolean` | `-` |
-| variant | Field appearance | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
-| size | Input size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
-| error | Error state; can inherit from FormItem | `boolean` | `-` |
-| max-length | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| { length: number; errorOnly?: boolean }` | `0` |
-| show-word-limit | Show the character counter | `boolean` | `false` |
-| clearable | Whether to allow the input to be cleared | `boolean` | `false` |
-| word-length | Length-counting function | `(value: string) => number` | `-` |
-| word-slice | Text-slicing function, used with wordLength | `(value: string, maxLength: number) => string` | `-` |
-| aria-label | Native input accessible label | `string` | `-` |
-| autofocus | Focus automatically after mount | `boolean` | `false` |
-| enterkeyhint | Mobile virtual-keyboard enter-key hint | `string` | `-` |
-| hint | Whether hint text floats | `boolean` | Inherits when unset; defaults to `false` when used independently |
-| line | Whether to draw a border or underline | `boolean` | `true` |
-| text-color | Input text color | `string` | `-` |
-| focus-color | Focused hint and supported border colors; does not control the caret | `string` | `-` |
-| blur-color | Unfocused hint color | `string` | `-` |
-| rows | Positive integer native rows, including numeric strings; invalid values diagnose and restore native default rows. Theme constraints still affect visual height | `string \| number` | Native default `2` |
-| resize | Allow vertical resizing; ignored while a valid automatic-height policy is active | `boolean` | `true` |
-| auto-size | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
-| textarea-attrs | Additional native textarea attributes; cannot override controlled value, state, rows, length policy, or component events | `Record<string, unknown>` | `undefined` |
-| edit-mode | Editor mode; inherits FormItem/Form | `direct / click / dblclick` | `undefined` |
-| read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit value replaces the inherited set | `readonly unknown[]` | Inherited component-family policy |
-| empty-text | Empty reading text; inherits FormItem/Form | `string` | `'-'` |
-| before-commit | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
-| open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
-| default-open | Uncontrolled initial editor visibility; creation-only | `boolean` | `false` |
-| popup-container | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
-| loading | Loading presentation; keeps the input editable | `boolean` | `false` |
-| loading-mode | Loading layout: default indicator or bottom line | `default / line` | `default` |
+| Prop            | Description                                                                                                                                                    | Type                                                | Default                                                          |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
+| empty-value     | Clear output; omission clears to an empty string and manual deletion is unchanged                                                                              | `string \| null \| (() => string \| null)`          | `undefined`                                                      |
+| model-value     | Bound value                                                                                                                                                    | `string \| null`                                    | `-`                                                              |
+| model-modifiers | `v-model` modifiers; supports `trim`                                                                                                                           | `{ trim?: boolean }`                                | `{}`                                                             |
+| default-value   | Uncontrolled initial value; read only at creation, never written into the parent                                                                               | `string`                                            | `''`                                                             |
+| placeholder     | Hint text                                                                                                                                                      | `string`                                            | `-`                                                              |
+| disabled        | Disabled state; can inherit from Form                                                                                                                          | `boolean`                                           | `-`                                                              |
+| readonly        | Readonly state; can inherit from Form                                                                                                                          | `boolean`                                           | `-`                                                              |
+| variant         | Field appearance                                                                                                                                               | `'filled' \| 'outline' \| 'standard'`               | `'outline'`                                                      |
+| size            | Input size                                                                                                                                                     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`              | `'md'`                                                           |
+| error           | Error state; can inherit from FormItem                                                                                                                         | `boolean`                                           | `-`                                                              |
+| max-length      | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit                                       | `number \| { length: number; errorOnly?: boolean }` | `0`                                                              |
+| show-word-limit | Show the character counter                                                                                                                                     | `boolean`                                           | `false`                                                          |
+| clearable       | Whether to allow the input to be cleared                                                                                                                       | `boolean`                                           | `false`                                                          |
+| word-length     | Length-counting function                                                                                                                                       | `(value: string) => number`                         | `-`                                                              |
+| word-slice      | Text-slicing function, used with wordLength                                                                                                                    | `(value: string, maxLength: number) => string`      | `-`                                                              |
+| aria-label      | Native input accessible label                                                                                                                                  | `string`                                            | `-`                                                              |
+| autofocus       | Focus automatically after mount                                                                                                                                | `boolean`                                           | `false`                                                          |
+| enterkeyhint    | Mobile virtual-keyboard enter-key hint                                                                                                                         | `string`                                            | `-`                                                              |
+| hint            | Whether hint text floats                                                                                                                                       | `boolean`                                           | Inherits when unset; defaults to `false` when used independently |
+| line            | Whether to draw a border or underline                                                                                                                          | `boolean`                                           | `true`                                                           |
+| text-color      | Input text color                                                                                                                                               | `string`                                            | `-`                                                              |
+| focus-color     | Focused hint and supported border colors; does not control the caret                                                                                           | `string`                                            | `-`                                                              |
+| blur-color      | Unfocused hint color                                                                                                                                           | `string`                                            | `-`                                                              |
+| rows            | Positive integer native rows, including numeric strings; invalid values diagnose and restore native default rows. Theme constraints still affect visual height | `string \| number`                                  | Native default `2`                                               |
+| resize          | Allow vertical resizing; ignored while a valid automatic-height policy is active                                                                               | `boolean`                                           | `true`                                                           |
+| auto-size       | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement       | `boolean \| { minRows?: number; maxRows?: number }` | `false`                                                          |
+| edit-mode       | Editor mode; inherits FormItem/Form                                                                                                                            | `direct / click / dblclick`                         | `undefined`                                                      |
+| read-pretty     | Reading presentation; inherits FormItem/Form                                                                                                                   | `boolean`                                           | `undefined`                                                      |
+| empty-values    | Empty-value recognition set; an explicit value replaces the inherited set                                                                                      | `readonly unknown[]`                                | Inherited component-family policy                                |
+| empty-text      | Empty reading text; inherits FormItem/Form                                                                                                                     | `string`                                            | `'-'`                                                            |
+| before-commit   | Deferred save approval: (payload, done, context)                                                                                                               | `BeforeFieldCommit`                                 | `undefined`                                                      |
+| open            | Controlled editor visibility in deferred modes                                                                                                                 | `boolean`                                           | `undefined`                                                      |
+| default-open    | Uncontrolled initial editor visibility; creation-only                                                                                                          | `boolean`                                           | `false`                                                          |
+| popup-container | Deferred editor portal target; false renders in place                                                                                                          | `PopupContainer`                                    | `undefined`                                                      |
+| loading         | Loading presentation; keeps the input editable                                                                                                                 | `boolean`                                           | `false`                                                          |
+| loading-mode    | Loading layout: default indicator or bottom line                                                                                                               | `default / line`                                    | `default`                                                        |
 
 `rows` accepts a positive integer or a numeric string convertible to one. Invalid values use Vue prop-validation diagnostics and restore native default `rows`. `auto-size` minRows/maxRows accept positive finite line-height multiples, including fractions; minRows must not exceed maxRows. Invalid objects disable automatic measurement and clear its previous calculated styles. Null is treated as unset.
 
@@ -243,50 +238,50 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ### Textarea Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
-| update:modelValue | Model update proposal during input, clearing, or confirmed saving | `value: string \| null` |
-| update:open | Editor visibility request | `open: boolean` |
-| open-change | Editor visibility change notification | `open: boolean` |
-| input | Length-normalized user input, emitted after composition completes | `value: string, event: Event` |
-| change | Commit on blur, clear, or deferred saving; the source event is optional | `value: string \| null, event?: Event` |
-| keydown | Native keyboard notification; Enter keeps its newline behavior in direct mode | `event: KeyboardEvent` |
-| clear | Clear request, followed by input, model update, and change notifications | `event: Event` |
-| focus | Native editor receives focus | `event: FocusEvent` |
-| blur | Native editor loses focus | `event: FocusEvent` |
+| Event             | Description                                                                   | Arguments                              |
+| ----------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
+| update:modelValue | Model update proposal during input, clearing, or confirmed saving             | `value: string \| null`                |
+| update:open       | Editor visibility request                                                     | `open: boolean`                        |
+| open-change       | Editor visibility change notification                                         | `open: boolean`                        |
+| input             | Length-normalized user input, emitted after composition completes             | `value: string, event: Event`          |
+| change            | Commit on blur, clear, or deferred saving; the source event is optional       | `value: string \| null, event?: Event` |
+| keydown           | Native keyboard notification; Enter keeps its newline behavior in direct mode | `event: KeyboardEvent`                 |
+| clear             | Clear request, followed by input, model update, and change notifications      | `event: Event`                         |
+| focus             | Native editor receives focus                                                  | `event: FocusEvent`                    |
+| blur              | Native editor loses focus                                                     | `event: FocusEvent`                    |
 
 ### Textarea Slots
 
-| Slot | Description | Prop |
-| --- | --- | --- |
-| read | Reading content with the raw value and formatted text | `{ value: string \| null; text: string }` |
-| prefix | Prefix content | `-` |
-| suffix | Suffix content | `-` |
-| clear-icon | Clear icon or button | `{ clear(event?: Event): void }` |
+| Slot       | Description                                           | Prop                                      |
+| ---------- | ----------------------------------------------------- | ----------------------------------------- |
+| read       | Reading content with the raw value and formatted text | `{ value: string \| null; text: string }` |
+| prefix     | Prefix content                                        | `-`                                       |
+| suffix     | Suffix content                                        | `-`                                       |
+| clear-icon | Clear icon or button                                  | `{ clear(event?: Event): void }`          |
 
 ### Textarea Methods
 
-| Method | Description | Arguments |
-| --- | --- | --- |
-| focus | Focus the mounted editor | `focus(options?: FocusOptions): void` |
-| blur | Blur the mounted editor | `blur(): void` |
-| select | Select all text in the mounted editor | `select(): void` |
-| textareaRef | Reference to the mounted native textarea | `HTMLTextAreaElement \| undefined` |
+| Method      | Description                              | Arguments                             |
+| ----------- | ---------------------------------------- | ------------------------------------- |
+| focus       | Focus the mounted editor                 | `focus(options?: FocusOptions): void` |
+| blur        | Blur the mounted editor                  | `blur(): void`                        |
+| select      | Select all text in the mounted editor    | `select(): void`                      |
+| textareaRef | Reference to the mounted native textarea | `HTMLTextAreaElement \| undefined`    |
 
 ## Types
 
 ```ts
 import type {
+  TextareaAutoSize,
   TextareaEmits,
-  TextareaSlots,
   TextareaExpose,
   TextareaInstance,
-  TextareaAutoSize,
   TextareaMaxLength,
   TextareaProps,
+  TextareaSlots,
   WordLength,
   WordSlice,
-} from "@cedar-design/ui-vue";
+} from '@cedar-design/ui-vue'
 ```
 
 ## Configuring the cleared value
@@ -309,19 +304,19 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-textarea-caret-color` | `var(--c-field-caret-color)` | `caret-color` |
-| `--c-textarea-counter-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-textarea-counter-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
-| `--c-textarea-counter-margin-top` | `var(--c-sys-space-2)` | `margin-block-start` |
-| `--c-textarea-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-textarea-height` | `auto` | `height` |
-| `--c-textarea-line-height` | `var(--c-line-height)` | `line-height` |
-| `--c-textarea-min-height` | `var(--c-sys-control-height-xl)` | `min-height` |
-| `--c-textarea-padding-horizontal` | `var(--c-sys-space-3)` | `padding`, `padding-inline-end` |
-| `--c-textarea-padding-vertical` | `var(--c-sys-space-1)` | `padding` |
-| `--c-textarea-placeholder-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| Variable                          | Default / condition                    | Affected styles                 |
+| --------------------------------- | -------------------------------------- | ------------------------------- |
+| `--c-textarea-caret-color`        | `var(--c-field-caret-color)`           | `caret-color`                   |
+| `--c-textarea-counter-color`      | `var(--c-sys-color-content-secondary)` | `color`                         |
+| `--c-textarea-counter-font-size`  | `var(--c-sys-font-size-xs)`            | `font-size`                     |
+| `--c-textarea-counter-margin-top` | `var(--c-sys-space-2)`                 | `margin-block-start`            |
+| `--c-textarea-font-size`          | `var(--c-sys-font-size-md)`            | `font-size`                     |
+| `--c-textarea-height`             | `auto`                                 | `height`                        |
+| `--c-textarea-line-height`        | `var(--c-line-height)`                 | `line-height`                   |
+| `--c-textarea-min-height`         | `var(--c-sys-control-height-xl)`       | `min-height`                    |
+| `--c-textarea-padding-horizontal` | `var(--c-sys-space-3)`                 | `padding`, `padding-inline-end` |
+| `--c-textarea-padding-vertical`   | `var(--c-sys-space-1)`                 | `padding`                       |
+| `--c-textarea-placeholder-color`  | `var(--c-sys-color-content-secondary)` | `color`                         |
 
 </div>
 

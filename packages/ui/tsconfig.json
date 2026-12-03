@@ -34,7 +34,6 @@
     "skipLibCheck": true,
     "types": ["node", "vite/client"],
     "paths": {
-      "@cedar-design/ui-vue/trigger/server": ["./src/trigger/server-module.d.ts"],
       "@cedar-design/ui-vue": ["./src/index.ts"],
       "vue": ["./node_modules/vue"]
     }

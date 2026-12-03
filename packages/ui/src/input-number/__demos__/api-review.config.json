@@ -20,11 +20,7 @@
       "type": "\"embed\" | \"button\" | \"input\"",
       "defaultValue": "'embed'",
       "kind": "enum",
-      "options": [
-        "embed",
-        "button",
-        "input"
-      ],
+      "options": ["embed", "button", "input"],
       "initial": "embed"
     },
     {
@@ -96,13 +92,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -111,11 +101,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -138,10 +124,7 @@
       "type": "\"change\" | \"input\"",
       "defaultValue": "'change'",
       "kind": "enum",
-      "options": [
-        "change",
-        "input"
-      ],
+      "options": ["change", "input"],
       "initial": "change"
     },
     {
@@ -152,24 +135,12 @@
       "kind": "boolean"
     },
     {
-      "name": "input-attrs",
-      "description": "原生 input 补充属性",
-      "type": "Record<string, unknown>",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -209,37 +180,17 @@
       "initial": "\"body\""
     }
   ],
-  "events": [
-    "input",
-    "update:modelValue",
-    "change",
-    "clear",
-    "focus",
-    "blur",
-    "keydown",
-    "update:open"
-  ],
+  "events": ["input", "update:modelValue", "change", "clear", "focus", "blur", "keydown", "update:open"],
   "scenarios": [
     {
       "name": "formatter",
       "kind": "prop",
-      "demos": [
-        "format-slots.vue",
-        "number-boundaries.vue"
-      ]
+      "demos": ["format-slots.vue", "number-boundaries.vue"]
     },
     {
       "name": "parser",
       "kind": "prop",
-      "demos": [
-        "format-slots.vue",
-        "number-boundaries.vue"
-      ]
-    },
-    {
-      "name": "input-attrs",
-      "kind": "prop",
-      "demos": []
+      "demos": ["format-slots.vue", "number-boundaries.vue"]
     },
     {
       "name": "before-commit",
@@ -249,9 +200,7 @@
     {
       "name": "clear-icon",
       "kind": "slot",
-      "demos": [
-        "format-slots.vue"
-      ]
+      "demos": ["format-slots.vue"]
     },
     {
       "name": "focus",
@@ -274,15 +223,7 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "prefix",
-    "suffix",
-    "prepend",
-    "append",
-    "plus",
-    "minus",
-    "clear-icon"
-  ],
+  "slotNames": ["prefix", "suffix", "prepend", "append", "plus", "minus", "clear-icon"],
   "slotDefaults": {
     "prefix": false,
     "suffix": false,
@@ -292,10 +233,5 @@
     "minus": false,
     "clear-icon": false
   },
-  "methodNames": [
-    "focus",
-    "blur",
-    "select",
-    "input-ref"
-  ]
+  "methodNames": ["focus", "blur", "select", "input-ref"]
 }

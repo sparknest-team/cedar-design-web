@@ -95,7 +95,7 @@ Preview configuration: `type="week"`, `type="month"`, `type="year"`, `type="quar
 
 - `value-format`: The format of the value, valid for `value` `defaultValue` `pickerValue` `defaultPickerValue` and the return value in the event, supports setting as timestamp, Date and string (refer to [Values and formats](/en/components/date/#values-and-formats) ). If not specified, it will be formatted as a string, in the same format as `format`.
 - `default-picker-value`: Date displayed on the panel
-- `show-now-button`: Whether to display the now button when showTime
+- `show-now-button`: Whether to show the Now button
 
 <demo src="./__demos__/current-range.vue"></demo>
 
@@ -183,7 +183,7 @@ Pure panels do not accept field/popup props such as open/default-open, popup-con
 | `shortcuts`            | Shortcuts with values or on-demand synchronous value factories, optional format/disabled    | `DateShortcut[]`                                                                                     | `[]`                         |
 | `shortcuts-position`   | Shortcut position                                                                           | `left \| bottom \| right`                                                                            | `bottom`                     |
 | `show-current`         | Highlight the current date without changing selection or model                              | `boolean`                                                                                            | `true`                       |
-| `show-now-button`      | Show the now action according to the actual panel range capabilities                        | `boolean`                                                                                            | `true`                       |
+| `show-now-button`      | Show the Now button in single-selection mode                                                | `boolean`                                                                                            | `true`                       |
 | `show-time`            | Enable time precision/selection, with visible precision controlled by format                | `boolean`                                                                                            | `false`                      |
 | `time-picker-props`    | Presentation options for the Cedar embedded time panel, excluding date model/rules          | `DateTimePickerOptions`                                                                              | `{}`                         |
 | `time-zone`            | IANA time zone; an invalid zone does not fall back to a valid selectable value              | `string`                                                                                             | System local time zone       |

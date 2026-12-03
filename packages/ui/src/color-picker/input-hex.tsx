@@ -1,12 +1,11 @@
 import { defineComponent, PropType, toRefs, watch } from 'vue'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import { Color, HSV } from './types'
-import { hexToRgb, rgbToHsv } from '../_utils/color'
 import useState from '../_hooks/use-state'
+import { hexToRgb, rgbToHsv } from '../_utils/color'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import Input, { InputGroup } from '../input'
-import InputAlpha from './input-alpha'
 import { useI18n } from '../locale'
-
+import InputAlpha from './input-alpha'
+import { Color, HSV } from './types'
 
 const { name } = createNamespace('input-hex')
 
@@ -64,7 +63,7 @@ export default defineComponent({
     return () => (
       <InputGroup class={`${prefixCls}-input-group`}>
         <Input
-          inputAttrs={{ 'aria-label': t('colorPicker.hex') }}
+          aria-label={t('colorPicker.hex')}
           class={`${prefixCls}-input-hex`}
           v-slots={{ prefix: () => '#' }}
           size="xs"

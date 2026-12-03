@@ -1,34 +1,35 @@
-import { resolveMaybeRefOrGetter as toValue } from '../_utils/maybe-ref'
-import type { CompatibleMaybeRefOrGetter as MaybeRefOrGetter } from '../_utils/maybe-ref'
-import type { CompatibleShallowRef as ShallowRef } from '../_utils/compatible-shallow-ref'
-import { createNamespace } from '../_utils/global-config'
-import { createRequestGuard } from '../_utils/async-request'
 import {
-  getCurrentScope,
-  onScopeDispose,
-  type Ref,
-  type ComputedRef,
   computed,
   defineComponent,
+  getCurrentScope,
   h,
-  type PropType,
-  ref,
-  watch,
-  triggerRef,
-  shallowRef,
-  provide,
   inject,
+  onScopeDispose,
+  provide,
+  ref,
+  shallowRef,
+  triggerRef,
+  watch,
+  type ComputedRef,
   type InjectionKey,
+  type PropType,
+  type Ref,
 } from 'vue'
-import type { TableColumnData } from '../table/types'
-import Menu, { MenuOption } from '../menu'
 import { IconMore } from '@cedar-design/icons-vue'
-import { cloneDeep } from 'lodash-es'
+import { createRequestGuard } from '../_utils/async-request'
+import type { CompatibleShallowRef as ShallowRef } from '../_utils/compatible-shallow-ref'
+import { createNamespace } from '../_utils/global-config'
+import { resolveMaybeRefOrGetter as toValue } from '../_utils/maybe-ref'
+import type { CompatibleMaybeRefOrGetter as MaybeRefOrGetter } from '../_utils/maybe-ref'
+import { cloneDeep } from '../_utils/model-snapshot'
+import Menu, { MenuOption } from '../menu'
+import type { TableColumnData } from '../table/types'
+import type { TableColumnManagerProps } from './props'
 import type {
   ColumnCatalog,
   ColumnDefinition,
-  ColumnDefinitionSource,
   ColumnDefinitions,
+  ColumnDefinitionSource,
   ColumnManagerResult,
   ColumnManagerState,
   ManagedTableColumn,
@@ -44,17 +45,10 @@ import {
   stateFromColumns,
 } from './utils'
 import type { ColumnEditInput } from './utils'
-import type { TableColumnManagerProps } from './props'
 
 /** 表头操作 key */
 export type HeaderActionKey =
-  | 'insert-left'
-  | 'insert-right'
-  | 'freeze-left'
-  | 'freeze-right'
-  | 'unfreeze'
-  | 'edit'
-  | 'delete'
+  'insert-left' | 'insert-right' | 'freeze-left' | 'freeze-right' | 'unfreeze' | 'edit' | 'delete'
 
 export interface TableColumnManagerContext {
   /** 当前启用的表头操作 key 集合 */
@@ -200,7 +194,7 @@ export interface TableColumnHeaderActionBindings {
 }
 
 const collectLeaves = (
-  columns: TableColumnData[] = []
+  columns: TableColumnData[] = [],
 ): { dataIndex: string; title: string; width?: number; fixed?: 'left' | 'right' }[] => {
   const result: { dataIndex: string; title: string; width?: number; fixed?: 'left' | 'right' }[] = []
   const walk = (cols: TableColumnData[]) => {
@@ -223,7 +217,7 @@ const collectLeaves = (
 
 // ---- 表头操作按钮组件（内联定义，避免文件分离导致的解析问题） ----
 const TableColumnHeaderAction = defineComponent({
-  name: createNamespace("table-column-header-action").name,
+  name: createNamespace('table-column-header-action').name,
   props: {
     dataIndex: String,
     column: Object as PropType<TableColumnData>,
@@ -264,8 +258,8 @@ const TableColumnHeaderAction = defineComponent({
               disabled: props.column?.fixed === 'left',
               onClick: () => handleFreeze('left'),
             },
-            () => '冻结到左侧'
-          )
+            () => '冻结到左侧',
+          ),
         )
       if (has('freeze-right'))
         items.push(
@@ -275,8 +269,8 @@ const TableColumnHeaderAction = defineComponent({
               disabled: props.column?.fixed === 'right',
               onClick: () => handleFreeze('right'),
             },
-            () => '冻结到右侧'
-          )
+            () => '冻结到右侧',
+          ),
         )
       if (has('unfreeze'))
         items.push(
@@ -286,8 +280,8 @@ const TableColumnHeaderAction = defineComponent({
               disabled: !props.column?.fixed,
               onClick: () => handleUnfreeze(),
             },
-            () => '取消冻结'
-          )
+            () => '取消冻结',
+          ),
         )
       if (has('edit')) items.push(h(MenuOption, { onClick: () => handleEdit() }, () => '编辑列'))
       if (has('delete')) items.push(h(MenuOption, { onClick: () => handleDelete() }, () => '删除列'))
@@ -306,10 +300,10 @@ const TableColumnHeaderAction = defineComponent({
                 class: 'c-table-header-cell-action',
                 onClick: (e: Event) => e.stopPropagation(),
               },
-              [h(IconMore)]
+              [h(IconMore)],
             ),
           content: options,
-        }
+        },
       )
   },
 })
@@ -318,11 +312,12 @@ export function useTableColumnManager(options: UseTableColumnManagerOptions): Us
   const catalogRequest = createRequestGuard()
   const restoreRequest = createRequestGuard()
   let active = true
-  if (getCurrentScope()) onScopeDispose(() => {
-    active = false
-    catalogRequest.invalidate()
-    restoreRequest.invalidate()
-  })
+  if (getCurrentScope())
+    onScopeDispose(() => {
+      active = false
+      catalogRequest.invalidate()
+      restoreRequest.invalidate()
+    })
   const rawDefaultColumns = computed(() => toValue(options.defaultColumns))
   const stripManager = (input: ManagedTableColumn[]): TableColumnData[] =>
     input.map(({ manager: _manager, children, ...column }) => ({
@@ -333,7 +328,9 @@ export function useTableColumnManager(options: UseTableColumnManagerOptions): Us
   const defaultManagedLeaves = computed(() => {
     const result: ManagedTableColumn[] = []
     const walk = (input: ManagedTableColumn[]) =>
-      input.forEach((column) => (column.children?.length ? walk(column.children) : column.dataIndex && result.push(column)))
+      input.forEach((column) =>
+        column.children?.length ? walk(column.children) : column.dataIndex && result.push(column),
+      )
     walk(rawDefaultColumns.value)
     return result
   })
@@ -366,10 +363,7 @@ export function useTableColumnManager(options: UseTableColumnManagerOptions): Us
   })
   const defaultState = computed(() => stateFromColumns(defaultColumns.value, catalog.value))
   const requiredSet = computed(
-    () =>
-      new Set(
-        defaultManagedLeaves.value.filter((item) => item.manager?.required).map((item) => item.dataIndex!)
-      )
+    () => new Set(defaultManagedLeaves.value.filter((item) => item.manager?.required).map((item) => item.dataIndex!)),
   )
 
   // ---- state ----

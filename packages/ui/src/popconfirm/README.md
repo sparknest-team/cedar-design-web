@@ -137,8 +137,11 @@ placement 直接使用 TriggerPlacement / triggerPlacements。
 | 插槽名  | 描述 | 参数 |
 | ------- | :--: | ---- |
 | default | 触发确认框的参考元素 | - |
+| reference | 显式指定原生触发元素 | `{ bindReference }` |
 | icon    | 图标 | -    |
 | content | 内容 | -    |
+
+触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
 
 ## Types
 

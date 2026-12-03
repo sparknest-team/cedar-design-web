@@ -46,11 +46,10 @@
         <SearchInput
           :loading="loading && loadingMode === 'line'"
           :loading-mode="loadingMode"
-          v-bind="fallthroughInputAttrs"
+          v-bind="{ ...fallthroughInputAttrs, ...getReferenceAttrs() }"
           ref="inputRef"
           :model-value="computedValue"
           :model-modifiers="modelModifiers"
-          :input-attrs="getReferenceAttrs()"
           :error="error"
           :type="type"
           :ariaLabel="getLabel()"

@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import type { ComponentSize } from "../_utils/constant";
-import BaseInput from "../input/base";
+import type { ComponentSize } from '../_utils/constant'
+import BaseInput from '../input/base'
+
 defineProps<{
-  modelValue: string;
-  size?: ComponentSize;
-  disabled?: boolean;
-  label: string;
-}>();
+  modelValue: string
+  size?: ComponentSize
+  disabled?: boolean
+  label: string
+}>()
 const emit = defineEmits<{
-  (event: "update:modelValue", value: string): void;
-  (event: "commit"): void;
-}>();
+  (event: 'update:modelValue', value: string): void
+  (event: 'commit'): void
+}>()
 </script>
 <template>
   <BaseInput
@@ -21,7 +22,8 @@ const emit = defineEmits<{
     variant="standard"
     :clearable="false"
     :hint="false"
-    :input-attrs="{ inputmode: 'numeric', 'aria-label': label }"
+    inputmode="numeric"
+    :aria-label="label"
     @update:model-value="emit('update:modelValue', $event ?? '')"
     @blur="emit('commit')"
     @keydown.enter.prevent="emit('commit')"

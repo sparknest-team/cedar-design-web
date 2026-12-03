@@ -168,7 +168,7 @@ Native `id`, `form`, `required`, constraints, aria/data attributes and keyboard 
 
 Once / Capture / Passive native listener modifiers stay on the input rather than firing from interactive slot children. Native preventDefault can veto Enter / Space activation and RadioGroup arrow navigation; canceled Space leaves no delayed release action. Checked, disabled, input type and group Tab navigation remain component-managed.
 
-input-attrs preserves native attribute aliases. An alias overrides a matching top-level native attribute, but cannot override component-managed state. Radio's checked state is managed through native `checked`; supplied `aria-checked` does not override it. The component still manages tabindex, retaining one Tab entry per RadioGroup.
+Pass native attributes directly to Radio. Radio's checked state is managed through native `checked`; supplied `aria-checked` does not override it. The component still manages tabindex, retaining one Tab entry per RadioGroup.
 
 ## API
 
@@ -223,7 +223,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | icon-size              | Positive length; invalid values diagnose and fall back to the theme                    | number \| string                                                                                                                                                                         | undefined  |
 | ripple                 | Whether to enable ripple feedback                                                      | boolean                                                                                                                                                                                  | true       |
 | name                   | Native field name; inherits from Group when omitted                                    | string                                                                                                                                                                                   | undefined  |
-| input-attrs            | Native attribute alias; cannot override component-managed state                        | InputHTMLAttributes                                                                                                                                                                      | undefined  |
 | aria-label             | Accessible name when no visible label exists                                           | string                                                                                                                                                                                   | undefined  |
 | uninject-group-context | Choose group isolation at mount while retaining Form participation                     | boolean                                                                                                                                                                                  | false      |
 
@@ -335,15 +334,14 @@ Exported types：`RadioOption`、`ChoiceFieldNames`。
 
 ### Native attributes and appearance
 
-| Component          | Prop            | Description                                                       | Type                | Default   |
-| ------------------ | --------------- | ----------------------------------------------------------------- | ------------------- | --------- |
-| Radio / RadioGroup | name            | Native field name; child overrides group                          | string              | undefined |
-| Radio              | aria-label      | Native control accessible name                                    | string              | undefined |
-| Radio              | input-attrs     | Native input attributes                                           | InputHTMLAttributes | undefined |
-| Radio              | checked-color   | Instance checked color; error / disabled state takes precedence   | string              | undefined |
-| Radio              | unchecked-color | Instance unchecked color; error / disabled state takes precedence | string              | undefined |
-| Radio              | icon-size       | Icon dimension; numbers are px, strings are CSS lengths           | number \| string    | undefined |
-| Radio              | ripple          | Touch ripple feedback                                             | boolean             | true      |
+| Component          | Prop            | Description                                                       | Type             | Default   |
+| ------------------ | --------------- | ----------------------------------------------------------------- | ---------------- | --------- |
+| Radio / RadioGroup | name            | Native field name; child overrides group                          | string           | undefined |
+| Radio              | aria-label      | Native control accessible name                                    | string           | undefined |
+| Radio              | checked-color   | Instance checked color; error / disabled state takes precedence   | string           | undefined |
+| Radio              | unchecked-color | Instance unchecked color; error / disabled state takes precedence | string           | undefined |
+| Radio              | icon-size       | Icon dimension; numbers are px, strings are CSS lengths           | number \| string | undefined |
+| Radio              | ripple          | Touch ripple feedback                                             | boolean          | true      |
 
 ### Icons and default slot
 

@@ -12,6 +12,7 @@
     @click-outside="emit('click-outside', $event)"
   >
     <slot />
+    <template v-if="$slots.reference" #reference="scope"><slot name="reference" v-bind="scope" /></template>
     <template #content>
       <div
         v-if="!hideEmpty || hasContent()"
@@ -35,8 +36,8 @@
 import { Comment, Fragment, Text, useAttrs, useSlots, type VNode } from 'vue'
 import { createNamespace } from '../_utils/global-config'
 import { useId } from '../_utils/vue-compat'
-import type { TriggerReferenceAttrs } from '../trigger'
-import Trigger from '../trigger/trigger'
+import type { TriggerReferenceAttrs } from '../trigger/props'
+import { SemanticTrigger as Trigger } from '../trigger/trigger'
 import { useTriggerWrapper } from '../trigger/wrapper'
 import { useAppearance } from './platform'
 import { popoverProps } from './props'
@@ -98,9 +99,7 @@ const { triggerRef, triggerBindings } = controls
 const { contentBindings, titleClass, bodyClass } = appearance
 
 function semanticReferenceAttrs(open: boolean): TriggerReferenceAttrs {
-  const custom = typeof props.referenceAttrs === 'function' ? props.referenceAttrs(open) : props.referenceAttrs
   return {
-    ...custom,
     'aria-controls': contentId,
     'aria-expanded': open,
   }

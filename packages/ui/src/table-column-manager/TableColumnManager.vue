@@ -71,9 +71,9 @@
 
 <script lang="ts" setup>
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
-import { cloneDeep, isEqual } from 'lodash-es'
 import { createRequestGuard } from '../_utils/async-request'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { cloneDeep, isEqual } from '../_utils/model-snapshot'
 import CCheckbox, { CheckboxGroup as CCheckboxGroup } from '../checkbox'
 import CDialog from '../dialog'
 import Drawer from '../drawer'

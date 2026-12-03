@@ -1,7 +1,6 @@
 import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
-import { rangeInputAttrsProp } from '../_components/picker-field/props'
 import { popupContainerProp, type PopupContainer } from '../_utils/popup-container'
 import { dateRangeValueProps } from '../date/core-props'
 import { dateNowProps } from '../date/date-current'
@@ -11,7 +10,6 @@ import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props
 
 export const dateRangeProps = {
   ...fieldLoadingProps,
-  inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   ...fieldPresentationProps,
   ...datePanelProps,

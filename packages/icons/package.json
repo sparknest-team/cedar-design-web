@@ -39,6 +39,7 @@
   "module": "./es/index.mjs",
   "types": "./types/index.d.ts",
   "files": [
+    "icon-*.js",
     "es",
     "lib",
     "types",

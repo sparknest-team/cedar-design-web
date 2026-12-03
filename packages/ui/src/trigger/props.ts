@@ -1,9 +1,9 @@
-import { readingDirectionProp } from '../_utils/direction'
 import type { PropType } from 'vue'
+import { readingDirectionProp } from '../_utils/direction'
 import { popupContainerProp } from '../_utils/popup-container'
+import type { TriggerPlacement } from './contract'
 import { triggerInteractionProps } from './interaction-props'
 import { triggerRenderProps } from './render-props'
-import type { TriggerPlacement } from './contract'
 import type { TriggerPopupTranslate, TriggerStrategy } from './types'
 
 export type TriggerReferenceAttrs = Record<string, string | number | boolean | null | undefined>
@@ -44,10 +44,6 @@ export const triggerProps = {
   hideEmpty: { type: Boolean, default: false },
   /** 打开时附加到首个触发节点的类名。 */
   openedClass: { type: [String, Array, Object] },
-  /** 写入实际触发元素的属性；函数参数为当前打开状态。 */
-  referenceAttrs: {
-    type: [Object, Function] as PropType<TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)>,
-  },
   /** 空间不足时是否翻转并限制到可视区域。 */
   autoFitPosition: { type: Boolean, default: true },
   /** 是否阻止浮层定位层的 mousedown 抢占焦点。 */
@@ -62,4 +58,5 @@ type TriggerClassKeys = 'popupClass' | 'contentClass' | 'arrowClass' | 'openedCl
 type TriggerClassValue = string | unknown[] | Record<string, any>
 type TriggerBaseProps = import('../_utils/public-props').CompatiblePublicProps<typeof triggerProps>
 
-export type TriggerProps = Omit<TriggerBaseProps, TriggerClassKeys> & Partial<Record<TriggerClassKeys, TriggerClassValue>>
+export type TriggerProps = Omit<TriggerBaseProps, TriggerClassKeys> &
+  Partial<Record<TriggerClassKeys, TriggerClassValue>>
