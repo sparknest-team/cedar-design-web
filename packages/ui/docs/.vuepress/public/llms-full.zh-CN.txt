@@ -465,27 +465,24 @@ Example source: src/alert/__demos__/appearance-lab.vue
 
 ```vue
 <script setup>
-import { reactive as __demoReactive } from "vue";
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
 const __demoAppearance = __demoReactive({
-  variant: "tonal",
-  status: "info",
-});
+  variant: 'tonal',
+  status: 'info',
+})
 
-import { computed as demoComputed, ref as demoRef } from "vue";
 const demoCompareFields = [
-  { name: "variant", values: ['default', 'standard', 'text', 'outline', 'tonal'] },
+  { name: 'variant', values: ['default', 'standard', 'text', 'outline', 'tonal'] },
   {
-    name: "status",
-    values: ["default", "info", "success", "warning", "danger"],
+    name: 'status',
+    values: ['default', 'info', 'success', 'warning', 'danger'],
   },
-];
-const demoCompareAxis = demoRef("variant");
+]
+const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -521,7 +518,9 @@ const demoComparedOptions = demoComputed(
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
+    <p class="demo-config-comparison-hint">
+      选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="对比配置"
@@ -537,9 +536,7 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <c-alert v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-          >这是一条提示。</c-alert
-        >
+        <c-alert v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">这是一条提示。</c-alert>
       </section>
     </div>
   </c-space>
@@ -4423,90 +4420,64 @@ Example source: src/button/__demos__/variants.vue
 
 ```vue
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+
 const inlineCopy = {
-  navy: "深蓝",
-  white: "白色",
-  lightGray: "浅灰",
-  darkGray: "深灰"
-};
+  navy: '深蓝',
+  white: '白色',
+  lightGray: '浅灰',
+  darkGray: '深灰',
+}
 
-import { computed, ref } from "vue";
-
-const variant = ref("default");
-const size = ref("md");
-const background = ref("navy");
-const variants = ["default", "standard", "text", "outline", "tonal"];
-const sizes = ["xs", "sm", "md", "lg", "xl"];
-const statuses = [
-  "default",
-  "primary",
-  "secondary",
-  "tertiary",
-  "info",
-  "success",
-  "warning",
-  "danger",
-];
+const variant = ref('default')
+const size = ref('md')
+const background = ref('navy')
+const variants = ['default', 'standard', 'text', 'outline', 'tonal']
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
+const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger']
 const backgrounds = [
   {
     get label() {
-      return inlineCopy.navy;
+      return inlineCopy.navy
     },
-    value: "navy",
-    color: "#17224B",
+    value: 'navy',
+    color: '#17224B',
   },
   {
     get label() {
-      return inlineCopy.white;
+      return inlineCopy.white
     },
-    value: "light",
-    color: "#FFFFFF",
+    value: 'light',
+    color: '#FFFFFF',
   },
   {
     get label() {
-      return inlineCopy.lightGray;
+      return inlineCopy.lightGray
     },
-    value: "muted",
-    color: "#F5F5F5",
+    value: 'muted',
+    color: '#F5F5F5',
   },
   {
     get label() {
-      return inlineCopy.darkGray;
+      return inlineCopy.darkGray
     },
-    value: "dark",
-    color: "#252525",
+    value: 'dark',
+    color: '#252525',
   },
-];
-const cardBackground = computed(
-  () => backgrounds.find((item) => item.value === background.value)?.color,
-);
+]
+const cardBackground = computed(() => backgrounds.find((item) => item.value === background.value)?.color)
 </script>
 <template>
   <c-space direction="column" block align="stretch" :size="16">
     <c-form layout="vertical" size="sm">
       <c-form-item label="Variant" field="variant">
-        <c-radio-group
-          v-model="variant"
-          :options="variants"
-          aria-label="Button variant"
-          variant="button"
-        />
+        <c-radio-group v-model="variant" :options="variants" aria-label="Button variant" variant="button" />
       </c-form-item>
       <c-form-item label="Size" field="size">
-        <c-radio-group
-          v-model="size"
-          :options="sizes"
-          aria-label="Button size"
-          variant="button"
-        />
+        <c-radio-group v-model="size" :options="sizes" aria-label="Button size" variant="button" />
       </c-form-item>
       <c-form-item label="Background" field="background">
-        <c-radio-group
-          v-model="background"
-          :options="backgrounds"
-          aria-label="Button background"
-          variant="button"
-        />
+        <c-radio-group v-model="background" :options="backgrounds" aria-label="Button background" variant="button" />
       </c-form-item>
     </c-form>
     <c-card
@@ -4516,14 +4487,9 @@ const cardBackground = computed(
       :style="{ '--c-card-background': cardBackground }"
     >
       <c-space wrap>
-        <c-button
-          v-for="status in statuses"
-          :key="status"
-          :status="status"
-          :variant="variant"
-          :size="size"
-          >{{ status }}</c-button
-        >
+        <c-button v-for="status in statuses" :key="status" :status="status" :variant="variant" :size="size">{{
+          status
+        }}</c-button>
       </c-space>
     </c-card>
   </c-space>
@@ -33384,11 +33350,9 @@ const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
 
 <template>
   <c-space wrap>
-    <c-button
-      v-for="variant in variants"
-      :key="variant"
-      @click="Message.success({ variant, content: '修改已保存' })"
-    >{{ variant }}</c-button>
+    <c-button v-for="variant in variants" :key="variant" @click="Message.success({ variant, content: '修改已保存' })">{{
+      variant
+    }}</c-button>
   </c-space>
 </template>
 ```
@@ -33436,8 +33400,16 @@ function showMessage() {
 
 <template>
   <c-space direction="column">
-    <c-radio-group v-model="variant" aria-label="消息变体" :options="variants.map(value => ({ label: value, value }))" />
-    <c-radio-group v-model="status" aria-label="消息状态" :options="statuses.map(value => ({ label: value, value }))" />
+    <c-radio-group
+      v-model="variant"
+      aria-label="消息变体"
+      :options="variants.map((value) => ({ label: value, value }))"
+    />
+    <c-radio-group
+      v-model="status"
+      aria-label="消息状态"
+      :options="statuses.map((value) => ({ label: value, value }))"
+    />
     <c-checkbox v-model="loading">显示加载图标</c-checkbox>
     <c-form-item v-if="loading" label="加载提示时长（秒，0 表示常驻）">
       <c-input-number v-model="loadingSeconds" :min="0" :step="0.5" aria-label="加载提示时长（秒，0 表示常驻）" />
@@ -35099,10 +35071,14 @@ function showNotification() {
 <template>
   <c-space direction="column">
     <c-form-item label="状态">
-      <c-radio-group v-model="type" aria-label="状态" :options="types.map(value => ({ label: value, value }))" />
+      <c-radio-group v-model="type" aria-label="状态" :options="types.map((value) => ({ label: value, value }))" />
     </c-form-item>
     <c-form-item label="变体">
-      <c-radio-group v-model="variant" aria-label="变体" :options="variants.map(value => ({ label: value, value }))" />
+      <c-radio-group
+        v-model="variant"
+        aria-label="变体"
+        :options="variants.map((value) => ({ label: value, value }))"
+      />
     </c-form-item>
     <c-button @click="showNotification">显示通知</c-button>
   </c-space>
