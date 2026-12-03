@@ -6,6 +6,8 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 # Button
 
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。当 `status` 和 `variant` 都是 `default` 时，按钮为黑底白字。
+
 两端使用同一份实现和示例，组件前缀、主题基础变量与注册入口各自保留。Button 和 ButtonGroup 默认不加阴影；需要时可显式设置 elevation。
 
 ## 基础示例
@@ -179,7 +181,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 | 属性          | 说明                                                                                             | 类型                                      | 默认值         |
 | ------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------- |
 | status        | 主题色；省略时继承按钮组，否则 default                                                           | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined`    |
-| variant       | 外观；省略时继承按钮组，否则 outline                                                             | `default / text / outline / tonal`        | `undefined`    |
+| variant       | 外观；省略时继承按钮组，否则 outline                                                             | `default / standard / text / outline / tonal`        | `undefined`    |
 | size          | 尺寸；依次采用自身、按钮组、ConfigProvider，最后为 md                                                                  | `xs / sm / md / lg / xl`                  | `undefined`    |
 | html-type     | 原生按钮类型                                                                                     | `button / submit / reset`                 | `button`       |
 | component     | 根标签，链接属性通过 attrs 传入                                                                  | `button / a`                              | `button`       |
@@ -225,7 +227,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 | --- | --- | --- | --- |
 | status | 子按钮默认语义状态；子按钮可覆盖 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | default |
 | size | 子按钮默认尺寸；子按钮可覆盖 | xs / sm / md / lg / xl | undefined |
-| variant | 子按钮默认外观；相邻按钮按生效变体拼接，允许混合 | default / text / outline / tonal | outline |
+| variant | 子按钮默认外观；相邻按钮按生效变体拼接，允许混合 | default / standard / text / outline / tonal | outline |
 | color | 子按钮默认自定义色；子按钮可覆盖 | string | undefined |
 | text-color | 子按钮默认文字色；子按钮可覆盖 | string | undefined |
 | disabled | 子按钮默认禁用状态；显式 false 可覆盖组 true | boolean | false |
@@ -281,7 +283,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--c-button-danger-disabled-color` | `rgb(var(--c-danger-3))`<br>`rgba(var(--c-danger-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
 | `--c-button-danger-foreground-color` | `var(--c-button-danger-color)` | `color` |
 | `--c-button-danger-tonal-color` | `rgb(var(--c-danger-1))` | `background-color` |
-| `--c-button-default-color` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-button-default-color` | `var(--c-color-black)` | `background-color` |
 | `--c-button-default-foreground-color` | `var(--c-sys-color-content-primary)` | `background-color`, `color` |
 | `--c-button-default-tonal-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-button-disabled-color` | `var(--c-color-fill-2)` | `background-color` |

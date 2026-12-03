@@ -1,88 +1,62 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+
 const inlineCopy = {
-  navy: "深蓝",
-  white: "白色",
-  lightGray: "浅灰",
-  darkGray: "深灰"
-};
+  navy: '深蓝',
+  white: '白色',
+  lightGray: '浅灰',
+  darkGray: '深灰',
+}
 
-import { computed, ref } from "vue";
-
-const variant = ref("default");
-const size = ref("md");
-const background = ref("navy");
-const variants = ["default", "text", "outline", "tonal"];
-const sizes = ["xs", "sm", "md", "lg", "xl"];
-const statuses = [
-  "default",
-  "primary",
-  "secondary",
-  "tertiary",
-  "info",
-  "success",
-  "warning",
-  "danger",
-];
+const variant = ref('default')
+const size = ref('md')
+const background = ref('navy')
+const variants = ['default', 'standard', 'text', 'outline', 'tonal']
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
+const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger']
 const backgrounds = [
   {
     get label() {
-      return inlineCopy.navy;
+      return inlineCopy.navy
     },
-    value: "navy",
-    color: "#17224B",
+    value: 'navy',
+    color: '#17224B',
   },
   {
     get label() {
-      return inlineCopy.white;
+      return inlineCopy.white
     },
-    value: "light",
-    color: "#FFFFFF",
+    value: 'light',
+    color: '#FFFFFF',
   },
   {
     get label() {
-      return inlineCopy.lightGray;
+      return inlineCopy.lightGray
     },
-    value: "muted",
-    color: "#F5F5F5",
+    value: 'muted',
+    color: '#F5F5F5',
   },
   {
     get label() {
-      return inlineCopy.darkGray;
+      return inlineCopy.darkGray
     },
-    value: "dark",
-    color: "#252525",
+    value: 'dark',
+    color: '#252525',
   },
-];
-const cardBackground = computed(
-  () => backgrounds.find((item) => item.value === background.value)?.color,
-);
+]
+const cardBackground = computed(() => backgrounds.find((item) => item.value === background.value)?.color)
 </script>
 <template>
   <c-space direction="column" block align="stretch" :size="16">
     <c-form layout="vertical" size="sm">
       <c-form-item label="Variant" field="variant">
-        <c-radio-group
-          v-model="variant"
-          :options="variants"
-          aria-label="Button variant"
-          variant="button"
-        />
+        <c-radio-group v-model="variant" :options="variants" aria-label="Button variant" variant="button" />
       </c-form-item>
       <c-form-item label="Size" field="size">
-        <c-radio-group
-          v-model="size"
-          :options="sizes"
-          aria-label="Button size"
-          variant="button"
-        />
+        <c-radio-group v-model="size" :options="sizes" aria-label="Button size" variant="button" />
       </c-form-item>
       <c-form-item label="Background" field="background">
-        <c-radio-group
-          v-model="background"
-          :options="backgrounds"
-          aria-label="Button background"
-          variant="button"
-        />
+        <c-radio-group v-model="background" :options="backgrounds" aria-label="Button background" variant="button" />
       </c-form-item>
     </c-form>
     <c-card
@@ -92,14 +66,9 @@ const cardBackground = computed(
       :style="{ '--c-card-background': cardBackground }"
     >
       <c-space wrap>
-        <c-button
-          v-for="status in statuses"
-          :key="status"
-          :status="status"
-          :variant="variant"
-          :size="size"
-          >{{ status }}</c-button
-        >
+        <c-button v-for="status in statuses" :key="status" :status="status" :variant="variant" :size="size">{{
+          status
+        }}</c-button>
       </c-space>
     </c-card>
   </c-space>

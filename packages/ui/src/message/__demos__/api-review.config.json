@@ -10,31 +10,50 @@
     {
       "name": "status",
       "description": "语义状态",
-      "type": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"loading\"",
+      "type": "'default' | 'primary' | 'info' | 'success' | 'warning' | 'danger'",
       "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "default",
-        "info",
-        "success",
-        "warning",
-        "danger",
-        "loading"
-      ],
+      "options": ["default", "primary", "info", "success", "warning", "danger"],
       "initial": "default"
+    },
+    {
+      "name": "loading",
+      "description": "显示加载图标",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "overlay",
+      "description": "是否显示背景层",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean",
+      "initial": false
+    },
+    {
+      "name": "overlay-class",
+      "description": "背景层 class",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "overlay-style",
+      "description": "背景层 style",
+      "type": "CSSProperties",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "{}"
     },
     {
       "name": "variant",
       "description": "视觉强调层级",
-      "type": "\"neutral\" | \"tonal\" | \"solid\"",
-      "defaultValue": "'neutral'",
+      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
+      "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "neutral",
-        "tonal",
-        "solid"
-      ],
-      "initial": "neutral"
+      "options": ["default", "standard", "text", "outline", "tonal"],
+      "initial": "default"
     },
     {
       "name": "position",
@@ -42,11 +61,7 @@
       "type": "\"top\" | \"center\" | \"bottom\"",
       "defaultValue": "'top'",
       "kind": "enum",
-      "options": [
-        "top",
-        "center",
-        "bottom"
-      ],
+      "options": ["top", "center", "bottom"],
       "initial": "top"
     },
     {
@@ -131,9 +146,7 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "update:open"
-  ],
+  "events": ["update:open"],
   "scenarios": [
     {
       "name": "content",
@@ -152,17 +165,12 @@
     {
       "name": "icon",
       "kind": "prop",
-      "demos": [
-        "custom-icon.vue",
-        "type.vue"
-      ]
+      "demos": ["custom-icon.vue", "type.vue"]
     },
     {
       "name": "action",
       "kind": "prop",
-      "demos": [
-        "component.vue"
-      ]
+      "demos": ["component.vue"]
     },
     {
       "name": "message",
@@ -196,16 +204,9 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "action"
-  ],
+  "slotNames": ["action"],
   "slotDefaults": {
     "action": true
   },
-  "methodNames": [
-    "message",
-    "message.clear",
-    "message.set-default-options",
-    "message.reset-default-options"
-  ]
+  "methodNames": ["message", "message.clear", "message.set-default-options", "message.reset-default-options"]
 }

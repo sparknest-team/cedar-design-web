@@ -414,6 +414,8 @@ Document: llms/zh-CN/components/alert.md
 
 # Alert
 
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
+
 向用户显示警告的信息时，通过警告提示，展现需要关注的信息。
 
 ## 基础示例
@@ -437,7 +439,7 @@ Example source: src/alert/__demos__/basic.vue
 
 ### 外观配置对比
 
-标题和正文分别使用主、次文本色，状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。CSS 变量表列出 :root 默认值，不含主题覆盖值。
+standard、tonal 和 outline 的标题和正文分别使用主、次文本色。实色变体使用浅色文字，text 变体使用状态色文字。状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。CSS 变量表列出 :root 默认值，不含主题覆盖值。
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -446,9 +448,10 @@ Example source: src/alert/__demos__/basic.vue
 
 #### 视觉变体
 
-`variant` 支持 `standard`（默认，浅色填充 + 描边）、`tonal`（浅色填充无描边）、`outline`（透明背景 + 描边）。
 
 #### 外观组合
+
+状态选项从 `default` 开始。
 
 适用于提示信息的强调程度。调整变体、状态，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -466,15 +469,15 @@ import { reactive as __demoReactive } from "vue";
 
 const __demoAppearance = __demoReactive({
   variant: "tonal",
-  status: "default",
+  status: "info",
 });
 
 import { computed as demoComputed, ref as demoRef } from "vue";
 const demoCompareFields = [
-  { name: "variant", values: ["tonal", "outline", "standard"] },
+  { name: "variant", values: ['default', 'standard', 'text', 'outline', 'tonal'] },
   {
     name: "status",
-    values: ["info", "success", "warning", "danger", "default"],
+    values: ["default", "info", "success", "warning", "danger"],
   },
 ];
 const demoCompareAxis = demoRef("variant");
@@ -487,11 +490,13 @@ const demoComparedOptions = demoComputed(
 <template>
   <c-space direction="column" :size="16">
     <c-form layout="vertical">
-      <c-form-item layout="vertical" size="sm" label="variant">
+      <c-form-item layout="vertical" size="sm" label="变体">
         <c-radio-group
           v-model="__demoAppearance['variant']"
-          aria-label="variant"
+          aria-label="变体"
           :options="[
+            { label: 'default', value: 'default' },
+            { label: 'text', value: 'text' },
             { label: 'tonal', value: 'tonal' },
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
@@ -500,16 +505,16 @@ const demoComparedOptions = demoComputed(
           size="sm"
         />
       </c-form-item>
-      <c-form-item layout="vertical" size="sm" label="status">
+      <c-form-item layout="vertical" size="sm" label="状态">
         <c-radio-group
           v-model="__demoAppearance['status']"
-          aria-label="status"
+          aria-label="状态"
           :options="[
+            { label: 'default', value: 'default' },
             { label: 'info', value: 'info' },
             { label: 'success', value: 'success' },
             { label: 'warning', value: 'warning' },
             { label: 'danger', value: 'danger' },
-            { label: 'default', value: 'default' },
           ]"
           variant="button"
           size="sm"
@@ -533,7 +538,7 @@ const demoComparedOptions = demoComputed(
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
         <c-alert v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-          >This is an info alert.</c-alert
+          >这是一条提示。</c-alert
         >
       </section>
     </div>
@@ -869,7 +874,7 @@ Example source: src/alert/__demos__/dismiss-comparison.vue
 | 属性      | 说明                                                                  | 类型                                                | 默认值       |
 | --------- | --------------------------------------------------------------------- | --------------------------------------------------- | ------------ |
 | status | 警告提示的类型                                                        | `'info' \| 'success' \| 'warning' \| 'danger' \| 'default'` | `'info'`     |
-| variant   | 视觉变体                                                              | `'standard' \| 'tonal' \| 'outline'`               | `'standard'` |
+| variant   | 视觉变体                                                              | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'`               | `'standard'` |
 | color     | 自定义背景色（覆盖 type 派生背景）                                    | `string`                                            | -            |
 | title     | 警告提示的标题                                                        | `string`                                            | -            |
 | message   | 内容文本（亦可使用默认插槽）                                          | `string`                                            | -            |
@@ -4363,6 +4368,8 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 # Button
 
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。当 `status` 和 `variant` 都是 `default` 时，按钮为黑底白字。
+
 两端使用同一份实现和示例，组件前缀、主题基础变量与注册入口各自保留。Button 和 ButtonGroup 默认不加阴影；需要时可显式设置 elevation。
 
 ## 基础示例
@@ -4428,7 +4435,7 @@ import { computed, ref } from "vue";
 const variant = ref("default");
 const size = ref("md");
 const background = ref("navy");
-const variants = ["default", "text", "outline", "tonal"];
+const variants = ["default", "standard", "text", "outline", "tonal"];
 const sizes = ["xs", "sm", "md", "lg", "xl"];
 const statuses = [
   "default",
@@ -5353,7 +5360,7 @@ async function recover() {
 | 属性          | 说明                                                                                             | 类型                                      | 默认值         |
 | ------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------- |
 | status        | 主题色；省略时继承按钮组，否则 default                                                           | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined`    |
-| variant       | 外观；省略时继承按钮组，否则 outline                                                             | `default / text / outline / tonal`        | `undefined`    |
+| variant       | 外观；省略时继承按钮组，否则 outline                                                             | `default / standard / text / outline / tonal`        | `undefined`    |
 | size          | 尺寸；依次采用自身、按钮组、ConfigProvider，最后为 md                                                                  | `xs / sm / md / lg / xl`                  | `undefined`    |
 | html-type     | 原生按钮类型                                                                                     | `button / submit / reset`                 | `button`       |
 | component     | 根标签，链接属性通过 attrs 传入                                                                  | `button / a`                              | `button`       |
@@ -5399,7 +5406,7 @@ async function recover() {
 | --- | --- | --- | --- |
 | status | 子按钮默认语义状态；子按钮可覆盖 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | default |
 | size | 子按钮默认尺寸；子按钮可覆盖 | xs / sm / md / lg / xl | undefined |
-| variant | 子按钮默认外观；相邻按钮按生效变体拼接，允许混合 | default / text / outline / tonal | outline |
+| variant | 子按钮默认外观；相邻按钮按生效变体拼接，允许混合 | default / standard / text / outline / tonal | outline |
 | color | 子按钮默认自定义色；子按钮可覆盖 | string | undefined |
 | text-color | 子按钮默认文字色；子按钮可覆盖 | string | undefined |
 | disabled | 子按钮默认禁用状态；显式 false 可覆盖组 true | boolean | false |
@@ -5455,7 +5462,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--c-button-danger-disabled-color` | `rgb(var(--c-danger-3))`<br>`rgba(var(--c-danger-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
 | `--c-button-danger-foreground-color` | `var(--c-button-danger-color)` | `color` |
 | `--c-button-danger-tonal-color` | `rgb(var(--c-danger-1))` | `background-color` |
-| `--c-button-default-color` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-button-default-color` | `var(--c-color-black)` | `background-color` |
 | `--c-button-default-foreground-color` | `var(--c-sys-color-content-primary)` | `background-color`, `color` |
 | `--c-button-default-tonal-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-button-disabled-color` | `var(--c-color-fill-2)` | `background-color` |
@@ -33285,7 +33292,7 @@ export default defineComponent({
 | `variant` | 视觉强调层级 | 外观组合 |
 <!-- demo-config-notes:end -->
 
-状态统一为 `default / info / success / warning / danger / loading`。函数方法使用 `error`，组件状态使用标准语义 `danger`；普通提示直接调用 `Message(...)`，不提供 `normal` 别名。
+状态统一为 `default / primary / info / success / warning / danger`。函数方法使用 `error`，组件状态使用标准语义 `danger`；普通提示直接调用 `Message(...)`，不提供 `normal` 别名。
 
 Example source: src/message/__demos__/type.vue
 
@@ -33364,34 +33371,31 @@ export default defineComponent({
 
 ### 视觉变体
 
-视觉变体与 status 独立：neutral 是中性浮层与状态图标；tonal 是低强调状态色底与深色正文；solid 是高强调实色底与配套前景。Cedar 与 Maple 默认均为 neutral；显式 solid / tonal 保持相同视觉语义。default/loading 的 solid 保留深色底，loading 图标仍表达进度。两端导出 MessageVariant，函数调用、setDefaultOptions 和相同 id 更新都支持 variant。
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
 
 Example source: src/message/__demos__/variant.vue
 
 ```vue
 <script setup lang="ts">
-import { Message } from "@cedar-design/ui-vue";
+import { Message } from '@cedar-design/ui-vue'
 
-const variants = ["neutral", "tonal", "solid"] as const;
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
 </script>
 
 <template>
   <c-space wrap>
     <c-button
-      @click="Message.success({ content: 'neutral (default)', closable: true })"
-      >neutral (default)</c-button
-    >
-    <c-button
       v-for="variant in variants"
       :key="variant"
-      @click="Message.success({ content: variant, variant, closable: true })"
-      >{{ variant }}</c-button
-    >
+      @click="Message.success({ variant, content: '修改已保存' })"
+    >{{ variant }}</c-button>
   </c-space>
 </template>
 ```
 
 ### 外观组合
+
+勾选「显示加载图标」后可按秒设置展示时长，示例默认 3 秒，输入 0 表示常驻。示例会换算为毫秒传入 `duration`。普通消息和加载提示都可单独开启遮罩。遮罩不透明度从 0（全透明）到 1（完全不透明），示例预设为 0.6。
 
 适用于操作结果的即时反馈。调整变体、状态，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -33399,117 +33403,52 @@ Example source: src/message/__demos__/appearance-lab.vue
 
 ```vue
 <script setup lang="ts">
-import { reactive as __demoReactive } from "vue";
-import { ref } from "vue";
-const open = ref(false);
-const __demoAppearance = __demoReactive({
-  variant: "neutral",
-  status: "default",
-});
+import { ref } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
-const demoCompareFields = [
-  { name: "variant", values: ["neutral", "tonal", "solid"] },
-  {
-    name: "status",
-    values: ["default", "info", "success", "warning", "danger", "loading"],
-  },
-];
-const demoCompareAxis = demoRef("variant");
-const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
+const statuses = ['default', 'primary', 'info', 'success', 'warning', 'danger'] as const
+const variant = ref<(typeof variants)[number]>('default')
+const loading = ref(false)
+const overlay = ref(false)
+const overlayOpacity = ref<number | null>(0.6)
+const loadingSeconds = ref<number | null>(3)
+const status = ref<(typeof statuses)[number]>('default')
+
+function showMessage() {
+  const options = {
+    id: 'appearance',
+    variant: variant.value,
+    status: status.value,
+    content: '消息预览',
+    overlay: overlay.value,
+    overlayStyle: { backgroundColor: `rgba(0, 0, 0, ${overlayOpacity.value ?? 0.6})` },
+    closable: true,
+    resetOnUpdate: true,
+  }
+  if (loading.value) {
+    Message.loading({ ...options, duration: (loadingSeconds.value ?? 0) * 1000 })
+  } else {
+    Message(options)
+  }
+}
 </script>
+
 <template>
-  <c-space direction="column" :size="16">
-    <c-form layout="vertical">
-      <c-form-item layout="vertical" size="sm" label="variant">
-        <c-radio-group
-          v-model="__demoAppearance['variant']"
-          aria-label="variant"
-          :options="[
-            { label: 'neutral', value: 'neutral' },
-            { label: 'tonal', value: 'tonal' },
-            { label: 'solid', value: 'solid' },
-          ]"
-          variant="button"
-          size="sm"
-        />
-      </c-form-item>
-      <c-form-item layout="vertical" size="sm" label="status">
-        <c-select
-          v-model="__demoAppearance['status']"
-          :clearable="false"
-          :options="[
-            { label: 'default', value: 'default' },
-            { label: 'info', value: 'info' },
-            { label: 'success', value: 'success' },
-            { label: 'warning', value: 'warning' },
-            { label: 'danger', value: 'danger' },
-            { label: 'loading', value: 'loading' },
-          ]"
-          aria-label="status"
-        />
-      </c-form-item>
-    </c-form>
-    <p class="demo-config-comparison-hint">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
-    <c-radio-group
-      v-model="demoCompareAxis"
-      aria-label="对比配置"
-      :options="
-        demoCompareFields.map((field) => ({
-          label: field.name,
-          value: field.name,
-        }))
-      "
-    />
-    <c-space wrap
-      ><c-button
-        v-for="sample in demoComparedOptions"
-        :key="String(sample)"
-        @click="
-          () => {
-            __demoAppearance[demoCompareAxis] = sample;
-            open = true;
-          }
-        "
-        >{{ demoCompareAxis }}={{ sample }}</c-button
-      ></c-space
-    >
-    <c-message
-      v-model:open="open"
-      position="center"
-      closable
-      :duration="0"
-      v-bind="__demoAppearance"
-    >
-      Declarative message
-      <template #action>
-        <c-button size="sm" variant="text" @click="open = false"
-          >Close</c-button
-        >
-      </template>
-    </c-message>
+  <c-space direction="column">
+    <c-radio-group v-model="variant" aria-label="消息变体" :options="variants.map(value => ({ label: value, value }))" />
+    <c-radio-group v-model="status" aria-label="消息状态" :options="statuses.map(value => ({ label: value, value }))" />
+    <c-checkbox v-model="loading">显示加载图标</c-checkbox>
+    <c-form-item v-if="loading" label="加载提示时长（秒，0 表示常驻）">
+      <c-input-number v-model="loadingSeconds" :min="0" :step="0.5" aria-label="加载提示时长（秒，0 表示常驻）" />
+    </c-form-item>
+    <c-checkbox v-model="overlay">显示遮罩</c-checkbox>
+    <c-form-item v-if="overlay" label="遮罩不透明度">
+      <c-input-number v-model="overlayOpacity" :min="0" :max="1" :step="0.1" aria-label="遮罩不透明度" />
+    </c-form-item>
+    <c-button @click="showMessage">显示消息</c-button>
   </c-space>
 </template>
-
-<style scoped>
-.demo-config-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 20px;
-  min-width: 0;
-  max-width: 100%;
-}
-.demo-config-comparison > section {
-  min-width: 0;
-}
-.demo-config-comparison p {
-  margin: 0 0 8px;
-}
-</style>
 ```
 
 ## 布局与排列
@@ -33843,7 +33782,7 @@ export default defineComponent({
 `Message.Component` 的 `id`、`class`、`style`、`aria-*` 和原生事件监听器透传到实际 `role="alert"` 消息区域：Cedar 为消息根节点，Maple 为内部可见消息面板。每个属性只应用一次；内部必需角色和样式类保留，组件 `open` 等生命周期监听器不会绑定为同名 DOM 事件。原生属性会随父级更新，内联与 Teleport 模式使用同一规则。`dir` 继续决定消息的阅读方向。函数服务的 `id` 仍是更新同一消息的业务标识，不等同于组件的原生 DOM id。
 ### 配置说明
 
-视觉变体与 status 独立：neutral 是中性浮层与状态图标；tonal 是低强调状态色底与深色正文；solid 是高强调实色底与配套前景。Cedar 与 Maple 默认均为 neutral；显式 solid / tonal 保持相同视觉语义。default/loading 的 solid 保留深色底，loading 图标仍表达进度。两端导出 MessageVariant，函数调用、setDefaultOptions 和相同 id 更新都支持 variant。
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
 
 close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主，资源清理独立于通知回调执行。
 
@@ -33855,14 +33794,18 @@ close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主�
 | --------------------- | -------------------------------------- | ------------------------------------------------------------ | --------------- |
 | `open` | 是否显示（组件） 支持 `v-model:open`。 | `boolean` | `false` |
 | id                    | 队列内唯一标识，相同 id 更新原实例     | `string \| number`                                           | 自动生成        |
-| status                | 语义状态                               | `default \| info \| success \| warning \| danger \| loading` | `default`       |
-| variant | 视觉强调层级 | `neutral \| tonal \| solid` | `neutral` |
+| status                | 语义状态                               | `default \| primary \| info \| success \| warning \| danger` | `default`       |
+| `loading` | 用旋转图标替换内置状态图标，颜色仍由 status 决定。 | `boolean` | `false` |
+| `overlay` | 显示遮罩并阻止点击背景，适用于普通消息和加载提示。 | `boolean` | `false` |
+| `overlayClass` | 遮罩的自定义类名。 | `string` | `undefined` |
+| `overlayStyle` | 遮罩的自定义样式。默认主题为 60% 不透明度的黑色。 | `CSSProperties` | `undefined` |
+| variant | 视觉强调层级 | `default \| standard \| text \| outline \| tonal` | `default` |
 | position              | 消息自身在可视区域中的 top/center/bottom 区域，默认 top；不相对触发元素定位 | `top \| center \| bottom`                                    | `top`           |
 | content               | 内容                                   | `MessageContent`                                             | -               |
 | icon                  | 自定义图标                             | `MessageContent`                                             | -               |
 | action                | 操作区内容                             | `MessageContent`                                             | -               |
 | duration              | 自动关闭时长（ms），`0` 不自动关闭     | `number`                                                     | `3000`          |
-| showIcon              | 是否显示状态图标                       | `boolean`                                                    | `true`          |
+| showIcon              | 所有状态默认显示图标，设为 `false` 隐藏                       | `boolean`                                                    | `true`          |
 | closable              | 是否显示关闭按钮                       | `boolean`                                                    | `false`         |
 | pauseOnHover          | 悬停时暂停并保存剩余时间               | `boolean`                                                    | `false`         |
 | resetOnUpdate         | 相同 id 更新时是否重置完整时长         | `boolean`                                                    | `false`         |
@@ -33882,7 +33825,8 @@ close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主�
 | 方法                                              | 说明                     |
 | ------------------------------------------------- | ------------------------ |
 | `Message(options \| string)`                      | 打开默认提示             |
-| `Message.info/success/warning/error/loading(...)` | 打开对应状态提示         |
+| `Message.primary/info/success/warning/error(...)` | 打开对应状态提示         |
+| `Message.loading(...)` | 设置 `loading: true`，默认 `duration: 0`。 |
 | `Message.clear(position?)`                        | 清空全部或指定位置的提示 |
 | `Message.setDefaultOptions(options)`              | 设置后续调用的默认值     |
 | `Message.resetDefaultOptions()`                   | 恢复默认值               |
@@ -33934,70 +33878,70 @@ Card 展开时，传送到浮层容器的 Message 保持原有位置，操作按
 | `--c-message-icon-font-size` | `20px` | `font-size` |
 | `--c-message-icon-margin-right` | `var(--c-spacing-4)` | `margin-inline-end`, `margin-inline-start` |
 | `--c-message-margin-bottom` | `var(--c-spacing-7)` | `margin-bottom` |
-| `--c-message-neutral-danger-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-neutral-danger-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-message-neutral-danger-close-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-message-neutral-danger-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-danger-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-message-neutral-default-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-neutral-default-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-message-neutral-default-close-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-message-neutral-default-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-default-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-info-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-neutral-info-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-message-neutral-info-close-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-message-neutral-info-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-message-neutral-loading-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-neutral-loading-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-message-neutral-loading-close-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-message-neutral-loading-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-loading-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-message-neutral-success-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-neutral-success-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-message-neutral-success-close-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-message-neutral-success-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-success-icon-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-message-neutral-warning-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-neutral-warning-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-message-neutral-warning-close-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-message-neutral-warning-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-neutral-warning-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-message-text-danger-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-danger-border-color` | `transparent` | `border-color` |
+| `--c-message-text-danger-close-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-message-text-danger-content-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-message-text-danger-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-message-text-default-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-default-border-color` | `transparent` | `border-color` |
+| `--c-message-text-default-close-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-message-text-default-content-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-message-text-default-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-message-text-info-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-primary-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-info-border-color` | `transparent` | `border-color` |
+| `--c-message-text-primary-border-color` | `transparent` | `border-color` |
+| `--c-message-text-info-close-color` | `var(--c-sys-color-content-info)` | `color` |
+| `--c-message-text-primary-close-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-message-text-info-content-color` | `var(--c-sys-color-content-info)` | `color` |
+| `--c-message-text-primary-content-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-message-text-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
+| `--c-message-text-primary-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-message-text-success-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-success-border-color` | `transparent` | `border-color` |
+| `--c-message-text-success-close-color` | `var(--c-sys-color-content-success)` | `color` |
+| `--c-message-text-success-content-color` | `var(--c-sys-color-content-success)` | `color` |
+| `--c-message-text-success-icon-color` | `var(--c-sys-color-content-success)` | `color` |
+| `--c-message-text-warning-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-warning-border-color` | `transparent` | `border-color` |
+| `--c-message-text-warning-close-color` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-message-text-warning-content-color` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-message-text-warning-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-message-padding-bottom` | `var(--c-spacing-5)` | `padding` |
 | `--c-message-padding-left` | `var(--c-spacing-7)` | `padding` |
 | `--c-message-padding-right` | `var(--c-spacing-7)` | `padding` |
 | `--c-message-padding-top` | `var(--c-spacing-5)` | `padding` |
-| `--c-message-solid-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
-| `--c-message-solid-danger-border-color` | `transparent` | `border-color` |
-| `--c-message-solid-danger-close-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-danger-content-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-danger-icon-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-default-bg` | `#333` | `background-color` |
-| `--c-message-solid-default-border-color` | `transparent` | `border-color` |
-| `--c-message-solid-default-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-solid-default-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-solid-default-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-solid-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
-| `--c-message-solid-info-border-color` | `transparent` | `border-color` |
-| `--c-message-solid-info-close-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-info-content-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-info-icon-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-loading-bg` | `#333` | `background-color` |
-| `--c-message-solid-loading-border-color` | `transparent` | `border-color` |
-| `--c-message-solid-loading-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-solid-loading-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-solid-loading-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-solid-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
-| `--c-message-solid-success-border-color` | `transparent` | `border-color` |
-| `--c-message-solid-success-close-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-success-content-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-success-icon-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
-| `--c-message-solid-warning-border-color` | `transparent` | `border-color` |
-| `--c-message-solid-warning-close-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-warning-content-color` | `var(--c-sys-color-content-on-bright)` | `color` |
-| `--c-message-solid-warning-icon-color` | `var(--c-sys-color-content-on-bright)` | `color` |
+| `--c-message-default-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 92%, black)` | `background-color` |
+| `--c-message-default-danger-border-color` | `transparent` | `border-color` |
+| `--c-message-default-danger-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-danger-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-danger-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-default-bg` | `#333` | `background-color` |
+| `--c-message-default-default-border-color` | `transparent` | `border-color` |
+| `--c-message-default-default-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-default-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-default-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 92%, black)` | `background-color` |
+| `--c-message-default-primary-bg` | `color-mix(in srgb, var(--c-sys-color-action-primary) 92%, black)` | `background-color` |
+| `--c-message-default-info-border-color` | `transparent` | `border-color` |
+| `--c-message-default-primary-border-color` | `transparent` | `border-color` |
+| `--c-message-default-info-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-info-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-info-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 92%, black)` | `background-color` |
+| `--c-message-default-success-border-color` | `transparent` | `border-color` |
+| `--c-message-default-success-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 92%, black)` | `background-color` |
+| `--c-message-default-warning-border-color` | `transparent` | `border-color` |
+| `--c-message-default-warning-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-message-tonal-danger-bg` | `var(--c-color-danger-light-1)` | `background-color` |
 | `--c-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-danger-close-color` | `var(--c-sys-color-content-primary)` | `color` |
@@ -34008,16 +33952,16 @@ Card 展开时，传送到浮层容器的 Message 保持原有位置，操作按
 | `--c-message-tonal-default-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-default-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-default-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-info-bg` | `rgba(var(--c-blue-6), 0.12)` | `background-color` |
+| `--c-message-tonal-info-bg` | `var(--c-color-info-light-1)` | `background-color` |
+| `--c-message-tonal-primary-bg` | `var(--c-color-primary-light-1)` | `background-color` |
 | `--c-message-tonal-info-border-color` | `transparent` | `border-color` |
+| `--c-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-info-close-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-message-tonal-primary-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-info-content-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-message-tonal-primary-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-message-tonal-loading-bg` | `var(--c-color-primary-light-1)` | `background-color` |
-| `--c-message-tonal-loading-border-color` | `transparent` | `border-color` |
-| `--c-message-tonal-loading-close-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-loading-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-loading-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-message-tonal-primary-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-message-tonal-success-bg` | `var(--c-color-success-light-1)` | `background-color` |
 | `--c-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-success-close-color` | `var(--c-sys-color-content-primary)` | `color` |
@@ -35124,6 +35068,47 @@ const handleNotification = () => {
 </script>
 ```
 
+### 外观
+
+调用方法决定状态：`Notification.default()`、`.info()`、`.success()`、`.warning()` 或 `.error()`。选项 `variant` 可取 `default`、`standard`、`text`、`outline`、`tonal`。省略该选项时使用原有的通知浮层外观。
+
+Example source: src/notification/__demos__/variants.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Notification } from '@cedar-design/ui-vue'
+
+const types = ['default', 'info', 'success', 'warning', 'error'] as const
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
+const type = ref<(typeof types)[number]>('default')
+const variant = ref<(typeof variants)[number]>('standard')
+
+function showNotification() {
+  Notification[type.value]({
+    id: 'appearance',
+    variant: variant.value,
+    title: '文件同步',
+    content: '查看本次同步详情。',
+    closable: true,
+    closeButtonAriaLabel: '关闭通知',
+  })
+}
+</script>
+
+<template>
+  <c-space direction="column">
+    <c-form-item label="状态">
+      <c-radio-group v-model="type" aria-label="状态" :options="types.map(value => ({ label: value, value }))" />
+    </c-form-item>
+    <c-form-item label="变体">
+      <c-radio-group v-model="variant" aria-label="变体" :options="variants.map(value => ({ label: value, value }))" />
+    </c-form-item>
+    <c-button @click="showNotification">显示通知</c-button>
+  </c-space>
+</template>
+```
+
 ## 阅读方向
 
 继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。弹出角落显式命名的 left/right 保持物理侧；图标、内容、关闭与底部动作采用阅读方向。函数式调用应使用明确方向或文档方向，不借用其他应用实例的上下文。
@@ -35169,6 +35154,7 @@ Notification._context = app._context
 
 | 参数名  | 描述                   | 类型                                                                                             | 默认值 |
 | ------- | ---------------------- | ------------------------------------------------------------------------------------------------ | :----: |
+| default | 显示普通通知 | `(config: string \| NotificationConfig, appContext?: AppContext) => NotificationReturn` | `-` |
 | info    | 显示信息提醒框         | `(    config: string \| NotificationConfig,    appContext?: AppContext  ) => NotificationReturn` |  `-`   |
 | success | 显示成功提醒框         | `(    config: string \| NotificationConfig,    appContext?: AppContext  ) => NotificationReturn` |  `-`   |
 | warning | 显示警告提醒框         | `(    config: string \| NotificationConfig,    appContext?: AppContext  ) => NotificationReturn` |  `-`   |
@@ -35187,6 +35173,7 @@ Notification._context = app._context
 | style            | 样式                        | `CSSProperties`                                      |   `-`   |        |
 | class            | 样式类名                    | `ClassName`                                          |   `-`   |        |
 | position         | 通知自身在可视区域中的物理角落，默认 top-right；四角使用上下在前的 kebab-case 拼写 | `'top-left'\|'top-right'\|'bottom-left'\|'bottom-right'` | `top-right` |        |
+| variant | 视觉变体 | `NotificationVariant` | 原有通知浮层 | |
 | showIcon         | 是否显示图标                | `boolean`                                            | `true`  |        |
 | closable         | 是否可关闭                  | `boolean`                                            | `false` |        |
 | duration         | 显示的持续时间，单位为 `ms` | `number`                                             | `3000`  |        |
@@ -35196,7 +35183,7 @@ Notification._context = app._context
 | closeButtonAriaLabel | 关闭按钮的无障碍名称 | `string` | `Close notification` | |
 | onClose          | 关闭时的回调函数            | `(id: number \| string) => void`                     |   `-`   |        |
 
-`NotificationConfig` 是服务调用配置；`NotificationProps` 对应底层视图的 `type`、`showIcon`、`closable`、`duration`、`resetOnUpdate` 和 `closeButtonAriaLabel`，不等同于服务配置。同一 ID 的通知更新时，仅显式传入 `duration` 会重启计时；未传时继续当前计时。
+`NotificationConfig` 是服务调用配置；`NotificationProps` 对应底层视图的 `type`（默认 `default`）、`variant`、`showIcon`、`closable`、`duration`、`resetOnUpdate` 和 `closeButtonAriaLabel`，不等同于服务配置。同一 ID 的通知更新时，仅显式传入 `duration` 会重启计时；未传时继续当前计时。
 
 ### NotificationReturn
 
@@ -35207,12 +35194,12 @@ Notification._context = app._context
 组件导出以下类型定义
 
 ```ts
-import type { NotificationInstance, NotificationConfig, NotificationReturn } from '@cedar-design/ui-vue'
+import type { NotificationInstance, NotificationConfig, NotificationReturn, NotificationType, NotificationVariant } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
 
-面板使用 surface-overlay，正文／标题使用 content-primary，关闭按钮使用 content-secondary，边框使用 border-default。状态图标使用可读 content 状态色；info 使用信息状态色，loading 使用 content-brand。颜色变量按状态分组；自定义背景须同时检查内容、图标与关闭按钮。纯文本 action／footer 继承面板正文色；自带样式的插槽内容由业务负责。
+省略 variant 时，面板使用 surface-overlay，正文／标题使用 content-primary，关闭按钮使用 content-secondary，边框使用 border-default。状态图标使用可读 content 状态色；info 使用信息状态色，default 使用中性内容色。颜色变量按状态分组；自定义背景须同时检查内容、图标与关闭按钮。纯文本 action／footer 继承面板正文色；自带样式的插槽内容由业务负责。
 
 wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局；icon-*、title-*、content-* 控制各部分排版；close-* 控制关闭按钮；border-*、box-shadow 控制边框／阴影；transition-* 控制动效；z-index 控制层级。本阶段保留几何与动效默认值。下表列出实际声明，未声明所有历史几何变量均已验证消费。
 

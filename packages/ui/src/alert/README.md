@@ -4,6 +4,8 @@ permalink: /components/alert/
 
 # Alert
 
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
+
 向用户显示警告的信息时，通过警告提示，展现需要关注的信息。
 
 ## 基础示例
@@ -18,7 +20,7 @@ permalink: /components/alert/
 
 ### 外观配置对比
 
-标题和正文分别使用主、次文本色，状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。CSS 变量表列出 :root 默认值，不含主题覆盖值。
+standard、tonal 和 outline 的标题和正文分别使用主、次文本色。实色变体使用浅色文字，text 变体使用状态色文字。状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。CSS 变量表列出 :root 默认值，不含主题覆盖值。
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -27,9 +29,10 @@ permalink: /components/alert/
 
 #### 视觉变体
 
-`variant` 支持 `standard`（默认，浅色填充 + 描边）、`tonal`（浅色填充无描边）、`outline`（透明背景 + 描边）。
 
 #### 外观组合
+
+状态选项从 `default` 开始。
 
 适用于提示信息的强调程度。调整变体、状态，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -140,7 +143,7 @@ permalink: /components/alert/
 | 属性      | 说明                                                                  | 类型                                                | 默认值       |
 | --------- | --------------------------------------------------------------------- | --------------------------------------------------- | ------------ |
 | status | 警告提示的类型                                                        | `'info' \| 'success' \| 'warning' \| 'danger' \| 'default'` | `'info'`     |
-| variant   | 视觉变体                                                              | `'standard' \| 'tonal' \| 'outline'`               | `'standard'` |
+| variant   | 视觉变体                                                              | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'`               | `'standard'` |
 | color     | 自定义背景色（覆盖 type 派生背景）                                    | `string`                                            | -            |
 | title     | 警告提示的标题                                                        | `string`                                            | -            |
 | message   | 内容文本（亦可使用默认插槽）                                          | `string`                                            | -            |
