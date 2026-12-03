@@ -1,5 +1,12 @@
 # @cedar-design/resolver-vue
 
+## 1.6.0
+
+### Patch Changes
+
+- Updated dependencies [[`152e6cc`](https://github.com/sparknest-team/cedar-design-web/commit/152e6cc2745f627fb6653f9ac80c06613722f995)]:
+  - @cedar-design/shared-vue@1.6.0
+
 ## 1.5.0
 
 ### Patch Changes

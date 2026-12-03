@@ -1,6 +1,6 @@
 {
   "name": "@cedar-design/preset-tailwindcss-vue",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Tailwind CSS preset for Cedar Design",
   "keywords": [
     "tailwindcss",
