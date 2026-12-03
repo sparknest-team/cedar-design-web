@@ -16,7 +16,9 @@
 
   // The group owns joining edges; a child's local text direction must not move them.
   &--horizontal {
-    > .c-button { border-radius: 0; }
+    > .c-button {
+      border-radius: 0;
+    }
 
     &:dir(ltr) > .c-button:first-child {
       border-top-left-radius: var(--c-button-border-radius);
@@ -38,13 +40,23 @@
 
   // Join effective child variants, independently of the group default.
   &--horizontal:dir(ltr) {
-    > .c-button--variant-outline + .c-button--variant-outline { border-left: none; }
-    > .c-button--variant-text + .c-button--variant-text { border-left: thin solid currentColor; }
+    > :is(.c-button--variant-outline, .c-button--variant-standard)
+      + :is(.c-button--variant-outline, .c-button--variant-standard) {
+      border-left: none;
+    }
+    > .c-button--variant-text + .c-button--variant-text {
+      border-left: thin solid currentColor;
+    }
   }
 
   &--horizontal:dir(rtl) {
-    > .c-button--variant-outline + .c-button--variant-outline { border-right: none; }
-    > .c-button--variant-text + .c-button--variant-text { border-right: thin solid currentColor; }
+    > :is(.c-button--variant-outline, .c-button--variant-standard)
+      + :is(.c-button--variant-outline, .c-button--variant-standard) {
+      border-right: none;
+    }
+    > .c-button--variant-text + .c-button--variant-text {
+      border-right: thin solid currentColor;
+    }
   }
 
   &--vertical {
@@ -73,9 +85,16 @@
   }
 
   &--vertical {
-    > .c-button--variant-outline + .c-button--variant-outline { border-top: none; }
-    > .c-button--variant-text + .c-button--variant-text { border-top: thin solid currentColor; }
+    > :is(.c-button--variant-outline, .c-button--variant-standard)
+      + :is(.c-button--variant-outline, .c-button--variant-standard) {
+      border-top: none;
+    }
+    > .c-button--variant-text + .c-button--variant-text {
+      border-top: thin solid currentColor;
+    }
   }
 }
 
-.c-button-group > .c-button:only-child { border-radius: var(--c-button-border-radius); }
+.c-button-group > .c-button:only-child {
+  border-radius: var(--c-button-border-radius);
+}

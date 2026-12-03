@@ -1,5 +1,14 @@
 <template>
   <Teleport :to="popupTarget" :disabled="popupContainer === false">
+    <div
+      v-if="open && overlay"
+      aria-hidden="true"
+      :class="[`${prefixCls}-overlay`, overlayClass]"
+      :style="[{ '--c-internal-message-z-index': feedbackZIndex }, overlayStyle]"
+      @pointerdown.stop
+      @pointerup.stop
+      @click.stop
+    />
     <component
       :is="Transition"
       name="fade-message"
@@ -28,17 +37,14 @@
         @mouseenter="pause"
         @mouseleave="resume"
       >
-        <span
-          v-if="showIcon && (status !== 'default' || $slots.icon || icon || icon === 0)"
-          :class="`${prefixCls}-icon`"
-        >
+        <span v-if="showIcon" :class="`${prefixCls}-icon`">
           <slot name="icon">
             <dynamic-content v-if="icon || icon === 0" :value="icon" />
-            <icon-info-circle-fill v-else-if="status === 'info'" />
+            <icon-loading v-else-if="loading" spin />
+            <icon-info-circle-fill v-else-if="status === 'default' || status === 'primary' || status === 'info'" />
             <icon-check-circle-fill v-else-if="status === 'success'" />
             <icon-exclamation-circle-fill v-else-if="status === 'warning'" />
             <icon-close-circle-fill v-else-if="status === 'danger'" />
-            <icon-loading v-else-if="status === 'loading'" />
           </slot>
         </span>
         <span :class="`${prefixCls}-content`"

@@ -6,26 +6,16 @@
       "type": "'info' | 'success' | 'warning' | 'danger' | 'default'",
       "defaultValue": "'info'",
       "kind": "enum",
-      "options": [
-        "info",
-        "success",
-        "warning",
-        "danger",
-        "default"
-      ],
+      "options": ["info", "success", "warning", "danger", "default"],
       "initial": "info"
     },
     {
       "name": "variant",
       "description": "视觉变体",
-      "type": "'tonal' | 'outline' | 'standard'",
+      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
       "defaultValue": "'standard'",
       "kind": "enum",
-      "options": [
-        "tonal",
-        "outline",
-        "standard"
-      ],
+      "options": ["default", "standard", "text", "outline", "tonal"],
       "initial": "standard"
     },
     {
@@ -87,61 +77,35 @@
       "initial": "false"
     }
   ],
-  "events": [
-    "close",
-    "closed"
-  ],
+  "events": ["close", "closed"],
   "scenarios": [
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "custom-icon.vue",
-        "appearance-lab.vue"
-      ]
+      "demos": ["custom-icon.vue", "appearance-lab.vue"]
     },
     {
       "name": "icon",
       "kind": "slot",
-      "demos": [
-        "dismiss-comparison.vue",
-        "custom-icon.vue",
-        "show-icon.vue",
-        "appearance-lab.vue"
-      ]
+      "demos": ["dismiss-comparison.vue", "custom-icon.vue", "show-icon.vue", "appearance-lab.vue"]
     },
     {
       "name": "title",
       "kind": "slot",
-      "demos": [
-        "action.vue",
-        "dismiss-comparison.vue",
-        "show-icon.vue",
-        "content-comparison.vue",
-        "appearance-lab.vue"
-      ]
+      "demos": ["action.vue", "dismiss-comparison.vue", "show-icon.vue", "content-comparison.vue", "appearance-lab.vue"]
     },
     {
       "name": "action",
       "kind": "slot",
-      "demos": [
-        "action.vue"
-      ]
+      "demos": ["action.vue"]
     },
     {
       "name": "close-icon",
       "kind": "slot",
-      "demos": [
-        "dismiss-comparison.vue"
-      ]
+      "demos": ["dismiss-comparison.vue"]
     }
   ],
-  "slotNames": [
-    "icon",
-    "title",
-    "action",
-    "close-icon"
-  ],
+  "slotNames": ["icon", "title", "action", "close-icon"],
   "slotDefaults": {
     "icon": false,
     "title": false,

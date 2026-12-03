@@ -1,12 +1,19 @@
 import { AppContext, CSSProperties, RenderFunction } from 'vue'
+import { MESSAGE_TYPES } from '../_utils/constant'
+import type { SurfaceVariant } from '../_utils/surface-variants'
 import { ClassName, RenderContent } from '../_utils/types'
-import { MessageType } from '../_utils/constant'
+
+export const notificationTypes = ['default', ...MESSAGE_TYPES] as const
+export type NotificationType = (typeof notificationTypes)[number]
+
+export type NotificationVariant = SurfaceVariant
 
 export const NOTIFICATION_POSITION = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const
 
 export type NotificationPosition = (typeof NOTIFICATION_POSITION)[number]
 
 export interface NotificationMethod {
+  default: (config: string | NotificationConfig, appContext?: AppContext) => NotificationReturn
   /**
    * @zh 显示信息提醒框
    * @en Show info notification
@@ -40,6 +47,7 @@ export interface NotificationMethod {
 }
 
 export interface NotificationConfig {
+  variant?: NotificationVariant
   /**
    * @zh 内容
    * @en Content
@@ -131,8 +139,9 @@ export interface NotificationReturn {
 }
 
 export interface NotificationItem {
+  variant?: NotificationVariant
   id: number | string
-  type: MessageType
+  type: NotificationType
   content: RenderContent
   style?: CSSProperties
   class?: ClassName
