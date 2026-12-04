@@ -1,6 +1,49 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import DateRange, { DateRangePicker } from '..'
+import DatePanel from '../../date/DatePanel.vue'
+
+it('uses the shared date and time views when range options omit grouping', async () => {
+  const panel = mount(DatePanel, {
+    props: { range: true, options: { showTime: true, disableConfirm: false } },
+  })
+  try {
+    expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
+    expect(panel.find('.c-panel-date-view-tabs').exists()).toBe(false)
+    const clock = panel.get('.c-grouped-date-clock button')
+    await clock.trigger('click')
+    expect(panel.findAll('.c-timepicker-range-panel')).toHaveLength(2)
+    expect(panel.findAll('[role=listbox]')).toHaveLength(6)
+    await clock.trigger('click')
+    expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
+  } finally {
+    panel.unmount()
+  }
+})
+
+it('activates an endpoint from its time title or a time option', async () => {
+  const panel = mount(DateRangePicker, {
+    props: { showTime: true, disableConfirm: false, modelValue: ['2026-10-20 09:00:00', '2026-10-25 18:00:00'] },
+  })
+  try {
+    await panel.get('.c-grouped-date-clock button').trigger('click')
+    const titles = panel.findAll('button.c-timepicker-range-panel-title')
+    expect(titles.map((title) => title.get('small').text())).toEqual(['09:00:00', '18:00:00'])
+    await titles[1].trigger('click')
+    expect(titles.map((title) => title.attributes('aria-pressed'))).toEqual(['false', 'true'])
+    expect(panel.emitted('select')).toBeUndefined()
+    const hours = panel.get('.c-timepicker-range-panel [role=listbox]')
+    await hours
+      .findAll('[role=option]')
+      .find((option) => option.text() === '10')
+      .trigger('click')
+    expect(titles.map((title) => title.attributes('aria-pressed'))).toEqual(['true', 'false'])
+    expect(titles[0].get('small').text()).toBe('10:00:00')
+    expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-20 10:00:00', '2026-10-25 18:00:00'])
+  } finally {
+    panel.unmount()
+  }
+})
 
 it.each(['endpoint', 'part', undefined])('edits dates with %s grouping', async (grouping) => {
   const panel = mount(DateRangePicker, {
@@ -60,6 +103,19 @@ it('keeps endpoint clocks when reversing dates and switches views only from the 
     await panel.setProps({ rangeGrouping: 'endpoint' })
     expect(panel.findAll('[role=listbox]')).toHaveLength(3)
     expect(panel.emitted('update:modelValue')).toBeUndefined()
+  } finally {
+    panel.unmount()
+  }
+})
+
+it('keeps start and end time headings above the values in date-only endpoint mode', () => {
+  const panel = mount(DateRangePicker, {
+    props: { rangeGrouping: 'endpoint', modelValue: ['2026-12-02', '2026-12-05'] },
+  })
+  try {
+    const switches = panel.findAll('.c-range-grouping-summary button')
+    expect(switches.map((button) => button.get('span').text())).toEqual(['开始时间', '结束时间'])
+    expect(switches.map((button) => button.get('small').text())).toEqual(['2026-12-02', '2026-12-05'])
   } finally {
     panel.unmount()
   }

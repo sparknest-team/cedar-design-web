@@ -13,17 +13,17 @@ import type { TimeRangeInstance, TimeRangeProps } from '@cedar-design/ui-vue'
 
 `empty-value` accepts explicit `null` (or `() => null`). Clearing publishes null unchanged; omitted values preserve the existing default. Editors render null as blank without converting ordinary empty-string input to null. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
 
-## Range grouping
-
-Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
-
-<demo src="./__demos__/range-grouping.en-US.vue"></demo>
-
 ## Basic examples
 
 ### Basic usage
 
 <demo src="./__demos__/basic.vue"></demo>
+
+### Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+<demo src="./__demos__/range-grouping.en-US.vue"></demo>
 
 ## Appearance and presentation
 
@@ -159,6 +159,94 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 ### Shared field loading
 
 `loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
+
+## TimeRangePicker
+
+### Basic examples
+
+#### Basic usage
+
+Preview configuration: `:default-value="['09:00:00', '18:00:00']"`.
+
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+<demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
+
+### Format and presentation
+
+#### Format
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration | Purpose        | Related examples   |
+| ------------- | -------------- | ------------------ |
+| `format`      | Display format | Format, Use12Hours |
+| `use12-hours` | 12-hour clock  | Use12Hours         |
+
+<!-- demo-config-notes:end -->
+
+- `format`: Controls the displayed format.
+
+<demo src="./__demos__/picker/format.vue"></demo>
+
+#### Use12Hours
+
+- `format`: Controls the displayed format.
+
+<demo src="./__demos__/picker/use12Hours.vue"></demo>
+
+### Selection rules and interaction
+
+#### Disabled Parts
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration           | Purpose                                                                            | Related examples           |
+| ----------------------- | ---------------------------------------------------------------------------------- | -------------------------- |
+| `format`                | Display format                                                                     | Bounds, Panel Behavior     |
+| `disable-confirm`       | Skip confirmation                                                                  | No Confirm, Panel Behavior |
+| `step`                  | Hour/minute/second steps                                                           | Step                       |
+| `show-next-day`         | Show next day when end precedes start, disabling endpoint exchange on confirmation | Show Next Day              |
+| `hide-disabled-options` | Hide disabled time options                                                         | Panel Behavior             |
+
+<!-- demo-config-notes:end -->
+
+Preview configuration: `:default-value="['09:00:00', '18:00:00']"`, `:disabled-hours="() => [1, 2, 4, 14]"`, `:disabled-minutes="() => [1, 2, 3, 4, 14, 15, 16, 20, 50]"`, `:disabled-seconds="() => [1, 2, 3, 4, 5, 6, 7, 10, 14]"`.
+
+<demo src="./__demos__/picker/disabled-parts.vue"></demo>
+
+#### Step
+
+- `step`: Controls the allowed increment.
+
+<demo src="./__demos__/picker/step.vue"></demo>
+
+#### No Confirm
+
+Preview configuration: `disable-confirm`, `:default-value="['09:00:00', '18:00:00']"`.
+
+<demo src="./__demos__/picker/no-confirm.vue"></demo>
+
+#### Show Next Day
+
+Preview configuration: `:default-value="['22:00:00', '06:00:00']"`, `show-next-day`.
+
+<demo src="./__demos__/picker/show-next-day.vue"></demo>
+
+#### Panel Behavior
+
+- `format`: Controls the displayed format.
+- `readonly`: Displays the current value without allowing edits.
+
+<demo src="./__demos__/panel-behavior.vue"></demo>
 
 ## Reading direction
 

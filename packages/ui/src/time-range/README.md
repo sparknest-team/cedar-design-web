@@ -8,19 +8,19 @@ permalink: /components/time-range/
 
 表单时间范围字段（带触发器）。内部使用 `TimeRangePicker`。
 
-纯面板请使用 [`TimeRangePicker`](/components/time-range-picker/)（默认无触发器）。
-
-## 范围分组
-
-`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
-
-<demo src="./__demos__/range-grouping.vue"></demo>
+纯面板请使用 [`TimeRangePicker`](#timerangepicker)（默认无触发器）。
 
 ## 基础示例
 
 ### 基本用法
 
 <demo src="./__demos__/basic.vue"></demo>
+
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+<demo src="./__demos__/range-grouping.vue"></demo>
 
 ## 外观与展示
 
@@ -192,6 +192,85 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 ### 共享字段加载
 
 `loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
+
+## TimeRangePicker
+
+### 基础示例
+
+#### 基本用法
+
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
+
+### 格式与展示
+
+#### 定制格式
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置          | 作用      | 相关示例             |
+| ------------- | --------- | -------------------- |
+| `format`      | 展示格式  | 定制格式、十二小时制 |
+| `use12-hours` | 12 小时制 | 十二小时制           |
+
+<!-- demo-config-notes:end -->
+
+<demo src="./__demos__/picker/format.vue"></demo>
+
+#### 十二小时制
+
+<demo src="./__demos__/picker/use12Hours.vue"></demo>
+
+### 选择规则与交互
+
+#### 禁用部分时间
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置                    | 作用                                               | 相关示例                         |
+| ----------------------- | -------------------------------------------------- | -------------------------------- |
+| `format`                | 展示格式                                           | 时间上下限、纯面板确认与禁用选项 |
+| `disable-confirm`       | 跳过确认                                           | 跳过确认、纯面板确认与禁用选项   |
+| `step`                  | 时分秒步长                                         | 定制步长                         |
+| `show-next-day`         | 结束早于开始时显示「次日」，并关闭确认时的起止交换 | 次日标记                         |
+| `hide-disabled-options` | 隐藏禁用时间选项                                   | 纯面板确认与禁用选项             |
+
+<!-- demo-config-notes:end -->
+
+<demo src="./__demos__/picker/disabled-parts.vue"></demo>
+
+#### 定制步长
+
+<demo src="./__demos__/picker/step.vue"></demo>
+
+#### 跳过确认
+
+<demo src="./__demos__/picker/no-confirm.vue"></demo>
+
+#### 次日标记
+
+结束早于开始时显示「次日」，并关闭确认时的起止交换。
+
+<demo src="./__demos__/picker/show-next-day.vue"></demo>
+
+#### 纯面板确认与禁用选项
+
+纯面板默认确认后提交：选择时仅发 select，确认后才更新模型并发 change；disable-confirm 开启后有效选择立即提交。hide-disabled-options 默认 false，开启后隐藏禁用项；时钟保留原刻度角度。字段和日期组件内部显式跳过子面板确认，由外层负责提交。外部模型替换会重置草稿，不主动派发事件。
+
+<demo src="./__demos__/panel-behavior.vue"></demo>
+
+切换只读、隐藏禁用项或开启 `disable-confirm` 不会自动提交此前的草稿；解除只读也不会自动回写。开启立即提交后，下一次合法用户选择才触发提交。只读期间保留当前草稿，禁用项隐藏仅改变候选展示，不代表清空模型。
+
+独立面板直接管理自己的草稿与提交状态。外部替换模型会重置草稿，不触发选择或变更事件；只读、禁用均阻止选择和确认。Cedar 使用列表，Maple 使用滚轮或时钟，展示层不另建一份草稿。
 
 ## 阅读方向
 

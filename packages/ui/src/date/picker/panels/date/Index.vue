@@ -1,6 +1,6 @@
 <template>
-  <div :class="classNames">
-    <div v-if="showDateView" :class="`${prefixCls}-inner`">
+  <div :class="prefixCls">
+    <div :class="`${prefixCls}-inner`">
       <PanelHeader
         v-bind="{
           ...headerOperations,
@@ -17,7 +17,7 @@
         :mode="mode"
         :prefix-cls="pickerPrefixCls"
         :rows="rows"
-        :value="isRange ? undefined : value"
+        :value="value"
         :range-values="rangeValues"
         :disabled-date="disabledDate"
         :is-same-time="mergedIsSameTime"
@@ -26,55 +26,36 @@
         @cell-mouse-enter="onCellMouseEnter"
       />
     </div>
-    <div v-if="showTimeView" :class="`${prefixCls}-timepicker`">
+    <div v-if="showTime" :class="`${prefixCls}-timepicker`">
       <header :class="`${prefixCls}-timepicker-title`">{{ datePickerT('datePicker.selectTime') }}</header>
       <TimePanel
         :visible="true"
-        v-bind="{
-          ...timePickerProps,
-          ...disabledTimeProps,
-        } as any"
+        v-bind="
+          {
+            ...timePickerProps,
+            ...disabledTimeProps,
+          } as any
+        "
         hide-footer
-        :value="value || isRange ? timePickerValue : undefined"
+        :value="value ? timePickerValue : undefined"
         :disabled="disabled"
         @select="onTimePanelSelect"
       />
-    </div>
-    <div v-if="showViewTabs" :class="`${prefixCls}-footer`">
-      <div :class="`${prefixCls}-view-tabs`">
-        <div
-          :class="[`${prefixCls}-view-tab-pane`, { [`${prefixCls}-view-tab-pane-active`]: showDateView }]"
-          @click="() => changeViewTo('date')"
-        >
-          <IconCalendar />
-          <span :class="`${prefixCls}-view-tab-pane-text`">
-            {{ footerValue && footerValue.format('YYYY-MM-DD') }}
-          </span>
-        </div>
-        <div
-          :class="[`${prefixCls}-view-tab-pane`, { [`${prefixCls}-view-tab-pane-active`]: showTimeView }]"
-          @click="() => changeViewTo('time')"
-        >
-          <IconClockCircle />
-          <span :class="`${prefixCls}-view-tab-pane-text`">
-            {{ timePickerValue && timePickerValue.format('HH:mm:ss') }}
-          </span>
-        </div>
-      </div>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { useScopedDate } from '../../../date-locale'
-import { calendarMonthDays } from "../../../../_utils/picker-data"
-import { createNamespace } from '../../../../_utils/global-config'
-import { computed, defineComponent, PropType, reactive, toRefs } from 'vue'
+import { computed, defineComponent, PropType, toRefs } from 'vue'
 import type { Dayjs } from 'dayjs'
 import { RenderFunc } from '../../../../_components/render-function'
-import { TimePickerProps } from '../../../../time/picker/types'
-import { getPrefixCls } from '../../../../_utils/global-config'
 import { getDateValue, getNow, methods } from '../../../../_utils/date'
+import { createNamespace, getPrefixCls } from '../../../../_utils/global-config'
+import { calendarMonthDays } from '../../../../_utils/picker-data'
+import TimePanel from '../../../../time/picker/Panel.vue'
+import { TimePickerProps } from '../../../../time/picker/types'
+import { useScopedDate } from '../../../date-locale'
+import useDatePickerTransform from '../../hooks/use-inject-datepicker-transform'
 import type {
   Cell,
   DisabledDate,
@@ -86,14 +67,9 @@ import type {
   WeekStart,
 } from '../../types'
 import { newArray } from '../../utils'
-import PanelHeader, { HeaderLabelClickFunc } from '../Header.vue'
 import PanelBody from '../Body.vue'
+import PanelHeader, { HeaderLabelClickFunc } from '../Header.vue'
 import PanelWeekList from '../WeekList.vue'
-import TimePanel from '../../../../time/picker/Panel.vue'
-import { IconCalendar } from '@cedar-design/icons-vue/icon-calendar'
-import { IconClockCircle } from '@cedar-design/icons-vue/icon-clock-circle'
-import useMergeState from '../../../../_hooks/use-merge-state'
-import useDatePickerTransform from '../../hooks/use-inject-datepicker-transform'
 
 const ROW_COUNT = 6
 const COL_COUNT = 7
@@ -113,13 +89,8 @@ export default defineComponent({
     PanelBody,
     PanelWeekList,
     TimePanel,
-    IconCalendar,
-    IconClockCircle,
   },
   props: {
-    isRange: {
-      type: Boolean,
-    },
     value: {
       type: Object as PropType<Dayjs>,
     },
@@ -167,9 +138,6 @@ export default defineComponent({
     timePickerProps: {
       type: Object as PropType<Partial<TimePickerProps>>,
     },
-    currentView: {
-      type: String as PropType<'date' | 'time'>,
-    },
     dateRender: {
       type: Function as PropType<RenderFunc>,
     },
@@ -180,10 +148,9 @@ export default defineComponent({
       type: Function as PropType<HeaderLabelClickFunc>,
     },
   },
-  emits: ['select', 'time-picker-select', 'cell-mouse-enter', 'current-view-change', 'update:currentView'],
+  emits: ['select', 'time-picker-select', 'cell-mouse-enter'],
   setup(props, { emit }) {
-    const { isRange, headerValue, footerValue, dayStartOfWeek, isSameTime, mode, showTime, currentView, disabledTime } =
-      toRefs(props)
+    const { headerValue, footerValue, dayStartOfWeek, isSameTime, mode, showTime, disabledTime } = toRefs(props)
 
     const datePickerT = useDatePickerTransform()
     const scoped = useScopedDate()
@@ -193,21 +160,6 @@ export default defineComponent({
     const prefixCls = computed(() => getPrefixCls(isWeek.value ? 'panel-week' : 'panel-date'))
 
     const pickerPrefixCls = getPrefixCls('picker')
-
-    const [localCurrentView, setLocalCurrentView] = useMergeState('date', reactive({ value: currentView }))
-
-    const showViewTabs = computed(() => showTime.value && isRange.value)
-
-    const showDateView = computed(() => !showTime.value || !showViewTabs.value || localCurrentView.value === 'date')
-
-    const showTimeView = computed(() => showTime.value && (!showViewTabs.value || localCurrentView.value === 'time'))
-
-    const classNames = computed(() => [
-      prefixCls.value,
-      {
-        [`${prefixCls.value}-with-view-tabs`]: showViewTabs.value,
-      },
-    ])
 
     const headerTitle = computed(() => headerValue.value.format('YYYY-MM'))
 
@@ -274,7 +226,6 @@ export default defineComponent({
 
     return {
       prefixCls,
-      classNames,
       pickerPrefixCls,
       headerTitle,
       rows,
@@ -284,14 +235,6 @@ export default defineComponent({
       onCellClick,
       onCellMouseEnter,
       onTimePanelSelect,
-      showViewTabs,
-      showDateView,
-      showTimeView,
-      changeViewTo: (newView: 'date' | 'time') => {
-        emit('current-view-change', newView)
-        emit('update:currentView', newView)
-        setLocalCurrentView(newView)
-      },
       datePickerT,
     }
   },

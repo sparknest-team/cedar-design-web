@@ -49,7 +49,10 @@
       }
 
       ul::after {
-        height: calc(var(~'--c-date-picker-timepicker-height') - var(~'--c-time-picker-cell-height') - var(~'--c-time-picker-cell-spacing') * 2);
+        height: calc(
+          var(~'--c-date-picker-timepicker-height') - var(~'--c-time-picker-cell-height') -
+            var(~'--c-time-picker-cell-spacing') * 2
+        );
       }
 
       &-cell {
@@ -59,64 +62,6 @@
           padding-inline-start: var(~'--c-date-picker-panel-time-padding-horizontal');
         }
       }
-    }
-  }
-
-  &-footer {
-    border-inline-end: 1px solid var(~'--c-date-picker-panel-border-color');
-  }
-
-  &-with-view-tabs {
-    flex-direction: column;
-    min-width: var(~'--c-date-picker-panel-date-width');
-
-    .c-panel-date-timepicker {
-      .c-timepicker {
-        &-column {
-          flex: 1;
-
-          &::-webkit-scrollbar {
-            width: 0;
-          }
-        }
-
-        &-cell {
-          width: 100%;
-          text-align: center;
-
-          &-inner {
-            padding-inline-start: 0;
-          }
-        }
-      }
-    }
-  }
-
-  &-view-tabs {
-    display: flex;
-    border-top: 1px solid var(~'--c-date-picker-panel-border-color');
-  }
-
-  &-view-tab-pane {
-    flex: 1;
-    height: var(~'--c-date-picker-view-tabs-height');
-    color: var(~'--c-date-picker-view-tab-pane-text-color-inactive');
-    font-size: var(~'--c-date-picker-view-tab-pane-font-size');
-    line-height: var(~'--c-date-picker-view-tabs-height');
-    text-align: center;
-    border-inline-end: 1px solid var(~'--c-date-picker-panel-border-color');
-    cursor: pointer;
-
-    &:last-child {
-      border-inline-end: none;
-    }
-
-    &-text {
-      margin-inline-start: var(~'--c-date-picker-view-tab-pane-text-icon-spacing');
-    }
-
-    &-active {
-      color: var(~'--c-date-picker-view-tab-pane-text-color-active');
     }
   }
 }

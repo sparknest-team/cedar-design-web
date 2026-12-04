@@ -14,7 +14,13 @@ permalink: /components/date-range-picker/
 
 表单字段请使用 [`DateRange`](/components/date-range/)。单日期面板请使用 [`DatePicker`](/components/date-picker/)。
 
-## 范围分组
+## 基础示例
+
+### 基本用法
+
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### 范围分组
 
 `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
 
@@ -27,12 +33,6 @@ permalink: /components/date-range-picker/
 `endpoint` 显示一个年份，`part` 并排显示两个年份。设置 `range-grouping="part"` 可跨年依次选起止季度。设置 `range-grouping="endpoint"` 可只改选中的一端。
 
 <demo src="./__demos__/picker/quarter-range.vue"></demo>
-
-## 基础示例
-
-### 基本用法
-
-<demo src="./__demos__/picker/basic.vue"></demo>
 
 ## 日期视图与展示
 

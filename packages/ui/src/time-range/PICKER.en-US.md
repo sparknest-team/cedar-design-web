@@ -7,12 +7,6 @@ permalink: /en/components/time-range-picker/
 
 Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
 
-## Range grouping
-
-Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
-
-<demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
-
 ## Basic examples
 
 ### Basic usage
@@ -20,6 +14,12 @@ Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by
 Preview configuration: `:default-value="['09:00:00', '18:00:00']"`.
 
 <demo src="./__demos__/picker/basic.vue"></demo>
+
+### Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+<demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
 
 ## Format and presentation
 

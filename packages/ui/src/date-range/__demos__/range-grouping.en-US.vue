@@ -25,7 +25,7 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
         >Select in sequence</c-button
       >
     </div>
-    <label><input v-model="withTime" type="checkbox" /> Include time</label>
+    <c-checkbox v-model="withTime">Include time</c-checkbox>
     <c-date-range v-if="withTime" v-model="datesWithTime" :range-grouping="grouping" show-time />
     <c-date-range v-else v-model="dates" :range-grouping="grouping" />
   </div>

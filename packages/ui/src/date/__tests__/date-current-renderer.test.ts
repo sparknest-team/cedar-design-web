@@ -45,6 +45,28 @@ describe('date current renderer', () => {
       wrapper.unmount()
     }
   })
+  it('orders a future start and Now in the two-calendar draft before confirmation', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 4, 17, 37, 20))
+    const wrapper = mount(DateRangePicker, {
+      props: { showTime: true, disableConfirm: false, modelValue: ['2026-12-02 09:00:00', '2026-12-05 18:00:00'] },
+    })
+    try {
+      const start = wrapper.findAll('.c-picker-cell-in-view').find((cell) => cell.text() === '10')!
+      await start.trigger('click')
+      const actions = wrapper.get('.c-date-panel-actions')
+      await actions.get('button').trigger('click')
+      const expected = ['2026-12-04 17:37:20', '2026-12-10 09:00:00']
+      expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(expected)
+      expect(wrapper.get('.c-grouped-date-caption').text()).toContain(expected[0])
+      expect(wrapper.find('[role=alert]').exists()).toBe(false)
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      await actions.findAll('button')[1].trigger('click')
+      expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual(expected)
+    } finally {
+      wrapper.unmount()
+    }
+  })
   it('stages Now on the selected end and prevents confirming a reversed range', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2025, 0, 15, 9, 30, 12))

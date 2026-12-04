@@ -18,25 +18,17 @@
     1;
 }
 
-.c-grouped-time-columns,
+.c-date-field-popover .c-picker-range-panel-wrapper > .c-range-grouping-summary {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--c-sys-layer-raised);
+  background-color: var(--c-color-bg-popup);
+}
+
 .c-grouped-date-current {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-.c-grouped-time-columns > * {
-  flex: 1;
-  min-width: 0;
-}
-.c-grouped-time-columns {
-  .c-timepicker-column {
-    flex: 1;
-    min-width: 0;
-  }
-  .c-timepicker-cell-inner {
-    padding-inline: 0;
-    text-align: center;
-  }
 }
 .c-grouped-date-current {
   gap: var(--c-spacing-2);
@@ -58,18 +50,6 @@
     display: flex;
     align-items: center;
     gap: var(--c-spacing-2);
-  }
-}
-
-.c-picker-range-panel-wrapper > .c-range-grouping-summary {
-  button:not([aria-pressed='true']) {
-    color: var(--c-color-text-2);
-  }
-  .c-button__content > span:has(+ strong) {
-    font-size: var(--c-font-size-sm);
-  }
-  strong {
-    font-weight: var(--c-font-weight-600);
   }
 }
 
