@@ -1,5 +1,22 @@
 # @cedar-design/ui-vue
 
+## 1.7.1
+
+### Patch Changes
+
+- [#75](https://github.com/sparknest-team/cedar-design-web/pull/75) [`eadb9f2`](https://github.com/sparknest-team/cedar-design-web/commit/eadb9f2de5a38672002c0c2d7a2844d98fa55557) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Use the grouped calendar and time views for date ranges when grouping is omitted. The shared footer switches between the calendars and time columns. Time columns use overlay scrollbars to keep their width stable on hover.
+
+  DateRange and TimeRange share the time columns, overlay scrollbars and endpoint headings. Each heading displays its selected time in the configured format. Select an endpoint by its heading or a time option. Only the active heading is highlighted. Remove the obsolete four-cell range footer and its view-tab styles.
+
+  In endpoint mode, DateRange and TimeRange use an underlined two-button switch with the value under each label. The single wheel panel displays the columns directly below the switch.
+
+  In two-calendar mode, Now orders a reversed editable range using the configured exchange-time policy before confirmation.
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.7.1
+  - @cedar-design/shared-vue@1.7.1
+  - @cedar-design/use-vue@1.7.1
+
 ## 1.7.0
 
 ### Minor Changes
