@@ -1,6 +1,14 @@
 <template>
-  <div ref="refWrapper" :class="`${prefixCls}-column`" @keydown="onColumnKeydown">
-    <ul role="listbox" :aria-label="ariaLabel">
+  <component
+    :is="overlayScrollbar ? Scrollbar : 'div'"
+    v-bind="
+      overlayScrollbar
+        ? { outerClass: `${prefixCls}-column`, disableHorizontal: true }
+        : { class: `${prefixCls}-column` }
+    "
+    @keydown="onColumnKeydown"
+  >
+    <ul ref="listElement" role="listbox" :aria-label="ariaLabel">
       <li
         v-for="item in list"
         :key="item.value"
@@ -31,15 +39,28 @@
         <div :class="`${prefixCls}-cell-inner`">{{ item.label }}</div>
       </li>
     </ul>
-  </div>
+  </component>
 </template>
 <script lang="ts">
-import { navigateTemporalGrid } from '../../_utils/temporal-keyboard'
-import { defineComponent, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, PropType, ref, toRefs, watch } from 'vue'
+import {
+  computed,
+  defineComponent,
+  nextTick,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  onMounted,
+  PropType,
+  ref,
+  toRefs,
+  watch,
+} from 'vue'
+import { createNamespace } from '../../_utils/global-config'
 import { isUndefined } from '../../_utils/is'
+import { navigateTemporalGrid } from '../../_utils/temporal-keyboard'
+import Scrollbar from '../../scrollbar/Scrollbar.vue'
 import { TimeList, TimeListItem } from './types'
 import { scrollTo } from './utils'
-import { createNamespace } from '../../_utils/global-config'
 
 export default defineComponent({
   name: createNamespace('time-picker-column').name,
@@ -59,12 +80,14 @@ export default defineComponent({
       type: Boolean,
     },
     ariaLabel: String,
+    overlayScrollbar: Boolean,
   },
   emits: ['select'],
   setup(props, { emit }) {
     const { visible, value } = toRefs(props)
     const refMap = ref(new Map<TimeListItem['value'], HTMLElement>())
-    const refWrapper = ref<HTMLElement>()
+    const listElement = ref<HTMLElement>()
+    const refWrapper = computed(() => listElement.value?.parentElement)
     const registeredItems = new Map<TimeListItem['value'], TimeListItem>()
     let active = true
     let mounted = false
@@ -80,15 +103,25 @@ export default defineComponent({
       cancel?.()
     }
 
-    function scrollToTop(easing = false, request = generation) {
+    function alignSelection(easing = false, request = generation) {
       const root = refWrapper.value
       const selectedValue = value.value
       if (!available() || request !== generation || !root || isUndefined(selectedValue) || !visible.value) return
       const selected = refMap.value.get(selectedValue)
       if (!selected || !root.contains(selected)) return
-      const top = selected.offsetTop
-      if (!available() || request !== generation || refWrapper.value !== root || !visible.value || value.value !== selectedValue || refMap.value.get(selectedValue) !== selected) return
-      const cancel = scrollTo(root, top, easing ? 100 : 0)
+      const top = props.overlayScrollbar
+        ? selected.offsetTop - (root.clientHeight - selected.offsetHeight) / 2
+        : selected.offsetTop
+      if (
+        !available() ||
+        request !== generation ||
+        refWrapper.value !== root ||
+        !visible.value ||
+        value.value !== selectedValue ||
+        refMap.value.get(selectedValue) !== selected
+      )
+        return
+      const cancel = scrollTo(root, top, easing && !props.overlayScrollbar ? 100 : 0)
       if (!available() || request !== generation) cancel()
       else cancelScroll = cancel
     }
@@ -99,7 +132,7 @@ export default defineComponent({
       nextTick(() => {
         if (!pending || request !== generation || !available()) return
         pending = false
-        scrollToTop(false, request)
+        alignSelection(false, request)
       })
     }
 
@@ -119,21 +152,29 @@ export default defineComponent({
     }
 
     watch([value, visible, () => props.list], invalidate, { flush: 'sync', deep: true })
-    watch([value, visible], (_, [, preVisible]) => {
-      if (!available()) return
-      if (visible.value !== preVisible) {
-        afterRender()
-      } else {
-        scrollToTop(true)
-      }
-    }, { flush: 'post' })
+    watch(
+      [value, visible],
+      (_, [, preVisible]) => {
+        if (!available()) return
+        if (visible.value !== preVisible) {
+          afterRender()
+        } else {
+          alignSelection(true)
+        }
+      },
+      { flush: 'post' },
+    )
 
     onMounted(() => {
       mounted = true
-      scrollToTop()
+      alignSelection()
       observeLayout()
     })
-    onDeactivated(() => { active = false; layoutObserver?.disconnect(); invalidate() })
+    onDeactivated(() => {
+      active = false
+      layoutObserver?.disconnect()
+      invalidate()
+    })
     onActivated(() => {
       if (active) return
       active = true
@@ -151,7 +192,8 @@ export default defineComponent({
 
     return {
       onColumnKeydown: (event: KeyboardEvent) => navigateTemporalGrid(event, '[role=option]', 1, false),
-      refWrapper,
+      Scrollbar,
+      listElement,
       refMap,
       onItemRef(el: any, item: TimeListItem) {
         if (!el) {
@@ -166,6 +208,7 @@ export default defineComponent({
       },
       onItemClick(item: TimeListItem) {
         if (available() && visible.value && props.list.includes(item) && !item.disabled) {
+          if (props.overlayScrollbar && item.value === value.value) alignSelection(true)
           emit('select', item.value)
         }
       },

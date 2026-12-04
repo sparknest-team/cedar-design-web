@@ -9,26 +9,6 @@ A date range field. The bound model is an array; use DateRangePicker for a stand
 
 A selected range contains two endpoints. Each endpoint is a string for a format pattern, a `Date` for `value-format="Date"`, or a number for `value-format="timestamp"`. Clearing returns the configured empty value.
 
-## Range grouping
-
-With `endpoint`, one calendar edits the active endpoint. With `part`, two calendars let you select the start and end in sequence. With time enabled, the endpoint calendar offers half-hour shortcuts on the right. Use the clock below for precise time selection. The default is `part`. Only `endpoint` shows the start/end switcher.
-
-Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
-
-<demo src="./__demos__/range-grouping.en-US.vue"></demo>
-
-### Quarter range
-
-The endpoint layout shows one year and the part layout shows two. Use `endpoint` to edit one endpoint or `part` to select the start and end quarters across either year. The arrows move one year at a time.
-
-<demo src="./__demos__/quarter-range.en-US.vue"></demo>
-
-## String range models
-
-Set format="MM-DD" and value-format="MM-DD" to get ['09-10', '10-10'] directly. These values have no year; parsing uses the current year and cannot preserve cross-year ordering. For real bookings store YYYY-MM-DD and map the payload in application code. format only changes display, while value-format changes the model and events.
-
-Without time-zone the browser-local time zone remains in effect. An explicit IANA time zone changes the civil-time interpretation of strings; Date/timestamp values preserve their instant. Editing one endpoint does not change an untouched endpoint's repeated-hour occurrence or milliseconds.
-
 ## Basic examples
 
 ### Basic
@@ -39,8 +19,19 @@ Without time-zone the browser-local time zone remains in effect. An explicit IAN
 
 Toggle disabled, read-only and error states, then interact with the same instance. Recovery controls remain outside the target; error appearance alone does not validate data.
 
-<details>
-<summary>Configuration details and limits</summary>
+### Quarter range
+
+The endpoint layout shows one year and the part layout shows two. Use `endpoint` to edit one endpoint or `part` to select the start and end quarters across either year. The arrows move one year at a time.
+
+<demo src="./__demos__/quarter-range.en-US.vue"></demo>
+
+### Range grouping
+
+With `endpoint`, one calendar edits the active endpoint. With `part`, two calendars let you select the start and end in sequence. With time enabled, the endpoint calendar offers half-hour shortcuts on the right. Use the clock below for precise time selection. The default is `part`. Only `endpoint` shows the start/end switcher.
+
+Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
+
+<demo src="./__demos__/range-grouping.en-US.vue"></demo>
 
 ## Appearance and date presentation
 
@@ -138,8 +129,6 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 <!-- demo-config-notes:end -->
 
-</details>
-
 <demo src="./__demos__/state-lab.vue"></demo>
 
 ### Rejected Close
@@ -155,6 +144,21 @@ Use the calendar arrows to change the displayed month. Choose a shortcut and con
 <demo src="./__demos__/field-panel-tools.en-US.vue"></demo>
 
 ### Entry Boundary
+
+<!-- demo-config-notes:start -->
+
+#### Configuration reference for this comparison
+
+| Configuration       | Purpose                                   | Related examples |
+| ------------------- | ----------------------------------------- | ---------------- |
+| `day-start-of-week` | First weekday, calendar only; integer 0–6 | Entry Boundary   |
+| `disable-confirm`   | Commit immediately                        | Entry Boundary   |
+| `disabled-date`     | Return true to disable a date             | Entry Boundary   |
+
+<!-- demo-config-notes:end -->
+
+- `min`: Sets the lower bound.
+- `max`: Sets the upper bound.
 
 <demo src="./__demos__/entry-boundary.en-US.vue"></demo>
 
@@ -199,6 +203,96 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 ### Shared field loading
 
 `loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
+
+## String range models
+
+Set format="MM-DD" and value-format="MM-DD" to get ['09-10', '10-10'] directly. These values have no year; parsing uses the current year and cannot preserve cross-year ordering. For real bookings store YYYY-MM-DD and map the payload in application code. format only changes display, while value-format changes the model and events.
+
+Without time-zone the browser-local time zone remains in effect. An explicit IANA time zone changes the civil-time interpretation of strings; Date/timestamp values preserve their instant. Editing one endpoint does not change an untouched endpoint's repeated-hour occurrence or milliseconds.
+
+## DateRangePicker
+
+### Basic examples
+
+#### Basic usage
+
+Preview configuration: `:default-value="['2019-08-01', '2020-06-01']"`.
+
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### Range grouping
+
+With `endpoint`, one calendar edits the active endpoint. With `part`, two calendars let you select the start and end in sequence. With time enabled, the endpoint calendar offers half-hour shortcuts on the right. Use the clock below for precise time selection. The default is `part`. Only `endpoint` shows the start/end switcher.
+
+Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
+
+<demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
+
+#### Quarter range
+
+The endpoint layout shows one year and the part layout shows two. Use `endpoint` to edit one endpoint or `part` to select the start and end quarters across either year. The arrows move one year at a time.
+
+<demo src="./__demos__/picker/quarter-range.en-US.vue"></demo>
+
+### Date views and presentation
+
+#### Mode
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration     | Purpose                | Related examples        |
+| ----------------- | ---------------------- | ----------------------- |
+| `type`            | Panel type             | Mode, Responsive Panels |
+| `disable-confirm` | Commit immediately     | Responsive Panels       |
+| `show-time`       | Include time selection | Responsive Panels       |
+
+<!-- demo-config-notes:end -->
+
+Preview configuration: `type="week"`, `type="month"`, `type="year"`, `type="quarter"`.
+
+<demo src="./__demos__/picker/mode.vue"></demo>
+
+#### Responsive Panels
+
+Preview configuration: `aria-label="独立面板快捷位置"`, `:options="positions"`, `variant="button"`, `size="sm"`.
+
+<demo src="../date/picker/__demos__/responsive-panels.vue"></demo>
+
+### Time and selection rules
+
+#### Disabled Parts
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration     | Purpose                               | Related examples |
+| ----------------- | ------------------------------------- | ---------------- |
+| `disabled-date`   | Return true to disable a date         | Disabled Parts   |
+| `show-time`       | Include time selection                | Show Time        |
+| `default-value`   | Uncontrolled initial value, read once | Show Time        |
+| `disable-confirm` | Commit immediately                    | Endpoint Lock    |
+| `disabled`        | Disable interaction                   | Endpoint Lock    |
+
+<!-- demo-config-notes:end -->
+
+Preview configuration: `:disabled-date="(current) => dayjs(current).day() === 0"`.
+
+<demo src="./__demos__/picker/disabled-parts.vue"></demo>
+
+#### Show Time
+
+Preview configuration: `show-time`, `:default-value="['2019-08-01 09:00:00', '2019-08-02 18:00:00']"`.
+
+<demo src="./__demos__/picker/show-time.vue"></demo>
+
+#### Endpoint Lock
+
+- `disabled`: Prevents user interaction.
+
+<demo src="./__demos__/picker/endpoint-lock.vue"></demo>
 
 ## Reading direction
 
@@ -402,7 +496,7 @@ Field default replaces the trigger; prefix/selected/suffix replace content, and 
 
 actions receives confirm/disabled/selectNow/nowDisabled, with both actions returning void. It has no Time-panel canConfirm/value arguments. disabled=true prevents confirmation. Standalone panels can replace the action region; the outer editing shell owns final saving in hosted editing, while the panel contributes auxiliary actions. Panel confirm is not the outer-save method.
 
-Range panels show Now by default. It updates the active endpoint draft. Click Confirm to apply it.
+Range panels show Now by default. It updates the active endpoint draft. In two-calendar mode, reversed endpoints are reordered according to `exchange-time` when both endpoints are editable. Click Confirm to apply the draft.
 
 Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; extra adds content. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 

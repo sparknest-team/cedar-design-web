@@ -33,10 +33,12 @@ const showcaseSideBar: SidebarArrayOptions = [
   },
 ];
 
+const nestedComponentIds = new Set(["theme-provider", "date-picker", "date-range-picker", "time-picker", "time-range-picker"]);
+
 export const componentSideBar: SidebarArrayOptions = catalog.groups.map((group) => ({
   text: group.label,
   children: catalog.components
-    .filter((component) => component.group === group.id && component.id !== "theme-provider")
+    .filter((component) => component.group === group.id && !nestedComponentIds.has(component.id))
     .map((component) => ({ text: component.name, link: component.route })),
 }));
 

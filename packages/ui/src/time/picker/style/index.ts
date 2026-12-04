@@ -1,3 +1,4 @@
+import '../../../scrollbar/style'
 import '../../../_components/field-presentation/style'
 import '../../../style/index.less'
 import '../../../_components/picker-field/style'
