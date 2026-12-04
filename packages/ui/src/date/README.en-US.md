@@ -11,12 +11,6 @@ A date field with a trigger. Use DatePicker for a standalone panel.
 
 For a single selection, a format string produces text, `value-format="Date"` produces a `Date`, and `value-format="timestamp"` produces a number. Range and multiple selections use arrays. The configured empty value determines what clearing returns.
 
-## String models and time zones
-
-format controls display; value-format controls the model and events. Use YYYY-MM-DD for a date string or YYYY-MM for a month string. MM-DD has no year and parsing uses the current year, so retain a full date for cross-year ordering or explicit leap-year rules.
-
-Omitting time-zone preserves browser-local behavior. With an IANA time zone, Date and timestamps represent instants while strings represent local civil times in that zone. Invalid DST times are rejected; newly entered repeated times resolve to the first occurrence. Untouched Date/timestamp range endpoints preserve their exact instant and hidden precision. Maple-only scroll/line views do not change Cedar panel defaults.
-
 ## Basic examples
 
 ### Basic
@@ -26,9 +20,6 @@ Omitting time-zone preserves browser-local behavior. With an IANA time zone, Dat
 ### Interaction state comparison
 
 Toggle disabled, read-only and error states, then interact with the same instance. Recovery controls remain outside the target; error appearance alone does not validate data.
-
-<details>
-<summary>Configuration details and limits</summary>
 
 ## Appearance and date presentation
 
@@ -61,11 +52,10 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 <demo src="./__demos__/type.vue"></demo>
 
-### Month Labels
-
-<demo src="./picker/__demos__/month-labels.vue"></demo>
-
 ### Locale Isolation
+
+- `picker-value`: The date displayed in the default panel
+- `day-start-of-week`: The first day of the week starts on the day of the week, 0-Sunday, 1-Monday, and so on.
 
 <demo src="./picker/__demos__/locale-isolation.vue"></demo>
 
@@ -87,10 +77,6 @@ Choose a dimension to compare all its values side by side while keeping other se
 <!-- demo-config-notes:end -->
 
 <demo src="./__demos__/show-time.vue"></demo>
-
-### Time Presentation
-
-<demo src="./picker/__demos__/time-presentation.vue"></demo>
 
 ## Value model and text input
 
@@ -142,8 +128,6 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 <!-- demo-config-notes:end -->
 
-</details>
-
 <demo src="./__demos__/state-lab.vue"></demo>
 
 ### Rejected Close
@@ -161,6 +145,10 @@ Use the calendar arrows to change the displayed month. Choose a shortcut and con
 <demo src="./__demos__/field-protocol.vue"></demo>
 
 ### Entry Boundary
+
+- `min`: Sets the lower bound.
+- `max`: Sets the upper bound.
+- `day-start-of-week`: The first day of the week starts on the day of the week, 0-Sunday, 1-Monday, and so on.
 
 <demo src="./picker/__demos__/entry-boundary.en-US.vue"></demo>
 
@@ -196,6 +184,144 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 ### Shared field loading
 
 `loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
+
+## String models and time zones
+
+format controls display; value-format controls the model and events. Use YYYY-MM-DD for a date string or YYYY-MM for a month string. MM-DD has no year and parsing uses the current year, so retain a full date for cross-year ordering or explicit leap-year rules.
+
+Omitting time-zone preserves browser-local behavior. With an IANA time zone, Date and timestamps represent instants while strings represent local civil times in that zone. Invalid DST times are rejected; newly entered repeated times resolve to the first occurrence. Untouched Date/timestamp range endpoints preserve their exact instant and hidden precision. Maple-only scroll/line views do not change Cedar panel defaults.
+
+## DatePicker
+
+### Basic examples
+
+#### Basic usage
+
+- `default-value`: Default value
+
+<demo src="./picker/__demos__/basic.vue"></demo>
+
+### Date views and presentation
+
+#### Mode
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration       | Purpose                                   | Related examples                     |
+| ------------------- | ----------------------------------------- | ------------------------------------ |
+| `type`              | Panel type                                | Mode, Month Labels, Locale Isolation |
+| `disable-confirm`   | Commit immediately                        | Month Labels, Responsive Panels      |
+| `day-start-of-week` | First weekday, calendar only; integer 0–6 | Locale Isolation                     |
+| `show-time`         | Include time selection                    | Responsive Panels                    |
+
+<!-- demo-config-notes:end -->
+
+Preview configuration: `type="week"`, `type="month"`, `type="year"`, `type="quarter"`.
+
+<demo src="./picker/__demos__/mode.vue"></demo>
+
+#### Month Labels
+
+- `picker-value`: The date displayed in the default panel
+- `abbreviation`: Whether to enable abbreviation
+
+<demo src="./picker/__demos__/month-labels.vue"></demo>
+
+#### Responsive Panels
+
+- `show-time`: Whether to increase time selection
+- `shortcuts`: Quick selection of preset time range
+- `shortcuts-position`: The position of the preset range on the panel, which is placed at the bottom by default, and the side is generally used for scenes with a large number of preset times
+
+<demo src="./picker/__demos__/responsive-panels.vue"></demo>
+
+### Time and selection rules
+
+#### Show Time
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration   | Purpose                                                                | Related examples                             |
+| --------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
+| `show-time`     | Include time selection                                                 | Show Time, Disabled Parts, Time Presentation |
+| `format`        | Display format                                                         | Show Time, Time Presentation                 |
+| `value-format`  | Model and event value format: a date format string, Date, or timestamp | Current Range, Time Presentation             |
+| `default-value` | Uncontrolled initial value, read once                                  | Show Time                                    |
+| `disabled-date` | Return true to disable a date                                          | Disabled Parts                               |
+| `disabled-time` | Disabled times for the current date and endpoint                       | Disabled Parts                               |
+
+<!-- demo-config-notes:end -->
+
+- `show-time`: Whether to increase time selection
+- `default-value`: Default value
+- `format`: Display the format of the date, refer to [Values and formats](/en/components/date/#values-and-formats)
+
+<demo src="./picker/__demos__/show-time.vue"></demo>
+
+#### Disabled Parts
+
+- `disabled-date`: Unselectable date
+- `show-time`: Whether to increase time selection
+- `disabled-time`: Unselectable time
+
+<demo src="./picker/__demos__/disabled-parts.vue"></demo>
+
+#### Current Range
+
+- `value-format`: The format of the value, valid for `value` `defaultValue` `pickerValue` `defaultPickerValue` and the return value in the event, supports setting as timestamp, Date and string (refer to [Values and formats](/en/components/date/#values-and-formats) ). If not specified, it will be formatted as a string, in the same format as `format`.
+- `default-picker-value`: Date displayed on the panel
+- `show-now-button`: Whether to show the Now button
+
+<demo src="./picker/__demos__/current-range.vue"></demo>
+
+#### Time Presentation
+
+- `model-value`: Value
+- `show-time`: Whether to increase time selection
+- `format`: Display the format of the date, refer to [Values and formats](/en/components/date/#values-and-formats)
+- `value-format`: The format of the value, valid for `value` `defaultValue` `pickerValue` `defaultPickerValue` and the return value in the event, supports setting as timestamp, Date and string (refer to [Values and formats](/en/components/date/#values-and-formats) ). If not specified, it will be formatted as a string, in the same format as `format`.
+
+<demo src="./picker/__demos__/time-presentation.vue"></demo>
+
+### Shortcuts and customization
+
+#### Short Cuts
+
+<!-- demo-config-notes:start -->
+
+##### Configuration reference for this comparison
+
+| Configuration       | Purpose                                   | Related examples            |
+| ------------------- | ----------------------------------------- | --------------------------- |
+| `disable-confirm`   | Commit immediately                        | Panel Tools, Entry Boundary |
+| `show-time`         | Include time selection                    | Short Cuts                  |
+| `day-start-of-week` | First weekday, calendar only; integer 0–6 | Entry Boundary              |
+
+<!-- demo-config-notes:end -->
+
+- `shortcuts`: Quick selection of preset time range
+- `show-time`: Whether to increase time selection
+
+<demo src="./picker/__demos__/short-cuts.vue"></demo>
+
+#### Footer
+
+Preview configuration: `showTime`.
+
+<demo src="./picker/__demos__/footer.vue"></demo>
+
+#### Panel Tools
+
+- `picker-value`: The date displayed in the default panel
+- `shortcuts`: Quick selection of preset time range
+
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
+<demo src="./picker/__demos__/panel-tools.en-US.vue"></demo>
 
 ## Reading direction
 
@@ -383,7 +509,7 @@ Field default replaces the trigger; prefix/selected/suffix replace content, and 
 
 actions receives confirm/disabled/selectNow/nowDisabled, with both actions returning void. It has no Time-panel canConfirm/value arguments. disabled=true prevents confirmation. Standalone panels can replace the action region; the outer editing shell owns final saving in hosted editing, while the panel contributes auxiliary actions. Panel confirm is not the outer-save method.
 
-Range panels show Now by default. It updates the active endpoint draft. Click Confirm to apply it.
+Range panels show Now by default. It updates the active endpoint draft. In two-calendar mode, reversed endpoints are reordered according to `exchange-time` when both endpoints are editable. Click Confirm to apply the draft.
 
 Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; extra adds content. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
@@ -514,11 +640,6 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-date-picker-today-dot-size`                           | `var(--c-spacing-2)`                                                                            | `height`, `width`                                                                                                                                                          |
 | `--c-date-picker-transition-duration-1`                    | `var(--c-transition-duration-1)`                                                                | `transition`                                                                                                                                                               |
 | `--c-date-picker-transition-timing-function-linear`        | `var(--c-transition-timing-function-linear)`                                                    | `transition`                                                                                                                                                               |
-| `--c-date-picker-view-tab-pane-font-size`                  | `var(--c-font-size-body-3)`                                                                     | `font-size`                                                                                                                                                                |
-| `--c-date-picker-view-tab-pane-text-color-active`          | `var(--c-color-text-1)`                                                                         | `color`                                                                                                                                                                    |
-| `--c-date-picker-view-tab-pane-text-color-inactive`        | `var(--c-color-text-4)`                                                                         | `color`                                                                                                                                                                    |
-| `--c-date-picker-view-tab-pane-text-icon-spacing`          | `var(--c-spacing-4)`                                                                            | `margin-inline-start`                                                                                                                                                      |
-| `--c-date-picker-view-tabs-height`                         | `50px`                                                                                          | `height`, `line-height`                                                                                                                                                    |
 | `--c-date-picker-week-list-item-color`                     | `var(--c-color-text-3)`                                                                         | `color`                                                                                                                                                                    |
 | `--c-date-picker-week-list-item-height`                    | `var(--c-size-8)`                                                                               | `height`, `line-height`                                                                                                                                                    |
 | `--c-date-picker-week-popover-width`                       | `calc(var(--c-date-picker-panel-week-width) + 2px)`                                             | `flex`, `width`                                                                                                                                                            |

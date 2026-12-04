@@ -315,13 +315,6 @@ export default defineComponent({
       endHeaderMode.value = undefined
     }
 
-    const footerValue = ref([panelValue.value[0] || getNow(), panelValue.value[1] || getNow()])
-    watch(panelValue, () => {
-      const [value0, value1] = panelValue.value
-      footerValue.value[0] = value0 || footerValue.value[0]
-      footerValue.value[1] = value1 || footerValue.value[1]
-    })
-
     const [timePickerValue, setTimePickerValue, resetTimePickerValue] = useRangeTimePickerValue(
       reactive({
         timePickerProps,
@@ -716,7 +709,6 @@ export default defineComponent({
       dateRender: slots.cell,
       startHeaderProps,
       endHeaderProps,
-      footerValue: footerValue.value,
       disabled: disabledArray.value,
       visible: panelVisible.value,
       onCellClick: onPanelCellClick,

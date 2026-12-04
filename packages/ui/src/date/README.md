@@ -12,7 +12,7 @@ permalink: /components/date/
 
 表单日期字段（带触发器）。内部使用 `DatePicker`。
 
-纯面板请使用 [`DatePicker`](/components/date-picker/)（默认无触发器）。日期范围字段请使用 [`DateRange`](/components/date-range/)。
+纯面板请使用 [`DatePicker`](#datepicker)（默认无触发器）。日期范围字段请使用 [`DateRange`](/components/date-range/)。
 
 单选时，格式字符串对应字符串值，`value-format="Date"` 返回日期对象，`value-format="timestamp"` 返回数字时间戳。范围和多选使用数组；清空时返回配置的空值。
 
@@ -66,14 +66,6 @@ permalink: /components/date/
 
 <demo src="./__demos__/type.vue"></demo>
 
-### 月份标签
-
-`DateRange` 直接接收面板属性；单值 `Date` 字段通过 `date-picker-props` 配置面板。
-
-`abbreviation`（boolean，默认 `true`）控制日历月份网格的缩写；`false` 使用当前 Locale 的完整月份名。运行时修改立即生效，不改变值，也不触发选择事件。此开关不影响星期标签、标题、滚轮列或值格式。范围日历以顶层选项为准，嵌套日历参数不能覆盖。
-
-<demo src="./picker/__demos__/month-labels.vue"></demo>
-
 ### 语言与嵌套日历参数
 
 日期标签、标题和操作按钮的语言由全局 Locale 和 Provider 配置。切换语言不会选择或提交日期。
@@ -106,12 +98,6 @@ permalink: /components/date/
 <!-- demo-config-notes:end -->
 
 <demo src="./__demos__/show-time.vue"></demo>
-
-### 内嵌时间与滚轮展示
-
-`time-picker-props` 使用 `DateTimePickerOptions`：`use12Hours`、`step`、`hideDisabledOptions`、`class`、`style`。仅配置时间展示；日期值、格式/秒精度、约束和确认仍由日期所有者管理。`step` 负责展示采样，不静默修正外部值。未知参数及监听函数不转发。
-
-<demo src="./picker/__demos__/time-presentation.vue"></demo>
 
 ### 真实端侧能力
 
@@ -242,15 +228,19 @@ Date / DateRange / Time / TimeRange 使用相同的 PickerField → FieldDecorat
 
 <demo src="./__demos__/field-protocol.vue"></demo>
 
-### 字段与面板边界
-
-字段保留输入和浮层状态；嵌套面板参数只接受展示选项，不能覆盖顶层模型、格式或校验规则。
-
-<demo src="./picker/__demos__/entry-boundary.vue"></demo>
-
 ### 日期值格式
 
 年/月/日模型格式为 `YYYY` / `YYYY-MM` / `YYYY-MM-DD`，日期时间默认含秒；`format="YYYY-MM-DD HH:mm"` 与 `value-format="YYYY-MM-DD HH:mm"` 使用分钟字符串。`format` 控制显示，`value-format` 控制模型和事件，支持自定义格式、`Date` 与 `timestamp`。Cedar 提供周/季度面板；Maple 提供移动端滚轮和时钟展示。
+
+### 字段与嵌入式面板
+
+字段管理输入与浮层，纯面板直接嵌入页面。日历周起点统一为 day-start-of-week（数字 0～6，0 为周日），动态修改立即生效。
+
+本例纯面板显式设置 `:disable-confirm="false"`：点击日期只修改草稿，“已提交”在确认后更新。切换周起点或移除边界不提交新值；恢复边界不会清除已有模型，超出新边界的草稿不能确认，请重新选择合法日期。
+
+面板箭头提供可访问名称，并跟随组件语言系统切换；日面板为上一月/下一月，月份面板为上一年/下一年，年份列表为上一组/下一组年份。月份预览变化不等于提交日期。
+
+<demo src="./picker/__demos__/entry-boundary.vue"></demo>
 
 ### 透传配置边界与优先级
 
@@ -274,6 +264,135 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 ### 共享字段加载
 
 `loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
+
+## DatePicker
+
+### 基础示例
+
+#### 基本用法
+
+默认只渲染面板。
+
+<demo src="./picker/__demos__/basic.vue"></demo>
+
+### 日期视图与展示
+
+#### 选择类型
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置                | 作用                            | 相关示例                               |
+| ------------------- | ------------------------------- | -------------------------------------- |
+| `type`              | 面板类型                        | 选择类型、月份标签、日期语言的实例隔离 |
+| `disable-confirm`   | 选择后立即提交                  | 月份标签、窄屏与组合面板               |
+| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 日期语言的实例隔离                     |
+| `show-time`         | 选择时间                        | 窄屏与组合面板                         |
+
+<!-- demo-config-notes:end -->
+
+通过 `type` 切换面板类型。
+
+<demo src="./picker/__demos__/mode.vue"></demo>
+
+#### 月份标签
+
+`abbreviation`（boolean，默认 `true`）控制日历月份网格的缩写；`false` 使用当前 Locale 的完整月份名。运行时修改立即生效，不改变值，也不触发选择事件。此开关不影响星期标签、标题、滚轮列或值格式。范围日历以顶层选项为准，嵌套日历参数不能覆盖。
+
+<demo src="./picker/__demos__/month-labels.vue"></demo>
+
+#### 语言与嵌套日历参数
+
+日期标签、标题和操作按钮的语言由全局 Locale 和 Provider 配置。切换语言不会选择或提交日期。
+
+#### 编辑容器与面板复用
+
+DatePicker / DateRangePicker 独立使用时自带表面背景和操作区；actions 插槽替换整个默认操作区。嵌入 Form 的弹层时，统一外壳负责标题、关闭与底部确认，日期面板只贡献此刻等辅助操作，避免重复确认。关闭放弃草稿，确认失败仍保留草稿。
+
+#### 窄屏与组合面板
+
+独立面板随容器宽度收缩；范围日历在空间不足时上下排列。可切换快捷项位置，检查时间、导航与确认操作。
+
+<demo src="./picker/__demos__/responsive-panels.vue"></demo>
+
+### 时间与选择规则
+
+#### 带时间
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置            | 作用                                                    | 相关示例                                 |
+| --------------- | ------------------------------------------------------- | ---------------------------------------- |
+| `show-time`     | 选择时间                                                | 带时间、禁用部分日期、内嵌时间与滚轮展示 |
+| `format`        | 展示格式                                                | 带时间、内嵌时间与滚轮展示               |
+| `value-format`  | 模型与事件的格式，可为自定义日期格式、Date 或 timestamp | 当前日期与范围策略、内嵌时间与滚轮展示   |
+| `default-value` | 非受控初始值，仅初始化读取                              | 带时间                                   |
+| `disabled-date` | 禁用日期                                                | 禁用部分日期                             |
+| `disabled-time` | 当前日期、端点的时间禁用列表                            | 禁用部分日期                             |
+
+<!-- demo-config-notes:end -->
+
+<demo src="./picker/__demos__/show-time.vue"></demo>
+
+#### 禁用部分日期
+
+<demo src="./picker/__demos__/disabled-parts.vue"></demo>
+
+#### 当前日期与范围策略
+
+<demo src="./picker/__demos__/current-range.vue"></demo>
+
+| 属性              | 说明                                                          | 默认值 |
+| ----------------- | ------------------------------------------------------------- | ------ |
+| `show-current`    | 日历中高亮当前日/月/年，不产生选择或提交                      | true   |
+| `show-now-button` | DatePicker 单选面板的选择当前按钮，多选不显示，范围更新当前端 | true   |
+
+选择当前按面板 type、时间精度与 value-format 生成候选，遵守 disabled/readonly、min/max、日期和时间禁用规则及 disable-confirm。disable-confirm=false 时只选择草稿，确认才提交；挂载或改变高亮均不写模型。字段通过 date-picker-props 配置。
+
+actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义按钮应调用这两个受保护动作，不应直接写模型。
+
+DateRangePicker 的 `exchange-time` 默认 true。反序交互日期在 true 时交换整个日期时间端点；false 时只交换日期、保留起止位置的时分秒。结果仍须通过端点规则和锁定端点校验。外部模型、手输值和快捷项不静默重排；保留时间位置后同日时间仍逆序的候选不能提交。
+
+#### 内嵌时间与滚轮展示
+
+`time-picker-props` 使用 `DateTimePickerOptions`：`use12Hours`、`step`、`hideDisabledOptions`、`class`、`style`。仅配置时间展示；日期值、格式/秒精度、约束和确认仍由日期所有者管理。`step` 负责展示采样，不静默修正外部值。未知参数及监听函数不转发。
+
+<demo src="./picker/__demos__/time-presentation.vue"></demo>
+
+### 快捷工具与定制
+
+#### 预设快捷选择
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置                | 作用                            | 相关示例                             |
+| ------------------- | ------------------------------- | ------------------------------------ |
+| `disable-confirm`   | 选择后立即提交                  | 快捷选项与日历视口、字段与嵌入式面板 |
+| `show-time`         | 选择时间                        | 预设快捷选择                         |
+| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 字段与嵌入式面板                     |
+
+<!-- demo-config-notes:end -->
+
+<demo src="./picker/__demos__/short-cuts.vue"></demo>
+
+#### 额外页脚
+
+<demo src="./picker/__demos__/footer.vue"></demo>
+
+#### 快捷选项与日历视口
+
+点击日历箭头即可翻月。选择快捷项后，点击确定提交。
+
+<demo src="./picker/__demos__/panel-tools.vue"></demo>
+
+两端均导出 `DateShortcut`、`DateShortcutsPosition`。快捷项包含 `label`、`value`（值或按需执行的函数）、可选 `format`（快捷值的输入格式）与 `disabled`；输出使用面板的 `value-format`。悬停或聚焦只预览，不提交；点击走普通日期选择的校验与确认流程。设置 `preview-shortcut=false` 仅关闭预览。`shortcuts-position` 支持 left/bottom/right，移动端建议 bottom。
+
+`picker-value` 管理日历视口，不是选中值；`default-picker-value` 仅初始化读取。范围视口为两个日期。导航发出 `update:picker-value` 和 `picker-value-change(value, dates, texts)`，不触发 `change` 或 `select`；受控更新不被接纳时保留原视口。`select-shortcut(shortcut)` 仅在快捷项通过校验并被接受后触发。移动端滚轮/时钟展示不提供日历月份导航。字段通过 `date-picker-props` 配置这些选项，转发上述三个事件。
 
 ## 阅读方向
 
@@ -461,7 +580,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-范围面板默认显示“此刻”。点击后只更新当前端的草稿，点击确定后提交。
+范围面板默认显示“此刻”。点击后将当前值写入草稿。在双日历模式下，若两端均可编辑且顺序颠倒，按 `exchange-time` 规则重排，点击确定后提交。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；extra 是附加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -584,11 +703,6 @@ import { Date as DateField, DatePicker, type DateProps, type DatePickerProps,
 | `--c-date-picker-today-dot-size` | `var(--c-spacing-2)` | `height`, `width` |
 | `--c-date-picker-transition-duration-1` | `var(--c-transition-duration-1)` | `transition` |
 | `--c-date-picker-transition-timing-function-linear` | `var(--c-transition-timing-function-linear)` | `transition` |
-| `--c-date-picker-view-tab-pane-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-date-picker-view-tab-pane-text-color-active` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-view-tab-pane-text-color-inactive` | `var(--c-color-text-4)` | `color` |
-| `--c-date-picker-view-tab-pane-text-icon-spacing` | `var(--c-spacing-4)` | `margin-inline-start` |
-| `--c-date-picker-view-tabs-height` | `50px` | `height`, `line-height` |
 | `--c-date-picker-week-list-item-color` | `var(--c-color-text-3)` | `color` |
 | `--c-date-picker-week-list-item-height` | `var(--c-size-8)` | `height`, `line-height` |
 | `--c-date-picker-week-popover-width` | `calc(var(--c-date-picker-panel-week-width) + 2px)` | `flex`, `width` |

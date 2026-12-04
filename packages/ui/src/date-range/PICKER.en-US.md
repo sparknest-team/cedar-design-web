@@ -7,7 +7,15 @@ permalink: /en/components/date-range-picker/
 
 Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
 
-## Range grouping
+## Basic examples
+
+### Basic usage
+
+Preview configuration: `:default-value="['2019-08-01', '2020-06-01']"`.
+
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### Range grouping
 
 With `endpoint`, one calendar edits the active endpoint. With `part`, two calendars let you select the start and end in sequence. With time enabled, the endpoint calendar offers half-hour shortcuts on the right. Use the clock below for precise time selection. The default is `part`. Only `endpoint` shows the start/end switcher.
 
@@ -20,14 +28,6 @@ Use `endpoint` when the dates are far apart or you often change one end. For exa
 The endpoint layout shows one year and the part layout shows two. Use `endpoint` to edit one endpoint or `part` to select the start and end quarters across either year. The arrows move one year at a time.
 
 <demo src="./__demos__/picker/quarter-range.en-US.vue"></demo>
-
-## Basic examples
-
-### Basic usage
-
-Preview configuration: `:default-value="['2019-08-01', '2020-06-01']"`.
-
-<demo src="./__demos__/picker/basic.vue"></demo>
 
 ## Date views and presentation
 

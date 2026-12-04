@@ -1,6 +1,7 @@
 <template>
   <div :class="prefixCls" @keydown="onColumnsKeydown">
     <TimeColumn
+      :overlay-scrollbar="overlayScrollbar"
       v-if="columns.includes('H') || columns.includes('h')"
       :value="selectedHour"
       :list="hours"
@@ -14,6 +15,7 @@
       "
     />
     <TimeColumn
+      :overlay-scrollbar="overlayScrollbar"
       v-if="columns.includes('m')"
       :value="selectedMinute"
       :list="minutes"
@@ -27,6 +29,7 @@
       "
     />
     <TimeColumn
+      :overlay-scrollbar="overlayScrollbar"
       v-if="columns.includes('s')"
       :value="selectedSecond"
       :list="seconds"
@@ -40,6 +43,7 @@
       "
     />
     <TimeColumn
+      :overlay-scrollbar="overlayScrollbar"
       v-if="computedUse12Hours"
       :value="selectedAmpm"
       :list="ampmList"
@@ -95,6 +99,7 @@ export default defineComponent({
     Button,
   },
   props: {
+    overlayScrollbar: Boolean,
     min: String,
     max: String,
     value: {

@@ -25,7 +25,7 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
         >依次选起止</c-button
       >
     </div>
-    <label><input v-model="withTime" type="checkbox" /> 包含时间</label>
+    <c-checkbox v-model="withTime">包含时间</c-checkbox>
     <c-date-range-picker v-if="withTime" v-model="datesWithTime" :range-grouping="grouping" show-time />
     <c-date-range-picker v-else v-model="dates" :range-grouping="grouping" />
   </div>

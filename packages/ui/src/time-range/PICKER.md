@@ -10,17 +10,17 @@ permalink: /components/time-range-picker/
 
 表单字段请使用 [`TimeRange`](/components/time-range/)。单时间面板请使用 [`TimePicker`](/components/time-picker/)。
 
-## 范围分组
-
-`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
-
-<demo src="./__demos__/picker/range-grouping.vue"></demo>
-
 ## 基础示例
 
 ### 基本用法
 
 <demo src="./__demos__/picker/basic.vue"></demo>
+
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
 
 ## 格式与展示
 

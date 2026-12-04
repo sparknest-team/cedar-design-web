@@ -1,50 +1,26 @@
 <template>
   <div :class="`${prefixCls}-range`">
-    <div v-if="rangeGrouping === 'endpoint'" class="c-range-grouping-summary">
-      <Button
-        v-for="index in [0, 1]"
-        :key="index"
-        variant="text"
-        :aria-pressed="localDisplayIndex === index"
-        @click="setDisplayIndex(index)"
-      >
-        {{ index === 0 ? t('datePicker.startTime') : t('datePicker.endTime') }}
-        <strong>{{ value?.[index]?.format(format) }}</strong>
-      </Button>
-    </div>
-    <div :class="`${prefixCls}-range-wrapper`">
-      <template v-for="(index, i) in rangeGrouping === 'endpoint' ? [localDisplayIndex] : panelIndexes" :key="index">
-        <div v-if="i > 0" :class="`${prefixCls}-range-separator`">
-          {{ t('datePicker.rangeSeparator') }}
-        </div>
-        <div
-          :class="[
-            `${prefixCls}-range-panel`,
-            {
-              [`${prefixCls}-range-panel-active`]: localDisplayIndex === index,
-            },
-          ]"
-          @focusin="setDisplayIndex(index)"
-          @click="setDisplayIndex(index)"
-        >
-          <div :class="`${prefixCls}-range-panel-title`">
-            <span>{{ index === 0 ? t('datePicker.startTime') : t('datePicker.endTime') }}</span>
-            <span v-if="index === 1 && showNextDayLabel" :class="`${prefixCls}-range-next-day`">
-              {{ t('datePicker.nextDay') }}
-            </span>
-          </div>
-          <div :class="`${prefixCls}-range-panel-body`">
-            <Panel
-              v-bind="panelBind"
-              :value="value?.[index]"
-              hide-footer
-              is-range
-              @select="(selected) => onSelect(index, selected)"
-            />
-          </div>
-        </div>
+    <RangeEndpointSwitch
+      v-if="rangeGrouping === 'endpoint'"
+      :active-index="localDisplayIndex"
+      :disabled="[disabled, disabled]"
+      @activate="setDisplayIndex"
+    >
+      <template #label="{ index }">{{ t(index === 0 ? 'datePicker.startTime' : 'datePicker.endTime') }}</template>
+      <template #value="{ index }">
+        {{ value?.[index]?.format(clockFormat) || '—' }}
+        <span v-if="index === 1 && showNextDayLabel">{{ t('datePicker.nextDay') }}</span>
       </template>
-    </div>
+    </RangeEndpointSwitch>
+    <RangeTimeColumns
+      :active-index="localDisplayIndex"
+      :range-grouping="rangeGrouping"
+      :value="value"
+      :show-next-day="showNextDayLabel"
+      :panel-options="panelOptions"
+      @activate="setDisplayIndex"
+      @select="onSelect"
+    />
     <div v-if="$slots['extra-footer']" :class="`${prefixCls}-footer-extra-wrapper`">
       <slot name="extra-footer" />
     </div>
@@ -61,21 +37,23 @@
 <script lang="ts">
 import { computed, defineComponent, PropType, ref, toRefs, watch } from 'vue'
 import type { Dayjs } from 'dayjs'
+import RangeEndpointSwitch from '../../_components/picker-field/RangeEndpointSwitch.vue'
 import { createNamespace, getPrefixCls } from '../../_utils/global-config'
 import { isUndefined } from '../../_utils/is'
 import Button from '../../button/base'
 import { useI18n } from '../../locale'
-import Panel from './Panel.vue'
+import { resolveTimeFormat } from '../time-format'
+import RangeTimeColumns from './RangeTimeColumns.vue'
 import type { RangePanelProps } from './types'
 import { isTimeRangeNextDay, isValidRangeValue } from './utils'
 
 const { name } = createNamespace('time-picker-range-panel')
-const panelIndexes = [0, 1]
 
 export default defineComponent({
   name,
   components: {
-    Panel,
+    RangeEndpointSwitch,
+    RangeTimeColumns,
     Button,
   },
   inheritAttrs: false,
@@ -118,6 +96,7 @@ export default defineComponent({
     hideDisabledOptions: {
       type: Boolean,
     },
+    disabled: Boolean,
     showNextDay: {
       type: Boolean,
     },
@@ -145,6 +124,7 @@ export default defineComponent({
 
     const panelBind = computed(() => ({
       ...attrs,
+      disabled: props.disabled,
       visible: props.visible,
       format: props.format,
       use12Hours: props.use12Hours,
@@ -182,11 +162,11 @@ export default defineComponent({
     return {
       t,
       prefixCls,
-      panelIndexes,
+      clockFormat: computed(() => resolveTimeFormat(props).format),
       localDisplayIndex,
       confirmBtnDisabled,
       showNextDayLabel,
-      panelBind,
+      panelOptions: () => panelBind.value,
       hideFooter,
       setDisplayIndex,
       onSelect,

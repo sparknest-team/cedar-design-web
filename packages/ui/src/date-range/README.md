@@ -8,7 +8,7 @@ permalink: /components/date-range/
 
 表单日期范围字段（带触发器）。内部使用 `DateRangePicker`。
 
-纯面板请使用 [`DateRangePicker`](/components/date-range-picker/)（默认无触发器）。
+纯面板请使用 [`DateRangePicker`](#daterangepicker)（默认无触发器）。
 
 `DateRange` 直接接收面板属性；单值 `Date` 字段通过 `date-picker-props` 配置面板。
 
@@ -16,13 +16,11 @@ permalink: /components/date-range/
 
 选中的范围包含开始和结束两个值。使用格式字符串时，每个值是字符串；`value-format="Date"` 时是日期对象；`value-format="timestamp"` 时是数字时间戳。清空时返回配置的空值。
 
-## 范围分组
+## 基础示例
 
-`endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
+### 基本用法
 
-起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
-
-<demo src="./__demos__/range-grouping.vue"></demo>
+<demo src="./__demos__/basic.vue"></demo>
 
 ### 季度范围
 
@@ -30,11 +28,13 @@ permalink: /components/date-range/
 
 <demo src="./__demos__/quarter-range.vue"></demo>
 
-## 基础示例
+### 范围分组
 
-### 基本用法
+`endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
 
-<demo src="./__demos__/basic.vue"></demo>
+起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
+
+<demo src="./__demos__/range-grouping.vue"></demo>
 
 ## 外观与日期展示
 
@@ -248,12 +248,6 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
-### 字段与面板边界
-
-字段保留输入和浮层状态；嵌套面板参数只接受展示选项，不能覆盖顶层模型、格式或校验规则。
-
-<demo src="./__demos__/entry-boundary.vue"></demo>
-
 ### 日期值格式
 
 年/月/日模型格式为 `YYYY` / `YYYY-MM` / `YYYY-MM-DD`，日期时间默认含秒；`format="YYYY-MM-DD HH:mm"` 与 `value-format="YYYY-MM-DD HH:mm"` 使用分钟字符串。`format` 控制显示，`value-format` 控制模型和事件，支持自定义格式、`Date` 与 `timestamp`。Cedar 提供周/季度面板；Maple 提供移动端滚轮和时钟展示。
@@ -261,6 +255,30 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 起止输入使用同一字段焦点：Tab 在两端间切换时保留草稿，不触发 blur 校验或提交；Enter 或离开整个字段才提交，Escape 丢弃草稿。点击结束输入会让范围面板从结束端开始选择。
 
 字段使用 PickerField → FieldDecorator；面板只负责选择，不注入表单。有效文本在回车或失焦时提交，Escape 或外部关闭丢弃未确认草稿，清除立即提交空值。四类字段的统一示例见 [Date](/components/date/#统一字段与提交)。
+
+### 字段与嵌入式面板
+
+<!-- demo-config-notes:start -->
+
+#### 本组配置对照
+
+| 配置                | 作用                            | 相关示例         |
+| ------------------- | ------------------------------- | ---------------- |
+| `day-start-of-week` | 每周第一天（仅日历），整数 0～6 | 字段与嵌入式面板 |
+| `disable-confirm`   | 选择后立即提交                  | 字段与嵌入式面板 |
+| `disabled-date`     | 禁用日期                        | 字段与嵌入式面板 |
+
+<!-- demo-config-notes:end -->
+
+字段管理输入与浮层，纯面板直接嵌入页面。日历周起点统一为 day-start-of-week（数字 0～6，0 为周日），动态修改立即生效。
+
+本例通过 `actions` 插槽调用 `confirm`，并把 `disabled` 绑定到提交按钮。选择草稿不更新“已提交”，确认后才写回；动态收紧边界不会清除已有模型，但不合法草稿不能提交。双日历两侧的月份可能不同，请依据各自标题选择日期。仅占位而无导航回调的箭头禁用，并退出 Tab 顺序及无障碍树。
+
+<demo src="./__demos__/entry-boundary.vue"></demo>
+
+“禁用20日结束”动态改变 `disabled-date` 回调：先选10~20草稿，再启用禁用，提交不可用且已提交值不变；解除禁用只恢复确认资格，不自动提交。禁用只作用于结束端，不应误禁起点20日。
+
+The “disable day 20 as the end” switch changes `disabled-date` dynamically. A pending 10–20 range cannot commit while blocked; the committed model stays unchanged. Unblocking only restores confirmation eligibility, without committing. Day 20 remains valid as the start.
 
 ### 透传配置边界与优先级
 
@@ -283,6 +301,94 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 ### 共享字段加载
 
 `loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
+
+## DateRangePicker
+
+### 基础示例
+
+#### 基本用法
+
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### 范围分组
+
+`endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。
+
+起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
+
+#### 季度范围
+
+`endpoint` 显示一个年份，`part` 并排显示两个年份。设置 `range-grouping="part"` 可跨年依次选起止季度。设置 `range-grouping="endpoint"` 可只改选中的一端。
+
+<demo src="./__demos__/picker/quarter-range.vue"></demo>
+
+### 日期视图与展示
+
+#### 选择类型
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置              | 作用           | 相关示例                 |
+| ----------------- | -------------- | ------------------------ |
+| `type`            | 面板类型       | 选择类型、窄屏与组合面板 |
+| `disable-confirm` | 选择后立即提交 | 窄屏与组合面板           |
+| `show-time`       | 选择时间       | 窄屏与组合面板           |
+
+<!-- demo-config-notes:end -->
+
+通过 `type` 切换日 / 周 / 月 / 年 / 季度范围。
+
+<demo src="./__demos__/picker/mode.vue"></demo>
+
+#### 窄屏与组合面板
+
+独立面板随容器宽度收缩；范围日历在空间不足时上下排列。可切换快捷项位置，检查时间、导航与确认操作。
+
+<demo src="../date/picker/__demos__/responsive-panels.vue"></demo>
+
+### 时间与选择规则
+
+#### 禁用部分日期
+
+<!-- demo-config-notes:start -->
+
+##### 本组配置对照
+
+| 配置              | 作用                       | 相关示例     |
+| ----------------- | -------------------------- | ------------ |
+| `disabled-date`   | 禁用日期                   | 禁用部分日期 |
+| `show-time`       | 选择时间                   | 带时间       |
+| `default-value`   | 非受控初始值，仅初始化读取 | 带时间       |
+| `disable-confirm` | 选择后立即提交             | 端点锁定     |
+| `disabled`        | 禁用                       | 端点锁定     |
+
+<!-- demo-config-notes:end -->
+
+<demo src="./__demos__/picker/disabled-parts.vue"></demo>
+
+#### 带时间
+
+<demo src="./__demos__/picker/show-time.vue"></demo>
+
+#### 端点锁定
+
+双锁不拦截父级主动更新模型，但日期与确认保持禁用；外部更新后解锁起点，只恢复起点编辑，不自动提交。此时选择16并确认保留新终点22，不恢复旧终点15。
+
+点击“外部改为18~~22”直接更新父模型：未确认的旧草稿随之同步，锁定端以新模型为基准；外部更新不增加选择或确认次数。之后选择24并确认，只提交18~~24，不恢复旧起点。
+
+先编辑草稿再锁定该端，不代表授权草稿覆盖已提交端点：只要锁定端草稿与模型不同，确认保持不可用。解除锁定保留草稿并恢复确认，但本身不提交，仍需显式确认。
+
+逆序候选如果会交换锁定端，必须在写入内部日历草稿前拒绝；已提交范围与当前展示草稿均不改变，之后的合法选择仍可确认。范围排序不能静默移动锁定端。
+
+本例显式设置 disable-confirm=false。仅一端锁定时，单次日期选择只编辑未锁端，不重新开始两次点击选范围；双锁时日期候选同步禁用语义，确认不可用。解除锁定恢复编辑，本身不提交。
+
+`disabled=[起点锁定, 终点锁定]` 保留已提交端点，只修改另一端的草稿；确认后才回写模型。切换锁定本身不提交；两端都锁定时不能选择。此处是独立面板，不提供弹层取消链。
+
+<demo src="./__demos__/picker/endpoint-lock.vue"></demo>
 
 ## 阅读方向
 
@@ -486,7 +592,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-范围面板默认显示“此刻”。点击后只更新当前端的草稿，点击确定后提交。
+范围面板默认显示“此刻”。点击后将当前值写入草稿。在双日历模式下，若两端均可编辑且顺序颠倒，按 `exchange-time` 规则重排，点击确定后提交。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；extra 是附加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 

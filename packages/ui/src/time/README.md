@@ -20,10 +20,6 @@ permalink: /components/time/
 
 <demo src="./__demos__/basic.vue"></demo>
 
-### 基础面板
-
-<demo src="./picker/__demos__/basic.vue"></demo>
-
 ## 外观与展示
 
 ### 尺寸
@@ -111,37 +107,17 @@ With 12-hour display and a 5-hour step, hours remain anchored to midnight: 0/5/1
 
 <demo src="./__demos__/step.vue"></demo>
 
+### 跳过确认
+
+<demo src="./__demos__/no-confirm.vue"></demo>
+
 ### 时间上下限
-
-单值边界示例收紧下限至10:30:40后，字段仍反显已提交的10:30:38，纯面板不能确认。跨到31分钟后显式选择02秒，确认才将字段/模型更新为包含上界10:31:02；字段弹层改秒为00后Escape取消仍保持02。列表保留旧秒草稿时须自行选合法秒，不会把动态规则变化当作自动提交。
-
-In the single-value bounds Demo, tightening the minimum retains committed 10:30:38 and prevents invalid confirmation. Explicitly selecting 10:31:02 and confirming commits the inclusive maximum. Editing the field popup draft to second 00 and canceling preserves second 02. Rule changes alone do not submit a new value.
 
 `min` / `max` 的类型为 `string`，默认不限制；格式固定为 24 小时制 `HH:mm` 或 `HH:mm:ss`，不受 `format` 或 `use12Hours` 影响，包含端点。`HH:mm` 的秒视为 00。范围的两个端点分别校验；`showNextDay` 不把边界变成跨午夜区间。`min > max` 时没有可提交时间。无法解析的边界按未设置处理。
 
 动态修改边界不会改写外部模型。提交须同时满足边界、步长和禁用回调；不显示秒时按秒为 00 校验。列表粗粒度列在整个小时/分钟都越界时禁用，最终确认仍校验完整时间。隐藏禁用项使用 `hide-disabled-options`。
 
 <demo src="./__demos__/bounds.vue"></demo>
-
-### 跳过确认
-
-<demo src="./__demos__/no-confirm.vue"></demo>
-
-## 独立时间面板
-
-### 禁用部分时间选项
-
-禁用小时回调始终使用 0–23，十二小时显示也不改变回调参数。
-
-<demo src="./picker/__demos__/disabled-parts.vue"></demo>
-
-### 面板确认与隐藏选项
-
-选择先修改草稿，确认才提交。开启 `disable-confirm` 后有效选择立即提交，开启 `hide-disabled-options` 隐藏禁用选项；修改规则不会提交已有草稿。
-
-<demo src="./picker/__demos__/panel-behavior.vue"></demo>
-
-面板属性在下方 **TimePicker Props** 单独列出；完整事件与插槽见 [TimePicker 独立面板参考](/components/time-picker/#timepicker-events)。
 
 ## 输入与状态控制
 
@@ -216,6 +192,73 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 ### 共享字段加载
 
 `loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
+
+## TimePicker
+
+### 基础示例
+
+#### 基本用法
+
+默认只渲染面板。
+
+<demo src="./picker/__demos__/basic.vue"></demo>
+
+### 格式与展示
+
+#### 定制格式
+
+<!-- demo-config-notes:start -->
+##### 本组配置对照
+
+| 配置 | 作用 | 相关示例 |
+| --- | --- | --- |
+| `format` | 展示格式 | 定制格式、十二小时制 |
+| `use12-hours` | 12 小时制 | 十二小时制 |
+<!-- demo-config-notes:end -->
+
+<demo src="./picker/__demos__/format.vue"></demo>
+
+#### 十二小时制
+
+<demo src="./picker/__demos__/use12Hours.vue"></demo>
+
+### 选择规则与交互
+
+#### 禁用部分时间选项
+
+<!-- demo-config-notes:start -->
+##### 本组配置对照
+
+| 配置 | 作用 | 相关示例 |
+| --- | --- | --- |
+| `format` | 展示格式 | 禁用部分时间选项、时间上下限、纯面板确认与禁用选项 |
+| `disable-confirm` | 跳过确认 | 跳过确认、纯面板确认与禁用选项 |
+| `use12-hours` | 12 小时制 | 禁用部分时间选项 |
+| `step` | 时分秒步长 | 定制步长 |
+| `hide-disabled-options` | 隐藏禁用时间选项 | 纯面板确认与禁用选项 |
+<!-- demo-config-notes:end -->
+
+禁用回调中的小时始终为 0–23，与面板是否使用十二小时制无关：午夜为 0，中午为 12，下午 1 点为 13。切换 AM/PM 后会重新计算禁用选项。
+
+<demo src="./picker/__demos__/disabled-parts.vue"></demo>
+
+#### 定制步长
+
+<demo src="./picker/__demos__/step.vue"></demo>
+
+#### 跳过确认
+
+<demo src="./picker/__demos__/no-confirm.vue"></demo>
+
+#### 纯面板确认与禁用选项
+
+纯面板默认确认后提交：选择时仅发 select，确认后才更新模型并发 change；disable-confirm 开启后有效选择立即提交。hide-disabled-options 默认 false，开启后隐藏禁用项；时钟保留原刻度角度。字段和日期组件内部显式跳过子面板确认，由外层负责提交。外部模型替换会重置草稿，不主动派发事件。
+
+在未确认的草稿中启用只读、隐藏禁用小时或切换立即提交，不会提交旧草稿；解除只读也不提交，下一次有效选择才提交。切换移动端滚轮或时钟展示会保留草稿，不改变父级模型。
+
+<demo src="./picker/__demos__/panel-behavior.vue"></demo>
+
+独立面板直接管理自己的草稿与提交状态。外部替换模型会重置草稿，不触发选择或变更事件；只读、禁用均阻止选择和确认。Cedar 使用列表，Maple 使用滚轮或时钟，展示层不另建一份草稿。
 
 ## 阅读方向
 
