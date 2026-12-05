@@ -77,8 +77,10 @@
           <c-button
             :disabled="saving"
             @click="
-              cellOpen = false
-              open = true
+              () => {
+                cellOpen = false
+                open = true
+              }
             "
             >Advanced edit</c-button
           >

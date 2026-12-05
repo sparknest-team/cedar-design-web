@@ -41,16 +41,20 @@ const projectLabel = computed(() => projects.find((item) => item.key === project
             <c-space>
               <c-button
                 @click="
-                  appliedKeyword = keyword.trim()
-                  close()
+                  () => {
+                    appliedKeyword = keyword.trim()
+                    close()
+                  }
                 "
-                >Application</c-button
+                >Apply</c-button
               >
               <c-button
                 @click="
-                  keyword = ''
-                  appliedKeyword = ''
-                  close()
+                  () => {
+                    keyword = ''
+                    appliedKeyword = ''
+                    close()
+                  }
                 "
                 >Reset</c-button
               >

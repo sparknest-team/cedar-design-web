@@ -114,8 +114,10 @@
                     :draggable="!disabled"
                     @dragstart="beginPending(node.taskId, startDrag, $event)"
                     @dragend="
-                      cancelDrag()
-                      endDrag()
+                      () => {
+                        cancelDrag()
+                        endDrag()
+                      }
                     "
                   >
                     <strong>{{ task(node.taskId)?.title }}</strong>

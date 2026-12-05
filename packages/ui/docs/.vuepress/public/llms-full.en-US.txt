@@ -32366,18 +32366,18 @@ const projectLabel = computed(() => projects.find((item) => item.key === project
             <c-input v-model="keyword" placeholder="Enter task keyword" aria-label="Task keyword" />
             <c-space>
               <c-button
-                @click="
-                  appliedKeyword = keyword.trim()
+                @click="() => {
+appliedKeyword = keyword.trim()
                   close()
-                "
-                >Application</c-button
+                  }"
+                >Apply</c-button
               >
               <c-button
-                @click="
-                  keyword = ''
+                @click="() => {
+keyword = ''
                   appliedKeyword = ''
                   close()
-                "
+                  }"
                 >Reset</c-button
               >
               <c-button @click="close()">Close</c-button>
@@ -40667,10 +40667,10 @@ Example source: src/scheduler/__demos__/event-dialog.en-US.vue
         <c-space>
           <c-button
             :disabled="saving"
-            @click="
-              cellOpen = false
+            @click="() => {
+cellOpen = false
               open = true
-            "
+              }"
             >Advanced edit</c-button
           >
           <c-button :disabled="saving" @click="cellOpen = false">Cancel creation</c-button>
@@ -41131,10 +41131,10 @@ Example source: src/scheduler/__demos__/event-popover.en-US.vue
         <c-space>
           <c-button
             :disabled="saving"
-            @click="
-              cellOpen = false
+            @click="() => {
+cellOpen = false
               open = true
-            "
+              }"
             >Advanced edit</c-button
           >
           <c-button :disabled="saving" @click="cellOpen = false">Cancel creation</c-button>
@@ -43649,10 +43649,10 @@ Example source: src/scheduler/__demos__/task-calendar-workbench.en-US.vue
                     :class="deadlineClass(task(node.taskId))"
                     :draggable="!disabled"
                     @dragstart="beginPending(node.taskId, startDrag, $event)"
-                    @dragend="
-                      cancelDrag()
+                    @dragend="() => {
+cancelDrag()
                       endDrag()
-                    "
+                      }"
                   >
                     <strong>{{ task(node.taskId)?.title }}</strong>
                     <span>{{ resource(task(node.taskId)?.deviceId)?.label }}</span>
@@ -55129,8 +55129,8 @@ Example source: src/table-column-manager/__demos__/with-table-header-menu.en-US.
   <c-space direction="column" size="md">
     <c-alert type="info" :show-icon="false">
       Priority stays pinned to the left and Status to the right. Name and Updated at can grow from their minimum widths.
-      Turn on fit to distribute extra space among flexible columns. The 28px action column keeps its width.
-      In auto layout the browser sizes columns to their content. Switch to fixed layout to drag the resize handles.
+      Turn on fit to distribute extra space among flexible columns. The 28px action column keeps its width. In auto
+      layout the browser sizes columns to their content. Switch to fixed layout to drag the resize handles.
     </c-alert>
 
     <c-space wrap size="16px" align="center">
