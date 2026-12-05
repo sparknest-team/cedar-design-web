@@ -8,4 +8,4 @@ lang: en-US
 
 Use component manuals for APIs and minimal examples, scenarios for complete implementations, and the LLM index for AI-readable references. Verify results against your installed version and runtime behavior.
 
-[LLM documentation](/en/guide/llms/) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](/en/guide/llms/) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)

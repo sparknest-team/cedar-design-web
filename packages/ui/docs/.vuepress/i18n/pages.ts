@@ -11,6 +11,9 @@ export function localizedPages(): Plugin {
     const path = `/en${page.path}`
     let content = await readFile(page.filePath!, 'utf8')
     content = content.replace(/^---[\s\S]*?---\s*/, '')
+    const routes = new Set(app.pages.map(candidate => candidate.path))
+    content = content.replace(/(\]\()((?:\/[\w.-]+)+\/?)(?=[#?)])/g, (link, start, target) =>
+      !target.startsWith('/en/') && routes.has(target) ? start + '/en' + target : link)
     content = content.replace(/^## (.+)$/gm, (heading, title) => title === '案例' ? '## Examples' : labels.has(title) ? `## ${labels.get(title)}` : heading)
       .replace('两端使用同一份实现和示例，组件前缀、主题基础变量与注册入口各自保留。', 'Both libraries share implementation and examples, with separate prefixes, theme tokens and registration.')
     content = `> Some documentation on this page is available in Chinese only. Component built-in messages follow English; untranslated example text remains in its original language.\n\n${content}`

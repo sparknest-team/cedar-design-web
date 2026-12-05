@@ -529,6 +529,8 @@ import {
 
 ## CSS Variables
 
+For shared calendar styles, see [Date CSS variables](/en/components/date/#css-variables).
+
 <!-- component-css-variables:start -->
 
 This component declares no independent public CSS variables. Use the configuration and layout APIs documented on this page. The appearance of composed controls follows the public variables of `date`; a shared variable can affect other controls in the same DOM subtree.
