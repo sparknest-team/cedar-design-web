@@ -5,7 +5,7 @@ permalink: /en/components/menu/
 
 # Menu
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Offer contextual commands from a trigger or context menu.
 
 ## Basic examples
 
@@ -13,7 +13,9 @@ Start with the basic example, then compare related settings before moving to con
 
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/basic.vue"></demo>
+`size` controls option line height and font `size`; `md` uses the default theme. `elevation=true` uses the default menu shadow, `false` removes it, and a number selects the corresponding global elevation level.
+
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Appearance and states
 
@@ -21,25 +23,15 @@ Start with the basic example, then compare related settings before moving to con
 
 - `disabled`: Prevents user interaction.
 
-<demo src="./__demos__/disabled.vue"></demo>
+<demo src="./__demos__/disabled.en-US.vue"></demo>
 
 ## Options and hierarchy
 
 ### Groups, submenus and option content
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                    | Related examples                                      |
-| ----------------- | ------------------------------------------ | ----------------------------------------------------- |
-| `options`         | Command tree                               | Groups, submenus and option content, Active Rendering |
-| `hide-on-select`  | Close the popup after activating a command | Active Rendering                                      |
-| `submenu-trigger` | How every submenu level expands            | Active Rendering                                      |
-
-<!-- demo-config-notes:end -->
-
 Compare flat groups, nested menus and option content. Expand or select options to inspect their hierarchy.
+
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Submenus expand in reading order; enter/return horizontal keys follow the current direction, while Up/Down and boundary navigation preserve order and skip disabled options. Menus mounted externally inherit the source direction. Direction changes do not change selection.
 
 <demo src="./__demos__/structure-comparison.en-US.vue"></demo>
 
@@ -47,7 +39,7 @@ Compare flat groups, nested menus and option content. Expand or select options t
 
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/active-rendering.vue"></demo>
+<demo src="./__demos__/active-rendering.en-US.vue"></demo>
 
 ### Option values
 
@@ -57,30 +49,15 @@ Give each command a stable, unique `value` when adding, removing or reordering o
 
 ### Context Menu
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                                                                                                                                                                                               | Related examples          |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `trigger`         | Root menu trigger                                                                                                                                                                                                     | Context Menu, Trigger     |
-| `options`         | Command tree                                                                                                                                                                                                          | Context Menu, Positioning |
-| `align-point`     | Align to the pointer position at activation; stays in place until the next context menu activation                                                                                                                    | Context Menu              |
-| `placement`       | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement                 |
-| `strategy`        | Positioning strategy inherited by every submenu                                                                                                                                                                       | Positioning               |
-| `submenu-trigger` | How every submenu level expands                                                                                                                                                                                       | Positioning               |
-
-<!-- demo-config-notes:end -->
-
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/context-menu.vue"></demo>
+<demo src="./__demos__/context-menu.en-US.vue"></demo>
 
 ### Trigger
 
 Preview configuration: `trigger="click"`, `label="Option 1"`, `label="Option 2"`, `trigger="hover"`.
 
-<demo src="./__demos__/trigger.vue"></demo>
+<demo src="./__demos__/trigger.en-US.vue"></demo>
 
 ### Placement
 
@@ -94,13 +71,13 @@ Use `placement` to choose the preferred popup position relative to the trigger. 
 
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/positioning.vue"></demo>
+<demo src="./__demos__/positioning.en-US.vue"></demo>
 
 ### Popup Height
 
 Preview configuration: `:popup-max-height="120"`, `:label="item"`, `:popup-max-height="false"`.
 
-<demo src="./__demos__/popup-height.vue"></demo>
+<demo src="./__demos__/popup-height.en-US.vue"></demo>
 
 ### Switching triggers
 
@@ -112,25 +89,17 @@ Clicking another hover-open sibling trigger closes the previous menu. Clicking i
 
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/selection.vue"></demo>
+<demo src="./__demos__/selection.en-US.vue"></demo>
 
 ### Controlled
 
 Preview configuration: `v-model:open="open"`, `label="Option 1"`, `label="Option 2"`.
 
-<demo src="./__demos__/controlled.vue"></demo>
+<demo src="./__demos__/controlled.en-US.vue"></demo>
 
 ### Footer
 
-<demo src="./__demos__/footer.vue"></demo>
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Submenus expand in reading order; enter/return horizontal keys follow the current direction, while Up/Down and boundary navigation preserve order and skip disabled options. Menus mounted externally inherit the source direction. Direction changes do not change selection.
-
-## Size and elevation
-
-`size` controls option line height and font `size`; `md` uses the default theme. `elevation=true` uses the default menu shadow, `false` removes it, and a number selects the corresponding global elevation level.
+<demo src="./__demos__/footer.en-US.vue"></demo>
 
 ## Keyboard interaction
 
@@ -138,11 +107,9 @@ Enter, Space or an arrow key opens the menu from its trigger. Up/Down and Home/E
 
 ## API
 
-### Value and default value
+### Menu Props
 
 Use ordinary `v-model`. `modelValue` is the selected option value; `defaultValue` initializes uncontrolled state once, and later changes do not reset it. Explicit binding takes precedence. Initialization emits no `update:modelValue`.
-
-### Menu Props
 
 | Parameter                 | Description                                                                                                                                                                                                           | Type                                                                                                                                                                                    |   Default    |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------: |
@@ -174,23 +141,6 @@ Use ordinary `v-model`. `modelValue` is the selected option value; `defaultValue
 | cover                     | Whether the popup covers its trigger                                                                                                                                                                                  | `boolean`                                                                                                                                                                               |   `false`    |
 | elevation                 | Default shadow, no shadow, or a specific elevation level                                                                                                                                                              | `boolean / number`                                                                                                                                                                      |    `true`    |
 
-### `MenuOptionData`
-
-| Field    | Description                                                    | Type                                    |
-| -------- | -------------------------------------------------------------- | --------------------------------------- |
-| type     | Plain command, group or divider                                | `'item' \| 'group' \| 'divider'`        |
-| label    | Main content                                                   | `VNodeChild \| (context) => VNodeChild` |
-| icon     | Leading icon                                                   | `VNodeChild \| (context) => VNodeChild` |
-| extra    | Trailing content such as a shortcut                            | `VNodeChild \| (context) => VNodeChild` |
-| value    | Value passed to events on activation                           | `any`                                   |
-| children | Child commands; a plain option with children becomes a submenu | `MenuOptionData[]`                      |
-| disabled | Disable this item and its descendants                          | `boolean`                               |
-| show     | Whether to render                                              | `boolean`                               |
-| ripple   | Ripple configuration (Cedar does not render ripples)           | `boolean`                               |
-| props    | HTML attributes forwarded to the row element                   | `HTMLAttributes`                        |
-
-The render context is `{ option, active, level }`. `type: 'group'` is visual only and does not add a level; `type: 'divider'` is neither focusable nor activatable.
-
 ### Menu Events
 
 | Event              | Description                        | Arguments              |
@@ -216,13 +166,67 @@ The render context is `{ option, active, level }`. `type: 'group'` is visual onl
 | option-icon  | Render every option's icon                                         | `{ option, active, level }` |
 | option-extra | Render every option's trailing content                             | `{ option, active, level }` |
 
-### `<MenuOption>`
+<span id="menuoption"></span>
 
-Use MenuOption for SplitButton actions or handwritten items in `content`. Configure `label`, `value`, `disabled`, `ripple` and `highlight`. Label renderers and the `default`, `icon` and `suffix` slots receive `{ option, active, level }`. Activating an item emits `click`. `highlight` changes appearance without selecting the value. Configure groups and submenus through `options`.
+### MenuOption Props
+
+Use MenuOption in the Menu `content` slot or in a SplitButton. Define groups and submenus with the Menu `options` prop.
+
+| Prop        | Description                                                         | Type              | Default |
+| ----------- | ------------------------------------------------------------------- | ----------------- | ------- |
+| `label`     | Item content. A render function receives { option, active, level }. | `MenuOptionLabel` | —       |
+| `value`     | Value submitted to the menu when the item is activated.             | `any`             | —       |
+| `disabled`  | Disable this item.                                                  | `boolean`         | false   |
+| `ripple`    | Show a ripple on activation.                                        | `boolean`         | true    |
+| `highlight` | Emphasize the item while preserving the selection.                  | `boolean`         | false   |
+
+### MenuOption Events
+
+| Event | Description                            | Parameter    |
+| ----- | -------------------------------------- | ------------ |
+| click | Fires when an enabled item is clicked. | `MouseEvent` |
+
+### MenuOption Slots
+
+| Slot    | Content          | Parameters                  |
+| ------- | ---------------- | --------------------------- |
+| default | Main content     | `{ option, active, level }` |
+| icon    | Leading icon     | `{ option, active, level }` |
+| suffix  | Trailing content | `{ option, active, level }` |
 
 ### Menu Methods
 
 Use `open()` to open the menu, `close()` to close it, `resize()` to update positioning, and `setReference(reference?)` to change the trigger element.
+
+## Types
+
+### MenuOptionData
+
+| Field    | Description                                                    | Type                                    |
+| -------- | -------------------------------------------------------------- | --------------------------------------- |
+| type     | Plain command, group or divider                                | `'item' \| 'group' \| 'divider'`        |
+| label    | Main content                                                   | `VNodeChild \| (context) => VNodeChild` |
+| icon     | Leading icon                                                   | `VNodeChild \| (context) => VNodeChild` |
+| extra    | Trailing content such as a shortcut                            | `VNodeChild \| (context) => VNodeChild` |
+| value    | Value passed to events on activation                           | `any`                                   |
+| children | Child commands; a plain option with children becomes a submenu | `MenuOptionData[]`                      |
+| disabled | Disable this item and its descendants                          | `boolean`                               |
+| show     | Whether to render                                              | `boolean`                               |
+| ripple   | Ripple configuration (Cedar does not render ripples)           | `boolean`                               |
+| props    | HTML attributes forwarded to the row element                   | `HTMLAttributes`                        |
+
+The render context is `{ option, active, level }`. `type: 'group'` is visual only and does not add a level; `type: 'divider'` is neither focusable nor activatable.
+
+```ts
+import {
+  Menu,
+  MenuOption,
+  type MenuInstance,
+  type MenuOptionInstance,
+  type MenuOptionProps,
+  type MenuProps,
+} from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

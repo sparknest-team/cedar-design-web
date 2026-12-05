@@ -12,6 +12,8 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 
 ### 基础用法
 
+自定义弹层主题时，把变量设在弹层实际挂载的容器上。
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ## 交互与控制
@@ -20,15 +22,11 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 
 Popover 默认 `unmount-on-close="false"`，关闭后保留表单草稿。
 
-<demo src="./__demos__/interactive.vue"></demo>
-
-## 空内容
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容默认对齐阅读起点，弹层继承来源方向；逻辑 start/end 对齐随方向变化，显式 left/right 方位保持物理语义。
 
 开启 `hide-empty` 时，无标题且正文仅包含注释或空白文本则隐藏面板，不修改 open 状态；标题或正文出现后自动显示。组件节点视为有内容。
 
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容默认对齐阅读起点，弹层继承来源方向；逻辑 start/end 对齐随方向变化，显式 left/right 方位保持物理语义。
+<demo src="./__demos__/interactive.vue"></demo>
 
 ## API
 
@@ -47,23 +45,33 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | unmount-on-close | 关闭后卸载内容；默认保留交互草稿 | `boolean` | `false` |
 | close-on-click-reference | 再次点击触发元素时关闭 | `boolean` | `true` |
 
-事件为 `update:open`、`open-change`、`open`、`opened`、`close`、`closed`、`click-outside`。插槽为 `default`、`reference`、`title` 和 `content`。属性内容与插槽同时存在时插槽优先。
+插槽为 `default`、`reference`、`title` 和 `content`。属性内容与插槽同时存在时插槽优先。
 
 触发按钮位于容器内部或组件有多个根节点时，使用 `#reference="{ bindReference }"`，在唯一的原生触发元素上写 `v-bind="bindReference()"`。该元素有自己的描述 ID 时，用 `bindReference(attrs)` 传入原属性，服务端即可合并 ID。
 
 实际面板包含统一的 content/title/body 三层。触发元素通过 `aria-controls`、`aria-expanded` 与面板关联；外部 reference 和 SVG 同样支持。面板为普通 group，默认不声明 aria-haspopup；如果在触发元素上显式设置弹出类型，调用方需要确保与实际内容语义一致。
 
-## 使用说明
+### Popover Events
 
-无样式定位场景使用 Trigger。Popover 不提供 `defaultStyle`、`popoverClass` 或 `elevation`；通过 CSS 变量、`content-class` 或 `content-style` 定制外观。
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:open` | 请求同步打开状态，供 v-model:open 使用。 | `open: boolean` |
+| `open-change` | 请求展开或收起。 | `open: boolean` |
+| `open` | 开始进入。 | 无参数 |
+| `opened` | 进入动画结束。 | 无参数 |
+| `close` | 开始离开。 | 无参数 |
+| `closed` | 离开动画结束。 | 无参数 |
+| `click-outside` | 最上层浮层收到外部点击。 | `event: Event` |
 
-### 配置说明
+## Types
 
-以下为实际 :root 默认值。业务定制优先使用组件变量；内部定位变量不属于公开 API。
-
-使用 Teleport 时，变量需放在实际 popup 的作用域中（例如通过 `popup-style`）；触发按钮上的变量不会自动继承到浮层。
+```ts
+import { Popover, type PopoverProps, type PopoverInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
+
+无样式定位场景使用 Trigger。Popover 不提供 `defaultStyle`、`popoverClass` 或 `elevation`；通过 CSS 变量、`content-class` 或 `content-style` 定制外观。
 
 Maple 暗色保留圆角 2px，阴影保留平台差异。内容与箭头共用背景和边框变量。
 

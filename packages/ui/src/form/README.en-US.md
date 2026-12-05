@@ -27,8 +27,6 @@ In direct edit mode, for a visible label on a single field, match FormItem `for`
 
 A standalone Transfer or ColorPicker can use its FormItem label. When the client identifies multiple fields in that item, the label names the whole group. For mixed fields, place each in a separate FormItem, or give each control an explicit name and associate labels with the other fields separately.
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ### Switching no-style dynamically
 
 Fields can be edited and validated when `no-style` stays unchanged for the lifetime of a FormItem. Currently, changing it dynamically remounts descendant fields, which can lose focus, uncommitted internal drafts and validation state, and can change their reset baseline. To preserve these states, keep the property stable and adjust the layout outside the field; you can also commit or save drafts before switching.
@@ -105,21 +103,6 @@ import type { FormProps } from '@cedar-design/ui-vue'
 
 ### Disabled
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration      | Purpose                                                                       | Related examples                           |
-| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------ |
-| `layout`           | The layout of the form, including horizontal, vertical, and multi-column      | Layout, Decoration, Label width strategies |
-| `model`            | Form data object                                                              | Decoration, Label width strategies         |
-| `disabled`         | Whether to disable the form                                                   | Disabled                                   |
-| `label-align`      | Label alignment                                                               | Label width strategies                     |
-| `auto-label-width` | Automatically measure label widths; only effective with `layout="horizontal"` | Label width strategies                     |
-| `label-col-flex`   | Label-column flex; numbers are flex ratios, unit-bearing strings are widths   | Label width strategies                     |
-
-<!-- demo-config-notes:end -->
-
 - `disabled`: Whether to disable the form
 
 <demo src="./__demos__/disabled.vue"></demo>
@@ -137,13 +120,13 @@ Combine `layout`, `content-align` with `direct / click / dblclick` editing and t
 - `model`: Form data object
 - `layout`: The layout of the form, including horizontal, vertical, and multi-column
 
-<demo src="./__demos__/decoration.vue"></demo>
+<demo src="./__demos__/decoration.en-US.vue"></demo>
 
 ### Extra
 
 Preview configuration: `type="text"`, `placeholder="请输入"`.
 
-<demo src="./__demos__/extra.vue"></demo>
+<demo src="./__demos__/extra.en-US.vue"></demo>
 
 ### Partial form section
 
@@ -175,70 +158,59 @@ Enter values, then switch between measured labels, responsive columns and fixed 
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-components.vue"></demo>
+<demo src="./__demos__/field-components.en-US.vue"></demo>
 
 ### Field Choice
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-choice.vue"></demo>
+<demo src="./__demos__/field-choice.en-US.vue"></demo>
 
 ### Field Selection
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-selection.vue"></demo>
+<demo src="./__demos__/field-selection.en-US.vue"></demo>
 
 ### Field Tree
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-tree.vue"></demo>
+<demo src="./__demos__/field-tree.en-US.vue"></demo>
 
 ### Field Date
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-date.vue"></demo>
+<demo src="./__demos__/field-date.en-US.vue"></demo>
 
 ### Field Time
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-time.vue"></demo>
+<demo src="./__demos__/field-time.en-US.vue"></demo>
 
 ### Field Rating
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-rating.vue"></demo>
+<demo src="./__demos__/field-rating.en-US.vue"></demo>
 
 ### Field Upload
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-upload.vue"></demo>
+<demo src="./__demos__/field-upload.en-US.vue"></demo>
 
 ### Field Specialized
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-specialized.vue"></demo>
+<demo src="./__demos__/field-specialized.en-US.vue"></demo>
 
 ## Validation and submission
 
 ### Validate
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                  | Related examples                     |
-| ------------- | ------------------------------------------------------------------------ | ------------------------------------ |
-| `model`       | Form data object                                                         | Validate, Cross Field, Clear Trigger |
-| `layout`      | The layout of the form, including horizontal, vertical, and multi-column | Clear Trigger                        |
-
-<!-- demo-config-notes:end -->
 
 - `model`: Form data object
 
@@ -248,14 +220,14 @@ Enter values, then switch between measured labels, responsive columns and fixed 
 
 - `model`: Form data object
 
-<demo src="./__demos__/cross-field.vue"></demo>
+<demo src="./__demos__/cross-field.en-US.vue"></demo>
 
 ### Clear Trigger
 
 - `model`: Form data object
 - `layout`: The layout of the form, including horizontal, vertical, and multi-column
 
-<demo src="./__demos__/clear-trigger.vue"></demo>
+<demo src="./__demos__/clear-trigger.en-US.vue"></demo>
 
 ### Empty markers and required validation
 
@@ -273,29 +245,15 @@ Preview configuration: `placeholder="please enter your username..."`.
 
 ### State Lab
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                                                                                                            | Related examples                                         |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `layout`          | The layout of the form, including horizontal, vertical, and multi-column                                                           | State Lab, Presentation Status, Platform Presentation    |
-| `model`           | Form data object                                                                                                                   | Field Presentation, Platform Presentation, Scroll Assign |
-| `disabled`        | Whether to disable the form                                                                                                        | State Lab                                                |
-| `readonly`        | Whether form controls are readonly                                                                                                 | State Lab                                                |
-| `scroll-to-error` | After failed validation, scroll to the first (start) or last (end) invalid field in document order; this is not viewport alignment | Scroll Assign                                            |
-
-<!-- demo-config-notes:end -->
-
 - `layout`: The layout of the form, including horizontal, vertical, and multi-column
 
-<demo src="./__demos__/state-lab.vue"></demo>
+<demo src="./__demos__/state-lab.en-US.vue"></demo>
 
 ### Field Presentation
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-presentation.vue"></demo>
+<demo src="./__demos__/field-presentation.en-US.vue"></demo>
 
 ### Reading placeholders and inheritance
 
@@ -307,7 +265,7 @@ Initially in reading mode, Name inherits Form’s default “-”, Code uses the
 
 - `layout`: The layout of the form, including horizontal, vertical, and multi-column
 
-<demo src="./__demos__/presentation-status.vue"></demo>
+<demo src="./__demos__/presentation-status.en-US.vue"></demo>
 
 ### Platform Presentation
 
@@ -320,7 +278,7 @@ Initially in reading mode, Name inherits Form’s default “-”, Code uses the
 
 Preview configuration: `default-value="2026-10-20 09:30:00"`, `show-time`, `:disable-confirm="false"`.
 
-<demo src="./__demos__/field-panel-actions.vue"></demo>
+<demo src="./__demos__/field-panel-actions.en-US.vue"></demo>
 
 ### Scroll Assign
 
@@ -337,19 +295,6 @@ Preview configuration: `default-value="2026-10-20 09:30:00"`, `show-time`, `:dis
 
 ### Dynamic Form
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                            | Related examples                                |
-| ------------- | ---------------------------------- | ----------------------------------------------- |
-| `model`       | Form data object                   | Dynamic Form, Async Validate Form, Async Fields |
-| `disabled`    | Whether to disable the form        | Presentation State, Async Race                  |
-| `readonly`    | Whether form controls are readonly | Presentation State, Async Race                  |
-| `rules`       | Form item validation rules         | Presentation State                              |
-
-<!-- demo-config-notes:end -->
-
 - `model`: Form data object
 
 <demo src="./__demos__/dynamic-form.vue"></demo>
@@ -358,13 +303,13 @@ Preview configuration: `default-value="2026-10-20 09:30:00"`, `show-time`, `:dis
 
 - `model`: Form data object
 
-<demo src="./__demos__/async-validate-form.vue"></demo>
+<demo src="./__demos__/async-validate-form.en-US.vue"></demo>
 
 ### Async Fields
 
 - `model`: Form data object
 
-<demo src="./__demos__/async-fields.vue"></demo>
+<demo src="./__demos__/async-fields.en-US.vue"></demo>
 
 ### Presentation State
 
@@ -373,7 +318,7 @@ Preview configuration: `default-value="2026-10-20 09:30:00"`, `show-time`, `:dis
 - `readonly`: Whether form controls are readonly
 - `rules`: Form item validation rules
 
-<demo src="./__demos__/presentation-state.vue"></demo>
+<demo src="./__demos__/presentation-state.en-US.vue"></demo>
 
 ### Async Race
 
@@ -381,13 +326,13 @@ Preview configuration: `default-value="2026-10-20 09:30:00"`, `show-time`, `:dis
 - `disabled`: Whether to disable the form
 - `readonly`: Whether form controls are readonly
 
-<demo src="./__demos__/async-race.vue"></demo>
+<demo src="./__demos__/async-race.en-US.vue"></demo>
 
 ### Field Range Boundaries
 
 - `model`: Form data object
 
-<demo src="./__demos__/field-range-boundaries.vue"></demo>
+<demo src="./__demos__/field-range-boundaries.en-US.vue"></demo>
 
 ### Async submit input ownership
 
@@ -423,60 +368,55 @@ Form supports `direct / click / dblclick`. When unset, each field retains its ow
 
 ### Task Workflow
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                  | Related examples |
-| ------------- | ------------------------------------------------------------------------ | ---------------- |
-| `model`       | Form data object                                                         | Task Workflow    |
-| `layout`      | The layout of the form, including horizontal, vertical, and multi-column | Task Workflow    |
-
-<!-- demo-config-notes:end -->
-
 - `model`: Form data object
 - `layout`: The layout of the form, including horizontal, vertical, and multi-column
 
-<demo src="./__demos__/task-workflow.vue"></demo>
+<demo src="./__demos__/task-workflow.en-US.vue"></demo>
 
 ## API
 
 Use edit-mode for editing presentation and read-pretty for reading state. The internal descriptor fieldEditModeProp is not a public Form or FormItem prop.
 
-### Empty values and reading placeholders
-
-Form / FormItem provide empty recognition through `empty-values`; each field defines clear output with its own `empty-value`. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### Form Props
 
-| Parameter         | Description                                                                                                                                    | Type                                                |        Default        |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | :-------------------: |
-| model             | Form data object                                                                                                                               | `object`                                            |         `{}`          |
-| layout            | The layout of the form, including horizontal, vertical, and multi-column                                                                       | `'horizontal' \| 'vertical' \| 'inline'`            |    `'horizontal'`     |
-| size              | The size of the form                                                                                                                           | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`              |        `'md'`         |
-| label-col-flex    | Label-column flex; numbers are flex ratios, unit-bearing strings are widths                                                                    | `number \| string`                                  |          `-`          |
-| label-col-style   | Per-instance label column style                                                                                                                | `CSSProperties`                                     |          `-`          |
-| wrapper-col-style | Per-instance control column style                                                                                                              | `CSSProperties`                                     |          `-`          |
-| label-col-props   | Label layout options; same parameters as the col component                                                                                     | `object`                                            | `span: 5, offset: 0`  |
-| wrapper-col-props | Form-control layout options; same parameters as the col component                                                                              | `object`                                            | `span: 19, offset: 0` |
-| label-align       | Label alignment                                                                                                                                | `'start' \| 'end' \| 'left' \| 'right'`             |        `'end'`        |
-| `content-align`   | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align                                   | `'start' \| 'end' \| 'left' \| 'center' \| 'right'` |       `'start'`       |
-| `read-pretty`     | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset | `boolean`                                           |          `-`          |
-| `item-divider`    | Show a divider between adjacent sibling form items within each group                                                                           | `boolean`                                           |        `false`        |
-| `edit-mode`       | Shared editing mode for form fields; when unset, preserves each field default                                                                  | `'direct' \| 'click' \| 'dblclick'`                 |          `-`          |
-| disabled          | Whether to disable the form                                                                                                                    | `boolean`                                           |          `-`          |
-| readonly          | Whether form controls are readonly                                                                                                             | `boolean`                                           |          `-`          |
-| rules             | Form item validation rules                                                                                                                     | `Record<string, FieldRule \| FieldRule[]>`          |          `-`          |
-| auto-label-width  | Automatically measure label widths; only effective with `layout="horizontal"`                                                                  | `boolean`                                           |        `false`        |
-| id                | Prefix for form-control ids                                                                                                                    | `string`                                            |          `-`          |
-| scroll-to-error   | After failed validation, scroll to the first (start) or last (end) invalid field in document order; this is not viewport alignment             | `'start' \| 'end'`                                  |     Do not scroll     |
+| Parameter         | Description                                                                                                                                                          | Type                                                |        Default        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | :-------------------: |
+| model             | Form data object                                                                                                                                                     | `object`                                            |         `{}`          |
+| layout            | The layout of the form, including horizontal, vertical, and multi-column                                                                                             | `'horizontal' \| 'vertical' \| 'inline'`            |    `'horizontal'`     |
+| size              | The size of the form                                                                                                                                                 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`              |        `'md'`         |
+| label-col-flex    | Label-column flex; numbers are flex ratios, unit-bearing strings are widths                                                                                          | `number \| string`                                  |          `-`          |
+| label-col-style   | Per-instance label column style                                                                                                                                      | `CSSProperties`                                     |          `-`          |
+| wrapper-col-style | Per-instance control column style                                                                                                                                    | `CSSProperties`                                     |          `-`          |
+| label-col-props   | Label layout options; same parameters as the col component                                                                                                           | `object`                                            | `span: 5, offset: 0`  |
+| wrapper-col-props | Form-control layout options; same parameters as the col component                                                                                                    | `object`                                            | `span: 19, offset: 0` |
+| label-align       | Label alignment                                                                                                                                                      | `'start' \| 'end' \| 'left' \| 'right'`             |        `'end'`        |
+| `content-align`   | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align                                                         | `'start' \| 'end' \| 'left' \| 'center' \| 'right'` |       `'start'`       |
+| `read-pretty`     | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset                       | `boolean`                                           |          `-`          |
+| `item-divider`    | Show a divider between adjacent sibling form items within each group                                                                                                 | `boolean`                                           |        `false`        |
+| `edit-mode`       | Shared editing mode for form fields; when unset, preserves each field default                                                                                        | `'direct' \| 'click' \| 'dblclick'`                 |          `-`          |
+| disabled          | Whether to disable the form                                                                                                                                          | `boolean`                                           |          `-`          |
+| readonly          | Whether form controls are readonly                                                                                                                                   | `boolean`                                           |          `-`          |
+| rules             | Form item validation rules                                                                                                                                           | `Record<string, FieldRule \| FieldRule[]>`          |          `-`          |
+| auto-label-width  | Automatically measure label widths; only effective with `layout="horizontal"`                                                                                        | `boolean`                                           |        `false`        |
+| id                | Prefix for form-control ids                                                                                                                                          | `string`                                            |          `-`          |
+| scroll-to-error   | After failed validation, scroll to the first (start) or last (end) invalid field in document order; this is not viewport alignment                                   | `'start' \| 'end'`                                  |     Do not scroll     |
+| `empty-values`    | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](/en/guide/empty-values/) | `readonly unknown[]`                                |       Inherited       |
+| `empty-text`      | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.               | `string`                                            |         `'-'`         |
+
+FieldRule retains object rules and callback errors: callback(message) reports business validation failure. An asynchronous rule must return a Promise; normal completion without an error callback means success. A delayed callback without a returned Promise is not awaited. Returning false or an error string does not replace callback.
+
+Unexpected throws or Promise rejection reject public validate. Handle them with try/catch. The current task releases validating and restores the previous business error without synthesizing a new validation failure. A stale exception cannot clear a newer pending task.
+
+```ts
+import type { FieldRule } from '@cedar-design/ui-vue'
+
+const nameRule: FieldRule<string> = {
+  validator: async (value, callback, context) => {
+    await Promise.resolve()
+    if (!value) callback(`${context?.field} is required`)
+  },
+}
+```
 
 ### Form Events
 
@@ -497,6 +437,37 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | clearValidate | Clear validation state          | field: `string \| string[]`                                                                              | -                                                    |
 | setFields     | Set form-item values and states | data: `Record<string, FieldData>`                                                                        | -                                                    |
 | scrollToField | Scroll to a form item           | `field: string`                                                                                          | `-`                                                  |
+
+Form and FormItem default slots have no scoped arguments. FormItem also provides label, help and extra slots without model helpers. Form manages state through the model object and field paths.
+
+`validate(callback?)` and `validateField(fields, callback?)` await their rules, returning undefined on success or an error record by field on business failure. Callbacks only notify for a current task. Errors contain field, message, label, value, type and isRequiredError. The value remains the original field value.
+
+submit-success precedes submit; business failure sends submit-failed before submit. An unfinished editing session sends only submit-failed. Its errors.editing contains only field="editing" and message, without fabricated field-validation data. FormSubmitError distinguishes this notice from a full ValidatedError.
+
+These events notify only: listener Promises are not awaited and do not execute requests or control loading. Business code manages asynchronous-save loading. Native reset prevents default behavior, resets fields and then notifies reset. Form resetFields writes to model; an inner Form inside FilterForm has its own scope.
+
+`beforeCommit` belongs to fields supporting editing transactions. Its signature is `(payload, done, context) => void | boolean | Promise<void | boolean>`. The payload contains value and previousValue; context contains signal and an optional event. Returning undefined waits for done; a boolean or Promise settles by its result. It is not a Form submit event or general loading entry point.
+
+```ts
+import type {
+  BeforeFieldCommit,
+  FieldData,
+  FormEmits,
+  FormInstance,
+  FormItemInstance,
+  FormItemProps,
+  FormItemSlots,
+  FormProps,
+  FormSlots,
+  FormSubmitError,
+  FormValidateErrors,
+  ValidatedError,
+} from '@cedar-design/ui-vue'
+```
+
+Custom form controls can call `useFormErrorDescription()` in `setup` and bind `describe(existingIds)` to the interactive element's `aria-describedby`. Existing descriptions are preserved, and the FormItem error ID follows the visible error. Outside FormItem, only the existing descriptions are retained.
+
+See [Section](/en/components/section/) for section props and slots.
 
 ### FormItem Props
 
@@ -550,6 +521,17 @@ When rendering a list of inputs in the default slot on the server, use `v-for` w
 | extra | Extra content | -    |
 
 ## Types
+
+```ts
+import {
+  Form,
+  FormItem,
+  type FormInstance,
+  type FormItemInstance,
+  type FormItemProps,
+  type FormProps,
+} from '@cedar-design/ui-vue'
+```
 
 ### FieldRule
 
@@ -616,56 +598,6 @@ const useFormItem = (data: { size?: Ref<Size | undefined>; disabled?: Ref<boolea
   eventHandlers: Ref<FormItemEventHandler>
 }
 ```
-
-### Cedar rule protocol
-
-FieldRule retains object rules and callback errors: callback(message) reports business validation failure. An asynchronous rule must return a Promise; normal completion without an error callback means success. A delayed callback without a returned Promise is not awaited. Returning false or an error string does not replace callback.
-
-Unexpected throws or Promise rejection reject public validate. Handle them with try/catch. The current task releases validating and restores the previous business error without synthesizing a new validation failure. A stale exception cannot clear a newer pending task.
-
-```ts
-import type { FieldRule } from '@cedar-design/ui-vue'
-
-const nameRule: FieldRule<string> = {
-  validator: async (value, callback, context) => {
-    await Promise.resolve()
-    if (!value) callback(`${context?.field} is required`)
-  },
-}
-```
-
-### Public validation and notification contract
-
-Form and FormItem default slots have no scoped arguments. FormItem also provides label, help and extra slots without model helpers. Form manages state through the model object and field paths.
-
-`validate(callback?)` and `validateField(fields, callback?)` await their rules, returning undefined on success or an error record by field on business failure. Callbacks only notify for a current task. Errors contain field, message, label, value, type and isRequiredError. The value remains the original field value.
-
-submit-success precedes submit; business failure sends submit-failed before submit. An unfinished editing session sends only submit-failed. Its errors.editing contains only field="editing" and message, without fabricated field-validation data. FormSubmitError distinguishes this notice from a full ValidatedError.
-
-These events notify only: listener Promises are not awaited and do not execute requests or control loading. Business code manages asynchronous-save loading. Native reset prevents default behavior, resets fields and then notifies reset. Form resetFields writes to model; an inner Form inside FilterForm has its own scope.
-
-`beforeCommit` belongs to fields supporting editing transactions. Its signature is `(payload, done, context) => void | boolean | Promise<void | boolean>`. The payload contains value and previousValue; context contains signal and an optional event. Returning undefined waits for done; a boolean or Promise settles by its result. It is not a Form submit event or general loading entry point.
-
-```ts
-import type {
-  BeforeFieldCommit,
-  FieldData,
-  FormEmits,
-  FormInstance,
-  FormItemInstance,
-  FormItemProps,
-  FormItemSlots,
-  FormProps,
-  FormSlots,
-  FormSubmitError,
-  FormValidateErrors,
-  ValidatedError,
-} from '@cedar-design/ui-vue'
-```
-
-Custom form controls can call `useFormErrorDescription()` in `setup` and bind `describe(existingIds)` to the interactive element's `aria-describedby`. Existing descriptions are preserved, and the FormItem error ID follows the visible error. Outside FormItem, only the existing descriptions are retained.
-
-See [Section](/en/components/section/) for section props and slots.
 
 ## CSS Variables
 

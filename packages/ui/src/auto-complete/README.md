@@ -8,10 +8,6 @@ permalink: /components/auto-complete/
 
 shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们不是同一个设置。没有候选、禁用或只读时不会打开。自动补全不提供 list/picker 展示。
 
-## 阅读方向
-
-输入框与候选弹层继承来源 dir，自定义挂载容器不覆盖来源方向。左右光标键保持原生编辑行为，上下键选择候选、Enter 提交、Escape 关闭。候选更新期间保留正在组合的原生文本；组合结束后提交，不因重绘覆盖为旧模型值。
-
 ## 基础示例
 
 ### 基础输入与选择
@@ -27,17 +23,6 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 ## 外观与状态
 
 ### 外观配置对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置        | 作用                                         | 相关示例     |
-| ----------- | -------------------------------------------- | ------------ |
-| `options`   | 候选；支持分组，value 唯一，选择后转为字符串 | 外观配置对比 |
-| `clearable` | 允许清除可编辑的非空值                       | 外观配置对比 |
-
-<!-- demo-config-notes:end -->
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -56,24 +41,15 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 
 ### 展开条件与过滤
 
-<!-- demo-config-notes:start -->
+清空不发 search，也不重新展开候选面板，包括从键盘聚焦的清空按钮回到输入框。受控值由父级决定：连续被拒绝的清空或选择仍各自发出 change 提议；已接受的候选选择只通知 Form 一次。
 
-#### 本组配置对照
-
-| 配置             | 作用                                                | 相关示例                             |
-| ---------------- | --------------------------------------------------- | ------------------------------------ |
-| `options`        | 候选；支持分组，value 唯一，选择后转为字符串        | 展开条件与过滤、大小写匹配、分组间距 |
-| `placeholder`    | 占位文字或浮动提示内容                              | 展开条件与过滤、大小写匹配、分组间距 |
-| `should-open`    | 允许展开的条件，不负责过滤候选                      | 展开条件与过滤、分组间距、虚拟列表   |
-| `filter-option`  | 按标签过滤；false 用于远程筛选                      | 展开条件与过滤                       |
-| `case-sensitive` | 内置过滤是否区分大小写                              | 大小写匹配                           |
-| `trigger-props`  | 弹层配置；不能覆盖内部 open / disabled / 容器优先级 | 分组间距                             |
-
-<!-- demo-config-notes:end -->
+输入框与候选弹层继承来源 dir，自定义挂载容器不覆盖来源方向。左右光标键保持原生编辑行为，上下键选择候选、Enter 提交、Escape 关闭。候选更新期间保留正在组合的原生文本；组合结束后提交，不因重绘覆盖为旧模型值。
 
 <demo src="./__demos__/opening-policy.vue"></demo>
 
 ### 大小写匹配
+
+`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
 
 <demo src="./__demos__/case-sensitive.vue"></demo>
 
@@ -89,20 +65,6 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 
 ### 自定义字段与内容
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                         | 相关示例                         |
-| ------------- | -------------------------------------------- | -------------------------------- |
-| `options`     | 候选；支持分组，value 唯一，选择后转为字符串 | 自定义字段与内容、外观与颜色 |
-| `placeholder` | 占位文字或浮动提示内容                       | 自定义字段与内容、外观与颜色 |
-| `field-names` | 映射 value、label、disabled 等字段           | 自定义字段与内容                 |
-| `variant`     | 输入外观；未设置时继承 Group                 | 外观与颜色                   |
-| `clearable`   | 允许清除可编辑的非空值                       | 外观与颜色                   |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/footer.vue"></demo>
 
 ### 外观与颜色
@@ -112,20 +74,6 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 ## 交互与键盘
 
 ### 交互状态对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                         | 相关示例                   |
-| ------------- | -------------------------------------------- | -------------------------- |
-| `options`     | 候选；支持分组，value 唯一，选择后转为字符串 | 交互状态对比、键盘与无障碍 |
-| `clearable`   | 允许清除可编辑的非空值                       | 交互状态对比               |
-| `disabled`    | 禁用；未设置时继承，显式 false 覆盖          | 交互状态对比               |
-| `readonly`    | 只读，可聚焦复制，不展开候选                 | 交互状态对比               |
-| `error`       | 错误状态；未设置时继承 FormItem              | 交互状态对比               |
-
-<!-- demo-config-notes:end -->
 
 在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
 
@@ -138,6 +86,12 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 
 </details>
 
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
+
+需要校验保存操作时使用 `before-commit`。校验失败会保留编辑状态。
+
+候选列表与 Select 统一使用分组、选中、禁用样式，AutoComplete 样式变量默认跟随对应的 Select 变量。direct 模式的候选列表默认在输入框下方展开，随滚动更新位置；可通过 trigger-props 调整方向或开启自动翻转。延迟编辑层由字段展示层管理，候选列表仍由内部输入管理；两端保留各自公开 edit-mode 值。
+
 <demo src="./__demos__/state-lab.vue"></demo>
 
 ### 键盘与无障碍
@@ -149,21 +103,6 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 ## 异步与配置
 
 ### 异步建议
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                                | 相关示例                       |
-| --------------- | --------------------------------------------------- | ------------------------------ |
-| `options`       | 候选；支持分组，value 唯一，选择后转为字符串        | 异步建议、透传配置边界与优先级 |
-| `filter-option` | 按标签过滤；false 用于远程筛选                      | 异步建议                       |
-| `placeholder`   | 占位文字或浮动提示内容                              | 异步建议                       |
-| `disabled`      | 禁用；未设置时继承，显式 false 覆盖                 | 透传配置边界与优先级           |
-| `should-open`   | 允许展开的条件，不负责过滤候选                      | 透传配置边界与优先级           |
-| `trigger-props` | 弹层配置；不能覆盖内部 open / disabled / 容器优先级 | 透传配置边界与优先级           |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/remote.vue"></demo>
 
@@ -179,44 +118,7 @@ import type { AutoCompleteTriggerOptions } from "@cedar-design/ui-vue";
 
 <demo src="./__demos__/passthrough-options.vue"></demo>
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
-## 使用说明
-
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板。默认选中候选项即提交；自定义文本通过确认提交。设置 need-confirm 时选择也先编辑草稿并确认。取消、重置或启用 readPretty 时丢弃未提交的草稿。
-
-Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
-
-`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-候选列表与 Select 统一使用分组、选中、禁用样式，AutoComplete 样式变量默认跟随对应的 Select 变量。direct 模式的候选列表默认在输入框下方展开，随滚动更新位置；可通过 trigger-props 调整方向或开启自动翻转。延迟编辑层由字段展示层管理，候选列表仍由内部输入管理；两端保留各自公开 edit-mode 值。
-
-### 搜索字段
-
-`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
-
-### 配置说明
-
-清空不发 search，也不重新展开候选面板，包括从键盘聚焦的清空按钮回到输入框。受控值由父级决定：连续被拒绝的清空或选择仍各自发出 change 提议；已接受的候选选择只通知 Form 一次。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### AutoComplete Props
 
@@ -254,15 +156,15 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | empty-value | 清空输出；显式 null 原样提交 | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form | `readonly unknown[]` | `-` |
-| empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
+| empty-values | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | `-` |
+| empty-text | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 | before-commit | 延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成 | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | 受控编辑层开关，不是内部原生输入焦点 | `boolean` | `-` |
 | default-open | 非受控编辑层初始开关 | `boolean` | `false` |
 | search-delay | 显式 options 加载函数的查询防抖毫秒数，不延迟 search 通知 | number | 250 |
 | search-fields | 内置搜索字段，经 field-names 映射 | `readonly ('label' \| 'value')[]` | `['label']` |
 | loading | 手动等待反馈，不隐式禁用文本编辑 | boolean | false |
-| loading-mode | 字段等待反馈样式 | default \| line | default |
+| loading-mode | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | default \| line | default |
 
 ### AutoComplete Events
 
@@ -313,26 +215,12 @@ default 不提供输入替换。option 定制候选内容，read 定制阅读内
 ## Types
 
 ```ts
-import type {
-  AutoCompleteProps,
-  AutoCompleteInstance,
-  AutoCompleteOption,
-  AutoCompleteOptionData,
-  AutoCompleteOptionInfo,
-  AutoCompleteFieldNames,
-  AutoCompleteFilterOption,
-} from "@cedar-design/ui-vue";
+import { AutoComplete, type AutoCompleteProps, type AutoCompleteInstance } from '@cedar-design/ui-vue'
 ```
-
-### 类型导入
 
 根入口和组件入口均导出 `AutoCompleteEmits`、`AutoCompleteSlots`、`AutoCompleteExpose`，与 Props、Instance 配套。可通过实例调用 `focus()`、`blur()`。
 
 `case-sensitive` 只使内置本地过滤区分大小写：默认 false 时输入 `ap` 可以匹配 `Apple`，true 时不能。它不限制必须选择候选，不校验输入值。自定义 `filterOption` 优先；`filterOption=false` 关闭本地过滤，此时 case-sensitive 不起作用。
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
 
 ## 函数属性加载候选
 
@@ -349,8 +237,6 @@ AutoComplete 的文本输入始终可搜索；filter-option 只控制本地候�
 公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
 
 refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿用既有 AbortSignal、loading 和 load-error 协议，不自动打开编辑器；静态数组不产生额外请求。
-
-后续验收（尚未完成）：使用真实读屏器（如 VoiceOver、NVDA）及受支持的浏览器，检查输入框名称、候选加载与导航、选择、关闭及表单错误的实际播报。
 
 ## CSS Variables
 

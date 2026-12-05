@@ -20,16 +20,6 @@ Next status 循环六种本地结果状态并更新标题/图形，Reset status 
 
 ### 成功、警告与失败
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 结果页显示的状态 | 成功、警告与失败、HTTP 结果状态对比、完整功能 |
-| `title` | 标题内容 | 成功、警告与失败、完整功能 |
-| `subtitle` | 子标题内容 | HTTP 结果状态对比 |
-<!-- demo-config-notes:end -->
-
 对比语义状态如何影响图形、标题和操作区；HTTP 状态与自定义图形另行展示。
 
 <details>
@@ -84,15 +74,6 @@ Next status 循环六种本地结果状态并更新标题/图形，Reset status 
 
 ### 自定义状态
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题内容 | 自定义状态 |
-| `subtitle` | 子标题内容 | 自定义状态 |
-<!-- demo-config-notes:end -->
-
 自定义状态。需要传入指定的图标
 
 <demo src="./__demos__/custom.vue"></demo>
@@ -121,10 +102,8 @@ Next status 循环六种本地结果状态并更新标题/图形，Reset status 
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { ResultInstance } from '@cedar-design/ui-vue'
+import { Result, type ResultProps, type ResultInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

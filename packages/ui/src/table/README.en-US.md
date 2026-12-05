@@ -23,26 +23,11 @@ When a height constraint, sticky header, or virtual list splits the table into m
 - `data`: Table data
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/empty-state.vue"></demo>
+<demo src="./__demos__/empty-state.en-US.vue"></demo>
 
 ## Column widths, layout and fixed columns
 
 ### Column width scenarios
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration       | Purpose                                                                                        | Related examples                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `columns`           | Column info of the table                                                                       | Column width scenarios, Fixed columns, Grouped headers with fixed columns |
-| `data`              | Table data                                                                                     | Column width scenarios, Fixed columns, Grouped headers with fixed columns |
-| `pagination`        | Pagination properties configuration                                                            | Column width scenarios, Layout, sizing and column resizing                |
-| `bordered`          | Whether to show border                                                                         | Grouped headers with fixed columns, Layout, sizing and column resizing    |
-| `sticky-pagination` | Sticky pagination relative to the page/outer scroller; numeric values are bottom offsets in px | Column width scenarios                                                    |
-| `row-selection`     | Table row selector configuration                                                               | Column width scenarios                                                    |
-
-<!-- demo-config-notes:end -->
 
 Container width and column width are separate settings. Use `style="width: 100%"` or `style="width: 480px"` for the container, and `columns[].width` / `minWidth` for individual columns. No `scroll.x` or `scroll.y` configuration is required.
 
@@ -61,7 +46,7 @@ Compare seven combinations and switch between 100%, 480px and 360px to observe r
 
 Flexible columns have no explicit `width`. `minWidth` does not turn an explicit-width column into a flexible column. These distribution rules apply to `fixed` layout.
 
-<demo src="./__demos__/column-width-scenarios.vue"></demo>
+<demo src="./__demos__/column-width-scenarios.en-US.vue"></demo>
 
 ### Fixed columns
 
@@ -100,21 +85,6 @@ See the next group for height, header and pagination combinations.
 
 ### Columns Children
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                          | Related examples                                    |
-| --------------- | ---------------------------------------------------------------- | --------------------------------------------------- |
-| `columns`       | Column info of the table                                         | Columns Children, Ellipsis And Tooltip, Span Method |
-| `data`          | Table data                                                       | Columns Children, Ellipsis And Tooltip, Span Method |
-| `bordered`      | Whether to show border                                           | Columns Children, Span Method                       |
-| `span-method`   | Cell merge method (The index starts counting from the data item) | Span Method                                         |
-| `row-selection` | Table row selector configuration                                 | Span Method                                         |
-| `span-all`      | Whether to make the index of the span method contain all         | Span Method                                         |
-
-<!-- demo-config-notes:end -->
-
 - `columns`: Column info of the table
 - `data`: Table data
 - `bordered`: Whether to show the border
@@ -150,27 +120,12 @@ See the next group for height, header and pagination combinations.
 
 ### Scroll
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration       | Purpose                                                                                        | Related examples                                                    |
-| ------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `columns`           | Column info of the table                                                                       | Scroll, Fluid Height, Fixed Column And Header                       |
-| `data`              | Table data                                                                                     | Scroll, Fluid Height, Fixed Column And Header                       |
-| `pagination`        | Pagination properties configuration                                                            | Scroll, Fluid Height, Fixed Column And Header                       |
-| `height`            | Table height; fixes the header and scrolls the body. Numbers are px                            | Scroll, Fixed Column And Header                                     |
-| `sticky-header`     | Sticky header relative to the page/outer scroller; numeric values are top offsets in px        | Sticky Header, Sticky header, pagination and horizontal scrolling   |
-| `sticky-pagination` | Sticky pagination relative to the page/outer scroller; numeric values are bottom offsets in px | Sticky Panation, Sticky header, pagination and horizontal scrolling |
-
-<!-- demo-config-notes:end -->
-
 - `columns`: Column info of the table
 - `data`: Table data
 - `height`: Table height. Fixes the header and scrolls the body when set. Number values are in px
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/scroll.vue"></demo>
+<demo src="./__demos__/scroll.en-US.vue"></demo>
 
 ### Fluid Height
 
@@ -179,7 +134,7 @@ See the next group for height, header and pagination combinations.
 - `max-height`: Table max height. Table shrinks when content is short; body scrolls when exceeded. Number values are in px
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/fluid-height.vue"></demo>
+<demo src="./__demos__/fluid-height.en-US.vue"></demo>
 
 ### Fixed Column And Header
 
@@ -188,7 +143,7 @@ See the next group for height, header and pagination combinations.
 - `height`: Table height. Fixes the header and scrolls the body when set. Number values are in px
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/fixed-column-and-header.vue"></demo>
+<demo src="./__demos__/fixed-column-and-header.en-US.vue"></demo>
 
 ### Sticky Header
 
@@ -197,7 +152,7 @@ See the next group for height, header and pagination combinations.
 - `sticky-header`: Sticky header relative to the page/outer scroll container (not table body scroll). Number is top offset in px
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/sticky-header.vue"></demo>
+<demo src="./__demos__/sticky-header.en-US.vue"></demo>
 
 ### Sticky Panation
 
@@ -206,7 +161,7 @@ See the next group for height, header and pagination combinations.
 - `sticky-pagination`: Sticky pagination relative to the page/outer scroll container. Number is bottom offset in px
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/sticky-panation.vue"></demo>
+<demo src="./__demos__/sticky-panation.en-US.vue"></demo>
 
 ### Sticky header, pagination and horizontal scrolling
 
@@ -255,21 +210,6 @@ Sticky pagination suppresses the internal horizontal thumb/native scrollbar and 
 ## Selection and data interaction
 
 ### Row Selection
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                             | Related examples                                   |
-| --------------- | ------------------------------------------------------------------- | -------------------------------------------------- |
-| `columns`       | Column info of the table                                            | Row Selection, Row Selection Single, Expandable    |
-| `data`          | Table data                                                          | Row Selection, Row Selection Single, Expandable    |
-| `row-selection` | Table row selector configuration                                    | Row Selection, Row Selection Single, Tree Children |
-| `draggable`     | Table drag and drop sorting configuration                           | Droppable Table, Droppable Anchor                  |
-| `selected-keys` | Selected row (controlled mode) takes precedence over `rowSelection` | Row Selection                                      |
-| `pagination`    | Pagination properties configuration                                 | Row Selection                                      |
-
-<!-- demo-config-notes:end -->
 
 - `selected-keys`: Selected row (controlled mode) takes precedence over `rowSelection`
 - `columns`: Column info of the table
@@ -340,28 +280,14 @@ When the initial server render of Cedar Table must apply a default filter, pass 
 
 ### Column Manager Basic
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                             | Related examples                                      |
-| ------------- | ----------------------------------- | ----------------------------------------------------- |
-| `columns`     | Column info of the table            | Column Manager Basic, Custom Filter, Custom Rendering |
-| `data`        | Table data                          | Column Manager Basic, Custom Filter, Custom Rendering |
-| `pagination`  | Pagination properties configuration | Column Manager Basic                                  |
-| `size`        | The size of the table               | Column Manager Basic                                  |
-| `row-class`   | Class for table-row elements        | Customize Table Elements                              |
-
-<!-- demo-config-notes:end -->
-
 - `columns`: Column info of the table
 - `data`: Table data
 - `pagination`: Pagination properties configuration
 - `size`: The size of the table
 
-<demo src="./__demos__/column-manager-basic.vue"></demo>
+<demo src="./__demos__/column-manager-basic.en-US.vue"></demo>
 
-<demo src="./__demos__/custom-table-columns.vue"></demo>
+<demo src="./__demos__/custom-table-columns.en-US.vue"></demo>
 
 ### Custom Filter
 
@@ -387,26 +313,11 @@ Column headings use the Table named slot identified by `titleSlotName`, then the
 - `data`: Table data
 - `row-class`: The class name of the table row element. The `2.34.0` version adds support for function values.
 
-<demo src="./__demos__/customize-table-elements.vue"></demo>
+<demo src="./__demos__/customize-table-elements.en-US.vue"></demo>
 
 ## Async and large datasets
 
 ### Load More
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                                     | Related examples                                    |
-| --------------- | --------------------------------------------------------------------------- | --------------------------------------------------- |
-| `columns`       | Column info of the table                                                    | Load More, Column Manager Async, Virtual List Props |
-| `data`          | Table data                                                                  | Load More, Column Manager Async, Virtual List Props |
-| `pagination`    | Pagination properties configuration                                         | Column Manager Async, Virtual List Props            |
-| `load-more`     | Load children asynchronously; call done(children), or done() to allow retry | Load More                                           |
-| `size`          | The size of the table                                                       | Column Manager Async                                |
-| `row-selection` | Table row selector configuration                                            | Virtual List Props                                  |
-
-<!-- demo-config-notes:end -->
 
 - `columns`: Column info of the table
 - `data`: Table data
@@ -421,7 +332,7 @@ Column headings use the Table named slot identified by `titleSlotName`, then the
 - `pagination`: Pagination properties configuration
 - `size`: The size of the table
 
-<demo src="./__demos__/column-manager-async.vue"></demo>
+<demo src="./__demos__/column-manager-async.en-US.vue"></demo>
 
 ### Virtual List Props
 
@@ -440,22 +351,7 @@ Store editable cell drafts by a stable row key. For example, bind the input in t
 
 ### Typed Config
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                             | Related examples               |
-| ------------- | ----------------------------------- | ------------------------------ |
-| `columns`     | Column info of the table            | Task Workbench, Form Attribute |
-| `data`        | Table data                          | Task Workbench, Form Attribute |
-| `pagination`  | Pagination properties configuration | Task Workbench                 |
-| `bordered`    | Whether to show border              | Form Attribute                 |
-| `hoverable`   | Whether to show the hover effect    | Form Attribute                 |
-| `stripe`      | Whether to enable the stripe effect | Form Attribute                 |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/typed-config.vue"></demo>
+<demo src="./__demos__/typed-config.en-US.vue"></demo>
 
 ### Task Workbench
 
@@ -463,7 +359,7 @@ Store editable cell drafts by a stable row key. For example, bind the input in t
 - `data`: Table data
 - `pagination`: Pagination properties configuration
 
-<demo src="./__demos__/task-workbench.vue"></demo>
+<demo src="./__demos__/task-workbench.en-US.vue"></demo>
 
 ### Form Attribute
 
@@ -488,7 +384,7 @@ Boolean/object loading applies to both data and native-slot modes. Object option
 
 With the default slot, Table renders the supplied native table content and `footer`; it does not generate headers, rows, or built-in pagination from `data` / `columns`. Data-mode features such as sorting, filtering, and selection do not manage that native content. Use data mode when those features are needed.
 
-<demo src="./__demos__/loading.vue"></demo>
+<demo src="./__demos__/loading.en-US.vue"></demo>
 
 ## Lightweight entry and optional features
 
@@ -769,6 +665,26 @@ For `Tr`, `expand`, `empty`, and `checked` describe row state; `rowIndex` and `r
 Nested fields such as open in column filterable.triggerProps can override the filter popup state. Manage both popup visibility and filter conditions when controlling it from the application.
 
 ## Types
+
+```ts
+import {
+  Table,
+  TableColumn,
+  Tbody,
+  Td,
+  Th,
+  Thead,
+  Tr,
+  type TableColumnInstance,
+  type TableInstance,
+  type TableProps,
+  type TbodyInstance,
+  type TdInstance,
+  type TheadInstance,
+  type ThInstance,
+  type TrInstance,
+} from '@cedar-design/ui-vue'
+```
 
 ### TableData
 

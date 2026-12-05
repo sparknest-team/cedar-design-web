@@ -7,7 +7,6 @@ permalink: /components/trigger/
 SSR 限制：触发插槽或 `content` 插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时，服务端渲染可能报错。触发插槽即使在浮层关闭时也可能报错；`content` 插槽在浮层打开或设置 `unmount-on-close=false` 时可能报错。服务端渲染时请移除该插槽节点上的 `v-memo`；普通 `v-for` 仍可使用。 在 Vue 3.5.45 中，这两个插槽内单独使用动态 `v-memo` 均可正常服务端渲染。普通 Vue 组件将插槽读取为 VNode 时，也会复现同节点循环的限制。
 
 
-
 更换或清空浮层引用，以及卸载组件时，会移除旧窗口的滚动监听。
 
 关闭或解绑后，尚未执行的定位和滚动关闭任务不会影响后续打开的浮层。
@@ -22,22 +21,15 @@ mouse-enter-delay／mouse-leave-delay 是交互请求延迟，独立于CSS进出
 
 ### 基础用法
 
+自定义弹层主题时，把变量设在弹层实际挂载的容器上。
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ## 布局与排列
 
 ### 方位与箭头
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `trigger` | 触发方式，可组合 | 方位与箭头 |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 方位与箭头 |
-| `popup-offset` | 沿 placement 主轴向外的距离 | 方位与箭头 |
-| `show-arrow` | 渲染装饰箭头 | 方位与箭头 |
-<!-- demo-config-notes:end -->
+placement 是首选方位，auto-fit-position 默认 true 时最终方位可能变化；它不是 position 坐标。top-start 与 top-left 不是同一种枚举：前者是锚点方位及沿边对齐，后者是容器角落。top/bottom 的 start/end 随阅读方向镜像；left/right 仍是物理方位，纵向 start/end 维持上下语义。
 
 <demo src="./__demos__/placement.vue"></demo>
 
@@ -45,43 +37,17 @@ mouse-enter-delay／mouse-leave-delay 是交互请求延迟，独立于CSS进出
 
 ### 受控状态与偏移
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `open` | 受控打开状态 | 受控状态与偏移 |
-| `trigger` | 触发方式，可组合 | 受控状态与偏移 |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 受控状态与偏移 |
-| `popup-offset` | 沿 placement 主轴向外的距离 | 受控状态与偏移 |
-| `popup-translate` | 屏幕轴平移，或按 placement 配置平移 | 受控状态与偏移 |
-<!-- demo-config-notes:end -->
-
 `popup-offset` 是沿 placement 主轴向外的距离；`popup-translate` 是屏幕 x/y 轴上的附加平移。
 
 本例通过 `v-model:open` 接受开关请求，面板显示父级实际值。外部打开/关闭按钮直接更新父级；触发元素上的 Enter/Space 会产生原生按钮点击，Escape 或外部点击请求关闭。示例没有拒绝请求，不代表受控拒绝场景已覆盖。
 
-<demo src="./__demos__/controlled.vue"></demo>
-
-## 触发与定位
-
-### 弹层定位
-
-placement 是首选方位，auto-fit-position 默认 true 时最终方位可能变化；它不是 position 坐标。top-start 与 top-left 不是同一种枚举：前者是锚点方位及沿边对齐，后者是容器角落。top/bottom 的 start/end 随阅读方向镜像；left/right 仍是物理方位，纵向 start/end 维持上下语义。
-
-## 使用说明
-
-### 配置说明
-
-以下为实际 :root 默认值。业务定制优先使用组件变量；内部定位变量不属于公开 API。
-
-使用 Teleport 时，变量需放在实际 popup 的作用域中（例如通过 `popup-style`）；触发按钮上的变量不会自动继承到浮层。
-
-### 减少动态效果
-
 弹层位于封闭 Shadow DOM 时，外部点击会等浏览器派发完事件再处理。在处理前将 `click-outside-to-close` 设为 `false`，弹层会继续保持打开。
 
 保留实例方法 `allowClose()` 供已有调用方使用。关闭行为遵循当前触发与关闭配置。
+
+内置 CSS 过渡遵循 `prefers-reduced-motion: reduce`。关闭过渡不改变最终显隐、选中／展开状态及事件语义；插槽内自定义动画由应用自行控制。
+
+<demo src="./__demos__/controlled.vue"></demo>
 
 ## API
 
@@ -135,14 +101,16 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 ### Trigger Events
 
-| 事件 | 说明 | 参数 |
+| 事件 | 触发时机 | 监听器参数 |
 | --- | --- | --- |
-| update:open | 用户交互发出的受控更新请求 | `open: boolean` |
-| open-change | 用户交互请求通知 | `open: boolean` |
-| open / close | 实际开始进入 / 离开 | `-` |
-| opened / closed | 动画进入 / 离开完成 | `-` |
-| click-outside | 最上层浮层收到外部点击 | `event: Event` |
-| resize | 参考元素尺寸变化 | `-` |
+| `update:open` | 请求同步打开状态，供 v-model:open 使用。 | `open: boolean` |
+| `open-change` | 请求展开或收起。 | `open: boolean` |
+| `open` | 开始进入。 | 无参数 |
+| `opened` | 进入动画结束。 | 无参数 |
+| `close` | 开始离开。 | 无参数 |
+| `closed` | 离开动画结束。 | 无参数 |
+| `click-outside` | 最上层浮层收到外部点击。 | `event: Event` |
+| `resize` | 参考元素尺寸变化。 | 无参数 |
 
 ### Trigger Slots
 
@@ -155,6 +123,12 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 ### Trigger Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference(reference?)`、`focusReference()`、`isTopLayer(event?)`。
+
+## Types
+
+```ts
+import { Trigger, type TriggerProps, type TriggerInstance } from '@cedar-design/ui-vue'
+```
 
 ## 键盘与可访问性
 
@@ -211,7 +185,3 @@ Tooltip 与 Popover 自行定义箭头外观；应覆盖其组件变量，而不
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
-
-### 减少动态效果
-
-内置 CSS 过渡遵循 `prefers-reduced-motion: reduce`。关闭过渡不改变最终显隐、选中／展开状态及事件语义；插槽内自定义动画由应用自行控制。

@@ -26,16 +26,9 @@ permalink: /components/anchor/
 
 ### 无轴线模式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `show-line` | 是否显示左侧轴线 | 无轴线模式 |
-| `change-hash` | 是否改变hash。设置为 `false` 时点击锚点不会改变页面的 hash | 是否改变hash |
-<!-- demo-config-notes:end -->
-
 设置 `show-line` 为 false 可隐藏轴线，背景仍可独立显示。
+
+轴线和高亮位于阅读起点，链接缩进使用逻辑位置，纵向滚动和锚点目标保持不变。
 
 <demo src="./__demos__/show-line.vue"></demo>
 
@@ -66,10 +59,6 @@ permalink: /components/anchor/
 锚点滚动持续 300ms；启用减少动态效果时直接定位，滚动过程中启用则在下一帧完成。取消滚动时停留在当前位置，不跳到目标，也不触发完成通知。
 
 AnchorLink 卸载或 href 改变后会停止跟踪旧链接；停用、卸载或新的定位请求会使旧的测量结果失效。
-
-## 阅读方向
-
-轴线和高亮位于阅读起点，链接缩进使用逻辑位置，纵向滚动和锚点目标保持不变。
 
 ## API
 
@@ -105,10 +94,15 @@ Anchor 跟踪同页 hash 链接；非 hash 地址保留原生导航行为，不�
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { AnchorProps, AnchorLinkProps, AnchorBoundaryPosition, AnchorInstance, AnchorLinkInstance } from '@cedar-design/ui-vue'
+import {
+  Anchor,
+  AnchorLink,
+  type AnchorProps,
+  type AnchorInstance,
+  type AnchorLinkProps,
+  type AnchorLinkInstance,
+} from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

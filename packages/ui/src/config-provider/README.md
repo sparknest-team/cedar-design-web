@@ -24,9 +24,7 @@ permalink: /components/config-provider/
 
 主题统一交给 [ThemeProvider](/components/theme-provider/)；ConfigProvider 只负责语言、尺寸、方向与公共内容。
 
-## 使用说明
-
-### 配置说明
+## 自动文字方向
 
 原生 `dir="auto"` 或 `<bdi>` 容器中的控件会跟随浏览器计算的文本方向。输入框作为弹层参考元素时，键入文字会更新弹层方向。脚本直接修改 `input.value` 或 `textarea.value` 时，共享定时器会在后续检查中同步方向。封闭 ShadowRoot 的内部插槽设置了方向时，请在传入插槽的元素上同步设置原生 `dir`。
 
@@ -64,10 +62,8 @@ global 只在 setup 时选择注入位置，不能运行时切换；其他配置
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { ConfigProviderProps, ConfigProviderInstance, ConfigProviderSlots } from '@cedar-design/ui-vue'
+import { ConfigProvider, type ConfigProviderProps, type ConfigProviderInstance } from '@cedar-design/ui-vue'
 ```
 
 组件子入口也提供上述类型，以及 configProviderProps。内部注入上下文不是公开配置方法。

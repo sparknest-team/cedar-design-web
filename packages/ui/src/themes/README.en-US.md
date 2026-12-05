@@ -20,7 +20,7 @@ One theme boundary for the entire application or a subtree. A provider around th
 
 ### Switching presets
 
-<demo src="./__demos__/toggle.vue"></demo>
+<demo src="./__demos__/toggle.en-US.vue"></demo>
 
 ### Variable overrides
 
@@ -81,6 +81,10 @@ Defaults apply to subsequently created instances; explicit props take precedence
 The default slot supplies component content. No events.
 
 ## Types
+
+```ts
+import { Themes } from '@cedar-design/ui-vue'
+```
 
 Exports ThemeProvider, themeProviderProps, ThemeProviderProps, ThemeProviderInstance, ThemeProviderDefaults, ThemeProviderTheme, ThemeProviderMode, StyleVarName and StyleVars. Variables accept full --c- names or camelCase names with the library prefix; values are CSS strings and dimensions require units.
 

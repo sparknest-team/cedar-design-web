@@ -14,6 +14,8 @@ permalink: /components/menu/
 
 使用默认插槽传入触发元素，通过 `options` 定义命令。菜单开启后会为触发元素添加 `c-menu-open` 类名。
 
+`size` 控制选项的行高与字号，`md` 保持默认主题；`elevation=true` 使用菜单默认阴影，`false` 取消阴影，数字使用对应的全局阴影层级。
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ## 外观与状态
@@ -25,16 +27,6 @@ permalink: /components/menu/
 ## 选项与层级
 
 ### 分组、子菜单与选项内容
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `options` | 命令树 | 分组、子菜单与选项内容、选中与视觉强调 |
-| `hide-on-select` | 激活命令后关闭浮层 | 选中与视觉强调 |
-| `submenu-trigger` | 各级子菜单的展开方式，对所有层级统一生效 | 选中与视觉强调 |
-<!-- demo-config-notes:end -->
 
 比较平级分组、层级菜单和自定义选项内容。展开子菜单或选择选项，观察各自的数据层级；受控选中与外部定位独立展示。
 
@@ -75,19 +67,6 @@ permalink: /components/menu/
 
 ### 右键菜单
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `trigger` | 根菜单触发方式 | 右键菜单、触发方式 |
-| `options` | 命令树 | 右键菜单、定位策略 |
-| `align-point` | 按触发时的鼠标坐标定位；打开后保持该位置，再次右键时更新 | 右键菜单 |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 弹出方向 |
-| `strategy` | 根菜单及全部子菜单的定位策略 | 定位策略 |
-| `submenu-trigger` | 各级子菜单的展开方式，对所有层级统一生效 | 定位策略 |
-<!-- demo-config-notes:end -->
-
 在目标区域内点击鼠标右键触发，需要同时设置 `trigger="contextMenu"` 和 `align-point`。菜单固定在本次右键触发的位置，移动鼠标不会改变位置；再次右键时才更新定位点。
 
 <demo src="./__demos__/context-menu.vue"></demo>
@@ -101,6 +80,9 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOptio
 <demo src="./__demos__/trigger.vue"></demo>
 
 ### 弹出方向
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。子级沿阅读方向展开；进入子级与返回父级的左右键跟随当前方向，上下键与首尾定位保持顺序并跳过禁用项。挂载到外部容器的菜单继承来源方向，切换方向不改变选中值。
+
 使用 `placement` 设置菜单相对触发元素的首选方位，可选值见 Menu Props。空间不足时允许自动调整，最终位置可能与首选方位不同。
 
 <demo src="./__demos__/placement.vue"></demo>
@@ -135,25 +117,15 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOptio
 
 <demo src="./__demos__/footer.vue"></demo>
 
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。子级沿阅读方向展开；进入子级与返回父级的左右键跟随当前方向，上下键与首尾定位保持顺序并跳过禁用项。挂载到外部容器的菜单继承来源方向，切换方向不改变选中值。
-
-## 尺寸与阴影
-
-`size` 控制选项的行高与字号，`md` 保持默认主题；`elevation=true` 使用菜单默认阴影，`false` 取消阴影，数字使用对应的全局阴影层级。
-
 ## 键盘操作
 
 在触发元素上按 Enter、Space 或方向键进入菜单。菜单内使用上下键、Home/End 在可用选项间移动，Enter 或 Space 激活选项。前进方向键进入子菜单，后退方向键返回，方向随阅读方向变化。Escape 请求关闭最上层菜单，关闭后焦点返回触发元素。Tab 请求关闭并继续浏览器焦点导航；可编辑输入保留文本编辑按键。
 
 ## API
 
-### 主值与默认值
+### Menu Props
 
 使用普通 `v-model`。`modelValue` 表示选中选项的 value；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### Menu Props
 
 | 参数名 | 描述 | 类型 | 默认值 |
 | --- | --- | --- | :---: |
@@ -185,23 +157,6 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOptio
 | cover | 浮层是否覆盖触发器 | `boolean` | `false` |
 | elevation | 默认阴影、关闭阴影或指定层级 | `boolean / number` | `true` |
 
-### `MenuOptionData`
-
-| 字段 | 描述 | 类型 |
-| --- | --- | --- |
-| type | 普通命令、分组或分隔线 | `'item' \| 'group' \| 'divider'` |
-| label | 主内容 | `VNodeChild \| (context) => VNodeChild` |
-| icon | 前置图标 | `VNodeChild \| (context) => VNodeChild` |
-| extra | 右侧辅助内容，如快捷键 | `VNodeChild \| (context) => VNodeChild` |
-| value | 激活命令时传给事件的值 | `any` |
-| children | 子命令；普通项带 children 时成为子菜单 | `MenuOptionData[]` |
-| disabled | 禁用当前项及其后代 | `boolean` |
-| show | 是否渲染 | `boolean` |
-| ripple | 点击波纹配置（Cedar 不渲染波纹） | `boolean` |
-| props | 透传给命令行元素的 HTML 属性 | `HTMLAttributes` |
-
-渲染上下文为 `{ option, active, level }`。`type: 'group'` 只负责视觉分组，不增加子项层级；`type: 'divider'` 不可聚焦或激活。
-
 ### Menu Events
 
 | 事件名 | 描述 | 参数 |
@@ -227,15 +182,67 @@ SplitButton 已封装按钮与下拉命令菜单的组合，并通过 `MenuOptio
 | option-icon | 统一渲染选项图标 | `{ option, active, level }` |
 | option-extra | 统一渲染选项右侧内容 | `{ option, active, level }` |
 
-### `<MenuOption>`
+<span id="menuoption"></span>
 
-使用 MenuOption 编排 SplitButton 的附加操作，或在 `content` 中手写菜单项。通过 `label`、`value`、`disabled`、`ripple` 和 `highlight` 配置选项；`label` 渲染函数及 `default`、`icon`、`suffix` 插槽接收 `{ option, active, level }`，点击时触发 `click`。`highlight` 只控制视觉强调，不提交选中值。分组和子菜单通过 `options` 配置。
+### MenuOption Props
 
+在 Menu 的 `content` 插槽或 SplitButton 中使用 MenuOption。分组和子菜单通过 Menu 的 `options` 配置。
 
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `label` | 主内容；渲染函数接收 { option, active, level }。 | `MenuOptionLabel` | — |
+| `value` | 激活选项时向菜单提交的值。 | `any` | — |
+| `disabled` | 禁用此项。 | `boolean` | false |
+| `ripple` | 显示点击波纹。 | `boolean` | true |
+| `highlight` | 强调此项的外观，选中值保持原值。 | `boolean` | false |
+
+### MenuOption Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| click | 启用的选项被点击。 | `MouseEvent` |
+
+### MenuOption Slots
+
+| 插槽 | 内容 | 参数 |
+| --- | --- | --- |
+| default | 主内容 | `{ option, active, level }` |
+| icon | 前置图标 | `{ option, active, level }` |
+| suffix | 尾部内容 | `{ option, active, level }` |
 
 ### Menu Methods
 
 通过 `open()` 打开菜单、`close()` 关闭菜单、`resize()` 更新定位、`setReference(reference?)` 更换触发元素。
+
+## Types
+
+### MenuOptionData
+
+| 字段 | 描述 | 类型 |
+| --- | --- | --- |
+| type | 普通命令、分组或分隔线 | `'item' \| 'group' \| 'divider'` |
+| label | 主内容 | `VNodeChild \| (context) => VNodeChild` |
+| icon | 前置图标 | `VNodeChild \| (context) => VNodeChild` |
+| extra | 右侧辅助内容，如快捷键 | `VNodeChild \| (context) => VNodeChild` |
+| value | 激活命令时传给事件的值 | `any` |
+| children | 子命令；普通项带 children 时成为子菜单 | `MenuOptionData[]` |
+| disabled | 禁用当前项及其后代 | `boolean` |
+| show | 是否渲染 | `boolean` |
+| ripple | 点击波纹配置（Cedar 不渲染波纹） | `boolean` |
+| props | 透传给命令行元素的 HTML 属性 | `HTMLAttributes` |
+
+渲染上下文为 `{ option, active, level }`。`type: 'group'` 只负责视觉分组，不增加子项层级；`type: 'divider'` 不可聚焦或激活。
+
+```ts
+import {
+  Menu,
+  MenuOption,
+  type MenuProps,
+  type MenuInstance,
+  type MenuOptionProps,
+  type MenuOptionInstance,
+} from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

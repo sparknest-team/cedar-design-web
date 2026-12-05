@@ -14,7 +14,7 @@ permalink: /components/map/
 
 ## 内容与展示
 
-### 特殊说明
+### 接入地图 SDK
 
 当前未提供原 `map-core` 运行时依赖。应用可通过 `sdk` 显式传入 `MapSdk` 适配对象，包含 `Map`、`LngLat`、`MapService` 与 `SearchService`；未提供有效实现时显示降级状态。旧的全局接入仍可用，但显式适配器优先，不需要覆盖浏览器原生 `Map`。适配器需要按自身地图服务完成初始化、授权和资源释放。
 
@@ -27,15 +27,6 @@ permalink: /components/map/
 ## 数据与选项
 
 ### 国际地图配置
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `map-type` | 要显示的地图类型。 | 国际地图配置 |
-| `is-international` | 指示地图是否为谷歌地图。 | 国际地图配置 |
-<!-- demo-config-notes:end -->
 
 通过 `map-type="google"` 和 `is-international` 配置国际地图；未接入 SDK 时保留同样的降级展示。
 
@@ -118,8 +109,18 @@ SDK 初始化失败时会报告原始错误并显示重试按钮；初始化期�
 
 ## Types
 
-根入口和 `map` 子入口提供 `MapEmits` 和 `MapSelectEmits` 事件类型。
+```ts
+import {
+  Map,
+  MapSelect,
+  type MapProps,
+  type MapInstance,
+  type MapSelectProps,
+  type MapSelectInstance,
+} from '@cedar-design/ui-vue'
+```
 
+根入口和 `map` 子入口提供 `MapEmits` 和 `MapSelectEmits` 事件类型。
 
 ### valueKeyAlias
 

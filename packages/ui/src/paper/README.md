@@ -26,20 +26,9 @@ Paper 是承载内容的底层表面：背景、圆角、可选边框与阴影�
 
 ### 动态属性
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `bordered` | 显示边框，与 elevation 独立 | 动态属性 |
-| `round` | 50% 圆角；宽高相等时为圆形 | 动态属性 |
-| `radius` | 圆角，显式值优先于 round | 动态属性 |
-| `elevation` | false 关闭；true 使用 2 级；数字为 0–24 | 动态属性 |
-| `width` | 宽度 | 动态属性 |
-| `height` | 高度 | 动态属性 |
-<!-- demo-config-notes:end -->
-
 边框与阴影独立切换；显式 radius 优先于 round，取消显式值后恢复圆形。Paper 不提供按钮语义，示例在内部使用原生按钮，并由父级统计冒泡的 click。
+
+使用圆角和阴影调整表面外观，默认背景跟随主题。
 
 <demo src="./__demos__/live-properties.vue"></demo>
 
@@ -79,17 +68,15 @@ click 只通知并传递原始 MouseEvent，包含冒泡的子元素点击；@cl
 ## Types
 
 ```ts
+import { Paper, type PaperProps, type PaperInstance } from '@cedar-design/ui-vue'
+```
+
+```ts
 import Paper, { Paper as NamedPaper } from '@cedar-design/ui-vue/paper'
 import type { PaperProps, PaperInstance } from '@cedar-design/ui-vue'
 import type { PaperProps as SubPaperProps } from '@cedar-design/ui-vue/paper'
 const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefault() }
 ```
-
-## 使用说明
-
-
-
-默认背景使用主题表面色，默认不显示手形光标；通过尺寸、圆角、阴影和水波属性定制外观。
 
 ## CSS Variables
 

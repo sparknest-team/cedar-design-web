@@ -1,21 +1,18 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
-import { ref } from "vue";
-const value = ref("研发");
-const options = [{ value: "研发" }, { value: "研发平台" }, { value: "设计" }];
-const __demoAppearance = __demoReactive({ variant: "filled", size: "md" });
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, ref } from 'vue'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
+const value = ref('Engineering')
+const options = [{ value: 'Engineering' }, { value: 'Engineering platform' }, { value: 'Design' }]
+const __demoAppearance = __demoReactive({ variant: 'filled', size: 'md' })
+
 const demoCompareFields = [
-  { name: "variant", values: ["filled", "outline", "standard"] },
-  { name: "size", values: ["xs", "sm", "md", "lg", "xl"] },
-];
-const demoCompareAxis = demoRef("variant");
+  { name: 'variant', values: ['filled', 'outline', 'standard'] },
+  { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+]
+const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -49,7 +46,10 @@ const demoComparedOptions = demoComputed(
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"

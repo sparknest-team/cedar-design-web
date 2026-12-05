@@ -18,17 +18,6 @@ permalink: /components/count-to/
 
 ### 精度、时长与动画曲线
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `to` | 目标值 | 精度、时长与动画曲线 |
-| `precision` | 小数精度 | 精度、时长与动画曲线 |
-| `duration` | 动画持续时间（毫秒） | 精度、时长与动画曲线 |
-| `timing-function` | 动画缓动函数 | 精度、时长与动画曲线 |
-<!-- demo-config-notes:end -->
-
 比较小数精度对最终文本的影响，以及时长和缓动曲线对数字变化过程的影响；手动启动、暂停另行展示。
 
 <details>
@@ -62,16 +51,9 @@ permalink: /components/count-to/
 
 ### 手动控制
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `to` | 目标值 | 手动控制 |
-| `auto-start` | 是否自动开始播放动画 | 手动控制 |
-<!-- demo-config-notes:end -->
-
 设置 `auto-start` 为 `false`，通过 `start`、`pause`、`reset` 手动控制动画。
+
+KeepAlive 停用时暂停动画，再次激活后恢复。
 
 <demo src="./__demos__/manual.vue"></demo>
 
@@ -85,6 +67,8 @@ precision 支持 -292 到 292 的整数。非整数及非有限精度回退为 0
 
 ### 零时长与重新播放
 
+时长为有限非负毫秒数。0 在下一帧到达目标；负数、NaN 和无穷值会产生开发环境属性诊断，并安全地按 0 处理，不会持续请求动画帧。下一帧执行前暂停或卸载会取消本次完成。字符串时长保留原有 parseFloat 转换；reset 重新读取 auto-start。end 仍为普通通知，不等待监听器返回的 Promise。
+
 <demo src="./__demos__/zero-duration.vue"></demo>
 
 ### 更换曲线与重播
@@ -92,10 +76,6 @@ precision 支持 -292 到 292 的整数。非整数及非有限精度回退为 0
 修改 timing-function 在下一次 reset 生效（包括 from、to 或 duration 变化触发的重置），不自动重启当前播放。pause/start 继续原曲线；reset 使用最新函数创建新播放。省略函数恢复线性缓动。曲线可以提前到达目标值，但 end 仍在本次时长完成时通知。
 
 <demo src="./__demos__/easing-replay.vue"></demo>
-
-## 动画时长边界
-
-时长为有限非负毫秒数。0 在下一帧到达目标；负数、NaN 和无穷值会产生开发环境属性诊断，并安全地按 0 处理，不会持续请求动画帧。下一帧执行前暂停或卸载会取消本次完成。字符串时长保留原有 parseFloat 转换；reset 重新读取 auto-start。end 仍为普通通知，不等待监听器返回的 Promise。
 
 ## API
 
@@ -134,17 +114,9 @@ precision 支持 -292 到 292 的整数。非整数及非有限精度回退为 0
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { CountToProps, CountToInstance } from '@cedar-design/ui-vue'
+import { CountTo, type CountToProps, type CountToInstance } from '@cedar-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-动画在卸载及 KeepAlive 停用时暂停，重新激活后恢复；各实例的数值和动画状态独立。
 
 ## CSS Variables
 

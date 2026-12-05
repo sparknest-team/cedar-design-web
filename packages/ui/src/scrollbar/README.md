@@ -62,6 +62,10 @@ scrollTo(0,0)／单轴0是合法坐标，不用真值判断；恢复零位置也
 
 三个属性均可省略。hide、disable-horizontal、disable-vertical 是内部组合开关，不属于公开 ScrollbarProps。隐藏装饰轴不禁止原生内容滚动或公开滚动方法。
 
+id、dir、tabindex、role、aria-label 和普通 class/style 传到内层视口。需要键盘滚动时为视口提供 tabindex=0 和可读名称，聚焦后使用浏览器原生方向键或翻页键。交互内容保留各自的焦点和按键行为。
+
+横向公开坐标采用浏览器的原生 scrollLeft，不转换为统一正数。RTL 中 Chromium 可出现负值；将原生坐标传给 scrollLeft/scrollTo 即可，视觉滑块与原生坐标同步。不要把滑块内部偏移当作公开滚动坐标。
+
 ### Scrollbar Events
 
 | 事件名 | 描述 | 参数 |
@@ -87,6 +91,10 @@ scrollTo(0,0)／单轴0是合法坐标，不用真值判断；恢复零位置也
 ## Types
 
 ```ts
+import { Scrollbar, type ScrollbarProps, type ScrollbarInstance } from '@cedar-design/ui-vue'
+```
+
+```ts
 import Scrollbar from '@cedar-design/ui-vue/scrollbar'
 import type { ScrollbarProps, ScrollbarInstance } from '@cedar-design/ui-vue'
 import type { ScrollbarProps as SubScrollbarProps } from '@cedar-design/ui-vue/scrollbar'
@@ -96,12 +104,6 @@ const options: ScrollbarProps = {
   onScroll: (event: Event) => console.info(event.target),
 }
 ```
-
-### 焦点与阅读方向
-
-id、dir、tabindex、role、aria-label 和普通 class/style 传到内层视口。需要键盘滚动时为视口提供 tabindex=0 和可读名称，聚焦后使用浏览器原生方向键或翻页键。交互内容保留各自的焦点和按键行为。
-
-横向公开坐标采用浏览器的原生 scrollLeft，不转换为统一正数。RTL 中 Chromium 可出现负值；将原生坐标传给 scrollLeft/scrollTo 即可，视觉滑块与原生坐标同步。不要把滑块内部偏移当作公开滚动坐标。
 
 ## CSS Variables
 

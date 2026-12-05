@@ -17,34 +17,15 @@ import type { CascaderInstance, CascaderProps } from '@cedar-design/ui-vue'
 
 The candidate `options` prop accepts an array or `(query, { signal }) => array/Promise`. Components own loading, cancellation and stale results, and emit load-error on failure. Choice groups initialize with an empty query; searchable fields load when queries change. Root tree loaders remain independent of existing load-more child loading.
 
-## Reading direction
-
-Inherits source dir. Child columns, expansion icons and separators follow reading direction. Horizontal keys enter loaded children or return to the parent in the visible direction, skipping disabled children; vertical keys retain logical order. Search preserves native horizontal caret editing. Path and multiple-value arrays are not reversed. Clearing the last value while closed resets navigation before reopening.
-
 ## Basic examples
 
 ### Basic usage
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                             | Related examples                                   |
-| ------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `options`     | Tree options; leaf values must be unique in scalar mode; paths distinguish branches | Appearance configuration comparison, Control Sizes |
-| `clearable`   | Allow clearing; preserve disabled selections                                        | Appearance configuration comparison, Control Sizes |
-| `size`        | Supports all five sizes; inherits group/form settings                               | Control Sizes                                      |
-| `variant`     | filled, outline, standard; inherits InputGroup                                      | Control Sizes                                      |
-| `placeholder` | Placeholder                                                                         | Control Sizes                                      |
-| `multiple`    | Multiple selection; enables search by default                                       | Control Sizes                                      |
-
-<!-- demo-config-notes:end -->
 
 Choose an axis to compare its available values with the same content and model. Other settings remain unchanged while comparing.
 
@@ -62,21 +43,6 @@ Choose an axis to compare its available values with the same content and model. 
 ## Selection modes and paths
 
 ### Multiple
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration    | Purpose                                                                             | Related examples                    |
-| ---------------- | ----------------------------------------------------------------------------------- | ----------------------------------- |
-| `options`        | Tree options; leaf values must be unique in scalar mode; paths distinguish branches | Multiple, Check Strictly, Path Mode |
-| `placeholder`    | Placeholder                                                                         | Multiple, Check Strictly, Path Mode |
-| `multiple`       | Multiple selection; enables search by default                                       | Multiple, Check Strictly            |
-| `default-value`  | Default value (uncontrolled state)                                                  | Check Strictly, Path Mode           |
-| `expand-trigger` | Menu / List expansion: click or hover                                               | Check Strictly, Path Mode           |
-| `check-strictly` | Allow parent selection; unlink parent/child checks                                  | Check Strictly                      |
-
-<!-- demo-config-notes:end -->
 
 - `options`: Options for cascader
 - `placeholder`: Placeholder
@@ -100,6 +66,8 @@ Choose an axis to compare its available values with the same content and model. 
 - `path-mode`: Whether the value is a path
 - `default-value`: Default value (uncontrolled state)
 
+Inherits source dir. Child columns, expansion icons and separators follow reading direction. Horizontal keys enter loaded children or return to the parent in the visible direction, skipping disabled children; vertical keys retain logical order. Search preserves native horizontal caret editing. Path and multiple-value arrays are not reversed. Clearing the last value while closed resets navigation before reopening.
+
 <demo src="./__demos__/path-mode.vue"></demo>
 
 ### Clearable
@@ -114,20 +82,6 @@ Choose an axis to compare its available values with the same content and model. 
 
 ### Filterable
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration    | Purpose                                                                             | Related examples                         |
-| ---------------- | ----------------------------------------------------------------------------------- | ---------------------------------------- |
-| `options`        | Tree options; leaf values must be unique in scalar mode; paths distinguish branches | Filterable, Case Sensitive, Format Label |
-| `placeholder`    | Placeholder                                                                         | Filterable, Case Sensitive, Format Label |
-| `filterable`     | Enable search                                                                       | Filterable, Case Sensitive               |
-| `case-sensitive` | Case-sensitive built-in filtering; custom filters take priority                     | Case Sensitive                           |
-| `format-label`   | Format selected labels; use label slot for VNodes                                   | Format Label                             |
-
-<!-- demo-config-notes:end -->
-
 - `options`: Options for cascader
 - `placeholder`: Placeholder
 - `filterable`: Whether to allow searching
@@ -140,7 +94,9 @@ Choose an axis to compare its available values with the same content and model. 
 - `filterable`: Whether to allow searching
 - `placeholder`: Placeholder
 
-<demo src="./__demos__/case-sensitive.vue"></demo>
+`searchFields` / `search-fields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; fieldNames maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom callback. A custom callback takes precedence and decides case handling itself. Remote results use the existing protocol for disabling local filtering. Cascader retains path semantics and checks the configured fields on each path node.
+
+<demo src="./__demos__/case-sensitive.en-US.vue"></demo>
 
 ### Format Label
 
@@ -154,45 +110,19 @@ Choose an axis to compare its available values with the same content and model. 
 
 ### Interaction state comparison
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                             | Related examples             |
-| ------------- | ----------------------------------------------------------------------------------- | ---------------------------- |
-| `options`     | Tree options; leaf values must be unique in scalar mode; paths distinguish branches | Interaction state comparison |
-| `clearable`   | Allow clearing; preserve disabled selections                                        | Interaction state comparison |
-| `disabled`    | Whether disabled                                                                    | Interaction state comparison |
-
-<!-- demo-config-notes:end -->
-
 Toggle the state, interact with the component, and restore editing using the controls outside the specimen. Error appearance alone does not run validation.
 
-<demo src="./__demos__/state-lab.vue"></demo>
+<demo src="./__demos__/state-lab.en-US.vue"></demo>
 
 ## Configuration and composition
 
 ### Passthrough Options
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration         | Purpose                                                                                                                          | Related examples                         |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `edit-mode`           | Presentation                                                                                                                     | Passthrough Options, Copying and editing |
-| `options`             | Tree options; leaf values must be unique in scalar mode; paths distinguish branches                                              | Passthrough Options, Copying and editing |
-| `trigger-props`       | Menu Trigger props; field owns open state                                                                                        | Passthrough Options                      |
-| `open-trigger-target` | Pointer opening target: the whole field or only the suffix icon. Explicit keyboard opening and controlled open remain available. | Copying and editing                      |
-| `filterable`          | Enable search                                                                                                                    | Copying and editing                      |
-
-<!-- demo-config-notes:end -->
-
 - `open`: Whether to show the dropdown
 - `options`: Options for cascader
 - `trigger-props`: Trigger props of the drop-down menu
 
-<demo src="./__demos__/passthrough-options.vue"></demo>
+<demo src="./__demos__/passthrough-options.en-US.vue"></demo>
 
 ### Copying and editing
 
@@ -203,21 +133,6 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 ## Async loading and value resolution
 
 ### Loading
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                             | Related examples                  |
-| ------------- | ----------------------------------------------------------------------------------- | --------------------------------- |
-| `options`     | Tree options; leaf values must be unique in scalar mode; paths distinguish branches | Loading, Load More, Async Devices |
-| `placeholder` | Placeholder                                                                         | Loading, Load More, Async Devices |
-| `loading`     | Loading state; blocks selection and confirmation                                    | Loading, Async Devices            |
-| `load-more`   | Load children asynchronously; call done(children), or done() to allow retry         | Load More                         |
-| `path-mode`   | Return a complete path instead of a node value                                      | Async Devices                     |
-| `filterable`  | Enable search                                                                       | Async Devices                     |
-
-<!-- demo-config-notes:end -->
 
 - `options`: Options for cascader
 - `placeholder`: Placeholder
@@ -240,11 +155,7 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 - `path-mode`: Whether the value is a path
 - `filterable`: Whether to allow searching
 
-<demo src="./__demos__/async-devices.vue"></demo>
-
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
+<demo src="./__demos__/async-devices.en-US.vue"></demo>
 
 ## API
 
@@ -252,18 +163,11 @@ In direct mode, the hierarchical popup is a named dialog containing column menus
 
 When options are added or removed at the end of a virtual column, options still within the rendered range retain their nodes and focus. Switching parents does not reuse the previous column's scroll position. Options can unmount when removed or outside the virtual window; business code should retain any long-lived input state used by slots.
 
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### Cascader Props
+
+Set `empty-value` to `null` to submit null when cleared. In popup editing, confirm to save or cancel to keep the previous value.
+
+The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
 
 Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Clear values are `''` for single selection and `[]` for multiple selection. Select uses `undefined` when an actual empty-string option exists.
 
@@ -290,7 +194,7 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `focus-color`              | Custom per-instance focused color; prefer tokens for static themes                                                                                                                                                                                                       | `string`                                                                  | `—`                                                                |
 | `blur-color`               | Custom per-instance unfocused color; prefer tokens for static themes                                                                                                                                                                                                     | `string`                                                                  | `—`                                                                |
 | `loading`                  | Loading pauses selection, clearing, tag removal and confirmation; retains values while search and closing remain available.                                                                                                                                              | `boolean`                                                                 | `false`                                                            |
-| `loading-mode`             | Field loading presentation: default indicator or bottom indeterminate line.                                                                                                                                                                                              | `default / line`                                                          | `default`                                                          |
+| `loading-mode`             | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.                                                                         | `default / line`                                                          | `default`                                                          |
 | `search-fields`            | Fields used by built-in path search; defaults to label; custom filtering callbacks take precedence.                                                                                                                                                                      | `readonly OptionSearchField[]`<br>`OptionSearchField: 'label' \| 'value'` | `['label']`                                                        |
 | `read-pretty`              | Common pure-reading state, inherited from FormItem / Form when omitted; independent of readonly and disabled.                                                                                                                                                            | `boolean`                                                                 | `undefined`                                                        |
 | `empty-value`              | Clear output override; does not change empty-value recognition.                                                                                                                                                                                                          | `CascaderProps['emptyValue']`                                             | `undefined`                                                        |
@@ -320,6 +224,38 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `search-option-only-label` | Show node label only in search results                                                                                                                                                                                                                                   | `boolean`                                                                 | `false`                                                            |
 | `auto-fit-popup-width`     | Match Menu width to field                                                                                                                                                                                                                                                | `boolean`                                                                 | `false`                                                            |
 | `edit-mode`                | Field presentation; inherits FormItem / Form when omitted.                                                                                                                                                                                                               | `direct / click / dblclick`                                               | `direct`                                                           |
+| `empty-values`             | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                                                                                           | `readonly unknown[]`                                                      | Inherited                                                          |
+| `empty-text`               | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                                                                                                   | `string`                                                                  | `'-'`                                                              |
+
+Use `edit-mode` to configure editing; field > FormItem > Form precedence applies, defaulting to `direct`. Supported values: `direct / click / dblclick`. Non-direct modes open an editor through the field value. Single selection commits on choice by default; need-confirm enables a draft and confirmation. Multiple selection defaults to confirmation. Cancel, reset or enabling readPretty discards an uncommitted draft.
+
+Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
+
+`before-commit({ value, previousValue }, done, { signal })` can reject an overlay save. FormItem validates the candidate first and keeps the editor open on failure. `open / default-open / update:open` control the editor. Use `#read="{ value, text }"` to customize display. See the full field comparison in Form.
+
+Field editing uses edit-mode: Cedar supports direct/click/dblclick, and Maple supports direct/popup. The old menu/list/picker editing values are not retained. Popup editors reuse the existing option index, search, asynchronous loading and virtual-list algorithms.
+
+`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
+
+When an expandable option has unloaded children, Enter, Space, or the forward arrow starts lazy loading and displays its pending state. The forward arrow moves into children only if focus remains on the input or option that received the key. Search results do not expand children.
+
+`loadMore(option, done)` keeps a callback-only contract in the field and standalone panel. Call `done(children)` to accept children or `done()` to end waiting and allow retry. Only the first callback is accepted; return values, including a resolved Promise, do not replace `done`. A synchronous loader exception releases waiting and reaches Vue's `errorCaptured` / application `errorHandler`. The `load-error` event remains specific to the `options` data source; it does not report `loadMore` exceptions. Handle asynchronous callback-based request failures in business code and call `done()`.
+
+Replacing options, including nested mutations, field mappings or the loader invalidates old requests and cached lazy children. Unmounting or deactivation invalidates pending callbacks; stale results cannot modify replacement nodes or clear a newer request's pending state.
+
+Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
+
+Refresh can retry the component-owned asynchronous option source before the editor opens, using the existing AbortSignal, loading, and load-error protocol without opening the editor; static arrays do not create extra requests.
+
+The existing CascaderEditMode type is exported from both the component subentry and the root entry, matching the edit-mode values supported by the current platform.
+
+While manual loading or the current candidate request is active, selection fields preserve existing values and pause selection, clearing and tag removal. Blocked actions neither notify nor submit a model. Search text remains editable and disabled/readonly are not changed; set them separately to prevent searching.
+
+Deferred editor clearing and confirmation are unavailable while loading; cancellation and closing remain available. Actions return to their normal state after both the manual flag and current request finish, still respecting disabled options. Loading on free-text fields such as Input and AutoComplete continues to allow text editing and clearing.
+
+option({ data }) receives normalized CascaderOptionInfo; data.raw is the original option and data.path is the normalized root-to-current path. label({ data }) receives the field display item key/value/label/closable/tagProps. arrow-icon({ focus, menuOpen }) receives the real field focus and open state. read({ value, text }) retains null/undefined and the original model shape.
+
+Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadScope, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
 
 ### Cascader Events / Methods
 
@@ -373,6 +309,17 @@ Buttons, links, input controls, list options, tree nodes, grid cells, elements w
 
 ## Types
 
+```ts
+import {
+  Cascader,
+  CascaderPanel,
+  type CascaderInstance,
+  type CascaderPanelInstance,
+  type CascaderPanelProps,
+  type CascaderProps,
+} from '@cedar-design/ui-vue'
+```
+
 ### CascaderOption
 
 | Parameter | Description                           | Type                                      | Default |
@@ -390,56 +337,6 @@ The component exports the following types
 ```ts
 import type { CascaderProps } from '@cedar-design/ui-vue'
 ```
-
-### Editing and confirmation
-
-Use `edit-mode` to configure editing; field > FormItem > Form precedence applies, defaulting to `direct`. Supported values: `direct / click / dblclick`. Non-direct modes open an editor through the field value. Single selection commits on choice by default; need-confirm enables a draft and confirmation. Multiple selection defaults to confirmation. Cancel, reset or enabling readPretty discards an uncommitted draft.
-
-Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
-
-`before-commit({ value, previousValue }, done, { signal })` can reject an overlay save. FormItem validates the candidate first and keeps the editor open on failure. `open / default-open / update:open` control the editor. Use `#read="{ value, text }"` to customize display. See the full field comparison in Form.
-
-Field editing uses edit-mode: Cedar supports direct/click/dblclick, and Maple supports direct/popup. The old menu/list/picker editing values are not retained. Popup editors reuse the existing option index, search, asynchronous loading and virtual-list algorithms.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-### Search fields
-
-`searchFields` / `search-fields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; fieldNames maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom callback. A custom callback takes precedence and decides case handling itself. Remote results use the existing protocol for disabling local filtering. Cascader retains path semantics and checks the configured fields on each path node.
-
-## Configuring the cleared value
-
-`empty-value` defines the output of an existing clear action. Omission preserves the component fallback; supported types remain component-specific. It does not change empty-values recognition or Form reset defaults.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omission preserves the existing default. The UI displays null as blank without converting ordinary empty-string input to null. In confirmation mode, clearing changes the draft and confirm commits it; without confirmation, clearing commits directly.
-
-The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
-
-### Lazy-loading completion and errors
-
-When an expandable option has unloaded children, Enter, Space, or the forward arrow starts lazy loading and displays its pending state. The forward arrow moves into children only if focus remains on the input or option that received the key. Search results do not expand children.
-
-`loadMore(option, done)` keeps a callback-only contract in the field and standalone panel. Call `done(children)` to accept children or `done()` to end waiting and allow retry. Only the first callback is accepted; return values, including a resolved Promise, do not replace `done`. A synchronous loader exception releases waiting and reaches Vue's `errorCaptured` / application `errorHandler`. The `load-error` event remains specific to the `options` data source; it does not report `loadMore` exceptions. Handle asynchronous callback-based request failures in business code and call `done()`.
-
-Replacing options, including nested mutations, field mappings or the loader invalidates old requests and cached lazy children. Unmounting or deactivation invalidates pending callbacks; stale results cannot modify replacement nodes or clear a newer request's pending state.
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
-
-Refresh can retry the component-owned asynchronous option source before the editor opens, using the existing AbortSignal, loading, and load-error protocol without opening the editor; static arrays do not create extra requests.
-
-The existing CascaderEditMode type is exported from both the component subentry and the root entry, matching the edit-mode values supported by the current platform.
-
-### Selection actions during loading
-
-While manual loading or the current candidate request is active, selection fields preserve existing values and pause selection, clearing and tag removal. Blocked actions neither notify nor submit a model. Search text remains editable and disabled/readonly are not changed; set them separately to prevent searching.
-
-Deferred editor clearing and confirmation are unavailable while loading; cancellation and closing remain available. Actions return to their normal state after both the manual flag and current request finish, still respecting disabled options. Loading on free-text fields such as Input and AutoComplete continues to allow text editing and clearing.
-
-option({ data }) receives normalized CascaderOptionInfo; data.raw is the original option and data.path is the normalized root-to-current path. label({ data }) receives the field display item key/value/label/closable/tagProps. arrow-icon({ focus, menuOpen }) receives the real field focus and open state. read({ value, text }) retains null/undefined and the original model shape.
-
-Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadScope, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
-
-Follow-up acceptance testing (not yet completed): use real screen readers, such as VoiceOver and NVDA, with supported browsers to verify spoken field names, hierarchical navigation and expansion state, search and selection, single and multiple selection, virtual lists, and form errors.
 
 ## CSS Variables
 

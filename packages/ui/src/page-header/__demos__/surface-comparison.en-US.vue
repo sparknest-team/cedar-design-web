@@ -1,46 +1,38 @@
 <script setup lang="ts">
-import { Message } from "@cedar-design/ui-vue";
-import { proxyRefs as demoProxyRefs } from "vue";
+import { proxyRefs as demoProxyRefs } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
 
 const scene2 = demoProxyRefs(
   (() => {
-    const onFollow = () => Message.success("已关注项目");
-    return { onFollow };
+    const onFollow = () => Message.success('Followed projects')
+    return { onFollow }
   })(),
-);
+)
 </script>
 
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="breadcrumb"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="breadcrumb">
       <h4>breadcrumb</h4>
       <c-card variant="outline" size="md">
-        <c-page-header title="设计系统" subtitle="项目概览">
+        <c-page-header title="Design system" subtitle="Project overview">
           <template #header>
             <c-breadcrumb>
-              <c-breadcrumb-item>工作台</c-breadcrumb-item>
-              <c-breadcrumb-item>项目</c-breadcrumb-item>
-              <c-breadcrumb-item>设计系统</c-breadcrumb-item>
+              <c-breadcrumb-item>Workspace</c-breadcrumb-item>
+              <c-breadcrumb-item>Project</c-breadcrumb-item>
+              <c-breadcrumb-item>Design system</c-breadcrumb-item>
             </c-breadcrumb>
           </template>
         </c-page-header>
       </c-card>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="transparent"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="transparent">
       <h4>transparent</h4>
       <c-card variant="tonal" size="md">
-        <c-page-header title="设计系统" subtitle="项目概览">
-          <template #extra
-            ><c-button @click="scene2.onFollow">关注</c-button></template
-          >
-          <span>页头默认透明，可以融入页面背景。</span>
+        <c-page-header title="Design system" subtitle="Project overview">
+          <template #extra><c-button @click="scene2.onFollow">Follow</c-button></template>
+          <span>The transparent header blends into the background.</span>
         </c-page-header>
       </c-card>
     </section>

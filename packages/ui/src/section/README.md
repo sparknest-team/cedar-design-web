@@ -62,6 +62,12 @@ heading-line 在标题后绘制装饰线，操作放入 extra 插槽。
 
 默认插槽承载正文。title 和 description 插槽优先于同名属性。extra 插槽承载操作。
 
+## Types
+
+```ts
+import { Section, type SectionProps, type SectionInstance } from '@cedar-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

@@ -5,7 +5,7 @@ permalink: /en/components/descriptions/
 
 # Descriptions
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Present labeled values in a structured layout.
 
 ## Basic examples
 
@@ -19,19 +19,7 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Label Text Alignment
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Description-list data | Label Text Alignment, Layout Pattern |
-| `title` | Description-list title | Label Text Alignment, Layout Pattern |
-| `layout` | Description-list arrangement | Label Text Alignment, Layout Pattern |
-| `align` | Text alignment | Label Text Alignment |
-| `size` | Description-list size | Layout Pattern |
-| `bordered` | Whether to show border | Layout Pattern |
-<!-- demo-config-notes:end -->
-
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Labels and values follow reading order, with logical boundaries and default alignment. Changing direction does not reverse records, column definitions or span meanings.
 
 - `data`: Supplies the example data.
 - `align`: Controls alignment on the cross axis.
@@ -49,19 +37,6 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Singel Column Style
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Description-list data | Singel Column Style, Border Background List |
-| `title` | Description-list title | Singel Column Style, Border Background List |
-| `column` | Items per row. Responsive configuration is supported since 2.20.0; see Grid | Singel Column Style |
-| `size` | Description-list size | Singel Column Style |
-| `bordered` | Whether to show border | Border Background List |
-<!-- demo-config-notes:end -->
-
-
 - `data`: Supplies the example data.
 - `size`: Controls the component size.
 
@@ -73,27 +48,23 @@ Start with the basic example, then compare related settings before moving to con
 
 <demo src="./__demos__/border-background-list.vue"></demo>
 
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Labels and values follow reading order, with logical boundaries and default alignment. Changing direction does not reverse records, column definitions or span meanings.
-
 ## API
 
 ### Descriptions Props
 
-| Prop | Description | Type | Default |
-| ------------ | ------------------------------------------------------------------ | :---------------------------------------------------------------------------------------: | :------------- |
-| data | Description-list data | `DescData[]` | `[]` |
-| column | Items per row. Responsive configuration is supported since 2.20.0; see Grid | `number \| ResponsiveValue` | `3` |
-| title | Description-list title | `string` | `-` |
-| layout | Description-list arrangement | `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'` | `'horizontal'` |
-| align | Text alignment | `TextAlign \| { label?: TextAlign; value?: TextAlign }`<br>`TextAlign: 'center' \| 'left' \| 'right'` | `'left'` |
-| size | Description-list size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `-` |
-| bordered | Whether to show border | `boolean` | `false` |
-| label-style | Label styles | `CSSProperties` | `-` |
-| value-style | Content styles | `CSSProperties` | `-` |
-| table-layout | Table-style `layout-fixed`; setting `fixed` distributes widths evenly | `'auto' \| 'fixed'` | `'auto'` |
-| aria-label | Accessible description-list label | `string` | `-` |
+| Prop         | Description                                                                 |                                                 Type                                                  | Default        |
+| ------------ | --------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------: | :------------- |
+| data         | Description-list data                                                       |                                             `DescData[]`                                              | `[]`           |
+| column       | Items per row. Responsive configuration is supported since 2.20.0; see Grid |                                      `number \| ResponsiveValue`                                      | `3`            |
+| title        | Description-list title                                                      |                                               `string`                                                | `-`            |
+| layout       | Description-list arrangement                                                |       `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'`       | `'horizontal'` |
+| align        | Text alignment                                                              | `TextAlign \| { label?: TextAlign; value?: TextAlign }`<br>`TextAlign: 'center' \| 'left' \| 'right'` | `'left'`       |
+| size         | Description-list size                                                       |                                `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                 | `-`            |
+| bordered     | Whether to show border                                                      |                                               `boolean`                                               | `false`        |
+| label-style  | Label styles                                                                |                                            `CSSProperties`                                            | `-`            |
+| value-style  | Content styles                                                              |                                            `CSSProperties`                                            | `-`            |
+| table-layout | Table-style `layout-fixed`; setting `fixed` distributes widths evenly       |                                          `'auto' \| 'fixed'`                                          | `'auto'`       |
+| aria-label   | Accessible description-list label                                           |                                               `string`                                                | `-`            |
 
 In data mode, slot `index` in `label` and `value` is the zero-based position in the original `data` array, independent of columns and layout.
 
@@ -101,43 +72,54 @@ Columns and each span must be finite positive integers, including responsive val
 
 ### Descriptions Slots
 
-| Slot | Description | Prop |
-| ------ | :------: | ------------------------------------------------------ |
-| default | Item list; takes precedence over data | - |
-| value | Content | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| label | Label | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| title | Title | - |
+| Slot    |              Description              | Prop                                                                     |
+| ------- | :-----------------------------------: | ------------------------------------------------------------------------ |
+| default | Item list; takes precedence over data | -                                                                        |
+| value   |                Content                | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
+| label   |                 Label                 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
+| title   |                 Title                 | -                                                                        |
 
 ### DescriptionsItem Props
 
-| Prop | Description | Type | Default |
-| ----- | -------- | :------: | :----- |
-| span | Column span | `number` | `1` |
-| label | Label | `string` | `-` |
+| Prop  | Description |   Type   | Default |
+| ----- | ----------- | :------: | :------ |
+| span  | Column span | `number` | `1`     |
+| label | Label       | `string` | `-`     |
 
 ### DescriptionsItem Slots
 
-| Slot | Description | Prop |
-| ------- | :--: | ---- |
-| default | Content | - |
-| label | Label | - |
+| Slot    | Description | Prop |
+| ------- | :---------: | ---- |
+| default |   Content   | -    |
+| label   |    Label    | -    |
 
 ## Types
+
+```ts
+import {
+  Descriptions,
+  DescriptionsItem,
+  type DescriptionsInstance,
+  type DescriptionsItemInstance,
+  type DescriptionsItemProps,
+  type DescriptionsProps,
+} from '@cedar-design/ui-vue'
+```
 
 Public types include `DescData`, `DescLayout`, `DescriptionsSlotScope`, `DescriptionsSlots`, and `DescriptionsItemSlots`.
 
 ### DescData
 
-| Parameter | Description | Type | Default |
-| ------ | -------- | -------------------------- | :----: |
-| label | Label | `string \| RenderFunction` | `-` |
-| value | Data | `string \| RenderFunction` | `-` |
-| span | Column span | `number` | `-` |
+| Parameter | Description | Type                       | Default |
+| --------- | ----------- | -------------------------- | :-----: |
+| label     | Label       | `string \| RenderFunction` |   `-`   |
+| value     | Data        | `string \| RenderFunction` |   `-`   |
+| span      | Column span | `number`                   |   `-`   |
 
 The component exports the following types
 
 ```ts
-import type { DescriptionsProps } from "@cedar-design/ui-vue";
+import type { DescriptionsProps } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
@@ -148,49 +130,49 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-descriptions-border-bg-label` | `var(--c-color-fill-1)` | `background-color` |
-| `--c-descriptions-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end` |
-| `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
-| `--c-descriptions-border-item-size-lg-padding-vertical` | `9px` | `padding` |
-| `--c-descriptions-border-item-size-md-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
-| `--c-descriptions-border-item-size-md-padding-vertical` | `5px` | `padding` |
-| `--c-descriptions-border-item-size-sm-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
-| `--c-descriptions-border-item-size-sm-padding-vertical` | `3px` | `padding` |
-| `--c-descriptions-border-item-size-xl-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
-| `--c-descriptions-border-item-size-xl-padding-vertical` | `var(--c-spacing-6)` | `padding` |
-| `--c-descriptions-border-item-size-xs-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
-| `--c-descriptions-border-item-size-xs-padding-vertical` | `3px` | `padding` |
-| `--c-descriptions-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-descriptions-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end` |
-| `--c-descriptions-border-width` | `1px` | `border`, `border-bottom`, `border-inline-end` |
-| `--c-descriptions-font-size-title` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-descriptions-font-weight-text-label` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-descriptions-font-weight-text-value` | `var(--c-font-weight-400)` | `font-weight` |
-| `--c-descriptions-font-weight-title` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-descriptions-inline-vertical-padding-extra` | `5px` | `padding` |
-| `--c-descriptions-item-label-inline-margin-bottom` | `var(--c-spacing-1)` | `margin-bottom` |
-| `--c-descriptions-item-label-inline-margin-right` | `var(--c-spacing-2)` | `margin-inline-end` |
-| `--c-descriptions-item-label-padding-x` | `var(--c-spacing-2)` | `padding` |
-| `--c-descriptions-item-size-lg-spacing-bottom` | `var(--c-spacing-6)` | `padding-bottom` |
-| `--c-descriptions-item-size-md-spacing-bottom` | `var(--c-spacing-4)` | `padding`, `padding-bottom` |
-| `--c-descriptions-item-size-sm-spacing-bottom` | `var(--c-spacing-2)` | `padding-bottom` |
-| `--c-descriptions-item-size-xl-spacing-bottom` | `var(--c-spacing-7)` | `padding-bottom` |
-| `--c-descriptions-item-size-xs-spacing-bottom` | `var(--c-spacing-1)` | `padding-bottom` |
-| `--c-descriptions-size-lg-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-lg-title-margin-bottom` | `var(--c-spacing-8)` | `margin-bottom` |
-| `--c-descriptions-size-md-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-md-title-margin-bottom` | `var(--c-spacing-7)` | `margin-bottom` |
-| `--c-descriptions-size-sm-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-sm-title-margin-bottom` | `var(--c-spacing-4)` | `margin-bottom` |
-| `--c-descriptions-size-xl-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-xl-title-margin-bottom` | `var(--c-spacing-8)` | `margin-bottom` |
-| `--c-descriptions-size-xs-font-size-text` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-descriptions-size-xs-title-margin-bottom` | `var(--c-spacing-3)` | `margin-bottom` |
-| `--c-descriptions-text-color-label` | `var(--c-color-text-3)` | `color` |
-| `--c-descriptions-text-color-value` | `var(--c-color-text-1)` | `color` |
-| `--c-descriptions-title-color` | `var(--c-color-text-1)` | `color` |
+| Variable                                                  | Default / condition          | Affected styles                                |
+| --------------------------------------------------------- | ---------------------------- | ---------------------------------------------- |
+| `--c-descriptions-border-bg-label`                        | `var(--c-color-fill-1)`      | `background-color`                             |
+| `--c-descriptions-border-color`                           | `var(--c-color-neutral-3)`   | `border`, `border-bottom`, `border-inline-end` |
+| `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-spacing-8)`         | `padding`, `padding-inline-end`                |
+| `--c-descriptions-border-item-size-lg-padding-vertical`   | `9px`                        | `padding`                                      |
+| `--c-descriptions-border-item-size-md-padding-horizontal` | `var(--c-spacing-8)`         | `padding`, `padding-inline-end`                |
+| `--c-descriptions-border-item-size-md-padding-vertical`   | `5px`                        | `padding`                                      |
+| `--c-descriptions-border-item-size-sm-padding-horizontal` | `var(--c-spacing-8)`         | `padding`, `padding-inline-end`                |
+| `--c-descriptions-border-item-size-sm-padding-vertical`   | `3px`                        | `padding`                                      |
+| `--c-descriptions-border-item-size-xl-padding-horizontal` | `var(--c-spacing-8)`         | `padding`, `padding-inline-end`                |
+| `--c-descriptions-border-item-size-xl-padding-vertical`   | `var(--c-spacing-6)`         | `padding`                                      |
+| `--c-descriptions-border-item-size-xs-padding-horizontal` | `var(--c-spacing-8)`         | `padding`, `padding-inline-end`                |
+| `--c-descriptions-border-item-size-xs-padding-vertical`   | `3px`                        | `padding`                                      |
+| `--c-descriptions-border-radius`                          | `var(--c-border-radius-md)`  | `border-radius`                                |
+| `--c-descriptions-border-style`                           | `solid`                      | `border`, `border-bottom`, `border-inline-end` |
+| `--c-descriptions-border-width`                           | `1px`                        | `border`, `border-bottom`, `border-inline-end` |
+| `--c-descriptions-font-size-title`                        | `var(--c-font-size-title-1)` | `font-size`                                    |
+| `--c-descriptions-font-weight-text-label`                 | `var(--c-font-weight-500)`   | `font-weight`                                  |
+| `--c-descriptions-font-weight-text-value`                 | `var(--c-font-weight-400)`   | `font-weight`                                  |
+| `--c-descriptions-font-weight-title`                      | `var(--c-font-weight-500)`   | `font-weight`                                  |
+| `--c-descriptions-inline-vertical-padding-extra`          | `5px`                        | `padding`                                      |
+| `--c-descriptions-item-label-inline-margin-bottom`        | `var(--c-spacing-1)`         | `margin-bottom`                                |
+| `--c-descriptions-item-label-inline-margin-right`         | `var(--c-spacing-2)`         | `margin-inline-end`                            |
+| `--c-descriptions-item-label-padding-x`                   | `var(--c-spacing-2)`         | `padding`                                      |
+| `--c-descriptions-item-size-lg-spacing-bottom`            | `var(--c-spacing-6)`         | `padding-bottom`                               |
+| `--c-descriptions-item-size-md-spacing-bottom`            | `var(--c-spacing-4)`         | `padding`, `padding-bottom`                    |
+| `--c-descriptions-item-size-sm-spacing-bottom`            | `var(--c-spacing-2)`         | `padding-bottom`                               |
+| `--c-descriptions-item-size-xl-spacing-bottom`            | `var(--c-spacing-7)`         | `padding-bottom`                               |
+| `--c-descriptions-item-size-xs-spacing-bottom`            | `var(--c-spacing-1)`         | `padding-bottom`                               |
+| `--c-descriptions-size-lg-font-size-text`                 | `var(--c-font-size-body-3)`  | `font-size`                                    |
+| `--c-descriptions-size-lg-title-margin-bottom`            | `var(--c-spacing-8)`         | `margin-bottom`                                |
+| `--c-descriptions-size-md-font-size-text`                 | `var(--c-font-size-body-3)`  | `font-size`                                    |
+| `--c-descriptions-size-md-title-margin-bottom`            | `var(--c-spacing-7)`         | `margin-bottom`                                |
+| `--c-descriptions-size-sm-font-size-text`                 | `var(--c-font-size-body-3)`  | `font-size`                                    |
+| `--c-descriptions-size-sm-title-margin-bottom`            | `var(--c-spacing-4)`         | `margin-bottom`                                |
+| `--c-descriptions-size-xl-font-size-text`                 | `var(--c-font-size-body-3)`  | `font-size`                                    |
+| `--c-descriptions-size-xl-title-margin-bottom`            | `var(--c-spacing-8)`         | `margin-bottom`                                |
+| `--c-descriptions-size-xs-font-size-text`                 | `var(--c-font-size-body-1)`  | `font-size`                                    |
+| `--c-descriptions-size-xs-title-margin-bottom`            | `var(--c-spacing-3)`         | `margin-bottom`                                |
+| `--c-descriptions-text-color-label`                       | `var(--c-color-text-3)`      | `color`                                        |
+| `--c-descriptions-text-color-value`                       | `var(--c-color-text-1)`      | `color`                                        |
+| `--c-descriptions-title-color`                            | `var(--c-color-text-1)`      | `color`                                        |
 
 </div>
 

@@ -5,7 +5,7 @@ permalink: /en/components/carousel/
 
 # Carousel
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Present a sequence of slides that users can navigate or play automatically.
 
 ## Basic examples
 
@@ -16,20 +16,6 @@ Start with the basic example, then compare related settings before moving to con
 ## Direction and layout
 
 ### Vertical
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `slides-per-view` | Visible count; auto uses item size | Multi Slides, Centered Slides, Auto Sized |
-| `space-between` | Item gap; numbers/numeric strings are px | Multi Slides, Centered Slides, Auto Sized |
-| `draggable` | Mouse dragging, independent of touch | Multi Slides, Auto Sized |
-| `centered-slides` | Center active slide | centered-slides、auto-sized |
-| `orientation` | Horizontal/vertical axis of carousel sliding, default horizontal; does not determine indicator position | Vertical |
-| `model-value` | Controlled one-based slide number | Multi Slides |
-<!-- demo-config-notes:end -->
-
 
 - `orientation`: Controls the content direction.
 
@@ -57,18 +43,6 @@ Preview configuration: `:slides-per-view="1.5"`, `:space-between="10"`, `centere
 
 ### Navigation
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `show-arrow` | Arrow visibility | Navigation |
-| `indicator-type` | Indicator appearance | Indicator style and position |
-| `indicator-position` | Indicator edge or outer region of the carousel container, default bottom. Not a trigger-relative popup placement | Indicator style and position |
-| `effect` | Effect; all supported by both libraries | Transition effects |
-<!-- demo-config-notes:end -->
-
-
 Preview configuration: `show-arrow="always"`, `show-arrow="hover"`.
 
 <demo src="./__demos__/navigation.vue"></demo>
@@ -87,25 +61,11 @@ Change adjacent slides to compare fade, card and slide effects independently of 
 
 ### Custom Indicator
 
-<demo src="./__demos__/custom-indicator.vue"></demo>
+<demo src="./__demos__/custom-indicator.en-US.vue"></demo>
 
 ## Playback and interaction
 
 ### Forbid Loop
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `height` | Container height; numbers are px | Autoplay, Controlled, Interactive Content |
-| `keyboard` | Scoped arrow/Home/End navigation | Keyboard, Controlled, Interactive Content |
-| `auto-play` | Autoplay configuration | Autoplay, Auto Play Hover |
-| `draggable` | Mouse dragging, independent of touch | controlled、interactive-content |
-| `loop` | Loop without duplicating instances | Forbid Loop |
-| `trigger` | Indicator trigger | Trigger |
-<!-- demo-config-notes:end -->
-
 
 Preview configuration: `:loop="false"`.
 
@@ -115,7 +75,7 @@ Preview configuration: `:loop="false"`.
 
 - `height`: Constrains the component height.
 
-<demo src="./__demos__/autoplay.vue"></demo>
+<demo src="./__demos__/autoplay.en-US.vue"></demo>
 
 ### Auto Play Hover
 
@@ -161,26 +121,11 @@ Preview configuration: `keyboard`.
 
 ### Scheduler Lifecycle
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `auto-play` | Autoplay configuration | Scheduler Lifecycle |
-| `move-speed` | Explicit duration in milliseconds | Scheduler Lifecycle |
-| `height` | Container height; numbers are px | Scheduler Lifecycle |
-| `keyboard` | Scoped arrow/Home/End navigation | Scheduler Lifecycle |
-| `mousewheel` | Wheel navigation | Scheduler Lifecycle |
-<!-- demo-config-notes:end -->
-
-
 - `height`: Constrains the component height.
 
 <demo src="./__demos__/scheduler-lifecycle.en-US.vue"></demo>
 
-## Usage notes
-
-### Looping and autoplay
+## Looping and autoplay
 
 Each slide always has one component instance. Ordinary previous/next navigation recycles positions after the departing slide exits. Multi-slide or centered jumps that would require one slide in two positions settle immediately without animation, cloning interactive content or queuing unlimited transitions. Fewer items than visible slides are not cloned to fill space. Accessible names follow global Locale; explicit label props take precedence.
 
@@ -196,43 +141,42 @@ Slide numbers start at 1; finite fractions are truncated toward zero and then wr
 
 ## API
 
-### Value and default value
+### Carousel Props
 
 Use ordinary `v-model`. `modelValue` is the current slide number, starting at 1. `defaultValue` initializes uncontrolled state only on creation; later changes do not reset it. An explicit bound value takes precedence. Initialization does not emit `update:modelValue`.
 
-### Carousel Props
-
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| `model-value` | Controlled one-based slide number | `number` | `undefined` |
-| `default-value` | Uncontrolled initial index | `number` | `1` |
-| `loop` | Loop without duplicating instances | `boolean` | `true` |
-| `auto-play` | Autoplay configuration | `boolean \| number \| CarouselAutoPlayConfig` | `false` |
-| `move-speed` | Explicit duration in milliseconds | `number` | `undefined (token)` |
-| `trigger` | Indicator trigger | `click \| hover` | `click` |
-| `orientation` | Horizontal/vertical axis of carousel sliding, default horizontal; does not determine indicator position | `horizontal \| vertical` | `horizontal` |
-| `show-arrow` | Arrow visibility | `always \| hover \| never` | `always` |
-| `arrow-class` | Additional arrow class | `string` | `undefined` |
-| `indicator` | Show indicators | `boolean` | `true` |
-| `indicator-type` | Indicator appearance | `dot \| line \| slider` | `dot` |
-| `indicator-position` | Indicator edge or outer region of the carousel container, default bottom. Not a trigger-relative popup placement | `bottom \| top \| left \| right \| outer` | `bottom` |
-| `indicator-class` | Additional indicator class | `string` | `undefined` |
-| `indicator-color` | Custom indicator background | `string` | `undefined` |
-| `height` | Container height; numbers are px | `number \| string` | `undefined` |
-| `transition-timing-function` | Explicit timing function | `string` | `undefined (token)` |
-| `touchable` | Touch dragging | `boolean` | `true` |
-| `draggable` | Mouse dragging, independent of touch | `boolean` | `false` |
-| `mousewheel` | Wheel navigation | `boolean` | `false` |
-| `keyboard` | Scoped arrow/Home/End navigation | `boolean` | `false` |
-| `slides-per-view` | Visible count; auto uses item size | `number \| auto` | `1` |
-| `space-between` | Item gap; numbers/numeric strings are px | `number \| string` | `0` |
-| `effect` | Effect; all supported by both libraries | `slide \| fade \| card` | `slide` |
-| `centered-slides` | Center active slide | `boolean` | `false` |
-| `aria-label` | Carousel accessible name | `string` | Locale |
-| `previous-button-aria-label` | Previous button accessible name | `string` | Locale |
-| `next-button-aria-label` | Next button accessible name | `string` | Locale |
+| Prop                         | Description                                                                                                      | Type                                          | Default             |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------- |
+| `model-value`                | Controlled one-based slide number                                                                                | `number`                                      | `undefined`         |
+| `default-value`              | Uncontrolled initial index                                                                                       | `number`                                      | `1`                 |
+| `loop`                       | Loop without duplicating instances                                                                               | `boolean`                                     | `true`              |
+| `auto-play`                  | Autoplay configuration                                                                                           | `boolean \| number \| CarouselAutoPlayConfig` | `false`             |
+| `move-speed`                 | Explicit duration in milliseconds                                                                                | `number`                                      | `undefined (token)` |
+| `trigger`                    | Indicator trigger                                                                                                | `click \| hover`                              | `click`             |
+| `orientation`                | Horizontal/vertical axis of carousel sliding, default horizontal; does not determine indicator position          | `horizontal \| vertical`                      | `horizontal`        |
+| `show-arrow`                 | Arrow visibility                                                                                                 | `always \| hover \| never`                    | `always`            |
+| `arrow-class`                | Additional arrow class                                                                                           | `string`                                      | `undefined`         |
+| `indicator`                  | Show indicators                                                                                                  | `boolean`                                     | `true`              |
+| `indicator-type`             | Indicator appearance                                                                                             | `dot \| line \| slider`                       | `dot`               |
+| `indicator-position`         | Indicator edge or outer region of the carousel container, default bottom. Not a trigger-relative popup placement | `bottom \| top \| left \| right \| outer`     | `bottom`            |
+| `indicator-class`            | Additional indicator class                                                                                       | `string`                                      | `undefined`         |
+| `indicator-color`            | Custom indicator background                                                                                      | `string`                                      | `undefined`         |
+| `height`                     | Container height; numbers are px                                                                                 | `number \| string`                            | `undefined`         |
+| `transition-timing-function` | Explicit timing function                                                                                         | `string`                                      | `undefined (token)` |
+| `touchable`                  | Touch dragging                                                                                                   | `boolean`                                     | `true`              |
+| `draggable`                  | Mouse dragging, independent of touch                                                                             | `boolean`                                     | `false`             |
+| `mousewheel`                 | Wheel navigation                                                                                                 | `boolean`                                     | `false`             |
+| `keyboard`                   | Scoped arrow/Home/End navigation                                                                                 | `boolean`                                     | `false`             |
+| `slides-per-view`            | Visible count; auto uses item size                                                                               | `number \| auto`                              | `1`                 |
+| `space-between`              | Item gap; numbers/numeric strings are px                                                                         | `number \| string`                            | `0`                 |
+| `effect`                     | Effect; all supported by both libraries                                                                          | `slide \| fade \| card`                       | `slide`             |
+| `centered-slides`            | Center active slide                                                                                              | `boolean`                                     | `false`             |
+| `aria-label`                 | Carousel accessible name                                                                                         | `string`                                      | Locale              |
+| `previous-button-aria-label` | Previous button accessible name                                                                                  | `string`                                      | Locale              |
+| `next-button-aria-label`     | Next button accessible name                                                                                      | `string`                                      | Locale              |
 
 ### Model and interaction
+
 Public slide numbers start at 1. Controlled actions emit update:model-value, then change(slideNumber, previousSlideNumber, isManual), and do not move until the parent accepts current. External assignments do not emit change. Method option event:false suppresses only change, not the model proposal. isManual is true for user actions and false for autoplay.
 
 loop moves existing children across boundaries without cloning component instances. Without looping or centering, the final viewport is clamped to avoid empty space; selection can move within the final visible group without moving the track. Partly visible slides remain accessible; fully offscreen slides are inert. fade displays one slide. auto uses explicit CarouselItem width horizontally or height vertically; vertical mode requires a container height. Only CarouselItem children, including those inside Vue Fragments, count as slides; comments and ordinary elements do not.
@@ -240,28 +184,41 @@ loop moves existing children across boundaries without cloning component instanc
 auto-play=true uses 3000ms and pauses on hover; a number sets milliseconds without hover pausing; an object configures interval/hoverToPause. Focus within, dragging, hidden documents/ancestors and KeepAlive deactivation always pause playback. Reduced-motion preferences are respected. Interactive children such as inputs/buttons keep native behavior; mark custom interactive areas with data-carousel-no-drag. show-arrow=hover also shows arrows on keyboard focus.
 
 ### Carousel Events
-| Event | Arguments |
-| --- | --- |
-| update:model-value | slideNumber: number |
-| change | slideNumber: number, previousSlideNumber: number, isManual: boolean |
+
+| Event              | Arguments                                                           |
+| ------------------ | ------------------------------------------------------------------- |
+| update:model-value | slideNumber: number                                                 |
+| change             | slideNumber: number, previousSlideNumber: number, isManual: boolean |
 
 ### Carousel Slots
-| Slot | Arguments |
-| --- | --- |
-| default | CarouselItem |
+
+| Slot                    | Arguments                                                 |
+| ----------------------- | --------------------------------------------------------- |
+| default                 | CarouselItem                                              |
 | prev / next / indicator | { slideNumber, length, hovering, prev, next, to, resize } |
 
 ### Carousel Methods
-| Method | Signature |
-| --- | --- |
-| prev / next | (options?: CarouselToOptions) => void |
-| to | (slideNumber: number, options?: CarouselToOptions) => void |
-| resize | () => void |
+
+| Method      | Signature                                                  |
+| ----------- | ---------------------------------------------------------- |
+| prev / next | (options?: CarouselToOptions) => void                      |
+| to          | (slideNumber: number, options?: CarouselToOptions) => void |
+| resize      | () => void                                                 |
 
 CarouselItem has no own props, events or methods. Its default slot supplies slide content.
 
 ## Types
-CarouselProps, CarouselItemProps, CarouselInstance, CarouselItemInstance, CarouselEmits, CarouselSlots, CarouselItemSlots, CarouselExpose, CarouselSlotScope, CarouselToOptions, CarouselChangeData, CarouselOrientation, CarouselEffect, CarouselAutoPlayConfig, CarouselArrowType, CarouselIndicatorType, CarouselIndicatorPosition, CarouselTriggerEvent.
+
+```ts
+import {
+  Carousel,
+  CarouselItem,
+  type CarouselInstance,
+  type CarouselItemInstance,
+  type CarouselItemProps,
+  type CarouselProps,
+} from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 
@@ -271,34 +228,34 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-carousel-arrow-background` | `rgb(0 0 0 / 35%)` | `background` |
-| `--c-carousel-arrow-background-hover` | `rgb(0 0 0 / 55%)` | `background` |
-| `--c-carousel-arrow-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-carousel-arrow-disabled-opacity` | `0.4` | `opacity` |
-| `--c-carousel-arrow-font-size` | `var(--c-sys-font-size-xl)` | `font-size` |
-| `--c-carousel-arrow-margin` | `var(--c-sys-space-4)` | `bottom`, `left`, `right`, `top` |
-| `--c-carousel-arrow-size` | `var(--c-sys-control-height-md)` | `height`, `width` |
-| `--c-carousel-card-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
-| `--c-carousel-card-opacity` | `0.6` | `opacity` |
-| `--c-carousel-card-scale` | `0.85` | `transform` |
-| `--c-carousel-fade-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
-| `--c-carousel-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
-| `--c-carousel-focus-offset` | `2px` | `outline-offset` |
-| `--c-carousel-focus-width` | `2px` | `outline` |
-| `--c-carousel-indicator-color-active` | `var(--c-sys-color-content-on-dark)` | `background` |
-| `--c-carousel-indicator-color-default` | `rgb(255 255 255 / 35%)` | `background` |
-| `--c-carousel-indicator-dot-size` | `8px` | `height`, `width` |
-| `--c-carousel-indicator-gap` | `var(--c-sys-space-3)` | `gap` |
-| `--c-carousel-indicator-line-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-carousel-indicator-line-height` | `3px` | `height` |
-| `--c-carousel-indicator-line-width` | `20px` | `width` |
-| `--c-carousel-indicator-outer-margin-bottom` | `var(--c-sys-space-8)` | `padding-bottom` |
-| `--c-carousel-indicator-position` | `var(--c-sys-space-4)` | `bottom`, `left`, `right`, `top` |
-| `--c-carousel-navigation-z-index` | `10` | `z-index` |
-| `--c-carousel-transition-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
-| `--c-carousel-transition-timing-function` | `ease` | `transition` |
+| Variable                                     | Default / condition                     | Affected styles                  |
+| -------------------------------------------- | --------------------------------------- | -------------------------------- |
+| `--c-carousel-arrow-background`              | `rgb(0 0 0 / 35%)`                      | `background`                     |
+| `--c-carousel-arrow-background-hover`        | `rgb(0 0 0 / 55%)`                      | `background`                     |
+| `--c-carousel-arrow-color`                   | `var(--c-sys-color-content-on-dark)`    | `color`                          |
+| `--c-carousel-arrow-disabled-opacity`        | `0.4`                                   | `opacity`                        |
+| `--c-carousel-arrow-font-size`               | `var(--c-sys-font-size-xl)`             | `font-size`                      |
+| `--c-carousel-arrow-margin`                  | `var(--c-sys-space-4)`                  | `bottom`, `left`, `right`, `top` |
+| `--c-carousel-arrow-size`                    | `var(--c-sys-control-height-md)`        | `height`, `width`                |
+| `--c-carousel-card-duration`                 | `var(--c-sys-motion-duration-standard)` | `transition`                     |
+| `--c-carousel-card-opacity`                  | `0.6`                                   | `opacity`                        |
+| `--c-carousel-card-scale`                    | `0.85`                                  | `transform`                      |
+| `--c-carousel-fade-duration`                 | `var(--c-sys-motion-duration-standard)` | `transition`                     |
+| `--c-carousel-focus-color`                   | `var(--c-sys-color-action-primary)`     | `outline`                        |
+| `--c-carousel-focus-offset`                  | `2px`                                   | `outline-offset`                 |
+| `--c-carousel-focus-width`                   | `2px`                                   | `outline`                        |
+| `--c-carousel-indicator-color-active`        | `var(--c-sys-color-content-on-dark)`    | `background`                     |
+| `--c-carousel-indicator-color-default`       | `rgb(255 255 255 / 35%)`                | `background`                     |
+| `--c-carousel-indicator-dot-size`            | `8px`                                   | `height`, `width`                |
+| `--c-carousel-indicator-gap`                 | `var(--c-sys-space-3)`                  | `gap`                            |
+| `--c-carousel-indicator-line-border-radius`  | `var(--c-sys-radius-sm)`                | `border-radius`                  |
+| `--c-carousel-indicator-line-height`         | `3px`                                   | `height`                         |
+| `--c-carousel-indicator-line-width`          | `20px`                                  | `width`                          |
+| `--c-carousel-indicator-outer-margin-bottom` | `var(--c-sys-space-8)`                  | `padding-bottom`                 |
+| `--c-carousel-indicator-position`            | `var(--c-sys-space-4)`                  | `bottom`, `left`, `right`, `top` |
+| `--c-carousel-navigation-z-index`            | `10`                                    | `z-index`                        |
+| `--c-carousel-transition-duration`           | `var(--c-sys-motion-duration-standard)` | `transition`                     |
+| `--c-carousel-transition-timing-function`    | `ease`                                  | `transition`                     |
 
 </div>
 

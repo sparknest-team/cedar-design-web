@@ -11,22 +11,13 @@ A confirmation popup with before-confirm and before-cancel hooks.
 
 ### Basic
 
+Provide a focusable trigger in the default slot. Opening moves focus into the non-modal confirmation dialog; Tab reaches its buttons and Escape requests closure. When focus is still inside on closure, it returns to the trigger. Clicking outside and moving focus away does not pull it back. In controlled mode, focus stays in the dialog if the parent declines the close request.
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ## Appearance and states
 
 ### Type
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                  | Related examples |
-| ------------- | ------------------------ | ---------------- |
-| `content`     | Content                  | Type             |
-| `type`        | Confirmation status type | Type             |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/type.vue"></demo>
 
@@ -34,22 +25,17 @@ A confirmation popup with before-confirm and before-cancel hooks.
 
 ### Placement
 
-<!-- demo-config-notes:start -->
+placement directly uses TriggerPlacement / triggerPlacements.
 
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                                                                                                                                            | Related examples |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| `content`     | Content                                                                                                                                                                                                            | Placement        |
-| `placement`   | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement        |
-
-<!-- demo-config-notes:end -->
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content and actions use logical alignment, with confirmation/cancellation following reading order. Direction changes do not confirm or cancel. Explicit popup placements retain their existing physical/logical contract.
 
 <demo src="./__demos__/placement.vue"></demo>
 
 ## Content and presentation
 
 ### Guard Protocol
+
+Awaited before-* hooks show loading feedback and aria-busy. Rejection or failure restores interaction; repeated input does not start the same operation again. Ordinary event return Promises do not participate in loading.
 
 <demo src="./__demos__/en-US/guard-protocol.vue"></demo>
 
@@ -61,33 +47,7 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 
 ### Custom
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration         | Purpose             | Related examples |
-| --------------------- | ------------------- | ---------------- |
-| `content`             | Content             | Custom           |
-| `confirm-button-text` | Confirm button text | Custom           |
-| `cancel-text`         | Cancel button text  | Custom           |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/custom.vue"></demo>
-
-## Keyboard and focus
-
-Provide a focusable trigger in the default slot. Opening moves focus into the non-modal confirmation dialog; Tab reaches its buttons and Escape requests closure. When focus is still inside on closure, it returns to the trigger. Clicking outside and moving focus away does not pull it back. In controlled mode, focus stays in the dialog if the parent declines the close request.
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content and actions use logical alignment, with confirmation/cancellation following reading order. Direction changes do not confirm or cancel. Explicit popup placements retain their existing physical/logical contract.
-
-## Triggers and positioning
-
-### Popup placement
-
-placement directly uses TriggerPlacement / triggerPlacements.
 
 ## API
 
@@ -136,22 +96,9 @@ For a nested button or a multi-root component, use `#reference="{ bindReference 
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type {
-  PopconfirmBeforeCancel,
-  PopconfirmBeforeConfirm,
-  PopconfirmInstance,
-  PopconfirmProps,
-} from '@cedar-design/ui-vue'
+import { Popconfirm, type PopconfirmInstance, type PopconfirmProps } from '@cedar-design/ui-vue'
 ```
-
-No dedicated instance methods are part of the public contract; internal Trigger methods and button references are not exposed as Popconfirm API.
-
-### Async operation feedback
-
-Awaited before-* hooks show loading feedback and aria-busy. Rejection or failure restores interaction; repeated input does not start the same operation again. Ordinary event return Promises do not participate in loading.
 
 ## CSS Variables
 

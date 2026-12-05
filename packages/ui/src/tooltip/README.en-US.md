@@ -7,8 +7,6 @@ permalink: /en/components/tooltip/
 
 SSR limitation: a trigger slot node using both `v-for` and `v-memo` can make server rendering fail. Remove `v-memo` from that slot node when rendering on the server; ordinary `v-for` remains supported. The same limitation can affect the `content` slot; remove `v-memo` there for server rendering.
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Basic usage
@@ -21,22 +19,16 @@ Preview configuration: `content="This is tooltip content"`, `content="This is a 
 
 ### Status
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose          | Related examples                            |
-| ------------- | ---------------- | ------------------------------------------- |
-| `content`     | Hint content     | Status, Appearance configuration comparison |
-| `color`       | Background color | Status, Appearance configuration comparison |
-| `status`      | Panel intent     | Status                                      |
-
-<!-- demo-config-notes:end -->
-
 - `status`: Selects the semantic state.
 - `color`: Overrides the color.
 
 <demo src="./__demos__/status.vue"></demo>
+
+Use `color` to customize the background and `size="xs"` for the smallest size. There is no `backgroundColor` or boolean `xs` prop.
+
+These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
+
+With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
 
 <demo src="./__demos__/color.vue"></demo>
 
@@ -50,17 +42,6 @@ Choose an axis to compare its available values with the same content and model. 
 
 ### Placement
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                                                                                                                                            | Related examples |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| `content`     | Hint content                                                                                                                                                                                                       | Placement        |
-| `placement`   | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement        |
-
-<!-- demo-config-notes:end -->
-
 - `placement`: Chooses the position relative to the trigger.
 
 <demo src="./__demos__/placement.vue"></demo>
@@ -73,7 +54,7 @@ The directive opens on hover or focus and allows the pointer to enter the toolti
 
 <demo src="./__demos__/directive.vue"></demo>
 
-<demo src="./__demos__/text-ellipsis.vue"></demo>
+<demo src="./__demos__/text-ellipsis.en-US.vue"></demo>
 
 ## Directive options type
 
@@ -98,21 +79,29 @@ Tooltip inherits Trigger positioning, container, controlled state, and `close` p
 | popup-offset     | Main-axis distance                                                                                                                                                                                                 | `number`                                                                                                                                                                                   | `10`                 |
 | unmount-on-close | Unmount after close                                                                                                                                                                                                | `boolean`                                                                                                                                                                                  | `true`               |
 
-Events: `update:open`, `open-change`, `open`, `opened`, `close`, `closed`, `click-outside`. Slots: `default`, `reference`, `content`. Exposes `open`, `close`, `resize`, `allowClose`, `getReference`, `setReference` and `focusReference`.
+Slots: `default`, `reference`, `content`. Exposes `open`, `close`, `resize`, `allowClose`, `getReference`, `setReference` and `focusReference`.
 
 For a nested button or a multi-root component, use `#reference="{ bindReference }"` and place `v-bind="bindReference()"` on one native reference element. Pass its own attributes to `bindReference(attrs)` to merge description IDs during server rendering.
 
 Tooltip content has `role="tooltip"` and its ID is added to the actual reference’s `aria-describedby` while open. Existing and tooltip descriptions are merged without duplicates; closing, changing references or unmounting removes the tooltip ID and preserves existing descriptions.
 
-## Usage notes
+### Tooltip Events
 
-Use `color` to customize the background and `size="xs"` for the smallest size. There is no `backgroundColor` or boolean `xs` prop.
+| Event           | When it fires                             | Listener arguments |
+| --------------- | ----------------------------------------- | ------------------ |
+| `update:open`   | Requests an update to v-model:open.       | `open: boolean`    |
+| `open-change`   | Opening or closing is requested.          | `open: boolean`    |
+| `open`          | The enter transition starts.              | None               |
+| `opened`        | The enter transition finishes.            | None               |
+| `close`         | The leave transition starts.              | None               |
+| `closed`        | The leave transition finishes.            | None               |
+| `click-outside` | A click occurs outside the topmost popup. | `event: Event`     |
 
-### Configuration
+## Types
 
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
-
-With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
+```ts
+import { Tooltip, type TooltipInstance, type TooltipProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -11,23 +11,13 @@ Source changes synchronously invalidate render generations. Close, row direction
 
 ### Basic usage and subtitle
 
+Use the Loading directive on the card to show a loading overlay.
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose     | Related examples                                 |
-| ------------- | ----------- | ------------------------------------------------ |
-| `title`       | Title       | Appearance configuration comparison, Hover style |
-| `description` | Description | Appearance configuration comparison              |
-| `hoverable`   | Hover style | Hover style                                      |
-
-<!-- demo-config-notes:end -->
 
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
@@ -47,21 +37,7 @@ Size controls spacing. Choose a heading level from `h1` to `h6`. Card uses plain
 
 ### Images and directions
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration  | Purpose                                                                                                          | Related examples      |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `direction`    | Order of cover and body, default column; supports row, column and row-reverse. Does not position the card itself | Images and directions |
-| `title`        | Title                                                                                                            | Images and directions |
-| `image-src`    | Cover image URL; cover slot takes precedence                                                                     | Images and directions |
-| `image-alt`    | Image alternative text                                                                                           | Images and directions |
-| `image-fit`    | Cover image fit mode; defaults to cover                                                                          | Images and directions |
-| `image-height` | Image height; numbers use px                                                                                     | Images and directions |
-| `image-width`  | Image width; numbers use px                                                                                      | Images and directions |
-
-<!-- demo-config-notes:end -->
+Title, content and actions follow reading order. Default floating actions sit at inline end; images and custom slots are not mirrored.
 
 <demo src="./__demos__/image.vue"></demo>
 
@@ -71,7 +47,7 @@ Group headings use TypographyTitle.
 
 Card contains the report, Tabs switch analysis views, and Section groups the content in each view. The industry view uses a deeper heading level for upstream and downstream topics. Wide tables scroll within their own container on small screens.
 
-<demo src="./__demos__/nested-tabs.vue"></demo>
+<demo src="./__demos__/nested-tabs.en-US.vue"></demo>
 
 ## Content and presentation
 
@@ -83,18 +59,6 @@ Card contains the report, Tabs switch analysis views, and Section groups the con
 
 ### Custom header
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration    | Purpose        | Related examples |
-| ---------------- | -------------- | ---------------- |
-| `title`          | Title          | Custom header    |
-| `top-divider`    | Top divider    | Content slots    |
-| `bottom-divider` | Bottom divider | Content slots    |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/no-padding.vue"></demo>
 
 ### Content slots
@@ -104,19 +68,6 @@ Card contains the report, Tabs switch analysis views, and Section groups the con
 ## Interaction and control
 
 ### Ripple and click
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration       | Purpose                                             | Related examples                     |
-| ------------------- | --------------------------------------------------- | ------------------------------------ |
-| `title`             | Title                                               | Ripple and click, Floating and close |
-| `ripple`            | Click ripple                                        | Ripple and click                     |
-| `floating`          | Floating expansion state; supports v-model:floating | Floating and close                   |
-| `floating-duration` | Floating expansion transition duration in ms        | Floating and close                   |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/ripple.vue"></demo>
 
@@ -128,26 +79,9 @@ Card contains the report, Tabs switch analysis views, and Section groups the con
 
 ### Floating scheduler lifecycle
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration       | Purpose                                             | Related examples             |
-| ------------------- | --------------------------------------------------- | ---------------------------- |
-| `floating`          | Floating expansion state; supports v-model:floating | Floating scheduler lifecycle |
-| `ripple`            | Click ripple                                        | Floating scheduler lifecycle |
-| `floating-duration` | Floating expansion transition duration in ms        | Floating scheduler lifecycle |
-| `title`             | Title                                               | Floating scheduler lifecycle |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/scheduler-lifecycle.en-US.vue"></demo>
 
 The same scenarios, parameters and interactions as Cedar. Only component prefixes differ; themes and site shells remain independent.
-
-## Reading direction
-
-Title, content and actions follow reading order. Default floating actions sit at inline end; images and custom slots are not mirrored.
 
 ## API
 
@@ -176,7 +110,7 @@ The default close button uses the current locale's close label; override it with
 | Prop                    | Description                                                                                                      | Type                                         | Default     |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------- |
 | variant                 | Appearance                                                                                                       | `default / outline / tonal`                  | `outline`   |
-| size                    | Density; omitted value follows platform rules below                                                              | `xs / sm / md / lg / xl`                     | `undefined` |
+| size                    | Content density. Cedar maps global xs/sm to sm and other sizes to md. Maple defaults to md.                      | `xs / sm / md / lg / xl`                     | `undefined` |
 | heading-level           | Semantic heading level for the title; also controls its font size                                                | `1 / 2 / 3 / 4 / 5 / 6`                      | `undefined` |
 | footer-align            | Footer alignment; start and end follow the reading direction                                                     | `start / center / end`                       | `end`       |
 | direction               | Order of cover and body, default column; supports row, column and row-reverse. Does not position the card itself | `row / column / row-reverse`                 | `column`    |
@@ -228,18 +162,12 @@ The default slot controls the body. Omitting it or hiding all its children with 
 
 No public methods.
 
-### Usage notes
-
-Props, event arguments and slots match. Cedar inherits the global size when size is omitted: xs/sm map to sm, all others to md. Maple falls back to md. Pass size explicitly for identical density. Themes and CSS prefixes remain platform-specific.
-Use the Loading directive to compose a loading overlay on Card.
 <!-- same-source-api:end -->
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { CardProps } from '@cedar-design/ui-vue'
+import { Card, type CardInstance, type CardProps } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

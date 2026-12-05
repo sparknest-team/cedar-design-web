@@ -24,15 +24,6 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 
 ### 时间格式与自定义内容
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `time` | 倒计时时长（毫秒） | 时间格式与自定义内容、嵌入 Statistic |
-| `format` | 展示格式 | 时间格式与自定义内容、嵌入 Statistic |
-<!-- demo-config-notes:end -->
-
 比较单位格式、毫秒显示和自定义时间片段。使用各示例中的时间字段检查最终文本，而非把精度与启动控制混在一起。
 
 <details>
@@ -64,17 +55,9 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 
 ### 手动控制
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `time` | 倒计时时长（毫秒） | 手动控制 |
-| `auto-start` | 是否自动开始倒计时 | 手动控制 |
-| `format` | 展示格式 | 手动控制 |
-<!-- demo-config-notes:end -->
-
 设置 `auto-start` 为 `false`，通过 `start`、`pause`、`reset` 控制。倒计时结束时触发 `end`。
+
+暂停后仍可切换显示格式。再次倒计时可调用 reset，每轮结束只通知一次。
 
 <demo src="./__demos__/manual.vue"></demo>
 
@@ -127,6 +110,10 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 
 ## Types
 
+```ts
+import { Countdown, type CountdownProps, type CountdownInstance } from '@cedar-design/ui-vue'
+```
+
 ### TimeData
 
 | 名称           | 说明     | 类型     |
@@ -142,12 +129,6 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 ```ts
 import type { CountdownProps, CountdownInstance, TimeData } from '@cedar-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-SSR 输出初始格式化时间。暂停时修改 format 会更新显示；结束事件每轮只触发一次，reset 后可开始新一轮；卸载清理动画帧。
 
 ## CSS Variables
 
