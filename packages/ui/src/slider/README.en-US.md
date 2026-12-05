@@ -5,8 +5,6 @@ permalink: /en/components/slider/
 
 # Slider
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 In a native `dir="auto"` or `<bdi>` scope, changes to the text direction update the thumb position and arrow keys.
 
 A horizontal slider follows the reading direction of its assigned slot in an open shadow root, including after reassignment. A slider mounted inside a closed shadow root follows its ancestors there. When a slider is passed into that root from outside and the internal slot sets the direction, keep the same native `dir` on the element passed into that slot so the thumb position and arrow keys stay in sync.
@@ -21,19 +19,6 @@ A horizontal slider follows the reading direction of its assigned slot in an ope
 
 ### Vertical
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration  | Purpose                                                                                                                 | Related examples |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `orientation`  | Horizontal/vertical axis of the slider track and interaction, default horizontal; not the direction of value increments | Vertical         |
-| `aria-label`   | Name, or separate names for range thumbs                                                                                | Vertical         |
-| `range`        | Fixed low/high thumbs; initial reversed values are sorted                                                               | Vertical         |
-| `show-tooltip` | true on hover/focus/drag, false hidden, always persistent                                                               | Vertical         |
-
-<!-- demo-config-notes:end -->
-
 Preview configuration: `orientation="vertical"`, `aria-label="Vertical value"`, `range`, `show-tooltip="always"`.
 
 <demo src="./__demos__/vertical.vue"></demo>
@@ -41,17 +26,6 @@ Preview configuration: `orientation="vertical"`, `aria-label="Vertical value"`, 
 ## Content and presentation
 
 ### Touch And Labels
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration  | Purpose                                                   | Related examples |
-| -------------- | --------------------------------------------------------- | ---------------- |
-| `show-tooltip` | true on hover/focus/drag, false hidden, always persistent | Touch And Labels |
-| `aria-label`   | Name, or separate names for range thumbs                  | Touch And Labels |
-
-<!-- demo-config-notes:end -->
 
 Preview configuration: `show-tooltip="always"`, `aria-label="Always visible"`, `:show-tooltip="false"`, `active-color="#722ed1"`.
 
@@ -61,20 +35,15 @@ Preview configuration: `show-tooltip="always"`, `aria-label="Always visible"`, `
 
 ### State Lab
 
-<!-- demo-config-notes:start -->
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
 
-#### Configuration reference for this comparison
+Use `before-commit` to validate a save. A failed check keeps the editor open.
 
-| Configuration | Purpose                                                    | Related examples                 |
-| ------------- | ---------------------------------------------------------- | -------------------------------- |
-| `aria-label`  | Name, or separate names for range thumbs                   | Keyboard Input, Controlled Range |
-| `range`       | Fixed low/high thumbs; initial reversed values are sorted  | Keyboard Input, Controlled Range |
-| `step`        | Positive finite step aligned to min; max remains reachable | Keyboard Input                   |
-| `marks`       | Map positions within the finite range to text              | Keyboard Input                   |
-| `show-ticks`  | Show step ticks; dense ticks are reduced, up to 1000       | Keyboard Input                   |
-| `show-input`  | InputNumber; Enter or blur commits via the same model      | Keyboard Input                   |
+`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
 
-<!-- demo-config-notes:end -->
+Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
+
+Steps align to a decimal grid anchored at min, retaining exact endpoints and range constraints; representable decimal and exponential steps are supported. The public model remains Number; increments below its representable spacing cannot be expressed. format-tooltip only changes display. Numeric inputs follow their normal blur commit and validation flow; Slider does not add another value publication.
 
 <demo src="./__demos__/state-lab.vue"></demo>
 
@@ -97,36 +66,7 @@ Every accepted pointer `start` has one `end`, including cancellation by disablin
 
 <demo src="./__demos__/interaction-session.en-US.vue"></demo>
 
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / click / dblclick`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
-
-`before-commit({ value, previousValue }, done, { signal })` can reject an overlay save. FormItem validates the candidate first and keeps the editor open on failure. `open / default-open / update:open` control the editor. Use `#read="{ value, text }"` to customize display. See the full field comparison in Form.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
-
-Steps align to a decimal grid anchored at min, retaining exact endpoints and range constraints; representable decimal and exponential steps are supported. The public model remains Number; increments below its representable spacing cannot be expressed. format-tooltip only changes display. Numeric inputs follow their normal blur commit and validation flow; Slider does not add another value publication.
-
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Slider Props
 
@@ -163,8 +103,8 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | popup-container  | PopupContainer                                       | undefined    | Deferred editor mount target: selector, HTMLElement or false.                                                                                                                                                                                                                                                                                                  |
 | clearable        | boolean                                              | false        | Provide clearing in the deferred editor; does not add a clear button to the inline slider.                                                                                                                                                                                                                                                                     |
 | empty-value      | SliderProps['emptyValue']                            | undefined    | Published clear override, including explicit null.                                                                                                                                                                                                                                                                                                             |
-| empty-values     | readonly unknown[]                                   | undefined    | Empty-value recognition inherited through field, FormItem and Form.                                                                                                                                                                                                                                                                                            |
-| empty-text       | string                                               | undefined    | Default empty reading text; defaults to a dash after inheritance.                                                                                                                                                                                                                                                                                              |
+| empty-values     | readonly unknown[]                                   | undefined    | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                                                                                                                                                                                 |
+| empty-text       | string                                               | undefined    | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                                                                                                                                                                                         |
 
 In range mode, `aria-labelledby` names the range group; an `aria-label` array still names the two thumbs. An explicit `role` takes precedence.
 
@@ -185,11 +125,22 @@ Controlled display changes only after parent updates; normalization does not emi
 | start              | —             | Interaction starts                                    |
 | end                | `SliderValue` | Final proposal when interaction ends                  |
 
-### Slider Slots / Methods
+### Slider Slots
 
-The button slot receives { currentValue, index }; custom content retains keyboard behavior, ARIA and tooltips. The read slot receives { value, text }, retaining null/undefined and range models; text is the formatted value. focus(index=0) focuses the displayed thumb; blur() blurs the currently focused owned element, including show-input numeric controls, without affecting outside controls.
+| Slot   | Description                                                                                | Parameters                |
+| ------ | ------------------------------------------------------------------------------------------ | ------------------------- |
+| button | Customize the thumb while keeping keyboard controls, accessibility semantics and tooltips. | `{ currentValue, index }` |
+| read   | Read view. value retains the model value and text is the formatted label.                  | `{ value, text }`         |
 
-Exports SliderProps, SliderValue, SliderOrientation, SliderTooltipFormatter, SliderTooltipVisibility, SliderEmits, SliderSlots, SliderExpose, SliderInstance and runtime sliderProps.
+### Slider Methods
+
+Call `focus(index = 0)` to focus a thumb in display order. Call `blur()` to clear focus from the active thumb or numeric input.
+
+## Types
+
+```ts
+import { Slider, type SliderInstance, type SliderProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -78,7 +78,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：空值校验 → 填入数据 → 返回修改 → 模拟失败 → 重试成功 → 查看提交记录。
 
-[打开对应示例](/components/form/#本组配置对照-4) · 相关组件：[Form 表单](/components/form/)、[Input 输入框](/components/input/)、[Select 下拉框](/components/select/)
+[打开对应示例](/components/form/#巡检任务完整流程) · 相关组件：[Form 表单](/components/form/)、[Input 输入框](/components/input/)、[Select 下拉框](/components/select/)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -100,7 +100,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[打开对应示例](/components/select/#本组配置对照-4) · 相关组件：[Select 下拉框](/components/select/)、[AutoComplete 自动补全](/components/auto-complete/)、[PeopleSelect 人员选择](/components/people-select/)、[Cascader 级联选择](/components/cascader/)、[TreeSelect 树选择](/components/tree-select/)、[Form 表单](/components/form/)
+[打开对应示例](/components/select/#候选高亮与表单数据流) · 相关组件：[Select 下拉框](/components/select/)、[AutoComplete 自动补全](/components/auto-complete/)、[PeopleSelect 人员选择](/components/people-select/)、[Cascader 级联选择](/components/cascader/)、[TreeSelect 树选择](/components/tree-select/)、[Form 表单](/components/form/)
 
 ### 远程搜索与已选 ID 回显分工
 
@@ -160,7 +160,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：展开关联业务类型的示例源码，再对照相应表格配置。
 
-[打开对应示例](/components/table/#本组配置对照-6) · 相关组件：[Table 表格](/components/table/)
+[打开对应示例](/components/table/#关联业务行与列类型) · 相关组件：[Table 表格](/components/table/)
 
 ### 文件读取、准备、请求和展示可分别接入
 

@@ -14,13 +14,7 @@
       "type": "'date' | 'month' | 'year' | 'week' | 'quarter'",
       "defaultValue": "'date'",
       "kind": "enum",
-      "options": [
-        "date",
-        "month",
-        "year",
-        "week",
-        "quarter"
-      ],
+      "options": ["date", "month", "year", "week", "quarter"],
       "initial": "date"
     },
     {
@@ -57,13 +51,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
@@ -72,11 +60,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "'filled'",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -122,11 +106,7 @@
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -183,7 +163,7 @@
     },
     {
       "name": "disabled-time",
-      "type": "DateRules['disabledTime']",
+      "type": "DateProps['disabledTime']",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
@@ -308,10 +288,7 @@
     {
       "name": "format",
       "kind": "prop",
-      "demos": [
-        "show-time.vue",
-        "value-formats.vue"
-      ]
+      "demos": ["show-time.vue", "value-formats.vue"]
     },
     {
       "name": "date-picker-props",
@@ -326,9 +303,7 @@
     {
       "name": "min",
       "kind": "prop",
-      "demos": [
-        "show-time.vue"
-      ]
+      "demos": ["show-time.vue"]
     },
     {
       "name": "max",

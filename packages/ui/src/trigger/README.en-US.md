@@ -7,34 +7,27 @@ permalink: /en/components/trigger/
 
 SSR limitation: a trigger or `content` slot node using both `v-for` and `v-memo` can make server rendering fail. The trigger slot can fail even while the popup is closed; the `content` slot can fail when the popup is open or `unmount-on-close=false`. Remove `v-memo` from that slot node when rendering on the server; ordinary `v-for` remains supported. With Vue 3.5.45, a standalone dynamic `v-memo` rendered correctly in both slots. The same-node loop limitation also reproduces in a plain Vue component that reads the slot as VNodes.
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Basic usage
 
+Set theme variables on the container that receives the popup.
+
 Preview configuration: `trigger="click"`, `:popup-offset="10"`, `show-arrow`.
 
-<demo src="./__demos__/basic.vue"></demo>
+`trigger="focus"` supports keyboard focus. `esc-to-close` lets only the topmost popup handle Escape. Trigger does not assign `role`, `aria-describedby` or business labels; semantic wrappers such as Tooltip, Popover and Menu must supply them.
+
+With focus triggers, one outside pointer interaction that causes both blur and click requests closing once. If controlled state rejects the request, a later independent click can request closing again; `click-outside` continues to report outside click events.
+
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Layout and arrangement
 
 ### Placement
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration  | Purpose                                                                                                                                                                                                               | Related examples |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `trigger`      | Trigger modes; may be combined                                                                                                                                                                                        | Placement        |
-| `placement`    | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement        |
-| `popup-offset` | Outward distance along placement's main axis                                                                                                                                                                          | Placement        |
-| `show-arrow`   | Render a decorative arrow                                                                                                                                                                                             | Placement        |
-
-<!-- demo-config-notes:end -->
-
 - `placement`: Chooses the position relative to the trigger.
+
+placement is the preferred side; auto-fit-position defaults to true and can change the final side. It is not a position coordinate. top-start describes anchor placement and alignment, whereas top-left is a container corner. Top/bottom start and end mirror with reading direction; left/right remain physical, and vertical start/end remain top/bottom.
 
 <demo src="./__demos__/placement.vue"></demo>
 
@@ -42,43 +35,15 @@ Preview configuration: `trigger="click"`, `:popup-offset="10"`, `show-arrow`.
 
 ### Controlled
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                                                                                                                                                                                               | Related examples |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `open`            | Controlled open state                                                                                                                                                                                                 | Controlled       |
-| `trigger`         | Trigger modes; may be combined                                                                                                                                                                                        | Controlled       |
-| `placement`       | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Controlled       |
-| `popup-offset`    | Outward distance along placement's main axis                                                                                                                                                                          | Controlled       |
-| `popup-translate` | Screen-axis offset, or per-placement offsets                                                                                                                                                                          | Controlled       |
-
-<!-- demo-config-notes:end -->
-
 - `placement`: Chooses the position relative to the trigger.
-
-<demo src="./__demos__/controlled.vue"></demo>
-
-## Triggers and positioning
-
-### Popup placement
-
-placement is the preferred side; auto-fit-position defaults to true and can change the final side. It is not a position coordinate. top-start describes anchor placement and alignment, whereas top-left is a container corner. Top/bottom start and end mirror with reading direction; left/right remain physical, and vertical start/end remain top/bottom.
-
-## Usage notes
-
-### Configuration
-
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
-
-With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
-
-### Reduced motion
 
 For a popup in a closed shadow root, an outside click is delivered after the browser dispatches the event. Setting `click-outside-to-close` to `false` before delivery keeps the popup open.
 
 The instance retains `allowClose()` for existing callers. Dismissal follows the current trigger and close settings.
+
+Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing transitions does not change final visibility, selected/expanded state or event semantics. Applications control custom animations inside slots.
+
+<demo src="./__demos__/controlled.en-US.vue"></demo>
 
 ## API
 
@@ -132,14 +97,16 @@ The instance retains `allowClose()` for existing callers. Dismissal follows the 
 
 ### Trigger Events
 
-| Event           | Description                                     | Arguments       |
-| --------------- | ----------------------------------------------- | --------------- |
-| update:open     | Controlled update request from user interaction | `open: boolean` |
-| open-change     | User-interaction request notification           | `open: boolean` |
-| open / close    | Actual enter/leave begins                       | `-`             |
-| opened / closed | Enter/leave transition completes                | `-`             |
-| click-outside   | The topmost popup receives an outside click     | `event: Event`  |
-| resize          | Reference size changes                          | `-`             |
+| Event           | When it fires                             | Listener arguments |
+| --------------- | ----------------------------------------- | ------------------ |
+| `update:open`   | Requests an update to v-model:open.       | `open: boolean`    |
+| `open-change`   | Opening or closing is requested.          | `open: boolean`    |
+| `open`          | The enter transition starts.              | None               |
+| `opened`        | The enter transition finishes.            | None               |
+| `close`         | The leave transition starts.              | None               |
+| `closed`        | The leave transition finishes.            | None               |
+| `click-outside` | A click occurs outside the topmost popup. | `event: Event`     |
+| `resize`        | The reference element changes size.       | None               |
 
 ### Trigger Slots
 
@@ -153,11 +120,11 @@ The instance retains `allowClose()` for existing callers. Dismissal follows the 
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference(reference?)`、`focusReference()`、`isTopLayer(event?)`。
 
-## Keyboard and accessibility
+## Types
 
-`trigger="focus"` supports keyboard focus. `esc-to-close` lets only the topmost popup handle Escape. Trigger does not assign `role`, `aria-describedby` or business labels; semantic wrappers such as Tooltip, Popover and Menu must supply them.
-
-With focus triggers, one outside pointer interaction that causes both blur and click requests closing once. If controlled state rejects the request, a later independent click can request closing again; `click-outside` continues to report outside click events.
+```ts
+import { Trigger, type TriggerInstance, type TriggerProps } from '@cedar-design/ui-vue'
+```
 
 ## Native event modifiers on reference elements
 
@@ -208,7 +175,3 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. After Teleport, ordinary CSS variables inherit from the actual mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
 
 <!-- component-css-variables:end -->
-
-### Reduced motion
-
-Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing transitions does not change final visibility, selected/expanded state or event semantics. Applications control custom animations inside slots.

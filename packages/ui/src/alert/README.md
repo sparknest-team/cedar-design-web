@@ -29,7 +29,7 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 #### 外观组合
 
-状态选项从 `default` 开始。
+需要中性状态时，使用 `status="default"`。
 
 适用于提示信息的强调程度。调整变体、状态，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -44,19 +44,6 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 ## 内容与展示
 
 ### 标题、对齐与通栏
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 警告提示的标题 | 标题、对齐与通栏、操作项 |
-| `status` | 警告提示的类型 | 标题、对齐与通栏、隐藏图标 |
-| `center` | 内容是否居中显示 | 标题、对齐与通栏 |
-| `banner` | 是否作为顶部公告使用（去除边框和圆角） | 标题、对齐与通栏 |
-| `show-icon` | 是否展示图标 | 隐藏图标 |
-| `closable` | 是否展示关闭按钮 | 操作项 |
-<!-- demo-config-notes:end -->
 
 比较标题层级、内容居中与通栏布局。通栏用于页面级提示；操作和关闭能力另见后续示例。
 
@@ -105,15 +92,6 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 ### 关闭入口与自定义图标
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `closable` | 是否展示关闭按钮 | 关闭入口与自定义图标 |
-| `status` | 警告提示的类型 | 关闭入口与自定义图标 |
-<!-- demo-config-notes:end -->
-
 分别操作默认与自定义关闭入口，比较相同关闭能力的呈现方式。
 
 <details>
@@ -127,9 +105,15 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 #### 自定义关闭图标
 
+关闭按钮支持键盘操作；close 只触发一次，closed 在离场动画完成后触发。
+
 指定 `close-icon` slot，自定义关闭元素。
 
 </details>
+
+关闭入口的可访问名称使用通用语言词条 `common.close`，随当前语言作用域响应式更新；`close-icon` 仅替换图形。Cedar 通过 ConfigProvider 的 `locale.common.close` 定制，Maple 通过 LocaleProvider 语言包的 `'common.close'` 词条定制。
+
+`elevation` 只接受布尔值或数字；数字层级请使用 `:elevation="4"`，字符串 `elevation="4"` 不属于公开类型。键盘关闭与点击统一发出 MouseEvent，`closed` 仍在退出动画结束后通知。
 
 <demo src="./__demos__/dismiss-comparison.vue"></demo>
 
@@ -169,28 +153,9 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 ## Types
 
-组件导出以下类型定义：
-
 ```ts
-import type {
-  AlertInstance,
-  AlertProps,
-  AlertStatus,
-  AlertVariant,
-} from '@cedar-design/ui-vue'
+import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-关闭按钮支持键盘操作；close 只触发一次，closed 在离场动画完成后触发。
-
-### 关闭名称与投影类型
-
-关闭入口的可访问名称使用通用语言词条 `common.close`，随当前语言作用域响应式更新；`close-icon` 仅替换图形。Cedar 通过 ConfigProvider 的 `locale.common.close` 定制，Maple 通过 LocaleProvider 语言包的 `'common.close'` 词条定制。
-
-`elevation` 只接受布尔值或数字；数字层级请使用 `:elevation="4"`，字符串 `elevation="4"` 不属于公开类型。键盘关闭与点击统一发出 MouseEvent，`closed` 仍在退出动画结束后通知。
 
 ## CSS Variables
 

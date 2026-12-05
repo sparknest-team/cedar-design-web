@@ -16,21 +16,6 @@ permalink: /components/verification-code/
 
 ### 变体与掩码
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                            | 相关示例                     |
-| --------------- | ------------------------------- | ---------------------------- |
-| `default-value` | `非受控初值`                    | 变体与掩码、只读、禁用和错误 |
-| `length`        | `正整数格数（按 Unicode 码点）` | 变体与掩码、外观组合         |
-| `aria-label`    | `组名和每格的序号名称`          | 变体与掩码、只读、禁用和错误 |
-| `masked`        | `仅视觉隐藏字符，不是加密`      | 变体与掩码                   |
-| `mask-symbol`   | `取首个 Unicode 码点`           | 变体与掩码                   |
-| `variant`       | `输入外观`                      | 变体与掩码                   |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/appearance.vue"></demo>
 
 ### 外观组合
@@ -47,18 +32,9 @@ permalink: /components/verification-code/
 
 ### 粘贴、格式化和分隔符
 
-<!-- demo-config-notes:start -->
+initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 fallback；可直接在组件 style 或主题中覆盖。
 
-#### 本组配置对照
-
-| 配置              | 作用                                                                      | 相关示例             |
-| ----------------- | ------------------------------------------------------------------------- | -------------------- |
-| `type`            | `字符集合`                                                                | 粘贴、格式化和分隔符 |
-| `paste-transform` | `粘贴预处理，先于 type 与 formatter`                                      | 粘贴、格式化和分隔符 |
-| `formatter`       | `逐字符格式化，false 拒绝，true/undefined 保持；返回字符串取首个合法码点` | 粘贴、格式化和分隔符 |
-| `aria-label`      | `组名和每格的序号名称`                                                    | 粘贴、格式化和分隔符 |
-
-<!-- demo-config-notes:end -->
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。验证码是 LTR 内容区域，按原字符串顺序展示、粘贴和移动焦点；外围 align 的 start/end 仍随阅读方向。RTL 不会将验证码字符倒序，数字与文字验证码使用相同的顺序契约。
 
 <demo src="./__demos__/formatting.vue"></demo>
 
@@ -68,45 +44,19 @@ permalink: /components/verification-code/
 
 适用于分格验证码输入。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
 
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
+
+需要校验保存操作时使用 `before-commit`。校验失败会保留编辑状态。
+
 <demo src="./__demos__/state-lab.vue"></demo>
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。验证码是 LTR 内容区域，按原字符串顺序展示、粘贴和移动焦点；外围 align 的 start/end 仍随阅读方向。RTL 不会将验证码字符倒序，数字与文字验证码使用相同的顺序契约。
-
-## 使用说明
-
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
-
-`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-### 配置说明
-
-initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 fallback；可直接在组件 style 或主题中覆盖。
 
 ## API
 
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
+### VerificationCode Props
 
 显式 null 是受控空码，不回退到 default-value；默认值仅用于未提供 model-value 的初始状态。reset() 仍提议空字符串；展示层清空可通过 empty-value=null 提交 null，不会让 finish 收到 null。未设置 model-value 时仍为非受控整码。
 
 延迟模式的 input / paste 仍表示编辑过程；finish 表示最终接受的完整值，取消、拒绝、只读、禁用、外部替换及卸载会丢弃未接受的完成通知。普通 finish 监听返回的 Promise 不参与确认等待。before-commit 同步返回 undefined 时等待 done。type / align 非法值诊断后分别按 digit / center 处理；gutter=0 和 0px 均有效。
-
-### VerificationCode Props
 
 | 属性                                    | 说明                                                                      | 类型                                            | 默认值           |
 | --------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------- | ---------------- |
@@ -132,11 +82,10 @@ initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 
 | `text-color` | 逐实例自定义文字颜色；静态主题优先使用 token | `string` | `undefined` |
 | `focus-color` | 逐实例自定义聚焦颜色；静态主题优先使用 token | `string` | `undefined` |
 | `blur-color` | 逐实例自定义未聚焦颜色；静态主题优先使用 token | `string` | `undefined` |
-
 | `empty-value` | 展示层清空输出，默认空字符串，可显式配置 null | `string \| null \| (() => string \| null)` | `''` |
 | `clearable` | 延迟编辑层清空操作，不改变每格输入 | `boolean` | `false` |
-| `empty-values` | 空值识别策略，字段优先于 FormItem 和 Form | `readonly unknown[]` | `-` |
-| `empty-text` | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | `-` |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 | `edit-mode` | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
 | `read-pretty` | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | `before-commit` | 延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成 | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
@@ -187,7 +136,9 @@ initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 
 
 ## Types
 
-VerificationCodeProps、VerificationCodeType、VerificationCodeAlign、VerificationCodeVariant、VerificationCodeFormatter、VerificationCodeSeparator、VerificationCodeEmits、VerificationCodeSlots、VerificationCodeExpose、VerificationCodeInstance。
+```ts
+import { VerificationCode, type VerificationCodeProps, type VerificationCodeInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

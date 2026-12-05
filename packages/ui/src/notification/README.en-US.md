@@ -5,31 +5,23 @@ permalink: /en/components/notification/
 
 # Notification
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Show a notification with a title, message and optional actions.
 
 ## Basic examples
 
 ### Basic usage
 
+Set theme variables on the container that receives the popup.
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ### Appearance
 
+Left and right corners stay fixed in RTL. Text, icons and actions follow reading direction.
+
 The service method selects the status: `Notification.default()`, `.info()`, `.success()`, `.warning()`, or `.error()`. Its `variant` option accepts `default`, `standard`, `text`, `outline`, or `tonal`. Omit the option for the original notification surface.
 
 <demo src="./__demos__/variants.en-US.vue"></demo>
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Explicit left/right popup corners remain physical. Icons, content, close actions and footer actions follow reading direction. Programmatic calls use explicit or document direction without borrowing another application instance's context.
-
-## Usage notes
-
-### Configuration
-
-After Teleport, theme variables follow actual DOM ancestors. Variables inside content do not propagate upward to service-created containers.
-
-Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
 
 ## API
 
@@ -59,6 +51,10 @@ Notification._context = app._context
 ```
 
 ## Types
+
+```ts
+import { Notification, type NotificationInstance, type NotificationProps } from '@cedar-design/ui-vue'
+```
 
 ### NotificationMethod
 

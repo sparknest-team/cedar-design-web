@@ -1,38 +1,23 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-
-const wrap = ref(true);
-const direction = ref<"row" | "column">("row");
-const items = ref(["A", "B", "C"]);
+const wrap = ref(true)
+const direction = ref<'row' | 'column'>('row')
+const items = ref(['A', 'B', 'C'])
 </script>
 <template>
   <c-space wrap :size="8">
     <c-button data-space-toggle-wrap @click="wrap = !wrap">换行</c-button>
-    <c-button
-      data-space-toggle-direction
-      @click="direction = direction === 'row' ? 'column' : 'row'"
-      >方向</c-button
-    >
+    <c-button data-space-toggle-direction @click="direction = direction === 'row' ? 'column' : 'row'">方向</c-button>
     <c-button data-space-reorder @click="items = [...items].reverse()">重排</c-button>
   </c-space>
   <p>输入草稿后切换布局或重排，文字仍跟随对应项。</p>
   <div style="max-width: 100%; overflow: auto">
-    <c-space
-      data-space-split-demo
-      :size="12"
-      :wrap="wrap"
-      :direction="direction"
-      style="width: 260px; max-width: 100%"
-    >
+    <c-space data-space-split-demo :size="12" :wrap="wrap" :direction="direction" style="width: 260px; max-width: 100%">
       <template v-for="item in items" :key="item">
         <label class="space-split-field">
-          <span>Item {{ item }}</span>
-          <c-input
-            edit-mode="direct"
-            :aria-label="'Draft ' + item"
-            placeholder="草稿"
-          />
+          <span>项目 {{ item }}</span>
+          <c-input edit-mode="direct" :aria-label="'草稿 ' + item" placeholder="草稿" />
         </label>
       </template>
       <template #split><span aria-hidden="true">/</span></template>

@@ -8,10 +8,6 @@ permalink: /components/select/
 
 当用户需要从一组同类数据中选择一个或多个时，可以使用下拉选择器，点击后选择对应项。
 
-## 阅读方向
-
-选择框继承来源 `dir`；独立使用时默认按阅读起点对齐，在 FormItem 内继续继承其 content-align。显式 left/right 保持物理对齐；标签保持业务数组顺序，空搜索时 Backspace 删除最后一个可关闭值。下拉与选择面板携带来源方向，自定义 popup-container 不覆盖该方向。
-
 ## 基础示例
 
 ### 基础用法
@@ -23,21 +19,6 @@ permalink: /components/select/
 ## 外观与状态
 
 ### 外观配置对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                                | 相关示例                       |
-| ------------- | --------------------------------------------------- | ------------------------------ |
-| `options`     | 原始值、对象、分组均支持；三种展示使用同一数据源    | 外观配置对比、表单控件尺寸对照 |
-| `clearable`   | 允许清除，保留禁用的已选项                          | 外观配置对比、表单控件尺寸对照 |
-| `size`        | 完整支持 xs、sm、md、lg、xl，未设置时继承分组与表单 | 表单控件尺寸对照               |
-| `variant`     | filled、outline、standard；未设置时继承 InputGroup  | 表单控件尺寸对照               |
-| `placeholder` | 占位文本                                            | 表单控件尺寸对照               |
-| `multiple`    | 多选；默认启用搜索                                  | 表单控件尺寸对照               |
-
-<!-- demo-config-notes:end -->
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -58,6 +39,8 @@ permalink: /components/select/
 
 </details>
 
+选择框继承来源 `dir`；独立使用时默认按阅读起点对齐，在 FormItem 内继续继承其 content-align。显式 left/right 保持物理对齐；标签保持业务数组顺序，空搜索时 Backspace 删除最后一个可关闭值。下拉与选择面板携带来源方向，自定义 popup-container 不覆盖该方向。
+
 <demo src="./__demos__/appearance-lab.vue"></demo>
 
 ### 表单控件尺寸对照
@@ -69,21 +52,6 @@ permalink: /components/select/
 ## 选择模式与选项
 
 ### 多选选择器
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                             | 相关示例                             |
-| ------------- | ------------------------------------------------ | ------------------------------------ |
-| `placeholder` | 占位文本                                         | 多选选择器、同名选项、分组           |
-| `multiple`    | 多选；默认启用搜索                               | 多选选择器、同名选项、分组           |
-| `clearable`   | 允许清除，保留禁用的已选项                       | 多选选择器、同名选项、子组件选项组合 |
-| `filterable`  | 开启搜索，可设置 retainInputValue                | 同名选项、子组件选项组合             |
-| `options`     | 原始值、对象、分组均支持；三种展示使用同一数据源 | 同名选项、分组间距                   |
-| `scrollbar`   | Menu / List 滚动条配置                           | 多选选择器                           |
-
-<!-- demo-config-notes:end -->
 
 通过设置 multiple ，可以让选择器支持多选。此外通过 max-tag-count 可以设置最多显示的标签个数。
 
@@ -135,21 +103,6 @@ permalink: /components/select/
 
 ### 允许搜索
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用                                             | 相关示例                             |
-| ---------------- | ------------------------------------------------ | ------------------------------------ |
-| `placeholder`    | 占位文本                                         | 允许搜索、搜索匹配规则、下拉菜单滚动 |
-| `options`        | 原始值、对象、分组均支持；三种展示使用同一数据源 | 允许搜索、搜索匹配规则、虚拟列表     |
-| `filterable`     | 开启搜索，可设置 retainInputValue                | 允许搜索、搜索匹配规则               |
-| `loading`        | 加载状态；禁止选择和确认                         | 允许搜索                             |
-| `multiple`       | 多选；默认启用搜索                               | 允许搜索                             |
-| `case-sensitive` | 内置本地过滤是否区分大小写，自定义过滤函数优先   | 搜索匹配规则                         |
-
-<!-- demo-config-notes:end -->
-
 通过设置 filterable ，可以让选择器支持对选项的搜索，配合 filter-option 可以自定义搜索。
 
 <demo src="./__demos__/filterable.vue"></demo>
@@ -159,6 +112,8 @@ permalink: /components/select/
 `case-sensitive` 默认 false，只控制内置本地匹配是否区分大小写；自定义过滤函数优先。远程结果可设置 `:filter-option="false"`，不再执行本地筛选。
 
 同时匹配 value 和 label 可直接配置 `:search-fields="['value', 'label']"`；下面的示例不再需要自定义过滤函数。
+
+`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
 
 <demo src="./__demos__/search-matching.vue"></demo>
 
@@ -179,20 +134,6 @@ permalink: /components/select/
 ## 内容与下拉定制
 
 ### 已选 Tag 样式
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                             | 相关示例                                      |
-| ------------- | ------------------------------------------------ | --------------------------------------------- |
-| `placeholder` | 占位文本                                         | 已选 Tag 样式、下拉菜单的页头、下拉菜单的页脚 |
-| `multiple`    | 多选；默认启用搜索                               | 已选 Tag 样式、下拉菜单的页头、复杂插槽组合   |
-| `options`     | 原始值、对象、分组均支持；三种展示使用同一数据源 | 已选 Tag 样式、复杂插槽组合                   |
-| `filterable`  | 开启搜索，可设置 retainInputValue                | 下拉菜单的页脚、复杂插槽组合                  |
-| `clearable`   | 允许清除，保留禁用的已选项                       | 复杂插槽组合                                  |
-
-<!-- demo-config-notes:end -->
 
 多选时，已选项在选择框中以 Tag 展示。通过选项上的 `tagProps`（或 `<c-option>` 的 `tag-props`）可以把属性透传给 [Tag](/components/tag/)，用来改颜色、状态、变体等。Tag 没有单独的最大宽度属性，需要截断长文本时传入 `nowrap: true`，并用 `style.maxWidth` 限制宽度。
 
@@ -223,21 +164,6 @@ permalink: /components/select/
 ## 值模型与联动
 
 ### 候选高亮与表单数据流
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                          | 作用                                                                                                                    | 相关示例                                             |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `options`                     | 原始值、对象、分组均支持；三种展示使用同一数据源                                                                        | 候选高亮与表单数据流、联动选择框、空值识别与清空输出 |
-| `clearable`                   | 允许清除，保留禁用的已选项                                                                                              | 空值识别与清空输出、交互状态对比                     |
-| `edit-mode`                   | 字段展示；未指定时继承 FormItem/Form                                                                                    | 候选高亮与表单数据流                                 |
-| `default-active-first-option` | 打开选项列表时，无有效选中项则默认激活首个可用候选；仅高亮，不更新 modelValue 或触发 change。已有有效选中项优先激活该项 | 候选高亮与表单数据流                                 |
-| `placeholder`                 | 占位文本                                                                                                                | 候选高亮与表单数据流                                 |
-| `empty-value`                 | 清空输出覆盖；多选返回数组，保留不可清除项                                                                              | 空值识别与清空输出                                   |
-
-<!-- demo-config-notes:end -->
 
 初始 `form.city` 为 `undefined`。打开面板只激活候选行，不触发 `update:modelValue` 或 `change`，表单仍为空。inline 点击选项或按 Enter 后提交；click 在面板内选择只是草稿，确认后才提交，取消不改变表单。两个示例分别显示已提交值、更新次数和真实事件日志；日志按最新在前排列。
 
@@ -278,21 +204,6 @@ permalink: /components/select/
 
 ### 加载中
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                             | 相关示例                                                               |
-| --------------- | ------------------------------------------------ | ---------------------------------------------------------------------- |
-| `loading`       | 加载状态；禁止选择和确认                         | 加载中、远程搜索、异步设备与 ID 回显                                   |
-| `options`       | 原始值、对象、分组均支持；三种展示使用同一数据源 | 远程搜索、异步设备与 ID 回显、共用异步数据源（进阶可选）               |
-| `placeholder`   | 占位文本                                         | 加载中、远程搜索、异步设备与 ID 回显                                   |
-| `filterable`    | 开启搜索，可设置 retainInputValue                | 异步设备与 ID 回显、共用异步数据源（进阶可选）、函数属性：初始化与搜索 |
-| `multiple`      | 多选；默认启用搜索                               | 远程搜索、异步设备与 ID 回显                                           |
-| `filter-option` | false 关闭本地过滤；函数接收搜索词和原始选项     | 远程搜索                                                               |
-
-<!-- demo-config-notes:end -->
-
 切换加载状态，对比默认指示器与底部加载线。加载期间保留已选值，暂停选择与确认；关闭加载后恢复。
 
 <demo src="./__demos__/loading.vue"></demo>
@@ -325,20 +236,6 @@ permalink: /components/select/
 
 ### 透传配置边界与优先级
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                  | 作用                                                                                                                 | 相关示例                                           |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `options`             | 原始值、对象、分组均支持；三种展示使用同一数据源                                                                     | 透传配置边界与优先级、交互调度生命周期、复制与编辑 |
-| `edit-mode`           | 字段展示；未指定时继承 FormItem/Form                                                                                 | 透传配置边界与优先级、复制与编辑                   |
-| `trigger-props`       | 可选的下拉浮层 Trigger 配置；placement 默认 bottom-start，空间不足时自动调整；字段拥有展开状态，不提供顶层 placement | 透传配置边界与优先级                               |
-| `open-trigger-target` | 打开面板的点击区域；field 为整个字段，icon 仅右侧选择按钮。不影响键盘展开及受控 open。                               | 复制与编辑                                         |
-| `filterable`          | 开启搜索，可设置 retainInputValue                                                                                    | 复制与编辑                                         |
-
-<!-- demo-config-notes:end -->
-
 建议使用 `SelectTriggerOptions` 声明 trigger-props。open/defaultOpen、disabled 和展开更新归 Select 管理。popup-container 顶层明确传入时优先（包括 false），否则回退 triggerProps.popupContainer。其他属性保持现有顺序：Trigger 默认配置 → 顶层 auto-fit-popup-width / unmount-on-close → trigger-props；因此旧嵌套配置仍可覆盖后两项。此兼容阶段不改为“顶层永远优先”。内部展开监听继续执行，通知使用 Select 事件。
 
 建议使用本页列出的专用配置类型；展开状态、模型和事件由组件管理，不能通过嵌套配置接管。
@@ -359,24 +256,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 <demo src="./__demos__/open-trigger-target.vue"></demo>
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责；Select 原有 loading 语义仍会暂停选择和确认，允许搜索。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
-单选和多选的已选行右侧均显示主色对勾；仅候选高亮时不显示对勾。确认式编辑面板内的对勾表示当前草稿选择，确认后提交表单；禁用已选项保持禁用外观。
 
 ### 清空值
 
@@ -387,6 +267,8 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 根入口与组件入口均导出 `SelectValue`、`SelectEmptyValue`。
 
 ### Select Props
+
+单选和多选的已选行右侧均显示主色对勾；仅候选高亮时不显示对勾。确认式编辑面板内的对勾表示当前草稿选择，确认后提交表单；禁用已选项保持禁用外观。
 
 分别使用 `v-model`、`v-model:open` 和 `v-model:input-value` 控制选中值、展开状态和搜索词。单选清空为 `''`，多选为 `[]`；Select 存在真实空字符串选项时，清空值为 `undefined`。
 
@@ -413,7 +295,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | `focus-color` | 逐实例自定义聚焦颜色；静态主题优先使用 token | `string` | `—` |
 | `blur-color` | 逐实例自定义未聚焦颜色；静态主题优先使用 token | `string` | `—` |
 | `loading` | 加载时暂停选择、清空、标签移除与确认；保留已有值，搜索和关闭仍可用。 | `boolean` | `false` |
-| `loading-mode` | 加载布局：默认指示器或底部加载线 | `default / line` | `default` |
+| `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 Select 原有 loading 语义仍会暂停选择和确认，允许搜索。 | `default / line` | `default` |
 | `show-tags` | 多选值以标签展示；false 改用分隔文本 | `boolean` | `true` |
 | `separator` | show-tags=false 时的多选分隔符 | `string` | `,` |
 | `text-align` | 文字对齐 left / center / right；未设置时继承 FormItem 的 content-align，独立使用默认阅读起点 start | `'left' \| 'center' \| 'right'` | `-` |
@@ -443,6 +325,8 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | `show-footer-on-empty` | 空状态下仍显示 footer | `boolean` | `false` |
 | `edit-mode` | 字段展示；未指定时继承 FormItem/Form | `direct / click / dblclick` | `direct` |
 | `before-commit` | 确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 | `BeforeFieldCommit` | — |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 ### Select Events / Methods
 
@@ -544,13 +428,23 @@ Select 还支持 `header`、`footer`、`trigger` 和默认插槽中的 `Option /
 | focus | 聚焦实际字段     | -    |
 | blur  | 移出实际字段焦点 | -    |
 
-### 类型导入
-
 根入口和组件入口均导出 `SelectEmits`、`SelectSlots`、`SelectExpose`，与 Props、Instance 配套。可通过实例调用 `focus()`、`blur()`。
 
-### 搜索字段
+## Types
 
-`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
+```ts
+import {
+  Select,
+  Option,
+  Optgroup,
+  type SelectProps,
+  type SelectInstance,
+  type OptionProps,
+  type OptionInstance,
+  type OptgroupProps,
+  type OptgroupInstance,
+} from '@cedar-design/ui-vue'
+```
 
 ## 函数属性加载候选
 
@@ -581,8 +475,6 @@ SelectEditMode 在根入口和 select 子入口一致导出，值沿用各端 ed
 通过对象 `value` 或 `options` 传递业务数据。
 
 多选 empty-value 支持数组、null/undefined 和 empty-values 识别的空值；不接受其他标量。工厂仅在实际清空且无禁用保留项时执行，非法结果开发期提示并回退为 []，不向模型写入非法标量。
-
-后续验收（尚未完成）：使用真实读屏器（如 VoiceOver、NVDA）及受支持的浏览器，检查字段名称、单选与多选、分组和虚拟列表、键盘导航、加载及表单错误的实际播报。
 
 ## CSS Variables
 

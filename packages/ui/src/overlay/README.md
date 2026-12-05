@@ -14,12 +14,6 @@ permalink: /components/overlay/
 
 <demo src="./__demos__/basic.vue"></demo>
 
-## 使用说明
-
-### 配置说明
-
-以下为实际 :root 默认值。业务定制优先使用组件变量；内部定位变量不属于公开 API。
-
 ## API
 
 ### Overlay Props
@@ -52,6 +46,12 @@ permalink: /components/overlay/
 | 插槽名    | 说明             |
 | --------- | ---------------- |
 | `default` | 背景层上方的内容 |
+
+## Types
+
+```ts
+import { Overlay, type OverlayProps, type OverlayInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

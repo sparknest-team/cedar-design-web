@@ -16,19 +16,6 @@ permalink: /components/image/
 
 ### 填充模式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 图片显示宽度 | 填充模式、图片说明与附加内容、错误状态 |
-| `src` | 图片获取地址 | 填充模式、图片说明与附加内容、错误状态 |
-| `height` | 图片显示高度 | 填充模式、错误状态、加载状态 |
-| `preview-disabled` | 是否禁用点击预览 | 填充模式、加载状态、懒加载与回退 |
-| `object-fit` | 确定图片如何适应容器框 | 填充模式、懒加载与回退 |
-| `title` | 标题 | 图片说明与附加内容 |
-<!-- demo-config-notes:end -->
-
 通过 `object-fit` 控制图片如何适应容器。
 
 <demo src="./__demos__/fit-mode.vue"></demo>
@@ -74,19 +61,6 @@ permalink: /components/image/
 
 ### 禁用预览
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 图片显示宽度 | 禁用预览、预览入口与受控、图片预览组 |
-| `src` | 图片获取地址 | 禁用预览、预览入口与受控、图片预览组 |
-| `height` | 图片显示高度 | 预览入口与受控、图片预览组 |
-| `object-fit` | 确定图片如何适应容器框 | 预览入口与受控、图片预览组 |
-| `preview-disabled` | 是否禁用点击预览 | 禁用预览 |
-| `preview-props` | 预览的配置项 | 预览入口与受控 |
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/disable-preview.vue"></demo>
 
 ### 预览入口与受控
@@ -111,6 +85,8 @@ permalink: /components/image/
 
 `ImagePreviewGroup` 可以收集子 Image，集合状态只由 Group 管理。
 
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。预览集合的上一张/下一张、水平键与滑动沿阅读方向工作，值数组不反转。方向切换取消尚未完成的手势并保持当前图片、缩放与旋转；图片本身和放大后的拖拽坐标不自动镜像。图片序号保持 LTR 数值显示。
+
 <demo src="./__demos__/preview-group.vue"></demo>
 
 ### 数据驱动预览组
@@ -122,19 +98,6 @@ permalink: /components/image/
 ## 预览定制与交互
 
 ### 水波与行内
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 图片显示宽度 | 水波与行内、点击背景层关闭、错误时仍显示 Footer |
-| `src` | 图片获取地址 | 水波与行内、点击背景层关闭、错误时仍显示 Footer |
-| `height` | 图片显示高度 | 水波与行内、点击背景层关闭、尺寸、圆角与位置 |
-| `object-fit` | 确定图片如何适应容器框 | 水波与行内、点击背景层关闭、尺寸、圆角与位置 |
-| `preview-disabled` | 是否禁用点击预览 | 水波与行内、错误时仍显示 Footer、尺寸、圆角与位置 |
-| `preview-props` | 预览的配置项 | 点击背景层关闭、指定挂载容器 |
-<!-- demo-config-notes:end -->
 
 `ripple` 开启点击水波；`block` 设为 `false` 时作为行内元素排列。
 
@@ -181,10 +144,6 @@ permalink: /components/image/
 ### 预览交互生命周期
 
 <demo src="./__demos__/controller-lifecycle.vue"></demo>
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。预览集合的上一张/下一张、水平键与滑动沿阅读方向工作，值数组不反转。方向切换取消尚未完成的手势并保持当前图片、缩放与旋转；图片本身和放大后的拖拽坐标不自动镜像。图片序号保持 LTR 数值显示。
 
 ## API
 
@@ -267,6 +226,20 @@ permalink: /components/image/
 | show-toolbar | boolean | true | 显示工具栏及 actions 插槽 |
 | actions-layout | ImagePreviewActionName[] | desktop defaults / touch [] | 工具栏动作顺序 |
 | previewed-img-props | ImgHTMLAttributes | - | 预览图片原生属性 |
+
+### ImagePreview Methods
+
+命令式预览被新的调用替换时，会清理旧实例并触发旧实例的 `onClosed`；与正常关闭一样，每个实例只通知一次，可用于释放 Object URL 等资源。旧句柄不会关闭后来打开的预览。若 `onClosed` 内同步打开新的预览，保留该新调用，外层调用返回 `undefined`。
+
+| 方法 | 说明 |
+| --- | --- |
+| open() | 请求打开 |
+| close() | 请求关闭 |
+| reset() | 重置缩放、旋转和位移 |
+| zoomTo(scale) | 设置有限缩放值并限制在范围内 |
+| zoomIn() / zoomOut() | 按 scale-step 调整缩放 |
+| rotateLeft() / rotateRight() | 旋转 90 度 |
+| toggleFullscreen() | 切换浏览器全屏，返回浏览器 Promise；不支持时返回 undefined |
 
 ### ImagePreview Events
 
@@ -389,23 +362,25 @@ permalink: /components/image/
 ## Types
 
 ```ts
+import {
+  Image,
+  ImagePreview,
+  ImagePreviewGroup,
+  ImagePreviewAction,
+  type ImageProps,
+  type ImageInstance,
+  type ImagePreviewProps,
+  type ImagePreviewInstance,
+  type ImagePreviewGroupProps,
+  type ImagePreviewGroupInstance,
+  type ImagePreviewActionInstance,
+} from '@cedar-design/ui-vue'
+```
+
+```ts
 import type { ImageInstance } from "@cedar-design/ui-vue";
 import { imagePreview } from "@cedar-design/ui-vue";
 ```
-
-### ImagePreview Methods
-
-命令式预览被新的调用替换时，会清理旧实例并触发旧实例的 `onClosed`；与正常关闭一样，每个实例只通知一次，可用于释放 Object URL 等资源。旧句柄不会关闭后来打开的预览。若 `onClosed` 内同步打开新的预览，保留该新调用，外层调用返回 `undefined`。
-
-| 方法 | 说明 |
-| --- | --- |
-| open() | 请求打开 |
-| close() | 请求关闭 |
-| reset() | 重置缩放、旋转和位移 |
-| zoomTo(scale) | 设置有限缩放值并限制在范围内 |
-| zoomIn() / zoomOut() | 按 scale-step 调整缩放 |
-| rotateLeft() / rotateRight() | 旋转 90 度 |
-| toggleFullscreen() | 切换浏览器全屏，返回浏览器 Promise；不支持时返回 undefined |
 
 ## FAQ
 

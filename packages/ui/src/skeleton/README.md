@@ -16,24 +16,15 @@ permalink: /components/skeleton/
 
 ### 骨架内容形态对比
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 是否显示标题占位 | 骨架内容形态对比、动画 |
-| `loading` | 是否展示骨架屏（加载中状态） | 骨架内容形态对比、全屏模式 |
-| `avatar` | 是否显示头像占位 | 骨架内容形态对比、动画 |
-| `rows` | 段落行数 | 骨架内容形态对比 |
-| `rows-width` | 每行宽度 | 骨架内容形态对比 |
-| `card` | 是否显示卡片占位 | 骨架内容形态对比 |
-<!-- demo-config-notes:end -->
-
 比较标题/文本行与头像/卡片形态，按最终内容轮廓选择占位布局；动画和全屏加载另行展示。
 
 <demo src="./__demos__/content-comparison.vue"></demo>
 
 ### 动画
+
+内置 Skeleton 占位及独立 Line、Shape 为装饰内容，默认 `aria-hidden="true"`；根节点通过 `aria-busy` 表示等待。自定义 `template` 和加载结束后的业务内容保持可访问，可按需提供业务状态文案。
+
+内置动效遵循 `prefers-reduced-motion: reduce`：保留内容与状态反馈，关闭装饰性动画。自定义动画需由调用方适配该偏好。
 
 <demo src="./__demos__/animation.vue"></demo>
 
@@ -50,6 +41,12 @@ permalink: /components/skeleton/
 通过 `template` 插槽组合 `SkeletonLine` 和 `SkeletonShape`。
 
 <demo src="./__demos__/custom-template.vue"></demo>
+
+## 全屏覆盖范围
+
+`fullscreen` 使用当前位置的内联 `position: fixed` 占位，不会自动传送到 body。没有建立固定定位包含块的祖先时覆盖视口；祖先的 `transform`、相应 `will-change` 或 `contain` 可让覆盖范围变为该祖先。需要覆盖视口时，将 Skeleton 放在这些祖先之外，或由业务使用 Vue Teleport 安排位置。它是加载占位，不提供模态焦点管理。参见 [CSS Positioned Layout 固定定位包含块](https://www.w3.org/TR/css-position-3/#fixed-cb)。
+
+尺寸属性未传值时使用对应主题 token；表中的 `-` 表示没有 Prop 默认值，并不表示占位没有尺寸。Line 与主体都将非有限行数归零，对负数取零，对小数向下取整。
 
 ## API
 
@@ -95,31 +92,19 @@ permalink: /components/skeleton/
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type {
-  SkeletonInstance,
-  SkeletonLineProps,
-  SkeletonShapeProps,
-} from "@cedar-design/ui-vue";
+import {
+  Skeleton,
+  SkeletonLine,
+  SkeletonShape,
+  type SkeletonProps,
+  type SkeletonInstance,
+  type SkeletonLineProps,
+  type SkeletonLineInstance,
+  type SkeletonShapeProps,
+  type SkeletonShapeInstance,
+} from '@cedar-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-
-
-### 全屏覆盖范围
-
-`fullscreen` 使用当前位置的内联 `position: fixed` 占位，不会自动传送到 body。没有建立固定定位包含块的祖先时覆盖视口；祖先的 `transform`、相应 `will-change` 或 `contain` 可让覆盖范围变为该祖先。需要覆盖视口时，将 Skeleton 放在这些祖先之外，或由业务使用 Vue Teleport 安排位置。它是加载占位，不提供模态焦点管理。参见 [CSS Positioned Layout 固定定位包含块](https://www.w3.org/TR/css-position-3/#fixed-cb)。
-
-尺寸属性未传值时使用对应主题 token；表中的 `-` 表示没有 Prop 默认值，并不表示占位没有尺寸。Line 与主体都将非有限行数归零，对负数取零，对小数向下取整。
-
-### 动效
-
-内置 Skeleton 占位及独立 Line、Shape 为装饰内容，默认 `aria-hidden="true"`；根节点通过 `aria-busy` 表示等待。自定义 `template` 和加载结束后的业务内容保持可访问，可按需提供业务状态文案。
 
 ## CSS Variables
 
@@ -167,7 +152,3 @@ import type {
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
-
-### 动效
-
-内置动效遵循 `prefers-reduced-motion: reduce`：保留内容与状态反馈，关闭装饰性动画。自定义动画需由调用方适配该偏好。

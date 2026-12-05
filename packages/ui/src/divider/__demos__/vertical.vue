@@ -1,16 +1,16 @@
 <template>
   <div>
     <div class="vertical-row">
-      <span>Before</span>
+      <span>之前</span>
       <c-divider orientation="vertical" />
-      <span>Middle</span>
+      <span>中间</span>
       <c-divider orientation="vertical" type="dashed" />
-      <span>After</span>
+      <span>之后</span>
     </div>
     <div class="vertical-labels">
-      <c-divider orientation="vertical" text-align="start" description="Start" />
-      <c-divider orientation="vertical" description="Center" />
-      <c-divider orientation="vertical" text-align="end" description="End" />
+      <c-divider orientation="vertical" text-align="start" description="起点" />
+      <c-divider orientation="vertical" description="居中" />
+      <c-divider orientation="vertical" text-align="end" description="终点" />
     </div>
   </div>
 </template>

@@ -22,21 +22,6 @@ permalink: /components/search/
 
 ### 搜索按钮
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| ----------------- | -------------------- | ------------------------------------------ |
-| `placeholder` | 占位符 | 搜索按钮、带下拉字段选择、本地缓存搜索历史 |
-| `search-button` | 是否显示公共搜索按钮 | 搜索按钮、带下拉字段选择 |
-| `recent-searches` | 受控搜索历史 | 带下拉字段选择、本地缓存搜索历史 |
-| `button-text` | 公共搜索按钮文字 | 搜索按钮 |
-| `fields` | 搜索字段可选项 | 带下拉字段选择 |
-| `select-style` | 字段选择器样式 | 带下拉字段选择 |
-
-<!-- demo-config-notes:end -->
-
 点击按钮提交与按 Enter 使用相同的 search 事件。
 
 <demo src="./__demos__/search-button.vue"></demo>
@@ -53,41 +38,11 @@ permalink: /components/search/
 
 ### 历史展示与插槽
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| ----------------- | ------------------------------------------------- | -------------- |
-| `edit-mode` | 关键词编辑模式，未指定时继承 FormItem/Form | 历史展示与插槽 |
-| `recent-searches` | 受控搜索历史 | 历史展示与插槽 |
-| `label` | 标签内容；外层 label 关联关键词输入 | 历史展示与插槽 |
-| `placeholder` | 占位符 | 历史展示与插槽 |
-| `clearable` | 是否可清除 | 历史展示与插槽 |
-| `show-action` | 是否显示操作按钮 | 历史展示与插槽 |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/presentation.vue"></demo>
 
 ## 交互与控制
 
 ### 交互状态切换
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --------------- | -------------------------------- | -------------------- |
-| `placeholder` | 占位符 | 交互状态切换、加载中 |
-| `loading` | 是否处于加载状态；加载时禁止提交 | 交互状态切换、加载中 |
-| `readonly` | 是否只读 | 交互状态切换、加载中 |
-| `search-button` | 是否显示公共搜索按钮 | 加载中、受控字段模型 |
-| `disabled` | 是否禁用 | 交互状态切换 |
-| `default-value` | 非受控默认关键词 | 加载中 |
-
-<!-- demo-config-notes:end -->
 
 适用于关键词输入与搜索提交。调整禁用、只读，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
 
@@ -101,10 +56,6 @@ permalink: /components/search/
 
 <demo src="./__demos__/controlled-fields.vue"></demo>
 
-### 共享字段加载
-
-`loading-mode="line"` 使用 FieldDecorator 的共享加载线；默认模式保留本组件已有的加载展示。加载状态本身不隐式设置 disabled 或 readonly。
-
 ### 原生表单与搜索历史
 
 活动关键词输入独占配置的 id；外侧参照和关闭后缓存的输入使用不同内部 id，并退出辅助技术和 Tab 顺序。可见 label 关联对应输入，ariaLabel 优先于标签文案；字段选择器提供字段选择语义，关键词输入使用独立名称。
@@ -116,17 +67,6 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 <demo src="./__demos__/native-form.vue"></demo>
 
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数 | 类型 | 缺省与范围 |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text | string | 字段 > FormItem > Form > '-'；显式 '' 有效 |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### Search Props
 
@@ -163,7 +103,7 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 | `max-length` | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `InputMaxLength` | `0` |
 | `enterkeyhint` | 虚拟键盘回车键提示 | _string_ | `search` |
 | `read-pretty` | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
-| `loading-mode` | 编辑态加载布局：默认指示器或底部加载线；阅读态使用统一等待指示 | `default / line` | `default` |
+| `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 默认模式保留本组件已有的加载展示。加载状态本身不隐式设置 disabled 或 readonly。 | `default / line` | `default` |
 | `model-modifiers` | 模型修饰符；沿用 Input 的 trim 行为 | `{ trim?: boolean }` | `{}` |
 | `type` | 关键词输入类型；继承 Input 类型约束 | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | 关键词输入的可访问名称，优先于 label | `string` | `undefined` |
@@ -173,6 +113,8 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 | `blur-color` | 未聚焦提示颜色 | `string` | `undefined` |
 | `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 ### Search Events
 
@@ -211,6 +153,10 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 
 ## Types
 
+```ts
+import { Search, type SearchProps, type SearchInstance } from '@cedar-design/ui-vue'
+```
+
 ### SearchField
 
 | 参数 | 说明 | 类型 |
@@ -245,10 +191,6 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 ### 平台差异
 
 两端独立使用时均默认直接编辑。Cedar 的关键词支持单击和双击编辑，Maple 支持全屏搜索。Cedar 默认 shape=square，Maple 默认 shape=round。Cedar 保留外侧 InputGroup，Maple 使用移动搜索条布局和触控间距。Input 支持五种尺寸，外层条密度通过 Search 的 CSS 变量控制。
-
-### 公开类型
-
-`SearchEditMode`、`SearchProps`, `SearchEmits`, `SearchSlots`, `SearchExpose`, `SearchField`, `SearchResult`.
 
 ### Input 属性透传
 

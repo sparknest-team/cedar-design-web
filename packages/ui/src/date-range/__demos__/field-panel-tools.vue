@@ -1,14 +1,30 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateShortcut } from '@cedar-design/ui-vue'
+import type { DateRangeProps } from '@cedar-design/ui-vue'
 
-const selected = ref(['2025-01-15', '2025-01-20'])
-const viewport = ref(['2025-01-01', '2025-02-01'])
+const grouping = ref<'part' | 'endpoint'>('part')
+const selected = ref(['2025-01-15 09:00:00', '2025-01-20 18:00:00'])
+const viewport = ref(['2025-01-01 00:00:00', '2025-02-01 00:00:00'])
 const notice = ref('')
 const shortcutNotice = ref('')
-const shortcuts: DateShortcut[] = [
-  { label: '下个月', value: ['2025-02-15', '2025-02-20'] },
-  { label: '不可选', value: ['2025-03-01', '2025-03-05'], disabled: true },
+function recentRange(months: number) {
+  const end = new Date()
+  const start = new Date(end)
+  if (months === 0) {
+    start.setDate(start.getDate() - 2)
+  } else {
+    start.setDate(1)
+    start.setMonth(start.getMonth() - months)
+    const lastDay = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate()
+    start.setDate(Math.min(end.getDate(), lastDay))
+  }
+  return [start, end]
+}
+const shortcuts: NonNullable<DateRangeProps['shortcuts']> = [
+  { label: '最近三天', value: () => recentRange(0) },
+  { label: '最近一个月', value: () => recentRange(1) },
+  { label: '最近半年', value: () => recentRange(6) },
+  { label: '最近一年', value: () => recentRange(12) },
 ]
 function navigate(value: unknown) {
   if (Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === 'string'))
@@ -17,16 +33,36 @@ function navigate(value: unknown) {
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
   notice.value = String(texts)
 }
-function choose(shortcut: DateShortcut) {
+function choose(shortcut: (typeof shortcuts)[number]) {
   shortcutNotice.value = String(shortcut.label)
 }
 </script>
 
 <template>
+  <div role="group" aria-label="起止选择模式">
+    <c-button
+      size="sm"
+      :variant="grouping === 'part' ? 'tonal' : 'text'"
+      :aria-pressed="grouping === 'part'"
+      @click="grouping = 'part'"
+    >
+      依次选择起止
+    </c-button>
+    <c-button
+      size="sm"
+      :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+      :aria-pressed="grouping === 'endpoint'"
+      @click="grouping = 'endpoint'"
+    >
+      分别编辑起止
+    </c-button>
+  </div>
   <c-date-range
+    :range-grouping="grouping"
+    show-time
     v-model="selected"
     :input-editable="false"
-    format="DD/MM/YYYY"
+    format="DD/MM/YYYY HH:mm:ss"
     :picker-value="viewport"
     :shortcuts="shortcuts"
     @update:picker-value="navigate"

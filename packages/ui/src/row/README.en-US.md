@@ -13,7 +13,6 @@ lang: en-US
 > - Row + Col: Use for 24-column Flex layouts that need horizontal/vertical alignment, wrapping control, fixed and flexible widths together, or responsive ordering. Row controls the row; Col controls width, offset and order.
 > - Space: Use for simple groups of buttons, tags or text that only need spacing, direction and alignment. Use native Flex for more flexible width allocation.
 
-
 Horizontal and vertical gutters both default to 16px (`gutter=[16, 16]`). An explicit number or responsive object sets only the horizontal gutter. Use a tuple for both axes, or `gutter=0` to remove spacing.
 
 ## Basic examples
@@ -26,18 +25,9 @@ Horizontal and vertical gutters both default to 16px (`gutter=[16, 16]`). An exp
 
 ### Two-axis and responsive gutters
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
+Row resolves responsive gutter with JavaScript matchMedia, using xs for SSR and synchronizing the viewport after mounting. Col uses CSS media queries: SSR already emits all configured classes without waiting for measurement. Breakpoints use viewport width: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Only configured fields override earlier values. Offset starts at the logical inline edge and mirrors in RTL. Order affects visual positioning while preserving DOM, keyboard and assistive technology reading order.
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `gutter` | Gutter: number, responsive object or [horizontal, vertical] | Two-axis and responsive gutters, Horizontal and vertical alignment, Wrapping and plain container mode |
-| `justify` | Horizontal alignment | Horizontal and vertical alignment, Layout Lab |
-| `align` | Vertical alignment | Horizontal and vertical alignment, Layout Lab |
-| `wrap` | Wrap columns | Wrapping and plain container mode |
-| `div` | Use Row and Col as plain divs without layout styles | Wrapping and plain container mode |
-<!-- demo-config-notes:end -->
-
+Span, offset and their breakpoint fields accept integers from 0 through 24. A zero span hides the column; offset 24 shifts it by a full row width. Order accepts finite integers, including negative values and values above 24, subject to browser CSS order computation. Gutter accepts finite nonnegative numbers, six-breakpoint objects or exactly two entries [horizontal, vertical]. Development diagnostics report unknown breakpoints, invalid numbers and enum values. Invalid span falls back to 24; invalid offset/order is ignored; breakpoint objects retain valid fields; invalid gutter components fall back to zero.
 
 <demo src="./__demos__/gutter.vue"></demo>
 
@@ -62,45 +52,45 @@ Horizontal and vertical gutters both default to 16px (`gutter=[16, 16]`). An exp
 ## API
 
 <!-- same-source-api:start -->
+
 ### Row Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| gutter | Gutter: number, responsive object or [horizontal, vertical] | `RowGutter` | `[16, 16]` |
-| justify | Horizontal alignment | `start / center / end / space-around / space-between` | `start` |
-| align | Vertical alignment | `start / center / end / stretch` | `start` |
-| wrap | Wrap columns | `boolean` | `true` |
-| div | Use Row and Col as plain divs without layout styles | `boolean` | `false` |
+| Prop    | Description                                                 | Type                                                  | Default    |
+| ------- | ----------------------------------------------------------- | ----------------------------------------------------- | ---------- |
+| gutter  | Gutter: number, responsive object or [horizontal, vertical] | `RowGutter`                                           | `[16, 16]` |
+| justify | Horizontal alignment                                        | `start / center / end / space-around / space-between` | `start`    |
+| align   | Vertical alignment                                          | `start / center / end / stretch`                      | `start`    |
+| wrap    | Wrap columns                                                | `boolean`                                             | `true`     |
+| div     | Use Row and Col as plain divs without layout styles         | `boolean`                                             | `false`    |
 
 ### Row Events
 
-| Event | Description |
-| --- | --- |
-| click | Native MouseEvent, emitted once per click |
+| Event   | When it fires                | Listener arguments  |
+| ------- | ---------------------------- | ------------------- |
+| `click` | The root element is clicked. | `event: MouseEvent` |
 
 ### Row Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot    | Description    |
+| ------- | -------------- |
 | default | Layout content |
 
 ### Row Methods
 
 | Method | Description |
-| --- | --- |
+| ------ | ----------- |
+
 <!-- same-source-api:end -->
 
 Wrapping examples compare wrapped and ordinary `div` modes. Ordinary mode removes Row layout and child Col spacing. Gap examples distinguish horizontal/vertical spacing. Row uses Flex, not CSS Grid.
 
-## Responsiveness and accessibility
+## Types
 
-Row resolves responsive gutter with JavaScript matchMedia, using xs for SSR and synchronizing the viewport after mounting. Col uses CSS media queries: SSR already emits all configured classes without waiting for measurement. Breakpoints use viewport width: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Only configured fields override earlier values. Offset starts at the logical inline edge and mirrors in RTL. Order affects visual positioning while preserving DOM, keyboard and assistive technology reading order.
+Import Row and Col from the library root or their own entry points. Use Grid.Item for children of Grid.
 
-Span, offset and their breakpoint fields accept integers from 0 through 24. A zero span hides the column; offset 24 shifts it by a full row width. Order accepts finite integers, including negative values and values above 24, subject to browser CSS order computation. Gutter accepts finite nonnegative numbers, six-breakpoint objects or exactly two entries [horizontal, vertical]. Development diagnostics report unknown breakpoints, invalid numbers and enum values. Invalid span falls back to 24; invalid offset/order is ignored; breakpoint objects retain valid fields; invalid gutter components fall back to zero.
-
-## Imports
-
-Grid contains only Grid.Item. Import the independent Row and Col components from the library root or their row/col subpaths; installing Grid does not register them.
+```ts
+import { Row, type RowInstance, type RowProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

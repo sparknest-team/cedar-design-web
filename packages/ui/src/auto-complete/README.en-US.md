@@ -7,19 +7,11 @@ permalink: /en/components/auto-complete/
 
 Text input with suggested completions. Suggestions accept arrays or an explicit options loader; the component manages request waiting and cancellation, while ordinary events remain notifications.
 
-## Reading direction
-
-The editor and suggestion popup inherit source dir, including in custom containers. Horizontal caret keys keep native editing behavior; vertical keys navigate candidates, Enter selects and Escape closes. Candidate updates preserve the native composition buffer until composition ends instead of repainting the previous model value.
-
-## Search and visibility
-
-Default matching searches labels and ignores case; search-fields can include values. Custom filter-option callbacks own their case policy; false bypasses local filtering for remote results. Candidate visibility is private and follows input/focus plus should-open. Public open/default-open and their events control the deferred field editor. Trigger presentation options cannot force candidate visibility.
-
 ## Basic examples
 
 ### Basic
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ### Interaction state comparison
 
@@ -38,17 +30,6 @@ Choose a suggestion to commit immediately, or confirm custom text.
 
 ### Appearance configuration comparison
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                  | Related examples                    |
-| ------------- | ------------------------------------------------------------------------ | ----------------------------------- |
-| `options`     | Suggestions, including groups; unique values become strings on selection | Appearance configuration comparison |
-| `clearable`   | Allow clearing a nonempty editable value                                 | Appearance configuration comparison |
-
-<!-- demo-config-notes:end -->
-
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
 <demo src="./__demos__/appearance-lab.en-US.vue"></demo>
@@ -57,148 +38,67 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Opening Policy
 
-<!-- demo-config-notes:start -->
+Clearing does not emit search or reopen candidates, including when focus returns from a keyboard-focused clear button to the input. The parent controls the value: each rejected clear or selection still emits a change proposal; an accepted candidate selection notifies Form once.
 
-#### Configuration reference for this comparison
+Default matching searches labels and ignores case; search-fields can include values. Custom filter-option callbacks own their case policy; false bypasses local filtering for remote results. Candidate visibility is private and follows input/focus plus should-open. Public open/default-open and their events control the deferred field editor. Trigger presentation options cannot force candidate visibility.
 
-| Configuration    | Purpose                                                                  | Related examples                              |
-| ---------------- | ------------------------------------------------------------------------ | --------------------------------------------- |
-| `options`        | Suggestions, including groups; unique values become strings on selection | Opening Policy, Case Sensitive, Group Spacing |
-| `placeholder`    | Placeholder or floating hint text                                        | Opening Policy, Case Sensitive, Group Spacing |
-| `should-open`    | Opening policy; does not filter candidates                               | Opening Policy, Group Spacing, Virtual List   |
-| `filter-option`  | Filter by label; false for remote filtering                              | Opening Policy                                |
-| `case-sensitive` | Case-sensitive built-in matching                                         | Case Sensitive                                |
-| `trigger-props`  | Trigger configuration; cannot override owned opening and disabled state  | Group Spacing                                 |
+The editor and suggestion popup inherit source dir, including in custom containers. Horizontal caret keys keep native editing behavior; vertical keys navigate candidates, Enter selects and Escape closes. Candidate updates preserve the native composition buffer until composition ends instead of repainting the previous model value.
 
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/opening-policy.vue"></demo>
+<demo src="./__demos__/opening-policy.en-US.vue"></demo>
 
 ### Case Sensitive
 
-<demo src="./__demos__/case-sensitive.vue"></demo>
+`searchFields` / `search-fields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; fieldNames maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom callback. A custom callback takes precedence and decides case handling itself. Remote results use the existing protocol for disabling local filtering. Cascader retains path semantics and checks the configured fields on each path node.
+
+<demo src="./__demos__/case-sensitive.en-US.vue"></demo>
 
 ### Group Spacing
 
-<demo src="./__demos__/group-spacing.vue"></demo>
+<demo src="./__demos__/group-spacing.en-US.vue"></demo>
 
 ### Virtual List
 
-<demo src="./__demos__/virtual-list.vue"></demo>
+<demo src="./__demos__/virtual-list.en-US.vue"></demo>
 
 ## Content and field customization
 
 ### Footer
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                  | Related examples  |
-| ------------- | ------------------------------------------------------------------------ | ----------------- |
-| `options`     | Suggestions, including groups; unique values become strings on selection | Footer, Decorator |
-| `placeholder` | Placeholder or floating hint text                                        | Footer, Decorator |
-| `field-names` | Map value, label, disabled and other fields                              | Footer            |
-| `variant`     | Input variant; inherits Group when unset                                 | Decorator         |
-| `clearable`   | Allow clearing a nonempty editable value                                 | Decorator         |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/footer.vue"></demo>
+<demo src="./__demos__/footer.en-US.vue"></demo>
 
 ### Decorator
 
-<demo src="./__demos__/decorator.vue"></demo>
+<demo src="./__demos__/decorator.en-US.vue"></demo>
 
 ## Interaction and keyboard
 
 ### Api Review
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                  | Related examples          |
-| ------------- | ------------------------------------------------------------------------ | ------------------------- |
-| `options`     | Suggestions, including groups; unique values become strings on selection | Api Review, Accessibility |
-| `clearable`   | Allow clearing a nonempty editable value                                 | Api Review                |
-| `disabled`    | Disabled; inherited when unset, explicit false overrides                 | Api Review                |
-| `readonly`    | Readonly; focus/copy allowed, suggestions stay closed                    | Api Review                |
-| `error`       | Error state; inherits FormItem when unset                                | Api Review                |
-
-<!-- demo-config-notes:end -->
-
 </details>
 
-<demo src="./__demos__/state-lab.vue"></demo>
+Use `edit-mode` to configure editing; field > FormItem > Form precedence applies, defaulting to `direct`. Supported values: `direct / click / dblclick`. Non-direct modes open an editor through the field value. Choosing a suggestion commits immediately by default; custom text uses confirmation. With need-confirm, suggestions also remain drafts until confirmation. Cancel, reset or enabling readPretty discards an uncommitted draft.
+
+`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
+
+The candidate list shares group, selected and disabled styling with Select, and AutoComplete variables follow their Select counterparts by default. In direct mode the list opens below the input and updates while scrolling; trigger-props can change placement or enable automatic flipping. The field presentation owns the deferred editor while the internal input owns suggestions; each platform retains its public edit-mode values.
+
+<demo src="./__demos__/state-lab.en-US.vue"></demo>
 
 ### Accessibility
 
-<demo src="./__demos__/accessibility.vue"></demo>
+<demo src="./__demos__/accessibility.en-US.vue"></demo>
 
 ## Async data and configuration
 
 ### Remote
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                                  | Related examples            |
-| --------------- | ------------------------------------------------------------------------ | --------------------------- |
-| `options`       | Suggestions, including groups; unique values become strings on selection | Remote, Passthrough Options |
-| `filter-option` | Filter by label; false for remote filtering                              | Remote                      |
-| `placeholder`   | Placeholder or floating hint text                                        | Remote                      |
-| `disabled`      | Disabled; inherited when unset, explicit false overrides                 | Passthrough Options         |
-| `should-open`   | Opening policy; does not filter candidates                               | Passthrough Options         |
-| `trigger-props` | Trigger configuration; cannot override owned opening and disabled state  | Passthrough Options         |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/remote.vue"></demo>
+<demo src="./__demos__/remote.en-US.vue"></demo>
 
 ### Passthrough Options
 
-<demo src="./__demos__/passthrough-options.vue"></demo>
-
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
-## Usage notes
-
-### Editing and confirmation
-
-Use `edit-mode` to configure editing; field > FormItem > Form precedence applies, defaulting to `direct`. Supported values: `direct / click / dblclick`. Non-direct modes open an editor through the field value. Choosing a suggestion commits immediately by default; custom text uses confirmation. With need-confirm, suggestions also remain drafts until confirmation. Cancel, reset or enabling readPretty discards an uncommitted draft.
-
-Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
-
-`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-The candidate list shares group, selected and disabled styling with Select, and AutoComplete variables follow their Select counterparts by default. In direct mode the list opens below the input and updates while scrolling; trigger-props can change placement or enable automatic flipping. The field presentation owns the deferred editor while the internal input owns suggestions; each platform retains its public edit-mode values.
-
-### Search fields
-
-`searchFields` / `search-fields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; fieldNames maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom callback. A custom callback takes precedence and decides case handling itself. Remote results use the existing protocol for disabling local filtering. Cascader retains path semantics and checks the configured fields on each path node.
-
-### Configuration
-
-Clearing does not emit search or reopen candidates, including when focus returns from a keyboard-focused clear button to the input. The parent controls the value: each rejected clear or selection still emits a change proposal; an accepted candidate selection notifies Form once.
+<demo src="./__demos__/passthrough-options.en-US.vue"></demo>
 
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### AutoComplete Props
 
@@ -236,15 +136,15 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | edit-mode            | Editing mode, inherited from FormItem and Form                                                                                                                                                                                                                                                                                                                                     | `'direct' \| 'click' \| 'dblclick'`                                                                                                                                                      | `'direct'`                                                   |
 | read-pretty          | Independent read presentation; explicit false overrides the parent                                                                                                                                                                                                                                                                                                                 | `boolean`                                                                                                                                                                                | `false`                                                      |
 | empty-value          | Clear output; explicit null is submitted unchanged                                                                                                                                                                                                                                                                                                                                 | `string \| null \| (() => string \| null)`                                                                                                                                               | `''`                                                         |
-| empty-values         | Empty-value recognition; field takes precedence over FormItem and Form                                                                                                                                                                                                                                                                                                             | `readonly unknown[]`                                                                                                                                                                     | `-`                                                          |
-| empty-text           | Read empty text; an explicit empty string is valid                                                                                                                                                                                                                                                                                                                                 | `string`                                                                                                                                                                                 | `'-'`                                                        |
+| empty-values         | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                                                                                                                                                                                                     | `readonly unknown[]`                                                                                                                                                                     | `-`                                                          |
+| empty-text           | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                                                                                                                                                                                                             | `string`                                                                                                                                                                                 | `'-'`                                                        |
 | before-commit        | Guard before saving a deferred edit; return a boolean or Promise, or complete via done                                                                                                                                                                                                                                                                                             | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-`                                                          |
 | open                 | Controlled editor visibility, separate from native input focus                                                                                                                                                                                                                                                                                                                     | `boolean`                                                                                                                                                                                | `-`                                                          |
 | default-open         | Initial visibility of an uncontrolled editor                                                                                                                                                                                                                                                                                                                                       | `boolean`                                                                                                                                                                                | `false`                                                      |
 | search-delay         | Query debounce in milliseconds for an explicit options loader; search notifications are not delayed                                                                                                                                                                                                                                                                                | number                                                                                                                                                                                   | 250                                                          |
 | search-fields        | Built-in search fields, mapped through field-names                                                                                                                                                                                                                                                                                                                                 | `readonly ('label' \| 'value')[]`                                                                                                                                                        | `['label']`                                                  |
 | loading              | Manual waiting feedback; does not implicitly disable text editing                                                                                                                                                                                                                                                                                                                  | boolean                                                                                                                                                                                  | false                                                        |
-| loading-mode         | Field waiting feedback style                                                                                                                                                                                                                                                                                                                                                       | default \| line                                                                                                                                                                          | default                                                      |
+| loading-mode         | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.                                                                                                                                                                                   | default \| line                                                                                                                                                                          | default                                                      |
 
 ### AutoComplete Events
 
@@ -295,26 +195,12 @@ Arrow keys reopen the popup after Escape closes it: ArrowDown activates the firs
 ## Types
 
 ```ts
-import type {
-  AutoCompleteFieldNames,
-  AutoCompleteFilterOption,
-  AutoCompleteInstance,
-  AutoCompleteOption,
-  AutoCompleteOptionData,
-  AutoCompleteOptionInfo,
-  AutoCompleteProps,
-} from '@cedar-design/ui-vue'
+import { AutoComplete, type AutoCompleteInstance, type AutoCompleteProps } from '@cedar-design/ui-vue'
 ```
-
-### Type imports
 
 Root and component entries export `AutoCompleteEmits`、`AutoCompleteSlots`、`AutoCompleteExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose contains focus/blur.
 
 `case-sensitive` only makes built-in local filtering `case-sensitive`: `ap` matches `Apple` when false, but not when true. It does not require choosing an option or validate the value. A custom `filterOption` takes priority; `filterOption=false` disables local filtering and makes `case-sensitive` irrelevant.
-
-## Configuring the cleared value
-
-`empty-value` defines the output of an existing clear action. Omission preserves the component fallback; supported types remain component-specific. It does not change empty-values recognition or Form reset defaults.
 
 ## Loading options through a function prop
 
@@ -331,8 +217,6 @@ AutoComplete text input always supports searching; filter-option only controls l
 Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
 
 Refresh can retry the component-owned asynchronous option source before the editor opens, using the existing AbortSignal, loading, and load-error protocol without opening the editor; static arrays do not create extra requests.
-
-Follow-up acceptance testing (not yet completed): use real screen readers, such as VoiceOver and NVDA, with supported browsers to verify spoken input names, suggestion loading and navigation, selection, dismissal, and form errors.
 
 ## CSS Variables
 

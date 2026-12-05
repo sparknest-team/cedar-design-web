@@ -19,20 +19,7 @@ Badges use a red background and white text by default.
 
 ### Statuses and colors
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                           | Related examples                                         |
-| ------------- | ------------------------------------------------- | -------------------------------------------------------- |
-| `content`     | Badge content                                     | Statuses and colors, Appearance configuration comparison |
-| `status`      | Semantic status                                   | Statuses and colors                                      |
-| `mode`        | Layout mode                                       | Statuses and colors                                      |
-| `description` | Fallback description text                         | Statuses and colors                                      |
-| `color`       | Custom color; outline uses it for border and text | Statuses and colors                                      |
-| `text-color`  | Content text color                                | Statuses and colors                                      |
-
-<!-- demo-config-notes:end -->
+The bg-color fallback and danger fill use red backgrounds with white text: danger level 7 in light mode and level 4 in dark mode. Fixed neutral light gray and secondary/tertiary gray levels are intentional component colors. Override the border-color isolation ring to match the host surface. Callers must ensure contrast for custom color/text-color values.
 
 <demo src="./__demos__/color.vue"></demo>
 
@@ -46,41 +33,11 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Positions and offsets
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                                                           | Related examples      |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `position`    | Physical corner or left/right midpoint inside the host box, default top-right. Only used in floating mode; RTL does not mirror it | Positions and offsets |
-| `content`     | Badge content                                                                                                                     | Positions and offsets |
-| `dot`         | Display a dot                                                                                                                     | Positions and offsets |
-| `offset-x`    | Horizontal offset; ignored in inline mode                                                                                         | Positions and offsets |
-| `offset-y`    | Vertical offset                                                                                                                   | Positions and offsets |
-| `mode`        | Layout mode                                                                                                                       | Positions and offsets |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/position.vue"></demo>
 
 ## Content and presentation
 
 ### Inline and standalone
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                                                                             | Related examples                                    |
-| ----------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `content`         | Badge content                                                                                       | Inline and standalone, Dot badges, Maximum and zero |
-| `dot`             | Display a dot                                                                                       | Inline and standalone, Dot badges, Show and hide    |
-| `description`     | Fallback description text                                                                           | Inline and standalone, Show and hide                |
-| `show-zero`       | Show numeric zero                                                                                   | Maximum and zero, Show and hide                     |
-| `mode`            | Layout mode                                                                                         | Inline and standalone                               |
-| `inline-position` | Inline badge at the logical start or end of the host content, default end. Only used in inline mode | Inline and standalone                               |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/inline.vue"></demo>
 
@@ -100,18 +57,6 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Custom content
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                                                                             | Related examples |
-| ----------------- | --------------------------------------------------------------------------------------------------- | ---------------- |
-| `content`         | Badge content                                                                                       | Custom content   |
-| `mode`            | Layout mode                                                                                         | Custom content   |
-| `inline-position` | Inline badge at the logical start or end of the host content, default end. Only used in inline mode | Custom content   |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/content.vue"></demo>
 
 ## API
@@ -125,14 +70,14 @@ Numeric `content` supports finite nonnegative values. Zero appears only when `sh
 | Parameter       | Description                                                                                                                       | Type                                                                                                                      |   Default   |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | :---------: |
 | description     | Fallback description text                                                                                                         | `string`                                                                                                                  |     `-`     |
-| content         | Badge content                                                                                                                     | `number \| string`                                                                                                        |     `-`     |
+| content         | Badge content. Omit to show a dot.                                                                                                | `number \| string`                                                                                                        |     `-`     |
 | max             | Maximum displayed numeric badge value. Numeric content above this value is shown as `${max}+`.                                    | `number`                                                                                                                  |    `99`     |
 | dot             | Display a dot                                                                                                                     | `boolean`                                                                                                                 |   `false`   |
 | offset-x        | Horizontal offset; ignored in inline mode                                                                                         | `number`                                                                                                                  |     `0`     |
 | offset-y        | Vertical offset                                                                                                                   | `number`                                                                                                                  |     `0`     |
 | color           | Custom color; outline uses it for border and text                                                                                 | `string`                                                                                                                  |     `-`     |
 | text-color      | Content text color                                                                                                                | `string`                                                                                                                  |     `-`     |
-| mode            | Layout mode                                                                                                                       | `'floating' \| 'inline'`                                                                                                  | `floating`  |
+| mode            | Layout mode Displays inline when the default slot and description are empty.                                                      | `'floating' \| 'inline'`                                                                                                  | `floating`  |
 | position        | Physical corner or left/right midpoint inside the host box, default top-right. Only used in floating mode; RTL does not mirror it | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left' \| 'left' \| 'right'`                                       | `top-right` |
 | inline-position | Inline badge at the logical start or end of the host content, default end. Only used in inline mode                               | `'start' \| 'end'`                                                                                                        |    `end`    |
 | size            | Size                                                                                                                              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                    |    `md`     |
@@ -156,22 +101,13 @@ No component-specific events.
 
 No public methods.
 
-### Usage notes
-
-Props and slots match across platforms. Without a default slot and with an empty description, the badge renders independently inline. Omitting content displays a dot. Each library reads text direction from its own configuration and supplies its own theme colors and CSS prefix.
 <!-- same-source-api:end -->
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { BadgeInstance } from '@cedar-design/ui-vue'
+import { Badge, type BadgeInstance, type BadgeProps } from '@cedar-design/ui-vue'
 ```
-
-### Color override boundaries
-
-The bg-color fallback and danger fill use red backgrounds with white text: danger level 7 in light mode and level 4 in dark mode. Fixed neutral light gray and secondary/tertiary gray levels are intentional component colors. Override the border-color isolation ring to match the host surface. Callers must ensure contrast for custom color/text-color values.
 
 ## CSS Variables
 

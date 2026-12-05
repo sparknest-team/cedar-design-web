@@ -56,6 +56,17 @@ test('routes components and image preview services to public family entries', ()
   const names = JSON.parse(readFileSync(`${sourceDir}/../../resolver/src/component-names.json`, 'utf8')) as string[]
   expect(names.filter(name => !modules.has(`_${name}Component`))).toEqual([])
 })
+test('resolves registered date range components after a stale export lookup', () => {
+  const modules = readSiteExports(sourceDir)
+  modules.delete('_DateRangeComponent')
+  modules.delete('_DateRangePickerComponent')
+  const [components] = createSiteResolver(sourceDir, modules)
+  for (const name of ['DateRangePicker', 'DateRange']) {
+    expect(components.resolve(`C${name}`)).toMatchObject({
+      from: `${sourceDir}/date-range`, name: `_${name}Component`,
+    })
+  }
+})
 test('preserves aliases and splits mixed demo services without entering the runtime barrel', () => {
   const plugin = createSiteImportPlugin(sourceDir)
   const transform = plugin.transform as Function

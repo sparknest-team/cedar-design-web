@@ -163,7 +163,7 @@
     },
     {
       "name": "disabled-time",
-      "type": "DateRules['disabledTime']",
+      "type": "DateRangeProps['disabledTime']",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
@@ -178,7 +178,7 @@
     },
     {
       "name": "default-value",
-      "type": "DateValue[]",
+      "type": "(Date | string | number)[]",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "json",

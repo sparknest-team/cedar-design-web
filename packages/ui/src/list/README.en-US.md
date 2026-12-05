@@ -5,7 +5,7 @@ permalink: /en/components/list/
 
 # List
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Display a collection of items in a list.
 
 ## Basic examples
 
@@ -25,19 +25,9 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Prefix Suffix
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `bordered` | Outer border | Actions Layout |
-| `data` | Data consumed by item slot | Actions Layout |
-<!-- demo-config-notes:end -->
-
-
 Preview configuration: `shape="square"`.
 
-<demo src="./__demos__/prefix-suffix.vue"></demo>
+<demo src="./__demos__/prefix-suffix.en-US.vue"></demo>
 
 ### Actions Layout
 
@@ -49,24 +39,10 @@ Preview configuration: `shape="square"`.
 
 ### Bounded Scroll
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Data consumed by item slot | Bounded Scroll, Virtual List, Virtual Navigation |
-| `virtual-list-props` | Data virtualization; ignored when default slot exists | Virtual List, Virtual Navigation |
-| `max-height` | Maximum ordinary viewport height; number in px or CSS length, zero means unlimited | Bounded Scroll |
-| `scrollbar` | Ordinary viewport custom scrollbar; false uses native scrolling | Bounded Scroll |
-| `size` | Implemented sizes only; xs/xl are not supported | Bounded Scroll |
-| `split` | Item/header/footer separators, independent of border | Bounded Scroll |
-<!-- demo-config-notes:end -->
-
-
 - `data`: Supplies the example data.
 - `size`: Controls the component size.
 
-<demo src="./__demos__/bounded-scroll.vue"></demo>
+<demo src="./__demos__/bounded-scroll.en-US.vue"></demo>
 
 ### Virtual List
 
@@ -78,23 +54,13 @@ Preview configuration: `shape="square"`.
 
 - `data`: Supplies the example data.
 
-<demo src="./__demos__/virtual-navigation.vue"></demo>
+<demo src="./__demos__/virtual-navigation.en-US.vue"></demo>
 
 ## Lifecycle
 
 ### Virtual Lifecycle
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Data consumed by item slot | Virtual Lifecycle |
-| `virtual-list-props` | Data virtualization; ignored when default slot exists | Virtual Lifecycle |
-<!-- demo-config-notes:end -->
-
 On KeepAlive reactivation, the virtual list restores its last recorded vertical and horizontal scroll positions within the current scrollable range. A new scroll command issued during reactivation takes precedence.
-
 
 - `data`: Supplies the example data.
 
@@ -112,22 +78,24 @@ Server rendering currently fails when the same node combines `v-for` and `v-memo
 
 ### List Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| data | Data consumed by item slot | unknown[] | undefined |
-| size | Implemented sizes only; xs/xl are not supported | 'sm' \| 'md' \| 'lg' | md |
-| bordered | Outer border | boolean | true |
-| split | Item/header/footer separators, independent of border | boolean | true |
-| loading | Initial loading/refresh feedback, not pagination state | boolean | false |
-| max-height | Maximum ordinary viewport height; number in px or CSS length, zero means unlimited | number \| string | 0 |
-| virtual-list-props | Data virtualization; ignored when default slot exists | ListVirtualListProps | undefined |
-| scrollbar | Ordinary viewport custom scrollbar; false uses native scrolling | boolean \| ListScrollbarProps | true |
+| Prop               | Description                                                                        | Type                          | Default   |
+| ------------------ | ---------------------------------------------------------------------------------- | ----------------------------- | --------- |
+| data               | Data consumed by item slot                                                         | unknown[]                     | undefined |
+| size               | Implemented sizes only; xs/xl are not supported                                    | 'sm' \| 'md' \| 'lg'          | md        |
+| bordered           | Outer border                                                                       | boolean                       | true      |
+| split              | Item/header/footer separators, independent of border                               | boolean                       | true      |
+| loading            | Initial loading/refresh feedback, not pagination state                             | boolean                       | false     |
+| max-height         | Maximum ordinary viewport height; number in px or CSS length, zero means unlimited | number \| string              | 0         |
+| virtual-list-props | Data virtualization; ignored when default slot exists                              | ListVirtualListProps          | undefined |
+| scrollbar          | Ordinary viewport custom scrollbar; false uses native scrolling                    | boolean \| ListScrollbarProps | true      |
 
 Virtual lists use a dedicated viewport without nesting a custom scrollbar. virtualListProps.height overrides maxHeight; with neither, height defaults to 200px. Numeric and unit-bearing CSS lengths are accepted. Invalid/nonpositive max-height does not constrain height.
 
 ListVirtualListProps supports height, threshold, fixedSize, estimatedSize, buffer, itemKey and component. List.data supplies data. Counts at or below threshold render all items. Variable heights use measurements and estimatedSize; buffer controls overscan rows.
 
 ListScrollbarProps supports type: 'track'|'embed', outerClass, outerStyle, hide, disableHorizontal and disableVertical. JavaScript object fields use camelCase.
+
+List handles display and an optional virtual viewport. Compose InfiniteScroll status/target behavior for pagination rather than duplicating its loading state machine inside List.
 
 ### List Events / Methods
 
@@ -140,9 +108,9 @@ List slots: default (overrides data), item({ item, index }), header, footer, emp
 
 ## Types
 
-ListProps、ListSize、ListVirtualListProps、ListScrollbarProps、ListExpose、ListSlots、ListEmits、ListInstance、ListItemInstance。
-
-List handles display and an optional virtual viewport. Compose InfiniteScroll status/target behavior for pagination rather than duplicating its loading state machine inside List.
+```ts
+import { List, ListItem, type ListInstance, type ListItemInstance, type ListProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 
@@ -152,42 +120,42 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-list-background` | `transparent` | `background` |
-| `--c-list-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-top` |
-| `--c-list-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-list-border-width` | `1px` | `border`, `border-bottom`, `border-top` |
-| `--c-list-empty-color` | `var(--c-list-text-color)` | `color` |
-| `--c-list-empty-padding` | `16px` | `padding` |
-| `--c-list-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-list-font-size-header` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-list-font-weight-header` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-list-item-prefix-margin-right` | `var(--c-spacing-8)` | `margin-inline-end` |
-| `--c-list-item-suffix-margin-left` | `var(--c-spacing-8)` | `margin-inline-start` |
-| `--c-list-line-height` | `var(--c-line-height)` | `line-height` |
-| `--c-list-line-height-header` | `1.5` | `line-height` |
-| `--c-list-loading-padding` | `0px` | `padding` |
-| `--c-list-size-lg-padding-horizontal-footer` | `var(--c-list-size-lg-padding-horizontal-item)` | `padding` |
-| `--c-list-size-lg-padding-horizontal-header` | `var(--c-spacing-8)` | `padding` |
-| `--c-list-size-lg-padding-horizontal-item` | `var(--c-spacing-8)` | `padding` |
-| `--c-list-size-lg-padding-vertical-footer` | `var(--c-list-size-lg-padding-vertical-item)` | `padding` |
-| `--c-list-size-lg-padding-vertical-header` | `var(--c-spacing-7)` | `padding` |
-| `--c-list-size-lg-padding-vertical-item` | `17px` | `padding` |
-| `--c-list-size-md-padding-horizontal-footer` | `var(--c-list-size-md-padding-horizontal-item)` | `padding` |
-| `--c-list-size-md-padding-horizontal-header` | `var(--c-spacing-8)` | `padding` |
-| `--c-list-size-md-padding-horizontal-item` | `var(--c-spacing-8)` | `padding` |
-| `--c-list-size-md-padding-vertical-footer` | `var(--c-list-size-md-padding-vertical-item)` | `padding` |
-| `--c-list-size-md-padding-vertical-header` | `var(--c-spacing-6)` | `padding` |
-| `--c-list-size-md-padding-vertical-item` | `13px` | `padding` |
-| `--c-list-size-sm-padding-horizontal-footer` | `var(--c-list-size-sm-padding-horizontal-item)` | `padding` |
-| `--c-list-size-sm-padding-horizontal-header` | `var(--c-spacing-8)` | `padding` |
-| `--c-list-size-sm-padding-horizontal-item` | `var(--c-spacing-8)` | `padding` |
-| `--c-list-size-sm-padding-vertical-footer` | `var(--c-list-size-sm-padding-vertical-item)` | `padding` |
-| `--c-list-size-sm-padding-vertical-header` | `var(--c-spacing-4)` | `padding` |
-| `--c-list-size-sm-padding-vertical-item` | `9px` | `padding` |
-| `--c-list-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-list-text-color-header` | `var(--c-color-text-1)` | `color` |
+| Variable                                     | Default / condition                             | Affected styles                         |
+| -------------------------------------------- | ----------------------------------------------- | --------------------------------------- |
+| `--c-list-background`                        | `transparent`                                   | `background`                            |
+| `--c-list-border-color`                      | `var(--c-color-neutral-3)`                      | `border`, `border-bottom`, `border-top` |
+| `--c-list-border-radius`                     | `var(--c-border-radius-md)`                     | `border-radius`                         |
+| `--c-list-border-width`                      | `1px`                                           | `border`, `border-bottom`, `border-top` |
+| `--c-list-empty-color`                       | `var(--c-list-text-color)`                      | `color`                                 |
+| `--c-list-empty-padding`                     | `16px`                                          | `padding`                               |
+| `--c-list-font-size`                         | `var(--c-font-size-body-3)`                     | `font-size`                             |
+| `--c-list-font-size-header`                  | `var(--c-font-size-title-1)`                    | `font-size`                             |
+| `--c-list-font-weight-header`                | `var(--c-font-weight-500)`                      | `font-weight`                           |
+| `--c-list-item-prefix-margin-right`          | `var(--c-spacing-8)`                            | `margin-inline-end`                     |
+| `--c-list-item-suffix-margin-left`           | `var(--c-spacing-8)`                            | `margin-inline-start`                   |
+| `--c-list-line-height`                       | `var(--c-line-height)`                          | `line-height`                           |
+| `--c-list-line-height-header`                | `1.5`                                           | `line-height`                           |
+| `--c-list-loading-padding`                   | `0px`                                           | `padding`                               |
+| `--c-list-size-lg-padding-horizontal-footer` | `var(--c-list-size-lg-padding-horizontal-item)` | `padding`                               |
+| `--c-list-size-lg-padding-horizontal-header` | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-lg-padding-horizontal-item`   | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-lg-padding-vertical-footer`   | `var(--c-list-size-lg-padding-vertical-item)`   | `padding`                               |
+| `--c-list-size-lg-padding-vertical-header`   | `var(--c-spacing-7)`                            | `padding`                               |
+| `--c-list-size-lg-padding-vertical-item`     | `17px`                                          | `padding`                               |
+| `--c-list-size-md-padding-horizontal-footer` | `var(--c-list-size-md-padding-horizontal-item)` | `padding`                               |
+| `--c-list-size-md-padding-horizontal-header` | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-md-padding-horizontal-item`   | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-md-padding-vertical-footer`   | `var(--c-list-size-md-padding-vertical-item)`   | `padding`                               |
+| `--c-list-size-md-padding-vertical-header`   | `var(--c-spacing-6)`                            | `padding`                               |
+| `--c-list-size-md-padding-vertical-item`     | `13px`                                          | `padding`                               |
+| `--c-list-size-sm-padding-horizontal-footer` | `var(--c-list-size-sm-padding-horizontal-item)` | `padding`                               |
+| `--c-list-size-sm-padding-horizontal-header` | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-sm-padding-horizontal-item`   | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-sm-padding-vertical-footer`   | `var(--c-list-size-sm-padding-vertical-item)`   | `padding`                               |
+| `--c-list-size-sm-padding-vertical-header`   | `var(--c-spacing-4)`                            | `padding`                               |
+| `--c-list-size-sm-padding-vertical-item`     | `9px`                                           | `padding`                               |
+| `--c-list-text-color`                        | `var(--c-color-text-1)`                         | `color`                                 |
+| `--c-list-text-color-header`                 | `var(--c-color-text-1)`                         | `color`                                 |
 
 </div>
 

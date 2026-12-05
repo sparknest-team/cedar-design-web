@@ -22,17 +22,6 @@ permalink: /components/segmented/
 
 ### 分段尺寸与禁用状态
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | 尺寸 | 分段尺寸与禁用状态 |
-| `options` | 选项列表 | 分段尺寸与禁用状态 |
-| `disabled` | 禁用 | 分段尺寸与禁用状态 |
-| `default-value` | 非受控默认值 | 分段尺寸与禁用状态 |
-<!-- demo-config-notes:end -->
-
 比较不同尺寸的密度与禁用选项的行为；受控值和块级布局保持独立。
 
 <demo src="./__demos__/appearance-state-comparison.vue"></demo>
@@ -40,15 +29,6 @@ permalink: /components/segmented/
 ## 布局与排列
 
 ### 块级撑满
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `block` | 撑满父宽度 | 块级撑满 |
-| `options` | 选项列表 | 块级撑满 |
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/block.vue"></demo>
 
@@ -95,6 +75,10 @@ permalink: /components/segmented/
 | label | 自定义选项内容 | `{ data: SegmentedOption }` |
 
 ## Types
+
+```ts
+import { Segmented, type SegmentedProps, type SegmentedInstance } from '@cedar-design/ui-vue'
+```
 
 ### SegmentedOption
 

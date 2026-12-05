@@ -1,22 +1,19 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
-const __demoAppearance = __demoReactive({ variant: "line", size: "md" });
+const __demoAppearance = __demoReactive({ variant: 'line', size: 'md' })
 
-import { computed as demoComputed, ref as demoRef } from "vue";
 const demoCompareFields = [
   {
-    name: "variant",
-    values: ["line", "card", "outline", "plain", "capsule", "enclosed"],
+    name: 'variant',
+    values: ['line', 'card', 'outline', 'plain', 'capsule', 'enclosed'],
   },
-  { name: "size", values: ["xs", "sm", "md", "lg", "xl"] },
-];
-const demoCompareAxis = demoRef("variant");
+  { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+]
+const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -52,7 +49,10 @@ const demoComparedOptions = demoComputed(
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -68,13 +68,10 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <c-tabs
-          default-value="overview"
-          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-        >
-          <c-tab-pane name="overview" title="概览">概览内容</c-tab-pane>
-          <c-tab-pane name="details" title="详情">详情内容</c-tab-pane>
-          <c-tab-pane name="settings" title="设置">设置内容</c-tab-pane>
+        <c-tabs default-value="overview" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">
+          <c-tab-pane name="overview" title="Overview">Overview content</c-tab-pane>
+          <c-tab-pane name="details" title="Details">Detail content</c-tab-pane>
+          <c-tab-pane name="settings" title="Settings">Settings content</c-tab-pane>
         </c-tabs>
       </section>
     </div>

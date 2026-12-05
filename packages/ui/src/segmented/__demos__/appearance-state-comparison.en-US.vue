@@ -1,64 +1,37 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { proxyRefs as demoProxyRefs } from "vue";
+import { proxyRefs as demoProxyRefs, ref } from 'vue'
 
 const scene1 = demoProxyRefs(
   (() => {
-    const value = ref("md");
+    const value = ref('md')
 
-    const options = ["xs", "sm", "md", "lg", "xl"];
-    return { value, options };
+    const options = ['xs', 'sm', 'md', 'lg', 'xl']
+    return { value, options }
   })(),
-);
+)
 
 const scene2 = demoProxyRefs(
   (() => {
-    const value = ref("on");
-    return { value };
+    const value = ref('on')
+    return { value }
   })(),
-);
+)
 </script>
 
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="size"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="size">
       <h4>size</h4>
       <c-space direction="column">
-        <c-segmented
-          v-model="scene1.value"
-          size="xs"
-          :options="scene1.options"
-        />
-        <c-segmented
-          v-model="scene1.value"
-          size="sm"
-          :options="scene1.options"
-        />
-        <c-segmented
-          v-model="scene1.value"
-          size="md"
-          :options="scene1.options"
-        />
-        <c-segmented
-          v-model="scene1.value"
-          size="lg"
-          :options="scene1.options"
-        />
-        <c-segmented
-          v-model="scene1.value"
-          size="xl"
-          :options="scene1.options"
-        />
+        <c-segmented v-model="scene1.value" size="xs" :options="scene1.options" />
+        <c-segmented v-model="scene1.value" size="sm" :options="scene1.options" />
+        <c-segmented v-model="scene1.value" size="md" :options="scene1.options" />
+        <c-segmented v-model="scene1.value" size="lg" :options="scene1.options" />
+        <c-segmented v-model="scene1.value" size="xl" :options="scene1.options" />
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="disabled"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="disabled">
       <h4>disabled</h4>
       <c-space wrap>
         <c-segmented disabled :options="['A', 'B', 'C']" default-value="A" />
@@ -66,11 +39,11 @@ const scene2 = demoProxyRefs(
           v-model="scene2.value"
           :options="[
             {
-              label: '可用',
+              label: 'Available',
               value: 'on',
             },
             {
-              label: '禁用',
+              label: 'Disabled',
               value: 'off',
               disabled: true,
             },
