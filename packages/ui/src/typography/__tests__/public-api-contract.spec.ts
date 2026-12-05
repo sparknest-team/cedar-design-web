@@ -67,8 +67,12 @@ test.each(['README.md', 'README.en-US.md'])('%s lists the events and slots on ea
   const docs = readFileSync(resolve(import.meta.dirname, '..', file), 'utf8')
   for (const component of ['TypographyText', 'TypographyTitle', 'TypographyParagraph']) {
     const section = (name: string) => docs.split(`### ${component} ${name}\n`)[1]?.split('\n### ')[0] ?? ''
-    for (const event of Object.keys(typographyEmits)) expect(section('Events')).toContain(`| ${event} |`)
-    for (const slot of ['default', 'expand-node', 'copy-icon', 'copy-tooltip'])
-      expect(section('Slots')).toContain(`| ${slot} |`)
+    const members = (name: string) =>
+      section(name)
+        .split('\n')
+        .filter((line) => line.startsWith('|'))
+        .map((line) => line.split('|')[1].trim())
+    for (const event of Object.keys(typographyEmits)) expect(members('Events')).toContain(event)
+    for (const slot of ['default', 'expand-node', 'copy-icon', 'copy-tooltip']) expect(members('Slots')).toContain(slot)
   }
 })
