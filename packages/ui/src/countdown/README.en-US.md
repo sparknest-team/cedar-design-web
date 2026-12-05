@@ -5,7 +5,7 @@ permalink: /en/components/countdown/
 
 # Countdown
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Display the time remaining until a target time.
 
 ## Basic examples
 
@@ -19,16 +19,6 @@ Preview configuration: `:time="2 * 60 * 60 * 1000"`.
 
 ### Time format and custom content
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `time` | Countdown duration in milliseconds | Time format and custom content, Statistic |
-| `format` | Display format | Time format and custom content, Statistic |
-<!-- demo-config-notes:end -->
-
-
 Compare unit formats, milliseconds and custom time fragments, independently of playback controls.
 
 <demo src="./__demos__/format-comparison.en-US.vue"></demo>
@@ -37,26 +27,17 @@ Compare unit formats, milliseconds and custom time fragments, independently of p
 
 - `format`: Controls the displayed format.
 
-<demo src="./__demos__/statistic.vue"></demo>
+<demo src="./__demos__/statistic.en-US.vue"></demo>
 
 ## Interaction and control
 
 ### Manual
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `time` | Countdown duration in milliseconds | Manual |
-| `auto-start` | Whether to auto start count down | Manual |
-| `format` | Display format | Manual |
-<!-- demo-config-notes:end -->
-
-
 - `format`: Controls the displayed format.
 
-<demo src="./__demos__/manual.vue"></demo>
+You can change the format while paused. Call reset to start another countdown. Each countdown fires the end event once.
+
+<demo src="./__demos__/manual.en-US.vue"></demo>
 
 ## API
 
@@ -66,68 +47,66 @@ Pause and deactivation synchronize the displayed and slot values with the frozen
 
 ### Countdown Props
 
-| Prop | Description | Type | Default |
-| ------------- | ------------------------------------------ | -------------------- | ------------ |
-| `time` | Countdown duration in milliseconds | `number \| string` | `0` |
-| `format` | Display format | `string` | `'HH:mm:ss'` |
-| `auto-start` | Whether to auto start count down | `boolean` | `true` |
+| Prop         | Description                        | Type               | Default      |
+| ------------ | ---------------------------------- | ------------------ | ------------ |
+| `time`       | Countdown duration in milliseconds | `number \| string` | `0`          |
+| `format`     | Display format                     | `string`           | `'HH:mm:ss'` |
+| `auto-start` | Whether to auto start count down   | `boolean`          | `true`       |
 
 ### format placeholders
 
-| Format | Description |
-| ----- | ------------- |
-| `DD` | Day |
-| `HH` | Hour |
-| `mm` | Minute |
-| `ss` | Seconds |
-| `S` | Milliseconds: 1 digit |
-| `SS` | Milliseconds: 2 digits |
-| `SSS` | Milliseconds: 3 digits |
+| Format | Description            |
+| ------ | ---------------------- |
+| `DD`   | Day                    |
+| `HH`   | Hour                   |
+| `mm`   | Minute                 |
+| `ss`   | Seconds                |
+| `S`    | Milliseconds: 1 digit  |
+| `SS`   | Milliseconds: 2 digits |
+| `SSS`  | Milliseconds: 3 digits |
 
 ### Countdown Events
 
-| Event | Description | Arguments |
-| -------- | ---------------- | --------------------- |
+| Event    | Description                     | Arguments            |
+| -------- | ------------------------------- | -------------------- |
 | `change` | Emitted after countdown changed | `timeData: TimeData` |
-| `end` | Emitted after countdown ended | `-` |
+| `end`    | Emitted after countdown ended   | `-`                  |
 
 ### Countdown Slots
 
-| Slot | Description | Prop |
-| --------- | ---------- | --------------------- |
+| Slot      | Description    | Prop                 |
+| --------- | -------------- | -------------------- |
 | `default` | Custom content | `timeData: TimeData` |
 
 ### Countdown Methods
 
-| Method | Description | Arguments | Returns |
-| ------- | ----------------------------------------------------------------- | ---- | ------ |
-| `start` | Start countdown | `-` | `-` |
-| `pause` | Pause countdown | `-` | `-` |
-| `reset` | Reset the countdown; when `auto-start` is `true`, it starts automatically after reset | `-` | `-` |
+| Method  | Description                                                                           | Arguments | Returns |
+| ------- | ------------------------------------------------------------------------------------- | --------- | ------- |
+| `start` | Start countdown                                                                       | `-`       | `-`     |
+| `pause` | Pause countdown                                                                       | `-`       | `-`     |
+| `reset` | Reset the countdown; when `auto-start` is `true`, it starts automatically after reset | `-`       | `-`     |
 
 ## Types
 
+```ts
+import { Countdown, type CountdownInstance, type CountdownProps } from '@cedar-design/ui-vue'
+```
+
 ### TimeData
 
-| Name | Description | Type |
-| -------------- | -------- | -------- |
-| `days` | Remain days | `number` |
-| `hours` | Remain hours | `number` |
-| `minutes` | Remain minutes | `number` |
-| `seconds` | Remaining seconds | `number` |
+| Name           | Description         | Type     |
+| -------------- | ------------------- | -------- |
+| `days`         | Remain days         | `number` |
+| `hours`        | Remain hours        | `number` |
+| `minutes`      | Remain minutes      | `number` |
+| `seconds`      | Remaining seconds   | `number` |
 | `milliseconds` | Remain milliseconds | `number` |
 
 The component exports the following types
 
 ```ts
-import type { CountdownProps, CountdownInstance, TimeData } from '@cedar-design/ui-vue'
+import type { CountdownInstance, CountdownProps, TimeData } from '@cedar-design/ui-vue'
 ```
-
-## Usage notes
-
-
-
-SSR renders the initial formatted time. Changing format while paused updates the display. The finish event fires once per round; reset starts another round. Unmounting cleans up animation frames.
 
 ## CSS Variables
 
@@ -137,10 +116,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-countdown-text-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-countdown-text-font-size` | `var(--c-font-size-lg)` | `font-size` |
+| Variable                       | Default / condition                  | Affected styles |
+| ------------------------------ | ------------------------------------ | --------------- |
+| `--c-countdown-text-color`     | `var(--c-sys-color-content-primary)` | `color`         |
+| `--c-countdown-text-font-size` | `var(--c-font-size-lg)`              | `font-size`     |
 
 </div>
 

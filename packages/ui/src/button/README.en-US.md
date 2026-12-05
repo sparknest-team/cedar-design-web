@@ -19,21 +19,6 @@ Both libraries use the same implementation and examples; package prefixes, theme
 
 ### Variants, statuses and sizes
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                | Related examples                                           |
-| ------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `variant`     | Appearance; inherits from the button group when omitted, otherwise outline             | Variants, statuses and sizes, Colors, ripple and elevation |
-| `size`        | Size resolves from the button, then its group, then ConfigProvider, falling back to md | Variants, statuses and sizes, Five sizes                   |
-| `status`      | Semantic color; inherits group, otherwise default                                      | Variants, statuses and sizes                               |
-| `disabled`    | Disabled; inherits group, explicit false overrides                                     | Disabled buttons and links                                 |
-| `component`   | Root tag; link attributes fall through                                                 | Disabled buttons and links                                 |
-| `loading`     | Loading; blocks activation and navigation                                              | Disabled buttons and links                                 |
-
-<!-- demo-config-notes:end -->
-
 The `default` variant uses white text for primary, info, success, warning, danger and secondary solid fills.
 
 <demo src="./__demos__/variants.en-US.vue"></demo>
@@ -58,20 +43,7 @@ Cedar Button resolves size from its own prop, then its group, then ConfigProvide
 
 ### Icons and label layouts
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                | Related examples        |
-| ------------- | -------------------------------------------------------------------------------------- | ----------------------- |
-| `status`      | Semantic color; inherits group, otherwise default                                      | Icons and label layouts |
-| `variant`     | Appearance; inherits from the button group when omitted, otherwise outline             | Icons and label layouts |
-| `size`        | Size resolves from the button, then its group, then ConfigProvider, falling back to md | Icons and label layouts |
-| `stacked`     | Stack icon and text; inherits group when omitted                                       | Icons and label layouts |
-| `round`       | Round button                                                                           | Icons and label layouts |
-| `block`       | Full available width                                                                   | Block buttons           |
-
-<!-- demo-config-notes:end -->
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Icons and content follow reading order; stacked content remains top to bottom without mirroring custom graphics. ButtonGroup uses its direction for horizontal arrangement, joined borders and end radii; individual buttons may override text direction. Single buttons retain full radii, and vertical groups keep top-to-bottom order. Native Tab, Enter and Space remain available; ordinary groups do not intercept arrow keys. Disabled and loading behavior is unchanged.
 
 Use built-in icons to compare icon-only, inline and stacked labels across four variants and five sizes. Stacked buttons grow with content and keep at least 8px of top and bottom padding. Omit the default slot for icon-only buttons; round controls shape and stacked controls label layout.
 
@@ -84,18 +56,6 @@ Use built-in icons to compare icon-only, inline and stacked labels across four v
 ## Button groups
 
 ### Group inheritance and overrides
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                            | Related examples                |
-| ------------- | -------------------------------------------------- | ------------------------------- |
-| `status`      | Semantic color; inherits group, otherwise default  | Group inheritance and overrides |
-| `disabled`    | Disabled; inherits group, explicit false overrides | Group inheritance and overrides |
-| `loading`     | Loading; blocks activation and navigation          | Button Group Content            |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/button-group.vue"></demo>
 
@@ -111,19 +71,6 @@ Use built-in icons to compare icon-only, inline and stacked labels across four v
 
 ### Control Sizes
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                | Related examples                    |
-| ------------- | -------------------------------------------------------------------------------------- | ----------------------------------- |
-| `size`        | Size resolves from the button, then its group, then ConfigProvider, falling back to md | Control Sizes                       |
-| `variant`     | Appearance; inherits from the button group when omitted, otherwise outline             | Control Sizes                       |
-| `html-type`   | Native button type                                                                     | Native form, focus and touch events |
-| `focusable`   | Allow sequential Tab focus; does not prevent programmatic focus                        | Native form, focus and touch events |
-
-<!-- demo-config-notes:end -->
-
 - `size`: Controls the component size.
 - `variant`: Selects the visual variant.
 
@@ -137,22 +84,7 @@ Use built-in icons to compare icon-only, inline and stacked labels across four v
 
 ### Loading layouts and animations
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                                                                                         | Related examples                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `loading`       | Loading; blocks activation and navigation                                                                                       | Loading layouts and animations, Loading Appearance |
-| `loading-size`  | Indicator size; xs/sm/md/lg/xl map to 12/14/16/18/20px; numbers are px; follows button size when omitted; not used in line mode | Loading layouts and animations, Loading Appearance |
-| `loading-type`  | Spinner animation; same as Loading.type; not used in line mode                                                                  | Loading layouts and animations                     |
-| `loading-mode`  | Inline, covering, or bottom progress line; line only uses loading-color                                                         | Loading layouts and animations                     |
-| `loading-color` | Loading indicator color                                                                                                         | Loading Appearance                                 |
-| `ripple`        | Click ripple                                                                                                                    | Feedback                                           |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/loading.vue"></demo>
+<demo src="./__demos__/loading.en-US.vue"></demo>
 
 ### Loading Appearance
 
@@ -167,10 +99,6 @@ Use built-in icons to compare icon-only, inline and stacked labels across four v
 ### Controlled loading and failure recovery
 
 <demo src="./__demos__/controlled-loading.en-US.vue"></demo>
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Icons and content follow reading order; stacked content remains top to bottom without mirroring custom graphics. ButtonGroup uses its direction for horizontal arrangement, joined borders and end radii; individual buttons may override text direction. Single buttons retain full radii, and vertical groups keep top-to-bottom order. Native Tab, Enter and Space remain available; ordinary groups do not intercept arrow keys. Disabled and loading behavior is unchanged.
 
 ## API
 
@@ -261,7 +189,16 @@ No additional group action methods.
 
 ## Types
 
-ButtonProps、ButtonVariant、ButtonLoadingMode、ButtonInstance、ButtonGroupProps、ButtonGroupInstance。
+```ts
+import {
+  Button,
+  ButtonGroup,
+  type ButtonGroupInstance,
+  type ButtonGroupProps,
+  type ButtonInstance,
+  type ButtonProps,
+} from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

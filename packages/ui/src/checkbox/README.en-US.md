@@ -5,7 +5,7 @@ permalink: /en/components/checkbox/
 
 # Checkbox
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Toggle a value or select several options from a group.
 
 ## Reading direction
 
@@ -23,17 +23,6 @@ Preview configuration: `value="1"`.
 
 ### Option declaration comparison
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                   | Related examples                    |
-| ------------- | --------------------------------------------------------- | ----------------------------------- |
-| `value`       | Option identifier in array/group mode                     | Option declaration comparison, Grid |
-| `disabled`    | Disabled state; inherits from the form/group when omitted | Grid                                |
-
-<!-- demo-config-notes:end -->
-
 Compare child-component declarations with options data. Both use a group model; field mapping and asynchronous data are separate.
 
 <demo src="./__demos__/group-declaration-comparison.en-US.vue"></demo>
@@ -48,35 +37,22 @@ Compare child-component declarations with options data. Both use a group model; 
 
 Preview configuration: `:default-value="['a']"`, `:options="options"`, `:readonly="readonly"`, `:model-value="[]"`.
 
-<demo src="./__demos__/group-state.vue"></demo>
+<demo src="./__demos__/group-state.en-US.vue"></demo>
 
 ## Options and value model
 
 ### Control Value
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                   | Related examples               |
-| --------------- | --------------------------------------------------------- | ------------------------------ |
-| `default-value` | Initial uncontrolled value                                | Control Value, Controlled Mode |
-| `value`         | Option identifier in array/group mode                     | Control Value                  |
-| `readonly`      | Readonly state; inherits from the form/group when omitted | Control Value                  |
-| `disabled`      | Disabled state; inherits from the form/group when omitted | Control Value                  |
-
-<!-- demo-config-notes:end -->
-
 - `readonly`: Displays the current value without allowing edits.
 - `disabled`: Prevents user interaction.
 
-<demo src="./__demos__/control-value.vue"></demo>
+<demo src="./__demos__/control-value.en-US.vue"></demo>
 
 ### Option Data
 
 Preview configuration: `:options="options"`, `:field-names="fields"`, `orientation="vertical"`, `:options="renderOptions"`.
 
-<demo src="./__demos__/option-data.vue"></demo>
+<demo src="./__demos__/option-data.en-US.vue"></demo>
 
 ### Controlled Mode
 
@@ -87,20 +63,6 @@ Preview configuration: `:model-value="true"`, `:model-value="checked2"`, `:defau
 ## Selection and bulk actions
 
 ### Max Checked
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                   | Related examples                          |
-| --------------- | --------------------------------------------------------- | ----------------------------------------- |
-| `value`         | Option identifier in array/group mode                     | Max Checked, Checked All Indeterminate    |
-| `disabled`      | Disabled state; inherits from the form/group when omitted | Max Checked, Interaction state comparison |
-| `indeterminate` | Whether to display an indeterminate state                 | Checked All Indeterminate                 |
-| `readonly`      | Readonly state; inherits from the form/group when omitted | Interaction state comparison              |
-| `error`         | Error state; inherits from the form/group when omitted    | Interaction state comparison              |
-
-<!-- demo-config-notes:end -->
 
 - `disabled`: Prevents user interaction.
 
@@ -116,37 +78,34 @@ Preview configuration: `:model-value="checkedAll"`, `:indeterminate="indetermina
 
 Preview configuration: `:options="reverse ? [...options].reverse() : options"`, `:max="4"`, `orientation="vertical"`.
 
-<demo src="./__demos__/group-methods.vue"></demo>
+<demo src="./__demos__/group-methods.en-US.vue"></demo>
 
 ### Interaction state comparison
 
 Toggle the state, interact with the component, and restore editing using the controls outside the specimen. Error appearance alone does not run validation.
 
-<demo src="./__demos__/state-lab.vue"></demo>
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
+
+`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
+
+`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
+
+The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
+
+Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
+
+CheckboxGroup checkAll/inverseAll change values only through an active editor. When a deferred editor is closed, deactivated, or unmounted, calls return an independent array copy of the current business value without opening the editor or publishing model changes.
+
+<demo src="./__demos__/state-lab.en-US.vue"></demo>
 
 ## Control and slot customization
 
 ### Native Control
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                   | Related examples |
-| --------------- | --------------------------------------------------------- | ---------------- |
-| `name`          | Native field name; inherits from Group when omitted       | Native Control   |
-| `indeterminate` | Whether to display an indeterminate state                 | Native Control   |
-| `aria-label`    | Accessible name when no visible label exists              | Native Control   |
-| `default-value` | Initial uncontrolled value                                | Native Control   |
-| `readonly`      | Readonly state; inherits from the form/group when omitted | Native Control   |
-| `disabled`      | Disabled state; inherits from the form/group when omitted | Native Control   |
-
-<!-- demo-config-notes:end -->
-
 - `readonly`: Displays the current value without allowing edits.
 - `disabled`: Prevents user interaction.
 
-<demo src="./__demos__/native-control.vue"></demo>
+<demo src="./__demos__/native-control.en-US.vue"></demo>
 
 ### Checked Custom
 
@@ -158,7 +117,7 @@ Preview configuration: `:default-value="['1']"`, `value="1"`, `:model-value="che
 
 Preview configuration: `:icon-size="28"`, `checked-color="#137547"`, `unchecked-color="#656565"`, `icon-size="1.5rem"`.
 
-<demo src="./__demos__/custom-control.vue"></demo>
+<demo src="./__demos__/custom-control.en-US.vue"></demo>
 
 ## Async options
 
@@ -176,79 +135,38 @@ Once / Capture / Passive native listener modifiers stay on the input rather than
 
 The nullable Checkbox model is preserved. checked in default / checkbox slots is always boolean, with null shown as false; rendering alone never proposes a new model.
 
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / click / dblclick`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
-
-`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
-
-The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
-
-CheckboxGroup checkAll/inverseAll change values only through an active editor. When a deferred editor is closed, deactivated, or unmounted, calls return an independent array copy of the current business value without opening the editor or publishing model changes.
-
 ## API
-
-### Parameters, presentation clearing and mount-time boundaries
-
-orientation accepts horizontal / vertical and falls back to horizontal after invalid-value diagnostics. max belongs to CheckboxGroup: valid values are finite nonnegative integers, zero forbids new choices, and omission is unlimited. Existing external values are never truncated. Invalid JavaScript callers retain the existing normalization after diagnostics: negatives become zero, fractions are floored, NaN is unlimited, and Infinity remains unlimited.
-
-icon-size accepts positive lengths. Numbers and numeric strings use px, including positive fractions such as 0.5. Invalid, nonpositive or nonfinite values diagnose and fall back to the theme; the Divider minimum of 1 does not apply. Business styles determine the final resolved value of CSS expressions.
-
-uninject-group-context decides group participation at mount. Changing it later does not reinject; change the key or remount. An isolated control still participates in Form. clearable / empty-value apply only to explicit presentation-layer clearing; native unchecking still proposes false or removes the array value and never uses empty-value. Ordinary event Promises do not participate in waiting; before-commit uses payload / done / context only when saving a deferred edit.
-
-During an explicit options request both group roots announce aria-busy and emit one load-error on failure. No loading prop or extra graphic is added, and loading/failure never proposes a new model.
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
-`string | number | boolean = string | number | boolean`；`boolean | (string | number | boolean)[] | null = boolean | (string | number | boolean)[] | null`；`string | number | boolean | null = string | number | boolean | null`。
 
 ### Checkbox Props
 
-| Prop                   | Description                                                                            | Type                                                                                                                                                                                     | Default    |
-| ---------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| model-value (v-model)  | Controlled value                                                                       | boolean \| (string \| number \| boolean)[] \| null                                                                                                                                       | undefined  |
-| default-value          | Initial uncontrolled value                                                             | boolean \| (string \| number \| boolean)[] \| null                                                                                                                                       | false      |
-| value                  | Option identifier in array/group mode                                                  | string\|number\|boolean                                                                                                                                                                  | true       |
-| disabled               | Disabled state; inherits from the form/group when omitted                              | boolean                                                                                                                                                                                  | undefined  |
-| readonly               | Readonly state; inherits from the form/group when omitted                              | boolean                                                                                                                                                                                  | undefined  |
-| error                  | Error state; inherits from the form/group when omitted                                 | boolean                                                                                                                                                                                  | undefined  |
-| indeterminate          | Whether to display an indeterminate state                                              | boolean                                                                                                                                                                                  | false      |
-| checked-color          | Instance checked color; error/disabled states take precedence                          | string                                                                                                                                                                                   | undefined  |
-| unchecked-color        | Instance unchecked color; error/disabled states take precedence                        | string                                                                                                                                                                                   | undefined  |
-| icon-size              | Positive length; invalid values diagnose and fall back to the theme                    | number \| string                                                                                                                                                                         | undefined  |
-| ripple                 | Whether to enable ripple feedback                                                      | boolean                                                                                                                                                                                  | true       |
-| uninject-group-context | Ignore surrounding CheckboxGroup; form state still applies                             | boolean                                                                                                                                                                                  | false      |
-| name                   | Native field name; inherits from Group when omitted                                    | string                                                                                                                                                                                   | undefined  |
-| aria-label             | Accessible name when no visible label exists                                           | string                                                                                                                                                                                   | undefined  |
-| edit-mode              | Editing mode, inherited from FormItem and Form                                         | `'direct' \| 'click' \| 'dblclick'`                                                                                                                                                      | `'direct'` |
-| read-pretty            | Independent read presentation; explicit false overrides the parent                     | `boolean`                                                                                                                                                                                | `false`    |
-| clearable              | Deferred editor clearing; does not change native deselection                           | `boolean`                                                                                                                                                                                | `false`    |
-| empty-value            | Explicit presentation clear output; does not control native unchecking                 | `boolean \| (string \| number \| boolean)[] \| null \| (() => boolean \| (string \| number \| boolean)[] \| null)`                                                                       | `false`    |
-| empty-values           | Empty-value recognition; field takes precedence over FormItem and Form                 | `readonly unknown[]`                                                                                                                                                                     | `-`        |
-| empty-text             | Read empty text; an explicit empty string is valid                                     | `string`                                                                                                                                                                                 | `'-'`      |
-| before-commit          | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-`        |
-| open                   | Controlled editor visibility, separate from native input focus                         | `boolean`                                                                                                                                                                                | `-`        |
-| default-open           | Initial visibility of an uncontrolled editor                                           | `boolean`                                                                                                                                                                                | `false`    |
-| popup-container        | Editor mount container                                                                 | `string \| HTMLElement \| false`                                                                                                                                                         | `-`        |
+`string | number | boolean = string | number | boolean`；`boolean | (string | number | boolean)[] | null = boolean | (string | number | boolean)[] | null`；`string | number | boolean | null = string | number | boolean | null`。
+
+| Prop                   | Description                                                                                                                                                                    | Type                                                                                                                                                                                     | Default    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| model-value (v-model)  | Controlled value                                                                                                                                                               | boolean \| (string \| number \| boolean)[] \| null                                                                                                                                       | undefined  |
+| default-value          | Initial uncontrolled value                                                                                                                                                     | boolean \| (string \| number \| boolean)[] \| null                                                                                                                                       | false      |
+| value                  | Option identifier in array/group mode                                                                                                                                          | string\|number\|boolean                                                                                                                                                                  | true       |
+| disabled               | Disabled state; inherits from the form/group when omitted                                                                                                                      | boolean                                                                                                                                                                                  | undefined  |
+| readonly               | Readonly state; inherits from the form/group when omitted                                                                                                                      | boolean                                                                                                                                                                                  | undefined  |
+| error                  | Error state; inherits from the form/group when omitted                                                                                                                         | boolean                                                                                                                                                                                  | undefined  |
+| indeterminate          | Whether to display an indeterminate state                                                                                                                                      | boolean                                                                                                                                                                                  | false      |
+| checked-color          | Instance checked color; error/disabled states take precedence                                                                                                                  | string                                                                                                                                                                                   | undefined  |
+| unchecked-color        | Instance unchecked color; error/disabled states take precedence                                                                                                                | string                                                                                                                                                                                   | undefined  |
+| icon-size              | Positive length; invalid values diagnose and fall back to the theme Numbers are pixels, including positive fractions.                                                          | number \| string                                                                                                                                                                         | undefined  |
+| ripple                 | Whether to enable ripple feedback                                                                                                                                              | boolean                                                                                                                                                                                  | true       |
+| uninject-group-context | Ignore surrounding CheckboxGroup; form state still applies Read on mount. Remount the field to change its group membership.                                                    | boolean                                                                                                                                                                                  | false      |
+| name                   | Native field name; inherits from Group when omitted                                                                                                                            | string                                                                                                                                                                                   | undefined  |
+| aria-label             | Accessible name when no visible label exists                                                                                                                                   | string                                                                                                                                                                                   | undefined  |
+| edit-mode              | Editing mode, inherited from FormItem and Form                                                                                                                                 | `'direct' \| 'click' \| 'dblclick'`                                                                                                                                                      | `'direct'` |
+| read-pretty            | Independent read presentation; explicit false overrides the parent                                                                                                             | `boolean`                                                                                                                                                                                | `false`    |
+| clearable              | Deferred editor clearing; does not change native deselection                                                                                                                   | `boolean`                                                                                                                                                                                | `false`    |
+| empty-value            | Explicit presentation clear output; does not control native unchecking                                                                                                         | `boolean \| (string \| number \| boolean)[] \| null \| (() => boolean \| (string \| number \| boolean)[] \| null)`                                                                       | `false`    |
+| empty-values           | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/) | `readonly unknown[]`                                                                                                                                                                     | `-`        |
+| empty-text             | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                         | `string`                                                                                                                                                                                 | `'-'`      |
+| before-commit          | Guard before saving a deferred edit; return a boolean or Promise, or complete via done                                                                                         | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-`        |
+| open                   | Controlled editor visibility, separate from native input focus                                                                                                                 | `boolean`                                                                                                                                                                                | `-`        |
+| default-open           | Initial visibility of an uncontrolled editor                                                                                                                                   | `boolean`                                                                                                                                                                                | `false`    |
+| popup-container        | Editor mount container                                                                                                                                                         | `string \| HTMLElement \| false`                                                                                                                                                         | `-`        |
 
 ### Checkbox Events
 
@@ -283,11 +201,13 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ### CheckboxGroup Props
 
+During an explicit options request both group roots announce aria-busy and emit one load-error on failure. No loading prop or extra graphic is added, and loading/failure never proposes a new model.
+
 | Prop                  | Description                                                                                               | Type                                                                                                                                                                                     | Default      |
 | --------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | model-value (v-model) | Controlled value                                                                                          | (string \| number \| boolean)[] \| null                                                                                                                                                  | undefined    |
 | default-value         | Initial uncontrolled value                                                                                | (string \| number \| boolean)[]                                                                                                                                                          | []           |
-| max                   | Maximum selection count                                                                                   | number                                                                                                                                                                                   | undefined    |
+| max                   | Maximum selection count Zero prevents new selections and preserves existing checked values.               | number                                                                                                                                                                                   | undefined    |
 | options               | Options; replaces default slot when supplied                                                              | Array<string \| number \| boolean \| CheckboxOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise`                                                               | `undefined`  |
 | orientation           | Horizontal/vertical arrangement of checkbox-group options, default horizontal; not text reading direction | Orientation<br>`'horizontal' \| 'vertical'`                                                                                                                                              | 'horizontal' |
 | disabled              | Disabled state; inherits from the form/group when omitted                                                 | boolean                                                                                                                                                                                  | undefined    |
@@ -335,6 +255,17 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ## Types
 
+```ts
+import {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxGroupInstance,
+  type CheckboxGroupProps,
+  type CheckboxInstance,
+  type CheckboxProps,
+} from '@cedar-design/ui-vue'
+```
+
 ### CheckboxOption
 
 | Field         | Description                      | Type                                                                 |
@@ -359,11 +290,9 @@ Public types: `CheckboxOption`, `ChoiceFieldNames`, `CheckboxSlots` and `Checkbo
 
 Public method type：`CheckboxGroupMethods`；`CheckboxGroupInstance` includes these methods.
 
-### Reduced motion
+## CSS Variables
 
 Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing transitions does not change final visibility, selected/expanded state or event semantics. Applications control custom animations inside slots.
-
-## CSS Variables
 
 <!-- component-css-variables:start -->
 

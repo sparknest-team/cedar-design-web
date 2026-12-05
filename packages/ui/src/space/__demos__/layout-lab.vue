@@ -1,11 +1,11 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
+import { reactive as __demoReactive } from 'vue'
 
 const __demoLayout = __demoReactive({
-  direction: "row",
-  align: "flex-start",
-  justify: "flex-start",
-});
+  direction: 'row',
+  align: 'flex-start',
+  justify: 'flex-start',
+})
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -56,8 +56,8 @@ const __demoLayout = __demoReactive({
     <c-space v-bind="__demoLayout">
       <div>Space:</div>
       <c-tag v-if="false">Tag</c-tag>
-      <c-button status="primary">Item1</c-button>
-      <c-button status="primary">Item2</c-button>
+      <c-button status="primary">项目 1</c-button>
+      <c-button status="primary">项目 2</c-button>
     </c-space>
   </c-space>
 </template>

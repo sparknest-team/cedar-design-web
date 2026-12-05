@@ -7,10 +7,6 @@ permalink: /en/components/select/
 
 Single or multiple selection with array options, controlled values and shared field presentation.
 
-## Reading direction
-
-Select inherits source `dir`. Standalone fields align to inline start; FormItem content-align still takes precedence when inherited. Explicit left/right alignment remains physical. Tags keep their array order and empty-search Backspace removes the last closable value. Dropdowns and picker panels retain source direction, including in a custom popup-container.
-
 ## Async arrays and clearing
 
 useAsyncData is a public composable exported by @cedar-design/use-vue. Pass a loader to that composable and bind its data/loading to Select. Options remain arrays. An initialization call is per owner; share a parent result to avoid duplicate loading.
@@ -29,28 +25,15 @@ case-sensitive defaults to false. search-fields defaults to ['label']; ['value',
 
 ### Basic
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                 | Related examples                                   |
-| ------------- | ----------------------------------------------------------------------- | -------------------------------------------------- |
-| `options`     | Primitive, object or grouped options; one source for every presentation | Appearance configuration comparison, Control Sizes |
-| `clearable`   | Allow clearing; preserve disabled selections                            | Appearance configuration comparison, Control Sizes |
-| `size`        | Supports all five sizes; inherits group/form settings                   | Control Sizes                                      |
-| `variant`     | filled, outline, standard; inherits InputGroup                          | Control Sizes                                      |
-| `placeholder` | Placeholder                                                             | Control Sizes                                      |
-| `multiple`    | Multiple selection; enables search by default                           | Control Sizes                                      |
-
-<!-- demo-config-notes:end -->
-
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
+
+Select inherits source `dir`. Standalone fields align to inline start; FormItem content-align still takes precedence when inherited. Explicit left/right alignment remains physical. Tags keep their array order and empty-search Backspace removes the last closable value. Dropdowns and picker panels retain source direction, including in a custom popup-container.
 
 <demo src="./__demos__/appearance-lab.en-US.vue"></demo>
 
@@ -62,21 +45,6 @@ Choose a dimension to compare all its values side by side while keeping other se
 
 ### Multiple
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                 | Related examples                     |
-| ------------- | ----------------------------------------------------------------------- | ------------------------------------ |
-| `placeholder` | Placeholder                                                             | Multiple, Same Label, Optgroup       |
-| `multiple`    | Multiple selection; enables search by default                           | Multiple, Same Label, Optgroup       |
-| `clearable`   | Allow clearing; preserve disabled selections                            | Multiple, Same Label, Options Review |
-| `filterable`  | Enable search; optionally retainInputValue                              | Same Label, Options Review           |
-| `options`     | Primitive, object or grouped options; one source for every presentation | Same Label, Group Spacing            |
-| `scrollbar`   | Whether to enable virtual scroll bar                                    | Multiple                             |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/multiple.vue"></demo>
 
 ### Single-selection confirmation
@@ -87,7 +55,7 @@ Applies only to overlay editing. Single selection commits and closes on choice b
 
 ### Same Label
 
-<demo src="./__demos__/same-label.vue"></demo>
+<demo src="./__demos__/same-label.en-US.vue"></demo>
 
 ### Optgroup
 
@@ -95,11 +63,11 @@ Applies only to overlay editing. Single selection commits and closes on choice b
 
 ### Group Spacing
 
-<demo src="./__demos__/group-spacing.vue"></demo>
+<demo src="./__demos__/group-spacing.en-US.vue"></demo>
 
 ### Options Review
 
-<demo src="./__demos__/options-review.vue"></demo>
+<demo src="./__demos__/options-review.en-US.vue"></demo>
 
 ### Allow Create
 
@@ -113,26 +81,13 @@ Applies only to overlay editing. Single selection commits and closes on choice b
 
 ### Filterable
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration    | Purpose                                                                 | Related examples                             |
-| ---------------- | ----------------------------------------------------------------------- | -------------------------------------------- |
-| `placeholder`    | Placeholder                                                             | Filterable, Search Matching, Dropdown Scroll |
-| `options`        | Primitive, object or grouped options; one source for every presentation | Filterable, Search Matching, Virtual List    |
-| `filterable`     | Enable search; optionally retainInputValue                              | Filterable, Search Matching                  |
-| `loading`        | Loading state; blocks selection and confirmation                        | Filterable                                   |
-| `multiple`       | Multiple selection; enables search by default                           | Filterable                                   |
-| `case-sensitive` | Case-sensitive built-in filtering; custom filters take priority         | Search Matching                              |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/filterable.vue"></demo>
 
 ### Search Matching
 
-<demo src="./__demos__/search-matching.vue"></demo>
+`searchFields` / `search-fields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; fieldNames maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom callback. A custom callback takes precedence and decides case handling itself. Remote results use the existing protocol for disabling local filtering. Cascader retains path semantics and checks the configured fields on each path node.
+
+<demo src="./__demos__/search-matching.en-US.vue"></demo>
 
 ### Dropdown Scroll
 
@@ -146,25 +101,11 @@ Applies only to overlay editing. Single selection commits and closes on choice b
 
 ### Tag Props
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                 | Related examples                        |
-| ------------- | ----------------------------------------------------------------------- | --------------------------------------- |
-| `placeholder` | Placeholder                                                             | Tag Props, Custom Header, Custom Footer |
-| `multiple`    | Multiple selection; enables search by default                           | Tag Props, Custom Header, Slots Review  |
-| `options`     | Primitive, object or grouped options; one source for every presentation | Tag Props, Slots Review                 |
-| `filterable`  | Enable search; optionally retainInputValue                              | Custom Footer, Slots Review             |
-| `clearable`   | Allow clearing; preserve disabled selections                            | Slots Review                            |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/tag-props.vue"></demo>
+<demo src="./__demos__/tag-props.en-US.vue"></demo>
 
 ### Custom Header
 
-<demo src="./__demos__/custom-header.vue"></demo>
+<demo src="./__demos__/custom-header.en-US.vue"></demo>
 
 ### Custom Footer
 
@@ -176,26 +117,11 @@ Applies only to overlay editing. Single selection commits and closes on choice b
 
 ### Slots Review
 
-<demo src="./__demos__/slots-review.vue"></demo>
+<demo src="./__demos__/slots-review.en-US.vue"></demo>
 
 ## Value model and linked fields
 
 ### Selection Data Flow
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration                 | Purpose                                                                                                                                                                                 | Related examples                                                 |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `options`                     | Primitive, object or grouped options; one source for every presentation                                                                                                                 | Selection Data Flow, Linkage, Empty recognition and clear output |
-| `clearable`                   | Allow clearing; preserve disabled selections                                                                                                                                            | Empty recognition and clear output, Interaction state comparison |
-| `edit-mode`                   | Field presentation; inherits FormItem/Form when omitted                                                                                                                                 | Selection Data Flow                                              |
-| `default-active-first-option` | On opening, activate the first enabled candidate if no valid selected option exists. Highlighting does not update modelValue or emit change; an existing valid selection takes priority | Selection Data Flow                                              |
-| `placeholder`                 | Placeholder                                                                                                                                                                             | Selection Data Flow                                              |
-| `empty-value`                 | Clear output override; return an array for multiple selection and preserve protected items                                                                                              | Empty recognition and clear output                               |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/selection-data-flow.en-US.vue"></demo>
 
@@ -213,26 +139,11 @@ This example keeps an empty string as the valid All option and clears to null. C
 
 Toggle disabled, read-only and error states, then interact with the same instance. Recovery controls remain outside the target; error appearance alone does not validate data.
 
-<demo src="./__demos__/state-lab.vue"></demo>
+<demo src="./__demos__/state-lab.en-US.vue"></demo>
 
 ## Async data and search
 
 ### Loading
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                                 | Related examples                        |
-| --------------- | ----------------------------------------------------------------------- | --------------------------------------- |
-| `loading`       | Loading state; blocks selection and confirmation                        | Loading, Search, Async Devices          |
-| `options`       | Primitive, object or grouped options; one source for every presentation | Search, Async Devices, Async Source     |
-| `placeholder`   | Placeholder                                                             | Loading, Search, Async Devices          |
-| `filterable`    | Enable search; optionally retainInputValue                              | Async Devices, Async Source, Async Data |
-| `multiple`      | Multiple selection; enables search by default                           | Search, Async Devices                   |
-| `filter-option` | false disables local filtering; callback receives query and raw option  | Search                                  |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/loading.en-US.vue"></demo>
 
@@ -242,11 +153,11 @@ Toggle disabled, read-only and error states, then interact with the same instanc
 
 ### Async Devices
 
-<demo src="./__demos__/async-devices.vue"></demo>
+<demo src="./__demos__/async-devices.en-US.vue"></demo>
 
 ### Async Source
 
-<demo src="./__demos__/async-source.vue"></demo>
+<demo src="./__demos__/async-source.en-US.vue"></demo>
 
 ### Async Data
 
@@ -256,21 +167,7 @@ Toggle disabled, read-only and error states, then interact with the same instanc
 
 ### Passthrough Options
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration         | Purpose                                                                                                                                                                                 | Related examples                                              |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `options`             | Primitive, object or grouped options; one source for every presentation                                                                                                                 | Passthrough Options, Scheduler Lifecycle, Copying and editing |
-| `edit-mode`           | Field presentation; inherits FormItem/Form when omitted                                                                                                                                 | Passthrough Options, Copying and editing                      |
-| `trigger-props`       | Optional dropdown Trigger settings. Placement defaults to bottom-start and automatically adjusts when space is limited. The field owns open state; there is no top-level placement prop | Passthrough Options                                           |
-| `open-trigger-target` | Pointer opening target: the whole field or only the suffix icon. Explicit keyboard opening and controlled open remain available.                                                        | Copying and editing                                           |
-| `filterable`          | Enable search; optionally retainInputValue                                                                                                                                              | Copying and editing                                           |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/passthrough-options.vue"></demo>
+<demo src="./__demos__/passthrough-options.en-US.vue"></demo>
 
 ### Scheduler Lifecycle
 
@@ -282,24 +179,7 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 
 <demo src="./__demos__/open-trigger-target.en-US.vue"></demo>
 
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
-Selected rows show a primary-colored right-side checkmark in both single/multiple modes; candidate highlighting alone does not. In confirmation editors, checkmarks reflect draft selection, committed to Form on confirmation. Disabled selected items retain disabled appearance.
 
 ### Clear values
 
@@ -310,6 +190,8 @@ Selected rows show a primary-colored right-side checkmark in both single/multipl
 Root and component entries export `SelectValue` and `SelectEmptyValue`.
 
 ### Select Props
+
+Selected rows show a primary-colored right-side checkmark in both single/multiple modes; candidate highlighting alone does not. In confirmation editors, checkmarks reflect draft selection, committed to Form on confirmation. Disabled selected items retain disabled appearance.
 
 Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Clear values are `''` for single selection and `[]` for multiple selection. Select uses `undefined` when an actual empty-string option exists.
 
@@ -336,7 +218,7 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `focus-color`                 | Custom per-instance focused color; prefer tokens for static themes                                                                                                                                                                                                       | `string`                                                      | `—`                                                          |
 | `blur-color`                  | Custom per-instance unfocused color; prefer tokens for static themes                                                                                                                                                                                                     | `string`                                                      | `—`                                                          |
 | `loading`                     | Loading pauses selection, clearing, tag removal and confirmation; retains values while search and closing remain available.                                                                                                                                              | `boolean`                                                     | `false`                                                      |
-| `loading-mode`                | Loading layout: default indicator or bottom line                                                                                                                                                                                                                         | `default / line`                                              | `default`                                                    |
+| `loading-mode`                | Use default for an indicator or line for a progress line. While loading, users can search; selection and confirmation are paused.                                                                                                                                        | `default / line`                                              | `default`                                                    |
 | `show-tags`                   | Show tags; false displays separated text                                                                                                                                                                                                                                 | `boolean`                                                     | `true`                                                       |
 | `separator`                   | Separator when show-tags=false                                                                                                                                                                                                                                           | `string`                                                      | `,`                                                          |
 | `text-align`                  | Physical text alignment: left / center / right. When omitted, inherits FormItem content-align; standalone fields default to logical start                                                                                                                                | `'left' \| 'center' \| 'right'`                               | `-`                                                          |
@@ -366,6 +248,8 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `show-footer-on-empty`        | Show the footer in the empty state                                                                                                                                                                                                                                       | `boolean`                                                     | `false`                                                      |
 | `edit-mode`                   | Field presentation; inherits FormItem/Form when omitted                                                                                                                                                                                                                  | `direct / click / dblclick`                                   | `direct`                                                     |
 | `before-commit`               | Before confirmation, calls ({ value, previousValue }, done, { signal }); complete with a boolean, Promise or done; synchronous undefined waits for done.                                                                                                                 | `BeforeFieldCommit`                                           | —                                                            |
+| `empty-values`                | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                                                                                           | `readonly unknown[]`                                          | Inherited                                                    |
+| `empty-text`                  | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                                                                                                   | `string`                                                      | `'-'`                                                        |
 
 ### Select Events / Methods
 
@@ -467,13 +351,23 @@ Single/multiple options both use popup-option-padding-horizontal. There is no im
 | focus  | Focus the actual field | -         |
 | blur   | Blur the actual field  | -         |
 
-### Type imports
-
 Root and component entries export `SelectEmits`、`SelectSlots`、`SelectExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose contains focus/blur.
 
-### Search fields
+## Types
 
-`searchFields` / `search-fields` is a readonly `('label' | 'value')[]`, defaulting to `['label']`. Multiple fields use OR matching, case-insensitive by default. `['value', 'label']` searches codes and names; fieldNames maps semantic fields to business fields. An empty array matches no items for a nonempty query. Values are compared as strings; object traversal, object values and pinyin matching require a custom callback. A custom callback takes precedence and decides case handling itself. Remote results use the existing protocol for disabling local filtering. Cascader retains path semantics and checks the configured fields on each path node.
+```ts
+import {
+  Optgroup,
+  Option,
+  Select,
+  type OptgroupInstance,
+  type OptgroupProps,
+  type OptionInstance,
+  type OptionProps,
+  type SelectInstance,
+  type SelectProps,
+} from '@cedar-design/ui-vue'
+```
 
 ## Loading options through a function prop
 
@@ -504,8 +398,6 @@ Deferred editor clearing and confirmation are unavailable while loading; cancell
 Pass business data through object `value` or `options`.
 
 Multiple empty-value supports arrays, null/undefined and empty values recognized by empty-values; other scalars are rejected. Factories run only for a real clear with no disabled retained selections; invalid results produce a development diagnostic and fall back to [], without publishing an invalid scalar.
-
-Follow-up acceptance testing (not yet completed): use real screen readers, such as VoiceOver and NVDA, with supported browsers to verify spoken field names, single and multiple selection, groups and virtual lists, keyboard navigation, loading, and form errors.
 
 ## CSS Variables
 

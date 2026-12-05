@@ -4,21 +4,21 @@
       :style="{
         height: '200px',
         width: '100%',
-        minWidth: '500px',
+        minWidth: '0',
         border: '1px solid var(--color-border)',
       }"
     >
       <template #first>
-        <c-typography-paragraph>Left</c-typography-paragraph>
+        <c-typography-paragraph>左侧</c-typography-paragraph>
       </template>
       <template #second>
         <div>
           <c-split orientation="vertical" :style="{ height: '200px' }">
             <template #first>
-              <c-typography-paragraph>Top</c-typography-paragraph>
+              <c-typography-paragraph>上方</c-typography-paragraph>
             </template>
             <template #second>
-              <c-typography-paragraph>Bottom</c-typography-paragraph>
+              <c-typography-paragraph>下方</c-typography-paragraph>
             </template>
           </c-split>
         </div>
@@ -27,5 +27,4 @@
   </div>
 </template>
 
-<script lang="ts" setup>
-</script>
+<script lang="ts" setup></script>

@@ -17,21 +17,9 @@ Paper is a low-level surface with background, radius, optional border and elevat
 
 ### Live properties
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `bordered` | Show a border independently of elevation | Live properties |
-| `round` | 50% radius; a circle only with equal width and height | Live properties |
-| `radius` | Explicit radius, taking priority over round | Live properties |
-| `elevation` | false disables; true uses level 2; numeric levels 0–24 | Live properties |
-| `width` | Width | Live properties |
-| `height` | Surface height | Live properties |
-<!-- demo-config-notes:end -->
-
-
 Border and shadow are independent. An explicit radius overrides round; removing it restores round. The inner native button provides keyboard semantics, and its click bubbles to Paper to update parent-owned feedback.
+
+Use radius and elevation to adjust the surface. Its default background follows the theme.
 
 <demo src="./__demos__/live-properties.vue"></demo>
 
@@ -39,16 +27,16 @@ Border and shadow are independent. An explicit radius overrides round; removing 
 
 ### Paper Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| bordered | Show a border independently of elevation | boolean | false |
-| elevation | false disables; true uses level 2; numeric levels 0–24 | boolean / number | false |
-| ripple | Opt-in ripple; does not add button semantics | boolean | false |
-| radius | Explicit radius, taking priority over round | number / string | — |
-| width | Width | number / string | — |
-| height | Surface height | number / string | — |
-| round | 50% radius; a circle only with equal width and height | boolean | false |
-| inline | Use inline-flex | boolean | false |
+| Prop      | Description                                            | Type             | Default |
+| --------- | ------------------------------------------------------ | ---------------- | ------- |
+| bordered  | Show a border independently of elevation               | boolean          | false   |
+| elevation | false disables; true uses level 2; numeric levels 0–24 | boolean / number | false   |
+| ripple    | Opt-in ripple; does not add button semantics           | boolean          | false   |
+| radius    | Explicit radius, taking priority over round            | number / string  | —       |
+| width     | Width                                                  | number / string  | —       |
+| height    | Surface height                                         | number / string  | —       |
+| round     | 50% radius; a circle only with equal width and height  | boolean          | false   |
+| inline    | Use inline-flex                                        | boolean          | false   |
 
 Numbers and numeric strings for radius/width/height use px. Other strings pass through as CSS lengths, such as 1rem, 50% and calc(100% - 8px). Classes, native attributes and styles fall through to the root.
 
@@ -56,32 +44,31 @@ elevation=false adds no elevation class, true uses level 2, and numeric values a
 
 ### Paper Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
+| Event | Description                         | Arguments  |
+| ----- | ----------------------------------- | ---------- |
 | click | Triggered when the paper is clicked | MouseEvent |
 
 click only notifies with the original MouseEvent, including bubbling clicks from children. @click.once follows standard Vue event semantics without awaiting listener Promises. PaperProps includes this listener and is consistent between root and subentry. PaperInstance has no additional business execution methods.
 
 ### Paper Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot    | Description   |
+| ------- | ------------- |
 | default | Paper content |
 
 ## Types
 
 ```ts
-import Paper, { Paper as NamedPaper } from '@cedar-design/ui-vue/paper'
-import type { PaperProps, PaperInstance } from '@cedar-design/ui-vue'
-import type { PaperProps as SubPaperProps } from '@cedar-design/ui-vue/paper'
-const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefault() }
+import { Paper, type PaperInstance, type PaperProps } from '@cedar-design/ui-vue'
 ```
 
-## Usage notes
+```ts
+import type { PaperInstance, PaperProps } from '@cedar-design/ui-vue'
+import Paper, { Paper as NamedPaper } from '@cedar-design/ui-vue/paper'
+import type { PaperProps as SubPaperProps } from '@cedar-design/ui-vue/paper'
 
-
-
-The default background uses the theme surface color without a pointer cursor. Customize appearance through size, radius, elevation and ripple props.
+const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefault() }
+```
 
 ## CSS Variables
 
@@ -93,13 +80,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-paper-background` | `var(--c-sys-color-surface-default)` | `background` |
-| `--c-paper-border-color` | `var(--c-sys-color-border-default)` | `border` |
-| `--c-paper-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-paper-border-width` | `1px` | `border` |
-| `--c-paper-transition-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
+| Variable                        | Default / condition                  | Affected styles |
+| ------------------------------- | ------------------------------------ | --------------- |
+| `--c-paper-background`          | `var(--c-sys-color-surface-default)` | `background`    |
+| `--c-paper-border-color`        | `var(--c-sys-color-border-default)`  | `border`        |
+| `--c-paper-border-radius`       | `var(--c-sys-radius-md)`             | `border-radius` |
+| `--c-paper-border-width`        | `1px`                                | `border`        |
+| `--c-paper-transition-duration` | `var(--c-sys-motion-duration-slow)`  | `transition`    |
 
 </div>
 

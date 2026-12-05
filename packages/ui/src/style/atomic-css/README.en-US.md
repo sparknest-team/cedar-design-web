@@ -5,25 +5,23 @@ permalink: /en/components/style/atomic-css/
 
 # Style Atomic Css
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Starter
 
-<demo src="./__demos__/starter.vue"></demo>
+<demo src="./__demos__/starter.en-US.vue"></demo>
 
 ### Overview
 
 Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
 
-<demo src="./__demos__/overview.vue"></demo>
+<demo src="./__demos__/overview.en-US.vue"></demo>
 
 ## Colors, typography and spacing
 
 ### Colors
 
-<demo src="./__demos__/colors.vue"></demo>
+<demo src="./__demos__/colors.en-US.vue"></demo>
 
 ### Font Size
 
@@ -31,7 +29,7 @@ Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false
 
 ### Spacing
 
-<demo src="./__demos__/spacing.vue"></demo>
+<demo src="./__demos__/spacing.en-US.vue"></demo>
 
 ## Responsive layout and composition
 
@@ -39,11 +37,11 @@ Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false
 
 Preview configuration: `:columns="columns"`, `:data="rows"`, `:pagination="false"`.
 
-<demo src="./__demos__/breakpoints.vue"></demo>
+<demo src="./__demos__/breakpoints.en-US.vue"></demo>
 
 ### Combined
 
-<demo src="./__demos__/combined.vue"></demo>
+<demo src="./__demos__/combined.en-US.vue"></demo>
 
 ## UnoCSS
 

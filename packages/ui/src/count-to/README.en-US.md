@@ -5,7 +5,7 @@ permalink: /en/components/count-to/
 
 # Count To
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Animate a number from a starting value to a target value.
 
 ## Basic examples
 
@@ -18,18 +18,6 @@ Preview configuration: `:to="123456"`.
 ## Content and presentation
 
 ### Precision, duration and easing
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `to` | Target value | Precision, duration and easing |
-| `precision` | Decimal precision | Precision, duration and easing |
-| `duration` | Animation duration in milliseconds | Precision, duration and easing |
-| `timing-function` | Animation easing function | Precision, duration and easing |
-<!-- demo-config-notes:end -->
-
 
 Compare final precision and the effect of duration and easing on number transitions. Manual playback remains separate.
 
@@ -47,19 +35,11 @@ Preview configuration: `:to="123456"`.
 
 ### Manual
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `to` | Target value | Manual |
-| `auto-start` | Whether to start animation automatically | Manual |
-<!-- demo-config-notes:end -->
-
-
 Preview configuration: `:to="123456"`, `:auto-start="false"`.
 
-<demo src="./__demos__/manual.vue"></demo>
+Animation pauses when KeepAlive deactivates the component and resumes on activation.
+
+<demo src="./__demos__/manual.en-US.vue"></demo>
 
 ## Numeric and animation boundaries
 
@@ -71,6 +51,8 @@ Precision is an integer from -292 to 292. Fractional and nonfinite precision fal
 
 ### Zero duration and replay
 
+Duration is a finite nonnegative number of milliseconds. Zero reaches the target on the next frame. Negative, NaN and infinite values produce development prop diagnostics and safely behave as zero without continuing to request animation frames. Pausing or unmounting before that frame cancels completion. String durations retain parseFloat conversion. reset reads auto-start again. end remains a notification; its listener Promise is not awaited.
+
 <demo src="./__demos__/zero-duration.en-US.vue"></demo>
 
 ### Change easing and replay
@@ -79,58 +61,46 @@ Changing timing-function affects the next reset, including resets caused by from
 
 <demo src="./__demos__/easing-replay.en-US.vue"></demo>
 
-## Animation duration boundaries
-
-Duration is a finite nonnegative number of milliseconds. Zero reaches the target on the next frame. Negative, NaN and infinite values produce development prop diagnostics and safely behave as zero without continuing to request animation frames. Pausing or unmounting before that frame cancels completion. String durations retain parseFloat conversion. reset reads auto-start again. end remains a notification; its listener Promise is not awaited.
-
 ## API
 
 String `from`, `to`, `duration`, and `precision` values use parseFloat, so `10px` parses as 10. Invalid or non-finite endpoints produce a warning and use 0. If the difference between finite endpoints overflows, the animation completes on the next frame. `precision` floors the numeric result toward negative infinity without padding zeros and accepts integers in the range [-292, 292]. `auto-start` is read on mount or reset; calling start after completion does not replay until reset.
 
 ### CountTo Props
 
-| Prop | Description | Type | Default |
-| ----------------- | ------------------------ | ------------------------ | -------- |
-| from | Start value | _number \| string_ | `0` |
-| to | Target value | _number \| string_ | `0` |
-| duration | Animation duration in milliseconds | _number \| string_ | `2000` |
-| precision | Decimal precision | _number \| string_ | `0` |
-| auto-start | Whether to start animation automatically | _boolean_ | `true` |
-| timing-function | Animation easing function | _(v: number) => number_ | `-` |
+| Prop            | Description                              | Type                    | Default |
+| --------------- | ---------------------------------------- | ----------------------- | ------- |
+| from            | Start value                              | _number \| string_      | `0`     |
+| to              | Target value                             | _number \| string_      | `0`     |
+| duration        | Animation duration in milliseconds       | _number \| string_      | `2000`  |
+| precision       | Decimal precision                        | _number \| string_      | `0`     |
+| auto-start      | Whether to start animation automatically | _boolean_               | `true`  |
+| timing-function | Animation easing function                | _(v: number) => number_ | `-`     |
 
 ### CountTo Events
 
-| Event | Description | Callback arguments |
-| ------ | -------------- | -------- |
-| end | Triggered when animation ends | `-` |
+| Event | Description                   | Callback arguments |
+| ----- | ----------------------------- | ------------------ |
+| end   | Triggered when animation ends | `-`                |
 
 ### CountTo Slots
 
-| Slot | Description | Prop |
-| ------- | ---------- | ----------------- |
+| Slot    | Description    | Prop            |
+| ------- | -------------- | --------------- |
 | default | Custom content | `value: number` |
 
 ### CountTo Methods
 
-| Method | Description | Arguments | Returns |
-| ------ | ---------------------------------------------------------------- | ---- | ------ |
-| start | Start the animation | `-` | `-` |
-| pause | Pause the animation | `-` | `-` |
-| reset | Reset the animation; when `auto-start` is `true`, playback starts automatically after reset | `-` | `-` |
+| Method | Description                                                                                 | Arguments | Returns |
+| ------ | ------------------------------------------------------------------------------------------- | --------- | ------- |
+| start  | Start the animation                                                                         | `-`       | `-`     |
+| pause  | Pause the animation                                                                         | `-`       | `-`     |
+| reset  | Reset the animation; when `auto-start` is `true`, playback starts automatically after reset | `-`       | `-`     |
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { CountToProps, CountToInstance } from '@cedar-design/ui-vue'
+import { CountTo, type CountToInstance, type CountToProps } from '@cedar-design/ui-vue'
 ```
-
-## Usage notes
-
-
-
-Animation pauses on unmount and KeepAlive deactivation and resumes on reactivation. Each instance keeps independent values and animation state.
 
 ## CSS Variables
 
@@ -140,10 +110,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-count-to-text-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-count-to-text-font-size` | `var(--c-font-size-lg)` | `font-size` |
+| Variable                      | Default / condition                  | Affected styles |
+| ----------------------------- | ------------------------------------ | --------------- |
+| `--c-count-to-text-color`     | `var(--c-sys-color-content-primary)` | `color`         |
+| `--c-count-to-text-font-size` | `var(--c-font-size-lg)`              | `font-size`     |
 
 </div>
 

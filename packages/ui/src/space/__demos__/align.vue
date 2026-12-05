@@ -15,13 +15,14 @@
     </c-space>
     <c-space :align="align" :direction="direction" style="padding: 10px; background-color: var(--color-fill-2)">
       <div>Space:</div>
-      <c-button status="primary">Item2</c-button>
+      <c-button status="primary">项目 2</c-button>
       <c-card title="Card"> Card content </c-card>
     </c-space>
   </c-space>
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue'
+
 const direction = ref('row')
 const align = ref('center')
 </script>

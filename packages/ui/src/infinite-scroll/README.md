@@ -18,15 +18,6 @@ InfiniteScroll 负责检测接近滚动底部并驱动分页状态，不负责�
 
 ### 加载失败
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 分页状态，支持 `v-model:status` | 加载失败 |
-| `target` | 滚动容器；未传时使用最近滚动父级 | 加载失败 |
-<!-- demo-config-notes:end -->
-
 请求失败时将 `status` 设置为 `error`。默认错误区域和 `error` 插槽都可以触发 `retry`，重试事件不会额外触发 `load`。
 
 <demo src="./__demos__/error.vue"></demo>
@@ -39,16 +30,6 @@ InfiniteScroll 负责检测接近滚动底部并驱动分页状态，不负责�
 
 ### 自定义状态
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 分页状态，支持 `v-model:status` | 自定义状态 |
-| `target` | 滚动容器；未传时使用最近滚动父级 | 自定义状态 |
-| `bottom-offset` | 距离底部的触发阈值，数字按 px，字符串按 CSS length | 自定义状态 |
-<!-- demo-config-notes:end -->
-
 通过 `loading`、`finished` 插槽自定义底部状态，同时可使用 CSS 长度设置 `bottom-offset`。
 
 <demo src="./__demos__/custom-status.vue"></demo>
@@ -58,16 +39,6 @@ InfiniteScroll 负责检测接近滚动底部并驱动分页状态，不负责�
 ## 生命周期与边界
 
 ### 测量绑定生命周期
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 分页状态，支持 `v-model:status` | 测量绑定生命周期 |
-| `target` | 滚动容器；未传时使用最近滚动父级 | 测量绑定生命周期 |
-| `immediate` | 挂载并解析滚动容器后是否立即检查 | 测量绑定生命周期 |
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/scheduler-lifecycle.vue"></demo>
 
@@ -116,12 +87,7 @@ InfiniteScroll 负责检测接近滚动底部并驱动分页状态，不负责�
 ## Types
 
 ```ts
-import type {
-  InfiniteScrollInstance,
-  InfiniteScrollMethods,
-  InfiniteScrollProps,
-  InfiniteScrollStatus,
-} from "@cedar-design/ui-vue";
+import { InfiniteScroll, type InfiniteScrollProps, type InfiniteScrollInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

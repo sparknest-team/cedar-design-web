@@ -5,7 +5,7 @@ permalink: /en/components/timeline/
 
 # Timeline
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Present events in chronological order.
 
 ## Basic examples
 
@@ -26,18 +26,6 @@ Preview configuration: `label="2017-03-10"`, `lineType="dashed"`, `type="seconda
 ## Layout and arrangement
 
 ### Timeline direction and labels
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `mode` | The display mode of Timeline | Timeline direction and labels |
-| `label-position` | Position of label text | Timeline direction and labels |
-| `orientation` | Horizontal/vertical axis of the timeline line, default vertical; constrains valid item sides | Timeline direction and labels |
-| `pending` | Append a pending item; true has no text, and a string is displayed as its content. | Timeline direction and labels |
-<!-- demo-config-notes:end -->
-
 
 Compare orientation, sequence and label placement independently of pending states and custom nodes.
 
@@ -79,49 +67,54 @@ Preview configuration: `label="2020-04-12"`, `dotColor="#00B42A"`, `label="2020-
 
 ### Timeline Props
 
-| Parameter | Description | Type | Default |
-| -------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- | :----------: |
-| reverse | Whether reverse order | `boolean` | `false` |
-| orientation | Horizontal/vertical axis of the timeline line, default vertical; constrains valid item sides | `'horizontal' \| 'vertical'` | `'vertical'` |
-| mode | The display mode of Timeline | `'left' \| 'right' \| 'top' \| 'bottom' \| 'alternate'` | `'left'` |
-| pending | Append a pending item; true has no text, and a string is displayed as its content. | `boolean\|string` | `-` |
-| label-position | Position of label text | `'relative' \| 'same'` | `'same'` |
+| Parameter      | Description                                                                                  | Type                                                    |   Default    |
+| -------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------- | :----------: |
+| reverse        | Whether reverse order                                                                        | `boolean`                                               |   `false`    |
+| orientation    | Horizontal/vertical axis of the timeline line, default vertical; constrains valid item sides | `'horizontal' \| 'vertical'`                            | `'vertical'` |
+| mode           | The display mode of Timeline                                                                 | `'left' \| 'right' \| 'top' \| 'bottom' \| 'alternate'` |   `'left'`   |
+| pending        | Append a pending item; true has no text, and a string is displayed as its content.           | `boolean\|string`                                       |     `-`      |
+| label-position | Position of label text                                                                       | `'relative' \| 'same'`                                  |   `'same'`   |
 
 ### Timeline Slots
 
-| Slot | Description | Prop |
-| ------ | :------: | ---- |
-| default | Timeline items | - |
-| dot | Pending item icon | - |
-| pending | Pending item content; adding this slot appends an item and takes precedence over the pending prop text | - |
+| Slot    |                                              Description                                               | Prop |
+| ------- | :----------------------------------------------------------------------------------------------------: | ---- |
+| default |                                             Timeline items                                             | -    |
+| dot     |                                           Pending item icon                                            | -    |
+| pending | Pending item content; adding this slot appends an item and takes precedence over the pending prop text | -    |
 
 ### TimelineItem Props
 
-| Parameter | Description | Type | Default |
-| ---------- | ---------------------------- | --------------------------------- | :-------: |
-| dot-color | Node color | `string` | `-` |
-| dot-type | Node type: outlined/filled circle | `'hollow' \| 'solid'` | `'solid'` |
-| line-type | Timeline line style: solid/dashed/dotted | `'solid' \| 'dashed' \| 'dotted'` | `'solid'` |
-| line-color | Timeline color | `string` | `-` |
-| label | Label text | `string` | `-` |
-| content-placement | Current per-item side relative to the timeline in alternate mode: left/right for vertical and top/bottom for horizontal. Constrained by mode and orientation | `TimelineItemContentPlacement`<br>`'left' \| 'right' \| 'bottom' \| 'top'` | `-` |
+| Parameter         | Description                                                                                                                                                  | Type                                                                       |  Default  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | :-------: |
+| dot-color         | Node color                                                                                                                                                   | `string`                                                                   |    `-`    |
+| dot-type          | Node type: outlined/filled circle                                                                                                                            | `'hollow' \| 'solid'`                                                      | `'solid'` |
+| line-type         | Timeline line style: solid/dashed/dotted                                                                                                                     | `'solid' \| 'dashed' \| 'dotted'`                                          | `'solid'` |
+| line-color        | Timeline color                                                                                                                                               | `string`                                                                   |    `-`    |
+| label             | Label text                                                                                                                                                   | `string`                                                                   |    `-`    |
+| content-placement | Current per-item side relative to the timeline in alternate mode: left/right for vertical and top/bottom for horizontal. Constrained by mode and orientation | `TimelineItemContentPlacement`<br>`'left' \| 'right' \| 'bottom' \| 'top'` |    `-`    |
 
 Use `content-placement` for the physical side of the content: top/bottom in horizontal layouts and left/right in vertical layouts. `mode` controls the arrangement.
 
 ### TimelineItem Slots
 
-| Slot | Description | Prop | Version |
-| ------ | :--------: | ---- | :----- |
-| default | Item content | - |  |
-| dot | Custom node | - |  |
-| label | Custom label | - | 2.50.0 |
+| Slot    | Description  | Prop | Version |
+| ------- | :----------: | ---- | :------ |
+| default | Item content | -    |         |
+| dot     | Custom node  | -    |         |
+| label   | Custom label | -    | 2.50.0  |
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { TimelineProps, TimelineItemProps, TimelineSlots, TimelineItemSlots, TimelineMode, TimelineLabelPosition, TimelineDotType, TimelineLineType, TimelineItemContentPlacement, TimelineInstance, TimelineItemInstance } from '@cedar-design/ui-vue'
+import {
+  Timeline,
+  TimelineItem,
+  type TimelineInstance,
+  type TimelineItemInstance,
+  type TimelineItemProps,
+  type TimelineProps,
+} from '@cedar-design/ui-vue'
 ```
 
 ## Reading direction and keyboard interaction
@@ -138,32 +131,32 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-timeline-alternate-horizontal-min-height` | `var(--c-size-50)` | `min-height` |
-| `--c-timeline-content-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-timeline-dot-bg` | `rgb(var(--c-primary-6))` | `background-color`, `border`, `color` |
-| `--c-timeline-dot-bg-hollow` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-timeline-dot-border-radius` | `var(--c-border-radius-circle)` | `border-radius` |
-| `--c-timeline-dot-border-width-hollow` | `var(--c-border-width-2)` | `border` |
-| `--c-timeline-dot-size-width` | `var(--c-spacing-3)` | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
-| `--c-timeline-font-content-size` | `var(--c-font-size-body-3)` | `bottom`, `font-size`, `height`, `line-height`, `top` |
-| `--c-timeline-font-label-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-timeline-horizontal-dot-content-height` | `var(--c-spacing-3)` | `height`, `line-height` |
-| `--c-timeline-horizontal-margin-content-spacing` | `var(--c-spacing-7)` | `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top` |
-| `--c-timeline-horizontal-margin-line-left` | `var(--c-spacing-3)` | `inset-inline-start` |
-| `--c-timeline-horizontal-margin-line-right` | `var(--c-spacing-2)` | `inset-inline-end` |
-| `--c-timeline-item-min-height` | `78px` | `min-height` |
-| `--c-timeline-label-relative-horizontal-margin` | `var(--c-size-13)` | `margin-bottom`, `margin-top` |
-| `--c-timeline-label-relative-margin` | `var(--c-size-25)` | `margin-left`, `margin-right` |
-| `--c-timeline-label-relative-max-width` | `var(--c-size-25)` | `max-width` |
-| `--c-timeline-label-text-color` | `var(--c-color-text-3)` | `color` |
-| `--c-timeline-line-bg` | `var(--c-color-neutral-3)` | `border-color` |
-| `--c-timeline-size-line-width` | `var(--c-border-width-1)` | `border-left-width`, `border-top-width`, `height`, `width` |
-| `--c-timeline-vertical-margin-content-bottom` | `var(--c-spacing-2)` | `margin-bottom` |
-| `--c-timeline-vertical-margin-content-left` | `var(--c-spacing-7)` | `margin-left`, `margin-right`, `padding-left`, `padding-right` |
-| `--c-timeline-vertical-margin-line-bottom` | `var(--c-spacing-2)` | `bottom` |
-| `--c-timeline-vertical-margin-line-top` | `var(--c-spacing-2)` | `top` |
+| Variable                                         | Default / condition             | Affected styles                                                                                                                                                 |
+| ------------------------------------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--c-timeline-alternate-horizontal-min-height`   | `var(--c-size-50)`              | `min-height`                                                                                                                                                    |
+| `--c-timeline-content-text-color`                | `var(--c-color-text-1)`         | `color`                                                                                                                                                         |
+| `--c-timeline-dot-bg`                            | `rgb(var(--c-primary-6))`       | `background-color`, `border`, `color`                                                                                                                           |
+| `--c-timeline-dot-bg-hollow`                     | `var(--c-color-bg-2)`           | `background-color`                                                                                                                                              |
+| `--c-timeline-dot-border-radius`                 | `var(--c-border-radius-circle)` | `border-radius`                                                                                                                                                 |
+| `--c-timeline-dot-border-width-hollow`           | `var(--c-border-width-2)`       | `border`                                                                                                                                                        |
+| `--c-timeline-dot-size-width`                    | `var(--c-spacing-3)`            | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
+| `--c-timeline-font-content-size`                 | `var(--c-font-size-body-3)`     | `bottom`, `font-size`, `height`, `line-height`, `top`                                                                                                           |
+| `--c-timeline-font-label-size`                   | `var(--c-font-size-body-1)`     | `font-size`                                                                                                                                                     |
+| `--c-timeline-horizontal-dot-content-height`     | `var(--c-spacing-3)`            | `height`, `line-height`                                                                                                                                         |
+| `--c-timeline-horizontal-margin-content-spacing` | `var(--c-spacing-7)`            | `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top`                                                                                                  |
+| `--c-timeline-horizontal-margin-line-left`       | `var(--c-spacing-3)`            | `inset-inline-start`                                                                                                                                            |
+| `--c-timeline-horizontal-margin-line-right`      | `var(--c-spacing-2)`            | `inset-inline-end`                                                                                                                                              |
+| `--c-timeline-item-min-height`                   | `78px`                          | `min-height`                                                                                                                                                    |
+| `--c-timeline-label-relative-horizontal-margin`  | `var(--c-size-13)`              | `margin-bottom`, `margin-top`                                                                                                                                   |
+| `--c-timeline-label-relative-margin`             | `var(--c-size-25)`              | `margin-left`, `margin-right`                                                                                                                                   |
+| `--c-timeline-label-relative-max-width`          | `var(--c-size-25)`              | `max-width`                                                                                                                                                     |
+| `--c-timeline-label-text-color`                  | `var(--c-color-text-3)`         | `color`                                                                                                                                                         |
+| `--c-timeline-line-bg`                           | `var(--c-color-neutral-3)`      | `border-color`                                                                                                                                                  |
+| `--c-timeline-size-line-width`                   | `var(--c-border-width-1)`       | `border-left-width`, `border-top-width`, `height`, `width`                                                                                                      |
+| `--c-timeline-vertical-margin-content-bottom`    | `var(--c-spacing-2)`            | `margin-bottom`                                                                                                                                                 |
+| `--c-timeline-vertical-margin-content-left`      | `var(--c-spacing-7)`            | `margin-left`, `margin-right`, `padding-left`, `padding-right`                                                                                                  |
+| `--c-timeline-vertical-margin-line-bottom`       | `var(--c-spacing-2)`            | `bottom`                                                                                                                                                        |
+| `--c-timeline-vertical-margin-line-top`          | `var(--c-spacing-2)`            | `top`                                                                                                                                                           |
 
 </div>
 

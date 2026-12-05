@@ -4,8 +4,6 @@ permalink: /components/palette/
 
 # 色板 Palette
 
-### 介绍
-
 Cedar 色阶以 CSS 变量提供，前缀一律 `--c-*`（与 Maple 的 `--mp-*` 同构）。
 业务页优先用 [颜色 Color](/components/style/color/) 语义工具类（如 `c-text-1` / `c-fill-2`）；需要精细色阶或主题覆盖时再直接引用色阶变量。
 

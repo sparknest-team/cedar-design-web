@@ -34,33 +34,11 @@ FormItem 标签未显式指定 `for` 时，内嵌面板作为组关联表单标�
 
 ### 禁用
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | 默认值 | 禁用 |
-| `disabled` | 禁用 | 禁用 |
-| `hide-trigger` | 无触发器，仅面板 | 禁用 |
-| `show-text` | 显示颜色值 | 禁用 |
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/disabled.vue"></demo>
 
 ## 内容与展示
 
 ### 预设颜色和历史颜色
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | 默认值 | 预设颜色和历史颜色 |
-| `history-colors` | 历史颜色 | 预设颜色和历史颜色 |
-| `show-history` | 显示历史颜色 | 预设颜色和历史颜色 |
-| `show-preset` | 显示预设颜色 | 预设颜色和历史颜色 |
-<!-- demo-config-notes:end -->
 
 通过 `showPreset` 和 `showHistory` 开启预设颜色和历史颜色区域。
 
@@ -75,17 +53,6 @@ RGB / RGBA 使用带括号的函数形式，通道可用逗号或空格分隔；
 ## 数据与选项
 
 ### 颜色格式
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | 默认值 | 颜色格式 |
-| `format` | 颜色值格式 | 颜色格式 |
-| `show-text` | 显示颜色值 | 颜色格式 |
-| `hide-trigger` | 无触发器，仅面板 | 颜色格式 |
-<!-- demo-config-notes:end -->
 
 通过 `format` 设置颜色值的格式，支持 `hex` 和 `rgb`。
 
@@ -120,6 +87,12 @@ RGB / RGBA 使用带括号的函数形式，通道可用逗号或空格分隔；
 嵌套 triggerProps 中的 disabled 等字段可覆盖 ColorPicker 传入弹层的对应配置。需要禁用整个组件时，应同时检查顶层属性和嵌套配置。
 
 拖动监听绑定控件所属视图。KeepAlive 停用或卸载会结束当前手势并释放监听；重新激活后需重新开始手势，旧手势回调不能继续改值。
+
+## Types
+
+```ts
+import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

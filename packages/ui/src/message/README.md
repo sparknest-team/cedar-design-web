@@ -18,18 +18,6 @@ permalink: /components/message/
 
 ### 消息状态
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 语义状态 | 外观组合 |
-| `position` | 消息自身在可视区域中的 top/center/bottom 区域，默认 top；不相对触发元素定位 | 外观组合 |
-| `closable` | 是否显示关闭按钮 | 外观组合 |
-| `duration` | 自动关闭时长（ms），`0` 不自动关闭 | 外观组合 |
-| `variant` | 视觉强调层级 | 外观组合 |
-<!-- demo-config-notes:end -->
-
 状态统一为 `default / primary / info / success / warning / danger`。函数方法使用 `error`，组件状态使用标准语义 `danger`；普通提示直接调用 `Message(...)`，不提供 `normal` 别名。
 
 <demo src="./__demos__/type.vue"></demo>
@@ -37,6 +25,8 @@ permalink: /components/message/
 ### 视觉变体
 
 五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
+
+close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主，资源清理独立于通知回调执行。
 
 <demo src="./__demos__/variant.vue"></demo>
 
@@ -54,22 +44,13 @@ permalink: /components/message/
 
 两端均支持 `top / center / bottom`。
 
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、图标与关闭按钮间距随阅读方向排列；方向切换不改变消息类型、计时或关闭语义。函数式调用遵循显式配置或文档方向。
+
 <demo src="./__demos__/location.vue"></demo>
 
 ## 内容与展示
 
 ### 显示时长
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 语义状态 | 组件调用 |
-| `position` | 消息自身在可视区域中的 top/center/bottom 区域，默认 top；不相对触发元素定位 | 组件调用 |
-| `closable` | 是否显示关闭按钮 | 组件调用 |
-| `duration` | 自动关闭时长（ms），`0` 不自动关闭 | 组件调用 |
-<!-- demo-config-notes:end -->
 
 `duration` 单位为毫秒，`0` 表示常驻；`Message.loading(...)` 默认常驻。
 
@@ -99,6 +80,8 @@ KeepAlive 停用取消计时，激活从当前配置完整 duration 重启；停
 
 声明式组件适合由页面状态控制显示，并支持 `icon`、`action` 插槽和完整开关生命周期。
 
+`Message.Component` 的 `id`、`class`、`style`、`aria-*` 和原生事件监听器透传到实际 `role="alert"` 消息区域：Cedar 为消息根节点，Maple 为内部可见消息面板。每个属性只应用一次；内部必需角色和样式类保留，组件 `open` 等生命周期监听器不会绑定为同名 DOM 事件。原生属性会随父级更新，内联与 Teleport 模式使用同一规则。`dir` 继续决定消息的阅读方向。函数服务的 `id` 仍是更新同一消息的业务标识，不等同于组件的原生 DOM id。
+
 <demo src="./__demos__/component.vue"></demo>
 
 ## 自定义与插槽
@@ -118,21 +101,6 @@ KeepAlive 停用取消计时，激活从当前配置完整 duration 重启；停
 <demo src="./__demos__/loading.vue"></demo>
 
 <demo src="./__demos__/multiple.vue"></demo>
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、图标与关闭按钮间距随阅读方向排列；方向切换不改变消息类型、计时或关闭语义。函数式调用遵循显式配置或文档方向。
-
-## 使用说明
-
-### 组件属性透传
-
-`Message.Component` 的 `id`、`class`、`style`、`aria-*` 和原生事件监听器透传到实际 `role="alert"` 消息区域：Cedar 为消息根节点，Maple 为内部可见消息面板。每个属性只应用一次；内部必需角色和样式类保留，组件 `open` 等生命周期监听器不会绑定为同名 DOM 事件。原生属性会随父级更新，内联与 Teleport 模式使用同一规则。`dir` 继续决定消息的阅读方向。函数服务的 `id` 仍是更新同一消息的业务标识，不等同于组件的原生 DOM id。
-### 配置说明
-
-五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
-
-close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主，资源清理独立于通知回调执行。
 
 ## API
 
@@ -163,6 +131,14 @@ close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主�
 函数选项另支持 `onOpen / onOpened / onClose / onClosed`，关闭回调接收当前 `id`。
 
 ### Message Events
+
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:open` | 消息请求关闭，传入 false。 | `open: boolean` |
+| `open` | 开始进入。 | 无参数 |
+| `opened` | 进入动画结束。 | 无参数 |
+| `close` | 开始离开。 | 无参数 |
+| `closed` | 离开动画结束。 | 无参数 |
 
 `update:open`、`open`、`opened`、`close`、`closed`；每次开关周期各触发一次。 服务端渲染的消息初始为打开时，激活阶段跳过首次入场动画，并在挂载时按 `open`、`opened` 的顺序触发事件。
 
@@ -201,6 +177,12 @@ duration 应为有限非负数；负数、NaN、Infinity 等非法值不调度�
 Card 展开时，传送到浮层容器的 Message 保持原有位置，操作按钮可用，直至退场结束。
 
 消息层级会自动保持在当前文档内活动的弹层之上，也会跟随新打开的弹层和显式 `zIndex` 的变化。消息不会接管弹窗焦点或 Esc 处理。`--c-message-z-index` 用于设置消息层级下限；自定义挂载容器仍需避免被祖先的层叠上下文或裁剪限制。
+
+## Types
+
+```ts
+import { Message, type MessageProps, type MessageInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

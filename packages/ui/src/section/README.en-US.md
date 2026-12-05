@@ -59,6 +59,12 @@ The default slot controls the body. Omitting it or hiding all its children with 
 
 Use the default slot for content and extra for actions. The title and description slots override their respective text props.
 
+## Types
+
+```ts
+import { Section, type SectionInstance, type SectionProps } from '@cedar-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

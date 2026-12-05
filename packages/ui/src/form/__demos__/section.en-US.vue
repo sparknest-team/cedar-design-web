@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import type { SectionVariant } from '../../section/props'
+import type { SectionVariant } from '@cedar-design/ui-vue/section'
 
 const copy = {
   text: {

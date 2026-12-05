@@ -7,34 +7,15 @@ permalink: /en/components/input-number/
 
 Numeric editing with bounds and formatting.
 
-## Reading direction
-
-The numeric input inherits its source `dir`; step buttons follow reading order. Values, precision and vertical keys retain their meaning: ArrowUp increases and ArrowDown decreases. Neither values nor display strings are reversed.
-
 ## Basic examples
 
 ### Basic usage
 
-<demo src="./__demos__/field-basic.vue"></demo>
+<demo src="./__demos__/field-basic.en-US.vue"></demo>
 
 ## Appearance and layout
 
 ### Appearance Lab
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                 | Related examples             |
-| ------------- | --------------------------------------- | ---------------------------- |
-| `size`        | All five sizes implemented; inheritable | Control Sizes, Field Options |
-| `variant`     | Field variant; inherits InputGroup      | Control Sizes, Field Options |
-| `placeholder` | Placeholder                             | Control Sizes, Field Options |
-| `min`         | Minimum                                 | Appearance Lab               |
-| `max`         | Maximum                                 | Appearance Lab               |
-| `mode`        | Step-button layout                      | Field Modes                  |
-
-<!-- demo-config-notes:end -->
 
 - `min`: Sets the lower bound.
 - `max`: Sets the upper bound.
@@ -50,44 +31,33 @@ The numeric input inherits its source `dir`; step buttons follow reading order. 
 
 ### Field Modes
 
-<demo src="./__demos__/field-modes.vue"></demo>
+IME composition preserves the native text being entered; external model updates do not replace it before completion. Existing formatting and controlled-owner acceptance apply afterward. Queued restoration from an earlier input cannot replace a later edit's text or caret. Numeric updates still follow model-event, with unchanged blur/Enter commit timing.
+
+<demo src="./__demos__/field-modes.en-US.vue"></demo>
 
 ### Field Options
 
 - `size`: Controls the component size.
 - `variant`: Selects the visual variant.
 
-<demo src="./__demos__/field-options.vue"></demo>
+<demo src="./__demos__/field-options.en-US.vue"></demo>
 
 ## Numeric input and formatting
 
 ### Quantity Controls
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                             | Related examples                                   |
-| ------------- | --------------------------------------------------- | -------------------------------------------------- |
-| `clearable`   | Allow clearing an editable field                    | Quantity Controls, Format Slots, Number Boundaries |
-| `mode`        | Step-button layout                                  | Quantity Controls, Format Slots                    |
-| `min`         | Minimum                                             | Quantity Controls, Number Boundaries               |
-| `max`         | Maximum                                             | Quantity Controls, Number Boundaries               |
-| `step`        | Positive finite step; scientific notation supported | Quantity Controls, Number Boundaries               |
-| `formatter`   | Display formatting only; does not change the number | Format Slots, Number Boundaries                    |
-
-<!-- demo-config-notes:end -->
 
 - `min`: Sets the lower bound.
 - `max`: Sets the upper bound.
 - `step`: Controls the allowed increment.
 - `disabled`: Prevents user interaction.
 
+The numeric input inherits its source `dir`; step buttons follow reading order. Values, precision and vertical keys retain their meaning: ArrowUp increases and ArrowDown decreases. Neither values nor display strings are reversed.
+
 <demo src="./__demos__/quantity-controls.en-US.vue"></demo>
 
 ### Format Slots
 
-<demo src="./__demos__/format-slots.vue"></demo>
+<demo src="./__demos__/format-slots.en-US.vue"></demo>
 
 ### Number Boundaries
 
@@ -95,7 +65,7 @@ The numeric input inherits its source `dir`; step buttons follow reading order. 
 - `max`: Sets the upper bound.
 - `min`: Sets the lower bound.
 
-<demo src="./__demos__/number-boundaries.vue"></demo>
+<demo src="./__demos__/number-boundaries.en-US.vue"></demo>
 
 ### Empty markers and valid zero
 
@@ -107,21 +77,6 @@ Configure empty-values and empty-value when an API uses -1 for missing data. Ini
 
 ### State Lab
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                       | Related examples                    |
-| ------------- | --------------------------------------------- | ----------------------------------- |
-| `disabled`    | Disabled; inherits when omitted               | State Lab, Form Inheritance         |
-| `readonly`    | Read-only; allows focus/copy but no mutations | State Lab, Form Inheritance         |
-| `clearable`   | Allow clearing an editable field              | Controlled Events, Form Inheritance |
-| `min`         | Minimum                                       | State Lab                           |
-| `max`         | Maximum                                       | State Lab                           |
-| `error`       | Error state; inherits FormItem when omitted   | State Lab                           |
-
-<!-- demo-config-notes:end -->
-
 - `min`: Sets the lower bound.
 - `max`: Sets the upper bound.
 
@@ -129,7 +84,7 @@ Configure empty-values and empty-value when an API uses -1 for missing data. Ini
 
 ### Controlled Events
 
-<demo src="./__demos__/controlled-events.vue"></demo>
+<demo src="./__demos__/controlled-events.en-US.vue"></demo>
 
 ### Form Inheritance
 
@@ -137,25 +92,11 @@ Configure empty-values and empty-value when an API uses -1 for missing data. Ini
 - `readonly`: Displays the current value without allowing edits.
 - `size`: Controls the component size.
 
-<demo src="./__demos__/form-inheritance.vue"></demo>
+<demo src="./__demos__/form-inheritance.en-US.vue"></demo>
 
-### Shared field loading
+## Editing and confirmation
 
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
-## Composition input
-
-IME composition preserves the native text being entered; external model updates do not replace it before completion. Existing formatting and controlled-owner acceptance apply afterward. Queued restoration from an earlier input cannot replace a later edit's text or caret. Numeric updates still follow model-event, with unchanged blur/Enter commit timing.
-
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / click / dblclick`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
 
 `--c-field-caret-color` sets the shared caret color, defaulting to `currentColor`. `--c-input-number-caret-color` overrides this component and defaults to `var(--c-field-caret-color)`.
 
@@ -167,17 +108,6 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 
 ## API
 
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### Clear output
 
 `empty-value` defines the output of an existing clear action. Omission preserves the component fallback; supported types remain component-specific. It does not change empty-values recognition or Form reset defaults.
@@ -186,43 +116,43 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ### InputNumber Props
 
-| Prop              | Description                                                                                  | Type                                                                 | Default                                                          |
-| ----------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| empty-value       | Clear output, falling back to undefined when omitted                                         | `number \| null \| undefined \| (() => number \| null \| undefined)` | `undefined`                                                      |
-| model-value       | Controlled numeric value including null; uses internal state when omitted                    | `number \| null`                                                     | `undefined`                                                      |
-| default-value     | Initial uncontrolled numeric value, read at creation                                         | `number`                                                             | `undefined`                                                      |
-| disable-input     | Disable typing while retaining step buttons and arrow-key stepping                           | `boolean`                                                            | `false`                                                          |
-| disable-increment | Disable incrementing through buttons and arrow keys                                          | `boolean`                                                            | `false`                                                          |
-| disable-decrement | Disable decrementing through buttons and arrow keys                                          | `boolean`                                                            | `false`                                                          |
-| increment-button  | Show the increment button                                                                    | `boolean`                                                            | `true`                                                           |
-| decrement-button  | Show the decrement button                                                                    | `boolean`                                                            | `true`                                                           |
-| press             | Repeat stepping while held; approval-enabled operations do not repeat requests               | `boolean`                                                            | `true`                                                           |
-| mode              | Step-button layout                                                                           | `'embed' \| 'button' \| 'input'`                                     | `'embed'`                                                        |
-| precision         | Explicit precision is an integer from 0 to 100, at least the decimal places required by step | `number`                                                             | `undefined`                                                      |
-| step              | Positive finite step size                                                                    | `number`                                                             | `1`                                                              |
-| disabled          | Disabled state; can inherit from Form                                                        | `boolean`                                                            | `-`                                                              |
-| error             | Error state; can inherit from FormItem                                                       | `boolean`                                                            | `-`                                                              |
-| max               | Maximum commit bound, allowing positive infinity                                             | `number`                                                             | `Infinity`                                                       |
-| min               | Minimum commit bound, allowing negative infinity                                             | `number`                                                             | `-Infinity`                                                      |
-| formatter         | Editor display formatter without changing the numeric model                                  | `InputNumberFormatter`                                               | `undefined`                                                      |
-| parser            | Parse user-edited text once per edit                                                         | `InputNumberParser`                                                  | `undefined`                                                      |
-| placeholder       | Hint text                                                                                    | `string`                                                             | `-`                                                              |
-| size              | Input size                                                                                   | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                               | `'md'`                                                           |
-| variant           | Field appearance                                                                             | `'filled' \| 'outline' \| 'standard'`                                | `'outline'`                                                      |
-| hint              | Whether hint text floats                                                                     | `boolean`                                                            | Inherits when unset; defaults to `false` when used independently |
-| clearable         | Whether to allow the input to be cleared                                                     | `boolean`                                                            | `false`                                                          |
-| model-event       | Model notification timing; change always denotes a commit                                    | `'change' \| 'input'`                                                | `'change'`                                                       |
-| readonly          | Readonly state; can inherit from Form                                                        | `boolean`                                                            | `-`                                                              |
-| edit-mode         | Editor mode; inherits FormItem/Form                                                          | `direct / click / dblclick`                                          | `undefined`                                                      |
-| read-pretty       | Reading presentation; inherits FormItem/Form                                                 | `boolean`                                                            | `undefined`                                                      |
-| empty-values      | Empty-value recognition set; an explicit set replaces inherited values                       | `readonly unknown[]`                                                 | Inherited component-family policy                                |
-| empty-text        | Empty reading text, inherited from FormItem/Form                                             | `string`                                                             | `'-'`                                                            |
-| before-commit     | Direct commit and deferred save approval: (payload, done, context)                           | `BeforeFieldCommit`                                                  | `undefined`                                                      |
-| open              | Controlled editor visibility in deferred modes                                               | `boolean`                                                            | `undefined`                                                      |
-| default-open      | Uncontrolled initial editor visibility; creation-only                                        | `boolean`                                                            | `false`                                                          |
-| popup-container   | Deferred editor portal target; false renders in place                                        | `PopupContainer`                                                     | `undefined`                                                      |
-| loading           | Loading presentation; keeps the input editable                                               | `boolean`                                                            | `false`                                                          |
-| loading-mode      | Loading layout: default indicator or bottom line                                             | `default / line`                                                     | `default`                                                        |
+| Prop              | Description                                                                                                                                                                                      | Type                                                                 | Default                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| empty-value       | Clear output, falling back to undefined when omitted                                                                                                                                             | `number \| null \| undefined \| (() => number \| null \| undefined)` | `undefined`                                                      |
+| model-value       | Controlled numeric value including null; uses internal state when omitted                                                                                                                        | `number \| null`                                                     | `undefined`                                                      |
+| default-value     | Initial uncontrolled numeric value, read at creation                                                                                                                                             | `number`                                                             | `undefined`                                                      |
+| disable-input     | Disable typing while retaining step buttons and arrow-key stepping                                                                                                                               | `boolean`                                                            | `false`                                                          |
+| disable-increment | Disable incrementing through buttons and arrow keys                                                                                                                                              | `boolean`                                                            | `false`                                                          |
+| disable-decrement | Disable decrementing through buttons and arrow keys                                                                                                                                              | `boolean`                                                            | `false`                                                          |
+| increment-button  | Show the increment button                                                                                                                                                                        | `boolean`                                                            | `true`                                                           |
+| decrement-button  | Show the decrement button                                                                                                                                                                        | `boolean`                                                            | `true`                                                           |
+| press             | Repeat stepping while held; approval-enabled operations do not repeat requests                                                                                                                   | `boolean`                                                            | `true`                                                           |
+| mode              | Step-button layout                                                                                                                                                                               | `'embed' \| 'button' \| 'input'`                                     | `'embed'`                                                        |
+| precision         | Explicit precision is an integer from 0 to 100, at least the decimal places required by step                                                                                                     | `number`                                                             | `undefined`                                                      |
+| step              | Positive finite step size                                                                                                                                                                        | `number`                                                             | `1`                                                              |
+| disabled          | Disabled state; can inherit from Form                                                                                                                                                            | `boolean`                                                            | `-`                                                              |
+| error             | Error state; can inherit from FormItem                                                                                                                                                           | `boolean`                                                            | `-`                                                              |
+| max               | Maximum commit bound, allowing positive infinity                                                                                                                                                 | `number`                                                             | `Infinity`                                                       |
+| min               | Minimum commit bound, allowing negative infinity                                                                                                                                                 | `number`                                                             | `-Infinity`                                                      |
+| formatter         | Editor display formatter without changing the numeric model                                                                                                                                      | `InputNumberFormatter`                                               | `undefined`                                                      |
+| parser            | Parse user-edited text once per edit                                                                                                                                                             | `InputNumberParser`                                                  | `undefined`                                                      |
+| placeholder       | Hint text                                                                                                                                                                                        | `string`                                                             | `-`                                                              |
+| size              | Input size                                                                                                                                                                                       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                               | `'md'`                                                           |
+| variant           | Field appearance                                                                                                                                                                                 | `'filled' \| 'outline' \| 'standard'`                                | `'outline'`                                                      |
+| hint              | Whether hint text floats                                                                                                                                                                         | `boolean`                                                            | Inherits when unset; defaults to `false` when used independently |
+| clearable         | Whether to allow the input to be cleared                                                                                                                                                         | `boolean`                                                            | `false`                                                          |
+| model-event       | Model notification timing; change always denotes a commit                                                                                                                                        | `'change' \| 'input'`                                                | `'change'`                                                       |
+| readonly          | Readonly state; can inherit from Form                                                                                                                                                            | `boolean`                                                            | `-`                                                              |
+| edit-mode         | Editor mode; inherits FormItem/Form                                                                                                                                                              | `direct / click / dblclick`                                          | `undefined`                                                      |
+| read-pretty       | Reading presentation; inherits FormItem/Form                                                                                                                                                     | `boolean`                                                            | `undefined`                                                      |
+| empty-values      | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                   | `readonly unknown[]`                                                 | Inherited component-family policy                                |
+| empty-text        | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                           | `string`                                                             | `'-'`                                                            |
+| before-commit     | Direct commit and deferred save approval: (payload, done, context)                                                                                                                               | `BeforeFieldCommit`                                                  | `undefined`                                                      |
+| open              | Controlled editor visibility in deferred modes                                                                                                                                                   | `boolean`                                                            | `undefined`                                                      |
+| default-open      | Uncontrolled initial editor visibility; creation-only                                                                                                                                            | `boolean`                                                            | `false`                                                          |
+| popup-container   | Deferred editor portal target; false renders in place                                                                                                                                            | `PopupContainer`                                                     | `undefined`                                                      |
+| loading           | Loading presentation; keeps the input editable                                                                                                                                                   | `boolean`                                                            | `false`                                                          |
+| loading-mode      | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line`                                                     | `default`                                                        |
 
 Min may be finite or -Infinity; max may be finite or Infinity. Negative values and 0 are valid. Invalid individual bounds use Vue prop-validation diagnostics and fall back to their unbounded defaults. An inverted range diagnoses both bounds and becomes unbounded, without swapping values. Input commits, stepping, and ARIA share the effective bounds; clear markers still follow empty-value.
 
@@ -271,20 +201,7 @@ Approved clearing notifies **clear → input → update:modelValue → change**.
 ## Types
 
 ```ts
-import type {
-  InputNumberEmits,
-  InputNumberExpose,
-  InputNumberFormatter,
-  InputNumberInstance,
-  InputNumberInstance,
-  InputNumberMode,
-  InputNumberModelEvent,
-  InputNumberParser,
-  InputNumberProps,
-  InputNumberSize,
-  InputNumberSlots,
-  InputNumberVariant,
-} from '@cedar-design/ui-vue'
+import { InputNumber, type InputNumberInstance, type InputNumberProps } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

@@ -52,16 +52,6 @@ const fields: FilterFormField[] = [
 
 ### 可选组件注册表
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `fields` | 筛选项 schema | 可选组件注册表 |
-| `field-map` | 可选字段组件注册表 | 可选组件注册表 |
-| `collapsible` | 是否启用展开/收起 | 可选组件注册表 |
-<!-- demo-config-notes:end -->
-
 需要复用组件默认属性或使用后端 JSON schema 时，可通过 `fieldMap` 注册组件，字段的 `component` 填写注册表 key。注册表支持直接传组件或 `{ component, defaultProps }`，字段 `props` 覆盖注册表默认属性。未注册的字符串 key 不渲染。
 
 <demo src="./__demos__/registered-fields.vue"></demo>
@@ -70,28 +60,17 @@ const fields: FilterFormField[] = [
 
 ### 异步 options
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `fields` | 筛选项 schema | 异步 options |
-| `collapsible` | 是否启用展开/收起 | 异步 options |
-<!-- demo-config-notes:end -->
-
 选项统一通过字段 `props.options` 传入。使用 `computed` 根据响应式选项构造 `fields`，接口返回后即可更新选项。关闭折叠时适合筛选项较少的场景。
 
 <demo src="./__demos__/async-options.vue"></demo>
 
 ## API
 
-### 主值与默认值
+### FilterForm Props
 
 使用普通 `v-model`。`modelValue` 表示筛选字段对象；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
 
 输入后先更新内部镜像，再通知父级。父级未接收更新时，界面仍保留本次输入；后续不同的外部模型会替换镜像。`collapsed` 同样先更新内部折叠状态再通知父级，并接受后续外部变化。需要业务拒绝输入时，应显式回写新的模型对象。
-
-### FilterForm Props
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -139,6 +118,10 @@ const resetFilters = () => { model.value = makeInitialModel() }
 在 `actions` 中使用 `type="button"` 的搜索或重置按钮，并在业务处理函数中操作模型、执行查询。容器没有额外的 reset/search 方法或任务执行入口。
 
 ## Types
+
+```ts
+import { FilterForm, type FilterFormProps, type FilterFormInstance } from '@cedar-design/ui-vue'
+```
 
 ### FilterFormField
 

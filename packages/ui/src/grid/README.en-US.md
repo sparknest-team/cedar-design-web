@@ -23,16 +23,7 @@ CSS Grid columns, spans, gaps, collapse and suffix items. Use Row / Col for 24-c
 
 ### Responsive columns, gaps and spans
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `cols` | Columns per row, minimum 1 | Responsive columns, gaps and spans |
-| `col-gap` | Column gap in px | Responsive columns, gaps and spans |
-| `row-gap` | Row gap in px | Responsive columns, gaps and spans |
-<!-- demo-config-notes:end -->
-
+Breakpoints use the browser viewport: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Configured values resolve downward from the largest matching breakpoint. SSR starts with xs and responds to the viewport after mounting. Grid collapsing and dynamic ordering are calculated after mounting. These layout containers add no keyboard shortcuts; callers supply content semantics and focusable elements. There are no public methods or dedicated theme tokens.
 
 <demo src="./__demos__/responsive.vue"></demo>
 
@@ -40,36 +31,11 @@ CSS Grid columns, spans, gaps, collapse and suffix items. Use Row / Col for 24-c
 
 ### Collapsed rows and suffix slot
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `cols` | Columns per row, minimum 1 | Collapsed rows and suffix slot |
-| `col-gap` | Column gap in px | Collapsed rows and suffix slot |
-| `row-gap` | Row gap in px | Collapsed rows and suffix slot |
-| `collapsed` | Collapse overflowing rows | Collapsed rows and suffix slot |
-| `collapsed-rows` | Visible rows while collapsed, minimum 1 | Collapsed rows and suffix slot |
-<!-- demo-config-notes:end -->
-
-
 <demo src="./__demos__/collapse.vue"></demo>
 
 ## Interaction and control
 
 ### Insert, remove and reorder
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `cols` | Columns per row, minimum 1 | Insert, remove and reorder |
-| `col-gap` | Column gap in px | Insert, remove and reorder |
-| `row-gap` | Row gap in px | Insert, remove and reorder |
-| `collapsed` | Collapse overflowing rows | Insert, remove and reorder |
-<!-- demo-config-notes:end -->
-
 
 <demo src="./__demos__/dynamic.vue"></demo>
 
@@ -81,48 +47,55 @@ CSS Grid columns, spans, gaps, collapse and suffix items. Use Row / Col for 24-c
 
 ### Grid Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| cols | Columns per row, minimum 1 | `number / ResponsiveValue` | `24` |
-| row-gap | Row gap in px | `number / ResponsiveValue` | `0` |
-| col-gap | Column gap in px | `number / ResponsiveValue` | `0` |
-| collapsed | Collapse overflowing rows | `boolean` | `false` |
-| collapsed-rows | Visible rows while collapsed, minimum 1 | `number` | `1` |
+| Prop           | Description                             | Type                       | Default |
+| -------------- | --------------------------------------- | -------------------------- | ------- |
+| cols           | Columns per row, minimum 1              | `number / ResponsiveValue` | `24`    |
+| row-gap        | Row gap in px                           | `number / ResponsiveValue` | `0`     |
+| col-gap        | Column gap in px                        | `number / ResponsiveValue` | `0`     |
+| collapsed      | Collapse overflowing rows               | `boolean`                  | `false` |
+| collapsed-rows | Visible rows while collapsed, minimum 1 | `number`                   | `1`     |
 
 ### Grid Events
 
-| Event | Description |
-| --- | --- |
+Grid has no custom events.
 
 ### Grid Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot    | Description    |
+| ------- | -------------- |
 | default | Layout content |
 
 ### Grid Methods
 
 | Method | Description |
-| --- | --- |
+| ------ | ----------- |
+
 <!-- same-source-api:end -->
 
 ### GridItem Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| span | Grid span | number / ResponsiveValue | 1 |
-| offset | Empty tracks from the logical inline start | number / ResponsiveValue | 0 |
-| suffix | Suffix at the end of the row | boolean | false |
+| Prop   | Description                                | Type                     | Default |
+| ------ | ------------------------------------------ | ------------------------ | ------- |
+| span   | Grid span                                  | number / ResponsiveValue | 1       |
+| offset | Empty tracks from the logical inline start | number / ResponsiveValue | 0       |
+| suffix | Suffix at the end of the row               | boolean                  | false   |
 
 The default slot receives `{ overflow: boolean }`, indicating whether the parent Grid hides ordinary items due to collapse. Every GridItem, including suffix items, reads this shared state; it does not describe that item’s own overflow. It is false when expanded. SSR and the initial pre-mount render show every item; collapse is computed after mounting, which can change the initial layout. Offset reserves space from the logical inline start and mirrors in RTL. Span counts content tracks, while offset is included separately in the track budget. There are no custom events or public methods.
 
-## Responsiveness and accessibility
+## Types
 
-Breakpoints use the browser viewport: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Configured values resolve downward from the largest matching breakpoint. SSR starts with xs and responds to the viewport after mounting. Grid collapsing and dynamic ordering are calculated after mounting. These layout containers add no keyboard shortcuts; callers supply content semantics and focusable elements. There are no public methods or dedicated theme tokens.
+Import Row and Col from the library root or their own entry points. Use Grid.Item for children of Grid.
 
-## Imports
-
-Grid contains only Grid.Item. Import the independent Row and Col components from the library root or their row/col subpaths; installing Grid does not register them.
+```ts
+import {
+  Grid,
+  GridItem,
+  type GridInstance,
+  type GridItemInstance,
+  type GridItemProps,
+  type GridProps,
+} from '@cedar-design/ui-vue'
+```
 
 ## Numeric values and collapse budgeting
 

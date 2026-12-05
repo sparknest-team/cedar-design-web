@@ -8,6 +8,7 @@ Documentation language: zh-CN.
 
 - [Full documentation](./llms-full.zh-CN.txt)
 - [变更记录](./llms/zh-CN/changelog.md): /changelog/
+- [组件](./llms/zh-CN/components.md): /components/
 - [Affix](./llms/zh-CN/components/affix.md): /components/affix/
 - [Alert](./llms/zh-CN/components/alert.md): /components/alert/
 - [Anchor](./llms/zh-CN/components/anchor.md): /components/anchor/

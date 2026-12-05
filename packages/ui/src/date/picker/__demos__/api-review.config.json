@@ -111,7 +111,7 @@
     {
       "name": "min",
       "description": "包含端点的边界；字符串按 value-format 解析",
-      "type": "DateValue",
+      "type": "Date | string | number",
       "defaultValue": "—",
       "kind": "json",
       "initial": "\"2026-10-21\""
@@ -119,7 +119,7 @@
     {
       "name": "max",
       "description": "包含端点的边界；字符串按 value-format 解析",
-      "type": "DateValue",
+      "type": "Date | string | number",
       "defaultValue": "—",
       "kind": "json",
       "initial": "\"2026-10-21\""

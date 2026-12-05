@@ -18,18 +18,6 @@ permalink: /components/rate/
 
 ### 只读模式
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                     | 相关示例   |
-| --------------- | ---------------------------------------- | ---------- |
-| `default-value` | 非受控初值，只初始化一次                 | 只读模式   |
-| `readonly`      | 只读且可聚焦；缺省继承表单               | 只读模式   |
-| `color`         | 选中颜色，或按每个图标分值的递增阈值映射 | 自定义颜色 |
-
-<!-- demo-config-notes:end -->
-
 通过设置 `readonly` 属性让评分组件为只读状态。
 
 <demo src="./__demos__/readonly.vue"></demo>
@@ -43,21 +31,6 @@ permalink: /components/rate/
 ## 内容与展示
 
 ### 尺寸与符号
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                              | 相关示例                         |
-| --------------- | ------------------------------------------------- | -------------------------------- |
-| `default-value` | 非受控初值，只初始化一次                          | 尺寸与符号、半选、评分总数与清除 |
-| `allow-half`    | 半分步长                                          | 尺寸与符号、半选                 |
-| `grading`       | 固定五级表情评分，优先于插槽和图标                | 尺寸与符号、笑脸分级             |
-| `size`          | 图标尺寸；数字/数字字符串为 px，带单位为 CSS 长度 | 尺寸与符号                       |
-| `aria-label`    | 评分的业务无障碍名称                              | 尺寸与符号                       |
-| `gap`           | 图标间距；数字/数字字符串为 px，带单位为 CSS 长度 | 尺寸与符号                       |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/sizes-and-symbols.vue"></demo>
 
@@ -104,21 +77,6 @@ permalink: /components/rate/
 
 ### 交互状态切换
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                   | 相关示例                 |
-| --------------- | -------------------------------------- | ------------------------ |
-| `disabled`      | 禁用；缺省继承表单，显式 false 覆盖    | 交互状态切换、键盘与状态 |
-| `readonly`      | 只读且可聚焦；缺省继承表单             | 交互状态切换、键盘与状态 |
-| `allow-half`    | 半分步长                               | 键盘与状态               |
-| `clearable`     | 重复点击当前分数清空；键盘边界不会清空 | 键盘与状态               |
-| `aria-label`    | 评分的业务无障碍名称                   | 键盘与状态               |
-| `default-value` | 非受控初值，只初始化一次               | 键盘与状态               |
-
-<!-- demo-config-notes:end -->
-
 适用于评分反馈。调整禁用、只读，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
 
 <demo src="./__demos__/state-lab.vue"></demo>
@@ -127,15 +85,11 @@ permalink: /components/rate/
 
 <demo src="./__demos__/keyboard.vue"></demo>
 
-## 使用说明
+## 编辑与确认
 
-### 编辑与确认
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
 
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
-
-`before-commit({ value, previousValue }, done, { signal })` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
+需要校验保存操作时使用 `before-commit`。校验失败会保留编辑状态。
 
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
@@ -143,18 +97,11 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 ## API
 
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
 ### Rate Props
+
+需要清空后返回 null 时，设置 `:empty-value="null"`。在弹窗中编辑时，确认才提交，取消会保留原值。
+
+before-commit 使用 ({ value, previousValue }, done, { signal }) 协议；可返回布尔或 Promise，也可调用 done 完成。同步返回 undefined 会等待 done；signal 取消后旧结果不再提交。普通 change 只通知，不等待返回值。
 
 | 属性           | 说明                                              | 类型                             | 默认值     |
 | -------------- | ------------------------------------------------- | -------------------------------- | ---------- |
@@ -176,10 +123,14 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | half-icon      | 半选图标                                          | string \| Component              | 半星       |
 | empty-icon     | 未选中图标                                        | string \| Component              | 空星       |
 | ripple         | 点击水波纹                                        | boolean                          | true       |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 size/gap 不接受 xs/sm/md/lg/xl 档位；省略或非法值保留样式默认值。size 要求正数，gap 允许 0；负间距回退样式默认值。CSS var/calc/min/max/clamp 长度可用。评分按 1 或 0.5 步长归一至 0～count；非有限评分显示 0，不反向改写外部值。
 
 ### Rate Events
+
+已处理的评分键盘操作会清除鼠标悬浮预览；存在预览时发送一次 hover-change(0)。受控父级拒绝评分更新时，显示仍以外部值为准。再次移动鼠标可以继续预览，未处理的按键不清除预览。
 
 | 事件               | 参数          | 说明                                      |
 | ------------------ | ------------- | ----------------------------------------- |
@@ -188,6 +139,8 @@ size/gap 不接受 xs/sm/md/lg/xl 档位；省略或非法值保留样式默认�
 | hover-change       | value: number \| null | 鼠标预览改变；离开/失焦/禁用/只读重置为 0 |
 
 ### Rate Slots
+
+character 的 active 仅表示整颗已选：例如 1.5 分时第二颗 active 为 false，其外层带半选类，负责半分视觉；read 收到 { value, text }，保留 null/undefined，text 是共享格式化文本。自定义 read 优先于 empty-text，不把空值替换成数值 0。character 和 read 不承担业务任务执行。
 
 | 插槽      | 参数                     | 说明                                           |
 | --------- | ------------------------ | ---------------------------------------------- |
@@ -198,25 +151,15 @@ size/gap 不接受 xs/sm/md/lg/xl 档位；省略或非法值保留样式默认�
 
 ### Rate Methods
 
+调用 `focus()` 可打开可编辑字段并聚焦。调用 `blur()` 可移出焦点。
+
 focus() 聚焦评分，blur() 移除焦点。只读仍可聚焦，禁用移出 Tab 序列。方向键增减、Home 清零、End 满分；子控件键盘事件和 Alt/Ctrl/Meta 组合键不被接管。触屏点击与鼠标点击遵循相同半选、清空规则。
 
 ## Types
 
-导出 RateProps、RateColor、RateIcon、RateInstance、RateExpose、RateEmits、RateCharacterSlotProps、RateSlots、RateReadScope。
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
-已处理的评分键盘操作会清除鼠标悬浮预览；存在预览时发送一次 hover-change(0)。受控父级拒绝评分更新时，显示仍以外部值为准。再次移动鼠标可以继续预览，未处理的按键不清除预览。
-
-character 的 active 仅表示整颗已选：例如 1.5 分时第二颗 active 为 false，其外层带半选类，负责半分视觉；read 收到 { value, text }，保留 null/undefined，text 是共享格式化文本。自定义 read 优先于 empty-text，不把空值替换成数值 0。character 和 read 不承担业务任务执行。
-
-before-commit 使用 ({ value, previousValue }, done, { signal }) 协议；可返回布尔或 Promise，也可调用 done 完成。同步返回 undefined 会等待 done；signal 取消后旧结果不再提交。普通 change 只通知，不等待返回值。
+```ts
+import { Rate, type RateProps, type RateInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

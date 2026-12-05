@@ -10,16 +10,28 @@ const count = ref(3)
 <template>
   <div>
     <c-space wrap :size="8">
-      <c-button @click="direction = direction === 'row' ? 'column' : 'row'">Toggle direction</c-button>
-      <c-button @click="gap = gap === 8 ? 24 : 8">Toggle gap</c-button>
-      <c-button @click="wrap = !wrap">Toggle wrap</c-button>
-      <c-button :disabled="count >= 6" @click="count++">Add item</c-button>
-      <c-button :disabled="count <= 1" @click="count--">Remove item</c-button>
+      <c-button @click="direction = direction === 'row' ? 'column' : 'row'">切换方向</c-button>
+      <c-button @click="gap = gap === 8 ? 24 : 8">切换间距</c-button>
+      <c-button @click="wrap = !wrap">切换换行</c-button>
+      <c-button :disabled="count >= 6" @click="count++">添加一项</c-button>
+      <c-button :disabled="count <= 1" @click="count--">删除一项</c-button>
     </c-space>
-    <p aria-live="polite">{{ direction }} / gap {{ gap }} / wrap {{ wrap }} / items {{ count }}</p>
+    <p aria-live="polite">{{ direction }} / 列距 {{ gap }} / 换行 {{ wrap }} / 项数 {{ count }}</p>
     <div style="max-width: 100%; overflow: auto">
-      <c-space data-demo-layout :direction="direction" :size="[8, gap]" :wrap="wrap" style="width: 260px; max-width: 100%">
-        <div v-for="item in count" :key="item" style="width: 72px; padding: 8px; box-sizing: border-box; border: 1px solid currentColor">Item {{ item }}</div>
+      <c-space
+        data-demo-layout
+        :direction="direction"
+        :size="[8, gap]"
+        :wrap="wrap"
+        style="width: 260px; max-width: 100%"
+      >
+        <div
+          v-for="item in count"
+          :key="item"
+          style="width: 72px; padding: 8px; box-sizing: border-box; border: 1px solid currentColor"
+        >
+          项目 {{ item }}
+        </div>
       </c-space>
     </div>
   </div>

@@ -1,17 +1,14 @@
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="group"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="group">
       <h4>group</h4>
       <c-space direction="column" :size="24">
         <c-space direction="column" :size="8">
-          <span class="label">默认叠层</span>
+          <span class="label">Default overlay</span>
           <c-avatar-group>
-            <c-avatar image-url="/cat.jpg" alt="用户一" bordered />
-            <c-avatar image-url="/cat2.jpg" alt="用户二" bordered />
-            <c-avatar image-url="/cat.jpg" alt="用户三" bordered />
+            <c-avatar image-url="/cat.jpg" alt="User one" bordered />
+            <c-avatar image-url="/cat2.jpg" alt="User two" bordered />
+            <c-avatar image-url="/cat.jpg" alt="User three" bordered />
             <c-avatar bordered>+2</c-avatar>
           </c-avatar-group>
         </c-space>
@@ -26,8 +23,8 @@
               color: '#fff',
             }"
           >
-            <c-avatar image-url="/cat.jpg" alt="用户一" />
-            <c-avatar image-url="/cat2.jpg" alt="用户二" />
+            <c-avatar image-url="/cat.jpg" alt="User one" />
+            <c-avatar image-url="/cat2.jpg" alt="User two" />
             <c-avatar color="#00bebe">A</c-avatar>
             <c-avatar color="#f59e0b">B</c-avatar>
             <c-avatar color="#ef4444">C</c-avatar>
@@ -37,8 +34,8 @@
         <c-space direction="column" :size="8">
           <span class="label">z-index-ascend</span>
           <c-avatar-group z-index-ascend>
-            <c-avatar image-url="/cat.jpg" alt="用户一" />
-            <c-avatar image-url="/cat2.jpg" alt="用户二" />
+            <c-avatar image-url="/cat.jpg" alt="User one" />
+            <c-avatar image-url="/cat2.jpg" alt="User two" />
             <c-avatar color="#7b61ff">CD</c-avatar>
           </c-avatar-group>
         </c-space>
@@ -46,8 +43,8 @@
         <c-space direction="column" :size="8">
           <span class="label">shape="square" · offset="-16"</span>
           <c-avatar-group shape="square" :offset="-16" :size="40">
-            <c-avatar image-url="/cat.jpg" alt="用户一" />
-            <c-avatar image-url="/cat2.jpg" alt="用户二" />
+            <c-avatar image-url="/cat.jpg" alt="User one" />
+            <c-avatar image-url="/cat2.jpg" alt="User two" />
             <c-avatar color="#00bebe">A</c-avatar>
             <c-avatar color="#7b61ff">B</c-avatar>
           </c-avatar-group>
@@ -55,26 +52,23 @@
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="group-vertical"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="group-vertical">
       <h4>group vertical</h4>
       <c-space align="flex-end" :size="32" wrap>
         <c-space direction="column" :size="8">
           <span class="label">offset = -12</span>
           <c-avatar-group vertical :offset="-12">
-            <c-avatar image-url="/cat.jpg" alt="用户一" bordered />
-            <c-avatar image-url="/cat2.jpg" alt="用户二" bordered />
-            <c-avatar image-url="/cat.jpg" alt="用户三" bordered />
+            <c-avatar image-url="/cat.jpg" alt="User one" bordered />
+            <c-avatar image-url="/cat2.jpg" alt="User two" bordered />
+            <c-avatar image-url="/cat.jpg" alt="User three" bordered />
             <c-avatar bordered>+2</c-avatar>
           </c-avatar-group>
         </c-space>
         <c-space direction="column" :size="8">
           <span class="label">offset = -20</span>
           <c-avatar-group vertical :offset="-20" :size="48">
-            <c-avatar image-url="/cat.jpg" alt="用户一" bordered />
-            <c-avatar image-url="/cat2.jpg" alt="用户二" bordered />
+            <c-avatar image-url="/cat.jpg" alt="User one" bordered />
+            <c-avatar image-url="/cat2.jpg" alt="User two" bordered />
             <c-avatar color="#00bebe">A</c-avatar>
           </c-avatar-group>
         </c-space>

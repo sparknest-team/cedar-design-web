@@ -7,15 +7,15 @@ permalink: /en/components/popover/
 
 SSR limitation: a trigger slot node using both `v-for` and `v-memo` can make server rendering fail. Remove `v-memo` from that slot node when rendering on the server; ordinary `v-for` remains supported. The same limitation can affect the `content` slot; remove `v-memo` there for server rendering.
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Basic usage
 
+Set theme variables on the container that receives the popup.
+
 Preview configuration: `title="设备状态"`.
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Interaction and control
 
@@ -23,15 +23,11 @@ Preview configuration: `title="设备状态"`.
 
 Preview configuration: `v-model:open="open"`, `title="快速备注"`, `placeholder="关闭后再次打开，草稿仍会保留"`.
 
-<demo src="./__demos__/interactive.vue"></demo>
-
-## Empty content
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content defaults to inline-start alignment and popovers inherit source direction. Logical start/end follow reading direction; explicit left/right placements remain physical.
 
 With `hide-empty`, the panel is hidden when the title is empty and the body contains only comments or whitespace. The open state is unchanged and the panel appears when content becomes available. Component nodes count as content.
 
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content defaults to inline-start alignment and popovers inherit source direction. Logical start/end follow reading direction; explicit left/right placements remain physical.
+<demo src="./__demos__/interactive.en-US.vue"></demo>
 
 ## API
 
@@ -50,23 +46,33 @@ Popover inherits Trigger positioning, container, controlled state and `close` po
 | unmount-on-close         | Unmount content after closing; interaction drafts are retained by default                                                                                                                                             | `boolean`                                                                                                                                                                                  | `false`  |
 | close-on-click-reference | Close when the trigger is clicked again                                                                                                                                                                               | `boolean`                                                                                                                                                                                  | `true`   |
 
-Events: `update:open`, `open-change`, `open`, `opened`, `close`, `closed`, `click-outside`. Slots: `default`, `reference`, `title`, `content`. Slots override same-name `content` props.
+Slots: `default`, `reference`, `title`, `content`. Slots override same-name `content` props.
 
 For a nested button or a multi-root component, use `#reference="{ bindReference }"` and place `v-bind="bindReference()"` on one native reference element. Pass its own attributes to `bindReference(attrs)` to merge description IDs during server rendering.
 
 Panels have consistent content/title/body layers. Triggers are associated through `aria-controls`/`aria-expanded`; external references and SVG are also supported. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type on the reference element, ensure it matches the actual content semantics.
 
-## Usage notes
+### Popover Events
 
-Use Trigger for unstyled positioning. Popover does not provide `defaultStyle`, `popoverClass` or `elevation`; customize appearance through CSS variables, `content-class` or `content-style`.
+| Event           | When it fires                             | Listener arguments |
+| --------------- | ----------------------------------------- | ------------------ |
+| `update:open`   | Requests an update to v-model:open.       | `open: boolean`    |
+| `open-change`   | Opening or closing is requested.          | `open: boolean`    |
+| `open`          | The enter transition starts.              | None               |
+| `opened`        | The enter transition finishes.            | None               |
+| `close`         | The leave transition starts.              | None               |
+| `closed`        | The leave transition finishes.            | None               |
+| `click-outside` | A click occurs outside the topmost popup. | `event: Event`     |
 
-### Configuration
+## Types
 
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
-
-With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
+```ts
+import { Popover, type PopoverInstance, type PopoverProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
+
+Use Trigger for unstyled positioning. Popover does not provide `defaultStyle`, `popoverClass` or `elevation`; customize appearance through CSS variables, `content-class` or `content-style`.
 
 Maple dark mode retains a 2px radius and platform-specific shadows. Content and arrows share background/border variables, independent of Trigger style-loading order.
 

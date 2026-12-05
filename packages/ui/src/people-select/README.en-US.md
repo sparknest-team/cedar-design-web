@@ -10,7 +10,8 @@ permalink: /en/components/people-select/
 ## Global defaults and local overrides
 
 ```ts
-import { PeopleSelect, type PeopleSelectProps } from "@cedar-design/ui-vue";
+import { PeopleSelect, type PeopleSelectProps } from '@cedar-design/ui-vue'
+
 PeopleSelect.setPropsDefaults({
   options: (query, { signal }) => peopleService.search(query, signal),
   fallbackOption: (id) => personCache.value[id] ?? { value: id, label: id },
@@ -18,18 +19,12 @@ PeopleSelect.setPropsDefaults({
   showChat: true,
   call: (person) => businessPhone.call(person.mobile),
   chat: (person) => businessChat.open(person.value),
-} satisfies PeopleSelectProps);
+} satisfies PeopleSelectProps)
 ```
 
 ```vue
 <c-people-select v-model="personId" />
-<c-people-select
-  v-model="personId"
-  :options="loadMyTeam"
-  :chat="openTeamChat"
-  :show-phone="false"
-  read-pretty
-/>
+<c-people-select v-model="personId" :options="loadMyTeam" :chat="openTeamChat" :show-phone="false" read-pretty />
 <c-people-select v-model="personId" :options="[]" />
 ```
 
@@ -73,57 +68,46 @@ Pass a typed loader to `:options="loadPeople"`. This example simulates a request
 
 ## API
 
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### PeopleSelect Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| need-confirm | `boolean` | Single `false`; multiple `true` | Applies only to overlay editing. Single selection commits and closes on choice by default; true keeps a draft until confirmation. Multiple selection defaults to confirmation. Submission still runs form validation and before-commit; rejection keeps the editor open. |
-| multiple | boolean | false | Enable multiple person selection using a string[] model. |
-| model-value | PeopleSelectValue | `undefined` | A person ID in single mode or an ID array in multiple mode; explicit null remains empty. Supports `v-model`. |
-| default-value | string / string[] | '' / [] | Uncontrolled initial identity, read only at creation. |
-| options | readonly PeopleSelectOption[] / PeopleSelectOptionsLoader | undefined | Candidate array or (query, { signal }) loader; explicit arrays take precedence. |
-| fallback-option | PeopleSelectFallbackOption | true | Synchronous display fallback; may return a person object; false hides unmatched values. |
-| label | string | '' | Reactive display name when the candidate is absent. |
-| default-text | string | '-' | Default name text when person information is unavailable. |
-| placeholder | string | undefined | Placeholder for the editable field. |
-| name | string | undefined | Form name passed to the internal Select. |
-| show-avatar | boolean | true | Show the person avatar; retain the name if the image fails. |
-| show-phone | boolean | false | Show the phone button in person reading content; disabled without call. |
-| show-chat | boolean | false | Show the chat button in person reading content; disabled without chat. |
-| call | PeopleSelectAction | undefined | Explicit phone task; a returned Promise keeps that button waiting; failures emit action-error. |
-| chat | PeopleSelectAction | undefined | Explicit chat task; a returned Promise keeps that button waiting; failures emit action-error. |
-| render-actions | PeopleSelectRenderActions | undefined | Reading action renderer; the actions slot takes precedence. |
-| is-label | boolean | false | Person reading entry without an editor field; read uses the same scope as read-pretty. |
-| read-pretty | boolean | undefined | Common field reading state, inherited from the form when omitted; does not fetch function candidates. |
-| edit-mode | FieldEditMode<br>`'direct' \| 'click' \| 'dblclick'` | undefined | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct. |
-| disabled | boolean | undefined | Inherited from the form when omitted; allows name reads but blocks opening, selection and clearing. |
-| readonly | boolean | undefined | Inherited from the form when omitted; retains display reads and blocks editing. |
-| filterable | boolean | true | Show the candidate search input. |
-| filter-option | FilterOption | undefined | Local filtering policy; function candidates are not filtered again by default; arrays are filtered. |
-| case-sensitive | boolean | false | Use case-sensitive built-in local search. |
-| search-fields | readonly OptionSearchField[]<br>`OptionSearchField: 'label' \| 'value'` | ['label'] | Candidate fields used by built-in local search; defaults to label. |
-| search-delay | number | 500 | Debounce delay in milliseconds for search notifications and requests. |
-| clearable | boolean | false | Allow clearing an editable field; confirmation mode clears the draft and publishes after confirmation; immediate mode clears and commits directly. |
-| empty-value | string / string[] / null / function | '' / [] | Value emitted when clearing; defaults to '' in single mode and [] in multiple mode. Explicit null is preserved. |
-| empty-values | readonly unknown[] | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
-| empty-text | string | undefined | Empty reading text; defaults to a dash after inheritance. |
-| loading | boolean | false | Manual waiting feedback for the editor field; pauses selection and clearing without covering person reading content. |
-| loading-mode | 'default' / 'line' | 'default' | Editor loading indicator; does not rewrite disabled or readonly. |
-| before-commit | BeforeFieldCommit | undefined | Deferred confirmation protocol ({ value, previousValue }, done, { signal }); supports boolean returns, Promises or done; a synchronous undefined waits for done. |
-| open | boolean | undefined | Controlled open state of the deferred editor. |
-| default-open | boolean | false | Initial uncontrolled open state of the deferred editor. |
-| popup-container | PopupContainer | undefined | Editor popup mount target: selector, HTMLElement or false. |
+| Prop            | Type                                                                    | Default                         | Description                                                                                                                                                                                                                                                              |
+| --------------- | ----------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| need-confirm    | `boolean`                                                               | Single `false`; multiple `true` | Applies only to overlay editing. Single selection commits and closes on choice by default; true keeps a draft until confirmation. Multiple selection defaults to confirmation. Submission still runs form validation and before-commit; rejection keeps the editor open. |
+| multiple        | boolean                                                                 | false                           | Enable multiple person selection using a string[] model.                                                                                                                                                                                                                 |
+| model-value     | PeopleSelectValue                                                       | `undefined`                     | A person ID in single mode or an ID array in multiple mode; explicit null remains empty. Supports `v-model`.                                                                                                                                                             |
+| default-value   | string / string[]                                                       | '' / []                         | Uncontrolled initial identity, read only at creation.                                                                                                                                                                                                                    |
+| options         | readonly PeopleSelectOption[] / PeopleSelectOptionsLoader               | undefined                       | Candidate array or (query, { signal }) loader; explicit arrays take precedence.                                                                                                                                                                                          |
+| fallback-option | PeopleSelectFallbackOption                                              | true                            | Synchronous display fallback; may return a person object; false hides unmatched values.                                                                                                                                                                                  |
+| label           | string                                                                  | ''                              | Reactive display name when the candidate is absent.                                                                                                                                                                                                                      |
+| default-text    | string                                                                  | '-'                             | Default name text when person information is unavailable.                                                                                                                                                                                                                |
+| placeholder     | string                                                                  | undefined                       | Placeholder for the editable field.                                                                                                                                                                                                                                      |
+| name            | string                                                                  | undefined                       | Form name passed to the internal Select.                                                                                                                                                                                                                                 |
+| show-avatar     | boolean                                                                 | true                            | Show the person avatar; retain the name if the image fails.                                                                                                                                                                                                              |
+| show-phone      | boolean                                                                 | false                           | Show the phone button in person reading content; disabled without call.                                                                                                                                                                                                  |
+| show-chat       | boolean                                                                 | false                           | Show the chat button in person reading content; disabled without chat.                                                                                                                                                                                                   |
+| call            | PeopleSelectAction                                                      | undefined                       | Explicit phone task; a returned Promise keeps that button waiting; failures emit action-error.                                                                                                                                                                           |
+| chat            | PeopleSelectAction                                                      | undefined                       | Explicit chat task; a returned Promise keeps that button waiting; failures emit action-error.                                                                                                                                                                            |
+| render-actions  | PeopleSelectRenderActions                                               | undefined                       | Reading action renderer; the actions slot takes precedence.                                                                                                                                                                                                              |
+| is-label        | boolean                                                                 | false                           | Person reading entry without an editor field; read uses the same scope as read-pretty.                                                                                                                                                                                   |
+| read-pretty     | boolean                                                                 | undefined                       | Common field reading state, inherited from the form when omitted; does not fetch function candidates.                                                                                                                                                                    |
+| edit-mode       | FieldEditMode<br>`'direct' \| 'click' \| 'dblclick'`                    | undefined                       | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct.                                                                                                                                                                                      |
+| disabled        | boolean                                                                 | undefined                       | Inherited from the form when omitted; allows name reads but blocks opening, selection and clearing.                                                                                                                                                                      |
+| readonly        | boolean                                                                 | undefined                       | Inherited from the form when omitted; retains display reads and blocks editing.                                                                                                                                                                                          |
+| filterable      | boolean                                                                 | true                            | Show the candidate search input.                                                                                                                                                                                                                                         |
+| filter-option   | FilterOption                                                            | undefined                       | Local filtering policy; function candidates are not filtered again by default; arrays are filtered.                                                                                                                                                                      |
+| case-sensitive  | boolean                                                                 | false                           | Use case-sensitive built-in local search.                                                                                                                                                                                                                                |
+| search-fields   | readonly OptionSearchField[]<br>`OptionSearchField: 'label' \| 'value'` | ['label']                       | Candidate fields used by built-in local search; defaults to label.                                                                                                                                                                                                       |
+| search-delay    | number                                                                  | 500                             | Debounce delay in milliseconds for search notifications and requests.                                                                                                                                                                                                    |
+| clearable       | boolean                                                                 | false                           | Allow clearing an editable field; confirmation mode clears the draft and publishes after confirmation; immediate mode clears and commits directly.                                                                                                                       |
+| empty-value     | string / string[] / null / function                                     | '' / []                         | Value emitted when clearing; defaults to '' in single mode and [] in multiple mode. Explicit null is preserved.                                                                                                                                                          |
+| empty-values    | readonly unknown[]                                                      | undefined                       | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                                                                                           |
+| empty-text      | string                                                                  | undefined                       | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                                                                                                   |
+| loading         | boolean                                                                 | false                           | Manual waiting feedback for the editor field; pauses selection and clearing without covering person reading content.                                                                                                                                                     |
+| loading-mode    | 'default' / 'line'                                                      | 'default'                       | Editor loading indicator; does not rewrite disabled or readonly.                                                                                                                                                                                                         |
+| before-commit   | BeforeFieldCommit                                                       | undefined                       | Deferred confirmation protocol ({ value, previousValue }, done, { signal }); supports boolean returns, Promises or done; a synchronous undefined waits for done.                                                                                                         |
+| open            | boolean                                                                 | undefined                       | Controlled open state of the deferred editor.                                                                                                                                                                                                                            |
+| default-open    | boolean                                                                 | false                           | Initial uncontrolled open state of the deferred editor.                                                                                                                                                                                                                  |
+| popup-container | PopupContainer                                                          | undefined                       | Editor popup mount target: selector, HTMLElement or false.                                                                                                                                                                                                               |
 
 ### PeopleSelectValue / PeopleSelectOptionsLoader types
 
@@ -157,37 +141,37 @@ Import `PeopleSelectOption` and `PeopleSelectOptionsLoader` from the UI package 
 
 ### PeopleSelect Events
 
-| Event | Arguments | Description |
-| --- | --- | --- |
-| update:model-value | value: PeopleSelectValue | Publish the person identity without collecting listener return values. |
-| change | value: PeopleSelectValue | Person value change notification. |
-| update:open / open-change | open: boolean | Deferred editor open-state notifications. |
-| clear | — | Clear action notification; confirmation mode updates the draft; immediate mode commits directly. |
-| search | query: string | Search notification; options explicitly supplies the loader. |
-| load-error | error: unknown, source: 'options' | Current candidate read failure notification. |
-| action-error | error: unknown, action: 'call' / 'chat' | Explicit phone or chat task failure notification; error listeners are not awaited. |
+| Event                     | Arguments                               | Description                                                                                      |
+| ------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| update:model-value        | value: PeopleSelectValue                | Publish the person identity without collecting listener return values.                           |
+| change                    | value: PeopleSelectValue                | Person value change notification.                                                                |
+| update:open / open-change | open: boolean                           | Deferred editor open-state notifications.                                                        |
+| clear                     | —                                       | Clear action notification; confirmation mode updates the draft; immediate mode commits directly. |
+| search                    | query: string                           | Search notification; options explicitly supplies the loader.                                     |
+| load-error                | error: unknown, source: 'options'       | Current candidate read failure notification.                                                     |
+| action-error              | error: unknown, action: 'call' / 'chat' | Explicit phone or chat task failure notification; error listeners are not awaited.               |
 
 ### PeopleSelect Slots
 
 In multiple mode, the `read` slot also receives `people` in model order; `person` is the first person. Default read content displays all selected people. `actions` / `render-actions` and phone/chat operations apply to each person individually.
 
-| Slot | Arguments | Description |
-| --- | --- | --- |
-| default | — | Forward custom Select Option content. |
-| read | PeopleSelectReadScope | Both reading entries receive { value, text, person }; empty content can also be customized. |
-| actions | PeopleSelectActionScope | Person reading actions with { person, disabled }. |
-| option / label | { data: PeopleSelectOption } | Candidate and selected person content; renders name and avatar by default. |
-| selected / trigger / prefix / suffix / empty / header / footer | — | Use the same Select slots and their presentation scope. |
-| arrow-icon | { focus, menuOpen } | Field arrow icon state. |
-| clear-icon | { clear(event?) } | Clear node; call clear to perform the standard clear action. |
-| loading-icon / search-icon | — | Field loading or search icon content. |
+| Slot                                                           | Arguments                    | Description                                                                                 |
+| -------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
+| default                                                        | —                            | Forward custom Select Option content.                                                       |
+| read                                                           | PeopleSelectReadScope        | Both reading entries receive { value, text, person }; empty content can also be customized. |
+| actions                                                        | PeopleSelectActionScope      | Person reading actions with { person, disabled }.                                           |
+| option / label                                                 | { data: PeopleSelectOption } | Candidate and selected person content; renders name and avatar by default.                  |
+| selected / trigger / prefix / suffix / empty / header / footer | —                            | Use the same Select slots and their presentation scope.                                     |
+| arrow-icon                                                     | { focus, menuOpen }          | Field arrow icon state.                                                                     |
+| clear-icon                                                     | { clear(event?) }            | Clear node; call clear to perform the standard clear action.                                |
+| loading-icon / search-icon                                     | —                            | Field loading or search icon content.                                                       |
 
 ### PeopleSelect Methods
 
-| Method | Returns | Description |
-| --- | --- | --- |
-| refresh() | `Promise<void>` | Reload current candidates; pure reading does not fetch; disabled and readonly states allow explicit reads. |
-| focus() / blur() | void | Operate the current real editor input; pure reading has no input; disabled deferred fields do not open. |
+| Method           | Returns         | Description                                                                                                |
+| ---------------- | --------------- | ---------------------------------------------------------------------------------------------------------- |
+| refresh()        | `Promise<void>` | Reload current candidates; pure reading does not fetch; disabled and readonly states allow explicit reads. |
+| focus() / blur() | void            | Operate the current real editor input; pure reading has no input; disabled deferred fields do not open.    |
 
 Disabled and readonly states retain initial candidate reads and explicit refresh to resolve names; ordinary searching, selection and clearing are blocked. Disabled also blocks built-in person actions; readonly does not automatically block business actions in reading content. is-label / read-pretty do not fetch function candidates and use arrays, label, fallback-option or selected cache for display. Manual loading controls editor feedback; reading actions wait for their explicit call / chat functions independently. Ordinary events only notify and do not collect Promises.
 
@@ -209,25 +193,23 @@ The component creates an AbortController per operation and passes signal to the 
 async function loadPeople(query, { signal }) {
   const response = await fetch(`/api/people?q=${encodeURIComponent(query)}`, {
     signal,
-  });
-  if (!response.ok) throw new Error("People request failed");
-  return response.json();
+  })
+  if (!response.ok) throw new Error('People request failed')
+  return response.json()
 }
 
 // Axios: preserve signal through your service wrapper.
 async function loadWithAxios(query, { signal }) {
-  const { data } = await axios.get("/api/people", {
+  const { data } = await axios.get('/api/people', {
     params: { q: query },
     signal,
-  });
-  return data;
+  })
+  return data
 }
 
 // Other fetch wrappers:
-const loadWithOfetch = (query, { signal }) =>
-  ofetch("/api/people", { query: { q: query }, signal });
-const loadWithKy = (query, { signal }) =>
-  ky.get("/api/people", { searchParams: { q: query }, signal }).json();
+const loadWithOfetch = (query, { signal }) => ofetch('/api/people', { query: { q: query }, signal })
+const loadWithKy = (query, { signal }) => ky.get('/api/people', { searchParams: { q: query }, signal }).json()
 ```
 
 [AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) · [Axios cancellation](https://axios-http.com/docs/cancellation) · [ofetch](https://github.com/unjs/ofetch) · [Ky](https://github.com/sindresorhus/ky#cancellation)
@@ -242,7 +224,11 @@ Public SelectInstance/SelectExpose and PeopleSelectInstance/PeopleSelectExpose r
 
 Editing entry enums retain platform differences: Cedar uses direct / click / dblclick; Maple uses direct / popup.
 
-Follow-up acceptance testing (not yet completed): use real screen readers, such as VoiceOver and NVDA, with supported browsers to verify spoken field names, asynchronous loading and errors, single and multiple selection, keyboard navigation, selected people’s names, and phone and chat actions.
+## Types
+
+```ts
+import { PeopleSelect, type PeopleSelectInstance, type PeopleSelectProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 
@@ -252,11 +238,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-people-select-avatar-radius` | `50%` | `border-radius` |
-| `--c-people-select-avatar-size` | `24px` | `height`, `width` |
-| `--c-people-select-content-gap` | `8px` | `gap` |
+| Variable                          | Default / condition | Affected styles   |
+| --------------------------------- | ------------------- | ----------------- |
+| `--c-people-select-avatar-radius` | `50%`               | `border-radius`   |
+| `--c-people-select-avatar-size`   | `24px`              | `height`, `width` |
+| `--c-people-select-content-gap`   | `8px`               | `gap`             |
 
 </div>
 

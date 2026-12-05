@@ -35,6 +35,12 @@ permalink: /components/hover/
 
 对象样式只覆盖传入的属性，离开或停用时恢复这些属性原有的内联值和 `!important` 优先级；动态切换 desktop/mobile 参数会清理旧监听。
 
+## Types
+
+```ts
+import { Hover, HoverOverlay, type HoverOverlayProps, type HoverOverlayInstance } from '@cedar-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

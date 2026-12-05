@@ -14,21 +14,13 @@ permalink: /components/page-header/
 
 使用 Card 承载页头、Space 排列操作。桌面端将标题、副标题和右侧“关注”“创建任务”横向展示，点击操作查看消息反馈。
 
+返回按钮可用鼠标或键盘操作。
+
 <demo src="./__demos__/basic.vue"></demo>
 
 ## 内容与展示
 
 ### 面包屑与透明表面
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 页头的主标题 | 面包屑与透明表面、完整结构 |
-| `subtitle` | 页头的次标题 | 面包屑与透明表面、完整结构 |
-| `show-back` | 是否显示返回按钮 | 完整结构 |
-<!-- demo-config-notes:end -->
 
 比较面包屑导航和透明背景下的标题层级；完整业务内容另见独立案例。
 
@@ -51,17 +43,9 @@ permalink: /components/page-header/
 
 使用 Card 承载页头，通过 Space、Row / Col、Descriptions、Grid、Statistic 和 Divider 组合项目资料、统计和底部信息，无需自定义样式。桌面端标题与操作横向排列，资料和统计随栅格断点换行。
 
-<demo src="./__demos__/content.vue"></demo>
-
-## 阅读方向
-
 继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。返回按钮位于阅读起点，默认返回图形在 RTL 下指向右侧。标题、副标题与扩展区沿阅读顺序排列；自定义返回插槽不自动镜像。
 
-## 使用说明
-
-### 配置说明
-
-返回按钮在支持悬停的鼠标指针和键盘聚焦时显示圆形反馈，反馈圆不影响标题布局。
+<demo src="./__demos__/content.vue"></demo>
 
 ## API
 
@@ -99,7 +83,7 @@ permalink: /components/page-header/
 ## Types
 
 ```ts
-import type { PageHeaderProps } from '@cedar-design/ui-vue'
+import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

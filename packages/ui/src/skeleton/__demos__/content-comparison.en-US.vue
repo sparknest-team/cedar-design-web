@@ -1,38 +1,26 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { proxyRefs as demoProxyRefs } from "vue";
+import { proxyRefs as demoProxyRefs, ref } from 'vue'
 
 const scene1 = demoProxyRefs(
   (() => {
-    const loading = ref(true);
-    return { loading };
+    const loading = ref(true)
+    return { loading }
   })(),
-);
+)
 </script>
 
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="title-and-rows"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="title-and-rows">
       <h4>title and rows</h4>
-      <c-skeleton
-        title
-        :rows="3"
-        :loading="scene1.loading"
-        :rows-width="['200px', '100px', '50px']"
-      >
-        加载的数据
+      <c-skeleton title :rows="3" :loading="scene1.loading" :rows-width="['200px', '100px', '50px']">
+        Loaded data
       </c-skeleton>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="avatar-and-card"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="avatar-and-card">
       <h4>avatar and card</h4>
-      <c-skeleton title avatar card :rows="3">加载的数据</c-skeleton>
+      <c-skeleton title avatar card :rows="3">Loaded data</c-skeleton>
     </section>
   </div>
 </template>

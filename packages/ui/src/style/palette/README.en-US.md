@@ -5,10 +5,8 @@ permalink: /en/components/palette/
 
 # Style Palette
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Colors
 
-<demo src="./__demos__/colors.vue"></demo>
+<demo src="./__demos__/colors.en-US.vue"></demo>

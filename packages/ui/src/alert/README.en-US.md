@@ -7,8 +7,6 @@ permalink: /en/components/alert/
 
 The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Basic usage
@@ -19,7 +17,7 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Appearance configuration comparison
 
-The status options start with `default`.
+Use `status="default"` for a neutral alert.
 
 Standard, tonal and outline alerts use primary text for the title and secondary text for the body. Filled alerts use light text, and text alerts use the status color. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The CSS variables table lists the :root defaults before theme overrides.
 
@@ -30,21 +28,6 @@ Choose an axis to compare its available values with the same content and model. 
 ## Content and presentation
 
 ### Title, alignment and banners
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                            | Related examples                        |
-| ------------- | ------------------------------------------------------------------ | --------------------------------------- |
-| `title`       | Alert title                                                        | Title, alignment and banners, Action    |
-| `status`      | Alert status                                                       | Title, alignment and banners, Show Icon |
-| `center`      | Whether to center the content                                      | Title, alignment and banners            |
-| `banner`      | Whether to display a top banner without borders or rounded corners | Title, alignment and banners            |
-| `show-icon`   | Whether to show an icon                                            | Show Icon                               |
-| `closable`    | Whether to show the close button                                   | Action                                  |
-
-<!-- demo-config-notes:end -->
 
 Compare title hierarchy, centered content and page-wide banners. Actions and dismiss behavior have separate examples.
 
@@ -74,18 +57,13 @@ Every status shows an icon by default. Use `#icon` to replace it or `:show-icon=
 
 ### Dismiss controls and custom icons
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                          | Related examples                  |
-| ------------- | -------------------------------- | --------------------------------- |
-| `closable`    | Whether to show the close button | Dismiss controls and custom icons |
-| `status`      | Alert status                     | Dismiss controls and custom icons |
-
-<!-- demo-config-notes:end -->
-
 Operate the default and custom dismiss controls to compare the same dismissal behavior.
+
+The close control uses the shared `common.close` locale key and updates reactively with its language scope. The `close-icon` slot replaces only the graphic. Customize `locale.common.close` through Cedar ConfigProvider, or the `'common.close'` message through Maple LocaleProvider.
+
+`elevation` accepts only booleans or numbers. Use `:elevation="4"` for a numeric level; the string `elevation="4"` is outside the public type. Keyboard activation and clicks emit a MouseEvent; `closed` still fires after the leave transition.
+
+The close button supports keyboard activation. close fires once; closed fires after the leave transition finishes.
 
 <demo src="./__demos__/dismiss-comparison.en-US.vue"></demo>
 
@@ -125,21 +103,9 @@ Operate the default and custom dismiss controls to compare the same dismissal be
 
 ## Types
 
-The component exports the following types:
-
 ```ts
-import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from '@cedar-design/ui-vue'
+import { Alert, type AlertInstance, type AlertProps } from '@cedar-design/ui-vue'
 ```
-
-## Usage notes
-
-The close button supports keyboard activation. close fires once; closed fires after the leave transition finishes.
-
-### Close labels and elevation types
-
-The close control uses the shared `common.close` locale key and updates reactively with its language scope. The `close-icon` slot replaces only the graphic. Customize `locale.common.close` through Cedar ConfigProvider, or the `'common.close'` message through Maple LocaleProvider.
-
-`elevation` accepts only booleans or numbers. Use `:elevation="4"` for a numeric level; the string `elevation="4"` is outside the public type. Keyboard activation and clicks emit a MouseEvent; `closed` still fires after the leave transition.
 
 ## CSS Variables
 

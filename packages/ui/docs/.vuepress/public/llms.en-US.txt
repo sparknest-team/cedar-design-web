@@ -8,6 +8,7 @@ Documentation language: en-US.
 
 - [Full documentation](./llms-full.en-US.txt)
 - [Changelog](./llms/en-US/changelog.md): /en/changelog/
+- [Components](./llms/en-US/components.md): /en/components/
 - [Affix](./llms/en-US/components/affix.md): /en/components/affix/
 - [Alert](./llms/en-US/components/alert.md): /en/components/alert/
 - [Anchor](./llms/en-US/components/anchor.md): /en/components/anchor/
@@ -131,4 +132,5 @@ Documentation language: en-US.
 - [Updates and migration](./llms/en-US/guide/updates.md): /en/guide/updates/
 - [Cedar Design Web](./llms/en-US/index.md): /en/
 - [Loading and waiting](./llms/en-US/showcase/loading.md): /en/showcase/loading/
+- [Core features](./llms/en-US/showcase/strengths.md): /en/showcase/strengths/
 - [Theme Customization](./llms/en-US/themes.md): /en/themes/

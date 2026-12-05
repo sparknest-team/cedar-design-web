@@ -1,73 +1,46 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { proxyRefs as demoProxyRefs } from "vue";
+import { proxyRefs as demoProxyRefs, ref } from 'vue'
 
 const scene1 = demoProxyRefs(
   (() => {
-    const value = ref("09:30");
+    const value = ref('09:30')
 
-    const valueSeconds = ref("09:30:20");
+    const valueSeconds = ref('09:30:20')
 
-    const literalValue = ref("Time 09:30");
-    return { value, valueSeconds, literalValue };
+    const literalValue = ref('Time 09:30')
+    return { value, valueSeconds, literalValue }
   })(),
-);
+)
 
 const scene2 = demoProxyRefs(
   (() => {
-    const value = ref("12:00:00 am");
+    const value = ref('12:00:00 am')
 
-    const noon = ref("12:00:00 pm");
-    return { value, noon };
+    const noon = ref('12:00:00 pm')
+    return { value, noon }
   })(),
-);
+)
 </script>
 
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="format"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="format">
       <h4>format</h4>
       <c-space direction="column" fill>
-        <c-time
-          v-model="scene1.value"
-          format="HH:mm"
-          style="width: 100%; max-width: 320px"
-        />
-        <c-time
-          v-model="scene1.valueSeconds"
-          format="HH:mm:ss"
-          style="width: 100%; max-width: 320px"
-        />
-        <c-time
-          v-model="scene1.literalValue"
-          format="[Time] HH:mm"
-          style="width: 100%; max-width: 320px"
-        />
+        <c-time v-model="scene1.value" format="HH:mm" style="width: 100%; max-width: 320px" />
+        <c-time v-model="scene1.valueSeconds" format="HH:mm:ss" style="width: 100%; max-width: 320px" />
+        <c-time v-model="scene1.literalValue" format="[Time] HH:mm" style="width: 100%; max-width: 320px" />
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="ampm"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="ampm">
       <h4>ampm</h4>
       <c-space direction="column" :size="12" style="width: 100%">
-        <p>12 AM 是午夜，12 PM 是中午。字段与面板联动展示。</p>
-        <c-time
-          v-model="scene2.value"
-          use12-hours
-          style="width: 100%; max-width: 360px"
-        />
-        <c-time
-          v-model="scene2.noon"
-          use12-hours
-          style="width: 100%; max-width: 360px"
-        />
+        <p>12 AM is midnight, 12 PM is noon. The field and panel share a display.</p>
+        <c-time v-model="scene2.value" use12-hours style="width: 100%; max-width: 360px" />
+        <c-time v-model="scene2.noon" use12-hours style="width: 100%; max-width: 360px" />
         <c-time-picker v-model="scene2.noon" use12-hours />
-        <span>当前值: {{ scene2.value }}</span>
+        <span>Current value: {{ scene2.value }}</span>
       </c-space>
     </section>
   </div>

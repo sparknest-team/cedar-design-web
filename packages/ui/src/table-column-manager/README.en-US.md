@@ -5,7 +5,7 @@ permalink: /en/components/table-column-manager/
 
 # Table Column Manager
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Let users configure the columns shown in a table.
 
 ## Basic examples
 
@@ -13,40 +13,27 @@ Start with the basic example, then compare related settings before moving to con
 
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Table integration and persistence
 
 ### With Table Ungrouped
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `open` | Drawer visibility; `v-model:open` | With Table |
-| `columns` | Current Table columns; assembled back into full definitions on confirmation | With Table |
-| `options` | Left-side column definitions | With Table |
-| `drawer-title` | Drawer title | With Table |
-| `inline` | Render only the inline panel without a drawer | With Table |
-<!-- demo-config-notes:end -->
-
-
 Preview configuration: `v-model:columns="columns"`, `extra-column`, `column-resizable`, `:data="data"`.
 
-<demo src="./__demos__/with-table-ungrouped.vue"></demo>
+<demo src="./__demos__/with-table-ungrouped.en-US.vue"></demo>
 
 ### With Table Header Menu
 
 Preview configuration: `checked-text="fit"`, `unchecked-text="fit"`, `size="sm"`, `checked-text="fixed"`.
 
-<demo src="./__demos__/with-table-header-menu.vue"></demo>
+<demo src="./__demos__/with-table-header-menu.en-US.vue"></demo>
 
 ### With Table
 
 - `options`: Supplies the available options.
 
-<demo src="./__demos__/with-table.vue"></demo>
+<demo src="./__demos__/with-table.en-US.vue"></demo>
 
 ## Async catalog and search
 
@@ -54,7 +41,7 @@ Preview configuration: `checked-text="fit"`, `unchecked-text="fit"`, `size="sm"`
 
 Preview configuration: `v-model:columns="columns"`, `:data="data"`, `:pagination="false"`, `size="xs"`.
 
-<demo src="./__demos__/remote.vue"></demo>
+<demo src="./__demos__/remote.en-US.vue"></demo>
 
 ## API
 
@@ -74,8 +61,6 @@ const state: ColumnManagerState = {
 }
 ```
 
-
-
 ```ts
 const { state, restore } = useTableColumnManager({ defaultColumns, columnDefinitions })
 const storageReady = ref(false)
@@ -92,7 +77,7 @@ watch(
     if (!storageReady.value) return
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
   },
-  { deep: true }
+  { deep: true },
 )
 ```
 
@@ -153,44 +138,44 @@ Prefer passing either `columnDefinitions` or `columnSource`. For compatibility, 
 
 ### TableColumnManager Props
 
-| Parameter | Description | Type | Default |
-| ------------- | ---------------------------------- | ------------------------------------------------------- | ---------- |
-| model-value | Complete ordered selected-column state, including titles/fixed positions | `ColumnManagerItem[]` | `-` |
-| default-value | Initial uncontrolled selected state | `ColumnManagerItem[]` | `-` |
-| columns | Current Table columns; assembled back into full definitions on confirmation | `TableColumnData[]` | `[]` |
-| registry-columns | Full registry of hidden default columns, preserving render configuration when restored | `TableColumnData[]` | `-` |
-| column-defaults | Default configuration for newly added ordinary columns | `Partial<TableColumnData>` | `-` |
-| create-column | Construct a new column from its catalog definition | `(definition: ColumnCatalogItem) => TableColumnData` | `-` |
-| options | Left-side column definitions | `ColumnDefinitions` | `[]` |
-| load-options | Asynchronously load column definitions | `() => Promise<ColumnDefinitions>` | `-` |
-| remote-search | Remote search; hides top select-all when provided | `(keyword: string) => Promise<void>` | `-` |
-| fallback-item | Resolve display for values absent from definitions | `(dataIndex: string) => ColumnDefinition \| undefined` | `-` |
-| insert-at | Insertion context determining where new columns land | `{ dataIndex: string; side: 'left' \| 'right' }` | `-` |
-| open | Drawer visibility; `v-model:open` | `boolean` | `-` |
-| drawer-title | Drawer title | `string` | `自定义列` |
-| drawer-width | Drawer width | `number \| string` | `720` |
-| inline | Render only the inline panel without a drawer | `boolean` | `false` |
-| placeholder | Search placeholder | `string` | `-` |
+| Parameter        | Description                                                                            | Type                                                   | Default    |
+| ---------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------- |
+| model-value      | Complete ordered selected-column state, including titles/fixed positions               | `ColumnManagerItem[]`                                  | `-`        |
+| default-value    | Initial uncontrolled selected state                                                    | `ColumnManagerItem[]`                                  | `-`        |
+| columns          | Current Table columns; assembled back into full definitions on confirmation            | `TableColumnData[]`                                    | `[]`       |
+| registry-columns | Full registry of hidden default columns, preserving render configuration when restored | `TableColumnData[]`                                    | `-`        |
+| column-defaults  | Default configuration for newly added ordinary columns                                 | `Partial<TableColumnData>`                             | `-`        |
+| create-column    | Construct a new column from its catalog definition                                     | `(definition: ColumnCatalogItem) => TableColumnData`   | `-`        |
+| options          | Left-side column definitions                                                           | `ColumnDefinitions`                                    | `[]`       |
+| load-options     | Asynchronously load column definitions                                                 | `() => Promise<ColumnDefinitions>`                     | `-`        |
+| remote-search    | Remote search; hides top select-all when provided                                      | `(keyword: string) => Promise<void>`                   | `-`        |
+| fallback-item    | Resolve display for values absent from definitions                                     | `(dataIndex: string) => ColumnDefinition \| undefined` | `-`        |
+| insert-at        | Insertion context determining where new columns land                                   | `{ dataIndex: string; side: 'left' \| 'right' }`       | `-`        |
+| open             | Drawer visibility; `v-model:open`                                                      | `boolean`                                              | `-`        |
+| drawer-title     | Drawer title                                                                           | `string`                                               | `自定义列` |
+| drawer-width     | Drawer width                                                                           | `number \| string`                                     | `720`      |
+| inline           | Render only the inline panel without a drawer                                          | `boolean`                                              | `false`    |
+| placeholder      | Search placeholder                                                                     | `string`                                               | `-`        |
 
 ### TableColumnManager Events
 
-| Event | Description | Arguments |
-| ----------------- | ------------------------------- | --------------------- |
-| update:model-value | Complete selected-state changes | `ColumnManagerItem[]` |
-| update:open | Drawer visibility changes | `boolean` |
-| confirm | Assembled result after drawer/dialog confirmation | `ColumnManagerResult` |
-| change | Selection, order, fixed-position or title changes | `ColumnManagerItem[]` |
-| load-error | Current catalog load or remote search failed | `error: unknown, source: 'catalog' \| 'search'` |
+| Event              | Description                                       | Arguments                                       |
+| ------------------ | ------------------------------------------------- | ----------------------------------------------- |
+| update:model-value | Complete selected-state changes                   | `ColumnManagerItem[]`                           |
+| update:open        | Drawer visibility changes                         | `boolean`                                       |
+| confirm            | Assembled result after drawer/dialog confirmation | `ColumnManagerResult`                           |
+| change             | Selection, order, fixed-position or title changes | `ColumnManagerItem[]`                           |
+| load-error         | Current catalog load or remote search failed      | `error: unknown, source: 'catalog' \| 'search'` |
 
 ### TableColumnManager Methods
 
-| Method | Description | Returns |
-| ----------- | ------------------------ | --------------------- |
-| getResult | Assemble Table columns from current selection | `ColumnManagerResult` |
-| loadCatalog | Manually invoke `loadOptions` | `Promise<void>` |
-| resetInitialKeys | Reset the baseline for identifying new columns to the current selection | `void` |
+| Method           | Description                                                             | Returns               |
+| ---------------- | ----------------------------------------------------------------------- | --------------------- |
+| getResult        | Assemble Table columns from current selection                           | `ColumnManagerResult` |
+| loadCatalog      | Manually invoke `loadOptions`                                           | `Promise<void>`       |
+| resetInitialKeys | Reset the baseline for identifying new columns to the current selection | `void`                |
 
-### `useTableColumnManager`
+### useTableColumnManager
 
 Recommended with `c-table`. Returns `columns`, `state`, `restore`, `managerProps`, `HeaderAction` and others.
 `HeaderAction` obtains context directly through `inject`; templates only need:
@@ -205,18 +190,18 @@ Recommended with `c-table`. Returns `columns`, `state`, `restore`, `managerProps
 
 The following members are returned; read `Ref` / `ComputedRef` via `.value` in scripts:
 
-| Member | Purpose |
-| --- | --- |
-| `columns`、`leafColumns`、`state` | Current table columns, leaf-column summary, and persistable state |
-| `managerVisible`、`managerRef`、`managerProps` | Panel visibility, instance reference, and pre-bound props/events |
-| `open`、`close`、`confirm` | Open and create a draft, close, and confirm changes |
-| `insertColumns`、`getInsertableItems` | Insert columns at an anchor and retrieve available candidates |
-| `getEditInitialValues`、`applyEdit` | Get initial edit values and apply title/group changes |
-| `freezeColumn`、`removeColumn` | Freeze or unfreeze columns and remove removable columns |
-| `resetToDefault`、`restore`、`handleColumnResize` | Reset, restore persisted state, and save width changes |
-| `headerActions`、`columnActions`、`HeaderAction` | Available header actions, pre-bound actions, and header button component |
-| `openInsert`、`insertVisible`、`insertSide`、`insertableItems`、`insertSelected`、`handleInsertConfirm` | Insert dialog entry, state, and confirmation method |
-| `openEdit`、`editVisible`、`editGroupTitle`、`editColumnTitle`、`handleEditConfirm` | Edit dialog entry, state, and confirmation method |
+| Member                                                                                                  | Purpose                                                                  |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `columns`、`leafColumns`、`state`                                                                       | Current table columns, leaf-column summary, and persistable state        |
+| `managerVisible`、`managerRef`、`managerProps`                                                          | Panel visibility, instance reference, and pre-bound props/events         |
+| `open`、`close`、`confirm`                                                                              | Open and create a draft, close, and confirm changes                      |
+| `insertColumns`、`getInsertableItems`                                                                   | Insert columns at an anchor and retrieve available candidates            |
+| `getEditInitialValues`、`applyEdit`                                                                     | Get initial edit values and apply title/group changes                    |
+| `freezeColumn`、`removeColumn`                                                                          | Freeze or unfreeze columns and remove removable columns                  |
+| `resetToDefault`、`restore`、`handleColumnResize`                                                       | Reset, restore persisted state, and save width changes                   |
+| `headerActions`、`columnActions`、`HeaderAction`                                                        | Available header actions, pre-bound actions, and header button component |
+| `openInsert`、`insertVisible`、`insertSide`、`insertableItems`、`insertSelected`、`handleInsertConfirm` | Insert dialog entry, state, and confirmation method                      |
+| `openEdit`、`editVisible`、`editGroupTitle`、`editColumnTitle`、`handleEditConfirm`                     | Edit dialog entry, state, and confirmation method                        |
 
 Header-action behavior:
 
@@ -248,6 +233,12 @@ Required rules need declaration only in `defaultColumns`. Transfer, clearing and
 `buildColumnsResult` / `stateFromColumns` / `applyColumnEdit` / `applyColumnFixed` / `applyInsertToLayout` / `mapLeafColumns` support external assembly, group editing, fixed reordering and insertion. Traverse `columns` in business code for flat leaf lists; Table exports are unnecessary.
 
 Catalog loading and remote search have separate pending states; an older task cannot release a newer wait. `loadOptions` runs on creation, loader replacement, and explicit `loadCatalog` calls. Current failures emit `load-error` with `source` identifying catalog or search; superseded requests do not emit. A manual `loadCatalog` call still rejects for the caller to handle; automatic loading and search report failures through the event. Notification listener Promises do not drive loading. Hook catalog loading and remote search use the latest catalog generation; restore has its own generation and newer column edits or unmount invalidate older results.
+
+## Types
+
+```ts
+import { TableColumnManager, type TableColumnManagerInstance, type TableColumnManagerProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -5,8 +5,6 @@ permalink: /en/components/color/
 
 # Color
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 When disabled or readonly is omitted, Color inherits the corresponding FormItem and Form state. Explicit false overrides that inherited state. Disabled and readonly controls cannot open the color panel or change the color.
 
 The default trigger is a native button and supports Tab, Enter and Space. A supplied `id` belongs to that button and can be targeted by a FormItem label’s `for`. When the label has no explicit `for`, or its `for` matches the button `id`, the button name combines the label with the localized “Choose color” action. A supplied `aria-label` or `aria-labelledby` takes precedence; without a FormItem label the localized action is used. Custom trigger slots must provide their own accessible name and keyboard interaction.
@@ -23,18 +21,6 @@ The default trigger is a native button and supports Tab, Enter and Space. A supp
 
 ### Size
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------- | ---------- | -------- |
-| `size` | Size | Size |
-| `show-text` | Show color value | Size |
-
-<!-- demo-config-notes:end -->
-
-
 - `size`: ComponentSize
 - `show-text`: Show color value
 
@@ -42,50 +28,41 @@ The default trigger is a native button and supports Tab, Enter and Space. A supp
 
 ## API
 
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### Color Props
 
-| Prop | Description | Type | Default |
-| -------------------- | ------------------ | ---------------------------- | ------- |
-| `model-value` | Bound value | `string` | `-` |
-| `default-value` | Initial uncontrolled value | `string` | `undefined` |
-| `format` | Color format | `hex \| rgb` | `-` |
-| `size` | Size | `xs \| sm \| md \| lg \| xl` | `md` |
-| `show-text` | Show color value | `boolean` | `false` |
-| `show-history` | Show history colors | `boolean` | `false` |
-| `show-preset` | Show preset colors | `boolean` | `false` |
-| `disabled` | Disabled; inherits Form when omitted | `boolean` | `undefined` |
-| `readonly` | Readonly; inherits Form when omitted | `boolean` | `undefined` |
-| `disabled-alpha` | Disable alpha | `boolean` | `false` |
-| `history-colors` | History colors | `string[]` | `undefined` |
-| `preset-colors` | Preset colors | `string[]` | `undefined` |
-| `empty-value` | Clear value or factory | `string \| null \| (() => string \| null)` | `undefined` |
-| `color-picker-props` | Forwarded to ColorPicker | `Partial<ColorPickerProps>` | `{}` |
+| Prop                 | Description                                                                                                                                                                    | Type                                       | Default     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ | ----------- |
+| `model-value`        | Bound value                                                                                                                                                                    | `string`                                   | `-`         |
+| `default-value`      | Initial uncontrolled value                                                                                                                                                     | `string`                                   | `undefined` |
+| `format`             | Color format                                                                                                                                                                   | `hex \| rgb`                               | `-`         |
+| `size`               | Size                                                                                                                                                                           | `xs \| sm \| md \| lg \| xl`               | `md`        |
+| `show-text`          | Show color value                                                                                                                                                               | `boolean`                                  | `false`     |
+| `show-history`       | Show history colors                                                                                                                                                            | `boolean`                                  | `false`     |
+| `show-preset`        | Show preset colors                                                                                                                                                             | `boolean`                                  | `false`     |
+| `disabled`           | Disabled; inherits Form when omitted                                                                                                                                           | `boolean`                                  | `undefined` |
+| `readonly`           | Readonly; inherits Form when omitted                                                                                                                                           | `boolean`                                  | `undefined` |
+| `disabled-alpha`     | Disable alpha                                                                                                                                                                  | `boolean`                                  | `false`     |
+| `history-colors`     | History colors                                                                                                                                                                 | `string[]`                                 | `undefined` |
+| `preset-colors`      | Preset colors                                                                                                                                                                  | `string[]`                                 | `undefined` |
+| `empty-value`        | Clear value or factory                                                                                                                                                         | `string \| null \| (() => string \| null)` | `undefined` |
+| `color-picker-props` | Forwarded to ColorPicker                                                                                                                                                       | `Partial<ColorPickerProps>`                | `{}`        |
+| `empty-values`       | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/) | `readonly unknown[]`                       | Inherited   |
+| `empty-text`         | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                         | `string`                                   | `'-'`       |
 
 ### Color Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
-| `update:modelValue` | Update the field value | `(value)` |
-| `change` | Notify a color change | `(value: string)` |
+| Event                         | Description                                  | Arguments         |
+| ----------------------------- | -------------------------------------------- | ----------------- |
+| `update:modelValue`           | Update the field value                       | `(value)`         |
+| `change`                      | Notify a color change                        | `(value: string)` |
 | `update:open` / `open-change` | Update or notify the field editor open state | `(open: boolean)` |
 
 ### Color Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | Custom color picker trigger | — |
-| `read` | Custom reading content | `{ value, text }` |
+| Slot      | Description                 | Arguments         |
+| --------- | --------------------------- | ----------------- |
+| `default` | Custom color picker trigger | —                 |
+| `read`    | Custom reading content      | `{ value, text }` |
 
 ### Editing and confirmation
 
@@ -98,6 +75,12 @@ Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field
 `read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
 
 Drag listeners belong to the control's own view. KeepAlive deactivation or unmount ends the current gesture and releases listeners. Reactivation requires a new gesture; callbacks from the old gesture cannot change values.
+
+## Types
+
+```ts
+import { Color, type ColorInstance, type ColorProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

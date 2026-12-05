@@ -7,6 +7,12 @@ redirectTo: /themes/
 
 预设、局部主题、弹层继承与完整 ThemeProvider API 统一见[主题定制](/themes/)。
 
+## Types
+
+```ts
+import { ThemeProvider, type ThemeProviderProps, type ThemeProviderInstance } from '@cedar-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

@@ -8,6 +8,12 @@ redirectTo: /en/themes/
 
 See [Theme Customization](/en/themes/) for presets, local themes, popup inheritance and the complete ThemeProvider API.
 
+## Types
+
+```ts
+import { ThemeProvider, type ThemeProviderInstance, type ThemeProviderProps } from '@cedar-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

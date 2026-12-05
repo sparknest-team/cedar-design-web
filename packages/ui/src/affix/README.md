@@ -14,16 +14,6 @@ permalink: /components/affix/
 
 ### 吸附方向、偏移与容器
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target` | 滚动容器或选择器；省略时寻找最近滚动父元素，找不到则使用 window | 吸附方向、偏移与容器 |
-| `offset-top` | 相对滚动容器顶部的吸附距离，支持 CSS 长度 | 吸附方向、偏移与容器 |
-| `offset-bottom` | 相对滚动容器底部的吸附距离；设置后优先于 offset-top，0 也有效 | 吸附方向、偏移与容器 |
-<!-- demo-config-notes:end -->
-
 分别滚动三个有边框的区域，比较顶部/底部吸附和不同偏移；每个预览独立指定滚动容器。
 
 <demo src="./__demos__/offset-container-comparison.vue"></demo>
@@ -31,18 +21,6 @@ permalink: /components/affix/
 ## 交互与控制
 
 ### 吸附状态变化
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target` | 滚动容器或选择器；省略时寻找最近滚动父元素，找不到则使用 window | 吸附状态变化、禁用、CSS 模式与手动更新 |
-| `offset-top` | 相对滚动容器顶部的吸附距离，支持 CSS 长度 | 吸附状态变化、禁用、CSS 模式与手动更新 |
-| `disabled` | 禁用吸附 | 禁用、CSS 模式与手动更新 |
-| `css-mode` | 使用原生 position: sticky，受祖先 overflow 和容器边界影响 | 禁用、CSS 模式与手动更新 |
-| `z-index` | 固钉层级 | 禁用、CSS 模式与手动更新 |
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/fix-change.vue"></demo>
 
@@ -67,11 +45,15 @@ permalink: /components/affix/
 | disabled | 禁用吸附 | `boolean` | `false` |
 | css-mode | 使用原生 position: sticky，受祖先 overflow 和容器边界影响 | `boolean` | `false` |
 
+JS 模式只解析有限数字、十进制或科学计数法数字字符串，以及 px、rem、vw、vh、vmin、vmax，允许负偏移。em、%、calc()、var() 等不支持的 JS 长度在开发环境提示并按 0 测量，不再通过 parseFloat 把单位前缀误当像素。CSS 模式直接交给原生 sticky，数字字符串转为 px，其他合法 CSS 表达式按浏览器规则解析。NaN/Infinity/空白值经 Vue 属性校验提示，CSS 模式移除非法偏移；JS 测量回退 0。target 只改变监听与 JS 测量，不改变原生 sticky 的实际滚动祖先或裁剪边界。
+
 ### Affix Events
 
 | 事件 | 参数与时机 |
 | --- | --- |
 | change | `(fixed: boolean, offset: number)`，固定状态变化时触发；固定时 offset 为吸附阈值，未固定时为距离对应容器边缘的距离，禁用解除固定时为 0 |
+
+`change` 只通知固定状态变化：已固定时重复测量不重复发送 true，禁用解除固定发送 false、0。视口单位随测量重新求值。CSS 模式将有效长度交给原生 sticky；JS 模式解析数字、数值字符串、px、rem、vw、vh、vmin、vmax。target 控制监听及 JS 测量，原生 sticky 仍受实际 CSS 祖先约束。停用后，待完成的 `updatePosition()` 不会恢复旧激活代次的监听。
 
 ### Affix Slots
 
@@ -85,21 +67,13 @@ permalink: /components/affix/
 | --- | --- | --- | --- |
 | updatePosition | 下一动画帧重新绑定滚动容器并计算位置 | — | `Promise<void>` |
 
-### 使用说明
-
-属性、事件参数、插槽与公开方法一致。CSS 模式遵循浏览器 sticky 规则；示例统一使用独立滚动容器。
 <!-- same-source-api:end -->
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { AffixInstance } from '@cedar-design/ui-vue'
+import { Affix, type AffixProps, type AffixInstance } from '@cedar-design/ui-vue'
 ```
-
-`change` 只通知固定状态变化：已固定时重复测量不重复发送 true，禁用解除固定发送 false、0。视口单位随测量重新求值。CSS 模式将有效长度交给原生 sticky；JS 模式解析数字、数值字符串、px、rem、vw、vh、vmin、vmax。target 控制监听及 JS 测量，原生 sticky 仍受实际 CSS 祖先约束。停用后，待完成的 `updatePosition()` 不会恢复旧激活代次的监听。
-
 
 ### 导入与事件类型
 
@@ -112,11 +86,6 @@ import type { AffixProps, AffixInstance } from '@cedar-design/ui-vue'
 import type { AffixProps as SubAffixProps } from '@cedar-design/ui-vue/affix'
 const options: AffixProps = { onChange: (fixed: boolean, offset: number) => fixed && offset.toFixed() }
 ```
-
-
-### 单位与诊断
-
-JS 模式只解析有限数字、十进制或科学计数法数字字符串，以及 px、rem、vw、vh、vmin、vmax，允许负偏移。em、%、calc()、var() 等不支持的 JS 长度在开发环境提示并按 0 测量，不再通过 parseFloat 把单位前缀误当像素。CSS 模式直接交给原生 sticky，数字字符串转为 px，其他合法 CSS 表达式按浏览器规则解析。NaN/Infinity/空白值经 Vue 属性校验提示，CSS 模式移除非法偏移；JS 测量回退 0。target 只改变监听与 JS 测量，不改变原生 sticky 的实际滚动祖先或裁剪边界。
 
 ## CSS Variables
 

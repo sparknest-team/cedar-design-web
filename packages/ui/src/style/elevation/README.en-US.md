@@ -5,8 +5,6 @@ permalink: /en/components/style/elevation/
 
 # Style Elevation
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
-
 ## Basic examples
 
 ### Class

@@ -11,59 +11,43 @@ Single-line or multi-line truncation with optional expansion and Tooltip.
 
 ### Single line
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Content and presentation
 
 ### Multiple lines
 
-<demo src="./__demos__/multiline.vue"></demo>
+expand-trigger supports only click. Invalid values produce Vue prop validation warnings in development and do not enable button semantics, click or keyboard expansion. line-clamp accepts finite numbers or numeric strings of at least one row and floors decimals. Values below one, nonfinite values and invalid strings warn and fall back to ordinary single-line mode, clearing old multiline styles. Prefer plain text or inline content without independent interactions. The default Tooltip still does not detect actual overflow and remains focusable with Tab when enabled. Custom tooltip content and controlled expansion remain unchanged.
+
+<demo src="./__demos__/multiline.en-US.vue"></demo>
 
 ## Customization and slots
 
 ### Custom tooltip
 
-<demo src="./__demos__/custom-tooltip.vue"></demo>
+<demo src="./__demos__/custom-tooltip.en-US.vue"></demo>
 
 ## Interaction and control
 
 ### Interactive expansion
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `line-clamp` | Positive line count; omitted or invalid means single line | Interactive expansion, Controlled expansion |
-| `expand-trigger` | Enable click / Enter / Space toggling | Interactive expansion, Controlled expansion |
-| `tooltip` | Tooltip configuration; false disables it | Interactive expansion, Controlled expansion |
-| `expand` | Controlled expansion | Controlled expansion |
-<!-- demo-config-notes:end -->
-
-
-<demo src="./__demos__/expand.vue"></demo>
+<demo src="./__demos__/expand.en-US.vue"></demo>
 
 ### Controlled expansion
 
-<demo src="./__demos__/controlled.vue"></demo>
-
-## Usage notes
-
-### Rows and content boundaries
-
-expand-trigger supports only click. Invalid values produce Vue prop validation warnings in development and do not enable button semantics, click or keyboard expansion. line-clamp accepts finite numbers or numeric strings of at least one row and floors decimals. Values below one, nonfinite values and invalid strings warn and fall back to ordinary single-line mode, clearing old multiline styles. Prefer plain text or inline content without independent interactions. The default Tooltip still does not detect actual overflow and remains focusable with Tab when enabled. Custom tooltip content and controlled expansion remain unchanged.
+<demo src="./__demos__/controlled.en-US.vue"></demo>
 
 ## API
 
 ### Ellipsis Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| `expand` | Controlled expansion | `boolean` | `undefined` |
-| `default-expand` | Initial uncontrolled expansion | `boolean` | `false` |
-| `expand-trigger` | Enable click / Enter / Space toggling | `'click'` | `—` |
-| `line-clamp` | Positive line count; omitted or invalid means single line | `number \| string` | `—` |
-| `tooltip` | Tooltip configuration; false disables it | `boolean \| TooltipProps` | `true` |
+| Prop             | Description                                               | Type                      | Default     |
+| ---------------- | --------------------------------------------------------- | ------------------------- | ----------- |
+| `expand`         | Controlled expansion                                      | `boolean`                 | `undefined` |
+| `default-expand` | Initial uncontrolled expansion                            | `boolean`                 | `false`     |
+| `expand-trigger` | Enable click / Enter / Space toggling                     | `'click'`                 | `—`         |
+| `line-clamp`     | Positive line count; omitted or invalid means single line | `number \| string`        | `—`         |
+| `tooltip`        | Tooltip configuration; false disables it                  | `boolean \| TooltipProps` | `true`      |
 
 Providing `expand` makes the component request updates from its parent rather than changing controlled state. When omitted, internal state is used, initialized once by `default-expand`. Tooltip follows its own width and trigger defaults; display does not depend on measured overflow. Touch callers can include `click` in `tooltip.trigger` explicitly. External class/style/width apply directly to the text node.
 
@@ -77,7 +61,7 @@ Providing `expand` makes the component request updates from its parent rather th
 ## Types
 
 ```ts
-import type { EllipsisProps, EllipsisInstance, EllipsisExpandTrigger } from '@cedar-design/ui-vue'
+import { Ellipsis, type EllipsisInstance, type EllipsisProps } from '@cedar-design/ui-vue'
 ```
 
 ### Imports and event types
@@ -85,10 +69,11 @@ import type { EllipsisProps, EllipsisInstance, EllipsisExpandTrigger } from '@ce
 The subentry default component and the named components from the subentry and root are the same component. Props includes actual listener parameters. Events remain notifications and do not await returned Promises. Use only the documented instance methods.
 
 ```ts
-import Ellipsis, { Ellipsis as NamedEllipsis } from '@cedar-design/ui-vue/ellipsis'
 import { Ellipsis as RootEllipsis } from '@cedar-design/ui-vue'
-import type { EllipsisProps, EllipsisInstance } from '@cedar-design/ui-vue'
+import type { EllipsisInstance, EllipsisProps } from '@cedar-design/ui-vue'
+import Ellipsis, { Ellipsis as NamedEllipsis } from '@cedar-design/ui-vue/ellipsis'
 import type { EllipsisProps as SubEllipsisProps } from '@cedar-design/ui-vue/ellipsis'
+
 const options: EllipsisProps = { 'onUpdate:expand': (expanded: boolean) => String(expanded) }
 ```
 
@@ -100,11 +85,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-ellipsis-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
-| `--c-ellipsis-focus-offset` | `2px` | `outline-offset` |
-| `--c-ellipsis-focus-width` | `2px` | `outline` |
+| Variable                    | Default / condition                 | Affected styles  |
+| --------------------------- | ----------------------------------- | ---------------- |
+| `--c-ellipsis-focus-color`  | `var(--c-sys-color-action-primary)` | `outline`        |
+| `--c-ellipsis-focus-offset` | `2px`                               | `outline-offset` |
+| `--c-ellipsis-focus-width`  | `2px`                               | `outline`        |
 
 </div>
 

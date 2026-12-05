@@ -18,16 +18,9 @@ permalink: /components/tag/
 
 ### 标签的颜色
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `color` | 自定义背景色（outline 时为边框色） | 标签的颜色 |
-| `closable` | 标签是否可关闭 | 标签的颜色 |
-<!-- demo-config-notes:end -->
-
 我们提供多种预设色彩的标签样式，通过 `color` 设置不同颜色。如果预设值不能满足你的需求，`color` 字段也可以设置自定义色值。
+
+预设色 outline 保持透明；loading 不触发预设填充 hover。暗色背景消费 bg/bg-hover 变量，实例覆盖同样生效。预设 icon-color 与 text-color 分开。未选中预设保持中性，但自定义 color 属性仍生效。预设／自定义色不保证任意背景上的对比度。
 
 <demo src="./__demos__/color.vue"></demo>
 
@@ -58,19 +51,6 @@ permalink: /components/tag/
 
 ### 可选中
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `color` | 自定义背景色（outline 时为边框色） | 可选中、带图标的标签 |
-| `checkable` | 标签是否可选中 | 可选中 |
-| `status` | 标签状态色（与 `color` 互斥，`color` 优先） | 可选中 |
-| `default-value` | 标签默认选中状态（标签可选中时可用） | 可选中 |
-| `variant` | 标签变体（与 Button 对齐） | 可选中 |
-| `loading` | 标签是否为加载中状态 | 可选中 |
-<!-- demo-config-notes:end -->
-
 可选中标签支持 Space / Enter；受控 checked 由父级决定是否接受，未传时由组件保存状态。loading 阻止选中动作。关闭按钮也支持 Space / Enter，关闭不会同时触发选中。动态示例通过 Add Tag 聚焦输入，按 Enter 新增；固定首项不提供关闭按钮。
 
 通过设置 `checkable` ，可以实现点击选中的效果。
@@ -87,16 +67,9 @@ permalink: /components/tag/
 
 ### 可关闭标签
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `closable` | 标签是否可关闭 | 可关闭标签、动态编辑标签 |
-| `loading` | 标签是否为加载中状态 | 加载中状态 |
-<!-- demo-config-notes:end -->
-
 通过 `closable` 属性控制标签是否可关闭。可关闭标签可通过 `close` 事件执行一些关闭后操作，也可通过 `show` 属性控制标签的显示或隐藏。
+
+show / checked 为受控值时由调用方更新。隐藏时保留淡出效果，class / style 作用于实际标签；移动端触控尺寸可通过 CSS 变量定制。
 
 <demo src="./__demos__/closable.vue"></demo>
 
@@ -119,11 +92,9 @@ permalink: /components/tag/
 
 关闭按钮名称默认使用当前语言的关闭文案，可通过 `close-button-aria-label` 覆盖。标签根始终保持单行；`nowrap` 主要启用内容截断内层，并不控制多行换行。
 
-### 主值与默认值
+### Tag Props
 
 使用普通 `v-model`。`modelValue` 表示可选标签是否选中，布尔值；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### Tag Props
 
 | 属性                  | 说明                                 | 类型                                                                                                                                                   | 默认值  |
 | --------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
@@ -162,21 +133,9 @@ permalink: /components/tag/
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { TagProps, TagSlots, TagEmits } from '@cedar-design/ui-vue'
+import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-show / checked 为受控值时由调用方更新。隐藏时保留淡出效果，class / style 作用于实际标签；移动端触控尺寸可通过 CSS 变量定制。
-
-### 颜色覆盖边界
-
-预设色 outline 保持透明；loading 不触发预设填充 hover。暗色背景消费 bg/bg-hover 变量，实例覆盖同样生效。预设 icon-color 与 text-color 分开。未选中预设保持中性，但自定义 color 属性仍生效。预设／自定义色不保证任意背景上的对比度。
 
 ## CSS Variables
 

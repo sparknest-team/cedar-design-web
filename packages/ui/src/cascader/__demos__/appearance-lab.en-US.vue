@@ -1,30 +1,27 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
-import { ref } from "vue";
-const value = ref("shanghai");
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, ref } from 'vue'
+
+const value = ref('shanghai')
 const options = [
   {
-    label: "华东",
-    value: "east",
+    label: 'East China',
+    value: 'east',
     children: [
-      { label: "上海", value: "shanghai" },
-      { label: "杭州", value: "hangzhou" },
+      { label: 'Shanghai', value: 'shanghai' },
+      { label: 'Hangzhou', value: 'hangzhou' },
     ],
   },
-];
-const __demoAppearance = __demoReactive({ variant: "filled", size: "md" });
+]
+const __demoAppearance = __demoReactive({ variant: 'filled', size: 'md' })
 
-import { computed as demoComputed, ref as demoRef } from "vue";
 const demoCompareFields = [
-  { name: "variant", values: ["filled", "outline", "standard"] },
-  { name: "size", values: ["xs", "sm", "md", "lg", "xl"] },
-];
-const demoCompareAxis = demoRef("variant");
+  { name: 'variant', values: ['filled', 'outline', 'standard'] },
+  { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+]
+const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -58,7 +55,10 @@ const demoComparedOptions = demoComputed(
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"

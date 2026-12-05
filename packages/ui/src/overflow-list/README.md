@@ -58,8 +58,9 @@ permalink: /components/overflow-list/
 ## Types
 
 ```ts
-import type { OverflowListProps, OverflowListInstance } from '@cedar-design/ui-vue'
+import { OverflowList, type OverflowListProps, type OverflowListInstance } from '@cedar-design/ui-vue'
 ```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

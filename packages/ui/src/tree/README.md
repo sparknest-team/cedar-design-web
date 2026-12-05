@@ -18,19 +18,6 @@ permalink: /components/tree/
 
 ### 树节点密度与连接线
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `block-node` | 节点是否占据一行 | 树节点密度与连接线 |
-| `checkable` | 是否在节点前添加复选框 | 树节点密度与连接线 |
-| `size` | 尺寸 | 树节点密度与连接线 |
-| `data` | 传入`data`,生成对应的树结构 | 树节点密度与连接线 |
-| `default-selected-values` | 默认选中的树节点 | 树节点密度与连接线 |
-| `show-line` | 是否展示连接线 | 树节点密度与连接线 |
-<!-- demo-config-notes:end -->
-
 比较节点尺寸、整行占位和连接线；选择策略、拖拽与异步子节点保持独立。
 
 <details>
@@ -55,18 +42,6 @@ permalink: /components/tree/
 ## 节点选择与状态
 
 ### 多选
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `data` | 传入`data`,生成对应的树结构 | 多选、带复选框的树、双向绑定 |
-| `checkable` | 是否在节点前添加复选框 | 带复选框的树、双向绑定、设置回填方式 |
-| `multiple` | 是否支持多选 | 多选 |
-| `check-strictly` | 是否取消父子节点关联 | 带复选框的树 |
-| `checked-strategy` | 定制回填方式 <br/> all: 返回所有选中的节点 <br/> parent: 父子节点都选中时只返回父节点 <br/> child: 只返回子节点 | 设置回填方式 |
-<!-- demo-config-notes:end -->
 
 `Tree` 设置 `multiple` 属性为`true`，可以启用多选。
 
@@ -95,19 +70,6 @@ permalink: /components/tree/
 
 ### 定制节点图标
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `data` | 传入`data`,生成对应的树结构 | 定制节点图标、定制组件图标、定制额外节点 |
-| `show-line` | 是否展示连接线 | 定制组件图标 |
-| `block-node` | 节点是否占据一行 | 定制额外节点 |
-| `checkable` | 是否在节点前添加复选框 | 定制额外节点 |
-| `selectable` | 是否支持选择 | 定制额外节点 |
-| `check-strictly` | 是否取消父子节点关联 | 定制额外节点 |
-<!-- demo-config-notes:end -->
-
 节点图标可以通过 `tree` 的 `icon` 插槽全局指定，也可以通过节点的 `icon` 属性单独指定。
 
 <demo src="./__demos__/node-icon.vue"></demo>
@@ -134,17 +96,6 @@ permalink: /components/tree/
 
 ### 搜索树
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `data` | 传入`data`,生成对应的树结构 | 搜索树、拖拽 |
-| `draggable` | 是否可以拖拽 | 拖拽 |
-| `block-node` | 节点是否占据一行 | 拖拽 |
-| `checkable` | 是否在节点前添加复选框 | 拖拽 |
-<!-- demo-config-notes:end -->
-
 展示如何实现搜索树的效果。
 
 <demo src="./__demos__/search.vue"></demo>
@@ -167,19 +118,9 @@ TreeSelect 的搜索、远程候选和大小写规则由 TreeSelect 自身管理
 
 ### 动态加载
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `data` | 传入`data`,生成对应的树结构 | 动态加载、虚拟列表 |
-| `load-more` | 异步加载数据的回调，返回一个 `Promise` | 动态加载 |
-| `block-node` | 节点是否占据一行 | 虚拟列表 |
-| `checkable` | 是否在节点前添加复选框 | 虚拟列表 |
-| `virtual-list-props` | 传递虚拟列表属性，传入此参数以开启虚拟滚动，[VirtualListProps](#virtuallistprops) | 虚拟列表 |
-<!-- demo-config-notes:end -->
-
 动态加载节点。
+
+`loadMore(node)` 是业务提供的异步加载函数。节点等待时标记 `aria-busy`；失败后停止等待并通过 `load-error(error, node)` 通知，可再次展开节点重试。旧节点、已替换加载函数或卸载后的过期请求不更新节点，也不发过期错误。业务函数负责更新自己的数据。
 
 <demo src="./__demos__/load-more.vue"></demo>
 
@@ -225,6 +166,24 @@ TreeSelect 的搜索、远程候选和大小写规则由 TreeSelect 自身管理
 | only-check-leaf                 | 开启后 checkedValues 只处理叶子节点，父节点状态由子节点决定（仅在 checkable 且 checkStrictly 为 false 时生效）    | `boolean`                                                                                                      | `false` |
 | animation                       | 是否开启展开时的过渡动效                                                                                        | `boolean`                                                                                                      | `true`  |
 | action-on-node-click            | 点击节点的时候触发的动作                                                                                        | `'expand'`                                                                                                     |   `-`   |
+
+xs/sm/md/lg/xl 分别消费各档 icon-size、font-size、line-height、title-padding-vertical。图标尺寸同时参与展开按钮与缩进计算；show-line 跟随对应行高。
+
+| 变量 | 默认值 |
+| --- | --- |
+| `--c-tree-size-xl-icon-size` | `var(--c-size-4)` |
+| `--c-tree-size-xl-font-size` | `var(--c-sys-font-size-lg)` |
+| `--c-tree-size-xl-line-height` | `var(--c-size-xl)` |
+| `--c-tree-size-xl-title-padding-vertical` | `12px` |
+
+节点默认使用 `{ value, label, children }`，`value` 是全树唯一的字符串或数字（支持 `0`），`label` 是展示内容。后端使用其他字段时可配置 `fieldNames: { value: 'id', label: 'text', children: 'items' }`，无需修改后端数据。声明式组件子项的 `name`、Vue 的 `:key` 和 Table 的 `rowKey` 保持各自含义。
+
+Tree 的独立状态采用 `selectedValues/defaultSelectedValues`、`checkedValues/defaultCheckedValues`、`halfCheckedValues`、`expandedValues/defaultExpandedValues`，分别通过同名具名 v-model 更新；`check` 事件数据中的半选集合为 `halfCheckedValues`。节点内容插槽为 `label`，TreeSelect 对应透传插槽为 `tree-slot-label`。`scrollIntoView({ value })` 按业务值定位；显式 `index` 仍表示虚拟列表从 0 开始的数组下标。
+
+
+| 焦点轮廓变量 | 默认值 |
+| --- | --- |
+| `--c-tree-focus-outline-width` | `2px` |
 
 ### Tree Events
 
@@ -276,6 +235,10 @@ TreeSelect 的搜索、远程候选和大小写规则由 TreeSelect 自身管理
 
 ## Types
 
+```ts
+import { Tree, type TreeProps, type TreeInstance } from '@cedar-design/ui-vue'
+```
+
 ### TreeNodeData
 
 | 参数名          | 描述                                | 类型               | 默认值  |
@@ -322,32 +285,6 @@ TreeSelect 的搜索、远程候选和大小写规则由 TreeSelect 自身管理
 ```ts
 import type { TreeInstance, TreeProps, TreeNodeData, TreeFieldNames, TreeNodeValue, FilterTreeNode, CheckedStrategy, CheckableType, SelectableType, LoadMore, DropPosition } from '@cedar-design/ui-vue'
 ```
-
-### 五档密度与图标
-
-xs/sm/md/lg/xl 分别消费各档 icon-size、font-size、line-height、title-padding-vertical。图标尺寸同时参与展开按钮与缩进计算；show-line 跟随对应行高。
-
-| 变量 | 默认值 |
-| --- | --- |
-| `--c-tree-size-xl-icon-size` | `var(--c-size-4)` |
-| `--c-tree-size-xl-font-size` | `var(--c-sys-font-size-lg)` |
-| `--c-tree-size-xl-line-height` | `var(--c-size-xl)` |
-| `--c-tree-size-xl-title-padding-vertical` | `12px` |
-
-### 节点字段与业务值
-
-节点默认使用 `{ value, label, children }`，`value` 是全树唯一的字符串或数字（支持 `0`），`label` 是展示内容。后端使用其他字段时可配置 `fieldNames: { value: 'id', label: 'text', children: 'items' }`，无需修改后端数据。声明式组件子项的 `name`、Vue 的 `:key` 和 Table 的 `rowKey` 保持各自含义。
-
-Tree 的独立状态采用 `selectedValues/defaultSelectedValues`、`checkedValues/defaultCheckedValues`、`halfCheckedValues`、`expandedValues/defaultExpandedValues`，分别通过同名具名 v-model 更新；`check` 事件数据中的半选集合为 `halfCheckedValues`。节点内容插槽为 `label`，TreeSelect 对应透传插槽为 `tree-slot-label`。`scrollIntoView({ value })` 按业务值定位；显式 `index` 仍表示虚拟列表从 0 开始的数组下标。
-
-
-| 焦点轮廓变量 | 默认值 |
-| --- | --- |
-| `--c-tree-focus-outline-width` | `2px` |
-
-## 节点异步加载
-
-`loadMore(node)` 是业务提供的异步加载函数。节点等待时标记 `aria-busy`；失败后停止等待并通过 `load-error(error, node)` 通知，可再次展开节点重试。旧节点、已替换加载函数或卸载后的过期请求不更新节点，也不发过期错误。业务函数负责更新自己的数据。
 
 ## 阅读方向与键盘交互
 

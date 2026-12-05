@@ -201,17 +201,23 @@ permalink: /components/typography/
 
 ## Types
 
-组件导出以下类型定义：
-
 ```ts
-import type {
-  TypographyInstance,
-  TypographyParagraphInstance,
-  TypographyTitleInstance,
-  TypographyTextInstance,
-  EllipsisConfig,
+import {
+  Typography,
+  TypographyParagraph,
+  TypographyTitle,
+  TypographyText,
+  type TypographyProps,
+  type TypographyInstance,
+  type TypographyParagraphProps,
+  type TypographyParagraphInstance,
+  type TypographyTitleProps,
+  type TypographyTitleInstance,
+  type TypographyTextProps,
+  type TypographyTextInstance,
 } from '@cedar-design/ui-vue'
 ```
+
 ### EllipsisConfig
 
 | 属性名 | 描述 | 类型 | 默认值 |

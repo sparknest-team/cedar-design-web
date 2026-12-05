@@ -20,15 +20,7 @@ permalink: /components/drawer/
 
 ### 抽屉尺寸与方向
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `unmount-on-close` | 关闭动画后是否卸载内容 | 抽屉尺寸与方向 |
-| `placement` | 抽屉面板在容器中的出现侧，默认 right；不是相对按钮的定位，不执行浮层避让翻转 | 抽屉尺寸与方向 |
-| `popup-container` | 挂载容器 | 挂载位置 |
-<!-- demo-config-notes:end -->
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。抽屉 placement 的 left/right 保持物理侧，进入/退出仍从对应屏幕边缘运动；标题、内容和底部动作继承阅读方向。方向切换不提交或清空内容。
 
 依次打开不同抽屉，比较方向和占用空间；嵌套、挂载容器与关闭拦截另见后续案例。
 
@@ -78,6 +70,7 @@ Drawer 不提供离散 `size` 枚举；左右位置使用 `width`，上下位置
 
 只记录日志的同步钩子应显式 return true；同步 undefined 表示仍在等待回调。注意：以前返回 `Promise<void>` 却不调用 done 的异步钩子，现在会在 Promise 完成后放行。
 
+before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
 
 <demo src="./__demos__/guard-protocol.vue"></demo>
 
@@ -86,15 +79,6 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 
 
 守卫统一使用 `(payload, done, context)`：关闭 payload 为 `{ action }`，切换和提交为 `{ value, previousValue }`，Popup 为 `{ reason }`。context 提供 `signal` 和可选原始 `event`。返回 boolean/Promise，或调用 done()/done(false)；同步 void 等待 done，Promise&lt;void&gt; 放行。首次完成生效。等待期间自动管理 loading/disabled，取消后旧结果失效，不暴露内部按钮 refs。
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。抽屉 placement 的 left/right 保持物理侧，进入/退出仍从对应屏幕边缘运动；标题、内容和底部动作继承阅读方向。方向切换不提交或清空内容。
-
-## 使用说明
-
-### 异步操作反馈
-before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
 
 ## API
 
@@ -171,6 +155,12 @@ footer 的 confirm、cancel、close 和内置按钮、遮罩、Esc 都是守卫�
 
 ```ts
 import type { DrawerAction, DrawerConfig, DrawerProps } from '@cedar-design/ui-vue'
+```
+
+## Types
+
+```ts
+import { Drawer, type DrawerProps, type DrawerInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

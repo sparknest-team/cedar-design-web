@@ -27,19 +27,6 @@ permalink: /components/scheduler/
 
 ### 布局分组与自定义宽度
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-date` | 初始定位日期 | 布局分组与自定义宽度、不关联资源的计划、资源周计划 |
-| `default-mode` | 非受控默认视图 | 布局分组与自定义宽度、资源时间线、隐藏周末与指定星期 |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 资源周计划、资源时间线、现在时间线 |
-| `start-hour` | 时间网格起始小时，0–23 | 布局分组与自定义宽度、现在时间线、重叠日程错位叠放 |
-| `end-hour` | 时间网格结束小时，必须大于起始，最多 24 | 布局分组与自定义宽度、现在时间线、重叠日程错位叠放 |
-| `modes` | 允许切换的视图 | 不关联资源的计划、隐藏周末与指定星期、现在时间线 |
-<!-- demo-config-notes:end -->
-
 固定时长日程可设置 `resizable: false`，隐藏拉伸手柄但保留移动；它不限制应用通过表单或接口重新设置时间，最终时长仍由业务保存规则校验。
 
 `layoutGroupId` 只用于日、周、资源日程时间网格的横向布局：同一日期和资源列内，同组时间相接或重叠的块共享列、宽度和聚焦层级；有空隙时分为独立布局单元。每个块保留自己的起止时间，分组不触发联动编辑、批量拖拽或保存。完全重合的同组块会互相遮挡，业务可拆分组或使用自定义详情。月、全天、议程和资源时间线不使用此字段。
@@ -125,19 +112,6 @@ permalink: /components/scheduler/
 ## 资源与任务分配
 
 ### 多人分配
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-date` | 初始定位日期 | 多人分配、交叉分组：站下展开人员、多资源维度：站与人 |
-| `default-mode` | 非受控默认视图 | 多人分配、交叉分组：站下展开人员、多资源维度：站与人 |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 多人分配、交叉分组：站下展开人员、多资源维度：站与人 |
-| `resource-dimensions` | 维度定义 `{ id, label }[]` | 交叉分组：站下展开人员、多资源维度：站与人、独立任务分配 |
-| `resource-filters` | 跨维度组合筛选，支持 v-model:resource-filters | 交叉分组：站下展开人员、多资源维度：站与人、大量资源与虚拟滚动 |
-| `show-assignment-details` | 编辑资源占用量与角色 | 独立任务分配、占用量与资源负载 |
-<!-- demo-config-notes:end -->
 
 一条日程可关联多人。拖到另一人员列时只替换拖出列的人员，其他参与者保留；时间变更影响这条日程的所有参与者。需要每个人独立时间时，创建不同 id 的日程，在 `metadata.taskId` 中保存关联。
 
@@ -231,18 +205,6 @@ Event 新增 `resourceDetails?: Record<string, { units?: number; role?: string }
 
 ### 周期与指定日期可用时段
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-date` | 初始定位日期 | 周期与指定日期可用时段、维护禁用时段、资源并发容量 |
-| `default-mode` | 非受控默认视图 | 周期与指定日期可用时段、维护禁用时段、资源并发容量 |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 周期与指定日期可用时段、维护禁用时段、资源并发容量 |
-| `resource-label` | 资源字段名称，如设备、会议室 | 周期与指定日期可用时段、维护禁用时段 |
-| `allow-overlap` | 允许同资源时间重叠 | 周期与指定日期可用时段 |
-<!-- demo-config-notes:end -->
-
 对照工作日规则与指定日期覆盖；在允许和禁止的时段分别尝试创建或编辑任务，观察完整时长的校验边界。
 
 <details>
@@ -318,19 +280,6 @@ const disabledRanges: SchedulerDisabledRange[] = [
 ## 重复日程与日历
 
 ### 重复日程与本次例外
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-mode` | 非受控默认视图 | 重复日程与本次例外、每月、每年重复、企业休假与补班日历 |
-| `default-date` | 初始定位日期 | 重复日程与本次例外、企业休假与补班日历、修改本次及以后 |
-| `model-value` | 日程数据，支持 v-model；传入时受控 | 每月、每年重复、修改本次及以后、RRULE、时区与夏令时 |
-| `readonly` | 可查看和导航，不能修改 | 每月、每年重复、修改本次及以后、RRULE、时区与夏令时 |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 重复日程与本次例外 |
-| `date` | 定位日期，支持 v-model:date | 每月、每年重复 |
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/recurring-events.vue"></demo>
 
@@ -529,19 +478,6 @@ const proposal = splitSchedulerRecurrence(
 
 ### 拖拽虚影与实时拉伸
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-date` | 初始定位日期 | 拖拽虚影与实时拉伸、复制日程、自定义卡片拖入新增 |
-| `default-mode` | 非受控默认视图 | 拖拽虚影与实时拉伸、复制日程、自定义日程与只读 |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 拖拽虚影与实时拉伸、复制日程、自定义卡片拖入新增 |
-| `before-change` | 返回 false 取消；异步拦截、保存接口 | 自定义日程与只读、自定义新建 / 编辑表单、完全自定义弹窗 / 页面 |
-| `resource-label` | 资源字段名称，如设备、会议室 | 拖拽虚影与实时拉伸 |
-| `start-hour` | 时间网格起始小时，0–23 | 拖拽虚影与实时拉伸 |
-<!-- demo-config-notes:end -->
-
 拖拽与拉伸预览不显示额外的虚线框，保留日程自身的主题样式、半透明反馈和动态尺寸变化。移动时鼠标旁显示紧凑的标题/时间摘要，不复制完整自定义卡片；摘要限制在屏幕边缘内，日历中的落点预览即时跟随吸附位置，按 Escape 取消且不保存。
 
 时间格在普通悬停、拖拽及拉伸期间均不显示悬停背景，键盘焦点提示不受影响。
@@ -581,6 +517,8 @@ const proposal = splitSchedulerRecurrence(
 通过 `editable=false` 与 `editor-request` 接入内部 Dialog，单击堆叠卡片即可编辑；新建也使用同一窗口。取消不提交，保存调用 Scheduler 的 `change`，复用只读、冲突与保存钩子校验。
 
 ### Popover 摘要与高级编辑
+
+所有变量集中于 `style/token.less`，支持亮暗主题覆盖。
 
 <demo src="./__demos__/event-popover.vue"></demo>
 
@@ -701,19 +639,6 @@ const beforeTransaction: SchedulerBeforeTransaction = async (context) => {
 
 ### 异步目录、分页与 ID 回显
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-mode` | 非受控默认视图 | 异步目录、分页与 ID 回显、按范围远程加载、异步保存 |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 异步目录、分页与 ID 回显、异步保存 |
-| `before-change` | 返回 false 取消；异步拦截、保存接口 | 异步目录、分页与 ID 回显、异步保存 |
-| `default-date` | 初始定位日期 | 异步目录、分页与 ID 回显、异步保存 |
-| `resource-label` | 资源字段名称，如设备、会议室 | 异步目录、分页与 ID 回显 |
-| `request-resources` | 按关键词和游标查询候选资源 | 异步目录、分页与 ID 回显 |
-<!-- demo-config-notes:end -->
-
 示例可切换设备接口和人员接口。仅提供当前 4 条可见资源，而已有日程关联第 12 条，通过 `resolve-resources` 单独回显。打开资源下拉框后远程搜索、滚动或点击加载更多；搜索结果不会添加资源视图的行/列。可模拟搜索与回显失败，查看 ID 保留及重试。
 
 示例状态文案按当前请求更新：回显或搜索失败后，成功重试会清除旧失败提示；切换设备/人员接口会重置示例反馈。失败和重试都不会将资源显示名称写进日程，关联仍只存稳定 ID。
@@ -832,19 +757,6 @@ before-change 返回 false 取消，抛错或拒绝 Promise 会触发 change-err
 
 ### 设备排期与工单
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `resources` | 当前可见资源行/列及本地选项，不要求全量目录 | 设备排期与工单、出勤详情、打卡与关单、任务日历组合工作台 |
-| `default-mode` | 非受控默认视图 | 设备排期与工单、外部日历、模拟协同、ICS 与打印、出勤详情、打卡与关单 |
-| `default-date` | 初始定位日期 | 设备排期与工单、外部日历、模拟协同、ICS 与打印、出勤详情、打卡与关单 |
-| `editable` | 启用内置编辑器；false 通过 editor-request 接管 | 出勤详情、打卡与关单、任务日历组合工作台 |
-| `start-hour` | 时间网格起始小时，0–23 | 出勤详情、打卡与关单、任务日历组合工作台 |
-| `end-hour` | 时间网格结束小时，必须大于起始，最多 24 | 出勤详情、打卡与关单、任务日历组合工作台 |
-<!-- demo-config-notes:end -->
-
 相同资源 API 用于设备，无人员字段依赖。示例包括工单拖入、双设备联合占用、全天维护、只读日程及本地重叠校验。`resource-label` 自定义显示名称，不改变存储字段。
 
 <demo src="./__demos__/equipment.vue"></demo>
@@ -889,14 +801,9 @@ before-change 返回 false 取消，抛错或拒绝 Promise 会触发 change-err
 
 默认重叠布局使用逻辑起点；自定义 `eventLayout` 返回的 `left` 保持屏幕物理左侧语义，由调用方按业务需要提供几何位置。日期、时区、依赖关系和资源顺序不会因 RTL 而反转。
 
-## 使用说明
-
-### 异步操作反馈
+## 异步操作反馈
 
 before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
-### 配置说明
-
-所有变量集中于 `style/token.less`，支持亮暗主题覆盖。
 
 ## API
 
@@ -1019,6 +926,10 @@ model-value 受控时，组件只提出新值，由父组件接受后更新界�
 | `canUndo` / `canRedo` | 只读状态，表示当前是否可撤销 / 重做 |
 
 ## Types
+
+```ts
+import { Scheduler, type SchedulerProps, type SchedulerInstance } from '@cedar-design/ui-vue'
+```
 
 ```ts
 import type {

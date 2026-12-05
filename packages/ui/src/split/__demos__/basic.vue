@@ -4,17 +4,18 @@
       :style="{
         height: '200px',
         width: '100%',
-        minWidth: '500px',
+        minWidth: '0',
         border: '1px solid var(--c-color-border-2)',
       }"
       v-model:size="size"
       min="80px"
+      aria-label="调整导航面板宽度"
     >
       <template #first>
-        <c-typography-paragraph>Left</c-typography-paragraph>
+        <c-typography-paragraph>导航</c-typography-paragraph>
       </template>
       <template #second>
-        <c-typography-paragraph>Right</c-typography-paragraph>
+        <c-typography-paragraph>内容</c-typography-paragraph>
       </template>
     </c-split>
   </div>

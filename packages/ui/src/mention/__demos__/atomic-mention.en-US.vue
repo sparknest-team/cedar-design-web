@@ -1,18 +1,17 @@
 <script setup lang="ts">
+import { reactive, ref } from 'vue'
 
-import { reactive, ref } from "vue";
-
-const content = ref("请联系 @[shuai.meng] 跟进");
-const fallbackContent = ref("");
-const people = [{ value: "xiaoming", label: "小明" }];
+const content = ref('Contact @[shuai.meng] Follow up')
+const fallbackContent = ref('')
+const people = [{ value: 'xiaoming', label: 'Alex' }]
 const names = reactive<Record<string, string>>({
-  "shuai.meng": "孟帅",
-  xiaoming: "小明",
-});
+  'shuai.meng': 'Shuai Meng',
+  xiaoming: 'Alex',
+})
 const fallbackOption = (value: string | number | boolean) => ({
   value,
   label: names[String(value)] ?? String(value),
-});
+})
 </script>
 
 <template>
@@ -26,7 +25,7 @@ const fallbackOption = (value: string | number | boolean) => ({
       :fallback-option="fallbackOption"
       aria-label="Atomic mentions"
     />
-    <c-button @click="names['shuai.meng'] = '孟帅（已更新）'">Update mock name</c-button>
+    <c-button @click="names['shuai.meng'] = 'Shuai Meng (updated)'">Update mock name</c-button>
     <pre>{{ content }}</pre>
     <p>Without options, type @xiaoming and press Enter to resolve the name.</p>
     <c-mention

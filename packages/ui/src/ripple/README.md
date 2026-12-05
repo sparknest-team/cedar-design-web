@@ -40,6 +40,12 @@ permalink: /components/ripple/
 
 绑定值类型 `RippleDirectiveValue` 可从组件库根入口或 Ripple 入口导入，包含可选 `color` 和 `disabled`。颜色更新作用于之后创建的波纹；`disabled` 只关闭装饰，不禁用宿主交互。全局 `Context.enableRipple` 关闭时不创建新波纹，已有波纹按原生命周期结束。波纹显示期间会临时设置宿主裁切及必要的定位和层叠样式；最后一个波纹结束、禁用或卸载时恢复指令仍持有的样式，业务期间改写的值保留。坐标支持轴向缩放；旋转或倾斜变换不保证精确。
 
+## Types
+
+```ts
+import { Ripple, type RippleInstance } from '@cedar-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

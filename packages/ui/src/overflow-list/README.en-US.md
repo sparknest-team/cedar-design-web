@@ -5,7 +5,7 @@ permalink: /en/components/overflow-list/
 
 # Overflow List
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Display the items that fit and collect the remaining items in an overflow group.
 
 ## Basic examples
 
@@ -27,24 +27,24 @@ Preview configuration: `auto-label-width`, `:min="0"`, `:max="20"`, `:max="800"`
 
 ### OverflowList Props
 
-| Parameter | Description | Type | Default |
-| --- | --- | --- | --- |
-| min | Finite nonnegative count, floored and clamped to the item total. All items remain when the minimum reaches the total, even if they overflow. Invalid values fall back to 0. | `number` | `0` |
-| margin | Extra logical gap between items in px, preserving item margins. A finite nonnegative number; invalid values fall back to 8. | `number` | `8` |
-| from | Collapse the start or end of the data sequence. RTL does not change data order. Invalid values fall back to end. | `'start' \| 'end'` | `'end'` |
+| Parameter | Description                                                                                                                                                                 | Type               | Default |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------- |
+| min       | Finite nonnegative count, floored and clamped to the item total. All items remain when the minimum reaches the total, even if they overflow. Invalid values fall back to 0. | `number`           | `0`     |
+| margin    | Extra logical gap between items in px, preserving item margins. A finite nonnegative number; invalid values fall back to 8.                                                 | `number`           | `8`     |
+| from      | Collapse the start or end of the data sequence. RTL does not change data order. Invalid values fall back to end.                                                            | `'start' \| 'end'` | `'end'` |
 
 ### OverflowList Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
+| Event  | Description                                                                                                                 | Arguments       |
+| ------ | --------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | change | Notifies when the hidden count changes, including initial measurement and remeasurement. Returned Promises are not awaited. | value: `number` |
 
 ### OverflowList Slots
 
-| Slot | Description | Prop |
-| --- | --- | --- |
-| default | Items to measure; each needs a measurable element root and a stable unique key. | - |
-| overflow | Overflow indicator; number is the hidden count. Defaults to a +number tag. | number: `number` |
+| Slot     | Description                                                                     | Prop             |
+| -------- | ------------------------------------------------------------------------------- | ---------------- |
+| default  | Items to measure; each needs a measurable element root and a stable unique key. | -                |
+| overflow | Overflow indicator; number is the hidden count. Defaults to a +number tag.      | number: `number` |
 
 ### Measurement and lifecycle
 
@@ -61,8 +61,9 @@ Both directions use logical spacing without an extra outer gap. Item margins add
 ## Types
 
 ```ts
-import type { OverflowListProps, OverflowListInstance } from '@cedar-design/ui-vue'
+import { OverflowList, type OverflowListInstance, type OverflowListProps } from '@cedar-design/ui-vue'
 ```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

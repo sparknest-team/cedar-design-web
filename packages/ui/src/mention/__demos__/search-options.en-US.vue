@@ -1,68 +1,47 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-import type { OptionsLoader } from "../../_hooks/use-option-request";
+type OptionsLoader<T> = (query: string, context: { signal: AbortSignal }) => readonly T[] | Promise<readonly T[]>
 
-const localValue = ref("");
-const remoteValue = ref("");
-const autoValue = ref("");
+const localValue = ref('')
+const remoteValue = ref('')
+const autoValue = ref('')
 const people = [
-  { value: "xiaoming", label: "小明" },
-  { value: "xiaohong", label: "小红" },
-  { value: "lisi", label: "李四" },
-];
+  { value: 'xiaoming', label: 'Alex' },
+  { value: 'xiaohong', label: 'Emma' },
+  { value: 'lisi', label: 'Sam Lee' },
+]
 
-// 实际业务可以在这里调用接口，并将 signal 传给 fetch。
-const searchPeople: OptionsLoader<(typeof people)[number]> = (
-  query,
-  { signal },
-) =>
+// In your app, call the API here and pass the signal to fetch.
+const searchPeople: OptionsLoader<(typeof people)[number]> = (query, { signal }) =>
   new Promise((resolve) => {
     const finish = () => {
-      signal.removeEventListener("abort", cancel);
-      const keyword = query.toLowerCase();
-      resolve(
-        people.filter(
-          (person) =>
-            person.value.includes(keyword) || person.label.includes(query),
-        ),
-      );
-    };
-    // 模拟不同网络耗时，方便快速改词时观察 loading 和最新结果。
-    const timer = setTimeout(
-      finish,
-      query.toLowerCase().startsWith("x") ? 1400 : 450,
-    );
+      signal.removeEventListener('abort', cancel)
+      const keyword = query.toLowerCase()
+      resolve(people.filter((person) => person.value.includes(keyword) || person.label.includes(query)))
+    }
+    // Simulate varying network latency. Change search terms quickly to observe loading and the latest result.
+    const timer = setTimeout(finish, query.toLowerCase().startsWith('x') ? 1400 : 450)
     const cancel = () => {
-      clearTimeout(timer);
-      resolve([]);
-    };
-    if (signal.aborted) cancel();
-    else signal.addEventListener("abort", cancel, { once: true });
-  });
+      clearTimeout(timer)
+      resolve([])
+    }
+    if (signal.aborted) cancel()
+    else signal.addEventListener('abort', cancel, { once: true })
+  })
 </script>
 
 <template>
-  <c-space
-    direction="column"
-    style="width: 100%"
-    :size="12"
-    data-demo="mention-search-options"
-  >
+  <c-space direction="column" style="width: 100%" :size="12" data-demo="mention-search-options">
     <p>
-      本地候选按账号或姓名筛选；异步搜索时可快速从 @xi 改为
-      @lisi，观察下拉加载和最新结果。
+      Filter local candidates by account or name. For asynchronous search, quickly switch from @xi Change to @lisi,
+      Observe dropdown loading and the latest results.
     </p>
     <p>
-      Local options match ID or name. For remote search, quickly change @xi to
-      @lisi to see loading and the latest results.
+      Local options match ID or name. For remote search, quickly change @xi to @lisi to see loading and the latest
+      results.
     </p>
-    <c-mention
-      v-model="localValue"
-      atomic
-      :options="people"
-      aria-label="Local people search"
-    />
+    <c-mention v-model="localValue" atomic :options="people" aria-label="Local people search" />
     <c-mention
       v-model="remoteValue"
       atomic

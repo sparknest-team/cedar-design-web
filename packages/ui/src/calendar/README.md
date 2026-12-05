@@ -30,17 +30,6 @@ permalink: /components/calendar/
 
 ### 月视图与年视图
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `mode` | 模式 | 月视图与年视图 |
-| `modes` | 显示的模式 | 月视图与年视图 |
-| `day-start-of-week` | 一周开始日 | 一周起始与周序号 |
-| `is-week` | 是否显示周序号 | 一周起始与周序号 |
-<!-- demo-config-notes:end -->
-
 使用 `mode` 控制视图。未传入 `mode` 时，也可以通过头部的模式切换器改变内部视图。
 
 <demo src="./__demos__/modes.vue"></demo>
@@ -106,10 +95,8 @@ permalink: /components/calendar/
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { CalendarInstance } from "@cedar-design/ui-vue";
+import { Calendar, type CalendarProps, type CalendarInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

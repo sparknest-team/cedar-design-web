@@ -10,10 +10,6 @@ permalink: /components/cascader/
 
 指在选择器选项数量较多时，采用多级分类的方式将选项进行分隔。
 
-## 阅读方向
-
-继承来源 dir；子列沿阅读方向展开，展开图标及列分隔线随方向变化。左右键按可见方向进入已加载子级或返回父级，并跳过禁用子项；上下键保持逻辑顺序。搜索状态保留原生左右光标编辑，不反转路径或多选数组。关闭状态清空最后值后，重开从根级恢复导航。
-
 ## 基础示例
 
 ### 基本使用
@@ -25,21 +21,6 @@ permalink: /components/cascader/
 ## 外观与状态
 
 ### 外观配置对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                                   | 相关示例                       |
-| ------------- | ------------------------------------------------------ | ------------------------------ |
-| `options`     | 树形选项；叶值模式要求叶值唯一，路径模式可区分不同分支 | 外观配置对比、表单控件尺寸对照 |
-| `clearable`   | 允许清除，保留禁用的已选项                             | 外观配置对比、表单控件尺寸对照 |
-| `size`        | 完整支持 xs、sm、md、lg、xl，未设置时继承分组与表单    | 表单控件尺寸对照               |
-| `variant`     | filled、outline、standard；未设置时继承 InputGroup     | 表单控件尺寸对照               |
-| `placeholder` | 占位文本                                               | 表单控件尺寸对照               |
-| `multiple`    | 多选；默认启用搜索                                     | 表单控件尺寸对照               |
-
-<!-- demo-config-notes:end -->
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -68,21 +49,6 @@ permalink: /components/cascader/
 
 ### 多选模式
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用                                                   | 相关示例                         |
-| ---------------- | ------------------------------------------------------ | -------------------------------- |
-| `options`        | 树形选项；叶值模式要求叶值唯一，路径模式可区分不同分支 | 多选模式、严格选择模式、路径模式 |
-| `placeholder`    | 占位文本                                               | 多选模式、严格选择模式、路径模式 |
-| `multiple`       | 多选；默认启用搜索                                     | 多选模式、严格选择模式           |
-| `default-value`  | 默认值（非受控状态）                                   | 严格选择模式、路径模式           |
-| `expand-trigger` | Menu / List 的展开交互：click 或 hover                 | 严格选择模式、路径模式           |
-| `check-strictly` | 允许选中父节点；多选不关联父子节点                     | 严格选择模式                     |
-
-<!-- demo-config-notes:end -->
-
 设置属性`multiple` 开启多选模式。
 
 <demo src="./__demos__/multiple.vue"></demo>
@@ -96,6 +62,8 @@ permalink: /components/cascader/
 ### 路径模式
 
 modelValue 使用路径作为值。
+
+继承来源 dir；子列沿阅读方向展开，展开图标及列分隔线随方向变化。左右键按可见方向进入已加载子级或返回父级，并跳过禁用子项；上下键保持逻辑顺序。搜索状态保留原生左右光标编辑，不反转路径或多选数组。关闭状态清空最后值后，重开从根级恢复导航。
 
 <demo src="./__demos__/path-mode.vue"></demo>
 
@@ -113,20 +81,6 @@ modelValue 使用路径作为值。
 
 ### 允许搜索
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用                                                   | 相关示例                                     |
-| ---------------- | ------------------------------------------------------ | -------------------------------------------- |
-| `options`        | 树形选项；叶值模式要求叶值唯一，路径模式可区分不同分支 | 允许搜索、搜索匹配规则、自定义输入框的展示值 |
-| `placeholder`    | 占位文本                                               | 允许搜索、搜索匹配规则、自定义输入框的展示值 |
-| `filterable`     | 开启搜索                                               | 允许搜索、搜索匹配规则                       |
-| `case-sensitive` | 内置本地过滤是否区分大小写，自定义过滤函数优先         | 搜索匹配规则                                 |
-| `format-label`   | 格式化已选标签；VNode 使用 label 插槽                  | 自定义输入框的展示值                         |
-
-<!-- demo-config-notes:end -->
-
 通过设置 filterable 让输入框支持搜索功能。
 
 <demo src="./__demos__/filterable.vue"></demo>
@@ -134,6 +88,8 @@ modelValue 使用路径作为值。
 ### 搜索匹配规则
 
 `case-sensitive` 默认 false，只控制内置本地匹配是否区分大小写；自定义过滤函数优先。保留原有路径标签和 checkStrictly 行为；远程结果不需本地筛选时可使用 `:filter-option="() => true"`，该属性仍是原有函数协议。
+
+`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
 
 <demo src="./__demos__/case-sensitive.vue"></demo>
 
@@ -146,18 +102,6 @@ modelValue 使用路径作为值。
 ## 交互与控制
 
 ### 交互状态对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置        | 作用                                                   | 相关示例     |
-| ----------- | ------------------------------------------------------ | ------------ |
-| `options`   | 树形选项；叶值模式要求叶值唯一，路径模式可区分不同分支 | 交互状态对比 |
-| `clearable` | 允许清除，保留禁用的已选项                             | 交互状态对比 |
-| `disabled`  | 是否禁用                                               | 交互状态对比 |
-
-<!-- demo-config-notes:end -->
 
 在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
 
@@ -180,20 +124,6 @@ modelValue 使用路径作为值。
 
 ### 透传配置边界与优先级
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                  | 作用                                                                                   | 相关示例                         |
-| --------------------- | -------------------------------------------------------------------------------------- | -------------------------------- |
-| `edit-mode`           | 展示方式                                                                               | 透传配置边界与优先级、复制与编辑 |
-| `options`             | 树形选项；叶值模式要求叶值唯一，路径模式可区分不同分支                                 | 透传配置边界与优先级、复制与编辑 |
-| `trigger-props`       | Menu 的 Trigger 属性；展开状态由字段控制                                               | 透传配置边界与优先级             |
-| `open-trigger-target` | 打开面板的点击区域；field 为整个字段，icon 仅右侧选择按钮。不影响键盘展开及受控 open。 | 复制与编辑                       |
-| `filterable`          | 开启搜索                                                                               | 复制与编辑                       |
-
-<!-- demo-config-notes:end -->
-
 建议使用 `CascaderTriggerOptions` 声明 trigger-props。open/defaultOpen、disabled 和展开更新归 Cascader 管理。popup-container 顶层明确传入时优先（包括 false），否则回退 triggerProps.popupContainer。Trigger 的普通配置保留原顺序，嵌套 unmountOnClose 仍可覆盖顶层 unmount-on-close；默认的定位/交互配置也仍可被有效嵌套字段覆盖。内部展开监听继续执行，通知使用 Cascader 事件。
 
 建议使用本页列出的专用配置类型；展开状态、模型和事件由组件管理，不能通过嵌套配置接管。
@@ -214,21 +144,6 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 ### 加载中
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                                                  | 相关示例                                 |
-| ------------- | --------------------------------------------------------------------- | ---------------------------------------- |
-| `options`     | 树形选项；叶值模式要求叶值唯一，路径模式可区分不同分支                | 加载中、子选项懒加载、异步设备与 ID 回显 |
-| `placeholder` | 占位文本                                                              | 加载中、子选项懒加载、异步设备与 ID 回显 |
-| `loading`     | 加载状态；禁止选择和确认                                              | 加载中、异步设备与 ID 回显               |
-| `load-more`   | 异步加载子节点；完成后调用 done(children)，失败调用 done() 以允许重试 | 子选项懒加载                             |
-| `path-mode`   | true 返回完整路径；false 返回选中节点的值                             | 异步设备与 ID 回显                       |
-| `filterable`  | 开启搜索                                                              | 异步设备与 ID 回显                       |
-
-<!-- demo-config-notes:end -->
-
 选择框和下拉菜单显示加载状态
 
 <demo src="./__demos__/loading.vue"></demo>
@@ -247,28 +162,17 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 
 单选已选项在右侧显示内置主色对勾。多选使用 Checkbox：可选后代全部未选为未选，部分选中为半选，全部可选叶子选中为全选；禁用叶子不参与全选计算。checkStrictly 开启时父子独立选择，不汇总半选。确认式编辑面板中的选择先作为草稿，确认后才提交。
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
 ## API
 
 直接模式的分层弹层使用具名对话框，根菜单使用本地化的选择提示，子菜单以完整父级路径命名。父项滚出虚拟窗口后，子菜单仍保留该名称。弹层展开且输入框持有焦点时，按 ↓ 进入可用菜单项，再用方向键浏览层级。面板分支的 `aria-expanded` 表示其子列是否实际显示；聚焦或悬停尚未打开子列时不会标记为已展开。叶节点没有 `aria-expanded`。 单选分层菜单的可选叶节点和严格模式可选分支使用 `menuitemradio` 与 `aria-checked`；仅用于展开的分支保持 `menuitem`，多选分层菜单在可选项上显示未选、已选或部分选中状态。Tab 进入或离开菜单，方向键移动焦点，空格切换选择；点击行内复选框也可切换选择。自定义插槽控件保留各自的 Tab 顺序。 单选分层面板的菜单项共有一个 Tab 入口；方向键在列和选项间移动，Tab 或 Shift+Tab 离开菜单。虚拟滚动时入口保持在当前渲染的选项中，选项插槽内的自定义交互控件仍自行管理焦点。 搜索结果不会声明其未显示的子菜单。 直接模式的单选搜索使用 `listbox` 和 `option`，输入框关联弹层与活动项；编辑器单选搜索使用 `menuitemradio` 和 `aria-checked`，菜单内保留一个 Tab 入口；选项持有焦点时，悬停其他选项不会转移该入口。多选搜索保留复选框。直接模式多选搜索默认使用具名对话框，打开后在输入框按向下方向键进入首个可用复选框，按空格切换；调用方显式指定其他弹层类型或外部关联时保留其设置。接管后，同根使用 ID 关联。在支持 ARIA 元素引用的浏览器中，输入框也可以直接关联祖先根中的弹层（如 body），以及该弹层中的单选活动项。兄弟根或子根中的弹层仍需改为同根渲染才能建立关联。SSR 首屏仅在原地渲染时生成自动关联。使用 Teleport 时，在接管后判断可用的关联方式。 在 Shadow DOM 中使用直接模式单选或多选搜索时，可设置 `:popup-container="false"`，让弹层原地渲染，与输入框保持在同一个根中，以支持自动的 `aria-controls` 关联及单选时的 `aria-activedescendant` 关联。原地渲染可能受到祖先元素的裁剪和层叠顺序影响，应结合实际布局验证；这不能替代真实读屏测试。编辑模式的多选搜索中，在搜索框按向下方向键会聚焦第一个可用的结果复选框；无可用结果时焦点留在搜索框。 直接单选搜索时，弹层图标不占用额外 Tab 停靠点；可点击图标或在输入框按方向下键展开。
 
 虚拟列中，末尾增删其他选项时，仍在渲染范围内的选项会保留其节点与焦点；切换父级时不会沿用旧列的滚动位置。选项移出虚拟窗口或被删除时可能卸载，插槽中需要长期保留的输入状态应由业务保存。
 
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
 ### Cascader Props
+
+需要清空后返回 null 时，设置 `:empty-value="null"`。在弹窗中编辑时，确认才提交，取消会保留原值。
+
+候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
 
 分别使用 `v-model`、`v-model:open` 和 `v-model:input-value` 控制选中值、展开状态和搜索词。单选清空为 `''`，多选为 `[]`；Select 存在真实空字符串选项时，清空值为 `undefined`。
 
@@ -295,7 +199,7 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 | `focus-color` | 逐实例自定义聚焦颜色；静态主题优先使用 token | `string` | `—` |
 | `blur-color` | 逐实例自定义未聚焦颜色；静态主题优先使用 token | `string` | `—` |
 | `loading` | 加载时暂停选择、清空、标签移除与确认；保留已有值，搜索和关闭仍可用。 | `boolean` | `false` |
-| `loading-mode` | 字段加载展示：默认指示器或底部不定进度线。 | `default / line` | `default` |
+| `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |
 | `search-fields` | 内置路径搜索字段，默认 label；自定义过滤回调优先。 | `readonly OptionSearchField[]`<br>`OptionSearchField: 'label' \| 'value'` | `['label']` |
 | `read-pretty` | 统一纯阅读状态，省略时继承 FormItem / Form；独立于只读和禁用。 | `boolean` | `undefined` |
 | `empty-value` | 清空输出覆盖，不改变空值识别策略。 | `CascaderProps['emptyValue']` | `undefined` |
@@ -325,6 +229,38 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 | `search-option-only-label` | 搜索结果仅显示节点标签，不显示路径 | `boolean` | `false` |
 | `auto-fit-popup-width` | Menu 是否与字段等宽 | `boolean` | `false` |
 | `edit-mode` | 字段展示；未指定时继承 FormItem / Form | `direct / click / dblclick` | `direct` |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
+
+通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板。单选默认选中即提交；设置 need-confirm 时先编辑草稿并确认，多选默认需要确认。取消、重置或启用 readPretty 时丢弃未提交的草稿。
+
+Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
+
+`before-commit({ value, previousValue }, done, { signal })` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
+
+字段编辑统一使用 edit-mode：Cedar 支持 direct/click/dblclick，Maple 支持 direct/popup；不保留 menu/list/picker 这些旧编辑枚举。弹层复用原选项索引、搜索、异步加载与虚拟列表算法。
+
+`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
+
+聚焦尚未加载子项的可展开选项时，按 Enter、空格或展开方向键会触发懒加载；等待期间选项会显示加载状态。方向键仅在焦点仍停留在按键触发的输入框或选项上时进入子级。搜索结果不触发子项展开。
+
+字段和独立 Panel 的 `loadMore(option, done)` 均保留回调协议：`done(children)` 接收子项，`done()` 结束等待并允许重试。只接受首次回调；返回值（包括已完成的 Promise）不替代 `done`。加载函数同步抛错时结束等待，并进入 Vue 的 `errorCaptured` / 应用 `errorHandler`。`load-error` 仍仅报告 `options` 候选数据源错误，不重复报告 `loadMore` 异常。业务中的异步请求失败需自行处理并调用 `done()`。
+
+替换选项（包括嵌套原地修改）、字段映射或加载函数会使旧请求和懒加载缓存失效。卸载、停用会取消待处理回调；旧结果不能写入替换后的节点或清除新请求的等待。
+
+公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
+
+refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿用既有 AbortSignal、loading 和 load-error 协议，不自动打开编辑器；静态数组不产生额外请求。
+
+既有 CascaderEditMode 类型可从组件子入口及根入口导入，与当前平台允许的 edit-mode 集合保持一致。
+
+手动 loading 或当前候选请求处于加载状态时，纯选择字段保留已有值，暂停新选择、清空与标签移除。被阻止的动作不发送业务通知，也不提交模型。字段搜索仍可输入，disabled/readonly 不因此改写；需要禁止搜索时单独设置。
+
+延迟编辑层的清空和确认在此期间不可用，仍可取消或关闭。手动标记和当前请求都结束后，操作按正常规则恢复，并继续尊重禁用选项。Input、AutoComplete 等自由文本字段的 loading 继续允许文本编辑与清空，不套用选择值的暂停规则。
+
+option({ data }) 接收规范化 CascaderOptionInfo，data.raw 是原始选项，data.path 是根到当前的规范化路径；label({ data }) 接收字段展示项 key/value/label/closable/tagProps。arrow-icon({ focus, menuOpen }) 接收真实字段的聚焦和展开状态。read({ value, text }) 的 value 保留 null/undefined 及原模型形状。
+
+公开类型包含 CascaderBaseValue、CascaderOptionInfo、CascaderReadScope、CascaderEmits、CascaderSlots、CascaderExpose，可从根入口及 cascader 子入口导入。纯 CascaderPanel 只接收选项数组，不接管根候选加载函数。
 
 ### Cascader Events / Methods
 
@@ -378,6 +314,17 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 
 ## Types
 
+```ts
+import {
+  Cascader,
+  CascaderPanel,
+  type CascaderProps,
+  type CascaderInstance,
+  type CascaderPanelProps,
+  type CascaderPanelInstance,
+} from '@cedar-design/ui-vue'
+```
+
 ### CascaderOption
 
 | 参数名 | 描述 | 类型 | 默认值 |
@@ -395,56 +342,6 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 ```ts
 import type { CascaderProps } from "@cedar-design/ui-vue";
 ```
-
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板。单选默认选中即提交；设置 need-confirm 时先编辑草稿并确认，多选默认需要确认。取消、重置或启用 readPretty 时丢弃未提交的草稿。
-
-Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
-
-`before-commit({ value, previousValue }, done, { signal })` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-字段编辑统一使用 edit-mode：Cedar 支持 direct/click/dblclick，Maple 支持 direct/popup；不保留 menu/list/picker 这些旧编辑枚举。弹层复用原选项索引、搜索、异步加载与虚拟列表算法。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-### 搜索字段
-
-`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。确认式弹出编辑中，清空先修改草稿并在确认后提交；无需确认时清空会直接提交。
-
-候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
-
-### 懒加载结束与异常
-
-聚焦尚未加载子项的可展开选项时，按 Enter、空格或展开方向键会触发懒加载；等待期间选项会显示加载状态。方向键仅在焦点仍停留在按键触发的输入框或选项上时进入子级。搜索结果不触发子项展开。
-
-字段和独立 Panel 的 `loadMore(option, done)` 均保留回调协议：`done(children)` 接收子项，`done()` 结束等待并允许重试。只接受首次回调；返回值（包括已完成的 Promise）不替代 `done`。加载函数同步抛错时结束等待，并进入 Vue 的 `errorCaptured` / 应用 `errorHandler`。`load-error` 仍仅报告 `options` 候选数据源错误，不重复报告 `loadMore` 异常。业务中的异步请求失败需自行处理并调用 `done()`。
-
-替换选项（包括嵌套原地修改）、字段映射或加载函数会使旧请求和懒加载缓存失效。卸载、停用会取消待处理回调；旧结果不能写入替换后的节点或清除新请求的等待。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
-refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿用既有 AbortSignal、loading 和 load-error 协议，不自动打开编辑器；静态数组不产生额外请求。
-
-既有 CascaderEditMode 类型可从组件子入口及根入口导入，与当前平台允许的 edit-mode 集合保持一致。
-
-### 加载期间的选择动作
-
-手动 loading 或当前候选请求处于加载状态时，纯选择字段保留已有值，暂停新选择、清空与标签移除。被阻止的动作不发送业务通知，也不提交模型。字段搜索仍可输入，disabled/readonly 不因此改写；需要禁止搜索时单独设置。
-
-延迟编辑层的清空和确认在此期间不可用，仍可取消或关闭。手动标记和当前请求都结束后，操作按正常规则恢复，并继续尊重禁用选项。Input、AutoComplete 等自由文本字段的 loading 继续允许文本编辑与清空，不套用选择值的暂停规则。
-
-option({ data }) 接收规范化 CascaderOptionInfo，data.raw 是原始选项，data.path 是根到当前的规范化路径；label({ data }) 接收字段展示项 key/value/label/closable/tagProps。arrow-icon({ focus, menuOpen }) 接收真实字段的聚焦和展开状态。read({ value, text }) 的 value 保留 null/undefined 及原模型形状。
-
-公开类型包含 CascaderBaseValue、CascaderOptionInfo、CascaderReadScope、CascaderEmits、CascaderSlots、CascaderExpose，可从根入口及 cascader 子入口导入。纯 CascaderPanel 只接收选项数组，不接管根候选加载函数。
-
-后续验收（尚未完成）：使用真实读屏器（如 VoiceOver、NVDA）及受支持的浏览器，检查字段名称、层级导航与展开状态、搜索与选择、单选和多选、虚拟列表及表单错误的实际播报。
 
 ## CSS Variables
 

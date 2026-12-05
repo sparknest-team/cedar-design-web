@@ -13,7 +13,7 @@ Provide language, size, direction and shared content to descendants. Configurati
 
 - `size`: ComponentSize
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Shared content
 
@@ -25,9 +25,7 @@ Supported descendants consume empty/loading slots; the provider does not render 
 
 Use [ThemeProvider](/en/components/theme-provider/) for themes. ConfigProvider handles locale, size, direction and shared content.
 
-## Usage notes
-
-### Configuration
+## Automatic text direction
 
 Inside a native `dir="auto"` or `<bdi>` scope, controls follow the text direction computed by the browser. For an input used as a popup reference, typing updates the popup direction. Direct assignments to `input.value` or `textarea.value` are detected on a shared timer, so the update can occur later. If a closed shadow root sets the direction on an internal slot, mirror that direction on the element passed into the slot.
 
@@ -65,10 +63,8 @@ global chooses injection scope only during setup and cannot switch dynamically; 
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { ConfigProviderInstance, ConfigProviderProps, ConfigProviderSlots } from '@cedar-design/ui-vue'
+import { ConfigProvider, type ConfigProviderInstance, type ConfigProviderProps } from '@cedar-design/ui-vue'
 ```
 
 Component subpath entries also export these types and configProviderProps. The internal injection context is not a public configuration method.

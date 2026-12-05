@@ -32,16 +32,6 @@ NavMenu 有两种清晰的使用方式：导航树使用 `options`，业务筛�
 
 ### 外观
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `options` | 导航结构 | 外观 |
-| `size` | 尺寸 | 外观 |
-| `mode` | 导航方向 | 外观 |
-<!-- demo-config-notes:end -->
-
 #### 尺寸
 
 NavMenu 支持 `xs`、`sm`、`md`、`lg` 和 `xl` 五档组件尺寸。
@@ -52,21 +42,13 @@ NavMenu 支持 `xs`、`sm`、`md`、`lg` 和 `xl` 五档组件尺寸。
 
 ### 层级与响应式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `options` | 导航结构 | 层级与响应式 |
-| `accordion` | 同层只展开一个分支 | 层级与响应式 |
-| `default-value` | 非受控初始选中值 | 层级与响应式 |
-| `collapsed` | 折叠状态，支持 v-model:collapsed | 层级与响应式 |
-| `mode` | 导航方向 | 层级与响应式 |
-<!-- demo-config-notes:end -->
-
 #### 多级菜单与手风琴
 
 `accordion` 让同一层级只展开一个分支；初始选中深层页面时，菜单会自动展开其祖先路径。
+
+`popup-layout="full"` 从入口底边开始，宽度占满视口，高度占满下方剩余视口区域。Maple 同名布局从整个筛选栏底边开始；移动端默认 full-width，桌面端默认 dropdown。
+
+局部亮暗主题统一由外层 `<c-theme-provider theme="dark">` 设置；本组件不再提供 theme 属性。嵌套区域可显式设置 theme="light"，库内弹层跟随所属 Provider。
 
 <demo src="./__demos__/sub-menu.vue" title="多级菜单与手风琴" desc="展示深层选中、祖先自动展开和同层手风琴行为。"></demo>
 
@@ -85,15 +67,6 @@ NavMenu 支持 `xs`、`sm`、`md`、`lg` 和 `xl` 五档组件尺寸。
 ## 导航入口与业务面板
 
 ### 独立入口与业务面板
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `mode` | 导航方向 | 独立入口与业务面板 |
-| `active-item` | 受控的具名 NavMenu.Item 激活项，支持 v-model:active-item | 独立入口与业务面板 |
-<!-- demo-config-notes:end -->
 
 `NavMenu.Item` 适合分类、地区和高级筛选等独立入口。它有自己的值和展开状态，不参与导航树的互斥选择。
 
@@ -135,19 +108,6 @@ Item 的标题默认跟随选中项，也可以通过 `#label` 保持固定标�
 
 ### 数据与状态控制
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `options` | 导航结构 | 数据与状态控制 |
-| `model-value` | 当前选中 key，支持 v-model；null 表示无选中 | 数据与状态控制 |
-| `expanded-keys` | 受控展开分支 | 数据与状态控制 |
-| `field-names` | key/label/children/disabled 字段映射 | 数据与状态控制 |
-| `disabled` | 全局禁用选择和用户展开 | 数据与状态控制 |
-| `default-value` | 非受控初始选中值 | 数据与状态控制 |
-<!-- demo-config-notes:end -->
-
 #### 受控选择与展开
 
 受控属性始终以父级传入值为准。示例可切换是否接受更新请求，以观察选择与展开状态的区别。
@@ -169,14 +129,6 @@ Item 的标题默认跟随选中项，也可以通过 `#label` 保持固定标�
 作用域插槽负责统一定制节点内容，选项本身也可以提供 VNode 或渲染函数。
 
 <demo src="./__demos__/custom-content.vue" title="插槽与 VNode" desc="通过 label、extra 插槽和 option 图标定制节点，导航层级仍由 options 管理。"></demo>
-
-## 使用说明
-
-### 配置说明
-
-`popup-layout="full"` 从入口底边开始，宽度占满视口，高度占满下方剩余视口区域。Maple 同名布局从整个筛选栏底边开始；移动端默认 full-width，桌面端默认 dropdown。
-
-局部亮暗主题统一由外层 `<c-theme-provider theme="dark">` 设置；本组件不再提供 theme 属性。嵌套区域可显式设置 theme="light"，库内弹层跟随所属 Provider。
 
 ## API
 
@@ -307,6 +259,17 @@ Item 还发出 `update:open`、入口 `click`，暴露 `select`、`close`、`set
 
 ## Types
 
+```ts
+import {
+  NavMenu,
+  NavMenuItem,
+  type NavMenuProps,
+  type NavMenuInstance,
+  type NavMenuItemProps,
+  type NavMenuItemInstance,
+} from '@cedar-design/ui-vue'
+```
+
 ### NavMenuOption
 
 ```ts
@@ -324,10 +287,6 @@ interface NavMenuOption {
 ```
 
 普通选项必须提供唯一且稳定的 key（自定义字段时使用映射后的 key）；数字 0 是合法 key。group/divider 可省略 key，但动态重排时建议显式提供。重复 key 或普通项缺失 key 会报错，避免选中路径混乱。show=false 的节点及其子树不渲染；禁用分支向下继承禁用。存在 children 的普通项负责展开，叶项负责选择。
-
-## 设计参考
-
-参考工作区 Naive UI 2.44.1 Menu 的 options 树、祖先路径和内容渲染设计；未引入 Naive UI 或 TreeMate 运行时依赖。浮层由本库 Trigger 提供，公开 API 使用 Cedar 命名约定。
 
 ## 阅读方向与键盘交互
 

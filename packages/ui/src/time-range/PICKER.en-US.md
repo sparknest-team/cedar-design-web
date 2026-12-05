@@ -5,7 +5,7 @@ permalink: /en/components/time-range-picker/
 
 # Time Range Picker
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Select the start and end times of a range.
 
 ## Basic examples
 
@@ -19,22 +19,13 @@ Preview configuration: `:default-value="['09:00:00', '18:00:00']"`.
 
 Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
 
+Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping endpoints or changing cross-day meaning. Time columns and start/end panels follow reading order. Left/Right moves focus visually, including across endpoints. Cedar Up/Down moves focus and Enter/Space selects; Maple Up/Down retains wheel selection semantics. Existing draft/confirmation configuration is preserved, and popovers inherit source field direction.
+
 <demo src="./__demos__/picker/range-grouping.en-US.vue"></demo>
 
 ## Format and presentation
 
 ### Format
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose        | Related examples   |
-| ------------- | -------------- | ------------------ |
-| `format`      | Display format | Format, Use12Hours |
-| `use12-hours` | 12-hour clock  | Use12Hours         |
-
-<!-- demo-config-notes:end -->
 
 - `format`: Controls the displayed format.
 
@@ -49,20 +40,6 @@ Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by
 ## Selection rules and interaction
 
 ### Disabled Parts
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration           | Purpose                                                                            | Related examples           |
-| ----------------------- | ---------------------------------------------------------------------------------- | -------------------------- |
-| `format`                | Display format                                                                     | Bounds, Panel Behavior     |
-| `disable-confirm`       | Skip confirmation                                                                  | No Confirm, Panel Behavior |
-| `step`                  | Hour/minute/second steps                                                           | Step                       |
-| `show-next-day`         | Show next day when end precedes start, disabling endpoint exchange on confirmation | Show Next Day              |
-| `hide-disabled-options` | Hide disabled time options                                                         | Panel Behavior             |
-
-<!-- demo-config-notes:end -->
 
 Preview configuration: `:default-value="['09:00:00', '18:00:00']"`, `:disabled-hours="() => [1, 2, 4, 14]"`, `:disabled-minutes="() => [1, 2, 3, 4, 14, 15, 16, 20, 50]"`, `:disabled-seconds="() => [1, 2, 3, 4, 5, 6, 7, 10, 14]"`.
 
@@ -80,7 +57,7 @@ Preview configuration: `:default-value="['09:00:00', '18:00:00']"`, `:disabled-h
 - `min`: Sets the lower bound.
 - `max`: Sets the upper bound.
 
-<demo src="./__demos__/bounds.vue"></demo>
+<demo src="./__demos__/bounds.en-US.vue"></demo>
 
 ### No Confirm
 
@@ -99,11 +76,7 @@ Preview configuration: `:default-value="['22:00:00', '06:00:00']"`, `show-next-d
 - `format`: Controls the displayed format.
 - `readonly`: Displays the current value without allowing edits.
 
-<demo src="./__demos__/panel-behavior.vue"></demo>
-
-## Reading direction
-
-Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping endpoints or changing cross-day meaning. Time columns and start/end panels follow reading order. Left/Right moves focus visually, including across endpoints. Cedar Up/Down moves focus and Enter/Space selects; Maple Up/Down retains wheel selection semantics. Existing draft/confirmation configuration is preserved, and popovers inherit source field direction.
+<demo src="./__demos__/panel-behavior.en-US.vue"></demo>
 
 ## API
 
@@ -134,6 +107,23 @@ Single-time events carry formatted strings and Date objects; range events carry 
 | `disable-confirm`       | Skip confirmation                                                                      | `boolean`                      | `false` |
 | `disabled`              | Disable interaction                                                                    | `boolean`                      | `false` |
 | `step`                  | Hour/minute/second steps                                                               | `object`                       | `-`     |
+
+### TimeRangePicker Events
+
+| Event               | When it fires                                        | Listener arguments                                                          |
+| ------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------- |
+| `update:modelValue` | Requests a v-model update when a value is committed. | `value: (string \| undefined)[]`                                            |
+| `change`            | The committed value changes.                         | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `select`            | The user selects a candidate and updates the draft.  | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `confirm`           | A valid selection is confirmed.                      | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+
+With `disable-confirm`, a valid selection confirms immediately. An unchanged value can still emit `confirm`; only a changed value emits `change`.
+
+## Types
+
+```ts
+import { TimeRangePicker, type TimeRangePickerInstance, type TimeRangePickerProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

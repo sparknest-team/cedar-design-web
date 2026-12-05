@@ -1,34 +1,12 @@
 <template>
   <div ref="host" class="table-capability-demo">
     <div class="table-capability-demo__actions">
-      <button
-        type="button"
-        data-table-action="layout"
-        @click="mode = mode === 'fixed' ? 'auto' : 'fixed'"
-      >
+      <button type="button" data-table-action="layout" @click="mode = mode === 'fixed' ? 'auto' : 'fixed'">
         Toggle column layout
       </button>
-      <button
-        type="button"
-        data-table-action="page"
-        @click="page = page === 1 ? 2 : 1"
-      >
-        Toggle current page
-      </button>
-      <button
-        type="button"
-        data-table-action="direction"
-        @click="toggleDirection"
-      >
-        Toggle reading direction
-      </button>
-      <button
-        type="button"
-        data-table-action="data"
-        @click="changed = !changed"
-      >
-        Replace data
-      </button>
+      <button type="button" data-table-action="page" @click="page = page === 1 ? 2 : 1">Toggle current page</button>
+      <button type="button" data-table-action="direction" @click="toggleDirection">Toggle reading direction</button>
+      <button type="button" data-table-action="data" @click="changed = !changed">Replace data</button>
     </div>
     <section data-table-case="core">
       <h4>Lightweight table</h4>
@@ -69,50 +47,50 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import TableCore from "../core";
-import "../core/style";
-import type { TableData } from "../types";
+import { computed, ref } from 'vue'
+import TableCore from '@cedar-design/ui-vue/table/core'
+import '@cedar-design/ui-vue/table/core/style'
+import type { TableData } from '@cedar-design/ui-vue/table'
 
 const copy = {
-  group: "Information",
-  name: "Name",
-  amount: "Amount",
-  note: "Note",
-  changed: "Updated row",
-  total: "Total"
-};
-const host = ref<HTMLElement>();
-const mode = ref<"fixed" | "auto">("fixed");
-const direction = ref<"ltr" | "rtl">();
-const page = ref(1);
-const changed = ref(false);
+  group: 'Information',
+  name: 'Name',
+  amount: 'Amount',
+  note: 'Note',
+  changed: 'Updated row',
+  total: 'Total',
+}
+const host = ref<HTMLElement>()
+const mode = ref<'fixed' | 'auto'>('fixed')
+const direction = ref<'ltr' | 'rtl'>()
+const page = ref(1)
+const changed = ref(false)
 const columns = computed(() => [
   {
     title: copy.group,
     children: [
       {
         title: copy.name,
-        dataIndex: "name",
+        dataIndex: 'name',
         width: 140,
         minWidth: 140,
-        fixed: "left" as const,
+        fixed: 'left' as const,
       },
       {
         title: copy.amount,
-        dataIndex: "amount",
+        dataIndex: 'amount',
         width: 220,
         minWidth: 220,
       },
     ],
   },
-  { title: copy.note, dataIndex: "note", width: 240, minWidth: 240 },
-]);
+  { title: copy.note, dataIndex: 'note', width: 240, minWidth: 240 },
+])
 const rows = computed(() =>
   changed.value
     ? [
         {
-          key: "changed",
+          key: 'changed',
           name: copy.changed,
           amount: 7,
           note: copy.note,
@@ -124,21 +102,19 @@ const rows = computed(() =>
         amount: index,
         note: `${copy.note} ${index}`,
       })),
-);
+)
 const summary = ({ data }: { data: TableData[] }) => [
   {
-    key: "total",
+    key: 'total',
     name: copy.total,
     amount: data.reduce((sum, row) => sum + row.amount, 0),
     note: copy.note,
   },
-];
+]
 const toggleDirection = () => {
-  const current =
-    direction.value ??
-    (host.value ? getComputedStyle(host.value).direction : "ltr");
-  direction.value = current === "rtl" ? "ltr" : "rtl";
-};
+  const current = direction.value ?? (host.value ? getComputedStyle(host.value).direction : 'ltr')
+  direction.value = current === 'rtl' ? 'ltr' : 'rtl'
+}
 </script>
 
 <style scoped>

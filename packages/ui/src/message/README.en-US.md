@@ -5,7 +5,7 @@ permalink: /en/components/message/
 
 # Message
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Show brief feedback about an action.
 
 ## Basic examples
 
@@ -17,23 +17,13 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Type
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                                            | Related examples |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| `status`      | Semantic status                                                                                                    | Appearance Lab   |
-| `position`    | Region of the message itself in the viewport: top/center/bottom, default top. Not positioned relative to a trigger | Appearance Lab   |
-| `closable`    | Show the close button                                                                                              | Appearance Lab   |
-| `duration`    | Auto-close duration in ms; `0` disables automatic closing                                                          | Appearance Lab   |
-| `variant`     | Visual emphasis                                                                                                    | Appearance Lab   |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/type.vue"></demo>
 
 ### Variant
+
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
+
+Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
 
 <demo src="./__demos__/variant.en-US.vue"></demo>
 
@@ -49,24 +39,13 @@ Enable the loading icon to set its display time in seconds. The example starts a
 
 ### Location
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content, icons and close-button spacing follow reading order. Direction changes do not alter message type, timers or closing. Programmatic calls use explicit configuration or document direction.
+
 <demo src="./__demos__/location.vue"></demo>
 
 ## Content and presentation
 
 ### Time
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                                                                            | Related examples |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| `status`      | Semantic status                                                                                                    | Component        |
-| `position`    | Region of the message itself in the viewport: top/center/bottom, default top. Not positioned relative to a trigger | Component        |
-| `closable`    | Show the close button                                                                                              | Component        |
-| `duration`    | Auto-close duration in ms; `0` disables automatic closing                                                          | Component        |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/time.vue"></demo>
 
@@ -81,6 +60,8 @@ Enable the loading icon to set its display time in seconds. The example starts a
 ### Component
 
 - `status`: Selects the semantic state.
+
+`Message.Component` forwards `id`, `class`, `style`, `aria-*` and native event listeners to its actual `role="alert"` region: the Cedar message root or the Maple inner visible panel. Each attribute is applied once. Required internal roles and classes remain; component lifecycle listeners such as `open` are not bound as DOM listeners. Native attributes update with the parent in both inline and Teleport modes. `dir` continues to determine reading direction. A function service `id` identifies the message for updates and is separate from a component native DOM `id`.
 
 <demo src="./__demos__/component.vue"></demo>
 
@@ -101,22 +82,6 @@ Enable the loading icon to set its display time in seconds. The example starts a
 <demo src="./__demos__/loading.vue"></demo>
 
 <demo src="./__demos__/multiple.vue"></demo>
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content, icons and close-button spacing follow reading order. Direction changes do not alter message type, timers or closing. Programmatic calls use explicit configuration or document direction.
-
-## Usage notes
-
-### Component attribute forwarding
-
-`Message.Component` forwards `id`, `class`, `style`, `aria-*` and native event listeners to its actual `role="alert"` region: the Cedar message root or the Maple inner visible panel. Each attribute is applied once. Required internal roles and classes remain; component lifecycle listeners such as `open` are not bound as DOM listeners. Native attributes update with the parent in both inline and Teleport modes. `dir` continues to determine reading direction. A function service `id` identifies the message for updates and is separate from a component native DOM `id`.
-
-### Configuration
-
-The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
-
-Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
 
 ## API
 
@@ -147,6 +112,14 @@ Exceptions from close/closed notification callbacks do not retain closed entries
 Function options additionally accept `onOpen / onOpened / onClose / onClosed`. Close callbacks receive the current `id`.
 
 ### Message Events
+
+| Event         | When it fires                              | Listener arguments |
+| ------------- | ------------------------------------------ | ------------------ |
+| `update:open` | The message requests dismissal with false. | `open: boolean`    |
+| `open`        | The enter transition starts.               | None               |
+| `opened`      | The enter transition finishes.             | None               |
+| `close`       | The leave transition starts.               | None               |
+| `closed`      | The leave transition finishes.             | None               |
 
 `update:open`, `open`, `opened`, `close`, and `closed`, emitted once per visibility cycle. When an initially open message hydrates, it skips the initial enter animation and emits `opened` after `open` on mount.
 
@@ -184,6 +157,12 @@ duration must be finite and nonnegative. Negative values, NaN and Infinity do no
 A teleported Message keeps its placement and actions through its leave transition when a Card is expanded.
 
 Messages automatically stay above active popups in the current document and track newly opened popups and explicit `zIndex` changes. They do not take over dialog focus or Esc handling. `--c-message-z-index` sets the minimum message stacking level. Custom mount containers must still avoid ancestor stacking contexts and clipping constraints.
+
+## Types
+
+```ts
+import { Message, type MessageInstance, type MessageProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

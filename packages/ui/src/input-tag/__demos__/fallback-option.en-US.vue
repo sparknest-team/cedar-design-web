@@ -1,18 +1,17 @@
 <script setup lang="ts">
+import { reactive, ref } from 'vue'
 
-import { reactive, ref } from "vue";
-
-const urls = ref(["https://vuejs.org", "https://github.com"]);
-const titles = reactive<Record<string, string>>({});
+const urls = ref(['https://vuejs.org', 'https://github.com'])
+const titles = reactive<Record<string, string>>({})
 const fallbackOption = (value: string | number) => ({
   value,
   label: titles[String(value)] ?? String(value),
-});
+})
 
 function loadTitles() {
-  // 实际应用由业务请求并更新映射；组件不发起请求。
-  titles["https://vuejs.org"] = "Vue.js";
-  titles["https://github.com"] = "GitHub";
+  // Your app requests data and updates the mapping.
+  titles['https://vuejs.org'] = 'Vue.js'
+  titles['https://github.com'] = 'GitHub'
 }
 </script>
 

@@ -13,21 +13,21 @@ const week = ref<0 | 1 | 6>(1)
 
 <template>
   <div class="entry-demo">
-    <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
-    <c-button @click="limited = !limited">{{ limited ? '移除日期限制' : '恢复日期限制' }}</c-button>
+    <p>Only February 2025 is selectable. Removing the limit keeps the selected value.</p>
+    <c-button @click="limited = !limited">{{ limited ? 'Remove date limits' : 'Restore date limits' }}</c-button>
     <c-space wrap>
-      <c-button @click="week = 0">周日起始</c-button>
-      <c-button @click="week = 1">周一起始</c-button>
-      <c-button @click="week = 6">周六起始</c-button>
+      <c-button @click="week = 0">Start on Sunday</c-button>
+      <c-button @click="week = 1">Start on Monday</c-button>
+      <c-button @click="week = 6">Start on Saturday</c-button>
     </c-space>
     <div>
-      <p>字段：管理输入与浮层；面板参数放在 date-picker-props。</p>
+      <p>Use date-picker-props to configure the calendar within the field.</p>
       <c-date
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
         v-model="fieldValue"
         :date-picker-props="{ dayStartOfWeek: week }"
-        placeholder="选择日期"
+        placeholder="Choose a date"
       />
     </div>
     <div>
@@ -39,7 +39,7 @@ const week = ref<0 | 1 | 6>(1)
         :day-start-of-week="week"
         :disable-confirm="false"
       />
-      <p>已提交：{{ panelValue }}</p>
+      <p>Saved: {{ panelValue }}</p>
     </div>
   </div>
 </template>

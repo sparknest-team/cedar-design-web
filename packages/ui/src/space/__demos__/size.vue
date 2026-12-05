@@ -10,14 +10,15 @@
       </c-radio-group>
     </div>
     <c-space :size="size">
-      <c-button status="primary">Item1</c-button>
-      <c-button status="primary">Item2</c-button>
-      <c-button status="primary">Item3</c-button>
+      <c-button status="primary">项目 1</c-button>
+      <c-button status="primary">项目 2</c-button>
+      <c-button status="primary">项目 3</c-button>
     </c-space>
   </div>
 </template>
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
+
 export default defineComponent({
   setup() {
     const size = ref('md')

@@ -11,10 +11,6 @@ Text input with controlled and uncontrolled values.
 
 With Vue 3.2–3.4, when multiple asynchronous components resolve in a different order on the server and client, generated IDs may cause floating labels to reference the wrong inputs. In this scenario, give each Input an `id` that is unique on the page and identical on the server and client, for example `<Input id="account-name" />`.
 
-## Reading direction
-
-The input inherits `dir` from its page or local scope. Affixes, clear actions and input groups follow reading order. Runtime changes retain the native editor, focus and selection; the browser handles caret movement, mixed text and composition without swapping editing keys. Parent rerenders preserve the native composition buffer; older selection-restoration tasks do not overwrite a newer composition.
-
 ## Basic examples
 
 ### Control Sizes
@@ -22,26 +18,15 @@ The input inherits `dir` from its page or local scope. Affixes, clear actions an
 - `size`: Controls the component size.
 - `variant`: Selects the visual variant.
 
+IME composition preserves the native text being entered; external model updates do not replace it before composition completes. Existing formatting and controlled-owner acceptance apply after completion. Queued restoration from an earlier input cannot replace the text or caret of a later edit or composition. Length limits and modifiers retain their existing post-composition input/commit timing.
+
 <demo src="../field-decorator/__demos__/control-sizes.en-US.vue"></demo>
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Appearance and states
 
 ### Appearance configuration comparison
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                  | Related examples             |
-| ------------- | ---------------------------------------- | ---------------------------- |
-| `placeholder` | Hint text                                | Form Feedback, Floating Hint |
-| `hint`        | Whether hint text floats                 | Form Feedback, Floating Hint |
-| `clearable`   | Whether to allow the input to be cleared | Form Feedback, Floating Hint |
-| `variant`     | Field appearance                         | Floating Hint                |
-
-<!-- demo-config-notes:end -->
 
 Choose an axis to compare its available values with the same content and model. Other settings remain unchanged while comparing.
 
@@ -49,7 +34,7 @@ Choose an axis to compare its available values with the same content and model. 
 
 ### Form Feedback
 
-<demo src="./__demos__/form-feedback.vue"></demo>
+<demo src="./__demos__/form-feedback.en-US.vue"></demo>
 
 ### Floating Hint
 
@@ -57,28 +42,13 @@ When `hint` is omitted it inherits InputGroup; the standalone library default is
 
 - `variant`: Selects the visual variant.
 
-<demo src="./__demos__/floating-hint.vue"></demo>
+<demo src="./__demos__/floating-hint.en-US.vue"></demo>
 
 ## Input content and layout
 
 ### Word Limit
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration     | Purpose                                                                                                                  | Related examples                |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
-| `placeholder`     | Hint text                                                                                                                | Word Limit, Prefix, Group       |
-| `clearable`       | Whether to allow the input to be cleared                                                                                 | Word Limit, Prefix, Group State |
-| `max-length`      | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | Word Limit                      |
-| `show-word-limit` | Show the character counter                                                                                               | Word Limit                      |
-| `default-value`   | Uncontrolled initial value; read only at creation, never written into the parent                                         | Group State                     |
-| `disabled`        | Disabled state; can inherit from Form                                                                                    | Group State                     |
-
-<!-- demo-config-notes:end -->
-
-<demo src="./__demos__/word-limit.vue"></demo>
+<demo src="./__demos__/word-limit.en-US.vue"></demo>
 
 `max-length` accepts a finite nonnegative number or `{ length, errorOnly? }`; `0` means unlimited. Object `length` follows the same numeric constraint and `errorOnly` is an optional boolean. Invalid values use Vue prop-validation diagnostics and fall back to no limit; null is treated as unset. Default slicing counts UTF-16 code units. Supply `word-length / word-slice` together for custom counting and slicing.
 
@@ -88,7 +58,9 @@ When `hint` is omitted it inherits InputGroup; the standalone library default is
 
 ### Prefix
 
-<demo src="./__demos__/prefix.vue"></demo>
+The input inherits `dir` from its page or local scope. Affixes, clear actions and input groups follow reading order. Runtime changes retain the native editor, focus and selection; the browser handles caret movement, mixed text and composition without swapping editing keys. Parent rerenders preserve the native composition buffer; older selection-restoration tasks do not overwrite a newer composition.
+
+<demo src="./__demos__/prefix.en-US.vue"></demo>
 
 ### Group
 
@@ -101,26 +73,11 @@ When `hint` is omitted it inherits InputGroup; the standalone library default is
 - `disabled`: Prevents user interaction.
 - `readonly`: Displays the current value without allowing edits.
 
-<demo src="./__demos__/group-state.vue"></demo>
+<demo src="./__demos__/group-state.en-US.vue"></demo>
 
 ## Value model and interaction
 
 ### Default Value
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration   | Purpose                                                                          | Related examples                               |
-| --------------- | -------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `clearable`     | Whether to allow the input to be cleared                                         | Event Pipeline, Clear icon and manual deletion |
-| `default-value` | Uncontrolled initial value; read only at creation, never written into the parent | Default Value                                  |
-| `aria-label`    | Native input accessible label                                                    | Default Value                                  |
-| `disabled`      | Disabled state; can inherit from Form                                            | Interaction state comparison                   |
-| `readonly`      | Readonly state; can inherit from Form                                            | Interaction state comparison                   |
-| `error`         | Error state; can inherit from FormItem                                           | Interaction state comparison                   |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/default-value.en-US.vue"></demo>
 
@@ -136,11 +93,11 @@ Set clear output to null. Clear with the icon, restore the initial value, then d
 
 Toggle the state, interact with the component, and restore editing using the controls outside the specimen. Error appearance alone does not run validation.
 
-<demo src="./__demos__/state-lab.vue"></demo>
+<demo src="./__demos__/state-lab.en-US.vue"></demo>
 
 ### Event Pipeline
 
-<demo src="./__demos__/event-pipeline.vue"></demo>
+<demo src="./__demos__/event-pipeline.en-US.vue"></demo>
 
 ### Commit approval
 
@@ -150,10 +107,6 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 
 <demo src="./__demos__/en-US/commit-protocol.vue"></demo>
 
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
 ## Loading and waiting
 
 ### Loading
@@ -162,63 +115,56 @@ Toggle loading to compare the default indicator and bottom line. The input remai
 
 <demo src="./__demos__/loading.en-US.vue"></demo>
 
-## Composition input
-
-IME composition preserves the native text being entered; external model updates do not replace it before composition completes. Existing formatting and controlled-owner acceptance apply after completion. Queued restoration from an earlier input cannot replace the text or caret of a later edit or composition. Length limits and modifiers retain their existing post-composition input/commit timing.
-
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop         | Type               | Default and scope                                                           |
-| ------------ | ------------------ | --------------------------------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Input Props
 
-| Parameter                 | Description                                                                                                              | Type                                                                  |                             Default                              |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | :--------------------------------------------------------------: |
-| model-value **(v-model)** | Bound value                                                                                                              | `string \| null`                                                      |                               `-`                                |
-| `loading`                 | Loading presentation; keeps the input editable                                                                           | `boolean`                                                             |                             `false`                              |
-| `loading-mode`            | Loading layout: default indicator or bottom line                                                                         | `default / line`                                                      |                            `default`                             |
-| model-modifiers           | `v-model` modifiers; supports `trim`                                                                                     | `{ trim?: boolean }`                                                  |                               `{}`                               |
-| default-value             | Uncontrolled initial value; read only at creation, never written into the parent                                         | `string`                                                              |                               `''`                               |
-| variant                   | Field appearance                                                                                                         | `'filled' \| 'outline' \| 'standard'`                                 |                           `'outline'`                            |
-| size                      | Input size                                                                                                               | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                |                              `'md'`                              |
-| clearable                 | Whether to allow the input to be cleared                                                                                 | `boolean`                                                             |                             `false`                              |
-| empty-value               | Clear output; omission clears to an empty string and manual deletion is unchanged                                        | `string \| null \| (() => string \| null)`                            |                           `undefined`                            |
-| disabled                  | Disabled state; can inherit from Form                                                                                    | `boolean`                                                             |                               `-`                                |
-| readonly                  | Readonly state; can inherit from Form                                                                                    | `boolean`                                                             |                               `-`                                |
-| error                     | Error state; can inherit from FormItem                                                                                   | `boolean`                                                             |                               `-`                                |
-| placeholder               | Hint text                                                                                                                | `string`                                                              |                               `-`                                |
-| hint                      | Whether hint text floats                                                                                                 | `boolean`                                                             | Inherits when unset; defaults to `false` when used independently |
-| line                      | Whether to draw a border or underline                                                                                    | `boolean`                                                             |                              `true`                              |
-| text-color                | Input text color                                                                                                         | `string`                                                              |                               `-`                                |
-| focus-color               | Focused hint and supported border colors; does not control the caret                                                     | `string`                                                              |                               `-`                                |
-| blur-color                | Unfocused hint color                                                                                                     | `string`                                                              |                               `-`                                |
-| aria-label                | Native input accessible label                                                                                            | `string`                                                              |                               `-`                                |
-| autofocus                 | Focus automatically after mount                                                                                          | `boolean`                                                             |                             `false`                              |
-| enterkeyhint              | Mobile virtual-keyboard enter-key hint                                                                                   | `string`                                                              |                               `-`                                |
-| max-length                | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| { length: number; errorOnly?: boolean }`                   |                               `0`                                |
-| show-word-limit           | Show the character counter                                                                                               | `boolean`                                                             |                             `false`                              |
-| word-length               | Length-counting function                                                                                                 | `(value: string) => number`                                           |                               `-`                                |
-| word-slice                | Text-slicing function, used with wordLength                                                                              | `(value: string, maxLength: number) => string`                        |                               `-`                                |
-| `type`                    | Input type: text/password/number/tel/email                                                                               | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` |                              `text`                              |
-| `edit-mode`               | Editor mode; inherits FormItem/Form                                                                                      | `direct / click / dblclick`                                           |                           `undefined`                            |
-| `read-pretty`             | Reading presentation; inherits FormItem/Form                                                                             | `boolean`                                                             |                           `undefined`                            |
-| `open`                    | Controlled editor visibility in deferred modes                                                                           | `boolean`                                                             |                           `undefined`                            |
-| `default-open`            | Uncontrolled initial editor visibility; creation-only                                                                    | `boolean`                                                             |                             `false`                              |
-| `before-commit`           | Deferred save approval: (payload, done, context)                                                                         | `BeforeFieldCommit`                                                   |                           `undefined`                            |
-| `popup-container`         | Deferred editor portal target; false renders in place                                                                    | `PopupContainer`                                                      |                           `undefined`                            |
+| Parameter                 | Description                                                                                                                                                                                      | Type                                                                  |                             Default                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | :--------------------------------------------------------------: |
+| model-value **(v-model)** | Bound value                                                                                                                                                                                      | `string \| null`                                                      |                               `-`                                |
+| `loading`                 | Loading presentation; keeps the input editable                                                                                                                                                   | `boolean`                                                             |                             `false`                              |
+| `loading-mode`            | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line`                                                      |                            `default`                             |
+| model-modifiers           | `v-model` modifiers; supports `trim`                                                                                                                                                             | `{ trim?: boolean }`                                                  |                               `{}`                               |
+| default-value             | Uncontrolled initial value; read only at creation, never written into the parent                                                                                                                 | `string`                                                              |                               `''`                               |
+| variant                   | Field appearance                                                                                                                                                                                 | `'filled' \| 'outline' \| 'standard'`                                 |                           `'outline'`                            |
+| size                      | Input size                                                                                                                                                                                       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                |                              `'md'`                              |
+| clearable                 | Whether to allow the input to be cleared                                                                                                                                                         | `boolean`                                                             |                             `false`                              |
+| empty-value               | Clear output; omission clears to an empty string and manual deletion is unchanged                                                                                                                | `string \| null \| (() => string \| null)`                            |                           `undefined`                            |
+| disabled                  | Disabled state; can inherit from Form                                                                                                                                                            | `boolean`                                                             |                               `-`                                |
+| readonly                  | Readonly state; can inherit from Form                                                                                                                                                            | `boolean`                                                             |                               `-`                                |
+| error                     | Error state; can inherit from FormItem                                                                                                                                                           | `boolean`                                                             |                               `-`                                |
+| placeholder               | Hint text                                                                                                                                                                                        | `string`                                                              |                               `-`                                |
+| hint                      | Whether hint text floats                                                                                                                                                                         | `boolean`                                                             | Inherits when unset; defaults to `false` when used independently |
+| line                      | Whether to draw a border or underline                                                                                                                                                            | `boolean`                                                             |                              `true`                              |
+| text-color                | Input text color                                                                                                                                                                                 | `string`                                                              |                               `-`                                |
+| focus-color               | Focused hint and supported border colors; does not control the caret                                                                                                                             | `string`                                                              |                               `-`                                |
+| blur-color                | Unfocused hint color                                                                                                                                                                             | `string`                                                              |                               `-`                                |
+| aria-label                | Native input accessible label                                                                                                                                                                    | `string`                                                              |                               `-`                                |
+| autofocus                 | Focus automatically after mount                                                                                                                                                                  | `boolean`                                                             |                             `false`                              |
+| enterkeyhint              | Mobile virtual-keyboard enter-key hint                                                                                                                                                           | `string`                                                              |                               `-`                                |
+| max-length                | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit                                                                         | `number \| { length: number; errorOnly?: boolean }`                   |                               `0`                                |
+| show-word-limit           | Show the character counter                                                                                                                                                                       | `boolean`                                                             |                             `false`                              |
+| word-length               | Length-counting function                                                                                                                                                                         | `(value: string) => number`                                           |                               `-`                                |
+| word-slice                | Text-slicing function, used with wordLength                                                                                                                                                      | `(value: string, maxLength: number) => string`                        |                               `-`                                |
+| `type`                    | Input type: text/password/number/tel/email                                                                                                                                                       | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` |                              `text`                              |
+| `edit-mode`               | Editor mode; inherits FormItem/Form                                                                                                                                                              | `direct / click / dblclick`                                           |                           `undefined`                            |
+| `read-pretty`             | Reading presentation; inherits FormItem/Form                                                                                                                                                     | `boolean`                                                             |                           `undefined`                            |
+| `open`                    | Controlled editor visibility in deferred modes                                                                                                                                                   | `boolean`                                                             |                           `undefined`                            |
+| `default-open`            | Uncontrolled initial editor visibility; creation-only                                                                                                                                            | `boolean`                                                             |                             `false`                              |
+| `before-commit`           | Deferred save approval: (payload, done, context)                                                                                                                                                 | `BeforeFieldCommit`                                                   |                           `undefined`                            |
+| `popup-container`         | Deferred editor portal target; false renders in place                                                                                                                                            | `PopupContainer`                                                      |                           `undefined`                            |
+| `empty-values`            | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                   | `readonly unknown[]`                                                  |                            Inherited                             |
+| `empty-text`              | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                           | `string`                                                              |                              `'-'`                               |
 
 `disabled / readonly / size` resolve from child → InputGroup → FormItem/Form → library defaults; Cedar size also supports ConfigProvider. `clearable` applies only to nonempty editable inputs: PC shows it on hover/focus, while touch devices and Maple keep it visible. Native name/id/aria-_/data-_ reach the input; class/style stay on the wrapper. The component manages the value, type, disabled/readonly state and length policy.
 
+Supports `edit-mode`: `direct / click / dblclick`. Inherits FormItem/Form when unset; standalone usage defaults to direct. readPretty displays plain text; popup editing updates v-model after confirmation by default. Optional before-commit can intercept saving after candidate validation. See the Form documentation for usage and comparison demos.
+
+When neither loading nor commit waiting is active, Input preserves native aria-busy metadata. Internal busy takes precedence over an external false hint. Setting aria-busy alone does not create an indicator or async task.
+
 ### Input Events
+
+Deferred `change` preserves the real confirmation event when available (for example, the save button). Programmatic editor handoff has no DOM event, so its second argument is optional. The event target can be the confirmation control rather than the input. `change` is a notification: its returned Promise is not awaited; use `before-commit` to approve asynchronous saves.
 
 | Event               | Description                                   | Arguments                               |
 | ------------------- | --------------------------------------------- | --------------------------------------- |
@@ -252,6 +198,8 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ### InputPassword Props
 
+InputPassword forwards all Input props, events and slots. `open` controls only the deferred editor; direct mode has no editor. Initial `open`/default-`open` does not request an initialization close, and later default-`open` changes do not reopen the editor.
+
 | Parameter          | Description                                                 | Type      | Default |
 | ------------------ | ----------------------------------------------------------- | --------- | :-----: |
 | visibility-toggle  | Whether to show the password-visibility toggle              | `boolean` | `true`  |
@@ -279,35 +227,31 @@ InputPassword supports all Input props, events, slots and methods.
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { InputProps } from '@cedar-design/ui-vue'
+import {
+  Input,
+  InputGroup,
+  InputGroupLabel,
+  InputPassword,
+  type InputGroupInstance,
+  type InputGroupLabelInstance,
+  type InputGroupProps,
+  type InputInstance,
+  type InputPasswordInstance,
+  type InputPasswordProps,
+  type InputProps,
+} from '@cedar-design/ui-vue'
 ```
 
 Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
-### Form presentation inheritance
-
-Supports `edit-mode`: `direct / click / dblclick`. Inherits FormItem/Form when unset; standalone usage defaults to direct. readPretty displays plain text; popup editing updates v-model after confirmation by default. Optional before-commit can intercept saving after candidate validation. See the Form documentation for usage and comparison demos.
-
-### Input caret theme
+## CSS Variables
 
 | CSS variable            | Default        | Description                                            |
 | ----------------------- | -------------- | ------------------------------------------------------ |
 | `--c-input-caret-color` | `currentColor` | Caret color, independently overridable from text color |
 
 `--c-field-caret-color` sets the shared caret color, defaulting to `currentColor`. `--c-input-caret-color` overrides this component and defaults to `var(--c-field-caret-color)`.
-
-Deferred `change` preserves the real confirmation event when available (for example, the save button). Programmatic editor handoff has no DOM event, so its second argument is optional. The event target can be the confirmation control rather than the input. `change` is a notification: its returned Promise is not awaited; use `before-commit` to approve asynchronous saves.
-
-InputPassword forwards all Input props, events and slots. `open` controls only the deferred editor; direct mode has no editor. Initial `open`/default-`open` does not request an initialization close, and later default-`open` changes do not reopen the editor.
-
-### Native busy metadata
-
-When neither loading nor commit waiting is active, Input preserves native aria-busy metadata. Internal busy takes precedence over an external false hint. Setting aria-busy alone does not create an indicator or async task.
-
-## CSS Variables
 
 <!-- component-css-variables:start -->
 

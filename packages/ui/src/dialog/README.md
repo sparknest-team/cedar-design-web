@@ -18,18 +18,6 @@ permalink: /components/dialog/
 
 ### 函数调用
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 确认框、弹出层表单、简洁模式 |
-| `type` | 类型图标：`info` `success` `warning` `error` | 确认框、简洁模式 |
-| `message` | 内容（也可用 default 插槽） | 确认框、简洁模式 |
-| `before-close` | 返回 boolean/Promise 或调用 done；首次完成生效 | 弹出层表单 |
-| `simple` | 简洁布局（紧凑 padding、footer 居中） | 简洁模式 |
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/global.vue"></demo>
 
 ### Alert
@@ -66,17 +54,6 @@ permalink: /components/dialog/
 
 ### 弹窗尺寸与长内容
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 去除内容边距、最大高度 |
-| `body-style` | 内容区 style | 去除内容边距、最大高度 |
-| `width` | 宽度 | 弹窗尺寸与长内容 |
-| `fullscreen` | 全屏 | 弹窗尺寸与长内容 |
-<!-- demo-config-notes:end -->
-
 分别打开弹窗，比较宽度、全屏或长内容的可视范围；关闭当前弹窗后再打开另一种布局。
 
 <details>
@@ -104,18 +81,9 @@ permalink: /components/dialog/
 
 ### 可拖动
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
+标题拖动只由发起手势的主指针控制。停用 `draggable`、关闭、进入全屏、丢失指针捕获或所属窗口失焦、停用以及卸载都会结束当前手势并释放监听和捕获。重新启用后需发起新手势，不会接续旧指针；停用保留当前偏移，全屏和原有关闭结束后的重置恢复默认位置。监听归属标题元素所在文档。
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `unmount-on-close` | 关闭后卸载 | 定制按钮文字、高级属性 |
-| `draggable` | 可拖动 | 可拖动 |
-| `confirm-button-text` | 确认按钮文案 | 定制按钮文字 |
-| `cancel-button-text` | 取消按钮文案 | 定制按钮文字 |
-| `footer` | 是否展示 footer 区域 | 高级属性 |
-| `type` | 类型图标：`info` `success` `warning` `error` | 高级属性 |
-<!-- demo-config-notes:end -->
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、标题与动作间距使用逻辑起止位置；外部弹层继承来源方向。关闭、确认、取消和未提交状态不因方向切换改变。
 
 <demo src="./__demos__/draggable.vue"></demo>
 
@@ -145,16 +113,6 @@ permalink: /components/dialog/
 
 ### 异步关闭
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `before-close` | 返回 boolean/Promise 或调用 done；首次完成生效 | 异步关闭、before 钩子与 done 兼容 |
-| `title` | 标题 | 异步关闭 |
-| `message` | 内容（也可用 default 插槽） | 异步关闭 |
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/async.vue"></demo>
 
 ### 关闭守卫
@@ -164,6 +122,9 @@ permalink: /components/dialog/
 
 只记录日志的同步钩子应显式 return true；同步 undefined 表示仍在等待回调。注意：以前返回 `Promise<void>` 却不调用 done 的异步钩子，现在会在 Promise 完成后放行。
 
+before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
+
+函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或 Vue 错误通道传递；回调返回 Promise 不控制 loading 或关闭。
 
 <demo src="./__demos__/guard-protocol.vue"></demo>
 
@@ -172,20 +133,6 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 
 
 守卫统一使用 `(payload, done, context)`：关闭 payload 为 `{ action }`，切换和提交为 `{ value, previousValue }`，Popup 为 `{ reason }`。context 提供 `signal` 和可选原始 `event`。返回 boolean/Promise，或调用 done()/done(false)；同步 void 等待 done，Promise&lt;void&gt; 放行。首次完成生效。等待期间自动管理 loading/disabled，取消后旧结果失效，不暴露内部按钮 refs。
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、标题与动作间距使用逻辑起止位置；外部弹层继承来源方向。关闭、确认、取消和未提交状态不因方向切换改变。
-
-## 使用说明
-
-### 异步操作反馈
-before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
-
-函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或 Vue 错误通道传递；回调返回 Promise 不控制 loading 或关闭。
-
-### 拖动与取消
-标题拖动只由发起手势的主指针控制。停用 `draggable`、关闭、进入全屏、丢失指针捕获或所属窗口失焦、停用以及卸载都会结束当前手势并释放监听和捕获。重新启用后需发起新手势，不会接续旧指针；停用保留当前偏移，全屏和原有关闭结束后的重置恢复默认位置。监听归属标题元素所在文档。
 
 ## API
 
@@ -276,6 +223,10 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 所有函数式 Dialog 默认使用简洁布局（`simple: true`）并隐藏右上角关闭按钮（`closable: false`），仍可通过传入参数或全局默认配置显式覆盖。
 
 ## Types
+
+```ts
+import { Dialog, type DialogProps, type DialogInstance } from '@cedar-design/ui-vue'
+```
 
 ### DialogConfig
 

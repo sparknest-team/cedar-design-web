@@ -22,18 +22,6 @@ permalink: /components/table-column-manager/
 
 ### 与 Table 组合：不分组
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `open` | 抽屉是否可见（`v-model:open`） | 按钮切换抽屉 / 弹窗 |
-| `columns` | 当前表格列，确认时拼回完整列定义 | 按钮切换抽屉 / 弹窗 |
-| `options` | 左侧列定义 | 按钮切换抽屉 / 弹窗 |
-| `drawer-title` | 抽屉标题 | 按钮切换抽屉 / 弹窗 |
-| `inline` | 是否只渲染内联面板（不渲染抽屉） | 按钮切换抽屉 / 弹窗 |
-<!-- demo-config-notes:end -->
-
 普通数组形式的 `columnDefinitions`，覆盖必选列、左右冻结、列宽调整、插槽、重命名和表头快捷操作。
 
 <demo src="./__demos__/with-table-ungrouped.vue"></demo>
@@ -81,7 +69,6 @@ const state: ColumnManagerState = {
   layout: [],
 }
 ```
-
 
 
 ```ts
@@ -198,7 +185,7 @@ const manager = useTableColumnManager({
 | loadCatalog | 手动触发 `loadOptions`   | `Promise<void>`       |
 | resetInitialKeys | 以当前选择重置新增列判断的基准 | `void` |
 
-### `useTableColumnManager`
+### useTableColumnManager
 
 推荐与 `c-table` 组合使用。返回 `columns`、`state`、`restore`、`managerProps`、`HeaderAction` 等，其中
 `HeaderAction` 直接通过 `inject` 获取上下文，模板中只需：
@@ -256,6 +243,12 @@ const manager = useTableColumnManager({
 `buildColumnsResult` / `stateFromColumns` / `applyColumnEdit` / `applyColumnFixed` / `applyInsertToLayout` / `mapLeafColumns` 等用于外部组合时拼装、编辑分组、冻结重排。扁平叶子列表请在业务侧从 `columns` 自行遍历，不必依赖 Table 导出。
 
 目录加载、远程搜索分别持有等待状态，旧任务不能解除新任务的等待。`loadOptions` 在创建时、函数更换时以及显式 `loadCatalog` 调用时读取；当前请求失败通过 `load-error` 通知，`source` 区分目录和搜索，失效请求不再通知。手动调用 `loadCatalog` 的 Promise 仍会拒绝，由调用方处理；自动加载和搜索的错误由事件报告。普通通知事件返回的 Promise 不驱动加载。hook 目录读取/远程搜索使用最新目录代次，restore 有独立代次，更新的列编辑或卸载令旧恢复结果失效。
+
+## Types
+
+```ts
+import { TableColumnManager, type TableColumnManagerProps, type TableColumnManagerInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

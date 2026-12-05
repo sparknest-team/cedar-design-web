@@ -1,59 +1,50 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
-const variants = ["outline", "filled", "standard"] as const;
-const size = ref<(typeof sizes)[number]>("md");
-const variant = ref<(typeof variants)[number]>("outline");
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
+const variants = ['outline', 'filled', 'standard'] as const
+const size = ref<(typeof sizes)[number]>('md')
+const variant = ref<(typeof variants)[number]>('outline')
 const options = [
-  { value: "beijing", label: "Beijing" },
-  { value: "shanghai", label: "Shanghai" },
-];
-const cascaderOptions = [{ value: "china", label: "China", children: options }];
+  { value: 'beijing', label: 'Beijing' },
+  { value: 'shanghai', label: 'Shanghai' },
+]
+const cascaderOptions = [{ value: 'china', label: 'China', children: options }]
 
-const inputValue = ref("Beijing");
-const selectValue = ref("beijing");
-const cascaderValue = ref("beijing");
-const selectMultiple = ref(["beijing", "shanghai"]);
-const cascaderMultiple = ref(["beijing", "shanghai"]);
-const selectOverflow = ref(["long", "beijing", "shanghai"]);
-const cascaderOverflow = ref(["long", "beijing", "shanghai"]);
+const inputValue = ref('Beijing')
+const selectValue = ref('beijing')
+const cascaderValue = ref('beijing')
+const selectMultiple = ref(['beijing', 'shanghai'])
+const cascaderMultiple = ref(['beijing', 'shanghai'])
+const selectOverflow = ref(['long', 'beijing', 'shanghai'])
+const cascaderOverflow = ref(['long', 'beijing', 'shanghai'])
 const selectedOptions = [
   ...options,
   {
-    value: "long",
+    value: 'long',
     label:
-      "A very long selected option label for overflow comparison — full text preview keeps the selected value unchanged.",
+      'A very long selected option label for overflow comparison — full text preview keeps the selected value unchanged.',
   },
-];
-const selectedCascaderOptions = [
-  { value: "china", label: "China", children: selectedOptions },
-];
+]
+const selectedCascaderOptions = [{ value: 'china', label: 'China', children: selectedOptions }]
 function resetSelections() {
-  inputValue.value = "Beijing";
-  selectValue.value = "beijing";
-  cascaderValue.value = "beijing";
-  selectMultiple.value = ["beijing", "shanghai"];
-  cascaderMultiple.value = ["beijing", "shanghai"];
-  selectOverflow.value = ["long", "beijing", "shanghai"];
-  cascaderOverflow.value = ["long", "beijing", "shanghai"];
+  inputValue.value = 'Beijing'
+  selectValue.value = 'beijing'
+  cascaderValue.value = 'beijing'
+  selectMultiple.value = ['beijing', 'shanghai']
+  cascaderMultiple.value = ['beijing', 'shanghai']
+  selectOverflow.value = ['long', 'beijing', 'shanghai']
+  cascaderOverflow.value = ['long', 'beijing', 'shanghai']
 }
 </script>
 <template>
-  <section
-    aria-label="Form control size comparison"
-    class="control-size-comparison"
-  >
+  <section aria-label="Form control size comparison" class="control-size-comparison">
     <c-space wrap :size="12">
       <c-radio-group v-model="size" aria-label="Comparison size">
-        <c-radio v-for="item in sizes" :key="item" :value="item">{{
-          item
-        }}</c-radio>
+        <c-radio v-for="item in sizes" :key="item" :value="item">{{ item }}</c-radio>
       </c-radio-group>
       <c-radio-group v-model="variant" aria-label="Comparison variant">
-        <c-radio v-for="item in variants" :key="item" :value="item">{{
-          item
-        }}</c-radio>
+        <c-radio v-for="item in variants" :key="item" :value="item">{{ item }}</c-radio>
       </c-radio-group>
     </c-space>
     <div class="control-size-comparison__grid">
@@ -68,12 +59,7 @@ function resetSelections() {
       <div data-control="Select">
         <p>Select</p>
         <c-form-item layout="vertical" hide-label>
-          <c-select
-            :size="size"
-            :variant="variant"
-            :options="options"
-            placeholder="Select"
-          />
+          <c-select :size="size" :variant="variant" :options="options" placeholder="Select" />
         </c-form-item>
       </div>
       <div data-control="Date">
@@ -90,59 +76,32 @@ function resetSelections() {
       </div>
       <div data-control="AutoComplete">
         <p>AutoComplete</p>
-        <c-auto-complete
-          :size="size"
-          :variant="variant"
-          :options="options"
-          placeholder="AutoComplete"
-        />
+        <c-auto-complete :size="size" :variant="variant" :options="options" placeholder="AutoComplete" />
       </div>
       <div data-control="Cascader">
         <p>Cascader</p>
-        <c-cascader
-          :size="size"
-          :variant="variant"
-          :options="cascaderOptions"
-          placeholder="Cascader"
-        />
+        <c-cascader :size="size" :variant="variant" :options="cascaderOptions" placeholder="Cascader" />
       </div>
       <div data-control="DateRange">
         <p>DateRange</p>
-        <c-date-range
-          :size="size"
-          :variant="variant"
-          :placeholder="['Start', 'End']"
-        />
+        <c-date-range :size="size" :variant="variant" :placeholder="['Start', 'End']" />
       </div>
       <div data-control="TimeRange">
         <p>TimeRange</p>
-        <c-time-range
-          :size="size"
-          :variant="variant"
-          :placeholder="['Start', 'End']"
-        />
+        <c-time-range :size="size" :variant="variant" :placeholder="['Start', 'End']" />
       </div>
     </div>
 
-    <section
-      aria-label="Selected control size comparison"
-      class="control-size-comparison__states"
-    >
+    <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <c-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — 有值、可清空与多选不换行</span>
+        <span>Selected, clearable and single-line multiple values</span>
         <span>Hover or focus truncated text; tap on touch screens</span>
         <c-button size="sm" variant="outline" @click="resetSelections">Reset</c-button>
       </c-space>
       <div class="control-size-comparison__grid">
         <div data-control="InputValue">
           <p>Input · clearable</p>
-          <c-input
-            v-model="inputValue"
-            :size="size"
-            :variant="variant"
-            clearable
-            placeholder="Input value"
-          />
+          <c-input v-model="inputValue" :size="size" :variant="variant" clearable placeholder="Input value" />
         </div>
         <div data-control="ButtonReference">
           <p>Button · reference</p>

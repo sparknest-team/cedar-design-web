@@ -32,19 +32,6 @@ Cedar Table 支持排序、行选择和远程数据等功能；Maple Table 是�
 
 ### 列宽配置场景
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 列宽配置场景、固定列、分组表头与固定列 |
-| `data` | 表格的数据 | 列宽配置场景、固定列、分组表头与固定列 |
-| `pagination` | 分页的属性配置 | 列宽配置场景、布局、自适应与拖拽调宽 |
-| `bordered` | 是否显示边框 | 分组表头与固定列、布局、自适应与拖拽调宽 |
-| `sticky-pagination` | 分页相对页面/外层滚动容器吸底；数字为距底部偏移（px） | 列宽配置场景 |
-| `row-selection` | 表格的行选择器配置 | 列宽配置场景 |
-<!-- demo-config-notes:end -->
-
 表格宽度和列宽是两层配置：`style="width: 100%"` 或 `style="width: 480px"` 控制外层容器，`columns` 中的 `width` / `minWidth` 控制各列。无需设置 `scroll.x` 或 `scroll.y`。
 
 横向滚动需要表格外层有可确定的可用宽度；在 flex 或 grid 布局中，必要时给包含表格的项目设置 `min-width: 0` 或明确宽度，避免内容将祖先撑宽。
@@ -104,19 +91,6 @@ Cedar Table 支持排序、行选择和远程数据等功能；Maple Table 是�
 
 ### 分组表头
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 分组表头、文本省略和提示、单元格合并 |
-| `data` | 表格的数据 | 分组表头、文本省略和提示、单元格合并 |
-| `bordered` | 是否显示边框 | 分组表头、单元格合并 |
-| `span-method` | 单元格合并方法（索引从数据项开始计数） | 单元格合并 |
-| `row-selection` | 表格的行选择器配置 | 单元格合并 |
-| `span-all` | 是否让合并方法的索引包含所有 | 单元格合并 |
-<!-- demo-config-notes:end -->
-
 `columns` 内可以设置 `children`，用于表头分组。
 
 <demo src="./__demos__/columns-children.vue"></demo>
@@ -145,19 +119,6 @@ Cedar Table 支持排序、行选择和远程数据等功能；Maple Table 是�
 ## 滚动与粘性定位
 
 ### 纵向滚动（height）
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 纵向滚动（height）、流体高度（max-height）、固定列 + 固定表头 |
-| `data` | 表格的数据 | 纵向滚动（height）、流体高度（max-height）、固定列 + 固定表头 |
-| `pagination` | 分页的属性配置 | 纵向滚动（height）、流体高度（max-height）、固定列 + 固定表头 |
-| `height` | 表格高度。设置后表头固定，表体滚动。数字单位为 px | 纵向滚动（height）、固定列 + 固定表头 |
-| `sticky-header` | 表头相对页面/外层滚动容器吸顶；数字为距顶部偏移（px） | 表头吸顶（页面滚动）、粘性表头、分页与横向滚动条 |
-| `sticky-pagination` | 分页相对页面/外层滚动容器吸底；数字为距底部偏移（px） | 分页吸底（页面滚动）、粘性表头、分页与横向滚动条 |
-<!-- demo-config-notes:end -->
 
 通过 `height` 开启固定高度：表头固定，表体纵向滚动。
 
@@ -236,19 +197,6 @@ sticky-header 与 sticky-pagination 相对页面或外层滚动容器定位。�
 
 ### 行选择器
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 行选择器、行选择器(单选框)、展开行 |
-| `data` | 表格的数据 | 行选择器、行选择器(单选框)、展开行 |
-| `row-selection` | 表格的行选择器配置 | 行选择器、行选择器(单选框)、树形数据展示 |
-| `draggable` | 表格拖拽排序的配置 | 可拖拽表格、拖拽锚点 |
-| `selected-keys` | 已选择的行（受控模式）优先于 `rowSelection` | 行选择器 |
-| `pagination` | 分页的属性配置 | 行选择器 |
-<!-- demo-config-notes:end -->
-
 通过设置 `row-selection` 开启行选择器。
 
 <demo src="./__demos__/row-selection.vue"></demo>
@@ -309,18 +257,6 @@ Cedar Table 在 SSR 首屏需要应用默认筛选时，请通过 `:columns` 数
 
 ### 自定义表头 / 列管理
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 自定义表头 / 列管理、自定义筛选菜单、自定义渲染 |
-| `data` | 表格的数据 | 自定义表头 / 列管理、自定义筛选菜单、自定义渲染 |
-| `pagination` | 分页的属性配置 | 自定义表头 / 列管理 |
-| `size` | 表格的大小 | 自定义表头 / 列管理 |
-| `row-class` | 表格行元素的类名。 | 自定义表格元素 |
-<!-- demo-config-notes:end -->
-
 Table **不内置**列管理。通过扩展点与外部 `TableColumnManager` 组合：
 
 - `extra-column`：末尾扩展列（如设置图标），内容用 `#extra-column-header` / `#extra-column-cell`；默认宽度 **28px**，可通过 `extraColumn: { width: number }` 覆盖
@@ -360,19 +296,6 @@ Table **不内置**列管理。通过扩展点与外部 `TableColumnManager` 组
 
 ### 子树懒加载
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 子树懒加载、异步目录、虚拟列表 |
-| `data` | 表格的数据 | 子树懒加载、异步目录、虚拟列表 |
-| `pagination` | 分页的属性配置 | 异步目录、虚拟列表 |
-| `load-more` | 数据懒加载函数，传入时开启懒加载功能 | 子树懒加载 |
-| `size` | 表格的大小 | 异步目录 |
-| `row-selection` | 表格的行选择器配置 | 虚拟列表 |
-<!-- demo-config-notes:end -->
-
 通过 `load-more` 属性可以开启子树懒加载功能。
 开启子树懒加载功能后，需要在无子树节点标注 `isLeaf: true`，没有标注且没有 `children` 属性的节点会认为需要子树懒加载处理。
 `load-more` 属性有提供 `done` 函数进行回调，可以在回调中传入懒加载的子树。如果 `done` 函数没有传入数据会认为懒加载失败，此节点可以再次触发懒加载。
@@ -399,19 +322,6 @@ Table **不内置**列管理。通过扩展点与外部 `TableColumnManager` 组
 ## 业务组合
 
 ### 关联业务行与列类型
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 表格的列描述信息 | 任务筛选与数据联动、表格属性 |
-| `data` | 表格的数据 | 任务筛选与数据联动、表格属性 |
-| `pagination` | 分页的属性配置 | 任务筛选与数据联动 |
-| `bordered` | 是否显示边框 | 表格属性 |
-| `hoverable` | 是否显示选中效果 | 表格属性 |
-| `stripe` | 是否开启斑马纹效果 | 表格属性 |
-<!-- demo-config-notes:end -->
 
 使用 `defineTableConfig<User>` 将数据、列路径、渲染、排序和筛选回调关联到业务行。`rowKey` 显式指定业务身份；示例增加行时通过 computed 重新校验配置，数据更新照常传给原 Table。
 
@@ -728,6 +638,26 @@ const visibleData = computed(() => sortTableData(
 列 filterable.triggerProps 中的嵌套 open 等字段可以覆盖筛选浮层状态。需要由业务控制筛选浮层时，应同时管理其打开状态与筛选条件。
 
 ## Types
+
+```ts
+import {
+  Table,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TableColumn,
+  type TableProps,
+  type TableInstance,
+  type TheadInstance,
+  type TbodyInstance,
+  type TrInstance,
+  type ThInstance,
+  type TdInstance,
+  type TableColumnInstance,
+} from '@cedar-design/ui-vue'
+```
 
 ### TableData
 

@@ -1,57 +1,52 @@
 <script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue'
+
 const inlineCopy = {
-  edit: "Edit",
-  read: "Read",
-  loadingNames: "Loading names…",
-  namesLoaded: "Names loaded"
-};
+  edit: 'Edit',
+  read: 'Read',
+  loadingNames: 'Loading names…',
+  namesLoaded: 'Names loaded',
+}
 
-import { onBeforeUnmount, ref } from "vue";
-
-const content = ref("请联系 @[shuai.meng]、@[xiaoming]、@[lisi]");
-const saved = ref(content.value);
+const content = ref('Contact @[shuai.meng], @[xiaoming], @[lisi]')
+const saved = ref(content.value)
 const names = ref<Record<string, string>>({
-  "shuai.meng": "孟帅",
-  xiaoming: "小明",
-  lisi: "李四",
-});
-const generation = ref(0);
-const readPretty = ref(false);
-const loading = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
+  'shuai.meng': 'Shuai Meng',
+  xiaoming: 'Alex',
+  lisi: 'Sam Lee',
+})
+const generation = ref(0)
+const readPretty = ref(false)
+const loading = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
 
-// fallback 只同步读取业务数据，未找到时返回 undefined。
+// fallback Reads the current data synchronously. If no match is found, returns undefined.
 const fallbackOption = (value: string | number | boolean) => {
-  const label = names.value[String(value)];
-  return label === undefined ? undefined : { value, label };
-};
+  const label = names.value[String(value)]
+  return label === undefined ? undefined : { value, label }
+}
 
 function saveAndReload() {
-  // 用内存模拟数据库保存；实际业务应保存 content.value，再按 ID 请求姓名。
-  saved.value = content.value;
-  if (timer) clearTimeout(timer);
-  names.value = {};
-  content.value = saved.value;
-  generation.value++; // 重新挂载组件，模拟打开已保存的数据。
-  loading.value = true;
+  // This example saves in memory. In production, persist content.value, Press again ID Request name.
+  saved.value = content.value
+  if (timer) clearTimeout(timer)
+  names.value = {}
+  content.value = saved.value
+  generation.value++ // Remount to reopen the saved data.
+  loading.value = true
   timer = setTimeout(() => {
-    names.value = { "shuai.meng": "孟帅", xiaoming: "小明", lisi: "李四" };
-    loading.value = false;
-  }, 1500);
+    names.value = { 'shuai.meng': 'Shuai Meng', xiaoming: 'Alex', lisi: 'Sam Lee' }
+    loading.value = false
+  }, 1500)
 }
 
 onBeforeUnmount(() => {
-  if (timer) clearTimeout(timer);
-});
+  if (timer) clearTimeout(timer)
+})
 </script>
 
 <template>
-  <c-space
-    direction="column"
-    style="width: 100%"
-    :size="12"
-    data-demo="mention-async-fallback-restore"
-  >
+  <c-space direction="column" style="width: 100%" :size="12" data-demo="mention-async-fallback-restore">
     <p>Save and reload to resolve names asynchronously.</p>
     <c-mention
       :key="generation"
@@ -61,13 +56,11 @@ onBeforeUnmount(() => {
       :options="[]"
       :fallback-option="fallbackOption"
       :read-pretty="readPretty"
-      aria-label="重新初始化的人员提及"
+      aria-label="Reinitialized mentions"
     />
     <c-space wrap>
       <c-button @click="saveAndReload">Save and reload</c-button>
-      <c-button @click="readPretty = !readPretty">{{
-        readPretty ? inlineCopy.edit : inlineCopy.read
-      }}</c-button>
+      <c-button @click="readPretty = !readPretty">{{ readPretty ? inlineCopy.edit : inlineCopy.read }}</c-button>
     </c-space>
     <div role="status">
       {{ loading ? inlineCopy.loadingNames : inlineCopy.namesLoaded }}

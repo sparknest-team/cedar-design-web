@@ -16,19 +16,9 @@ permalink: /components/progress/
 
 ### 进度尺寸与状态
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | 五档预设或自定义长度；线形厚度、环形直径 | 进度尺寸与状态 |
-| `percent` | 0–100 百分比，保留小数；支持十进制数字字符串，非法值归零，越界裁剪 | 进度尺寸与状态 |
-| `mode` | 线形或环形 | 进度尺寸与状态 |
-| `stroke-width` | 覆盖轨道厚度，数字按 px，字符串支持 CSS 长度 | 进度尺寸与状态 |
-| `status` | default/primary/secondary/tertiary/info/success/warning/danger；default 确定进度达到 100 时推导 success | 进度尺寸与状态 |
-<!-- demo-config-notes:end -->
-
 在相同进度范围内比较尺寸和状态色；环形、分段和不确定进度保留独立模型。
+
+线性进度从阅读起点增长，活动与不确定进度动画沿阅读方向运动。百分比、数值和圆环角度不反转，减少动态效果的设置仍生效。
 
 <demo src="./__demos__/appearance-comparison.vue"></demo>
 
@@ -36,18 +26,7 @@ permalink: /components/progress/
 
 ### 环形进度
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `percent` | 0–100 百分比，保留小数；支持十进制数字字符串，非法值归零，越界裁剪 | 环形进度、分段进度、不确定进度与动画 |
-| `mode` | 线形或环形 | 环形进度、不确定进度与动画、渐变、起点、隐藏轨道与文本 |
-| `status` | default/primary/secondary/tertiary/info/success/warning/danger；default 确定进度达到 100 时推导 success | 环形进度、分段进度 |
-| `steps` | 仅线形的分段数，向下取整并限制为 0–1000；不确定模式忽略 | 分段进度 |
-| `size` | 五档预设或自定义长度；线形厚度、环形直径 | 分段进度 |
-| `indeterminate` | 不确定进度；省略 aria-valuenow，不自动推导成功 | 不确定进度与动画 |
-<!-- demo-config-notes:end -->
+环形确定进度的 success/danger 默认显示完成/失败图标（包括 xs）；text 插槽可覆盖，ARIA 数值始终保留。
 
 <demo src="./__demos__/circle.vue"></demo>
 
@@ -62,16 +41,6 @@ permalink: /components/progress/
 ### 渐变、起点、隐藏轨道与文本
 
 <demo src="./__demos__/advanced.vue"></demo>
-
-## 阅读方向
-
-线性进度从阅读起点增长，活动与不确定进度动画沿阅读方向运动。百分比、数值和圆环角度不反转，减少动态效果的设置仍生效。
-
-## 使用说明
-
-### 配置说明
-
-环形确定进度的 success/danger 默认显示完成/失败图标（包括 xs）；text 插槽可覆盖，ARIA 数值始终保留。
 
 ## API
 
@@ -114,6 +83,10 @@ permalink: /components/progress/
 不确定进度默认显示省略号，可用 text 插槽提供业务文案。组件本身不操作值、无更新事件；请提供 `aria-label` 标识业务任务。所有内置动画尊重系统减少动态效果设置。
 
 ## Types
+
+```ts
+import { Progress, type ProgressProps, type ProgressInstance } from '@cedar-design/ui-vue'
+```
 
 导出 `ProgressProps`、`ProgressInstance`、`ProgressSize`、`ProgressMode`、`ProgressStatus`、`ProgressColor` 和运行时 `progressProps`。
 

@@ -26,15 +26,6 @@ permalink: /components/list/
 
 ### 前缀与后缀
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `bordered` | 外边框 | 自定义内容 |
-| `data` | 数据，与 item 插槽配合 | 自定义内容 |
-<!-- demo-config-notes:end -->
-
 `list-item` 只提供 `prefix` / 默认内容 / `suffix` 三列布局。头像、标题、操作都由业务自己组合。
 
 <demo src="./__demos__/prefix-suffix.vue"></demo>
@@ -50,19 +41,6 @@ permalink: /components/list/
 ## 滚动与虚拟列表
 
 ### 容器滚动
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `data` | 数据，与 item 插槽配合 | 容器滚动、无限长列表、虚拟定位 |
-| `virtual-list-props` | 数据模式虚拟化；default插槽存在时忽略 | 无限长列表、虚拟定位 |
-| `max-height` | 普通列表最大高度；数字px/CSS长度，0不限 | 容器滚动 |
-| `scrollbar` | 普通列表自定义滚动条；false使用原生滚动 | 容器滚动 |
-| `size` | 仅实现 sm/md/lg，不支持 xs/xl | 容器滚动 |
-| `split` | 头尾及列表项分隔线，与边框独立 | 容器滚动 |
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/bounded-scroll.vue"></demo>
 
@@ -87,15 +65,6 @@ permalink: /components/list/
 ### 保留命令与 KeepAlive 生命周期
 
 KeepAlive 重新激活时，虚拟列表恢复最近记录的纵向和横向滚动位置；内容或容器尺寸变化时，位置受当前可滚动范围限制。重新激活时发出的新滚动命令优先。
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `data` | 数据，与 item 插槽配合 | 保留命令与 KeepAlive 生命周期 |
-| `virtual-list-props` | 数据模式虚拟化；default插槽存在时忽略 | 保留命令与 KeepAlive 生命周期 |
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/virtual-lifecycle.vue"></demo>
 
@@ -128,6 +97,8 @@ ListVirtualListProps 支持 height、threshold、fixedSize、estimatedSize、buf
 
 ListScrollbarProps 支持 type: 'track'|'embed'、outerClass、outerStyle、hide、disableHorizontal、disableVertical。属性作为 JavaScript 对象字段使用 camelCase。
 
+List 与 InfiniteScroll 分工独立：List管理展示与可选虚拟视口；无限分页应组合 InfiniteScroll 的 status/target 交互，不在 List 中重复维护加载状态机。
+
 ### List Events / Methods
 
 - scroll(event: Event)：真实滚动事件，一次滚动通知一次。
@@ -139,9 +110,9 @@ List：default（优先于data）、item({ item, index })、header、footer、em
 
 ## Types
 
-ListProps、ListSize、ListVirtualListProps、ListScrollbarProps、ListExpose、ListSlots、ListEmits、ListInstance、ListItemInstance。
-
-List 与 InfiniteScroll 分工独立：List管理展示与可选虚拟视口；无限分页应组合 InfiniteScroll 的 status/target 交互，不在 List 中重复维护加载状态机。
+```ts
+import { List, ListItem, type ListProps, type ListInstance, type ListItemInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

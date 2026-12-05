@@ -13,51 +13,23 @@ A native button that scrolls the page or an explicit container to the top.
 
 ### Basic usage
 
-<demo src="./__demos__/basic.vue"></demo>
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Customization and slots
 
 ### Custom position
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | Custom position |
-| `popup-container` | Render target; false renders locally | Custom position |
-| `visible-height` | Inclusive scroll threshold in px, numeric strings accepted | Custom position |
-| `right` | Right offset; number in px, string accepts CSS units | Custom position |
-| `bottom` | Bottom offset; number in px, string accepts CSS units | Custom position |
-| `aria-label` | Accessible name | Custom position |
-<!-- demo-config-notes:end -->
-
-
-<demo src="./__demos__/custom-position.vue"></demo>
+<demo src="./__demos__/custom-position.en-US.vue"></demo>
 
 ## Interaction and control
 
 ### Switch scroll container
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | Switch scroll container, Content and events |
-| `popup-container` | Render target; false renders locally | Switch scroll container, Content and events |
-| `visible-height` | Inclusive scroll threshold in px, numeric strings accepted | Switch scroll container, Content and events |
-| `right` | Right offset; number in px, string accepts CSS units | Switch scroll container, Content and events |
-| `bottom` | Bottom offset; number in px, string accepts CSS units | Switch scroll container, Content and events |
-| `aria-label` | Accessible name | Switch scroll container, Content and events |
-<!-- demo-config-notes:end -->
-
-
-<demo src="./__demos__/container.vue"></demo>
+<demo src="./__demos__/container.en-US.vue"></demo>
 
 ### Content and events
 
-<demo src="./__demos__/custom.vue"></demo>
+<demo src="./__demos__/custom.en-US.vue"></demo>
 
 The examples use isolated local containers. Omit `target-container` to listen to the page, not the nearest scrollable ancestor. A selector that is invalid or missing hides the button; use a reactive getter for a container mounted asynchronously. `popup-container` controls where the button renders, not what scrolls.
 
@@ -65,41 +37,25 @@ The examples use isolated local containers. Omit `target-container` to listen to
 
 ### Scheduling Lifecycle
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | Scheduling Lifecycle |
-| `popup-container` | Render target; false renders locally | Scheduling Lifecycle |
-| `duration` | Animation duration in ms; 0 is immediate | Scheduling Lifecycle |
-| `easing` | Built-in curve or normalized progress function | Scheduling Lifecycle |
-<!-- demo-config-notes:end -->
-
+duration must be finite, nonnegative milliseconds; zero scrolls immediately. Invalid durations produce Vue prop validation warnings in development and retain the immediate-completion runtime fallback. The easing presets are linear, quartOut and easeInOutCubic; invalid names warn and fall back to quartOut. A custom function receives progress from 0 to 1: finite results are clamped to 0–1, while nonfinite or nonnumeric results use the current linear progress. Promises are not awaited. Thrown errors propagate unchanged to the calling environment; that frame schedules no further animation, and scrollToTop can retry. No click success or extra error event is fabricated.
 
 <demo src="./__demos__/scheduler-lifecycle.en-US.vue"></demo>
-
-## Usage notes
-
-### Easing and errors
-
-duration must be finite, nonnegative milliseconds; zero scrolls immediately. Invalid durations produce Vue prop validation warnings in development and retain the immediate-completion runtime fallback. The easing presets are linear, quartOut and easeInOutCubic; invalid names warn and fall back to quartOut. A custom function receives progress from 0 to 1: finite results are clamped to 0–1, while nonfinite or nonnumeric results use the current linear progress. Promises are not awaited. Thrown errors propagate unchanged to the calling environment; that frame schedules no further animation, and scrollToTop can retry. No click success or extra error event is fabricated.
 
 ## API
 
 ### BackTop Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | `string \| HTMLElement \| (() => HTMLElement \| null \| undefined)` | `—` |
-| `popup-container` | Render target; false renders locally | `string \| HTMLElement \| false` | `body` |
-| `visible-height` | Inclusive scroll threshold in px, numeric strings accepted | `number \| string` | `200` |
-| `duration` | Animation duration in ms; 0 is immediate | `number` | `200` |
-| `easing` | Built-in curve or normalized progress function | `'linear' \| 'quartOut' \| 'easeInOutCubic' \| ((progress: number) => number)` | `'quartOut'` |
-| `right` | Right offset; number in px, string accepts CSS units | `number \| string` | `—` |
-| `bottom` | Bottom offset; number in px, string accepts CSS units | `number \| string` | `—` |
-| `elevation` | Shadow level; true uses level 2 | `boolean \| number` | `true` |
-| `aria-label` | Accessible name | `string` | `'Back to top'` |
+| Prop               | Description                                                | Type                                                                           | Default         |
+| ------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------- |
+| `target-container` | Scroll target; omitted means page                          | `string \| HTMLElement \| (() => HTMLElement \| null \| undefined)`            | `—`             |
+| `popup-container`  | Render target; false renders locally                       | `string \| HTMLElement \| false`                                               | `body`          |
+| `visible-height`   | Inclusive scroll threshold in px, numeric strings accepted | `number \| string`                                                             | `200`           |
+| `duration`         | Animation duration in ms; 0 is immediate                   | `number`                                                                       | `200`           |
+| `easing`           | Built-in curve or normalized progress function             | `'linear' \| 'quartOut' \| 'easeInOutCubic' \| ((progress: number) => number)` | `'quartOut'`    |
+| `right`            | Right offset; number in px, string accepts CSS units       | `number \| string`                                                             | `—`             |
+| `bottom`           | Bottom offset; number in px, string accepts CSS units      | `number \| string`                                                             | `—`             |
+| `elevation`        | Shadow level; true uses level 2                            | `boolean \| number`                                                            | `true`          |
+| `aria-label`       | Accessible name                                            | `string`                                                                       | `'Back to top'` |
 
 When `popup-container=false`, the button is positioned absolutely; give its containing block `position: relative`. Repeated clicks replace the previous animation; changing target, deactivation and unmount cancel queued work. Reduced-motion preference skips animation. Horizontal scroll position is preserved.
 
@@ -113,7 +69,7 @@ When `popup-container=false`, the button is positioned absolutely; give its cont
 ## Types
 
 ```ts
-import type { BackTopProps, BackTopInstance, BackTopTarget, BackTopEasing } from '@cedar-design/ui-vue'
+import { BackTop, type BackTopInstance, type BackTopProps } from '@cedar-design/ui-vue'
 ```
 
 ### Imports and event types
@@ -121,10 +77,11 @@ import type { BackTopProps, BackTopInstance, BackTopTarget, BackTopEasing } from
 The subentry default component and the named components from the subentry and root are the same component. Props includes actual listener parameters. Events remain notifications and do not await returned Promises. Use only the documented instance methods.
 
 ```ts
-import BackTop, { BackTop as NamedBackTop } from '@cedar-design/ui-vue/back-top'
 import { BackTop as RootBackTop } from '@cedar-design/ui-vue'
-import type { BackTopProps, BackTopInstance } from '@cedar-design/ui-vue'
+import type { BackTopInstance, BackTopProps } from '@cedar-design/ui-vue'
+import BackTop, { BackTop as NamedBackTop } from '@cedar-design/ui-vue/back-top'
 import type { BackTopProps as SubBackTopProps } from '@cedar-design/ui-vue/back-top'
+
 const options: BackTopProps = { onClick: (event: MouseEvent) => event.preventDefault() }
 ```
 
@@ -136,21 +93,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-back-top-background` | `var(--c-sys-color-surface-raised)` | `background` |
-| `--c-back-top-bottom` | `40px` | `bottom` |
-| `--c-back-top-button-border-radius` | `50%` | `border-radius` |
-| `--c-back-top-button-size` | `var(--c-sys-control-touch-target)` | `height`, `width` |
-| `--c-back-top-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
-| `--c-back-top-focus-offset` | `2px` | `outline-offset` |
-| `--c-back-top-focus-width` | `2px` | `outline` |
-| `--c-back-top-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-back-top-hover-background` | `var(--c-sys-color-state-hover)` | `background` |
-| `--c-back-top-icon-size` | `20px` | `height`, `width` |
-| `--c-back-top-right` | `40px` | `right` |
-| `--c-back-top-text-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-back-top-z-index` | `var(--c-z-index-local-sticky)` | `z-index` |
+| Variable                            | Default / condition                 | Affected styles   |
+| ----------------------------------- | ----------------------------------- | ----------------- |
+| `--c-back-top-background`           | `var(--c-sys-color-surface-raised)` | `background`      |
+| `--c-back-top-bottom`               | `40px`                              | `bottom`          |
+| `--c-back-top-button-border-radius` | `50%`                               | `border-radius`   |
+| `--c-back-top-button-size`          | `var(--c-sys-control-touch-target)` | `height`, `width` |
+| `--c-back-top-focus-color`          | `var(--c-sys-color-action-primary)` | `outline`         |
+| `--c-back-top-focus-offset`         | `2px`                               | `outline-offset`  |
+| `--c-back-top-focus-width`          | `2px`                               | `outline`         |
+| `--c-back-top-font-size`            | `var(--c-sys-font-size-md)`         | `font-size`       |
+| `--c-back-top-hover-background`     | `var(--c-sys-color-state-hover)`    | `background`      |
+| `--c-back-top-icon-size`            | `20px`                              | `height`, `width` |
+| `--c-back-top-right`                | `40px`                              | `right`           |
+| `--c-back-top-text-color`           | `var(--c-sys-color-content-brand)`  | `color`           |
+| `--c-back-top-z-index`              | `var(--c-z-index-local-sticky)`     | `z-index`         |
 
 </div>
 
