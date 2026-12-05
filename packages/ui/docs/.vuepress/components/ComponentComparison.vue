@@ -4,6 +4,11 @@ import { RouterLink, useRoute } from 'vue-router'
 import catalog from '../configs/component-catalog.json'
 
 const route = useRoute()
+const english = computed(() => route.path.startsWith('/en/'))
+type Example = { source: string; title: string; anchor: string; enTitle?: string; enAnchor?: string }
+const visibleDemos = (examples: Example[]) => english.value
+  ? examples.flatMap(example => example.enTitle && example.enAnchor ? [{ ...example, title: example.enTitle, anchor: example.enAnchor }] : [])
+  : examples
 const query = ref('')
 const group = ref('all')
 const library = ref('all')
@@ -59,21 +64,21 @@ function reset() { query.value = ''; group.value = 'all'; library.value = 'all';
     <article v-for="component in visible" :id="`compare-${component.id}`" :key="component.id" class="comparison-card">
       <header>
         <div><span class="comparison-group">{{ catalog.groups.find(item => item.id === component.group)?.label }}</span><h2><RouterLink :to="localeLink(component.route)">{{ component.name }} <span aria-hidden="true">↗</span></RouterLink></h2></div>
-        <span class="comparison-demo-count">{{ component.demos.length }} 个现有示例</span>
+        <span class="comparison-demo-count">{{ visibleDemos(component.demos).length }} 个现有示例</span>
       </header>
       <p v-if="component.members.length" class="comparison-note">同组子组件 / 接口：{{ component.members.join('、') }}</p>
       <div v-if="component.coreStrengths?.length" class="comparison-demo-links" aria-label="本库设计特点"><RouterLink v-for="strength in component.coreStrengths" :key="strength.id" :to="localLinkStrength(strength.anchor)">{{ strength.title }}</RouterLink></div>
       <p class="comparison-feature">{{ component.feature }}</p>
       <p v-if="component.topics.length" class="comparison-note">本库示例主题：{{ component.topics.join('、') }}</p>
       <div class="comparison-demo-links" aria-label="Cedar 示例">
-        <RouterLink v-for="(demo, index) in component.demos.slice(0, 5)" :key="`${demo.source}-${index}`" :to="localeLink(component.route) + '#' + demo.anchor">{{ demo.title }}</RouterLink>
-        <RouterLink v-if="component.demos.length > 5" :to="localeLink(component.route)">查看全部 {{ component.demos.length }} 个示例 →</RouterLink>
+        <RouterLink v-for="(demo, index) in visibleDemos(component.demos).slice(0, 5)" :key="`${demo.source}-${index}`" :to="localeLink(component.route) + '#' + demo.anchor">{{ demo.title }}</RouterLink>
+        <RouterLink v-if="visibleDemos(component.demos).length > 5" :to="localeLink(component.route)">查看全部 {{ visibleDemos(component.demos).length }} 个示例 →</RouterLink>
       </div>
       <details v-if="rowsFor(component).length" class="comparison-feature-points">
         <summary>相似功能点逐项对照（{{ rowsFor(component).length }} 项）</summary>
         <div v-for="point in rowsFor(component)" :key="point.id" class="comparison-point">
           <div><strong>{{ point.label }}</strong> <span class="comparison-point-status" :data-status="point.status">{{ point.status === 'demo' ? '已有示例' : point.status === 'documented' ? '文档已说明，待补专题示例' : '待核验增量' }}</span></div>
-          <div class="comparison-demo-links"><RouterLink v-for="demo in point.demos" :key="demo.source" :to="localeLink(component.route) + (demo.anchor ? '#' + demo.anchor : '')">{{ demo.title }}</RouterLink></div>
+          <div class="comparison-demo-links"><RouterLink v-for="demo in visibleDemos(point.demos)" :key="demo.source" :to="localeLink(component.route) + (demo.anchor ? '#' + demo.anchor : '')">{{ demo.title }}</RouterLink></div>
           <p v-if="point.documentation" class="comparison-note">文档依据：{{ point.documentation }}</p>
           <div class="comparison-demo-links"><a v-for="source in point.evidence.filter(source => library === 'all' || source.library === library)" :key="source.library" :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.name }}：{{ source.title }} ↗</a></div>
         </div>

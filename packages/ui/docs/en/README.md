@@ -10,7 +10,7 @@ actions:
     link: /en/guide/quickstart/
     type: primary
   - text: Explore Maple for Mobile ↗
-    link: https://maple.show
+    link: https://maple.show/en-US/
     type: default
 features:
   - title: One Architecture
@@ -36,7 +36,7 @@ Cedar is the desktop counterpart to Maple. The two libraries align component API
 | Platform | Desktop · mouse and keyboard | Mobile · touch |
 | Components | Shared API and behavior conventions | Shared API and behavior conventions |
 | Themes | Semantic tokens · brand themes · light and dark modes | Semantic tokens · brand themes · light and dark modes |
-| Explore | You are here | [Visit Maple ↗](https://maple.show) |
+| Explore | You are here | [Visit Maple ↗](https://maple.show/en-US/) |
 
 ## Start with Cedar
 
@@ -44,7 +44,7 @@ Cedar is the desktop counterpart to Maple. The two libraries align component API
 pnpm add @cedar-design/ui-vue
 ```
 
-See the [quick start guide](/en/guide/quickstart/) for setup, component imports and styles. For mobile applications, explore [Maple Design Mobile](https://maple.show).
+See the [quick start guide](/en/guide/quickstart/) for setup, component imports and styles. For mobile applications, explore [Maple Design Mobile](https://maple.show/en-US/).
 
 ## Contributors
 

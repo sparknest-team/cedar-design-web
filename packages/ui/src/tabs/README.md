@@ -251,7 +251,7 @@ TabNav 与 TabItem 使用相同的 `name` 建立对应关系；`name` 在同组�
 
 相同 token 后缀在两端意义一致，只有默认值不同。完整对比见 Cedar Tabs comparison.md。
 
-[全面对比与设计依据](./comparison.md)
+[全面对比与设计依据](https://github.com/sparknest-team/cedar-design-web/blob/main/packages/ui/src/tabs/comparison.md)
 
 ## CSS Variables
 

@@ -175,7 +175,7 @@ The bg-color fallback and danger fill use red backgrounds with white text: dange
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en/themes/).
+The following CSS variables support customization with [ThemeProvider](/en/themes/#themeprovider-props).
 
 Filled badge text follows Button: primary, info, success, warning, danger and secondary use `content-on-dark`; tertiary uses `content-on-dark` in light mode and `content-on-bright` in dark mode. Default notification badges use red backgrounds and white text; the neutral background remains `#e0e0e0`.
 

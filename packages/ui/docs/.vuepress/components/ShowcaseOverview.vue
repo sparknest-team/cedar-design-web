@@ -2,17 +2,17 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import catalog from "../configs/component-catalog.json";
-const mobileURL =
-  typeof window !== "undefined" &&
-  /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? "http://localhost:8080/#/zh-CN/showcase"
-    : "https://maple.show/#/zh-CN/showcase";
 const route = useRoute();
 const mobile = false;
 const english = computed(
   () => route.path.startsWith("/en/") || route.path.startsWith("/en-US/"),
 );
 const language = computed(() => (english.value ? "en-US" : "zh-CN"));
+const mobileURL = computed(() => {
+  const origin = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+    ? 'http://localhost:8080' : 'https://maple.show'
+  return `${origin}/${language.value}/showcase/`
+});
 const link = (id) =>
   mobile
     ? `/${language.value}/${id}`

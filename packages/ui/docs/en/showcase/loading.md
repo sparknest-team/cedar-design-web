@@ -1,4 +1,5 @@
 ---
+lang: en-US
 permalink: /en/showcase/loading/
 title: Loading and waiting
 ---

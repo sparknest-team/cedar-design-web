@@ -1,4 +1,5 @@
 ---
+lang: en-US
 permalink: /en/guide/quickstart/
 ---
 

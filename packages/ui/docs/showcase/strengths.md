@@ -1,5 +1,6 @@
 ---
 permalink: /showcase/strengths/
+lang: zh-CN
 title: 核心特点
 pageInfo: false
 ---
@@ -77,7 +78,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：空值校验 → 填入数据 → 返回修改 → 模拟失败 → 重试成功 → 查看提交记录。
 
-[打开对应示例](/components/form/#巡检任务完整流程) · 相关组件：[Form 表单](/components/form/)、[Input 输入框](/components/input/)、[Select 下拉框](/components/select/)
+[打开对应示例](/components/form/#本组配置对照-4) · 相关组件：[Form 表单](/components/form/)、[Input 输入框](/components/input/)、[Select 下拉框](/components/select/)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -99,7 +100,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[打开对应示例](/components/select/#候选高亮与表单数据流) · 相关组件：[Select 下拉框](/components/select/)、[AutoComplete 自动补全](/components/auto-complete/)、[PeopleSelect 人员选择](/components/people-select/)、[Cascader 级联选择](/components/cascader/)、[TreeSelect 树选择](/components/tree-select/)、[Form 表单](/components/form/)
+[打开对应示例](/components/select/#本组配置对照-4) · 相关组件：[Select 下拉框](/components/select/)、[AutoComplete 自动补全](/components/auto-complete/)、[PeopleSelect 人员选择](/components/people-select/)、[Cascader 级联选择](/components/cascader/)、[TreeSelect 树选择](/components/tree-select/)、[Form 表单](/components/form/)
 
 ### 远程搜索与已选 ID 回显分工
 
@@ -123,9 +124,9 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 异步准备、取消、重试和迟到请求句柄之间隔离失效结果，文件替换后重新检查限制。
 
-演示方法：等待准备时取消并重新提交，再放行旧结果，核对有效请求与文件状态。
+演示方法：开始手动上传后取消，再模拟首次失败并重试，观察文件状态与进度。
 
-[打开对应示例](/components/upload/#上传前准备与取消竞争) · 相关组件：[Upload 上传](/components/upload/)
+[打开对应示例](/components/upload/#手动上传、进度与重试) · 相关组件：[Upload 上传](/components/upload/)
 
 ### 浮层开合、异步关闭和焦点按职责处理
 
@@ -159,15 +160,15 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：展开关联业务类型的示例源码，再对照相应表格配置。
 
-[打开对应示例](/components/table/#关联业务行与列类型) · 相关组件：[Table 表格](/components/table/)
+[打开对应示例](/components/table/#本组配置对照-6) · 相关组件：[Table 表格](/components/table/)
 
 ### 文件读取、准备、请求和展示可分别接入
 
 不配置上传接口时可以只读取文件；请求、进度和自定义展示按业务需要组合。
 
-演示方法：先选择本地文件，再展示手动提交、外部进度与独立 hook。
+演示方法：加入示例文件，手动开始上传，再查看进度与失败后的重试。
 
-[打开对应示例](/components/upload/#手动队列和可取消请求) · 相关组件：[Upload 上传](/components/upload/)
+[打开对应示例](/components/upload/#手动上传、进度与重试) · 相关组件：[Upload 上传](/components/upload/)
 
 ### 排期包含资源、容量和可用时间
 
@@ -211,9 +212,9 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 useUploader、列管理 hook 与 Scheduler 纯核心为自定义界面和业务适配提供入口。
 
-演示方法：展开 hook 示例，识别业务模型、请求服务和默认展示之间的边界。
+演示方法：打开剪贴板示例的源码，查看 useUploader 如何把本地文件接入业务界面。
 
-[打开对应示例](/components/upload/#上传前准备与取消竞争) · 相关组件：[Upload 上传](/components/upload/)、[TableColumnManager 表格列管理](/components/table-column-manager/)、[Scheduler 日程调度](/components/scheduler/)
+[打开对应示例](/components/upload/#接入剪贴板图片) · 相关组件：[Upload 上传](/components/upload/)、[TableColumnManager 表格列管理](/components/table-column-manager/)、[Scheduler 日程调度](/components/scheduler/)
 
 ### 复杂交互明确考虑停用、卸载与过期任务
 
