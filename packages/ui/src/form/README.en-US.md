@@ -314,7 +314,7 @@ Initially in reading mode, Name inherits Form’s default “-”, Code uses the
 - `model`: Form data object
 - `layout`: The layout of the form, including horizontal, vertical, and multi-column
 
-<demo src="./__demos__/platform-presentation.vue"></demo>
+<demo src="./__demos__/platform-presentation.en-US.vue"></demo>
 
 ### Field Panel Actions
 

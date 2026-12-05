@@ -617,6 +617,8 @@ import { DateRange, DateRangePicker, type DateRangeProps, type DateRangePickerPr
 
 ## CSS Variables
 
+共用日历样式见 [Date 的 CSS 变量](/components/date/#css-variables)。
+
 <!-- component-css-variables:start -->
 
 本组件未声明独立的公共 CSS 变量。请使用本页公开的配置与布局入口。 组合控件的外观复用 `date` 的公共变量；共享变量可能同时影响同一 DOM 子树中的其他控件。

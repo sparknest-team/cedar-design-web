@@ -1,5 +1,6 @@
 ---
 permalink: /en/components/upload/
+lang: en-US
 ---
 
 # Upload
@@ -142,61 +143,61 @@ Public variable suffixes match across platforms; all defaults appear below with 
 
 `empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
 
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
+| Prop         | Type               | Default and scope                                                           |
+| ------------ | ------------------ | --------------------------------------------------------------------------- |
 | empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
+| empty-text   | string             | Field > FormItem > Form > '-'; explicit '' is valid                         |
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Upload Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| model-value | `UploadFileItem[] \| null` | `undefined` | Controlled file list; use with v-model |
-| default-value | `UploadFileItem[]` | `[]` | Initial uncontrolled file list |
-| accept | `string` | `undefined` | Accepted file types, e.g. image/* |
-| capture | `boolean \| 'user' \| 'environment'` | `false` | False or omitted preserves photo selection; true requests capture, user / environment requests the front / rear camera; device and browser support varies |
-| multiple | `boolean` | `false` | Allow multiple files |
-| reupload | `boolean` | `false` | Allow replacing a selected file |
-| directory | `boolean` | `false` | Select a directory; multiple provides an alternative on unsupported devices |
-| draggable | `boolean` | `false` | Enable drag and drop |
-| disabled | `boolean` | `undefined` | Disable interaction; inherits Form, explicit false overrides |
-| readonly | `boolean` | `undefined` | Read-only; inherits Form, explicit false overrides |
-| read-pretty | `boolean` | `undefined` | Pure reading mode: hides the editor and shows the field value. Inherits from FormItem / Form; explicit false overrides inheritance. Resolves to false when unset. |
-| action | `string` | `undefined` | Upload request URL |
-| method | `string` | `'post'` | Upload request method |
-| headers | `UploadHeaders` | `undefined` | Request headers object or async function; preparation remains cancelable |
-| data | `UploadData` | `undefined` | Additional request data object or async function; preparation remains cancelable |
-| name | `string \| ((file: UploadFileItem) => string)` | `'file'` | Form field name for the uploaded file |
-| with-credentials | `boolean` | `false` | Include credentials in cross-origin requests |
-| custom-request | `UploadCustomRequest` | `undefined` | Custom transport; may return an object with abort |
-| auto-upload | `boolean` | `true` | Upload automatically after selection; requires action or custom-request |
-| max-files | `number` | `undefined` | Maximum file count; applies when greater than 0 |
-| max-file-size | `number` | `undefined` | Maximum size per file in bytes |
-| max-total-size | `number` | `undefined` | Maximum total file size in bytes |
-| resolve-type | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` | File reading mode; object-url generates url for files and thumbnailUrl for images |
-| create-thumbnail-url | `UploadCreateThumbnailUrl` | `undefined` | Custom thumbnail URL; caller owns the URL and its cleanup |
-| before-add | `(files: File[]) => File[] \| Promise<File[]>` | `undefined` | Filter or replace a batch of incoming files |
-| before-read | `UploadBeforeRead` | `undefined` | Validate before reading; false / rejection rejects, replacements are revalidated |
-| before-upload | `UploadBeforeUpload` | `undefined` | Validate before upload; false keeps ready, throw / rejection reports error, replacements are revalidated |
-| before-remove | `UploadBeforeRemove` | `undefined` | Validate before removal; false / rejection prevents removal |
-| is-success-response | `UploadIsSuccessResponse` | `undefined` | Custom success predicate; defaults to HTTP 2xx |
-| request-choose | `UploadRequestChoose` | `undefined` | Own the selection entry; exceptions do not automatically open a file chooser |
-| list-type | `'text' \| 'picture' \| 'picture-card'` | `'text'` | File list appearance; supported on both platforms |
-| initial-trigger-interactive | `boolean` | `false` | The custom trigger slot provides its own interactive control on first render. After mount, Upload checks the rendered content. |
-| trigger-position | `'before' \| 'after'` | `'after'` | Place the upload entry before or after the file list; applies to every list-type, custom trigger slots and drag-and-drop entries. Values describe DOM order and are not rewritten in RTL. |
-| image-fit | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` | Thumbnail fit; item.fit overrides |
-| preview | `boolean` | `true` | Enable built-in image / video preview |
-| show-file-list | `boolean` | `true` | Show the file list |
-| show-upload-button | `boolean` | `true` | Show the file selection button |
-| show-remove-button | `boolean` | `true` | Show the remove button |
-| show-retry-button | `boolean` | `true` | Show the retry button |
-| show-cancel-button | `boolean` | `true` | Show the cancel button |
-| show-preview-button | `boolean` | `true` | Show the preview button |
-| show-download-button | `boolean` | `false` | Show the download button; disabled prevents interaction |
-| elevation | `boolean \| number` | `false` | Elevation of the upload trigger |
-| ripple | `boolean` | `true` | Enable the upload trigger ripple |
+| Prop                        | Type                                                       | Default        | Description                                                                                                                                                                               |
+| --------------------------- | ---------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| model-value                 | `UploadFileItem[] \| null`                                 | `undefined`    | Controlled file list; use with v-model                                                                                                                                                    |
+| default-value               | `UploadFileItem[]`                                         | `[]`           | Initial uncontrolled file list                                                                                                                                                            |
+| accept                      | `string`                                                   | `undefined`    | Accepted file types, e.g. image/*                                                                                                                                                         |
+| capture                     | `boolean \| 'user' \| 'environment'`                       | `false`        | False or omitted preserves photo selection; true requests capture, user / environment requests the front / rear camera; device and browser support varies                                 |
+| multiple                    | `boolean`                                                  | `false`        | Allow multiple files                                                                                                                                                                      |
+| reupload                    | `boolean`                                                  | `false`        | Allow replacing a selected file                                                                                                                                                           |
+| directory                   | `boolean`                                                  | `false`        | Select a directory; multiple provides an alternative on unsupported devices                                                                                                               |
+| draggable                   | `boolean`                                                  | `false`        | Enable drag and drop                                                                                                                                                                      |
+| disabled                    | `boolean`                                                  | `undefined`    | Disable interaction; inherits Form, explicit false overrides                                                                                                                              |
+| readonly                    | `boolean`                                                  | `undefined`    | Read-only; inherits Form, explicit false overrides                                                                                                                                        |
+| read-pretty                 | `boolean`                                                  | `undefined`    | Pure reading mode: hides the editor and shows the field value. Inherits from FormItem / Form; explicit false overrides inheritance. Resolves to false when unset.                         |
+| action                      | `string`                                                   | `undefined`    | Upload request URL                                                                                                                                                                        |
+| method                      | `string`                                                   | `'post'`       | Upload request method                                                                                                                                                                     |
+| headers                     | `UploadHeaders`                                            | `undefined`    | Request headers object or async function; preparation remains cancelable                                                                                                                  |
+| data                        | `UploadData`                                               | `undefined`    | Additional request data object or async function; preparation remains cancelable                                                                                                          |
+| name                        | `string \| ((file: UploadFileItem) => string)`             | `'file'`       | Form field name for the uploaded file                                                                                                                                                     |
+| with-credentials            | `boolean`                                                  | `false`        | Include credentials in cross-origin requests                                                                                                                                              |
+| custom-request              | `UploadCustomRequest`                                      | `undefined`    | Custom transport; may return an object with abort                                                                                                                                         |
+| auto-upload                 | `boolean`                                                  | `true`         | Upload automatically after selection; requires action or custom-request                                                                                                                   |
+| max-files                   | `number`                                                   | `undefined`    | Maximum file count; applies when greater than 0                                                                                                                                           |
+| max-file-size               | `number`                                                   | `undefined`    | Maximum size per file in bytes                                                                                                                                                            |
+| max-total-size              | `number`                                                   | `undefined`    | Maximum total file size in bytes                                                                                                                                                          |
+| resolve-type                | `'file' \| 'data-url' \| 'object-url'`                     | `'object-url'` | File reading mode; object-url generates url for files and thumbnailUrl for images                                                                                                         |
+| create-thumbnail-url        | `UploadCreateThumbnailUrl`                                 | `undefined`    | Custom thumbnail URL; caller owns the URL and its cleanup                                                                                                                                 |
+| before-add                  | `(files: File[]) => File[] \| Promise<File[]>`             | `undefined`    | Filter or replace a batch of incoming files                                                                                                                                               |
+| before-read                 | `UploadBeforeRead`                                         | `undefined`    | Validate before reading; false / rejection rejects, replacements are revalidated                                                                                                          |
+| before-upload               | `UploadBeforeUpload`                                       | `undefined`    | Validate before upload; false keeps ready, throw / rejection reports error, replacements are revalidated                                                                                  |
+| before-remove               | `UploadBeforeRemove`                                       | `undefined`    | Validate before removal; false / rejection prevents removal                                                                                                                               |
+| is-success-response         | `UploadIsSuccessResponse`                                  | `undefined`    | Custom success predicate; defaults to HTTP 2xx                                                                                                                                            |
+| request-choose              | `UploadRequestChoose`                                      | `undefined`    | Own the selection entry; exceptions do not automatically open a file chooser                                                                                                              |
+| list-type                   | `'text' \| 'picture' \| 'picture-card'`                    | `'text'`       | File list appearance; supported on both platforms                                                                                                                                         |
+| initial-trigger-interactive | `boolean`                                                  | `false`        | The custom trigger slot provides its own interactive control on first render. After mount, Upload checks the rendered content.                                                            |
+| trigger-position            | `'before' \| 'after'`                                      | `'after'`      | Place the upload entry before or after the file list; applies to every list-type, custom trigger slots and drag-and-drop entries. Values describe DOM order and are not rewritten in RTL. |
+| image-fit                   | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'`      | Thumbnail fit; item.fit overrides                                                                                                                                                         |
+| preview                     | `boolean`                                                  | `true`         | Enable built-in image / video preview                                                                                                                                                     |
+| show-file-list              | `boolean`                                                  | `true`         | Show the file list                                                                                                                                                                        |
+| show-upload-button          | `boolean`                                                  | `true`         | Show the file selection button                                                                                                                                                            |
+| show-remove-button          | `boolean`                                                  | `true`         | Show the remove button                                                                                                                                                                    |
+| show-retry-button           | `boolean`                                                  | `true`         | Show the retry button                                                                                                                                                                     |
+| show-cancel-button          | `boolean`                                                  | `true`         | Show the cancel button                                                                                                                                                                    |
+| show-preview-button         | `boolean`                                                  | `true`         | Show the preview button                                                                                                                                                                   |
+| show-download-button        | `boolean`                                                  | `false`        | Show the download button; disabled prevents interaction                                                                                                                                   |
+| elevation                   | `boolean \| number`                                        | `false`        | Elevation of the upload trigger                                                                                                                                                           |
+| ripple                      | `boolean`                                                  | `true`         | Enable the upload trigger ripple                                                                                                                                                          |
 
 UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbnailUrl/fit/response/error are optional. status is ready/reading/uploading/success/error/canceled/removed.
 
@@ -228,6 +229,7 @@ Display-only content uses the wrapper button role and Enter/Space entry. Interac
 ```
 
 Use requestChoose for asynchronous decisions, or synchronously call event.preventDefault() before awaiting and invoking chooseFile yourself. Click listener Promises are not collected. Each requestChoose callback selects at most once and expires on unmount or KeepAlive deactivation, even after reopening.
+
 - item({file,index,remove,retry,abort,replace}): customize a whole file item.
 - remove-button({file,index,remove,retry,abort,replace}): customize removal actions.
 - read({value,text}): field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event.
@@ -280,33 +282,33 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-upload-action-size` | `var(--c-sys-control-touch-target)` | `height`, `width` |
-| `--c-upload-active-color` | `var(--c-sys-color-action-primary)` | `accent-color`, `border-color`, `outline` |
-| `--c-upload-background` | `var(--c-sys-color-surface-default)` | `background` |
-| `--c-upload-border-color` | `var(--c-sys-color-border-default)` | `border` |
-| `--c-upload-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-upload-card-size` | `calc(var(--c-sys-control-height-md) * 2)` | `height`, `min-height`, `width` |
-| `--c-upload-disabled-opacity` | `0.56` | `opacity` |
-| `--c-upload-duration-background` | `var(--c-sys-color-surface-tooltip)` | `background` |
-| `--c-upload-duration-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-upload-duration-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
-| `--c-upload-duration-padding` | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding` |
-| `--c-upload-duration-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-upload-error-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-upload-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-upload-gap` | `var(--c-sys-space-4)` | `gap` |
-| `--c-upload-hover-background` | `var(--c-sys-color-state-hover)` | `background` |
-| `--c-upload-item-min-height` | `var(--c-sys-control-height-md)` | `min-height` |
-| `--c-upload-item-padding` | `var(--c-sys-space-4)` | `padding` |
-| `--c-upload-progress-height` | `var(--c-sys-space-2)` | `height` |
-| `--c-upload-secondary-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-upload-text-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-upload-thumb-size` | `var(--c-sys-control-height-lg)` | `height`, `width` |
-| `--c-upload-trigger-draggable-min-height` | `calc(var(--c-sys-control-height-md) * 2)` | `min-height` |
-| `--c-upload-trigger-min-height` | `var(--c-sys-control-height-md)` | `min-height` |
-| `--c-upload-trigger-padding-horizontal` | `var(--c-sys-space-6)` | `padding-inline` |
+| Variable                                  | Default / condition                         | Affected styles                           |
+| ----------------------------------------- | ------------------------------------------- | ----------------------------------------- |
+| `--c-upload-action-size`                  | `var(--c-sys-control-touch-target)`         | `height`, `width`                         |
+| `--c-upload-active-color`                 | `var(--c-sys-color-action-primary)`         | `accent-color`, `border-color`, `outline` |
+| `--c-upload-background`                   | `var(--c-sys-color-surface-default)`        | `background`                              |
+| `--c-upload-border-color`                 | `var(--c-sys-color-border-default)`         | `border`                                  |
+| `--c-upload-border-radius`                | `var(--c-sys-radius-md)`                    | `border-radius`                           |
+| `--c-upload-card-size`                    | `calc(var(--c-sys-control-height-md) * 2)`  | `height`, `min-height`, `width`           |
+| `--c-upload-disabled-opacity`             | `0.56`                                      | `opacity`                                 |
+| `--c-upload-duration-background`          | `var(--c-sys-color-surface-tooltip)`        | `background`                              |
+| `--c-upload-duration-color`               | `var(--c-sys-color-content-on-dark)`        | `color`                                   |
+| `--c-upload-duration-font-size`           | `var(--c-sys-font-size-sm)`                 | `font-size`                               |
+| `--c-upload-duration-padding`             | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding`                                 |
+| `--c-upload-duration-radius`              | `var(--c-sys-radius-sm)`                    | `border-radius`                           |
+| `--c-upload-error-color`                  | `var(--c-sys-color-content-danger)`         | `color`                                   |
+| `--c-upload-font-size`                    | `var(--c-sys-font-size-md)`                 | `font-size`                               |
+| `--c-upload-gap`                          | `var(--c-sys-space-4)`                      | `gap`                                     |
+| `--c-upload-hover-background`             | `var(--c-sys-color-state-hover)`            | `background`                              |
+| `--c-upload-item-min-height`              | `var(--c-sys-control-height-md)`            | `min-height`                              |
+| `--c-upload-item-padding`                 | `var(--c-sys-space-4)`                      | `padding`                                 |
+| `--c-upload-progress-height`              | `var(--c-sys-space-2)`                      | `height`                                  |
+| `--c-upload-secondary-text-color`         | `var(--c-sys-color-content-secondary)`      | `color`                                   |
+| `--c-upload-text-color`                   | `var(--c-sys-color-content-primary)`        | `color`                                   |
+| `--c-upload-thumb-size`                   | `var(--c-sys-control-height-lg)`            | `height`, `width`                         |
+| `--c-upload-trigger-draggable-min-height` | `calc(var(--c-sys-control-height-md) * 2)`  | `min-height`                              |
+| `--c-upload-trigger-min-height`           | `var(--c-sys-control-height-md)`            | `min-height`                              |
+| `--c-upload-trigger-padding-horizontal`   | `var(--c-sys-space-6)`                      | `padding-inline`                          |
 
 </div>
 

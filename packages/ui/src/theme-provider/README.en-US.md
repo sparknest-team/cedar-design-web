@@ -1,5 +1,6 @@
 ---
 permalink: /en/components/theme-provider/
+lang: en-US
 redirectTo: /en/themes/
 ---
 
