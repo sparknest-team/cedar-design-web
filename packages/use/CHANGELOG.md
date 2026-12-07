@@ -1,5 +1,12 @@
 # @cedar-design/use-vue
 
+## 1.7.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/shared-vue@1.7.3
+
 ## 1.7.2
 
 ### Patch Changes
