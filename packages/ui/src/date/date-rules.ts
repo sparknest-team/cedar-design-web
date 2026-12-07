@@ -1,5 +1,5 @@
 import type { DateFormatMode } from './date-format'
-import { parseDateValue, type DateSide, type DateValueOptions } from './date-value'
+import { parseDateValue, type DateSide, type DateValue, type DateValueOptions } from './date-value'
 
 export interface DateDisabledTime {
   disabledHours?: () => number[]
@@ -7,19 +7,15 @@ export interface DateDisabledTime {
   disabledSeconds?: (hour: number, minute: number) => number[]
 }
 export interface DateRules extends DateValueOptions {
-  min?: Date | string | number
-  max?: Date | string | number
+  min?: DateValue
+  max?: DateValue
   disabledDate?: (date: Date, side: DateSide) => boolean
   disabledTime?: (date: Date, side: DateSide) => DateDisabledTime
 }
 function unit(type?: DateFormatMode) {
   return type === 'date' || !type ? 'day' : type
 }
-export function isDateDisabled(
-  value: Date | string | number | null | undefined,
-  options: DateRules = {},
-  side: DateSide = 'start',
-) {
+export function isDateDisabled(value: DateValue | null | undefined, options: DateRules = {}, side: DateSide = 'start') {
   const date = parseDateValue(value, options)
   if (!date) {
     return true
@@ -48,7 +44,7 @@ export function isDateDisabled(
 }
 /** Calendar day cells ignore time precision only after parsing the original model and bounds. */
 export function isCalendarDateDisabled(
-  value: Date | string | number | null | undefined,
+  value: DateValue | null | undefined,
   options: DateRules = {},
   side: DateSide = 'start',
 ) {

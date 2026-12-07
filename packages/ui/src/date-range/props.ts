@@ -49,3 +49,4 @@ export const dateRangeProps = {
   blurColor: fieldDecoratorProps.blurColor,
 }
 export type DateRangeProps = import('../_utils/public-props').CompatiblePublicProps<typeof dateRangeProps>
+export type DateRangeType = NonNullable<DateRangeProps['type']>

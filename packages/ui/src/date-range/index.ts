@@ -29,9 +29,13 @@ export const _DateRangePickerComponent: typeof DateRangePicker = DateRangePicker
 
 export default DateRange
 
-export type { DateSide, DateValueOptions } from '../date/date-value'
+export type { DateValue, DateSide, DateValueOptions } from '../date/date-value'
 export type { DateDisabledTime, DateRules } from '../date/date-rules'
 
+export type { DateRangeType } from './props'
+export type { DateRangePickerType, DateRangePickerOptions } from './picker-props'
 export type { DateRangeEmits, DateRangePickerEmits } from '../date/events'
 
 export type { DateTimePickerOptions } from '../date/time-picker-options'
+
+export type { DateRangePopupOptions } from './popup-options'
