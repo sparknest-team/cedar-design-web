@@ -56,7 +56,12 @@
           <slot name="summary-shortcuts" />
           <p v-if="orderError" class="c-date-panel__order-error" role="alert">{{ orderError }}</p>
         </div>
-        <CButton v-if="showTime" variant="text" @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'">
+        <CButton
+          v-if="showTime"
+          variant="tonal"
+          status="primary"
+          @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'"
+        >
           <template #icon> <IconClockCircle v-if="currentDateView === 'date'" /><IconCalendar v-else /> </template>
           <span>{{ currentDateView === 'date' ? t('datePicker.selectTime') : selectDateLabel }}</span>
         </CButton>
