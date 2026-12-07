@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm build:lib && pnpm build:doc",
-    "build:doc": "pnpm --filter @cedar-design/ui-vue build:doc",
+    "build:doc": "export FX_BASE=/vue/ && pnpm --filter @cedar-design/ui-vue build:doc",
     "build:lib": "pnpm --filter @cedar-design/shared-vue build && pnpm --filter @cedar-design/use-vue build && pnpm --filter @cedar-design/icons-vue build && pnpm --filter @cedar-design/resolver-vue build && pnpm build:presets && pnpm --filter @cedar-design/ui-vue build:lib",
     "build:presets": "pnpm --filter @cedar-design/preset-unocss-vue build && pnpm --filter @cedar-design/preset-tailwindcss-vue build",
     "changeset": "changeset",
