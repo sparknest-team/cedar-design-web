@@ -1,3 +1,8 @@
+import uiPackage from '../../package.json'
+import sharedPackage from '../../../shared/package.json'
+import usePackage from '../../../use/package.json'
+import iconPackage from '../../../icons/package.json'
+import { version as vueVersion } from 'vue'
 import { prepareDocsBuild } from '@sparknest/vuepress-plugins-vue/docs-build'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { browserTargets } from '@cedar-design/cli-vue'
@@ -83,6 +88,22 @@ export default defineDemoSite({
   ],
   bundler: viteBundler({
     viteOptions: {
+      define: {
+        __DEMO_PLAYGROUND__: JSON.stringify({
+          name: uiPackage.name,
+          version: uiPackage.version,
+          iconsVersion: iconPackage.version,
+          vueVersion,
+          demoDependencies: {
+            ...uiPackage.dependencies,
+            [sharedPackage.name]: sharedPackage.version,
+            [usePackage.name]: usePackage.version,
+            [iconPackage.name]: iconPackage.version,
+            '@sparknest/ui-doc-preview-vue': uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'],
+            'vue-router': uiPackage.devDependencies['vue-router'],
+          },
+        }),
+      },
       root: path.resolve(docsTemp, 'vite-root'),
       configFile: false,
       build: { target: [...browserTargets], cssTarget: [...browserTargets] },

@@ -9,3 +9,5 @@ DateRange and TimeRange share the time columns, overlay scrollbars and endpoint 
 In endpoint mode, DateRange and TimeRange use an underlined two-button switch with the value under each label. The single wheel panel displays the columns directly below the switch.
 
 In two-calendar mode, Now orders a reversed editable range using the configured exchange-time policy before confirmation.
+
+Show the localized Select time or Select date label beside the view switch icon.

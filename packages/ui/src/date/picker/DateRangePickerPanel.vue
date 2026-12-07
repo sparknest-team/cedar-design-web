@@ -56,13 +56,9 @@
           <slot name="summary-shortcuts" />
           <p v-if="orderError" class="c-date-panel__order-error" role="alert">{{ orderError }}</p>
         </div>
-        <CButton
-          v-if="showTime"
-          variant="text"
-          :aria-label="currentDateView === 'date' ? t('datePicker.selectTime') : t('datePicker.placeholder.date')"
-          @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'"
-        >
+        <CButton v-if="showTime" variant="text" @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'">
           <template #icon> <IconClockCircle v-if="currentDateView === 'date'" /><IconCalendar v-else /> </template>
+          <span>{{ currentDateView === 'date' ? t('datePicker.selectTime') : selectDateLabel }}</span>
         </CButton>
       </div>
       <!-- footer -->
@@ -363,7 +359,8 @@ export default defineComponent({
       onHeaderLabelClick: onEndPanelHeaderLabelClick,
     }))
 
-    const { t } = useI18n()
+    const { t, i18nMessage } = useI18n()
+    const selectDateLabel = computed(() => i18nMessage.value.datePicker.selectDate ?? t('datePicker.placeholder.date'))
     const calendars = { date: DatePanel, week: WeekPanel, month: MonthPanel, year: YearPanel, quarter: QuarterPanel }
     const groupedCalendars = computed(() => {
       const endpoint = props.activeIndex === 1 ? 1 : 0
@@ -436,6 +433,7 @@ export default defineComponent({
     }
     return {
       t,
+      selectDateLabel,
       groupedCalendars,
       showQuickTime,
       quickTimes,

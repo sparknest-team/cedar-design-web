@@ -281,6 +281,7 @@ export interface CedarLang {
     }
     dateRangeOrderError?: string
     dateTimeRangeOrderError?: string
+    selectDate?: string
     selectTime: string
     today: string
     now: string
