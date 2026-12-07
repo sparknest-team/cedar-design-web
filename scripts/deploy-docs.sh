@@ -21,9 +21,12 @@ if [[ "$DOCS_KEY" != /* ]]; then
   exit 1
 fi
 
-# rsync 自行解析 -e 参数，双引号内的字面双引号需写两次。
-ssh_key="${DOCS_KEY//\"/\"\"}"
-rsync_args=(-az --delete -s -e "ssh -i \"$ssh_key\" -o StrictHostKeyChecking=accept-new")
+if [[ "$DOCS_KEY" == *' '* ]]; then
+  printf '%s\n' 'DOCS_KEY 的 SSH 私钥路径不能含空格。' >&2
+  exit 1
+fi
+
+rsync_args=(-az --delete -e "ssh -i $DOCS_KEY -o StrictHostKeyChecking=accept-new")
 if [[ "${DRY_RUN:-0}" == 1 ]]; then
   rsync_args+=(-n)
 fi
