@@ -10,9 +10,6 @@
         @activate="$emit('activate', $event)"
       >
         <template #default="{ index }">{{ summaryValue(index) || '—' }}</template>
-        <template v-if="showTime" #value="{ index }">
-          {{ value[index]?.format(timePickerProps?.format || 'HH:mm:ss') || '—' }}
-        </template>
       </RangeEndpointSwitch>
       <div v-if="!showTime || currentDateView === 'date'" :class="`${prefixCls}-range`">
         <div
@@ -60,10 +57,11 @@
           v-if="showTime"
           variant="tonal"
           status="primary"
+          :aria-label="switchValue ? switchAction + ' ' + switchValue : switchAction"
           @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'"
         >
           <template #icon> <IconClockCircle v-if="currentDateView === 'date'" /><IconCalendar v-else /> </template>
-          <span>{{ currentDateView === 'date' ? t('datePicker.selectTime') : selectDateLabel }}</span>
+          <span>{{ switchValue || switchAction }}</span>
         </CButton>
       </div>
       <!-- footer -->
@@ -365,7 +363,24 @@ export default defineComponent({
     }))
 
     const { t, i18nMessage } = useI18n()
-    const selectDateLabel = computed(() => i18nMessage.value.datePicker.selectDate ?? t('datePicker.placeholder.date'))
+    const summaryValue = (index: number) =>
+      props.value[index]?.format(
+        props.mode === 'quarter' ? 'YYYY-[Q]Q' : props.showTime ? 'YYYY-MM-DD' : (props.displayFormat ?? props.format),
+      )
+    const switchAction = computed(() =>
+      currentDateView.value === 'date'
+        ? t('datePicker.selectTime')
+        : (i18nMessage.value.datePicker.selectDate ?? t('datePicker.placeholder.date')),
+    )
+    const switchValue = computed(() => {
+      const values = [0, 1].map((index) =>
+        currentDateView.value === 'date'
+          ? props.value[index]?.format(props.timePickerProps?.format || 'HH:mm:ss')
+          : summaryValue(index),
+      )
+      if (props.rangeGrouping === 'endpoint') return values[props.activeIndex]
+      return values.some(Boolean) ? values.map((value) => value || '—').join(' – ') : undefined
+    })
     const calendars = { date: DatePanel, week: WeekPanel, month: MonthPanel, year: YearPanel, quarter: QuarterPanel }
     const groupedCalendars = computed(() => {
       const endpoint = props.activeIndex === 1 ? 1 : 0
@@ -438,20 +453,14 @@ export default defineComponent({
     }
     return {
       t,
-      selectDateLabel,
+      switchAction,
+      switchValue,
       groupedCalendars,
       showQuickTime,
       quickTimes,
       quickScrollValue,
       selectQuickTime,
-      summaryValue: (index: number) =>
-        props.value[index]?.format(
-          props.mode === 'quarter'
-            ? 'YYYY-[Q]Q'
-            : props.showTime
-              ? 'YYYY-MM-DD'
-              : (props.displayFormat ?? props.format),
-        ),
+      summaryValue,
       timeBindings: (index: number) => ({
         visible: true,
         disabled: props.disabled[index],
