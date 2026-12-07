@@ -8,7 +8,7 @@ import { loadSnapshot, suffix, versionPattern } from './snapshots.mjs'
 import { registerTools } from './tools.mjs'
 
 export function createHttpApp(directory) {
-  const app = createMcpExpressApp({ allowedHosts: ['cedar.show', 'localhost', '127.0.0.1', '[::1]'] })
+  const app = createMcpExpressApp({ allowedHosts: ['cedar.show', 'www.cedar.show', 'localhost', '127.0.0.1', '[::1]'] })
   // Snapshots are immutable. Keep one parsed version in memory across requests.
   let cached
   async function load(version) {
