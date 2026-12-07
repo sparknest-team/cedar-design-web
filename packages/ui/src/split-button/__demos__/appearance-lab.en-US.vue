@@ -1,45 +1,33 @@
 <script setup lang="ts">
-import { reactive } from "vue";
-import type { ComponentSize, SemanticStatus } from "../../_utils/constant";
-import { Message } from "@cedar-design/ui-vue";
-const publish = () => {
-  Message.info("发布成功");
-};
-const handleSelect = (_value: unknown, option: { label?: unknown }) => {
-  Message.info(String(option.label));
-};
-const __demoAppearance = reactive<{
-  status: SemanticStatus;
-  size: ComponentSize;
-}>({
-  status: "default",
-  size: "md",
-});
+import { computed as demoComputed, ref as demoRef, reactive } from 'vue'
+import type { ComponentSize, SemanticStatus } from '@cedar-design/ui-vue'
+import { Message } from '@cedar-design/ui-vue'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
+const publish = () => {
+  Message.info('Published')
+}
+const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+  Message.info(String(option.label))
+}
+const __demoAppearance = reactive<{
+  status: SemanticStatus
+  size: ComponentSize
+}>({
+  status: 'default',
+  size: 'md',
+})
 
 const demoCompareFields = [
   {
-    name: "status",
-    values: [
-      "default",
-      "primary",
-      "secondary",
-      "tertiary",
-      "info",
-      "success",
-      "warning",
-      "danger",
-    ],
+    name: 'status',
+    values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'],
   },
-  { name: "size", values: ["xs", "sm", "md", "lg", "xl"] },
-];
-const demoCompareAxis = demoRef("status");
+  { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+]
+const demoCompareAxis = demoRef('status')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" align="flex-start" :size="16">
@@ -77,7 +65,10 @@ const demoComparedOptions = demoComputed(
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -99,12 +90,12 @@ const demoComparedOptions = demoComputed(
           @select="handleSelect"
           v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
         >
-          发布
+          Publish
 
           <template #content>
-            <c-menu-option label="保存草稿" value="draft" />
-            <c-menu-option label="保存并发布" value="publish" />
-            <c-menu-option label="暂无权限" value="restricted" disabled />
+            <c-menu-option label="Save draft" value="draft" />
+            <c-menu-option label="Save and publish" value="publish" />
+            <c-menu-option label="Unavailable" value="restricted" disabled />
           </template>
         </c-split-button>
       </section>

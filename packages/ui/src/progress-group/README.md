@@ -18,17 +18,6 @@ permalink: /components/progress-group/
 
 ### 进度组尺寸与颜色
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `items` | 分段数据 | 进度组尺寸与颜色 |
-| `size` | 进度轨尺寸 | 进度组尺寸与颜色 |
-| `color` | 分段未指定颜色时使用的默认颜色 | 进度组尺寸与颜色 |
-| `show-text` | 是否展示累计百分比 | 进度组尺寸与颜色 |
-<!-- demo-config-notes:end -->
-
 比较同类分段数据的尺寸和颜色覆盖；方向、环形布局、总量溢出与键盘操作另行展示。
 
 <details>
@@ -50,36 +39,21 @@ permalink: /components/progress-group/
 
 ### 排列方向
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `items` | 分段数据 | 排列方向 |
-| `show-text` | 是否展示累计百分比 | 排列方向 |
-| `orientation` | 线形进度轨的横纵朝向，默认 horizontal；仅 mode=line 生效 | 排列方向 |
-| `size` | 进度轨尺寸 | 排列方向 |
-<!-- demo-config-notes:end -->
+横向分段、高亮与提示使用同一逻辑起点；垂直进度仍从上到下，圆环保持原有角度与数据顺序。
 
 `orientation="vertical"` 可展示纵向分段进度条；纵向模式需要容器提供明确高度。
+
+内置动效遵循 `prefers-reduced-motion: reduce`。线形厚度同时适用于横向和纵向布局；环形尺寸通过属性配置。
+
+`orientation` 只控制线形布局，圆环的图例排列不随它变化。圆环 `stroke-width` 是 100×100 SVG 坐标中的数值，不是 CSS 长度。提供 `text` 插槽时，即使 `show-text=false` 也会显示该槽。设置 `item.slot` 后使用该前缀及其 `-leading`、`-label`、`-trailing` 槽；未提供的动态槽使用内置内容，不回退到通用 `item-*` 槽。
+
+提示支持鼠标移入和停留，离开后恢复焦点对应的提示；Escape 可关闭。提示内容用于说明，请勿放入可交互表单控件。
 
 <demo src="./__demos__/orientation.vue"></demo>
 
 ## 内容与展示
 
 ### 环形分段进度
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `mode` | 展示模式 | 环形分段进度 |
-| `items` | 分段数据 | 环形分段进度 |
-| `show-text` | 是否展示累计百分比 | 环形分段进度 |
-| `circle-size` | 环形模式的直径 | 环形分段进度 |
-| `stroke-width` | 环形模式的轨道宽度 | 环形分段进度 |
-<!-- demo-config-notes:end -->
 
 设置 `mode="circle"` 展示分段圆环。通过 `circle-size` 控制直径，`stroke-width` 控制环宽，状态内容位于圆心。
 
@@ -88,19 +62,6 @@ permalink: /components/progress-group/
 ## 交互与控制
 
 ### 超额数据与键盘提示
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `items` | 分段数据 | 超额数据与键盘提示 |
-| `max` | 所有分段计算占比时的总值 | 超额数据与键盘提示 |
-| `tooltip` | 是否启用分段悬浮/聚焦提示 | 超额数据与键盘提示 |
-| `show-text` | 是否展示累计百分比 | 超额数据与键盘提示 |
-| `aria-label` | 分组的无障碍名称 | 超额数据与键盘提示 |
-| `mode` | 展示模式 | 超额数据与键盘提示 |
-<!-- demo-config-notes:end -->
 
 示例按钮由父级更新 `max`、`items` 和 `tooltip`，同步驱动线形与环形；它们不是组件内置的编辑事件。可切换容量 100/200、清空/恢复数据、关闭/开启提示。关闭提示后分段不再进入 Tab 顺序，清空后不保留提示。鼠标悬浮优先于键盘焦点，离开悬浮段后回到焦点段提示。
 
@@ -115,20 +76,6 @@ size 五档均实现，仅影响线形厚度（2/4/8/12/16px）；环形用 circ
 鼠标悬浮或键盘聚焦分段时会显示提示并加粗当前分段。item 的 `tip` 可覆盖默认文案，`tooltip` 插槽可完全自定义内容。
 
 <demo src="./__demos__/slots.vue"></demo>
-
-## 阅读方向
-
-横向分段、高亮与提示使用同一逻辑起点；垂直进度仍从上到下，圆环保持原有角度与数据顺序。
-
-## 使用说明
-
-### 布局与动效
-内置动效遵循 `prefers-reduced-motion: reduce`。线形厚度同时适用于横向和纵向布局；环形尺寸通过属性配置。
-
-
-`orientation` 只控制线形布局，圆环的图例排列不随它变化。圆环 `stroke-width` 是 100×100 SVG 坐标中的数值，不是 CSS 长度。提供 `text` 插槽时，即使 `show-text=false` 也会显示该槽。设置 `item.slot` 后使用该前缀及其 `-leading`、`-label`、`-trailing` 槽；未提供的动态槽使用内置内容，不回退到通用 `item-*` 槽。
-
-提示支持鼠标移入和停留，离开后恢复焦点对应的提示；Escape 可关闭。提示内容用于说明，请勿放入可交互表单控件。
 
 ## API
 
@@ -157,6 +104,10 @@ size 五档均实现，仅影响线形厚度（2/4/8/12/16px）；环形用 circ
 | item / item-leading / item-label / item-trailing | `{ item, index, percent }` |
 
 ## Types
+
+```ts
+import { ProgressGroup, type ProgressGroupProps, type ProgressGroupInstance } from '@cedar-design/ui-vue'
+```
 
 ### Item
 

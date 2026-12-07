@@ -8,10 +8,6 @@ permalink: /components/tree-select/
 
 可以对树形结构数据进行选择。
 
-## 阅读方向
-
-继承来源 dir；左右键按阅读方向展开、进入子级、返回或折叠，上下键及 Home/End 保持逻辑顺序。搜索使用实际匹配活动项，业务值和多选数组不随 RTL 反转。弹层在自定义挂载容器内也保留来源方向。
-
 ## 基础示例
 
 ### 基础用法
@@ -30,21 +26,9 @@ permalink: /components/tree-select/
 
 ### 搜索大小写与匹配字段
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                 | 作用                   | 相关示例                                         |
-| -------------------- | ---------------------- | ------------------------------------------------ |
-| `data`               | 树节点数据             | 搜索大小写与匹配字段、选择后保留搜索词是什么意思 |
-| `filterable`         | 是否启用搜索           | 搜索大小写与匹配字段、选择后保留搜索词是什么意思 |
-| `case-sensitive`     | 内置搜索是否区分大小写 | 搜索大小写与匹配字段                             |
-| `multiple`           | 多选                   | 选择后保留搜索词是什么意思                       |
-| `retain-input-value` | 选中后保留搜索文本     | 选择后保留搜索词是什么意思                       |
-
-<!-- demo-config-notes:end -->
-
 现在统一默认为 label、不区分大小写。` :search-fields="['value', 'label']"` 同时匹配两字段；字段通过 fieldNames 映射。自定义 filterTreeNode 优先，disableFilter=true 跳过本地筛选。匹配祖先时保留父子树路径，可见节点和键盘候选使用同一规则。
+
+`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
 
 <demo src="./__demos__/search-matching.vue"></demo>
 
@@ -61,19 +45,6 @@ permalink: /components/tree-select/
 ## 生命周期与边界
 
 ### 透传配置边界与优先级
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                  | 作用                                                                                   | 相关示例             |
-| --------------------- | -------------------------------------------------------------------------------------- | -------------------- |
-| `data`                | 树节点数据                                                                             | 透传配置边界与优先级 |
-| `tree-props`          | 传给内部树的配置，选中状态仍由 TreeSelect 管理                                         | 透传配置边界与优先级 |
-| `open-trigger-target` | 打开面板的点击区域；field 为整个字段，icon 仅右侧选择按钮。不影响键盘展开及受控 open。 | 复制与编辑           |
-| `filterable`          | 是否启用搜索                                                                           | 复制与编辑           |
-
-<!-- demo-config-notes:end -->
 
 建议使用 `TreeSelectTriggerOptions`、`TreeSelectTreeOptions`。Trigger 的 open/defaultOpen、disabled、popupContainer、closeOnClickReference、autoFitTransformOrigin 由 TreeSelect 提供；这里 popup-container 只使用顶层值，没有嵌套容器回退。树的 data、选择/勾选集合、选择模式、fieldNames、加载、搜索、size、checkable/selectable 归顶层管理。Tree 普通配置覆盖默认展示配置，但随后会被顶层的托管字段覆盖；Panel 最后注入 selectedValues/checkedValues 和 disableSelectActionOnly。showLine、展开配置等未托管能力继续有效。通知监听不应代替 TreeSelect 的选择协议，使用顶层组件事件。
 
@@ -92,24 +63,11 @@ import type {
 
 open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧选择按钮响应点击打开。关闭手输或搜索后，已有文本仍可复制。
 
+继承来源 dir；左右键按阅读方向展开、进入子级、返回或折叠，上下键及 Home/End 保持逻辑顺序。搜索使用实际匹配活动项，业务值和多选数组不随 RTL 反转。弹层在自定义挂载容器内也保留来源方向。
+
 <demo src="./__demos__/open-trigger-target.vue"></demo>
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### TreeSelect Props
 
@@ -151,11 +109,11 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | readonly | boolean | undefined | 只读，省略时继承表单；不等同于纯阅读。 |
 | error | boolean | undefined | 错误状态，省略时继承表单。 |
 | loading | boolean | false | 字段和候选等待反馈；暂停选择、清空、移除和确认，保留搜索及关闭。 |
-| loading-mode | 'default' / 'line' | 'default' | 字段指示器或底部加载线，不改变 popup loader 的范围。 |
+| loading-mode | 'default' / 'line' | 'default' | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 |
 | clearable | boolean | false | 允许清空；延迟模式先修改草稿。 |
 | empty-value | TreeSelectProps['emptyValue'] | undefined | 清空结果覆盖；支持节点值、数组、null 及工厂，省略保留既有规则。 |
-| empty-values | readonly unknown[] | undefined | 空值识别，按字段、FormItem、Form 继承。 |
-| empty-text | string | undefined | 默认纯阅读空文案，继承后缺省为短横线；自定义 read 优先。 |
+| empty-values | readonly unknown[] | undefined | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) |
+| empty-text | string | undefined | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 |
 | read-pretty | boolean | undefined | 统一纯阅读状态，省略时继承表单。 |
 | edit-mode | direct / click / dblclick | undefined | 编辑入口，省略时继承表单，否则 direct。 |
 | before-commit | BeforeFieldCommit | undefined | 确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 |
@@ -163,6 +121,12 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | default-open | boolean | false | 非受控展开初始值。 |
 | popup-container | PopupContainer | undefined | 顶层挂载目标：选择器、HTMLElement 或 false。 |
 | open-trigger-target | 'field' / 'icon' | 'field' | 点击字段或只点击展开图标进入编辑；保留键盘入口。 |
+
+原生 combobox 与独立展开按钮都声明 aria-haspopup=tree；面板可见时，两者通过同一 aria-controls 指向实际树。展开状态同步，按钮仍遵守禁用/只读和 open-trigger-target 规则。
+
+手动 loading 或当前候选请求处于加载状态时，纯选择字段保留已有值，暂停新选择、清空与标签移除。被阻止的动作不发送业务通知，也不提交模型。字段搜索仍可输入，disabled/readonly 不因此改写；需要禁止搜索时单独设置。
+
+延迟编辑层的清空和确认在此期间不可用，仍可取消或关闭。手动标记和当前请求都结束后，操作按正常规则恢复，并继续尊重禁用选项。Input、AutoComplete 等自由文本字段的 loading 继续允许文本编辑与清空，不套用选择值的暂停规则。
 
 ### TreeSelect Events
 
@@ -193,14 +157,14 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 ### TreeSelect Methods
 
+refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿用既有 AbortSignal、loading 和 load-error 协议，不自动打开编辑器；静态数组不产生额外请求。
+
 | 方法 | 返回值 | 说明 |
 | --- | --- | --- |
 | refresh() | `Promise<void>` | 重读当前 data 候选源，不自动打开编辑器。 |
 | focus() / blur() | void | 操作当前默认字段输入；延迟模式按统一入口打开编辑。 |
 
-### 公开类型
-
-TreeSelectProps 来自实际属性推导；TreeSelectValue、TreeSelectLabelValue、TreeSelectReadScope、TreeSelectNodeStatus、TreeSelectEmits、TreeSelectSlots、TreeSelectExpose 可从根入口和 tree-select 子入口导入。没有用于替换编辑器的 default 插槽，节点内容使用 tree-slot-label。
+没有用于替换编辑器的 default 插槽，节点内容使用 tree-slot-label。
 
 ### 编辑与确认
 
@@ -228,25 +192,11 @@ Tree 的独立状态采用 `selectedValues/defaultSelectedValues`、`checkedValu
 
 旧 `allow-search` 改为 `filterable`；原 `{ retainInputValue: true }` 写法改为 `filterable` 加 `retain-input-value`。
 
-### 搜索字段
+## Types
 
-`searchFields` / `search-fields` 是只读 `('label' | 'value')[]`，默认 `['label']`；多字段为 OR 匹配，大小写默认不敏感。配置 `['value', 'label']` 可同时搜索编码和名称，fieldNames 将语义字段映射到业务字段；空数组对非空查询不匹配任何项。value 采用字符串比较，不做对象深层搜索，对象值或拼音等复杂规则仍用自定义回调。自定义回调优先并自行决定大小写；远程结果使用原有关闭本地过滤协议。Cascader 保留路径语义，会检查路径各节点的配置字段。
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
-
-refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿用既有 AbortSignal、loading 和 load-error 协议，不自动打开编辑器；静态数组不产生额外请求。
-
-### 输入与展开按钮
-
-原生 combobox 与独立展开按钮都声明 aria-haspopup=tree；面板可见时，两者通过同一 aria-controls 指向实际树。展开状态同步，按钮仍遵守禁用/只读和 open-trigger-target 规则。
-
-### 加载期间的选择动作
-
-手动 loading 或当前候选请求处于加载状态时，纯选择字段保留已有值，暂停新选择、清空与标签移除。被阻止的动作不发送业务通知，也不提交模型。字段搜索仍可输入，disabled/readonly 不因此改写；需要禁止搜索时单独设置。
-
-延迟编辑层的清空和确认在此期间不可用，仍可取消或关闭。手动标记和当前请求都结束后，操作按正常规则恢复，并继续尊重禁用选项。Input、AutoComplete 等自由文本字段的 loading 继续允许文本编辑与清空，不套用选择值的暂停规则。
+```ts
+import { TreeSelect, type TreeSelectProps, type TreeSelectInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

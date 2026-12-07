@@ -1,6 +1,49 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import DateRange, { DateRangePicker } from '..'
+import DatePanel from '../../date/DatePanel.vue'
+
+it('uses the shared date and time views when range options omit grouping', async () => {
+  const panel = mount(DatePanel, {
+    props: { range: true, options: { showTime: true, disableConfirm: false } },
+  })
+  try {
+    expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
+    expect(panel.find('.c-panel-date-view-tabs').exists()).toBe(false)
+    const clock = panel.get('.c-grouped-date-clock button')
+    await clock.trigger('click')
+    expect(panel.findAll('.c-timepicker-range-panel')).toHaveLength(2)
+    expect(panel.findAll('[role=listbox]')).toHaveLength(6)
+    await clock.trigger('click')
+    expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
+  } finally {
+    panel.unmount()
+  }
+})
+
+it('activates an endpoint from its time title or a time option', async () => {
+  const panel = mount(DateRangePicker, {
+    props: { showTime: true, disableConfirm: false, modelValue: ['2026-10-20 09:00:00', '2026-10-25 18:00:00'] },
+  })
+  try {
+    await panel.get('.c-grouped-date-clock button').trigger('click')
+    const titles = panel.findAll('button.c-timepicker-range-panel-title')
+    expect(titles.map((title) => title.get('small').text())).toEqual(['09:00:00', '18:00:00'])
+    await titles[1].trigger('click')
+    expect(titles.map((title) => title.attributes('aria-pressed'))).toEqual(['false', 'true'])
+    expect(panel.emitted('select')).toBeUndefined()
+    const hours = panel.get('.c-timepicker-range-panel [role=listbox]')
+    await hours
+      .findAll('[role=option]')
+      .find((option) => option.text() === '10')
+      .trigger('click')
+    expect(titles.map((title) => title.attributes('aria-pressed'))).toEqual(['true', 'false'])
+    expect(titles[0].get('small').text()).toBe('10:00:00')
+    expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-20 10:00:00', '2026-10-25 18:00:00'])
+  } finally {
+    panel.unmount()
+  }
+})
 
 it.each(['endpoint', 'part', undefined])('edits dates with %s grouping', async (grouping) => {
   const panel = mount(DateRangePicker, {
@@ -50,16 +93,26 @@ it('keeps endpoint clocks when reversing dates and switches views only from the 
     expect(panel.find('.c-range-grouping-summary').exists()).toBe(false)
     expect(panel.find('.c-picker-cell-in-view').exists()).toBe(true)
     const clock = panel.get('.c-grouped-date-clock')
-    const displayed = panel.get('.c-grouped-date-caption > span')
-    expect(displayed.text()).toBe('2026-10-21 09:30:00')
-    await displayed.trigger('click')
-    expect(panel.find('.c-picker-cell-in-view').exists()).toBe(true)
+    expect(panel.find('.c-grouped-date-caption').exists()).toBe(false)
     expect(clock.get('button').text()).toBe('')
     await clock.get('button').trigger('click')
     expect(panel.findAll('[role=listbox]')).toHaveLength(6)
     await panel.setProps({ rangeGrouping: 'endpoint' })
     expect(panel.findAll('[role=listbox]')).toHaveLength(3)
     expect(panel.emitted('update:modelValue')).toBeUndefined()
+  } finally {
+    panel.unmount()
+  }
+})
+
+it('shows just the dates in date-only endpoint mode', () => {
+  const panel = mount(DateRangePicker, {
+    props: { rangeGrouping: 'endpoint', modelValue: ['2026-12-02', '2026-12-05'] },
+  })
+  try {
+    const switches = panel.findAll('.c-range-grouping-summary button')
+    expect(switches.every((button) => !button.find('small').exists())).toBe(true)
+    expect(switches.map((button) => button.text())).toEqual(['2026-12-02', '2026-12-05'])
   } finally {
     panel.unmount()
   }
@@ -242,6 +295,7 @@ it('shows endpoint order feedback until the end time is corrected', async () => 
       rangeGrouping: 'endpoint',
       showTime: true,
       disableConfirm: false,
+      shortcuts: [{ label: '最近三天', value: ['2026-12-01 09:00:00', '2026-12-03 18:00:00'] }],
       modelValue: ['2026-12-02 23:03:00', '2026-12-03 23:00:00'],
     },
   })
@@ -251,7 +305,12 @@ it('shows endpoint order feedback until the end time is corrected', async () => 
       .findAll('.c-picker-cell-in-view')
       .find((day) => day.text() === '2')
       .trigger('click')
-    expect(panel.get('[role=alert]').text()).toContain('结束时间不能早于开始时间')
+    const row = panel.get('.c-grouped-date-clock')
+    expect(panel.findAll('[role=alert]')).toHaveLength(1)
+    expect(row.get('[role=alert]').text()).toContain('结束时间不能早于开始时间')
+    const shortcuts = row.get('.c-date-shortcuts--bottom')
+    expect(shortcuts.element.nextElementSibling).toBe(row.get('[role=alert]').element)
+    expect(row.get(':scope > button').exists()).toBe(true)
     expect(panel.emitted('update:modelValue')).toBeUndefined()
     await panel
       .findAll('.c-range-quick-time [role=option]')

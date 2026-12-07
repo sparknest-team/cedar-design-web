@@ -10,27 +10,19 @@ permalink: /components/notification/
 
 ### 基本用法
 
+自定义弹层主题时，把变量设在弹层实际挂载的容器上。
+
 基本用法。
 
 <demo src="./__demos__/basic.vue"></demo>
 
 ### 外观
 
+RTL 布局中，指定左、右角仍对应屏幕的左、右侧；文字、图标和操作按钮随阅读方向排列。
+
 调用方法决定状态：`Notification.default()`、`.info()`、`.success()`、`.warning()` 或 `.error()`。选项 `variant` 可取 `default`、`standard`、`text`、`outline`、`tonal`。省略该选项时使用原有的通知浮层外观。
 
 <demo src="./__demos__/variants.vue"></demo>
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。弹出角落显式命名的 left/right 保持物理侧；图标、内容、关闭与底部动作采用阅读方向。函数式调用应使用明确方向或文档方向，不借用其他应用实例的上下文。
-
-## 使用说明
-
-### 配置说明
-
-Teleport 后主题变量按实际 DOM 祖先继承；放在内容内部的变量不会向上传到服务创建的容器。
-
-close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主，资源清理独立于通知回调执行。
 
 ## API
 
@@ -60,6 +52,10 @@ Notification._context = app._context
 ```
 
 ## Types
+
+```ts
+import { Notification, type NotificationProps, type NotificationInstance } from '@cedar-design/ui-vue'
+```
 
 ### NotificationMethod
 

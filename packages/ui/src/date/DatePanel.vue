@@ -28,6 +28,7 @@
       <DatePanelContent
         v-bind="$attrs"
         :options="options"
+        :order-error="orderError"
         :range="isRange"
         :value="tools.displayValue.value"
         :picker-value="tools.pickerValue.value"
@@ -37,10 +38,12 @@
         @confirm="selection.commit()"
       >
         <template v-for="name in forwardedSlots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
+        <template v-if="summaryShortcuts" #summary-shortcuts>
+          <DateShortcuts v-bind="shortcutProps" @choose="tools.choose" @preview="tools.preview" />
+        </template>
       </DatePanelContent>
-      <p v-if="orderError" :class="n('order-error')" role="alert">{{ orderError }}</p>
       <DateShortcuts
-        v-if="shortcutProps.shortcuts.length && shortcutProps.position === 'bottom'"
+        v-if="bottomShortcuts && !summaryShortcuts"
         v-bind="shortcutProps"
         @choose="tools.choose"
         @preview="tools.preview"
@@ -72,6 +75,7 @@ import { provideDateLocale, scopeDateOptions } from './date-locale'
 import { dateEventPayload, parseDateValue } from './date-value'
 import DatePanelActions from './DatePanelActions.vue'
 import DateShortcuts from './DateShortcuts.vue'
+import { normalizeDateRange } from './normalize-date-range'
 import type { DatePanelOptions } from './panel-state'
 import { simultaneousDateLayout } from './presentation/calendar-layout'
 import DatePanelContent from './presentation/DatePanelContent.vue'
@@ -100,7 +104,9 @@ const { n, classes } = createNamespace('date-panel')
 const language = useDateLocale()
 const options = computed(() => {
   const options = props.options
-  return scopeDateOptions(options, language.value, options.dayStartOfWeek ?? 0)
+  const scoped = scopeDateOptions(options, language.value, options.dayStartOfWeek ?? 0)
+  if (props.range || options.range) scoped.rangeGrouping = options.rangeGrouping === 'endpoint' ? 'endpoint' : 'part'
+  return scoped
 })
 provideDateLocale(() => options.value)
 const hostActions = inject(editorAuxiliaryActions, undefined)
@@ -126,6 +132,10 @@ const shortcutProps = computed(() => ({
   position: options.value.shortcutsPosition ?? 'bottom',
   blocked: blocked.value,
 }))
+const bottomShortcuts = computed(
+  () => shortcutProps.value.position === 'bottom' && shortcutProps.value.shortcuts.length > 0,
+)
+const summaryShortcuts = computed(() => bottomShortcuts.value && isRange.value && options.value.showTime)
 const selection = useDateSelection({
   emptyValue: () =>
     resolveEmptyValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
@@ -194,13 +204,25 @@ const activeIndex = computed(() => {
 })
 function nowCandidate() {
   const now = currentDateValue(options.value)
-  if (!isRange.value) return now
+  const index = activeIndex.value
+  if (!isRange.value) return { value: now, index }
   const draft = selection.draft.value
   const next = Array.isArray(draft) ? [draft[0], draft[1]] : [undefined, undefined]
-  next[activeIndex.value] = now
-  return next
+  next[index] = now
+  const rules = options.value
+  if (rules.rangeGrouping === 'part' && !(Array.isArray(rules.disabled) && rules.disabled.some(Boolean))) {
+    const start = parseDateValue(next[0], rules)
+    const end = parseDateValue(next[1], rules)
+    if (start && end && start.isAfter(end)) {
+      return {
+        value: normalizeDateRange(next, rules),
+        index: !rules.showTime || rules.exchangeTime !== false ? 1 - index : index,
+      }
+    }
+  }
+  return { value: next, index }
 }
-function canSelectNow(candidate: ReturnType<typeof nowCandidate>) {
+function canSelectNow({ value: candidate }: ReturnType<typeof nowCandidate>) {
   if (blocked.value) return false
   if (!isRange.value) return selection.valid(candidate)
   const locked = options.value.disabled
@@ -214,7 +236,9 @@ function selectNow() {
   }
   tools.endPreview()
   pendingNow.value = isRange.value
-  return selection.select(candidate, options.value.disableConfirm !== false && !pendingNow.value)
+  const accepted = selection.select(candidate.value, options.value.disableConfirm !== false && !pendingNow.value)
+  if (accepted && isRange.value) rangeIndex.value = candidate.index
+  return accepted
 }
 // Render the same action component in the host footer instead of a second panel footer.
 const auxiliary = () =>

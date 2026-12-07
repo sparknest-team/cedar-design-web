@@ -5,7 +5,7 @@ permalink: /en/components/tree/
 
 # Tree
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Display and interact with hierarchical items.
 
 ## Basic examples
 
@@ -21,21 +21,6 @@ Start with the basic example, then compare related settings before moving to con
 
 ### Tree density and connecting lines
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration             | Purpose                                                     | Related examples                  |
-| ------------------------- | ----------------------------------------------------------- | --------------------------------- |
-| `block-node`              | Whether the node occupies a row                             | Tree density and connecting lines |
-| `checkable`               | Add a checkbox before nodes                                 | Tree density and connecting lines |
-| `size`                    | Size                                                        | Tree density and connecting lines |
-| `data`                    | Pass in `data` to generate the corresponding tree structure | Tree density and connecting lines |
-| `default-selected-values` | Tree node selected by default                               | Tree density and connecting lines |
-| `show-line`               | Whether to display the connection line                      | Tree density and connecting lines |
-
-<!-- demo-config-notes:end -->
-
 Compare node sizes, full-row blocks and connecting lines separately from selection, dragging and asynchronous nodes.
 
 <demo src="./__demos__/appearance-comparison.en-US.vue"></demo>
@@ -43,20 +28,6 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 ## Node selection and state
 
 ### Multiple
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration      | Purpose                                                                                                                                                                                  | Related examples                     |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `data`             | Pass in `data` to generate the corresponding tree structure                                                                                                                              | Multiple, Checkable, Control         |
-| `checkable`        | Add a checkbox before nodes                                                                                                                                                              | Checkable, Control, Checked Strategy |
-| `multiple`         | Whether to support multiple selection                                                                                                                                                    | Multiple                             |
-| `check-strictly`   | Whether to cancel the parent-child node association                                                                                                                                      | Checkable                            |
-| `checked-strategy` | Customized backfill method <br/> all: return all selected nodes <br/> parent: return only parent node when both parent and child nodes are selected <br/> child: return only child nodes | Checked Strategy                     |
-
-<!-- demo-config-notes:end -->
 
 - `selected-values`: Selected tree node
 - `multiple`: Whether to support multiple selection
@@ -95,21 +66,6 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 
 ### Node Icon
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration    | Purpose                                                     | Related examples               |
-| ---------------- | ----------------------------------------------------------- | ------------------------------ |
-| `data`           | Pass in `data` to generate the corresponding tree structure | Node Icon, Icons, Render Extra |
-| `show-line`      | Whether to display the connection line                      | Icons                          |
-| `block-node`     | Whether the node occupies a row                             | Render Extra                   |
-| `checkable`      | Add a checkbox before nodes                                 | Render Extra                   |
-| `selectable`     | Whether selection is supported                              | Render Extra                   |
-| `check-strictly` | Whether to cancel the parent-child node association         | Render Extra                   |
-
-<!-- demo-config-notes:end -->
-
 - `data`: Pass in `data` to generate the corresponding tree structure
 
 <demo src="./__demos__/node-icon.vue"></demo>
@@ -142,19 +98,6 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 
 ### Search
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose                                                     | Related examples  |
-| ------------- | ----------------------------------------------------------- | ----------------- |
-| `data`        | Pass in `data` to generate the corresponding tree structure | Search, Draggable |
-| `draggable`   | Whether it can be dragged                                   | Draggable         |
-| `block-node`  | Whether the node occupies a row                             | Draggable         |
-| `checkable`   | Add a checkbox before nodes                                 | Draggable         |
-
-<!-- demo-config-notes:end -->
-
 - `data`: Pass in `data` to generate the corresponding tree structure
 
 <demo src="./__demos__/en-US/search.vue"></demo>
@@ -172,22 +115,10 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 
 ### Load More
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration        | Purpose                                                                 | Related examples   |
-| -------------------- | ----------------------------------------------------------------------- | ------------------ |
-| `data`               | Pass in `data` to generate the corresponding tree structure             | Load More, Virtual |
-| `load-more`          | A callback for loading data asynchronously, returning a `Promise`       | Load More          |
-| `block-node`         | Whether the node occupies a row                                         | Virtual            |
-| `checkable`          | Add a checkbox before nodes                                             | Virtual            |
-| `virtual-list-props` | Pass [VirtualListProps](#virtuallistprops) to enable virtual scrolling. | Virtual            |
-
-<!-- demo-config-notes:end -->
-
 - `data`: Pass in `data` to generate the corresponding tree structure
 - `load-more`: A callback for loading data asynchronously, returning a `Promise`
+
+`loadMore(node)` is an application-provided asynchronous loader. The node has `aria-busy` while pending; on failure, waiting stops and `load-error(error, node)` is emitted. Expand the node again to retry. Stale requests for replaced nodes or loaders, or after unmount, neither update nodes nor emit stale errors. The application loader is responsible for updating its data.
 
 <demo src="./__demos__/load-more.vue"></demo>
 
@@ -236,6 +167,23 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 | only-check-leaf                   | When enabled, checkedValues is only for checked leaf nodes, and the status of the parent node is determined by the child node.(Only valid when checkable and checkStrictly is false)     | `boolean`                                                                                                      | `false` |
 | animation                         | Whether to enable expand transition animation                                                                                                                                            | `boolean`                                                                                                      | `true`  |
 | action-on-node-click              | The action triggered when the node is clicked                                                                                                                                            | `'expand'`                                                                                                     |   `-`   |
+
+xs/sm/md/lg/xl consume their icon-size, font-size, line-height and title-padding-vertical. Icon sizes also determine expansion-button/indent geometry; show-line follows the matching line height.
+
+| Variable                                  | Default                     |
+| ----------------------------------------- | --------------------------- |
+| `--c-tree-size-xl-icon-size`              | `var(--c-size-4)`           |
+| `--c-tree-size-xl-font-size`              | `var(--c-sys-font-size-lg)` |
+| `--c-tree-size-xl-line-height`            | `var(--c-size-xl)`          |
+| `--c-tree-size-xl-title-padding-vertical` | `12px`                      |
+
+Nodes default to `{ value, label, children }`. `value` is a tree-wide unique string/number, including `0`; `label` is display content. Map other backend fields with `fieldNames: { value: 'id', label: 'text', children: 'items' }` without changing backend data. Declarative child `name`, Vue `:key` and Table `rowKey` retain separate meanings.
+
+Independent Tree state uses `selectedValues/defaultSelectedValues`, `checkedValues/defaultCheckedValues`, `halfCheckedValues` and `expandedValues/defaultExpandedValues`, updated through corresponding named v-models. `check` event indeterminate sets use `halfCheckedValues`. Node content uses `label`; TreeSelect forwards `tree-slot-label`. `scrollIntoView({ value })` locates business values; explicit `index` remains a zero-based virtual-list array `index`.
+
+| Focus outline variables        | Default |
+| ------------------------------ | ------- |
+| `--c-tree-focus-outline-width` | `2px`   |
 
 ### Tree Events
 
@@ -286,6 +234,10 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 Template slots `label`, `extra`, `switcher-icon`, and `loading-icon` receive the original `node` object; `icon` and `drag-icon` receive an object containing `node` and `node` state. State includes `loading`, `checked`, `selected`, `indeterminate`, `expanded`, and `isLeaf`.
 
 ## Types
+
+```ts
+import { Tree, type TreeInstance, type TreeProps } from '@cedar-design/ui-vue'
+```
 
 ### TreeNodeData
 
@@ -345,31 +297,6 @@ import type {
   TreeProps,
 } from '@cedar-design/ui-vue'
 ```
-
-### Five densities and icons
-
-xs/sm/md/lg/xl consume their icon-size, font-size, line-height and title-padding-vertical. Icon sizes also determine expansion-button/indent geometry; show-line follows the matching line height.
-
-| Variable                                  | Default                     |
-| ----------------------------------------- | --------------------------- |
-| `--c-tree-size-xl-icon-size`              | `var(--c-size-4)`           |
-| `--c-tree-size-xl-font-size`              | `var(--c-sys-font-size-lg)` |
-| `--c-tree-size-xl-line-height`            | `var(--c-size-xl)`          |
-| `--c-tree-size-xl-title-padding-vertical` | `12px`                      |
-
-### Node fields and business values
-
-Nodes default to `{ value, label, children }`. `value` is a tree-wide unique string/number, including `0`; `label` is display content. Map other backend fields with `fieldNames: { value: 'id', label: 'text', children: 'items' }` without changing backend data. Declarative child `name`, Vue `:key` and Table `rowKey` retain separate meanings.
-
-Independent Tree state uses `selectedValues/defaultSelectedValues`, `checkedValues/defaultCheckedValues`, `halfCheckedValues` and `expandedValues/defaultExpandedValues`, updated through corresponding named v-models. `check` event indeterminate sets use `halfCheckedValues`. Node content uses `label`; TreeSelect forwards `tree-slot-label`. `scrollIntoView({ value })` locates business values; explicit `index` remains a zero-based virtual-list array `index`.
-
-| Focus outline variables        | Default |
-| ------------------------------ | ------- |
-| `--c-tree-focus-outline-width` | `2px`   |
-
-## Asynchronous node loading
-
-`loadMore(node)` is an application-provided asynchronous loader. The node has `aria-busy` while pending; on failure, waiting stops and `load-error(error, node)` is emitted. Expand the node again to retry. Stale requests for replaced nodes or loaders, or after unmount, neither update nodes nor emit stale errors. The application loader is responsible for updating its data.
 
 ## Reading direction and keyboard interaction
 

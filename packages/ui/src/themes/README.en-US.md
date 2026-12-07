@@ -1,5 +1,6 @@
 ---
 permalink: /en/themes/
+lang: en-US
 ---
 
 # Theme Customization
@@ -10,16 +11,16 @@ One theme boundary for the entire application or a subtree. A provider around th
 
 ## Built-in presets
 
-| Brand | Light | Dark |
-| --- | --- | --- |
+| Brand        | Light                | Dark                |
+| ------------ | -------------------- | ------------------- |
 | Default teal | Themes.default.light | Themes.default.dark |
-| Maple | Themes.maple.light | Themes.maple.dark |
+| Maple        | Themes.maple.light   | Themes.maple.dark   |
 
 ## Basic examples
 
 ### Switching presets
 
-<demo src="./__demos__/toggle.vue"></demo>
+<demo src="./__demos__/toggle.en-US.vue"></demo>
 
 ### Variable overrides
 
@@ -60,6 +61,7 @@ Import Themes from the library root. Update presets and custom variables through
 
 ```ts
 import { ThemeProvider } from '@cedar-design/ui-vue'
+
 app.use(ThemeProvider)
 ThemeProvider.setPropsDefaults({ theme: 'light', tag: 'section', styleVars: () => ({}) })
 ```
@@ -70,31 +72,35 @@ Defaults apply to subsequently created instances; explicit props take precedence
 
 ### ThemeProvider Props
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| theme | Light/dark mode or preset; inherit when omitted | `ThemeProviderTheme` | — |
-| style-vars | CSS variables for this boundary; null clears the overrides | `StyleVars \| null` | `{}` |
-| tag | Wrapper element tag | `string` | `'div'` |
+| Prop       | Description                                                | Type                 | Default |
+| ---------- | ---------------------------------------------------------- | -------------------- | ------- |
+| theme      | Light/dark mode or preset; inherit when omitted            | `ThemeProviderTheme` | —       |
+| style-vars | CSS variables for this boundary; null clears the overrides | `StyleVars \| null`  | `{}`    |
+| tag        | Wrapper element tag                                        | `string`             | `'div'` |
 
 The default slot supplies component content. No events.
 
 ## Types
 
+```ts
+import { Themes } from '@cedar-design/ui-vue'
+```
+
 Exports ThemeProvider, themeProviderProps, ThemeProviderProps, ThemeProviderInstance, ThemeProviderDefaults, ThemeProviderTheme, ThemeProviderMode, StyleVarName and StyleVars. Variables accept full --c- names or camelCase names with the library prefix; values are CSS strings and dimensions require units.
 
 ## CSS Variables
 
-| Variable | Description |
-| --- | --- |
-| `--c-primary-1` … `--c-primary-10` | Primary palette (mapped to brand) |
-| `--c-brand-1` … `--c-brand-10` | Brand palette |
-| `--c-success-*` / `--c-danger-*` / `--c-warning-*` / `--c-link-*` | Semantic palettes |
-| `--c-gray-1` … `--c-gray-10` | Neutral palette |
-| `--c-color-text-1` … `--c-color-text-4` | Text semantics (`c-text-1` … `c-text-4`) |
-| `--c-color-bg-1` … `--c-color-bg-5` | Background semantics |
-| `--c-color-fill-1` … `--c-color-fill-4` | Fill semantics |
-| `--c-color-border-1` … `--c-color-border-4` | Border semantics |
-| `--c-color-scheme` / `--c-color-body` / `--c-color-text` | Theme switching / body |
+| Variable                                                          | Description                              |
+| ----------------------------------------------------------------- | ---------------------------------------- |
+| `--c-primary-1` … `--c-primary-10`                                | Primary palette (mapped to brand)        |
+| `--c-brand-1` … `--c-brand-10`                                    | Brand palette                            |
+| `--c-success-*` / `--c-danger-*` / `--c-warning-*` / `--c-link-*` | Semantic palettes                        |
+| `--c-gray-1` … `--c-gray-10`                                      | Neutral palette                          |
+| `--c-color-text-1` … `--c-color-text-4`                           | Text semantics (`c-text-1` … `c-text-4`) |
+| `--c-color-bg-1` … `--c-color-bg-5`                               | Background semantics                     |
+| `--c-color-fill-1` … `--c-color-fill-4`                           | Fill semantics                           |
+| `--c-color-border-1` … `--c-color-border-4`                       | Border semantics                         |
+| `--c-color-scheme` / `--c-color-body` / `--c-color-text`          | Theme switching / body                   |
 
 See [Palette](/en/components/palette/) for the complete palettes and [Color](/en/components/style/color/) for semantic utility classes.
 

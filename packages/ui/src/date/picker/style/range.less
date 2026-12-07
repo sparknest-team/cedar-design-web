@@ -18,90 +18,43 @@
     1;
 }
 
-.c-grouped-time-columns,
+.c-date-field-popover .c-picker-range-panel-wrapper > .c-range-grouping-summary {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--c-sys-layer-raised);
+  background-color: var(--c-color-bg-popup);
+}
+
 .c-grouped-date-current {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: space-between;
-}
-.c-grouped-time-columns > * {
-  flex: 1;
-  min-width: 0;
-}
-.c-grouped-time-columns {
-  .c-timepicker-column {
-    flex: 1;
-    min-width: 0;
-  }
-  .c-timepicker-cell-inner {
-    padding-inline: 0;
-    text-align: center;
-  }
-}
-.c-grouped-date-current {
-  gap: var(--c-spacing-2);
-  padding: var(--c-spacing-4) var(--c-spacing-6);
-  border-top-width: 1px;
-  border-top-style: solid;
-
-  font-variant-numeric: tabular-nums;
-  .c-grouped-date-caption {
-    display: grid;
-    gap: var(--c-spacing-1);
-    color: var(--c-color-text-2);
-    small {
-      color: var(--c-color-text-3);
-      font-size: var(--c-font-size-sm);
-    }
-  }
-  .c-grouped-date-clock {
-    display: flex;
-    align-items: center;
-    gap: var(--c-spacing-2);
-  }
-}
-
-.c-picker-range-panel-wrapper > .c-range-grouping-summary {
-  button:not([aria-pressed='true']) {
-    color: var(--c-color-text-2);
-  }
-  .c-button__content > span:has(+ strong) {
-    font-size: var(--c-font-size-sm);
-  }
-  strong {
-    font-weight: var(--c-font-weight-600);
-  }
-}
-
-.c-grouped-date-current--inline {
-  container: c-current / inline-size;
-  .c-grouped-date-caption {
-    display: block;
-  }
-  .c-grouped-date-short-label {
-    display: none;
-  }
-  small::after {
-    content: ': ';
-  }
-  small:lang(zh)::after {
-    content: '：';
-  }
-  .c-grouped-date-clock {
+  gap: var(--c-spacing-4);
+  > button {
     flex-shrink: 0;
   }
+  padding: var(--c-spacing-4) var(--c-spacing-6);
+  border-top: 1px solid;
 }
-@container c-current (max-width: 270px) {
-  .c-grouped-date-label {
-    display: none;
-  }
-  .c-grouped-date-current--inline .c-grouped-date-short-label {
-    display: inline;
+
+.c-grouped-date-feedback {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--c-spacing-2);
+
+  > .c-date-shortcuts--bottom {
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 }
 
 .c-date-panel__order-error {
-  margin: var(--c-spacing-2) var(--c-spacing-6);
+  min-width: 0;
+  margin: 0;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
   color: var(--c-color-danger);
   font-size: var(--c-font-size-sm);
 }

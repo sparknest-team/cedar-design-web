@@ -1,7 +1,8 @@
 import { createApp, defineComponent, h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import DateRange, { DateRangePicker, dateRangePickerProps } from '../../date-range'
+import DateRange, { DateRangePicker } from '../../date-range'
+import { props as dateRangePickerProps } from '../../date-range/picker-props'
 import DateInput, { DatePicker, datePickerProps, dateProps } from '../index'
 import { datePanelProps } from '../panel-props'
 

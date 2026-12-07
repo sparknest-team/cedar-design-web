@@ -5,7 +5,7 @@ permalink: /en/components/watermark/
 
 # Watermark
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Overlay repeated text or an image on content.
 
 ## Basic examples
 
@@ -18,20 +18,6 @@ Preview configuration: `:content="content"`, `:font="{ color: dark ? 'rgba(255,2
 ## Content and presentation
 
 ### Multiline
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | One or more text lines; also used when an image fails | Multiline, Image, Fullscreen |
-| `image` | Image URL, preferred over text | Image |
-| `width` | Mark width; measured from content by default | Image |
-| `height` | Mark height; measured from content by default | Image |
-| `font` | Text style | Image |
-| `fullscreen` | Cover the viewport | Fullscreen |
-<!-- demo-config-notes:end -->
-
 
 Preview configuration: `:content="['Cedar Design', dayjs().format('YYYY-MM-DD')]"`.
 
@@ -48,32 +34,17 @@ Preview configuration: `:content="['Cedar Design', dayjs().format('YYYY-MM-DD')]
 
 Preview configuration: `content="Cedar Design"`, `:fullscreen="fullscreen"`, `:z-index="99"`.
 
-<demo src="./__demos__/fullscreen.vue"></demo>
+<demo src="./__demos__/fullscreen.en-US.vue"></demo>
 
 ## Customization and slots
 
 ### Custom
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | One or more text lines; also used when an image fails | Custom |
-| `rotate` | Rotation angle | Custom |
-| `gap` | Watermark gap `[x, y]` | Custom |
-| `offset` | First mark offset; defaults to half the gap | Custom |
-| `font` | Text style | Custom |
-<!-- demo-config-notes:end -->
-
-
 Preview configuration: `size="sm"`, `:model="form"`, `auto-label-width`, `:gutter="16"`.
 
 <demo src="./__demos__/custom.vue"></demo>
 
-## Usage notes
-
-### Sizing and redraw
+## Sizing and redraw
 
 - Supply two finite numbers for `gap` and `offset`; non-negative gaps are recommended. A negative gap is currently clamped to zero only for tile dimensions, while drawing and background offsets use the original value, so do not rely on negative gaps for overlap. Use finite positive values for `width`, `height`, `font.fontSize`, and `font.lineHeight`; rendered width and height are at least 1. `rotate` and `zIndex` should be finite. Invalid inputs are not guaranteed to be corrected; valid `alpha` values are finite and between 0 and 1.
 - The default `lineHeight` is `Math.round(fontSize * 1.4)`. Canvas parses the text color: `font.color` takes precedence over the computed color token. Supply a color supported by Canvas; CSS variable expressions are not guaranteed to resolve directly. Asynchronously loaded fonts do not trigger redraw automatically; call `redraw()` after they are ready.
@@ -83,55 +54,59 @@ Preview configuration: `size="sm"`, `:model="form"`, `auto-label-width`, `:gutte
 
 ### Watermark Props
 
-| Prop | Description | Type | Default |
-| ------------- | ------------------------------------------ | -------------------- | -------------------------- |
-| `content` | One or more text lines; also used when an image fails | `string \| string[]` | `-` |
-| `image` | Image URL, preferred over text | `string` | `-` |
-| `width` | Mark width; measured from content by default | `number` | `-` |
-| `height` | Mark height; measured from content by default | `number` | `-` |
-| `gap` | Watermark gap `[x, y]` | `[number, number]` | `[90, 90]` |
-| `offset` | First mark offset; defaults to half the gap | `[number, number]` | `[gap[0] / 2, gap[1] / 2]` |
-| `rotate` | Rotation angle | `number` | `-22` |
-| `font` | Text style | `WatermarkFont` | `-` |
-| `z-index` | Layer z-index | `number` | `6` |
-| `alpha` | Overall opacity in the `0..1` range | `number` | `1` |
-| `anti-tamper` | Restore a removed or modified layer | `boolean` | `true` |
-| `grayscale` | Render in grayscale | `boolean` | `false` |
-| `repeat` | Repeat the mark | `boolean` | `true` |
-| `staggered` | Stagger repeated rows | `boolean` | `true` |
-| `fullscreen` | Cover the viewport | `boolean` | `false` |
+| Prop          | Description                                           | Type                 | Default                    |
+| ------------- | ----------------------------------------------------- | -------------------- | -------------------------- |
+| `content`     | One or more text lines; also used when an image fails | `string \| string[]` | `-`                        |
+| `image`       | Image URL, preferred over text                        | `string`             | `-`                        |
+| `width`       | Mark width; measured from content by default          | `number`             | `-`                        |
+| `height`      | Mark height; measured from content by default         | `number`             | `-`                        |
+| `gap`         | Watermark gap `[x, y]`                                | `[number, number]`   | `[90, 90]`                 |
+| `offset`      | First mark offset; defaults to half the gap           | `[number, number]`   | `[gap[0] / 2, gap[1] / 2]` |
+| `rotate`      | Rotation angle                                        | `number`             | `-22`                      |
+| `font`        | Text style                                            | `WatermarkFont`      | `-`                        |
+| `z-index`     | Layer z-index                                         | `number`             | `6`                        |
+| `alpha`       | Overall opacity in the `0..1` range                   | `number`             | `1`                        |
+| `anti-tamper` | Restore a removed or modified layer                   | `boolean`            | `true`                     |
+| `grayscale`   | Render in grayscale                                   | `boolean`            | `false`                    |
+| `repeat`      | Repeat the mark                                       | `boolean`            | `true`                     |
+| `staggered`   | Stagger repeated rows                                 | `boolean`            | `true`                     |
+| `fullscreen`  | Cover the viewport                                    | `boolean`            | `false`                    |
 
 ### WatermarkFont Events
 
-| Event | Description | Arguments |
-| ------- | -------------------------- | ------------------------------------------------- |
+| Event   | Description                              | Arguments                                         |
+| ------- | ---------------------------------------- | ------------------------------------------------- |
 | `error` | Image loading or Canvas rendering failed | `{ source: 'image' \| 'canvas'; error: unknown }` |
 
 ### WatermarkFont Methods
 
-| Method | Description | Returns |
-| -------- | ---------------------- | --------------- |
+| Method   | Description                                 | Returns         |
+| -------- | ------------------------------------------- | --------------- |
 | `redraw` | Regenerate the watermark from current props | `Promise<void>` |
 
 ### WatermarkFont Slots
 
-| Slot | Description |
-| --------- | -------------------- |
+| Slot      | Description                           |
+| --------- | ------------------------------------- |
 | `default` | Page content covered by the watermark |
 
 ## Types
 
+```ts
+import { Watermark, type WatermarkInstance, type WatermarkProps } from '@cedar-design/ui-vue'
+```
+
 ### WatermarkFont
 
-| Prop | Type | Default |
-| ------------ | ----------------------------------- | ---------------------------------- |
-| `color` | `string` | `var(--c-watermark-content-color)` |
-| `fontSize` | `number` | `16` |
-| `fontFamily` | `string` | `sans-serif` |
-| `fontStyle` | `'normal' \| 'italic' \| 'oblique'` | `normal` |
-| `fontWeight` | `string \| number` | `normal` |
-| `textAlign` | `CanvasTextAlign`<br>`'center' \| 'end' \| 'left' \| 'right' \| 'start'` | `center` |
-| `lineHeight` | `number` | `Math.round(fontSize × 1.4)` |
+| Prop         | Type                                                                     | Default                            |
+| ------------ | ------------------------------------------------------------------------ | ---------------------------------- |
+| `color`      | `string`                                                                 | `var(--c-watermark-content-color)` |
+| `fontSize`   | `number`                                                                 | `16`                               |
+| `fontFamily` | `string`                                                                 | `sans-serif`                       |
+| `fontStyle`  | `'normal' \| 'italic' \| 'oblique'`                                      | `normal`                           |
+| `fontWeight` | `string \| number`                                                       | `normal`                           |
+| `textAlign`  | `CanvasTextAlign`<br>`'center' \| 'end' \| 'left' \| 'right' \| 'start'` | `center`                           |
+| `lineHeight` | `number`                                                                 | `Math.round(fontSize × 1.4)`       |
 
 ## CSS Variables
 
@@ -143,8 +118,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
+| Variable                      | Default / condition   | Affected styles   |
+| ----------------------------- | --------------------- | ----------------- |
 | `--c-watermark-content-color` | `rgba(0, 0, 0, 0.15)` | Component styling |
 
 </div>

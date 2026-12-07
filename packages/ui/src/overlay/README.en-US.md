@@ -5,7 +5,7 @@ permalink: /en/components/overlay/
 
 # Overlay
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Display a backdrop behind content.
 
 ## Basic examples
 
@@ -13,13 +13,7 @@ Start with the basic example, then compare related settings before moving to con
 
 Preview configuration: `v-model:open="open"`.
 
-<demo src="./__demos__/basic.vue"></demo>
-
-## Usage notes
-
-### Configuration
-
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## API
 
@@ -53,6 +47,12 @@ These are actual :root defaults. Prefer component variables for business customi
 | Slot      | Description                        |
 | --------- | ---------------------------------- |
 | `default` | Content above the background layer |
+
+## Types
+
+```ts
+import { Overlay, type OverlayInstance, type OverlayProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

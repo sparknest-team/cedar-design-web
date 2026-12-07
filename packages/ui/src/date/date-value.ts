@@ -14,7 +14,6 @@ dayjs.extend(weekYear)
 dayjs.extend(quarterOfYear)
 dayjs.extend(advancedFormat)
 
-export type DateValue = Date | string | number
 export type DateSide = 'start' | 'end'
 export interface DateValueOptions extends DateLocaleOptions {
   timeZone?: string
@@ -32,7 +31,7 @@ export function dateUsesSeconds(options: DateValueOptions = {}) {
 export function dateValueFormat(options: DateValueOptions = {}) {
   return options.valueFormat || getDefaultValueFormat(options.type, options.showTime)
 }
-export function parseDateValue(value: DateValue | null | undefined, options: DateValueOptions = {}) {
+export function parseDateValue(value: Date | string | number | null | undefined, options: DateValueOptions = {}) {
   if (value === undefined || value === '') {
     return undefined
   }
@@ -93,7 +92,7 @@ export function parseDateText(text: string, options: DateValueOptions = {}) {
   const parsed = dayjs(text, format, locale, true)
   return parsed.isValid() ? parsed : undefined
 }
-export function outputDateValue(date: Date, options: DateValueOptions = {}): DateValue {
+export function outputDateValue(date: Date, options: DateValueOptions = {}): Date | string | number {
   const format = dateValueFormat(options)
   if (format === 'Date') {
     return new Date(date.getTime())
@@ -108,7 +107,7 @@ export function outputDateValue(date: Date, options: DateValueOptions = {}): Dat
     .locale(dateModelLocaleName(options))
     .format(format)
 }
-export function formatDateValue(value: DateValue | null | undefined, options: DateValueOptions = {}) {
+export function formatDateValue(value: Date | string | number | null | undefined, options: DateValueOptions = {}) {
   const date = parseDateValue(value, options)
   if (!date) {
     return ''

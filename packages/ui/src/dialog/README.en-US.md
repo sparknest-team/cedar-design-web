@@ -19,20 +19,6 @@ A modal dialog with matching declarative and programmatic APIs.
 
 ### Global
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration  | Purpose                                                          | Related examples      |
-| -------------- | ---------------------------------------------------------------- | --------------------- |
-| `title`        | Title                                                            | Confirm, Form, Simple |
-| `type`         | Status icon: `info`, `success`, `warning` or `error`             | Confirm, Simple       |
-| `message`      | Message content; the default slot is also supported              | Confirm, Simple       |
-| `before-close` | Return a boolean/Promise or call done; the first completion wins | Form                  |
-| `simple`       | Compact layout with a centered footer                            | Simple                |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/global.vue"></demo>
 
 ### Alert
@@ -65,19 +51,6 @@ Function calls honor `popupContainer` from explicit configuration or `setDefault
 
 ### Dialog sizing and long content
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose           | Related examples               |
-| ------------- | ----------------- | ------------------------------ |
-| `title`       | Title             | No Padding, Max Height         |
-| `body-style`  | Body style        | No Padding, Max Height         |
-| `width`       | Width             | Dialog sizing and long content |
-| `fullscreen`  | Fullscreen layout | Dialog sizing and long content |
-
-<!-- demo-config-notes:end -->
-
 Open one dialog at a time to compare widths, fullscreen layouts and long-content boundaries.
 
 <demo src="./__demos__/size-comparison.en-US.vue"></demo>
@@ -94,20 +67,11 @@ Open one dialog at a time to compare widths, fullscreen layouts and long-content
 
 ### Draggable
 
-<!-- demo-config-notes:start -->
+Title dragging is controlled only by the initiating primary pointer. Disabling `draggable`, closing, entering fullscreen, losing pointer capture or owner-window focus, deactivation and unmount all end the gesture and release listeners and capture. Reenabling requires a new gesture; the previous pointer cannot resume it. Disabling preserves the current offset; fullscreen and the existing post-close reset restore defaults. Listeners belong to the title element's document.
 
-#### Configuration reference for this comparison
+Inherits the nearest `dir="ltr|rtl"` and supports runtime and nested overrides. Content, headings and action gaps use logical edges. Portals inherit their source direction. Direction changes preserve close, confirm, cancel and pending-state semantics.
 
-| Configuration         | Purpose                                              | Related examples      |
-| --------------------- | ---------------------------------------------------- | --------------------- |
-| `unmount-on-close`    | Unmount after closing                                | Custom Text, Advanced |
-| `draggable`           | Draggable                                            | Draggable             |
-| `confirm-button-text` | Confirm button text                                  | Custom Text           |
-| `cancel-button-text`  | Cancel button text                                   | Custom Text           |
-| `footer`              | Whether to show the footer                           | Advanced              |
-| `type`                | Status icon: `info`, `success`, `warning` or `error` | Advanced              |
-
-<!-- demo-config-notes:end -->
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content, titles and action spacing use logical start/end. External popovers inherit their source direction. Closing, confirmation, cancellation and uncommitted state are unchanged by direction switches.
 
 <demo src="./__demos__/draggable.en-US.vue"></demo>
 
@@ -133,21 +97,13 @@ Open the panel and toggle the two switches independently. Both dividers start of
 
 ### Async
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration  | Purpose                                                          | Related examples                                     |
-| -------------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
-| `before-close` | Return a boolean/Promise or call done; the first completion wins | Async close, before hooks and callback compatibility |
-| `title`        | Title                                                            | Async                                                |
-| `message`      | Message content; the default slot is also supported              | Async                                                |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/async.vue"></demo>
 
 ### Guard Protocol
+
+Awaited before-* hooks show loading feedback and aria-busy. Rejection or failure restores interaction; repeated input does not start the same operation again. Ordinary event return Promises do not participate in loading.
+
+Programmatic notification callbacks do not control task completion. Service selection/closing results settle independently of callback errors, and closing completion always releases the owned host. Exceptions still propagate through the caller or Vue error channel; returned Promises do not control loading or closing.
 
 <demo src="./__demos__/en-US/guard-protocol.vue"></demo>
 
@@ -183,26 +139,6 @@ Open the panel and toggle the two switches independently. Both dividers start of
 | ---------------- | -------------- |
 | `close()`        | Close          |
 | `update(config)` | Update options |
-
-### Reading direction
-
-Inherits the nearest `dir="ltr|rtl"` and supports runtime and nested overrides. Content, headings and action gaps use logical edges. Portals inherit their source direction. Direction changes preserve close, confirm, cancel and pending-state semantics.
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content, titles and action spacing use logical start/end. External popovers inherit their source direction. Closing, confirmation, cancellation and uncommitted state are unchanged by direction switches.
-
-## Usage notes
-
-### Async operation feedback
-
-Awaited before-* hooks show loading feedback and aria-busy. Rejection or failure restores interaction; repeated input does not start the same operation again. Ordinary event return Promises do not participate in loading.
-
-Programmatic notification callbacks do not control task completion. Service selection/closing results settle independently of callback errors, and closing completion always releases the owned host. Exceptions still propagate through the caller or Vue error channel; returned Promises do not control loading or closing.
-
-### Dragging and cancellation
-
-Title dragging is controlled only by the initiating primary pointer. Disabling `draggable`, closing, entering fullscreen, losing pointer capture or owner-window focus, deactivation and unmount all end the gesture and release listeners and capture. Reenabling requires a new gesture; the previous pointer cannot resume it. Disabling preserves the current offset; fullscreen and the existing post-close reset restore defaults. Listeners belong to the title element's document.
 
 ## API
 
@@ -293,6 +229,10 @@ Confirm and cancel buttons use Button's `default` status and `text` variant unle
 Function-based Dialog calls default to simple layout (`simple: true`) with the top-right close button hidden (`closable: false`). Explicit options or global defaults can override both.
 
 ## Types
+
+```ts
+import { Dialog, type DialogInstance, type DialogProps } from '@cedar-design/ui-vue'
+```
 
 ### DialogConfig
 

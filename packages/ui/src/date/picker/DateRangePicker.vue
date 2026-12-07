@@ -1,5 +1,7 @@
 <template>
-  <RangePickerPanel v-bind="{ ...$attrs, ...rangePanelProps }" />
+  <RangePickerPanel :order-error="orderError" v-bind="{ ...$attrs, ...rangePanelProps }">
+    <template v-if="$slots['summary-shortcuts']" #summary-shortcuts><slot name="summary-shortcuts" /></template>
+  </RangePickerPanel>
 </template>
 
 <script lang="ts">
@@ -48,7 +50,7 @@ export default defineComponent({
     RangePickerPanel,
   },
   inheritAttrs: false,
-  props: dateRangePickerProps,
+  props: { ...dateRangePickerProps, orderError: String },
   emits: {
     'grouped-select': (_value: (CalendarValue | undefined)[], _part: 'date' | 'time') => true,
     /**
@@ -314,13 +316,6 @@ export default defineComponent({
       setHeaderValue([startHeaderValue.value, newEndValue])
       endHeaderMode.value = undefined
     }
-
-    const footerValue = ref([panelValue.value[0] || getNow(), panelValue.value[1] || getNow()])
-    watch(panelValue, () => {
-      const [value0, value1] = panelValue.value
-      footerValue.value[0] = value0 || footerValue.value[0]
-      footerValue.value[1] = value1 || footerValue.value[1]
-    })
 
     const [timePickerValue, setTimePickerValue, resetTimePickerValue] = useRangeTimePickerValue(
       reactive({
@@ -716,7 +711,6 @@ export default defineComponent({
       dateRender: slots.cell,
       startHeaderProps,
       endHeaderProps,
-      footerValue: footerValue.value,
       disabled: disabledArray.value,
       visible: panelVisible.value,
       onCellClick: onPanelCellClick,

@@ -26,24 +26,19 @@ permalink: /components/tabs/
 
 ### 外观变体与尺寸
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `orientation` | 标签导航的横纵轴向，默认 horizontal；影响导航布局和方向键操作 | 外观变体与尺寸、方向与指示器位置 |
-| `item-style` | `StyleValue` | 自定义内容间距、自定义内部样式 |
-| `default-value` | `string / number` | 自定义内容间距、自定义内部样式 |
-| `variant` | `line / card / outline / plain / capsule / enclosed` | 外观变体与尺寸 |
-| `size` | `xs / sm / md / lg / xl` | 外观变体与尺寸 |
-| `editable` | `boolean` | 外观变体与尺寸 |
-<!-- demo-config-notes:end -->
-
 通过 `variant`、`size` 和 `orientation` 切换标签页的外观、尺寸与排列方向。
 
 <demo src="./__demos__/type.vue"></demo>
 
 ### 方向与指示器位置
+
+相同 token 后缀在两端意义一致，只有默认值不同。完整对比见 Cedar Tabs comparison.md。
+
+[全面对比与设计依据](https://github.com/sparknest-team/cedar-design-web/blob/main/packages/ui/src/tabs/comparison.md)
+
+支持 xs / sm / md / lg / xl 五档尺寸。Cedar 继承 ConfigProvider 的 size / rtl；Maple 默认 md，支持 setPropsDefaults、显式 size 与 DOM dir。未激活面板被隐藏，InfiniteScroll 会随面板可见性工作。
+
+公开类型包括 TabsEmits、TabsSlots、TabPaneSlots、TabsNavsSlots、TabNavSlots、TabsItemsSlots、TabItemSlots、TabsNavsExpose。自有实例方法仅 TabsNavs.resize()；其余成员没有自有命令式方法或通知事件，选择及编辑事件归属 Tabs。
 
 通过 `orientation` 设置横向或纵向布局，使用 `indicator-position` 调整指示器所在方向；还可以交换
 `TabsNavs` 与 `TabsItems` 的声明顺序，将导航放在内容的另一侧。
@@ -74,16 +69,6 @@ permalink: /components/tabs/
 
 ### 仅导航
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | `string / number` | 仅导航 |
-| `swipeable` | `boolean` | 完整组合 |
-| `lazy-load` | `boolean` | 完整组合 |
-<!-- demo-config-notes:end -->
-
 只需要标签导航时，无需编写内容组件；直接在 `TabsNavs` 中声明 `TabNav` 即可。
 
 <demo src="./__demos__/nav-content.vue"></demo>
@@ -103,19 +88,6 @@ permalink: /components/tabs/
 ## 交互与动态标签
 
 ### 切换触发方式
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | `string / number` | 切换触发方式、按需挂载内容 |
-| `trigger` | `click / hover` | 切换触发方式 |
-| `lazy-load` | `boolean` | 按需挂载内容 |
-| `variant` | `line / card / outline / plain / capsule / enclosed` | 动态增删标签 |
-| `editable` | `boolean` | 动态增删标签 |
-| `show-add-button` | `boolean` | 动态增删标签 |
-<!-- demo-config-notes:end -->
 
 `trigger` 支持点击或悬浮切换；触摸设备始终使用点击操作。
 
@@ -240,18 +212,30 @@ TabNav 与 TabItem 使用相同的 `name` 建立对应关系；`name` 在同组�
 
 ## Types
 
+```ts
+import {
+  Tabs,
+  TabNav,
+  TabsNavs,
+  TabItem,
+  TabPane,
+  TabsItems,
+  type TabsProps,
+  type TabsInstance,
+  type TabNavProps,
+  type TabNavInstance,
+  type TabsNavsProps,
+  type TabsNavsInstance,
+  type TabItemProps,
+  type TabItemInstance,
+  type TabPaneProps,
+  type TabPaneInstance,
+  type TabsItemsProps,
+  type TabsItemsInstance,
+} from '@cedar-design/ui-vue'
+```
+
 导出 TabsName、TabsVariant、TabsTrigger、TabsIndicatorPosition、TabsScrollPosition、TabsActivationMode，以及六组件对应的 Props / Instance / 运行时 props / `_XxxComponent`。同一 props 定义用于两端。
-
-## 使用说明
-
-支持 xs / sm / md / lg / xl 五档尺寸。Cedar 继承 ConfigProvider 的 size / rtl；Maple 默认 md，支持 setPropsDefaults、显式 size 与 DOM dir。未激活面板被隐藏，InfiniteScroll 会随面板可见性工作。
-
-公开类型包括 TabsEmits、TabsSlots、TabPaneSlots、TabsNavsSlots、TabNavSlots、TabsItemsSlots、TabItemSlots、TabsNavsExpose。自有实例方法仅 TabsNavs.resize()；其余成员没有自有命令式方法或通知事件，选择及编辑事件归属 Tabs。
-### 配置说明
-
-相同 token 后缀在两端意义一致，只有默认值不同。完整对比见 Cedar Tabs comparison.md。
-
-[全面对比与设计依据](./comparison.md)
 
 ## CSS Variables
 

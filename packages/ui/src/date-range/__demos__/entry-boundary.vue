@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateValue } from '@cedar-design/ui-vue'
 
 const limited = ref(true)
 const blockEnd20 = ref(false)
 const disabledEnd = (date: Date, side: 'start' | 'end') => side === 'end' && blockEnd20.value && date.getDate() === 20
-const fieldValue = ref<DateValue[]>(['2025-02-12', '2025-02-14'])
-const panelValue = ref<DateValue[]>(['2025-02-12', '2025-02-14'])
+const fieldValue = ref<(Date | string | number)[]>(['2025-02-12', '2025-02-14'])
+const panelValue = ref<(Date | string | number)[]>(['2025-02-12', '2025-02-14'])
 </script>
 
 <template>

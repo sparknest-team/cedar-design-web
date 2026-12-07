@@ -10,32 +10,23 @@ permalink: /components/time-range-picker/
 
 表单字段请使用 [`TimeRange`](/components/time-range/)。单时间面板请使用 [`TimePicker`](/components/time-picker/)。
 
-## 范围分组
-
-`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
-
-<demo src="./__demos__/picker/range-grouping.vue"></demo>
-
 ## 基础示例
 
 ### 基本用法
 
 <demo src="./__demos__/picker/basic.vue"></demo>
 
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+范围值始终保持 `[开始, 结束]`，LTR/RTL 切换只调整布局，不交换端点或修改跨日语义。时间列与起止面板按阅读顺序排列，左右键沿视觉方向移动焦点，可跨起止时间列；Cedar 上下键移动焦点、Enter/Space 选择，Maple 上下键保留滚轮选值语义。草稿与确认行为沿用原有配置，弹层继承字段来源方向。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
+
 ## 格式与展示
 
 ### 定制格式
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用      | 相关示例             |
-| ------------- | --------- | -------------------- |
-| `format`      | 展示格式  | 定制格式、十二小时制 |
-| `use12-hours` | 12 小时制 | 十二小时制           |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/picker/format.vue"></demo>
 
@@ -46,20 +37,6 @@ permalink: /components/time-range-picker/
 ## 选择规则与交互
 
 ### 禁用部分时间
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                    | 作用                                               | 相关示例                         |
-| ----------------------- | -------------------------------------------------- | -------------------------------- |
-| `format`                | 展示格式                                           | 时间上下限、纯面板确认与禁用选项 |
-| `disable-confirm`       | 跳过确认                                           | 跳过确认、纯面板确认与禁用选项   |
-| `step`                  | 时分秒步长                                         | 定制步长                         |
-| `show-next-day`         | 结束早于开始时显示「次日」，并关闭确认时的起止交换 | 次日标记                         |
-| `hide-disabled-options` | 隐藏禁用时间选项                                   | 纯面板确认与禁用选项             |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/picker/disabled-parts.vue"></demo>
 
@@ -95,10 +72,6 @@ permalink: /components/time-range-picker/
 
 独立面板直接管理自己的草稿与提交状态。外部替换模型会重置草稿，不触发选择或变更事件；只读、禁用均阻止选择和确认。Cedar 使用列表，Maple 使用滚轮或时钟，展示层不另建一份草稿。
 
-## 阅读方向
-
-范围值始终保持 `[开始, 结束]`，LTR/RTL 切换只调整布局，不交换端点或修改跨日语义。时间列与起止面板按阅读顺序排列，左右键沿视觉方向移动焦点，可跨起止时间列；Cedar 上下键移动焦点、Enter/Space 选择，Maple 上下键保留滚轮选值语义。草稿与确认行为沿用原有配置，弹层继承字段来源方向。
-
 ## API
 
 面板主体统一管理草稿和确认，展示内容只渲染这一份状态。上方示例展示 extra 插槽及有效确认次数；重复确认相同值会触发 confirm，不会重复触发 change。
@@ -128,6 +101,23 @@ permalink: /components/time-range-picker/
 | `disable-confirm`       | 跳过确认                                                     | `boolean`                      | `false` |
 | `disabled`              | 禁用                                                         | `boolean`                      | `false` |
 | `step`                  | 时分秒步长                                                   | `object`                       | `-`     |
+
+### TimeRangePicker Events
+
+| 事件                | 触发时机                   | 监听器参数                                                                  |
+| ------------------- | -------------------------- | --------------------------------------------------------------------------- |
+| `update:modelValue` | 提交值时请求同步 v-model。 | `value: (string \| undefined)[]`                                            |
+| `change`            | 提交值发生变化。           | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `select`            | 用户选择候选值，更新草稿。 | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `confirm`           | 用户确认有效选择。         | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+
+开启 `disable-confirm` 时，有效选择会立即确认。值未改变时仍可触发 `confirm`，仅在值改变时触发 `change`。
+
+## Types
+
+```ts
+import { TimeRangePicker, type TimeRangePickerInstance, type TimeRangePickerProps } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

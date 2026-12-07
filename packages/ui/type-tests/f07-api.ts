@@ -1,28 +1,62 @@
 import type {
-  AutoCompleteProps, AutoCompleteTriggerOptions,
-  SelectProps, SelectTriggerOptions,
-  CascaderProps, CascaderTriggerOptions,
-  DateProps, DatePopupOptions, DateRangeProps, DateRangePopupOptions,
+  AutoCompleteProps,
+  AutoCompleteTriggerOptions,
+  CascaderProps,
+  CascaderTriggerOptions,
+  DatePopupOptions,
+  DateProps,
+  DateRangeProps,
+  SelectProps,
+  SelectTriggerOptions,
+  TimeProps,
+  TimeRangeProps,
+  TreeSelectProps,
+  TreeSelectTreeOptions,
+  TreeSelectTriggerOptions,
   TriggerProps,
 } from '@cedar-design/ui-vue'
 import type { AutoCompleteTriggerOptions as AutoSubpath } from '@cedar-design/ui-vue/auto-complete'
-import type { SelectTriggerOptions as SelectSubpath } from '@cedar-design/ui-vue/select'
 import type { CascaderTriggerOptions as CascaderSubpath } from '@cedar-design/ui-vue/cascader'
 import type { DatePopupOptions as DateSubpath } from '@cedar-design/ui-vue/date'
-import type { DateRangePopupOptions as RangeSubpath } from '@cedar-design/ui-vue/date-range'
+import type { DateRangeProps as RangeSubpath } from '@cedar-design/ui-vue/date-range'
+import type { SelectTriggerOptions as SelectSubpath } from '@cedar-design/ui-vue/select'
+import type {
+  TreeSelectTreeOptions as TreeSubpath,
+  TreeSelectTriggerOptions as TreeTriggerSubpath,
+} from '@cedar-design/ui-vue/tree-select'
 
 type Assert<T extends true> = T
 export type LegacyAuto = Assert<TriggerProps extends NonNullable<AutoCompleteProps['triggerProps']> ? true : false>
 export type LegacySelect = Assert<TriggerProps extends NonNullable<SelectProps['triggerProps']> ? true : false>
 export type LegacyCascader = Assert<TriggerProps extends NonNullable<CascaderProps['triggerProps']> ? true : false>
-const auto: AutoCompleteTriggerOptions = { placement: 'top-start', popupOffset: 8, popupContainer: false, popupClass: 'custom' }
+const auto: AutoCompleteTriggerOptions = {
+  placement: 'top-start',
+  popupOffset: 8,
+  popupContainer: false,
+  popupClass: 'custom',
+}
 const select: SelectTriggerOptions = { ...auto, unmountOnClose: true, autoFitPopupWidth: false }
 const cascader: CascaderTriggerOptions = { ...select, popupTranslate: [0, 12] }
-const date: DatePopupOptions = { placement: 'top-start', popupTranslate: [0, 8], popupContainer: false, popupStyle: { maxWidth: '320px' } }
-const range: DateRangePopupOptions = date
-const subpaths: [AutoSubpath, SelectSubpath, CascaderSubpath, DateSubpath, RangeSubpath] = [auto, select, cascader, date, range]
+const date: DatePopupOptions = {
+  placement: 'top-start',
+  popupTranslate: [0, 8],
+  popupContainer: false,
+  popupStyle: { maxWidth: '320px' },
+}
+const range: DateRangeProps['popupProps'] = date
+const subpaths: [AutoSubpath, SelectSubpath, CascaderSubpath, DateSubpath, RangeSubpath['popupProps']] = [
+  auto,
+  select,
+  cascader,
+  date,
+  range,
+]
 const hosts: [AutoCompleteProps, SelectProps, CascaderProps, DateProps, DateRangeProps] = [
-  { triggerProps: auto }, { triggerProps: select }, { triggerProps: cascader }, { popupProps: date }, { popupProps: range },
+  { triggerProps: auto },
+  { triggerProps: select },
+  { triggerProps: cascader },
+  { popupProps: date },
+  { popupProps: range },
 ]
 // Published wide props keep accepting legacy configuration, including ignored/overridden fields.
 const legacy: [AutoCompleteProps, SelectProps, CascaderProps, DateProps, DateRangeProps] = [
@@ -47,19 +81,38 @@ const badOffset: DatePopupOptions = { popupOffset: 4 }
 // @ts-expect-error Date presentation filters listeners at runtime.
 const badDateListener: DatePopupOptions = { onChange: () => {} }
 // @ts-expect-error Host rules do not belong in nested appearance.
-const badRule: DateRangePopupOptions = { min: '2026-01-01' }
+const badRule: DatePopupOptions = { min: '2026-01-01' }
 const widened = { open: true, placement: 'top-start' as const }
 // @ts-expect-error The boundary also catches forbidden fields on a predeclared variable.
 const badVariable: SelectTriggerOptions = widened
-void [subpaths, hosts, legacy, badAuto, badSelect, badCascader, badListener, typo, badOffset, badDateListener, badRule, badVariable]
+void [
+  subpaths,
+  hosts,
+  legacy,
+  badAuto,
+  badSelect,
+  badCascader,
+  badListener,
+  typo,
+  badOffset,
+  badDateListener,
+  badRule,
+  badVariable,
+]
 
-import type { TreeSelectProps, TreeSelectTriggerOptions, TreeSelectTreeOptions, TimeProps, TimeRangeProps } from '@cedar-design/ui-vue'
-import type { TreeSelectTreeOptions as TreeSubpath, TreeSelectTriggerOptions as TreeTriggerSubpath } from '@cedar-design/ui-vue/tree-select'
-const tree: TreeSelectTreeOptions = { blockNode: true, showLine: true, defaultExpandAll: false, expandedValues: ['root'] }
+const tree: TreeSelectTreeOptions = {
+  blockNode: true,
+  showLine: true,
+  defaultExpandAll: false,
+  expandedValues: ['root'],
+}
 const treeTrigger: TreeSelectTriggerOptions = { placement: 'top-start', popupOffset: 8 }
 const treeSubpath: [TreeSubpath, TreeTriggerSubpath] = [tree, treeTrigger]
 const treeHost: TreeSelectProps = { treeProps: tree, triggerProps: treeTrigger }
-const oldTree: TreeSelectProps = { treeProps: { data: [], selectedValues: ['legacy'], multiple: true }, triggerProps: { open: true, popupContainer: false } }
+const oldTree: TreeSelectProps = {
+  treeProps: { data: [], selectedValues: ['legacy'], multiple: true },
+  triggerProps: { open: true, popupContainer: false },
+}
 // @ts-expect-error TreeSelect owns the selection set.
 const badSelection: TreeSelectTreeOptions = { selectedValues: ['x'] }
 // @ts-expect-error TreeSelect owns data.

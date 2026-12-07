@@ -19,28 +19,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DialogAction } from "../types";
+import { ref } from 'vue'
+import type { DialogAction } from '@cedar-design/ui-vue/dialog'
 
-const asyncOpen = ref(false);
-const loadingOpen = ref(false);
+const asyncOpen = ref(false)
+const loadingOpen = ref(false)
 
 function beforeClose({ action: _action }: { action: DialogAction }, done: () => void) {
-  window.setTimeout(done, 1000);
+  window.setTimeout(done, 1000)
 }
 
-function buttonLoadingClose(
-  { action }: { action: DialogAction },
-  done: () => void,
-
-) {
-  if (action !== "confirm") {
-    done();
-    return;
+function buttonLoadingClose({ action }: { action: DialogAction }, done: () => void) {
+  if (action !== 'confirm') {
+    done()
+    return
   }
 
   window.setTimeout(() => {
-    done();
-  }, 1000);
+    done()
+  }, 1000)
 }
 </script>

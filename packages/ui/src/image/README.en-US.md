@@ -5,7 +5,7 @@ permalink: /en/components/image/
 
 # Image
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Display an image with loading, error and preview states.
 
 ## Basic examples
 
@@ -18,21 +18,6 @@ Start with the basic example, then compare related settings before moving to con
 ## Image presentation and states
 
 ### Fit Mode
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration      | Purpose                           | Related examples                                 |
-| ------------------ | --------------------------------- | ------------------------------------------------ |
-| `width`            | Displayed image width             | Fit Mode, Captions and additional content, Error |
-| `src`              | Image source URL                  | Fit Mode, Captions and additional content, Error |
-| `height`           | Displayed image height            | Fit Mode, Error, Loader                          |
-| `preview-disabled` | Whether click preview is disabled | Fit Mode, Loader, Lazy                           |
-| `object-fit`       | How the image fits its container  | Fit Mode, Lazy                                   |
-| `title`            | Title                             | Captions and additional content                  |
-
-<!-- demo-config-notes:end -->
 
 - `width`: Sets the configured width.
 - `height`: Constrains the component height.
@@ -50,14 +35,14 @@ Compare caption and extra-slot placement independently of previews, loading and 
 - `width`: Sets the configured width.
 - `height`: Constrains the component height.
 
-<demo src="./__demos__/error.vue"></demo>
+<demo src="./__demos__/error.en-US.vue"></demo>
 
 ### Loader
 
 - `width`: Sets the configured width.
 - `height`: Constrains the component height.
 
-<demo src="./__demos__/loader.vue"></demo>
+<demo src="./__demos__/loader.en-US.vue"></demo>
 
 ### Lazy
 
@@ -70,21 +55,6 @@ Compare caption and extra-slot placement independently of previews, loading and 
 
 ### Disable Preview
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration      | Purpose                           | Related examples                              |
-| ------------------ | --------------------------------- | --------------------------------------------- |
-| `width`            | Displayed image width             | Disable Preview, Preview Entry, Preview Group |
-| `src`              | Image source URL                  | Disable Preview, Preview Entry, Preview Group |
-| `height`           | Displayed image height            | Preview Entry, Preview Group                  |
-| `object-fit`       | How the image fits its container  | Preview Entry, Preview Group                  |
-| `preview-disabled` | Whether click preview is disabled | Disable Preview                               |
-| `preview-props`    | Preview options                   | Preview Entry                                 |
-
-<!-- demo-config-notes:end -->
-
 - `width`: Sets the configured width.
 
 <demo src="./__demos__/disable-preview.vue"></demo>
@@ -94,22 +64,24 @@ Compare caption and extra-slot placement independently of previews, loading and 
 - `width`: Sets the configured width.
 - `height`: Constrains the component height.
 
-<demo src="./__demos__/preview-entry.vue"></demo>
+<demo src="./__demos__/preview-entry.en-US.vue"></demo>
 
 ### Component Preview
 
 Preview configuration: `v-model:open="open"`, `src="/cat.jpg"`.
 
-<demo src="./__demos__/component-preview.vue"></demo>
+<demo src="./__demos__/component-preview.en-US.vue"></demo>
 
 ### Imperative Preview
 
-<demo src="./__demos__/imperative-preview.vue"></demo>
+<demo src="./__demos__/imperative-preview.en-US.vue"></demo>
 
 ### Preview Group
 
 - `width`: Sets the configured width.
 - `height`: Constrains the component height.
+
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Previous/next preview navigation, horizontal keys and swipes follow reading direction without reversing the value array. Direction changes cancel unfinished gestures while preserving the current image, zoom and rotation. Images and zoomed drag coordinates are not mirrored automatically. Image indices retain LTR numeric display.
 
 <demo src="./__demos__/preview-group.vue"></demo>
 
@@ -117,26 +89,11 @@ Preview configuration: `v-model:open="open"`, `src="/cat.jpg"`.
 
 Preview configuration: `v-model:open="open"`, `:images="images"`, `:loop="false"`.
 
-<demo src="./__demos__/component-preview-group.vue"></demo>
+<demo src="./__demos__/component-preview-group.en-US.vue"></demo>
 
 ## Preview customization and interaction
 
 ### Ripple
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration      | Purpose                           | Related examples                            |
-| ------------------ | --------------------------------- | ------------------------------------------- |
-| `width`            | Displayed image width             | Ripple, Overlay Closable, Hide Footer Never |
-| `src`              | Image source URL                  | Ripple, Overlay Closable, Hide Footer Never |
-| `height`           | Displayed image height            | Ripple, Overlay Closable, Presentation      |
-| `object-fit`       | How the image fits its container  | Ripple, Overlay Closable, Presentation      |
-| `preview-disabled` | Whether click preview is disabled | Ripple, Hide Footer Never, Presentation     |
-| `preview-props`    | Preview options                   | Overlay Closable, Preview Popup Container   |
-
-<!-- demo-config-notes:end -->
 
 - `width`: Sets the configured width.
 - `height`: Constrains the component height.
@@ -154,13 +111,13 @@ Preview configuration: `v-model:open="open"`, `:images="images"`, `:loop="false"
 
 - `width`: Sets the configured width.
 
-<demo src="./__demos__/hide-footer-never.vue"></demo>
+<demo src="./__demos__/hide-footer-never.en-US.vue"></demo>
 
 ### Preview Features
 
 Preview configuration: `v-model:open="open"`, `:images="images"`, `:loop="false"`, `name="切换"`.
 
-<demo src="./__demos__/preview-features.vue"></demo>
+<demo src="./__demos__/preview-features.en-US.vue"></demo>
 
 ### Presentation
 
@@ -188,10 +145,6 @@ Preview configuration: `v-model:open="open"`, `:images="images"`, `:loop="loop"`
 Preview configuration: `v-model:open="open"`, `:src="source"`, `interaction="touch"`, `:keyboard="true"`.
 
 <demo src="./__demos__/controller-lifecycle.en-US.vue"></demo>
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Previous/next preview navigation, horizontal keys and swipes follow reading direction without reversing the value array. Direction changes cancel unfinished gestures while preserving the current image, zoom and rotation. Images and zoomed drag coordinates are not mirrored automatically. Image indices retain LTR numeric display.
 
 ## API
 
@@ -274,6 +227,20 @@ ImagePreviewGroup binds a one-based image number through ordinary `v-model`; `de
 | show-toolbar          | boolean                        | true                        | Show toolbar and its actions slot                 |
 | actions-layout        | ImagePreviewActionName[]       | desktop defaults / touch [] | Ordered toolbar actions                           |
 | previewed-img-props   | ImgHTMLAttributes              | -                           | Preview image element attributes                  |
+
+### ImagePreview Methods
+
+Replacing an imperative preview disposes the previous instance and invokes its `onClosed` once, just like normal closure. Use this callback to release owned resources such as Object URLs. Old handles never close newer previews. If `onClosed` synchronously opens a new preview, that newer call wins and the interrupted outer call returns `undefined`.
+
+| Method                       | Description                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| open()                       | Request open                                                                 |
+| close()                      | Request close                                                                |
+| reset()                      | Reset scale, rotation and offset                                             |
+| zoomTo(scale)                | Set finite scale within bounds                                               |
+| zoomIn() / zoomOut()         | Change scale by scale-step                                                   |
+| rotateLeft() / rotateRight() | Rotate by 90 degrees                                                         |
+| toggleFullscreen()           | Toggle fullscreen; returns the browser Promise or undefined when unsupported |
 
 ### ImagePreview Events
 
@@ -396,23 +363,25 @@ Scale parameters must be finite and positive; invalid min/max/default/step value
 ## Types
 
 ```ts
+import {
+  Image,
+  ImagePreview,
+  ImagePreviewAction,
+  ImagePreviewGroup,
+  type ImageInstance,
+  type ImagePreviewActionInstance,
+  type ImagePreviewGroupInstance,
+  type ImagePreviewGroupProps,
+  type ImagePreviewInstance,
+  type ImagePreviewProps,
+  type ImageProps,
+} from '@cedar-design/ui-vue'
+```
+
+```ts
 import type { ImageInstance } from '@cedar-design/ui-vue'
 import { imagePreview } from '@cedar-design/ui-vue'
 ```
-
-### ImagePreview Methods
-
-Replacing an imperative preview disposes the previous instance and invokes its `onClosed` once, just like normal closure. Use this callback to release owned resources such as Object URLs. Old handles never close newer previews. If `onClosed` synchronously opens a new preview, that newer call wins and the interrupted outer call returns `undefined`.
-
-| Method                       | Description                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| open()                       | Request open                                                                 |
-| close()                      | Request close                                                                |
-| reset()                      | Reset scale, rotation and offset                                             |
-| zoomTo(scale)                | Set finite scale within bounds                                               |
-| zoomIn() / zoomOut()         | Change scale by scale-step                                                   |
-| rotateLeft() / rotateRight() | Rotate by 90 degrees                                                         |
-| toggleFullscreen()           | Toggle fullscreen; returns the browser Promise or undefined when unsupported |
 
 ## FAQ
 

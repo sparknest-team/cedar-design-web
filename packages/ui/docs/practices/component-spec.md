@@ -214,7 +214,7 @@ Button/SplitButton 的 click 使用普通 Emits 通知，支持 async 监听器�
   - `spacing` 是垂直于分割线方向的外间距：水平时上下，竖直时左右；默认 `md`。
   - 两者支持五档预设、数值（px）、CSS 长度与 `[start, end]`；标量对称应用，水平方向遵循逻辑起止位置与 RTL。
   - 两端同步迁移源码、类型、调用方、示例、文档、样式和 token；不提供旧属性或 token 别名。
-- **`hairline` 与 `thickness` 互斥**：同时出现时以 `hairline` 优先，组件内必须显式判断（参考 [src/divider/divider.vue](src/divider/divider.vue)）。
+- **`hairline` 与 `thickness` 互斥**：同时出现时以 `hairline` 优先，组件内必须显式判断（参考 [src/divider/Divider.vue](https://github.com/sparknest-team/cedar-design-web/blob/main/packages/ui/src/divider/Divider.vue)）。
 
 ---
 

@@ -18,19 +18,6 @@ permalink: /components/link/
 
 ### 链接尺寸与语义颜色
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 链接的状态 | 链接尺寸与语义颜色、链接模式、下划线 |
-| `href` | 链接地址 | 链接模式、悬浮态底色 |
-| `size` | 文字、图标和加载图标尺寸 | 链接尺寸与语义颜色 |
-| `icon` | 图标 | 链接尺寸与语义颜色 |
-| `loading` | 链接是否为加载中状态 | 链接尺寸与语义颜色 |
-| `target` | 原生链接打开目标 | 链接模式 |
-<!-- demo-config-notes:end -->
-
 比较尺寸和语义颜色；导航目标、禁用拦截和加载反馈保留独立行为示例。
 
 <details>
@@ -71,7 +58,6 @@ permalink: /components/link/
 两端均支持 `hoverable`（默认 `false`）：开启后增加内边距与悬浮/按下底色，不影响下划线策略。键盘聚焦使用 `:focus-visible` 显示焦点轮廓，无需开启 hoverable。
 
 <demo src="./__demos__/hoverable.vue"></demo>
-
 
 
 禁用或加载时移除 href/target/rel，禁止导航和 click，并退出 Tab 顺序（即使传入 tabindex）。普通状态原样透传原生属性。加载图标优先于 icon 插槽；动态图标插槽会随渲染更新。
@@ -132,10 +118,8 @@ permalink: /components/link/
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { LinkProps, LinkSize, LinkUnderline, LinkInstance } from '@cedar-design/ui-vue'
+import { Link, type LinkProps, type LinkInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

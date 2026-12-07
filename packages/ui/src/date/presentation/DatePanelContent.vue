@@ -5,6 +5,7 @@
     :model-value="
       options.rangeGrouping && Array.isArray(calendarValue) ? calendarValue.map((part) => part ?? '') : rangeValue
     "
+    :order-error="orderError"
     :picker-value="rangePickerValue"
     :disabled="options.disabled"
     @grouped-select="selectGrouped"
@@ -12,7 +13,7 @@
     @change="select"
     @update:picker-value="navigate"
   >
-    <template v-for="name in forwardedSlots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
+    <template v-for="name in forwardedSlots()" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
   </RangeContent>
   <CalendarContent
     v-else
@@ -41,10 +42,10 @@ import CalendarContent from '../picker/Picker.vue'
 import { dateTimePickerOptions } from '../time-picker-options'
 
 defineOptions({ name: createNamespace('date-panel-content').name, inheritAttrs: false })
-const props = defineProps<DatePanelContentProps>()
+const props = defineProps<DatePanelContentProps & { orderError?: string }>()
 const { n } = createNamespace('date-picker')
 const slots = useSlots()
-const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
+const forwardedSlots = () => Object.keys(slots).filter((name) => name !== 'actions')
 const emit = defineEmits(['select', 'confirm', 'navigate'])
 const bindings = computed(() => {
   const {

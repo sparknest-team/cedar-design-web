@@ -18,16 +18,6 @@ permalink: /components/steps/
 
 ### 外观组合
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `type` | 步骤条的类型 | 类型与状态对比 |
-| `status` | 当前步骤状态 | 类型与状态对比 |
-| `changeable` | 是否可以点击切换步骤 | 类型与状态对比 |
-<!-- demo-config-notes:end -->
-
 适用于多步骤流程的当前状态。调整状态、尺寸，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
 <demo src="./__demos__/appearance-lab.vue"></demo>
@@ -67,17 +57,9 @@ permalink: /components/steps/
 
 ### 内容放置位置
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 当前步骤状态 | 内容放置位置、竖直步骤条 |
-| `content-placement` | 正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right | 内容放置位置 |
-| `orientation` | 步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向 | 竖直步骤条 |
-<!-- demo-config-notes:end -->
-
 通过设置 `content-placement` 可以改变内容相对节点的位置，可选 `right`（默认）和 `bottom`。
+
+content-placement 统一的是方位词汇和拼写，不要求所有组件开放相同集合。Steps 仅实现 right/bottom；dot 和 navigation 类型有各自推导规则，不为统一添加尚未实现的方位。
 
 <demo src="./__demos__/content-placement.vue"></demo>
 
@@ -90,15 +72,6 @@ permalink: /components/steps/
 ## 内容与展示
 
 ### 描述信息
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 当前步骤状态 | 描述信息、隐藏连接线 |
-| `show-line` | 是否显示连接线 | 隐藏连接线 |
-<!-- demo-config-notes:end -->
 
 通过设置 `description` 属性，可以在每个步骤下方添加描述信息。
 
@@ -122,24 +95,11 @@ permalink: /components/steps/
 
 ### 可切换步骤条
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `changeable` | 是否可以点击切换步骤 | 可切换步骤条 |
-| `status` | 当前步骤状态 | 可切换步骤条 |
-<!-- demo-config-notes:end -->
-
 设置`changeable`开启点击切换步骤。
 
+当前步骤由从 1 开始的序号决定。即使状态为 error，该步骤仍是当前项。
+
 <demo src="./__demos__/changeable.vue"></demo>
-
-## 触发与定位
-
-### 弹层定位
-
-content-placement 统一的是方位词汇和拼写，不要求所有组件开放相同集合。Steps 仅实现 right/bottom；dot 和 navigation 类型有各自推导规则，不为统一添加尚未实现的方位。
 
 ## API
 
@@ -197,28 +157,9 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type {
-  StepsProps,
-  StepProps,
-  StepsType,
-  StepStatus,
-  StepsSize,
-  StepsContentPlacement,
-  StepsInstance,
-  StepsStepInstance,
-} from '@cedar-design/ui-vue'
+import { Steps, Step, type StepsProps, type StepsInstance, type StepProps, type StepInstance } from '@cedar-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-
-
-`active` 只表示当前步骤序号（从 1 开始）是否对应 modelValue；与 status（wait/process/finish/error）分开。当前步骤即使为 error，active 仍为 true；焦点、悬停不会改变 active。
 
 ## 阅读方向与键盘交互
 

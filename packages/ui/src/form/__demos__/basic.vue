@@ -17,10 +17,10 @@
   {{ form.name }}
 </template>
 <script setup lang="ts">
-import { reactive, ref } from "vue";
-import type { FormInstance } from "../index";
+import { reactive, ref } from 'vue'
+import type { FormInstance } from '@cedar-design/ui-vue/form'
 
-const refForm = ref<FormInstance>();
-const form = reactive({ name: "", post: "", isRead: false });
-const handleSubmit = (data: any) => refForm.value?.resetFields(data);
+const refForm = ref<FormInstance>()
+const form = reactive({ name: '', post: '', isRead: false })
+const handleSubmit = (data: any) => refForm.value?.resetFields(data)
 </script>

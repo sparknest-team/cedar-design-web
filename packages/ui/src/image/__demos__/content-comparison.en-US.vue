@@ -1,50 +1,28 @@
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="caption"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="caption">
       <h4>caption</h4>
       <c-space :size="24" wrap>
-        <c-image
-          width="200"
-          src="/cat.jpg"
-          title="一只猫"
-          description="页脚在图片内侧"
-        />
+        <c-image width="200" src="/cat.jpg" title="A cat" description="Footer inside the image" />
         <c-image
           width="200"
           src="/cat2.jpg"
-          title="一只猫"
-          description="页脚在图片外侧"
+          title="A cat"
+          description="Footer outside the image"
           footer-position="outer"
         />
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="extra"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="extra">
       <h4>extra</h4>
       <c-space :size="24" wrap>
-        <c-image
-          width="200"
-          src="/cat.jpg"
-          title="一只猫"
-          description="内侧额外内容"
-        >
+        <c-image width="200" src="/cat.jpg" title="A cat" description="Extra content inside">
           <template #extra>
             <span class="extra">Extra</span>
           </template>
         </c-image>
-        <c-image
-          width="200"
-          src="/cat.jpg"
-          title="一只猫"
-          description="外侧额外内容"
-          footer-position="outer"
-        >
+        <c-image width="200" src="/cat.jpg" title="A cat" description="Extra content outside" footer-position="outer">
           <template #extra>
             <span class="extra extra--outer">Extra</span>
           </template>

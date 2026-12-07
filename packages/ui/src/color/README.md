@@ -24,31 +24,9 @@ permalink: /components/color/
 
 ### 尺寸
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置        | 作用       | 相关示例 |
-| ----------- | ---------- | -------- |
-| `size`      | 尺寸       | 尺寸     |
-| `show-text` | 显示颜色值 | 尺寸     |
-
-<!-- demo-config-notes:end -->
-
 <demo src="./__demos__/size.vue"></demo>
 
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### Color Props
 
@@ -68,6 +46,8 @@ permalink: /components/color/
 | `preset-colors` | 预设颜色 | `string[]` | `undefined` |
 | `empty-value` | 清空时使用的值或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 | `color-picker-props` | 透传给 ColorPicker | `Partial<ColorPickerProps>` | `{}` |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 ### Color Events
 
@@ -95,6 +75,12 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
 拖动监听绑定控件所属视图。KeepAlive 停用或卸载会结束当前手势并释放监听；重新激活后需重新开始手势，旧手势回调不能继续改值。
+
+## Types
+
+```ts
+import { Color, type ColorProps, type ColorInstance } from '@cedar-design/ui-vue'
+```
 
 ## CSS Variables
 

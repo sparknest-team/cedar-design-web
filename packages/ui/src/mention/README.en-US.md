@@ -33,6 +33,8 @@ With a local array, type `@小` or `@xiaoming` to match a name or ID. The async 
 
 <demo src="./__demos__/search-options.en-US.vue"></demo>
 
+Disabled or read-only fields pause requests. Failed requests emit the original error through `load-error`. Stale requests cannot replace newer results. Calling `refresh()` retries the current query even with the editor closed.
+
 ### Async search and read-pretty display
 
 Type `@xiaoming` and select the person, then search for `@lisi`. The selected name remains visible in read-pretty mode and when returning to the editor; the model retains its ID. This example uses a mock request for candidates and `fallback-option` for the initial ID.
@@ -49,18 +51,6 @@ This example simulates saving the model in memory, remounts the component, then 
 
 ### Prefix
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| -------- | -------------------- | -------------- |
-| `options` | Data for automatic completion | Prefix |
-| `prefix` | Keywords that trigger auto-completion | Prefix |
-
-<!-- demo-config-notes:end -->
-
-
 - `options`: Data for automatic completion
 - `prefix`: Keywords that trigger auto-completion
 
@@ -70,16 +60,15 @@ This example simulates saving the model in memory, remounts the component, then 
 
 ### Mirror Lifecycle
 
-<demo src="./__demos__/mirror-lifecycle.vue"></demo>
+<demo src="./__demos__/mirror-lifecycle.en-US.vue"></demo>
 
 ## Loading and waiting
 
 ### Controlled loading
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
+| Prop      | Description                     | Type      | Default |
+| --------- | ------------------------------- | --------- | ------- |
 | `loading` | Explicit business loading state | `boolean` | `false` |
-
 
 Set loading explicitly to display feedback. Ordinary event return values do not drive loading. Before hooks retain their documented pending behavior.
 
@@ -87,127 +76,84 @@ Set loading explicitly to display feedback. Ordinary event return values do not 
 
 ## API
 
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en/guide/empty-values/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### Mention Props
+
+Set `empty-value` to `null` to submit null when cleared. In popup editing, confirm to save or cancel to keep the previous value.
 
 `min-search-length` counts the query after the prefix; `auto-commit-single` automatically commits the sole enabled result.
 
-| Prop | Description | Type | Default |
-| --- | --- | --- | --- |
-| model-value (v-model) | Controlled text; null displays as empty | string \| null | undefined |
-| atomic | Enable encoded, indivisible mentions | boolean | false |
-| fallback-option | Synchronously resolve an unmatched ID for display | `(value: string \| number \| boolean) => SelectOptionData \| null \| undefined` | undefined |
-| default-value | Initial uncontrolled text | string | '' |
-| options | Candidate array or explicit loader, including nested groups | readonly (string \| number \| SelectOptionData \| SelectOptionGroup)[] \| ((query: string, context: { signal: AbortSignal }) => Array \| `Promise<Array>`) | undefined |
-| min-search-length | Minimum number of characters required to start searching | number | 0 |
-| search-delay | Remote search debounce delay in milliseconds | number | 0 |
-| auto-commit-single | Automatically commit the sole enabled result | boolean | false |
-| prefix | Trigger prefix; supports multiple characters and multiple prefixes | string \| string[] | '@' |
-| split | Separator before and after a mention | string | ' ' |
-| type | Input presentation | input \| textarea | input |
-| disabled | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
-| readonly | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
-| clearable | Allow clearing text or the editor draft | boolean | false |
-| loading | Manual waiting feedback; does not implicitly disable text editing | boolean | false |
-| edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'click' \| 'dblclick'` | `'direct'` |
-| read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
-| empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form | `readonly unknown[]` | `-` |
-| empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
-| before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
-| open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
-| default-open | Initial visibility of an uncontrolled editor | `boolean` | `false` |
-| popup-container | Editor mount container | `string \| HTMLElement \| false` | `-` |
+| Prop                  | Description                                                                                                                                                                                                                                                                                                                                           | Type                                                                                                                                                                                     | Default    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| model-value (v-model) | Controlled text; null displays as empty                                                                                                                                                                                                                                                                                                               | string \| null                                                                                                                                                                           | undefined  |
+| atomic                | Enable encoded, indivisible mentions                                                                                                                                                                                                                                                                                                                  | boolean                                                                                                                                                                                  | false      |
+| fallback-option       | Synchronously resolve an unmatched ID for display                                                                                                                                                                                                                                                                                                     | `(value: string \| number \| boolean) => SelectOptionData \| null \| undefined`                                                                                                          | undefined  |
+| default-value         | Initial uncontrolled text                                                                                                                                                                                                                                                                                                                             | string                                                                                                                                                                                   | ''         |
+| options               | Candidate array or explicit loader, including nested groups. Group headings and disabled options cannot be selected. The menu stays closed when no options are available.                                                                                                                                                                             | readonly (string \| number \| SelectOptionData \| SelectOptionGroup)[] \| ((query: string, context: { signal: AbortSignal }) => Array \| `Promise<Array>`)                               | undefined  |
+| min-search-length     | Minimum number of characters required to start searching                                                                                                                                                                                                                                                                                              | number                                                                                                                                                                                   | 0          |
+| search-delay          | Remote search debounce delay in milliseconds                                                                                                                                                                                                                                                                                                          | number                                                                                                                                                                                   | 0          |
+| auto-commit-single    | Automatically commit the sole enabled result                                                                                                                                                                                                                                                                                                          | boolean                                                                                                                                                                                  | false      |
+| prefix                | Trigger prefix; supports multiple characters and multiple prefixes. Selection replaces the matched prefix and query before the caret, preserving the text after it.                                                                                                                                                                                   | string \| string[]                                                                                                                                                                       | '@'        |
+| split                 | Separator before and after a mention                                                                                                                                                                                                                                                                                                                  | string                                                                                                                                                                                   | ' '        |
+| type                  | Input presentation. The input uses combobox semantics and the textarea retains its multiline textbox role. Both use aria-autocomplete, aria-controls and aria-activedescendant to associate suggestions and the active option. Closing suggestions or entering read-only mode clears the active reference. Arrow navigation keeps focus in the input. | input \| textarea                                                                                                                                                                        | input      |
+| disabled              | Inherit Form when omitted; explicit false overrides it                                                                                                                                                                                                                                                                                                | boolean                                                                                                                                                                                  | undefined  |
+| readonly              | Inherit Form when omitted; explicit false overrides it                                                                                                                                                                                                                                                                                                | boolean                                                                                                                                                                                  | undefined  |
+| clearable             | Allow clearing text or the editor draft                                                                                                                                                                                                                                                                                                               | boolean                                                                                                                                                                                  | false      |
+| loading               | Manual waiting feedback; does not implicitly disable text editing. Combines with pending option requests. The input announces aria-busy and remains editable.                                                                                                                                                                                         | boolean                                                                                                                                                                                  | false      |
+| edit-mode             | Editing mode, inherited from FormItem and Form. In deferred editing, Enter or F2 opens the editor. Confirm commits the draft. Escape or Cancel discards it.                                                                                                                                                                                           | `'direct' \| 'click' \| 'dblclick'`                                                                                                                                                      | `'direct'` |
+| read-pretty           | Independent read presentation; explicit false overrides the parent                                                                                                                                                                                                                                                                                    | `boolean`                                                                                                                                                                                | `false`    |
+| empty-value           | Clear output; explicit null is submitted unchanged                                                                                                                                                                                                                                                                                                    | `string \| null \| (() => string \| null)`                                                                                                                                               | `''`       |
+| empty-values          | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                                                                                                                                                                        | `readonly unknown[]`                                                                                                                                                                     | `-`        |
+| empty-text            | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                                                                                                                                                                                | `string`                                                                                                                                                                                 | `'-'`      |
+| before-commit         | Guard before saving a deferred edit; return a boolean or Promise, or complete via done                                                                                                                                                                                                                                                                | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-`        |
+| open                  | Controlled editor visibility, separate from native input focus                                                                                                                                                                                                                                                                                        | `boolean`                                                                                                                                                                                | `-`        |
+| default-open          | Initial visibility of an uncontrolled editor                                                                                                                                                                                                                                                                                                          | `boolean`                                                                                                                                                                                | `false`    |
+| popup-container       | Editor mount container                                                                                                                                                                                                                                                                                                                                | `string \| HTMLElement \| false`                                                                                                                                                         | `-`        |
 
 ### Mention Events
 
-| Event | Description and arguments |
-| --- | --- |
-| update:modelValue | value: string \| null |
-| change | value: string \| null; no native Event argument |
-| search | query: string, prefix: string |
-| select | value: SelectOptionValue \| undefined; from the actual leaf candidate |
-| clear | event: Event |
-| focus / blur | event: FocusEvent |
-| load-error | error: unknown; preserves the original loader error |
-| update:open / open-change | open: boolean; field editor only |
+| Event                     | Description and arguments                                                    |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| update:modelValue         | value: string \| null                                                        |
+| change                    | value: string \| null; no native Event argument                              |
+| search                    | query: string, prefix: string. Returning a Promise does not trigger loading. |
+| select                    | value: SelectOptionValue \| undefined; from the actual leaf candidate        |
+| clear                     | event: Event                                                                 |
+| focus / blur              | event: FocusEvent                                                            |
+| load-error                | error: unknown; preserves the original loader error                          |
+| update:open / open-change | open: boolean; field editor only                                             |
 
 options is an explicit loader. search, change, select and load-error only notify; listener Promises are not collected. Direct input emits update:modelValue / change, and selection emits select / update:modelValue / change. Deferred editing updates a draft and submits the final model on confirmation.
 
 ### Mention Methods
 
-| Method | Description | Returns |
-| --- | --- | --- |
-| focus | Focus the current target; deferred mode follows the field editing protocol | void |
-| blur | Blur the current target without opening the editor | void |
+Call `focus()` to open and focus an editable field. `blur()` clears focus.
+
+| Method  | Description                                                                                                                        | Returns         |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| focus   | Focus the current target; deferred mode follows the field editing protocol                                                         | void            |
+| blur    | Blur the current target without opening the editor                                                                                 | void            |
 | refresh | Retry the current options query with cancellation and failure handling, without opening the editor; static arrays issue no request | `Promise<void>` |
 
 ### Mention Slots
 
-| Slot | Description and arguments |
-| --- | --- |
-| option | Candidates in both input presentations; data: SelectOptionInfo, including key, raw, value and label |
-| read | Reading content in both input presentations; value: string \| null, text: string |
-| prefix / suffix | Input prefix and suffix for type=input only |
-| clear-icon | Clear node in both input presentations; clear(event?: Event): void |
+| Slot            | Description and arguments                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| option          | Candidates in both input presentations; data: SelectOptionInfo, including key, raw, value and label. Options with a value of zero or an empty string also use this slot. |
+| read            | Reading content in both input presentations; value: string \| null, text: string                                                                                         |
+| prefix / suffix | Input prefix and suffix for type=input only                                                                                                                              |
+| clear-icon      | Clear node in both input presentations; clear(event?: Event): void                                                                                                       |
 
 clear-icon replaces the entire clear node. A custom node must call clear and provide an accessible button. There is no default input replacement, empty or loader-error slot; option does not replace the field input.
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { MentionProps, MentionInstance, MentionEmits, MentionSlots, MentionExpose } from "@cedar-design/ui-vue";
+import { Mention, type MentionInstance, type MentionProps } from '@cedar-design/ui-vue'
 ```
 
-Mention reuses Input/Textarea typography and spacing; its measurement mirror copies computed native input styles. Override the corresponding input variables. 
-
-### Editing and confirmation
-
-Cedar uses edit-mode="click" / "dblclick" to open an editor popup near the field. Enter/F2 also opens it; cancel/Escape discards the draft, and confirmation commits it. readPretty is an independent reading setting, separate from readonly and disabled.
-
-## Configuring the cleared value
-
-`empty-value` defines the output of an existing clear action. Omission preserves the component fallback; supported types remain component-specific. It does not change empty-values recognition or Form reset defaults.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
-
-The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
-
-Both input and textarea show manual loading and waiting for the current explicit options loader. Displaying waiting does not disable editing. A search notification's returned Promise does not start a task. An old options request cannot clear a newer request's indicator, and load-error preserves the original error.
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
-
-### Mention ranges and grouped options
-
-prefix accepts single characters, multiple characters and arrays of strings. Selection replaces only the matched prefix and query before the caret, preserving the trailing text; the textarea mirror uses the matched prefix. Nested option groups render nonselectable titles and only leaves may be selected; disabled leaves do not submit. The option slot receives normalized candidates, including the valid identities zero and empty string.
-
-### Candidate feedback and instance boundaries
-
-Explicit options loading appears in the current Input/Textarea field, whose native input announces aria-busy. Manual loading combines with request loading and text remains editable. With no available candidates the mention menu stays closed. Failure ends current waiting and emits the original load-error; business code chooses error presentation. Error strings are not inserted into candidates or text. refresh waits for one read attempt; failures notify through load-error without awaiting error-listener Promises.
-
-disabled/readonly pause requests; deactivation, unmount and stale responses cannot update data. refresh may read while the field editor is closed without opening it. The candidate menu belongs to the internal input; public open/default-open controls only the deferred field editor. MentionProps, MentionEmits, MentionSlots and MentionExpose are exported consistently from root and mention subentries; MeasureInfo remains internal measurement state.
-
-Mention is available in Cedar.
-
-### Input and candidate relationships
-
-input uses combobox, while textarea retains a multiline textbox. Both link to the actual listbox and active candidate with aria-autocomplete, aria-controls and aria-activedescendant. Closing suggestions or making the field readonly removes active references; arrow navigation keeps DOM focus in the native input.
-
-Follow-up acceptance testing (not yet completed): use real screen readers, such as VoiceOver and NVDA, with supported browsers to verify spoken names when atomic mentions are initialized, suggestion navigation and selection, editing, and deletion of an entire mention.
-
 ## CSS Variables
+
+Mention uses the typography and spacing of Input or Textarea. Override the CSS variables of the input in use.
 
 <!-- component-css-variables:start -->
 
@@ -215,9 +161,9 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable | Default / condition | Affected styles |
-| --- | --- | --- |
-| `--c-mention-token-color` | `var(--c-sys-color-content-brand)` | `color` |
+| Variable                  | Default / condition                | Affected styles |
+| ------------------------- | ---------------------------------- | --------------- |
+| `--c-mention-token-color` | `var(--c-sys-color-content-brand)` | `color`         |
 
 </div>
 

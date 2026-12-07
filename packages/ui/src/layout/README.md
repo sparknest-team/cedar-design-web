@@ -26,6 +26,10 @@ permalink: /components/layout/
 
 `placement` 自动调整侧栏位置和箭头方向。`width` 模式改变内容可用宽度，`transform` 模式保留内容宽度。零宽度折叠时仍保留展开按钮，内部内容不可聚焦。
 
+breakpoint 在挂载后订阅视口，SSR 保留 collapsed 或 default-collapsed 的初始状态。动态修改断点会立即按当前视口重算；移除断点停止自动响应并保留当前折叠状态。xs 在视口不大于 575px 时请求折叠，其他断点在低于相应最小宽度时请求折叠，方向统一为窄屏折叠。
+
+初次订阅及断点配置变更时，breakpoint 通知当前窄屏状态；后续匹配状态改变时继续通知，独立于当前 collapsed。仅当目标折叠状态不同于当前状态时，才请求 update:collapsed 和 collapse(..., responsive)。受控模式等待父级回写，父级拒绝请求时仍会收到环境变化通知。通知事件不等待监听器返回的 Promise。
+
 <demo src="./__demos__/sider-options.vue"></demo>
 
 ## 内容与展示
@@ -56,6 +60,17 @@ permalink: /components/layout/
 | --- | --- | --- | --- |
 | scrollable | 自身原生滚动；需约束高度 | `boolean` | `false` |
 | has-sider | 强制横向侧栏布局；可用于 SSR，挂载后也自动识别 Sider | `boolean` | `false` |
+
+| 组件 | 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| Content | scrollable | boolean | false | 自身作为原生滚动容器 |
+| Header / Footer / Sider | bordered | boolean | false | 显示与内容相邻的边框 |
+| Sider | placement | 'left' / 'right' | 'left' | 侧栏所在方向，自动处理箭头；reverse-arrow 仍兼容 |
+| Sider | collapse-mode | 'width' / 'transform' | 'width' | 折叠时改变内容宽度或移动内容 |
+
+Layout、Content、Sider 均提供 `scroll` 事件（参数为原生 Event）及 `scrollTo(options: ScrollToOptions)` / `scrollTo(x: number, y: number)` 方法。Sider 默认在内部内容节点滚动。`width` 支持数字像素或 CSS 长度字符串；百分比宽度与 transform 模式组合不推荐，建议用 px/rem 等确定长度。
+
+折叠按钮使用原生 button，支持 Tab、Enter 和空格；`collapsed-width="0"` 时隐藏区域设为 inert，展开入口保留在侧栏边缘。自定义 trigger 插槽应使用展示内容，避免嵌套按钮。
 
 ### LayoutHeader Props
 
@@ -114,30 +129,24 @@ Layout、LayoutContent、LayoutSider 提供 scrollTo(options: ScrollToOptions) �
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { LayoutProps } from '@cedar-design/ui-vue'
+import {
+  Layout,
+  LayoutHeader,
+  LayoutContent,
+  LayoutFooter,
+  LayoutSider,
+  type LayoutProps,
+  type LayoutInstance,
+  type LayoutHeaderProps,
+  type LayoutHeaderInstance,
+  type LayoutContentProps,
+  type LayoutContentInstance,
+  type LayoutFooterProps,
+  type LayoutFooterInstance,
+  type LayoutSiderInstance,
+} from '@cedar-design/ui-vue'
 ```
-
-### 新增布局能力
-
-| 组件 | 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Content | scrollable | boolean | false | 自身作为原生滚动容器 |
-| Header / Footer / Sider | bordered | boolean | false | 显示与内容相邻的边框 |
-| Sider | placement | 'left' / 'right' | 'left' | 侧栏所在方向，自动处理箭头；reverse-arrow 仍兼容 |
-| Sider | collapse-mode | 'width' / 'transform' | 'width' | 折叠时改变内容宽度或移动内容 |
-
-Layout、Content、Sider 均提供 `scroll` 事件（参数为原生 Event）及 `scrollTo(options: ScrollToOptions)` / `scrollTo(x: number, y: number)` 方法。Sider 默认在内部内容节点滚动。`width` 支持数字像素或 CSS 长度字符串；百分比宽度与 transform 模式组合不推荐，建议用 px/rem 等确定长度。
-
-折叠按钮使用原生 button，支持 Tab、Enter 和空格；`collapsed-width="0"` 时隐藏区域设为 inert，展开入口保留在侧栏边缘。自定义 trigger 插槽应使用展示内容，避免嵌套按钮。
-
-## 侧栏响应式
-
-breakpoint 在挂载后订阅视口，SSR 保留 collapsed 或 default-collapsed 的初始状态。动态修改断点会立即按当前视口重算；移除断点停止自动响应并保留当前折叠状态。xs 在视口不大于 575px 时请求折叠，其他断点在低于相应最小宽度时请求折叠，方向统一为窄屏折叠。
-
-初次订阅及断点配置变更时，breakpoint 通知当前窄屏状态；后续匹配状态改变时继续通知，独立于当前 collapsed。仅当目标折叠状态不同于当前状态时，才请求 update:collapsed 和 collapse(..., responsive)。受控模式等待父级回写，父级拒绝请求时仍会收到环境变化通知。通知事件不等待监听器返回的 Promise。
 
 ## 可伸缩侧栏的宽度归属
 

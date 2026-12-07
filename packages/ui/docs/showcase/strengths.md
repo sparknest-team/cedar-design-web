@@ -1,5 +1,6 @@
 ---
 permalink: /showcase/strengths/
+lang: zh-CN
 title: 核心特点
 pageInfo: false
 ---
@@ -123,9 +124,9 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 异步准备、取消、重试和迟到请求句柄之间隔离失效结果，文件替换后重新检查限制。
 
-演示方法：等待准备时取消并重新提交，再放行旧结果，核对有效请求与文件状态。
+演示方法：开始手动上传后取消，再模拟首次失败并重试，观察文件状态与进度。
 
-[打开对应示例](/components/upload/#上传前准备与取消竞争) · 相关组件：[Upload 上传](/components/upload/)
+[打开对应示例](/components/upload/#手动上传、进度与重试) · 相关组件：[Upload 上传](/components/upload/)
 
 ### 浮层开合、异步关闭和焦点按职责处理
 
@@ -165,9 +166,9 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 不配置上传接口时可以只读取文件；请求、进度和自定义展示按业务需要组合。
 
-演示方法：先选择本地文件，再展示手动提交、外部进度与独立 hook。
+演示方法：加入示例文件，手动开始上传，再查看进度与失败后的重试。
 
-[打开对应示例](/components/upload/#手动队列和可取消请求) · 相关组件：[Upload 上传](/components/upload/)
+[打开对应示例](/components/upload/#手动上传、进度与重试) · 相关组件：[Upload 上传](/components/upload/)
 
 ### 排期包含资源、容量和可用时间
 
@@ -211,9 +212,9 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 useUploader、列管理 hook 与 Scheduler 纯核心为自定义界面和业务适配提供入口。
 
-演示方法：展开 hook 示例，识别业务模型、请求服务和默认展示之间的边界。
+演示方法：打开剪贴板示例的源码，查看 useUploader 如何把本地文件接入业务界面。
 
-[打开对应示例](/components/upload/#上传前准备与取消竞争) · 相关组件：[Upload 上传](/components/upload/)、[TableColumnManager 表格列管理](/components/table-column-manager/)、[Scheduler 日程调度](/components/scheduler/)
+[打开对应示例](/components/upload/#接入剪贴板图片) · 相关组件：[Upload 上传](/components/upload/)、[TableColumnManager 表格列管理](/components/table-column-manager/)、[Scheduler 日程调度](/components/scheduler/)
 
 ### 复杂交互明确考虑停用、卸载与过期任务
 

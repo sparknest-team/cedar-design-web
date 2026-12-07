@@ -1,51 +1,45 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 const inlineCopy = {
-  searchFailed: "Search failed"
-};
+  searchFailed: 'Search failed',
+}
 
-import { ref } from "vue";
-
-const tags = ref<string[]>([]);
-const singleTag = ref<string | null>(null);
-const error = ref("");
+const tags = ref<string[]>([])
+const singleTag = ref<string | null>(null)
+const error = ref('')
 const people = [
-  { value: "alice", label: "Alice · 设计" },
-  { value: "alan", label: "Alan · 产品" },
-  { value: "bob", label: "Bob · 开发" },
-];
+  { value: 'alice', label: 'Alice · Design' },
+  { value: 'alan', label: 'Alan · Product' },
+  { value: 'bob', label: 'Bob · Development' },
+]
 
-// 模拟服务端搜索；真实请求可把 signal 传入 fetch。
-async function searchPeople(
-  query: string,
-  { signal }: { signal: AbortSignal },
-) {
+// Mock server search. In production, pass signal Pass fetch.
+async function searchPeople(query: string, { signal }: { signal: AbortSignal }) {
   await new Promise<void>((resolve, reject) => {
     const cancel = () => {
-      clearTimeout(timer);
-      reject(new DOMException("Aborted", "AbortError"));
-    };
+      clearTimeout(timer)
+      reject(new DOMException('Aborted', 'AbortError'))
+    }
     const timer = setTimeout(() => {
-      signal.removeEventListener("abort", cancel);
-      resolve();
-    }, 350);
-    if (signal.aborted) cancel();
-    else signal.addEventListener("abort", cancel, { once: true });
-  });
-  error.value = "";
-  return people.filter((person) => person.value.includes(query.toLowerCase()));
+      signal.removeEventListener('abort', cancel)
+      resolve()
+    }, 350)
+    if (signal.aborted) cancel()
+    else signal.addEventListener('abort', cancel, { once: true })
+  })
+  error.value = ''
+  return people.filter((person) => person.value.includes(query.toLowerCase()))
 }
 </script>
 
 <template>
   <c-space direction="column" style="width: 100%" :size="12">
     <p>
-      输入或粘贴至少两个字符，输入 al 选择多个结果中的一项；输入 bob
-      自动提交唯一结果。
+      Type or paste at least two characters. Enter al Choose one of the matches. Enter bob Automatically submit the only
+      match.
     </p>
-    <p>
-      Type or paste at least two characters. Choose an “al” result, or type
-      “bob” to commit the only result.
-    </p>
+    <p>Type or paste at least two characters. Choose an “al” result, or type “bob” to commit the only result.</p>
     <c-input-tag
       v-model="tags"
       :options="searchPeople"
@@ -59,7 +53,7 @@ async function searchPeople(
     />
     <p v-if="error" role="alert">{{ error }}</p>
     <p>Saved IDs: {{ JSON.stringify(tags) }}</p>
-    <p>单值模式：选择新账号替换旧值；无匹配时按回车保存输入。</p>
+    <p>Selecting an account replaces the previous value. Press Enter to save an unmatched entry.</p>
     <c-input-tag
       v-model="singleTag"
       :multiple="false"

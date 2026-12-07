@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import type { TooltipStatus } from '../props'
+import type { TooltipStatus } from '@cedar-design/ui-vue/tooltip'
 
 const statuses: TooltipStatus[] = ['default', 'primary', 'info', 'success', 'warning', 'danger']
 </script>

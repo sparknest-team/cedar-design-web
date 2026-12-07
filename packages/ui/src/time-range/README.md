@@ -8,13 +8,7 @@ permalink: /components/time-range/
 
 表单时间范围字段（带触发器）。内部使用 `TimeRangePicker`。
 
-纯面板请使用 [`TimeRangePicker`](/components/time-range-picker/)（默认无触发器）。
-
-## 范围分组
-
-`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
-
-<demo src="./__demos__/range-grouping.vue"></demo>
+纯面板请使用 [`TimeRangePicker`](#timerangepicker)（默认无触发器）。
 
 ## 基础示例
 
@@ -22,24 +16,17 @@ permalink: /components/time-range/
 
 <demo src="./__demos__/basic.vue"></demo>
 
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+范围值始终保持 `[开始, 结束]`，LTR/RTL 切换只调整布局，不交换端点或修改跨日语义。时间列与起止面板按阅读顺序排列，左右键沿视觉方向移动焦点，可跨起止时间列；Cedar 上下键移动焦点、Enter/Space 选择，Maple 上下键保留滚轮选值语义。草稿与确认行为沿用原有配置，弹层继承字段来源方向。
+
+<demo src="./__demos__/range-grouping.vue"></demo>
+
 ## 外观与展示
 
 ### 尺寸
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                                                   | 相关示例                                           |
-| --------------- | ---------------------------------------------------------------------- | -------------------------------------------------- |
-| `format`        | 展示格式                                                               | 字段外壳与配置边界、范围格式与十二小时制、次日标记 |
-| `clearable`     | 可清除                                                                 | 范围格式与十二小时制、自定义占位、次日标记         |
-| `placeholder`   | 占位                                                                   | 字段外壳与配置边界、自定义占位                     |
-| `show-next-day` | 允许结束早于开始并显示「次日」；关闭时倒序范围不能提交，起止始终不交换 | 范围格式与十二小时制、次日标记                     |
-| `size`          | 尺寸                                                                   | 尺寸                                               |
-| `variant`       | 输入框变体                                                             | 字段外壳与配置边界                                 |
-
-<!-- demo-config-notes:end -->
 
 <demo src="./__demos__/size.vue"></demo>
 
@@ -70,6 +57,8 @@ Maple 的 pickerProps 可配置 optionHeight/optionCount 等外观，不可替�
 
 </details>
 
+属性表的继承、按格式或有效步长说明是有效缺省，原始 Props 可为 undefined。format 未设置时为 HH:mm:ss，use12Hours=true 时为 hh:mm:ss a。时间边界使用 24 小时钟点，不使用日期族的 valueFormat 或时区协议。
+
 <demo src="./__demos__/format-comparison.vue"></demo>
 
 ### 自定义占位
@@ -87,17 +76,6 @@ Maple 的 pickerProps 可配置 optionHeight/optionCount 等外观，不可替�
 ## 值模型与选择规则
 
 ### 模型类型与固定文字
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用      | 相关示例                                     |
-| ------------- | --------- | -------------------------------------------- |
-| `format`      | 展示格式  | 模型类型与固定文字、独立步长示例、时间上下限 |
-| `use12-hours` | 12 小时制 | 独立步长示例                                 |
-
-<!-- demo-config-notes:end -->
 
 字符串按 `format` 严格解析，不接受溢出时间或不匹配的格式；Date 和毫秒时间戳按本地时间反显。提交值始终为格式化字符串（范围为数组）。
 
@@ -123,21 +101,6 @@ Maple 的 pickerProps 可配置 optionHeight/optionCount 等外观，不可替�
 
 ### 交互状态对比
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用             | 相关示例                                     |
-| ---------------- | ---------------- | -------------------------------------------- |
-| `format`         | 展示格式         | 交互状态对比、手输与面板选择、默认值与受控值 |
-| `clearable`      | 可清除           | 手输与面板选择、默认值与受控值、选择与提交   |
-| `disabled`       | 禁用             | 交互状态对比、选择与提交                     |
-| `readonly`       | 只读             | 交互状态对比、选择与提交                     |
-| `input-editable` | 允许桌面文本输入 | 手输与面板选择、复制与编辑                   |
-| `model-value`    | 绑定值           | 默认值与受控值                               |
-
-<!-- demo-config-notes:end -->
-
 在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
 
 <details>
@@ -148,6 +111,16 @@ Maple 的 pickerProps 可配置 optionHeight/optionCount 等外观，不可替�
 适用于营业时段等时间范围。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
 
 </details>
+
+通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
+
+Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
+
+`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
+
+日期／时间字段在 inline 下沿用原确认策略；在 click/dblclick 编辑展示中，内部纯面板隐藏确认工具栏，由编辑层提供唯一一组确认／取消。独立 DatePicker、DateRangePicker、TimePicker、TimeRangePicker 保留原有面板 API 和确认行为，不继承 Form 的字段展示。
+
+`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
 <demo src="./__demos__/state-lab.vue"></demo>
 
@@ -189,26 +162,61 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 <demo src="./__demos__/open-trigger-target.vue"></demo>
 
-### 共享字段加载
+## TimeRangePicker
 
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
+### 基础示例
 
-## 阅读方向
+#### 基本用法
 
-范围值始终保持 `[开始, 结束]`，LTR/RTL 切换只调整布局，不交换端点或修改跨日语义。时间列与起止面板按阅读顺序排列，左右键沿视觉方向移动焦点，可跨起止时间列；Cedar 上下键移动焦点、Enter/Space 选择，Maple 上下键保留滚轮选值语义。草稿与确认行为沿用原有配置，弹层继承字段来源方向。
+<demo src="./__demos__/picker/basic.vue"></demo>
+
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+<demo src="./__demos__/picker/range-grouping.vue"></demo>
+
+### 格式与展示
+
+#### 定制格式
+
+<demo src="./__demos__/picker/format.vue"></demo>
+
+#### 十二小时制
+
+<demo src="./__demos__/picker/use12Hours.vue"></demo>
+
+### 选择规则与交互
+
+#### 禁用部分时间
+
+<demo src="./__demos__/picker/disabled-parts.vue"></demo>
+
+#### 定制步长
+
+<demo src="./__demos__/picker/step.vue"></demo>
+
+#### 跳过确认
+
+<demo src="./__demos__/picker/no-confirm.vue"></demo>
+
+#### 次日标记
+
+结束早于开始时显示「次日」，并关闭确认时的起止交换。
+
+<demo src="./__demos__/picker/show-next-day.vue"></demo>
+
+#### 纯面板确认与禁用选项
+
+纯面板默认确认后提交：选择时仅发 select，确认后才更新模型并发 change；disable-confirm 开启后有效选择立即提交。hide-disabled-options 默认 false，开启后隐藏禁用项；时钟保留原刻度角度。字段和日期组件内部显式跳过子面板确认，由外层负责提交。外部模型替换会重置草稿，不主动派发事件。
+
+<demo src="./__demos__/panel-behavior.vue"></demo>
+
+切换只读、隐藏禁用项或开启 `disable-confirm` 不会自动提交此前的草稿；解除只读也不会自动回写。开启立即提交后，下一次合法用户选择才触发提交。只读期间保留当前草稿，禁用项隐藏仅改变候选展示，不代表清空模型。
+
+独立面板直接管理自己的草稿与提交状态。外部替换模型会重置草稿，不触发选择或变更事件；只读、禁用均阻止选择和确认。Cedar 使用列表，Maple 使用滚轮或时钟，展示层不另建一份草稿。
 
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### 浮层配置与字段通知
 
@@ -220,7 +228,15 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 
 `placeholder` 字符串用于两端；数组分别指定起止文案，缺项为空；显式空字符串不会回退默认文案。
 
+### TimeRange Methods
+
+调用 `focus()` 可打开可编辑字段并聚焦。调用 `blur()` 可移出焦点。
+
 ### TimeRange Props
+
+需要清空后返回 null 时，设置 `:empty-value="null"`。在弹窗中编辑时，确认才提交，取消会保留原值。
+
+延迟编辑中，清空会保留配置的合法 empty-value，确认后提交该空值；例如 null 不会被重新替换成午夜。首次创建的空滚轮面板可以初始化可视候选，但这不是用户选择，也不提交模型；同一面板之后明确清空的草稿不再自动补候选。重新打开后取消不会额外提交。
 
 使用 `:placeholder="['开始', '结束']"` 分别设置两端的占位文本。
 
@@ -240,19 +256,18 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | `disabled-minutes` | 按已选小时返回禁用分钟 | `(hour?: number) => number[]` | `undefined` |
 | `disabled-seconds` | 按已选小时和分钟返回禁用秒 | `(hour?: number, minute?: number) => number[]` | `undefined` |
 | `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'` | 继承，最终 direct |
-| `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
-| `empty-values` | 空值识别列表，覆盖而不合并 | `readonly unknown[]` | 继承/组件族默认 |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
 | `format` | 字符串解析、显示及输出格式；十二小时缺省带 a | `string` | 按 use12Hours |
 | `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置 | `boolean` | `false` |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
-| `loading-mode` | 字段加载展示模式 | `default \| line` | `default` |
+| `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default \| line` | `default` |
 | `max` | 最大可选钟点，HH:mm 或 HH:mm:ss，包含端点 | `string` | `undefined` |
 | `min` | 最小可选钟点，HH:mm 或 HH:mm:ss，包含端点 | `string` | `undefined` |
 | `model-value` | 外部值；数值和 Date 保留原值，正常提交输出格式化字符串 | `TimeRangeModelValue` | `undefined` |
@@ -272,17 +287,19 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | `use12-hours` | 十二小时面板；小时禁用回调仍用 0–23 | `boolean` | `false` |
 | `variant` | 字段外观 | `filled \| outline \| standard` | `outline` |
 
-### 编辑与确认
+### TimeRange Events
 
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / click / dblclick`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
-
-`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-日期／时间字段在 inline 下沿用原确认策略；在 click/dblclick 编辑展示中，内部纯面板隐藏确认工具栏，由编辑层提供唯一一组确认／取消。独立 DatePicker、DateRangePicker、TimePicker、TimeRangePicker 保留原有面板 API 和确认行为，不继承 Form 的字段展示。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:modelValue` | 提交值时请求同步 v-model。 | `value: (Date \| string \| number)[] \| null \| undefined` |
+| `change` | 提交值发生变化。 | `value: (Date \| string \| number)[] \| null \| undefined, dates: (Date \| undefined)[] \| undefined` |
+| `select` | 用户选择候选值，更新草稿。 | `value: (string \| undefined)[] \| undefined, dates: (Date \| undefined)[] \| undefined` |
+| `clear` | 用户执行清空操作。 | 无参数 |
+| `click` | 用户点击字段触发区。 | `event: Event` |
+| `focus` | 焦点进入字段。 | 无参数 |
+| `blur` | 焦点离开字段。 | 无参数 |
+| `update:open` | 请求同步打开状态，供 v-model:open 使用。 | `open: boolean` |
+| `open-change` | 请求展开或收起。 | `open: boolean` |
 
 ### 透传配置边界
 
@@ -309,15 +326,16 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `step` | 以 0 点为起点的时分秒步长，无效步长回退为 1 | `TimeStep` | 有效步长均 1 |
 | `use12-hours` | 十二小时面板；小时禁用回调仍用 0–23 | `boolean` | `false` |
 
-## 配置清空后的值
+### TimeRangePicker Events
 
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:modelValue` | 提交值时请求同步 v-model。 | `value: (string \| undefined)[]` |
+| `change` | 提交值发生变化。 | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `select` | 用户选择候选值，更新草稿。 | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `confirm` | 用户确认有效选择。 | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
 
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
-延迟编辑中，清空会保留配置的合法 empty-value，确认后提交该空值；例如 null 不会被重新替换成午夜。首次创建的空滚轮面板可以初始化可视候选，但这不是用户选择，也不提交模型；同一面板之后明确清空的草稿不再自动补候选。重新打开后取消不会额外提交。
+开启 `disable-confirm` 时，有效选择会立即确认。值未改变时仍可触发 `confirm`，仅在值改变时触发 `change`。
 
 ### 字段通知与公开类型
 
@@ -329,40 +347,12 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 <!-- time-contract:start -->
 
-### 属性缺省与格式
-
-属性表的继承、按格式或有效步长说明是有效缺省，原始 Props 可为 undefined。format 未设置时为 HH:mm:ss，use12Hours=true 时为 hh:mm:ss a。时间边界使用 24 小时钟点，不使用日期族的 valueFormat 或时区协议。
-
-### 字段事件与插槽参数类型
-
 事件只通知，不收集监听器 Promise。update:modelValue 与 change 包含当前清空策略允许的 null、0、Date 或范围数组；select 只表示格式化草稿，不把选择等同于保存。字段 update:open/open-change 表示开关请求，初始化不自动通知。
 
-| 事件 | 参数 |
-| --- | --- |
-| `update:modelValue` | `TimeRangeModelValue` |
-| `change` | `TimeRangeModelValue, (Date \| undefined)[] \| undefined` |
-| `select` | `(string \| undefined)[] \| undefined, (Date \| undefined)[] \| undefined` |
-| `clear` | `()` |
-| `click` | `Event` |
-| `focus` | `()` |
-| `blur` | `()` |
-| `update:open` | `boolean` |
-| `open-change` | `boolean` |
 
 字段 focus(index?)、blur() 作用于真实输入或触发区，不改变模型。read 插槽接收 value、text；suffix-icon 接收 focus、popupOpen；clear-icon 接收受保护的 clear(event?)。prefix、selected、suffix 和 extra 无作用域参数，范围另有 separator。Cedar direct 模式支持 default 自定义触发区；Maple 不支持。
 
 actions 和 extra 属于面板草稿，Cedar direct 转发；Maple direct 不转发，延迟编辑转发。面板 confirm() 不是外层字段最终保存入口。纯面板只有 actions/extra 插槽，没有字段 read、clear-icon 或 loading-icon 插槽；独立面板没有公开 ref.confirm() 方法，定制确认使用 actions.confirm。
-
-### 面板事件参数类型
-
-参数为对应公开事件类型的元组；日期参数由格式化钟点解析，不承诺保留输入 Date 的原日期。
-
-| 事件 | 参数 |
-| --- | --- |
-| `update:modelValue` | `TimeRangePickerEmits['update:modelValue']` |
-| `change` | `TimeRangePickerEmits['change']` |
-| `select` | `TimeRangePickerEmits['select']` |
-| `confirm` | `TimeRangePickerEmits['confirm']` |
 
 ### 面板事件
 
@@ -379,15 +369,20 @@ type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: A
 
 beforeCommit(payload, done, context) 仅属于字段保存。payload 含 value、previousValue，context 含 signal 和可选 event。返回 undefined 等待 done；返回 boolean 或 Promise 按结果结算。FormItem 先校验候选；失败保留草稿。普通 select、change、confirm 和 click 监听器返回值不会执行该任务协议。
 
-### 类型导入
+<!-- time-contract:end -->
+
+## Types
 
 ```ts
-import { TimeRange, TimeRangePicker, type TimeRangeProps, type TimeRangeEmits,
-  type TimeRangeSlots, type TimeRangeInstance, type TimeRangePickerProps,
-  type TimeRangePickerEmits, type TimeRangePickerSlots } from '@cedar-design/ui-vue'
+import {
+  TimeRange,
+  TimeRangePicker,
+  type TimeRangeProps,
+  type TimeRangeInstance,
+  type TimeRangePickerProps,
+  type TimeRangePickerInstance,
+} from '@cedar-design/ui-vue'
 ```
-
-<!-- time-contract:end -->
 
 ## CSS Variables
 

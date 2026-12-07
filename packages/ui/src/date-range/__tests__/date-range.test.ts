@@ -1,7 +1,8 @@
-import { mount } from '@vue/test-utils'
 import { defineComponent, nextTick } from 'vue'
+import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
-import { DateRange, dateRangeProps } from '../index'
+import { DateRange } from '../index'
+import { dateRangeProps } from '../props'
 
 describe('DateRange', () => {
   test('exposes a validated contract', () => {

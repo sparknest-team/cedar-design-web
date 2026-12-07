@@ -1,3 +1,6 @@
+// @ts-expect-error Range events are inferred from the component.
+
+// @ts-expect-error A date is written directly as Date | string | number.
 import type {
   ConfigProviderProps,
   DateEmits,
@@ -7,13 +10,10 @@ import type {
   DatePickerType,
   DateProps,
   DateRangeEmits,
-  DateRangePickerEmits,
-  DateRangePickerOptions,
   DateRangePickerProps,
-  DateRangePickerType,
   DateRangeProps,
-  DateShortcut,
   DateShortcutsPosition,
+  DateValue,
   DateWeekStart,
 } from '@cedar-design/ui-vue'
 import { DatePicker } from '@cedar-design/ui-vue/date'
@@ -23,7 +23,7 @@ import type { DateRangePickerProps as SubpathRange } from '@cedar-design/ui-vue/
 
 const week: DateWeekStart = 1
 const type: DatePickerType = 'month'
-const rangeType: DateRangePickerType = 'date'
+const rangeType: NonNullable<DateRangePickerProps['type']> = 'date'
 const field: DateProps = { open: true, variant: 'outline', datePickerProps: { dayStartOfWeek: week } }
 const range: DateRangeProps = { dayStartOfWeek: week }
 const panel: DatePickerProps = { type, dayStartOfWeek: week, disableConfirm: false, modelValue: new Date() }
@@ -33,13 +33,18 @@ const rangePanel: DateRangePickerProps = {
   modelValue: ['2025-01-01', '2025-01-03'],
 }
 const options: DatePickerOptions = { dayStartOfWeek: week }
-const rangeOptions: DateRangePickerOptions = { dayStartOfWeek: week }
 const subpath: SubpathPanel = panel
 const subpathRange: SubpathRange = rangePanel
 const change: DatePickerEmits['change'] = ['2025-01-01', new Date(), '01/01/2025']
-const confirm: DateRangePickerEmits['confirm'] = [['2025-01-01'], [new Date()], ['01/01/2025']]
+const confirm: Parameters<NonNullable<InstanceType<typeof DateRangePicker>['$props']['onConfirm']>> = [
+  ['2025-01-01'],
+  [new Date()],
+  ['01/01/2025'],
+]
 const focus: DateEmits['focus'] = []
-const open: DateRangeEmits['update:open'] = [true]
+const open: Parameters<
+  NonNullable<InstanceType<typeof import('@cedar-design/ui-vue').DateRange>['$props']['onUpdate:open']>
+> = [true]
 // @ts-expect-error Pure panels do not control a popup.
 const badPanel: DatePickerProps = { open: true }
 // @ts-expect-error Input appearance belongs to the field.
@@ -52,8 +57,6 @@ const stringWeek: DatePickerProps = { dayStartOfWeek: '1' }
 const badWeek: DateWeekStart = 7
 // @ts-expect-error Nested options cannot own the model.
 const badOptions: DatePickerOptions = { modelValue: '2025-01-01' }
-// @ts-expect-error Nested options cannot own the rules.
-const badRangeOptions: DateRangePickerOptions = { disabledDate: () => true }
 // @ts-expect-error Field control is a boolean event.
 const badOpen: DateEmits['update:open'] = ['true']
 void [
@@ -62,7 +65,6 @@ void [
   panel,
   rangePanel,
   options,
-  rangeOptions,
   subpath,
   subpathRange,
   change,
@@ -75,17 +77,22 @@ void [
   stringWeek,
   badWeek,
   badOptions,
-  badRangeOptions,
   badOpen,
   DatePicker,
   DateRangePicker,
 ]
 
-const shortcut: DateShortcut = { label: 'next', value: () => new Date(), disabled: false }
+const shortcut: NonNullable<DateRangePickerProps['shortcuts']>[number] = {
+  label: 'next',
+  value: () => new Date(),
+  disabled: false,
+}
 const position: DateShortcutsPosition = 'bottom'
 const toolsPanel: DatePickerProps = { shortcuts: [shortcut], shortcutsPosition: position, pickerValue: new Date() }
 const navigate: DatePickerEmits['update:pickerValue'] = [new Date()]
-const shortcutEvent: DateRangePickerEmits['select-shortcut'] = [shortcut]
+const shortcutEvent: Parameters<NonNullable<InstanceType<typeof DateRangePicker>['$props']['onSelect-shortcut']>> = [
+  shortcut,
+]
 // @ts-expect-error Shortcut position is a closed enum.
 const badPosition: DateShortcutsPosition = 'top'
 void [toolsPanel, navigate, shortcutEvent, badPosition]
