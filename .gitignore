@@ -55,3 +55,5 @@ packages/ui/docs/.vuepress/public/llms-full.txt
 packages/ui/coverage/
 
 /packages/icons/icon-*.js
+
+/deploy-docs.env
