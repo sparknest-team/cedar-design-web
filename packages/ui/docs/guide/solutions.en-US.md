@@ -6,6 +6,6 @@ lang: en-US
 
 # CLI and solution access
 
-Open Features and scenarios to explore complete workflows and inspect example source. One-command scenario installation and Registry distribution are not available yet. Component development tooling is distinct from scenario installation.
+Explore the [business practices](/practices/) to see the recommended workflows and example files. Use Cedar MCP to find a scenario for your installed release and read its source with local dependencies. See [scenario lookup and project instructions](/en/guide/ai/).
 
-[LLM documentation](/en/guide/llms/) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+The component development CLI is intended for library development. Copy practice files into a consuming project using the returned paths. One-command scenario installation and registry distribution are currently unavailable.

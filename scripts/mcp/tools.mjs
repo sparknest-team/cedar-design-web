@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { demoReferences } from './catalog.mjs'
+import { findPractices } from './practices.mjs'
 
 const locale = z.enum(['zh-CN', 'en-US']).default('zh-CN')
 const component = z.string().min(1).describe('Component id from search_components, e.g. select or date-picker')
@@ -20,6 +21,64 @@ async function getPage(pages, id, language) {
 }
 
 export function registerTools(server, load, versionInput = {}) {
+  const practiceData = async (version, locale) => {
+    const catalog = await load(version)
+    const data = await catalog.practices(locale)
+    if (!data) throw new Error('This release snapshot predates business practices.')
+    if (!data.pages.length)
+      throw new Error(
+        'No authored business practices for ' + locale + ' in this version. Try another locale explicitly.',
+      )
+    return data
+  }
+  server.registerTool(
+    'search_practices',
+    {
+      description:
+        'Start here for business pages. Find official Cedar Vue best practices by scenario (form, list, dashboard), workflow keyword or title. Empty query lists available scenarios.',
+      inputSchema: { ...versionInput, locale, query: z.string().default('') },
+    },
+    async ({ version, locale, query }) => {
+      const { pages } = await practiceData(version, locale)
+      const matches = findPractices(pages, query, locale)
+      return result(
+        matches.map((p) => p.id + ' — ' + p.title + '\n' + p.summary).join('\n\n') ||
+          'No matching scenario. Try a shorter keyword or omit query.',
+        version,
+      )
+    },
+  )
+  server.registerTool(
+    'get_practice',
+    {
+      description:
+        'Read an official business scenario, recommended workflow and complete Vue examples with their local dependencies. Keep the relative file layout. Routes identify sibling examples for cross-page navigation.',
+      inputSchema: {
+        ...versionInput,
+        locale,
+        practice: z.string().min(1).describe('Scenario id from search_practices'),
+      },
+    },
+    async ({ version, locale, practice }) => {
+      const { pages, files } = await practiceData(version, locale)
+      const page = pages.find((p) => p.id === practice)
+      if (!page) throw new Error('Unknown business scenario. Use search_practices.')
+      const response = result(page.markdown, version, page.route)
+      const routes = pages.map((p) => p.route + ' → ' + p.entries.join(', ')).join('\n')
+      response.content.push({
+        type: 'text',
+        text:
+          'Locale: ' +
+          locale +
+          '\nEntry: ' +
+          page.entries.join(', ') +
+          '\nUse Vue 3, vue-router and registered Cedar Vue components. Preserve relative paths. For cross-page flows retrieve the linked scenarios in the same version.\n' +
+          routes,
+      })
+      for (const path of page.files) response.content.push({ type: 'text', text: path + '\n\n' + files[path] })
+      return response
+    },
+  )
   server.registerTool(
     'search_components',
     {

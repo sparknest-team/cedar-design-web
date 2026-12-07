@@ -10,7 +10,9 @@ export async function buildSnapshot(source, version) {
   if (!versionPattern.test(version)) throw new Error('Expected an exact Cedar package version')
   const catalog = liveCatalog(await realpath(source))
   const languages = {}
+  const practices = {}
   for (const locale of ['zh-CN', 'en-US']) {
+    practices[locale] = await catalog.practices(locale)
     const entries = []
     const ids = new Set()
     for (const page of await catalog.pages(locale)) {
@@ -26,7 +28,7 @@ export async function buildSnapshot(source, version) {
     if (!entries.length) throw new Error('Missing component documentation for ' + locale)
     languages[locale] = entries.sort((a, b) => a.id.localeCompare(b.id, 'en'))
   }
-  return gzipSync(JSON.stringify({ format: 1, version, languages }))
+  return gzipSync(JSON.stringify({ format: 1, version, languages, practices }))
 }
 
 export async function loadSnapshot(file, version) {
@@ -38,5 +40,9 @@ export async function loadSnapshot(file, version) {
     !Array.isArray(data.languages?.['en-US'])
   )
     throw new Error('Incompatible documentation snapshot: ' + version)
-  return { pages: (locale) => data.languages[locale], readDemo: (page, src) => page.demos[src] }
+  return {
+    practices: (locale) => data.practices?.[locale],
+    pages: (locale) => data.languages[locale],
+    readDemo: (page, src) => page.demos[src],
+  }
 }

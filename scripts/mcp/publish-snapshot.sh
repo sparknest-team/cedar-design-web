@@ -9,7 +9,7 @@ trap 'rm -rf "$stage"' EXIT
 
 # Fetch the authoritative tag even in a shallow checkout. Never substitute main.
 git fetch --no-tags origin "refs/tags/$tag"
-git archive FETCH_HEAD packages/ui/package.json packages/ui/src | tar -x -C "$stage"
+git archive FETCH_HEAD packages/ui/package.json packages/ui/src packages/ui/docs | tar -x -C "$stage"
 node scripts/mcp/build-snapshot.mjs "$stage/packages/ui" "$stage" "$version"
 existing=$(gh release view "$tag" --json assets --jq '.assets[].name')
 if grep -Fxq "$asset" <<< "$existing"; then

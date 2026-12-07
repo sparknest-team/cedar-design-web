@@ -15,3 +15,26 @@ Ask your coding assistant to look up the API for the Cedar Vue version installed
 Try this request:
 
 > Check which version of @cedar-design/ui-vue this project has installed. Read its English Select documentation and basic example, then implement a clearable device selector. Include the version you used.
+
+## Find a best practice for a business page
+
+Cedar's business scenarios are its official best practices. For a creation flow with draft recovery, call `search_practices` with a short workflow keyword or the id `form`, then call `get_practice` for that id. Read the workflow, Vue entry and local data and navigation modules. Preserve the paths and use the project's Cedar registration and Vue Router setup. For navigation after submission, retrieve the linked `detail` scenario from the same release.
+
+The six original business pages are authored in Chinese. Request `zh-CN` to read those examples. English component documentation is available independently.
+
+### Instructions for a project's AGENTS.md
+
+For assistants that read repository instructions, copy this section into the consuming project's `AGENTS.md`:
+
+```markdown
+## Cedar Vue
+
+- Resolve the installed @cedar-design/ui-vue version from the project or lockfile. Pass that exact version and the requested locale to Cedar MCP.
+- For business pages, call search_practices with a scenario or workflow keyword, then get_practice to read its intended use, workflow, entry and dependencies. Follow the returned routes for cross-page flows.
+- For individual APIs use get_component, then get_demo to read the referenced Vue example.
+- Name the scenario and version used and identify project-specific adaptations. Report missing versions or languages explicitly before choosing an alternative.
+```
+
+## Maintain official examples
+
+Use a component example to explain a specific API or interaction. Use a business practice to explain the user's task, recommended component composition and integration points for data, routing and services. Reuse existing examples where possible. If multiple implementations fit a workflow, describe when to choose each under “When to use”. Each release collects the authored practice pages, their referenced examples and local modules.

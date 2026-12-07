@@ -1,5 +1,6 @@
 import { glob, readFile, realpath } from 'node:fs/promises'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
+import { readPractices } from './practices.mjs'
 
 export function demoReferences(markdown) {
   return Array.from(markdown.matchAll(/<demo\b[^>]*?\ssrc\s*=\s*(["'])(.*?)\1/gi), (match) => match[2])
@@ -29,5 +30,9 @@ export function liveCatalog(source) {
     return docs
   }
 
-  return { pages, readDemo: (page, src) => readSource(resolve(dirname(page.file), src)) }
+  return {
+    pages,
+    practices: (locale) => readPractices(resolve(source, '../docs'), locale, demoReferences),
+    readDemo: (page, src) => readSource(resolve(dirname(page.file), src)),
+  }
 }

@@ -9,7 +9,14 @@ const client = new Client({ name: 'cedar-smoke-test', version: '1.0.0' })
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(url)))
   const { tools } = await client.listTools()
-  for (const name of ['list_versions', 'search_components', 'get_component', 'get_demo']) {
+  for (const name of [
+    'list_versions',
+    'search_practices',
+    'get_practice',
+    'search_components',
+    'get_component',
+    'get_demo',
+  ]) {
     assert.ok(
       tools.some((tool) => tool.name === name),
       'Missing ' + name,

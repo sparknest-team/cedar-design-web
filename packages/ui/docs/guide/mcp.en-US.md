@@ -41,14 +41,18 @@ Ask your assistant to read the exact installed version of `@cedar-design/ui-vue`
 | Tool | Purpose |
 | --- | --- |
 | `list_versions` | List releases synced to the website |
+| `search_practices` | Find official business practices by scenario or keyword; omit the query to list them |
+| `get_practice` | Read the workflow, routes, Vue entry and its local dependency sources |
 | `search_components` | Find component ids by name or documentation keyword |
 | `get_component` | Read the component Markdown, API tables and demo references |
 | `get_demo` | Read the complete Vue source using the page's exact `src` |
 
-Pass the same `version` and `locale` to the last three tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+
+Older snapshots still serve component queries. Practice tools use authored pages in the requested release and language. For the original Chinese scenarios, explicitly request `zh-CN`. See [AI quick start](/en/guide/ai/) for project instructions.
 
 ## Troubleshooting
 
-- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/mcp`. A connected client lists the four tools above.
+- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/mcp`. A connected client lists the six tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error. Maintainers can backfill a release from its original tag.
 - **A recently edited demo still shows old code**: Query the new release after publication and sync. Library contributors can use the repository's local stdio server to read working-tree edits immediately.

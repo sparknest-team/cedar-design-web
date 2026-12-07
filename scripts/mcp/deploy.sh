@@ -41,7 +41,7 @@ base=/opt/cedar-mcp
 data=/srv/cedar/mcp-data
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-files=(bin package.json package-lock.json serve.mjs http.mjs catalog.mjs tools.mjs snapshots.mjs sync-snapshots.sh verify-http.mjs)
+files=(bin package.json package-lock.json serve.mjs http.mjs practices.mjs catalog.mjs tools.mjs snapshots.mjs sync-snapshots.sh verify-http.mjs)
 mkdir "$stage/bin"
 cp "$node_bin" "$stage/bin/node"
 ln -s "$gh_bin" "$stage/bin/gh"

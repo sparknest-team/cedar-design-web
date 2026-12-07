@@ -22,7 +22,13 @@ async function connect(t, ...args) {
 test('discover tools and read real Chinese and English Select examples over stdio', async (t) => {
   const client = await connect(t)
   const tools = await client.listTools()
-  assert.deepEqual(tools.tools.map((tool) => tool.name).sort(), ['get_component', 'get_demo', 'search_components'])
+  assert.deepEqual(tools.tools.map((tool) => tool.name).sort(), [
+    'get_component',
+    'get_demo',
+    'get_practice',
+    'search_components',
+    'search_practices',
+  ])
   for (const locale of ['zh-CN', 'en-US']) {
     const search = await client.callTool({ name: 'search_components', arguments: { query: 'select', locale } })
     assert.match(search.content[0].text, /^select —/)
@@ -55,4 +61,22 @@ test('a connected client sees saved demo edits and updated page references', asy
   assert.equal((await demo()).isError, true)
   const updated = await client.callTool({ name: 'get_component', arguments: { component: 'example' } })
   assert.equal(updated.content[0].text, markdown + 'Updated documentation')
+})
+
+test('discover the official draft workflow and return the entry and every imported local module', async (t) => {
+  const client = await connect(t)
+  const call = (name, args) => client.callTool({ name, arguments: args })
+  const hits = await call('search_practices', { query: '草稿恢复' })
+  assert.match(hits.content[0].text, /^form — 分步表单页/)
+  const all = await call('search_practices', {})
+  for (const id of ['dashboard', 'list', 'card', 'detail', 'form', 'result'])
+    assert.ok(all.content[0].text.includes(id + ' —'))
+  const page = await call('get_practice', { practice: 'form' })
+  assert.match(page.content[0].text, /保存草稿/)
+  for (const path of ['form/basic.vue', 'shared/usePracticeData.js', 'shared/usePracticeNavigation.js']) {
+    const name = 'practices/__demos__/' + path
+    const source = await readFile(new URL('../../packages/ui/docs/' + name, import.meta.url), 'utf8')
+    assert.ok(page.content.some((block) => block.text === name + '\n\n' + source))
+  }
+  assert.equal((await call('get_practice', { practice: '../form' })).isError, true)
 })
