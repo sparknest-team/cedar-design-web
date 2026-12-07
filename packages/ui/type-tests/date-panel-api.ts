@@ -1,6 +1,3 @@
-// @ts-expect-error Range events are inferred from the component.
-
-// @ts-expect-error A date is written directly as Date | string | number.
 import type {
   ConfigProviderProps,
   DateEmits,
@@ -9,11 +6,9 @@ import type {
   DatePickerProps,
   DatePickerType,
   DateProps,
-  DateRangeEmits,
   DateRangePickerProps,
   DateRangeProps,
   DateShortcutsPosition,
-  DateValue,
   DateWeekStart,
 } from '@cedar-design/ui-vue'
 import { DatePicker } from '@cedar-design/ui-vue/date'

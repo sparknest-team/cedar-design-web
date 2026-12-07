@@ -1,12 +1,9 @@
 <template>
   <c-space direction="column" size="md">
     <c-alert type="info" :show-icon="false">
-      Grouped columns: left <code>Priority</code> frozen, right <code>Status</code> Frozen; <code>Name</code>,
-      <code>Updated at</code> Set only <code>min-width</code> as a flexible column. The table fills its container.:
-      <code>fit</code> When enabled, distribute remaining space by min-width to flexible columns. Otherwise, expand in
-      proportion to column widths.; extra-column Fixed 28px Exclude from allocation.<code>table-layout="auto"</code>
-      hour colgroup Skip rendering <code>col</code>, The browser sizes columns to fit content. Resize handles appear
-      only in <code>fixed</code> Layout available).
+      Priority stays pinned to the left and Status to the right. Name and Updated at can grow from their minimum widths.
+      Turn on fit to distribute extra space among flexible columns. The 28px action column keeps its width. In auto
+      layout the browser sizes columns to their content. Switch to fixed layout to drag the resize handles.
     </c-alert>
 
     <c-space wrap size="16px" align="center">
@@ -14,7 +11,7 @@
       <c-link @click="resetToDefault">Reset</c-link>
       <c-switch v-model="fit" checked-text="fit" unchecked-text="fit" size="sm" />
       <c-switch v-model="isFixedLayout" checked-text="fixed" unchecked-text="auto" size="sm" />
-      <span style="color: var(--c-color-text-3); margin-left: 8px"> Active {{ leafColumns.length }} Column </span>
+      <span style="color: var(--c-color-text-3); margin-left: 8px"> Active columns: {{ leafColumns.length }} </span>
     </c-space>
 
     <c-space wrap size="8px" align="center">

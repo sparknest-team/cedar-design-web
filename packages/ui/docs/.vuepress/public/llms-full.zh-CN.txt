@@ -12404,60 +12404,60 @@ const week = ref<0 | 1 | 6>(1)
 
 ### DatePicker Props
 
-| 参数 | 说明 | 类型 | 缺省说明 |
-| --- | --- | --- | --- |
-| `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
-| `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
-| `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `default-value` | 非受控初始值，仅创建时读取 | `Date \| string \| number` | `undefined` |
-| `disable-confirm` | 选择后立即提交；false 保留草稿待确认 | `boolean` | `true` |
-| `disabled` | 禁用面板选择和提交 | `boolean` | `false` |
-| `disabled-date` | 返回 true 禁用当前日期，side 为 start/end | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `disabled-time` | 按日期与端点返回禁用小时、分钟、秒列表 | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `empty-value` | 清空后写入的值，也可用函数返回。省略时写入 `undefined` | `Date \| string \| number \| null \| (() => Date \| string \| number \| null \| undefined)` | `undefined` |
-| `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
-| `max` | 包含上界，非法的已提供边界不会被静默忽略 | `Date \| string \| number` | `undefined` |
-| `min` | 包含下界，非法的已提供边界不会被静默忽略 | `Date \| string \| number` | `undefined` |
-| `model-value` | 外部日期值；undefined 为非受控，null 为显式空值 | `Date \| string \| number \| null` | `undefined` |
-| `picker-value` | 受控日历视口，不是选中值；范围视口含两个日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `preview-shortcut` | 悬停/聚焦快捷项时预览，不提交 | `boolean` | `true` |
-| `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
-| `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateProps['shortcuts']` | `[]` |
-| `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
-| `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示“此刻”按钮，多选模式下隐藏 | `boolean` | `true` |
-| `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
-| `time-picker-props` | Cedar 日期内时间面板展示配置，不接管日期模型/规则 | `DateTimePickerOptions` | `{}` |
-| `time-zone` | 可传 IANA 时区名（如 `Asia/Shanghai`）。字符串按目标时区的当地时间解析，Date 对象和时间戳表示实际时刻。夏令时跳过的时间无法提交，重复的时间取第一次。 | `string` | 系统本地时区 |
-| `type` | 选择日期的粒度 | `date \| month \| year \| week \| quarter` | `date` |
-| `value-format` | 序列化模型格式，支持 Date、timestamp 或格式字符串；独立于 format | `string` | 按精度/时间配置 |
+| 参数                   | 说明                                                                                                                                                  | 类型                                                                                                 | 缺省说明        |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------- |
+| `abbreviation`         | 月份网格使用缩写，false 使用完整月份名                                                                                                                | `boolean`                                                                                            | `true`          |
+| `day-start-of-week`    | 每周第一天，仅日历展示，整数 0～6                                                                                                                     | `DateWeekStart`                                                                                      | `0`             |
+| `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期                                                                                                  | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined`     |
+| `default-value`        | 非受控初始值，仅创建时读取                                                                                                                            | `Date \| string \| number`                                                                           | `undefined`     |
+| `disable-confirm`      | 选择后立即提交；false 保留草稿待确认                                                                                                                  | `boolean`                                                                                            | `true`          |
+| `disabled`             | 禁用面板选择和提交                                                                                                                                    | `boolean`                                                                                            | `false`         |
+| `disabled-date`        | 返回 true 禁用当前日期，side 为 start/end                                                                                                             | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'`                            | `undefined`     |
+| `disabled-time`        | 按日期与端点返回禁用小时、分钟、秒列表                                                                                                                | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'`                   | `undefined`     |
+| `empty-value`          | 清空后写入的值，也可用函数返回。省略时写入 `undefined`                                                                                                | `Date \| string \| number \| null \| (() => Date \| string \| number \| null \| undefined)`          | `undefined`     |
+| `format`               | 显示与手输格式；函数只展示，无反向手输解析                                                                                                            | `string \| ((date: Date) => string)`                                                                 | 按精度/时间配置 |
+| `max`                  | 包含上界，非法的已提供边界不会被静默忽略                                                                                                              | `Date \| string \| number`                                                                           | `undefined`     |
+| `min`                  | 包含下界，非法的已提供边界不会被静默忽略                                                                                                              | `Date \| string \| number`                                                                           | `undefined`     |
+| `model-value`          | 外部日期值；undefined 为非受控，null 为显式空值                                                                                                       | `Date \| string \| number \| null`                                                                   | `undefined`     |
+| `picker-value`         | 受控日历视口，不是选中值；范围视口含两个日期                                                                                                          | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined`     |
+| `preview-shortcut`     | 悬停/聚焦快捷项时预览，不提交                                                                                                                         | `boolean`                                                                                            | `true`          |
+| `readonly`             | 只读面板，不改变候选或提交                                                                                                                            | `boolean`                                                                                            | `false`         |
+| `shortcuts`            | 快捷项；值或按需执行的同步值工厂，可含 format/disabled                                                                                                | `DateProps['shortcuts']`                                                                             | `[]`            |
+| `shortcuts-position`   | 快捷项位置                                                                                                                                            | `left \| bottom \| right`                                                                            | `bottom`        |
+| `show-current`         | 仅高亮当前日期，不改变选择或模型                                                                                                                      | `boolean`                                                                                            | `true`          |
+| `show-now-button`      | 显示“此刻”按钮，多选模式下隐藏                                                                                                                        | `boolean`                                                                                            | `true`          |
+| `show-time`            | 启用时刻精度和时间选择，可见精度由格式决定                                                                                                            | `boolean`                                                                                            | `false`         |
+| `time-picker-props`    | Cedar 日期内时间面板展示配置，不接管日期模型/规则                                                                                                     | `DateTimePickerOptions`                                                                              | `{}`            |
+| `time-zone`            | 可传 IANA 时区名（如 `Asia/Shanghai`）。字符串按目标时区的当地时间解析，Date 对象和时间戳表示实际时刻。夏令时跳过的时间无法提交，重复的时间取第一次。 | `string`                                                                                             | 系统本地时区    |
+| `type`                 | 选择日期的粒度                                                                                                                                        | `date \| month \| year \| week \| quarter`                                                           | `date`          |
+| `value-format`         | 序列化模型格式，支持 Date、timestamp 或格式字符串；独立于 format                                                                                      | `string`                                                                                             | 按精度/时间配置 |
 
 ### DatePicker Events
 
-| 事件 | 触发时机 | 监听器参数 |
-| --- | --- | --- |
-| `update:modelValue` | 提交值时请求同步 v-model。 | `value: Date \| string \| number \| null \| undefined` |
-| `change` | 提交值发生变化。 | `value: Date \| string \| number \| null \| undefined, dates: Date \| undefined, texts: string` |
-| `select` | 用户选择候选值，更新草稿。 | `value: Date \| string \| number \| null \| undefined, dates: Date \| undefined, texts: string` |
-| `confirm` | 用户确认有效选择。 | `value: Date \| string \| number \| null \| undefined, dates: Date \| undefined, texts: string` |
-| `update:pickerValue` | 导航时请求更新可见日期。 | `value: Date \| string \| number` |
-| `picker-value-change` | 日历视口发生变化。 | `value: Date \| string \| number, dates: Date \| undefined, texts: string` |
-| `select-shortcut` | 快捷项被成功选用，传入原配置项。 | `shortcut: NonNullable<DatePickerProps['shortcuts']>[number]` |
+| 事件                  | 触发时机                         | 监听器参数                                                                                      |
+| --------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `update:modelValue`   | 提交值时请求同步 v-model。       | `value: Date \| string \| number \| null \| undefined`                                          |
+| `change`              | 提交值发生变化。                 | `value: Date \| string \| number \| null \| undefined, dates: Date \| undefined, texts: string` |
+| `select`              | 用户选择候选值，更新草稿。       | `value: Date \| string \| number \| null \| undefined, dates: Date \| undefined, texts: string` |
+| `confirm`             | 用户确认有效选择。               | `value: Date \| string \| number \| null \| undefined, dates: Date \| undefined, texts: string` |
+| `update:pickerValue`  | 导航时请求更新可见日期。         | `value: Date \| string \| number`                                                               |
+| `picker-value-change` | 日历视口发生变化。               | `value: Date \| string \| number, dates: Date \| undefined, texts: string`                      |
+| `select-shortcut`     | 快捷项被成功选用，传入原配置项。 | `shortcut: NonNullable<DatePickerProps['shortcuts']>[number]`                                   |
 
 监听器按顺序接收独立参数。`value` 由 `value-format` 决定，`dates` 是解析后的日期，`texts` 是按 `format` 得到的显示文本。
 
 ### DatePicker Slots
 
-| 插槽 | 用途 | 参数 |
-| --- | --- | --- |
-| `cell` | 自定义日历单元格 | `{ date }` |
-| `extra` | 在面板底部添加内容 | — |
+| 插槽      | 用途                                           | 参数                                            |
+| --------- | ---------------------------------------------- | ----------------------------------------------- |
+| `cell`    | 自定义日历单元格                               | `{ date }`                                      |
+| `extra`   | 在面板底部添加内容                             | —                                               |
 | `actions` | 替换确认和“此刻”按钮，按对应的禁用状态绑定按钮 | `{ confirm, disabled, selectNow, nowDisabled }` |
 
 ## Types
 
 ```ts
-import { DatePicker, type DatePickerProps, type DatePickerInstance } from '@cedar-design/ui-vue'
+import { DatePicker, type DatePickerInstance, type DatePickerProps } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
@@ -13209,26 +13209,20 @@ Example source: src/date-range/__demos__/passthrough-options.vue
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DateRangeProps } from "@cedar-design/ui-vue";
-const open = ref(false);
-const popupOptions: DateRangeProps["popupProps"] = {
-  placement: "top-start",
+import { ref } from 'vue'
+import type { DateRangeProps } from '@cedar-design/ui-vue'
+
+const open = ref(false)
+const popupOptions: DateRangeProps['popupProps'] = {
+  placement: 'top-start',
   popupTranslate: [0, -8],
   popupContainer: false,
-};
+}
 </script>
 <template>
   <c-space direction="column" fill>
-    <c-button @click="open = !open">{{
-      open ? "关闭面板" : "打开面板"
-    }}</c-button>
-    <c-date-range
-      edit-mode="direct"
-      v-model:open="open"
-      :popup-props="popupOptions"
-      aria-label="透传配置示例"
-    />
+    <c-button @click="open = !open">{{ open ? '关闭面板' : '打开面板' }}</c-button>
+    <c-date-range edit-mode="direct" v-model:open="open" :popup-props="popupOptions" aria-label="透传配置示例" />
     <p role="status">顶层 open：{{ open }}；嵌套配置：向上展开并调整偏移。</p>
   </c-space>
 </template>
@@ -16631,29 +16625,25 @@ Example source: src/dialog/__demos__/async.vue
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DialogAction } from "@cedar-design/ui-vue/dialog";
+import { ref } from 'vue'
+import type { DialogAction } from '@cedar-design/ui-vue/dialog'
 
-const asyncOpen = ref(false);
-const loadingOpen = ref(false);
+const asyncOpen = ref(false)
+const loadingOpen = ref(false)
 
 function beforeClose({ action: _action }: { action: DialogAction }, done: () => void) {
-  window.setTimeout(done, 1000);
+  window.setTimeout(done, 1000)
 }
 
-function buttonLoadingClose(
-  { action }: { action: DialogAction },
-  done: () => void,
-
-) {
-  if (action !== "confirm") {
-    done();
-    return;
+function buttonLoadingClose({ action }: { action: DialogAction }, done: () => void) {
+  if (action !== 'confirm') {
+    done()
+    return
   }
 
   window.setTimeout(() => {
-    done();
-  }, 1000);
+    done()
+  }, 1000)
 }
 </script>
 ```
@@ -19655,12 +19645,12 @@ Example source: src/form/__demos__/basic.vue
   {{ form.name }}
 </template>
 <script setup lang="ts">
-import { reactive, ref } from "vue";
-import type { FormInstance } from "@cedar-design/ui-vue/form";
+import { reactive, ref } from 'vue'
+import type { FormInstance } from '@cedar-design/ui-vue/form'
 
-const refForm = ref<FormInstance>();
-const form = reactive({ name: "", post: "", isRead: false });
-const handleSubmit = (data: any) => refForm.value?.resetFields(data);
+const refForm = ref<FormInstance>()
+const form = reactive({ name: '', post: '', isRead: false })
+const handleSubmit = (data: any) => refForm.value?.resetFields(data)
 </script>
 ```
 
@@ -49488,6 +49478,7 @@ Example source: src/space/__demos__/size.vue
 </template>
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
+
 export default defineComponent({
   setup() {
     const size = ref('md')
@@ -49518,8 +49509,8 @@ Example source: src/space/__demos__/vertical.vue
 </template>
 <script lang="ts">
 import { defineComponent } from 'vue'
-export default defineComponent({
-  })
+
+export default defineComponent({})
 </script>
 ```
 
@@ -49556,6 +49547,7 @@ Example source: src/space/__demos__/align.vue
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue'
+
 const direction = ref('row')
 const align = ref('center')
 </script>
@@ -49594,6 +49586,7 @@ Example source: src/space/__demos__/wrap.vue
 </template>
 <script lang="ts">
 import { defineComponent } from 'vue'
+
 export default defineComponent({})
 </script>
 ```
@@ -49653,6 +49646,7 @@ Example source: src/space/__demos__/split.vue
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue'
+
 const size = ref('md')
 </script>
 ```
@@ -49663,13 +49657,13 @@ Example source: src/space/__demos__/layout-lab.vue
 
 ```vue
 <script setup>
-import { reactive as __demoReactive } from "vue";
+import { reactive as __demoReactive } from 'vue'
 
 const __demoLayout = __demoReactive({
-  direction: "row",
-  align: "flex-start",
-  justify: "flex-start",
-});
+  direction: 'row',
+  align: 'flex-start',
+  justify: 'flex-start',
+})
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -49756,8 +49750,20 @@ const count = ref(3)
     </c-space>
     <p aria-live="polite">{{ direction }} / 列距 {{ gap }} / 换行 {{ wrap }} / 项数 {{ count }}</p>
     <div style="max-width: 100%; overflow: auto">
-      <c-space data-demo-layout :direction="direction" :size="[8, gap]" :wrap="wrap" style="width: 260px; max-width: 100%">
-        <div v-for="item in count" :key="item" style="width: 72px; padding: 8px; box-sizing: border-box; border: 1px solid currentColor">项目 {{ item }}</div>
+      <c-space
+        data-demo-layout
+        :direction="direction"
+        :size="[8, gap]"
+        :wrap="wrap"
+        style="width: 260px; max-width: 100%"
+      >
+        <div
+          v-for="item in count"
+          :key="item"
+          style="width: 72px; padding: 8px; box-sizing: border-box; border: 1px solid currentColor"
+        >
+          项目 {{ item }}
+        </div>
       </c-space>
     </div>
   </div>
@@ -49774,40 +49780,25 @@ Example source: src/space/__demos__/split-wrapping.vue
 
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-
-const wrap = ref(true);
-const direction = ref<"row" | "column">("row");
-const items = ref(["A", "B", "C"]);
+const wrap = ref(true)
+const direction = ref<'row' | 'column'>('row')
+const items = ref(['A', 'B', 'C'])
 </script>
 <template>
   <c-space wrap :size="8">
     <c-button data-space-toggle-wrap @click="wrap = !wrap">换行</c-button>
-    <c-button
-      data-space-toggle-direction
-      @click="direction = direction === 'row' ? 'column' : 'row'"
-      >方向</c-button
-    >
+    <c-button data-space-toggle-direction @click="direction = direction === 'row' ? 'column' : 'row'">方向</c-button>
     <c-button data-space-reorder @click="items = [...items].reverse()">重排</c-button>
   </c-space>
   <p>输入草稿后切换布局或重排，文字仍跟随对应项。</p>
   <div style="max-width: 100%; overflow: auto">
-    <c-space
-      data-space-split-demo
-      :size="12"
-      :wrap="wrap"
-      :direction="direction"
-      style="width: 260px; max-width: 100%"
-    >
+    <c-space data-space-split-demo :size="12" :wrap="wrap" :direction="direction" style="width: 260px; max-width: 100%">
       <template v-for="item in items" :key="item">
         <label class="space-split-field">
           <span>项目 {{ item }}</span>
-          <c-input
-            edit-mode="direct"
-            :aria-label="'草稿 ' + item"
-            placeholder="草稿"
-          />
+          <c-input edit-mode="direct" :aria-label="'草稿 ' + item" placeholder="草稿" />
         </label>
       </template>
       <template #split><span aria-hidden="true">/</span></template>
@@ -50546,8 +50537,7 @@ Example source: src/split/__demos__/nested.vue
   </div>
 </template>
 
-<script lang="ts" setup>
-</script>
+<script lang="ts" setup></script>
 ```
 
 ## API
@@ -62017,24 +62007,24 @@ const disabledHours = () => [0, 1, 2, 3, 4, 5, 6, 7];
 
 ### TimePicker Props
 
-| 参数 | 说明 | 类型 | 缺省说明 |
-| --- | --- | --- | --- |
-| `default-value` | 非受控初始值，仅创建时读取 | `TimeValue \| TimeValue[]` | `undefined` |
-| `disable-confirm` | 有效选择后立即提交；字段还请求关闭 | `boolean` | `false` |
-| `disabled` | 禁用面板选择和确认 | `boolean` | `false` |
-| `disabled-hours` | 返回禁用小时，小时始终为 0–23 | `() => number[]` | `undefined` |
-| `disabled-minutes` | 按已选小时返回禁用分钟 | `(hour?: number) => number[]` | `undefined` |
-| `disabled-seconds` | 按已选小时和分钟返回禁用秒 | `(hour?: number, minute?: number) => number[]` | `undefined` |
-| `format` | 字符串解析、显示及输出格式；十二小时缺省带 a | `string` | 按 use12Hours |
-| `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置 | `boolean` | `false` |
-| `max` | 最大可选钟点，HH:mm 或 HH:mm:ss，包含端点 | `string` | `undefined` |
-| `min` | 最小可选钟点，HH:mm 或 HH:mm:ss，包含端点 | `string` | `undefined` |
-| `model-value` | 面板外部值，初始化草稿并响应后续变化 | `TimeValue \| TimeValue[]` | `undefined` |
-| `readonly` | 只读面板，不改草稿或确认 | `boolean` | `false` |
-| `show-next-day` | 仅范围：允许结束早于开始并显示次日，不交换起止 | `boolean` | `false` |
-| `step` | 以 0 点为起点的时分秒步长，无效步长回退为 1 | `TimeStep` | 有效步长均 1 |
-| `type` | 桌面通用面板的单选/范围模式 | `time \| time-range` | `time` |
-| `use12-hours` | 十二小时面板；小时禁用回调仍用 0–23 | `boolean` | `false` |
+| 参数                    | 说明                                           | 类型                                           | 缺省说明      |
+| ----------------------- | ---------------------------------------------- | ---------------------------------------------- | ------------- |
+| `default-value`         | 非受控初始值，仅创建时读取                     | `TimeValue \| TimeValue[]`                     | `undefined`   |
+| `disable-confirm`       | 有效选择后立即提交；字段还请求关闭             | `boolean`                                      | `false`       |
+| `disabled`              | 禁用面板选择和确认                             | `boolean`                                      | `false`       |
+| `disabled-hours`        | 返回禁用小时，小时始终为 0–23                  | `() => number[]`                               | `undefined`   |
+| `disabled-minutes`      | 按已选小时返回禁用分钟                         | `(hour?: number) => number[]`                  | `undefined`   |
+| `disabled-seconds`      | 按已选小时和分钟返回禁用秒                     | `(hour?: number, minute?: number) => number[]` | `undefined`   |
+| `format`                | 字符串解析、显示及输出格式；十二小时缺省带 a   | `string`                                       | 按 use12Hours |
+| `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置             | `boolean`                                      | `false`       |
+| `max`                   | 最大可选钟点，HH:mm 或 HH:mm:ss，包含端点      | `string`                                       | `undefined`   |
+| `min`                   | 最小可选钟点，HH:mm 或 HH:mm:ss，包含端点      | `string`                                       | `undefined`   |
+| `model-value`           | 面板外部值，初始化草稿并响应后续变化           | `TimeValue \| TimeValue[]`                     | `undefined`   |
+| `readonly`              | 只读面板，不改草稿或确认                       | `boolean`                                      | `false`       |
+| `show-next-day`         | 仅范围：允许结束早于开始并显示次日，不交换起止 | `boolean`                                      | `false`       |
+| `step`                  | 以 0 点为起点的时分秒步长，无效步长回退为 1    | `TimeStep`                                     | 有效步长均 1  |
+| `type`                  | 桌面通用面板的单选/范围模式                    | `time \| time-range`                           | `time`        |
+| `use12-hours`           | 十二小时面板；小时禁用回调仍用 0–23            | `boolean`                                      | `false`       |
 
 ### 完整独立面板合同
 
@@ -62044,20 +62034,20 @@ const disabledHours = () => [0, 1, 2, 3, 4, 5, 6, 7];
 
 ### TimePicker Events
 
-| 事件 | 触发时机 | 监听器参数 |
-| --- | --- | --- |
-| `update:modelValue` | 提交值时请求同步 v-model。 | `value: string \| (string \| undefined)[]` |
-| `change` | 提交值发生变化。 | `value: string \| (string \| undefined)[], date: Date \| undefined \| (Date \| undefined)[]` |
-| `select` | 用户选择候选值，更新草稿。 | `value: string \| (string \| undefined)[], date: Date \| undefined \| (Date \| undefined)[]` |
-| `confirm` | 用户确认有效选择。 | `value: string \| (string \| undefined)[], date: Date \| undefined \| (Date \| undefined)[]` |
+| 事件                | 触发时机                   | 监听器参数                                                                                   |
+| ------------------- | -------------------------- | -------------------------------------------------------------------------------------------- |
+| `update:modelValue` | 提交值时请求同步 v-model。 | `value: string \| (string \| undefined)[]`                                                   |
+| `change`            | 提交值发生变化。           | `value: string \| (string \| undefined)[], date: Date \| undefined \| (Date \| undefined)[]` |
+| `select`            | 用户选择候选值，更新草稿。 | `value: string \| (string \| undefined)[], date: Date \| undefined \| (Date \| undefined)[]` |
+| `confirm`           | 用户确认有效选择。         | `value: string \| (string \| undefined)[], date: Date \| undefined \| (Date \| undefined)[]` |
 
 开启 `disable-confirm` 时，有效选择会立即确认。值未改变时仍可触发 `confirm`，仅在值改变时触发 `change`。
 
 ### TimePicker Slots
 
-| 插槽 | 参数 |
-| --- | --- |
-| `extra` | `()` |
+| 插槽      | 参数                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `extra`   | `()`                                                                                                              |
 | `actions` | `{ confirm: () => boolean; canConfirm: boolean; value: TimeValue \| Array<TimeValue \| undefined> \| undefined }` |
 
 公开面板业务事件类型不包含 draft-initialize；它仅用于 Maple 内部拥有者桥接。面板不接收字段的 beforeCommit 或 loading 属性。
@@ -62065,7 +62055,7 @@ const disabledHours = () => [0, 1, 2, 3, 4, 5, 6, 7];
 ## Types
 
 ```ts
-import { TimePicker, type TimePickerProps, type TimePickerInstance } from '@cedar-design/ui-vue'
+import { TimePicker, type TimePickerInstance, type TimePickerProps } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
@@ -62076,35 +62066,35 @@ import { TimePicker, type TimePickerProps, type TimePickerInstance } from '@ceda
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| 变量 | 默认值／条件 | 影响的样式 |
-| --- | --- | --- |
-| `--c-time-picker-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end`, `border-top` |
-| `--c-time-picker-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-time-picker-box-shadow` | `var(--c-shadow1-down)` | `box-shadow` |
-| `--c-time-picker-cell-bg-active` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-time-picker-cell-bg-hover` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-time-picker-cell-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-time-picker-cell-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-time-picker-cell-font-weight-active` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-time-picker-cell-height` | `var(--c-size-6)` | `height`, `line-height` |
-| `--c-time-picker-cell-padding-left` | `var(--c-spacing-9)` | `padding-inline-start` |
-| `--c-time-picker-cell-spacing` | `var(--c-spacing-2)` | `height`, `padding` |
-| `--c-time-picker-cell-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-time-picker-cell-text-color-disabled` | `var(--c-color-text-4)` | `color` |
-| `--c-time-picker-column-height` | `224px` | `height` |
-| `--c-time-picker-column-width` | `var(--c-size-16)` | `width` |
-| `--c-time-picker-footer-extra-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-time-picker-footer-padding` | `var(--c-spacing-4)` | `padding` |
-| `--c-time-picker-popover-body-reserve` | `128px` | `height` |
-| `--c-time-picker-popover-column-max-height` | `224px` | `height` |
-| `--c-time-picker-popover-gap` | `32px` | `max-width` |
-| `--c-time-picker-range-gap` | `var(--c-spacing-6)` | `gap` |
-| `--c-time-picker-range-next-day-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-time-picker-range-panel-title-gap` | `var(--c-spacing-3)` | `gap` |
-| `--c-time-picker-range-panel-title-line-height` | `22px` | `line-height` |
-| `--c-time-picker-range-panel-title-padding-horizontal` | `var(--c-spacing-6)` | `padding` |
-| `--c-time-picker-range-panel-title-padding-vertical` | `var(--c-spacing-3)` | `padding` |
-| `--c-time-picker-range-wrapper-padding` | `var(--c-spacing-4)` | `padding` |
+| 变量                                                   | 默认值／条件                | 影响的样式                                                   |
+| ------------------------------------------------------ | --------------------------- | ------------------------------------------------------------ |
+| `--c-time-picker-border-color`                         | `var(--c-color-neutral-3)`  | `border`, `border-bottom`, `border-inline-end`, `border-top` |
+| `--c-time-picker-border-radius`                        | `var(--c-border-radius-md)` | `border-radius`                                              |
+| `--c-time-picker-box-shadow`                           | `var(--c-shadow1-down)`     | `box-shadow`                                                 |
+| `--c-time-picker-cell-bg-active`                       | `var(--c-color-fill-2)`     | `background-color`                                           |
+| `--c-time-picker-cell-bg-hover`                        | `var(--c-color-fill-2)`     | `background-color`                                           |
+| `--c-time-picker-cell-font-size`                       | `var(--c-font-size-body-3)` | `font-size`                                                  |
+| `--c-time-picker-cell-font-weight`                     | `var(--c-font-weight-500)`  | `font-weight`                                                |
+| `--c-time-picker-cell-font-weight-active`              | `var(--c-font-weight-500)`  | `font-weight`                                                |
+| `--c-time-picker-cell-height`                          | `var(--c-size-6)`           | `height`, `line-height`                                      |
+| `--c-time-picker-cell-padding-left`                    | `var(--c-spacing-9)`        | `padding-inline-start`                                       |
+| `--c-time-picker-cell-spacing`                         | `var(--c-spacing-2)`        | `height`, `padding`                                          |
+| `--c-time-picker-cell-text-color`                      | `var(--c-color-text-1)`     | `color`                                                      |
+| `--c-time-picker-cell-text-color-disabled`             | `var(--c-color-text-4)`     | `color`                                                      |
+| `--c-time-picker-column-height`                        | `224px`                     | `height`                                                     |
+| `--c-time-picker-column-width`                         | `var(--c-size-16)`          | `width`                                                      |
+| `--c-time-picker-footer-extra-font-size`               | `var(--c-font-size-body-1)` | `font-size`                                                  |
+| `--c-time-picker-footer-padding`                       | `var(--c-spacing-4)`        | `padding`                                                    |
+| `--c-time-picker-popover-body-reserve`                 | `128px`                     | `height`                                                     |
+| `--c-time-picker-popover-column-max-height`            | `224px`                     | `height`                                                     |
+| `--c-time-picker-popover-gap`                          | `32px`                      | `max-width`                                                  |
+| `--c-time-picker-range-gap`                            | `var(--c-spacing-6)`        | `gap`                                                        |
+| `--c-time-picker-range-next-day-font-size`             | `var(--c-font-size-body-1)` | `font-size`                                                  |
+| `--c-time-picker-range-panel-title-gap`                | `var(--c-spacing-3)`        | `gap`                                                        |
+| `--c-time-picker-range-panel-title-line-height`        | `22px`                      | `line-height`                                                |
+| `--c-time-picker-range-panel-title-padding-horizontal` | `var(--c-spacing-6)`        | `padding`                                                    |
+| `--c-time-picker-range-panel-title-padding-vertical`   | `var(--c-spacing-3)`        | `padding`                                                    |
+| `--c-time-picker-range-wrapper-padding`                | `var(--c-spacing-4)`        | `padding`                                                    |
 
 </div>
 
