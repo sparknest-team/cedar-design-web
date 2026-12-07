@@ -1,0 +1,16 @@
+[Unit]
+Description=Cedar Vue documentation MCP
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/opt/cedar-mcp/current/bin/node /opt/cedar-mcp/current/serve.mjs /srv/cedar/mcp-data
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

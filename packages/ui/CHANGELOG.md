@@ -1,5 +1,17 @@
 # @cedar-design/ui-vue
 
+## 1.7.3
+
+### Patch Changes
+
+- [#83](https://github.com/sparknest-team/cedar-design-web/pull/83) [`5e3c6d1`](https://github.com/sparknest-team/cedar-design-web/commit/5e3c6d12a721eaede512a172a39938f38019994b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Show both selected times on the date range footer button in part mode. In endpoint mode, show the active time on the footer button and only the dates in the endpoint headings. When viewing time wheels, the return button shows the corresponding dates.
+
+- [#82](https://github.com/sparknest-team/cedar-design-web/pull/82) [`b3ccbd6`](https://github.com/sparknest-team/cedar-design-web/commit/b3ccbd65d689373daa476f2e62409724893fc8d5) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 为每个 Cedar Vue 发布版本生成中英文组件文档与 Vue 示例快照，支持通过官网 MCP 按版本查询。 业务场景可按工作流检索，并返回官方实践、入口示例及其依赖。
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.7.3
+  - @cedar-design/shared-vue@1.7.3
+  - @cedar-design/use-vue@1.7.3
+
 ## 1.7.2
 
 ### Patch Changes
