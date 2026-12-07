@@ -101,7 +101,7 @@
   &-range-wrapper {
     display: flex;
     gap: var(~'--c-time-picker-range-gap');
-    align-items: center;
+    align-items: flex-end;
     padding: var(~'--c-time-picker-range-wrapper-padding');
   }
 
@@ -182,7 +182,11 @@
   }
 
   &-range-separator {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
+    block-size: var(~'--c-time-picker-column-height');
+    margin-block-end: 1px; // Align with the wheel inside the panel border.
     color: var(~'--c-color-text-3');
     font-size: var(~'--c-time-picker-footer-extra-font-size');
     line-height: var(~'--c-time-picker-range-panel-title-line-height');

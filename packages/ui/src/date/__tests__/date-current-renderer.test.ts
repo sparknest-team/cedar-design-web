@@ -58,7 +58,7 @@ describe('date current renderer', () => {
       await actions.get('button').trigger('click')
       const expected = ['2026-12-04 17:37:20', '2026-12-10 09:00:00']
       expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(expected)
-      expect(wrapper.get('.c-grouped-date-caption').text()).toContain(expected[0])
+      expect(wrapper.find('.c-grouped-date-caption').exists()).toBe(false)
       expect(wrapper.find('[role=alert]').exists()).toBe(false)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       await actions.findAll('button')[1].trigger('click')

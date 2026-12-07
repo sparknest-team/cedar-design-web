@@ -4,13 +4,14 @@
     <div :class="`${prefixCls}-range-panel-wrapper`">
       <RangeEndpointSwitch
         v-if="rangeGrouping === 'endpoint'"
+        :labels="[endpointLabel(0), endpointLabel(1)]"
         :active-index="activeIndex"
         :disabled="disabled"
         @activate="$emit('activate', $event)"
       >
-        <template #label="{ index }">{{ t(index === 0 ? 'datePicker.startTime' : 'datePicker.endTime') }}</template>
-        <template #value="{ index }">
-          {{ (showTime ? value[index]?.format(displayFormat ?? format) : summaryValue(index)) || '—' }}
+        <template #default="{ index }">{{ summaryValue(index) || '—' }}</template>
+        <template v-if="showTime" #value="{ index }">
+          {{ value[index]?.format(timePickerProps?.format || 'HH:mm:ss') || '—' }}
         </template>
       </RangeEndpointSwitch>
       <div v-if="!showTime || currentDateView === 'date'" :class="`${prefixCls}-range`">
@@ -48,29 +49,17 @@
         @select="(index, time) => $emit('time-picker-select', time, index ? 'end' : 'start')"
       />
       <div
-        v-if="showTime || mode === 'quarter'"
-        class="c-grouped-date-current"
-        :class="{ 'c-grouped-date-current--inline': showTime }"
+        v-if="showTime || orderError || $slots['summary-shortcuts']"
+        class="c-grouped-date-current c-grouped-date-clock"
       >
-        <span class="c-grouped-date-caption">
-          <small class="c-grouped-date-label">{{ endpointLabel(activeIndex) }}</small>
-          <small v-if="showTime" class="c-grouped-date-short-label">{{ shortLabels[activeIndex] }}</small>
-          <span
-            >{{ summaryValue(activeIndex) || '—'
-            }}<template v-if="showTime && value[activeIndex]">{{
-              ' ' + value[activeIndex]?.format(timePickerProps?.format || 'HH:mm:ss')
-            }}</template></span
-          >
-        </span>
-        <div v-if="showTime" class="c-grouped-date-clock">
-          <CButton
-            variant="text"
-            :aria-label="currentDateView === 'date' ? t('datePicker.selectTime') : t('datePicker.placeholder.date')"
-            @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'"
-          >
-            <template #icon> <IconClockCircle v-if="currentDateView === 'date'" /><IconCalendar v-else /> </template>
-          </CButton>
+        <div v-if="orderError || $slots['summary-shortcuts']" class="c-grouped-date-feedback">
+          <slot name="summary-shortcuts" />
+          <p v-if="orderError" class="c-date-panel__order-error" role="alert">{{ orderError }}</p>
         </div>
+        <CButton v-if="showTime" variant="text" @click="currentDateView = currentDateView === 'date' ? 'time' : 'date'">
+          <template #icon> <IconClockCircle v-if="currentDateView === 'date'" /><IconCalendar v-else /> </template>
+          <span>{{ currentDateView === 'date' ? t('datePicker.selectTime') : selectDateLabel }}</span>
+        </CButton>
       </div>
       <!-- footer -->
       <PanelFooter
@@ -96,7 +85,6 @@
 import { computed, defineComponent, PropType, reactive, ref, toRefs, watch } from 'vue'
 import { IconCalendar, IconClockCircle } from '@cedar-design/icons-vue'
 import type { Dayjs } from 'dayjs'
-import { usePickerRangeLabels } from '../../_components/picker-field/range-labels'
 import RangeEndpointSwitch from '../../_components/picker-field/RangeEndpointSwitch.vue'
 import RenderFunction, { RenderFunc } from '../../_components/render-function'
 import { getDayjsValue } from '../../_utils/date'
@@ -144,6 +132,7 @@ export default defineComponent({
     QuarterPanel,
   },
   props: {
+    orderError: String,
     quickTimeDisabled: Function as PropType<(date: Date, side: 'start' | 'end') => boolean>,
     rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' },
     activeIndex: { type: Number, default: 0 },
@@ -370,7 +359,8 @@ export default defineComponent({
       onHeaderLabelClick: onEndPanelHeaderLabelClick,
     }))
 
-    const { t } = useI18n()
+    const { t, i18nMessage } = useI18n()
+    const selectDateLabel = computed(() => i18nMessage.value.datePicker.selectDate ?? t('datePicker.placeholder.date'))
     const calendars = { date: DatePanel, week: WeekPanel, month: MonthPanel, year: YearPanel, quarter: QuarterPanel }
     const groupedCalendars = computed(() => {
       const endpoint = props.activeIndex === 1 ? 1 : 0
@@ -443,8 +433,8 @@ export default defineComponent({
     }
     return {
       t,
+      selectDateLabel,
       groupedCalendars,
-      shortLabels: usePickerRangeLabels(() => 'time'),
       showQuickTime,
       quickTimes,
       quickScrollValue,

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, expect, test, vi } from 'vitest'
 import DateRange from '..'
-import type { DateRangePopupOptions } from '..'
+import type { DateRangeProps } from '..'
 import { datePresentationOptions } from '../../date/presentation-options'
 import Trigger from '../../trigger'
 
@@ -51,7 +51,11 @@ test('DateRange: real trigger keeps host state and fixed offset; top-level conta
   expect(trigger.props('placement')).toBe('top-start')
 })
 test('DateRange: opt-in popup type remains accepted by the legacy prop with nested container fallback', () => {
-  const popupProps: DateRangePopupOptions = { placement: 'top-end', popupTranslate: [0, -8], popupContainer: false }
+  const popupProps: DateRangeProps['popupProps'] = {
+    placement: 'top-end',
+    popupTranslate: [0, -8],
+    popupContainer: false,
+  }
   const wrapper = mount(DateRange, { props: { editMode: 'direct', popupProps }, global: { stubs: { teleport: true } } })
   wrappers.push(wrapper)
   const trigger = wrapper.findComponent(Trigger)
