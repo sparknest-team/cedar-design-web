@@ -236,6 +236,7 @@ const lang: CedarLang = {
     },
     dateRangeOrderError: '结束日期不能早于开始日期，请调整起止日期',
     dateTimeRangeOrderError: '结束时间不能早于开始时间，请调整起止时间',
+    selectDate: '选择日期',
     selectTime: '选择时间',
     today: '今天',
     now: '此刻',

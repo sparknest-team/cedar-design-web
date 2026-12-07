@@ -28,6 +28,7 @@
       <DatePanelContent
         v-bind="$attrs"
         :options="options"
+        :order-error="orderError"
         :range="isRange"
         :value="tools.displayValue.value"
         :picker-value="tools.pickerValue.value"
@@ -37,10 +38,12 @@
         @confirm="selection.commit()"
       >
         <template v-for="name in forwardedSlots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
+        <template v-if="summaryShortcuts" #summary-shortcuts>
+          <DateShortcuts v-bind="shortcutProps" @choose="tools.choose" @preview="tools.preview" />
+        </template>
       </DatePanelContent>
-      <p v-if="orderError" :class="n('order-error')" role="alert">{{ orderError }}</p>
       <DateShortcuts
-        v-if="shortcutProps.shortcuts.length && shortcutProps.position === 'bottom'"
+        v-if="bottomShortcuts && !summaryShortcuts"
         v-bind="shortcutProps"
         @choose="tools.choose"
         @preview="tools.preview"
@@ -129,6 +132,10 @@ const shortcutProps = computed(() => ({
   position: options.value.shortcutsPosition ?? 'bottom',
   blocked: blocked.value,
 }))
+const bottomShortcuts = computed(
+  () => shortcutProps.value.position === 'bottom' && shortcutProps.value.shortcuts.length > 0,
+)
+const summaryShortcuts = computed(() => bottomShortcuts.value && isRange.value && options.value.showTime)
 const selection = useDateSelection({
   emptyValue: () =>
     resolveEmptyValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(

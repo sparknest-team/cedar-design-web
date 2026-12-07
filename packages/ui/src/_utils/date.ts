@@ -1,11 +1,11 @@
 import originDayjs, { type Dayjs, type OpUnitType, type UnitType } from 'dayjs'
+import AdvancedFormat from 'dayjs/plugin/advancedFormat.js'
 import customParseFormat from 'dayjs/plugin/customParseFormat.js'
 import isBetween from 'dayjs/plugin/isBetween.js'
-import weekOfYear from 'dayjs/plugin/weekOfYear.js'
-import AdvancedFormat from 'dayjs/plugin/advancedFormat.js'
-import weekYear from 'dayjs/plugin/weekYear.js'
 import QuarterOfYear from 'dayjs/plugin/quarterOfYear.js'
-import { isDayjs, isArray, isQuarter } from './is'
+import weekOfYear from 'dayjs/plugin/weekOfYear.js'
+import weekYear from 'dayjs/plugin/weekYear.js'
+import { isArray, isDayjs, isQuarter } from './is'
 import 'dayjs/locale/zh-cn.js'
 
 const overwriteIsDayjs = (_: any, Dayjs: any, dayjs: any) => {
@@ -116,22 +116,23 @@ export function isValueChange(
   return true
 }
 
-type DateValue = Date | string | number
-
-export function getDayjsValue(time: DateValue, format: string): Dayjs
-export function getDayjsValue(time: DateValue | undefined, format: string): Dayjs | undefined
-export function getDayjsValue(time: DateValue[], format: string): Dayjs[]
-export function getDayjsValue(time: DateValue[] | undefined, format: string): Dayjs[] | undefined
-export function getDayjsValue(time: (DateValue | undefined)[], format: string): (Dayjs | undefined)[]
+export function getDayjsValue(time: Date | string | number, format: string): Dayjs
+export function getDayjsValue(time: Date | string | number | undefined, format: string): Dayjs | undefined
+export function getDayjsValue(time: (Date | string | number)[], format: string): Dayjs[]
+export function getDayjsValue(time: (Date | string | number)[] | undefined, format: string): Dayjs[] | undefined
+export function getDayjsValue(time: (Date | string | number | undefined)[], format: string): (Dayjs | undefined)[]
 export function getDayjsValue(
-  time: (DateValue | undefined)[] | undefined,
+  time: (Date | string | number | undefined)[] | undefined,
   format: string,
 ): (Dayjs | undefined)[] | undefined
 export function getDayjsValue(
-  time: DateValue | (DateValue | undefined)[] | undefined,
+  time: Date | string | number | (Date | string | number | undefined)[] | undefined,
   format: string,
 ): Dayjs | (Dayjs | undefined)[] | undefined
-export function getDayjsValue(time: DateValue | DateValue[] | (DateValue | undefined)[] | undefined, format: string) {
+export function getDayjsValue(
+  time: Date | string | number | (Date | string | number | undefined)[] | undefined,
+  format: string,
+) {
   const parseQuarterToMonth = (value: string) => {
     const reg = /(Q1)|(Q2)|(Q3)|(Q4)/
     const quarter = {

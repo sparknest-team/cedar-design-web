@@ -2,12 +2,12 @@
   <div :class="`${prefixCls}-range`">
     <RangeEndpointSwitch
       v-if="rangeGrouping === 'endpoint'"
+      :labels="[t('datePicker.startTime'), t('datePicker.endTime')]"
       :active-index="localDisplayIndex"
       :disabled="[disabled, disabled]"
       @activate="setDisplayIndex"
     >
-      <template #label="{ index }">{{ t(index === 0 ? 'datePicker.startTime' : 'datePicker.endTime') }}</template>
-      <template #value="{ index }">
+      <template #default="{ index }">
         {{ value?.[index]?.format(clockFormat) || '—' }}
         <span v-if="index === 1 && showNextDayLabel">{{ t('datePicker.nextDay') }}</span>
       </template>

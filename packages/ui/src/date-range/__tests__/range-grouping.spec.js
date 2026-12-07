@@ -11,10 +11,15 @@ it('uses the shared date and time views when range options omit grouping', async
     expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
     expect(panel.find('.c-panel-date-view-tabs').exists()).toBe(false)
     const clock = panel.get('.c-grouped-date-clock button')
-    await clock.trigger('click')
+    expect(clock.text()).toBe('选择时间')
+    await clock.get('svg').trigger('click')
     expect(panel.findAll('.c-timepicker-range-panel')).toHaveLength(2)
     expect(panel.findAll('[role=listbox]')).toHaveLength(6)
-    await clock.trigger('click')
+    expect(clock.text()).toBe('选择日期')
+    await clock
+      .findAll('span')
+      .find((label) => label.element.textContent === '选择日期')
+      .trigger('click')
     expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
   } finally {
     panel.unmount()
@@ -93,11 +98,8 @@ it('keeps endpoint clocks when reversing dates and switches views only from the 
     expect(panel.find('.c-range-grouping-summary').exists()).toBe(false)
     expect(panel.find('.c-picker-cell-in-view').exists()).toBe(true)
     const clock = panel.get('.c-grouped-date-clock')
-    const displayed = panel.get('.c-grouped-date-caption > span')
-    expect(displayed.text()).toBe('2026-10-21 09:30:00')
-    await displayed.trigger('click')
-    expect(panel.find('.c-picker-cell-in-view').exists()).toBe(true)
-    expect(clock.get('button').text()).toBe('')
+    expect(panel.find('.c-grouped-date-caption').exists()).toBe(false)
+    expect(clock.get('button').text()).toBe('选择时间')
     await clock.get('button').trigger('click')
     expect(panel.findAll('[role=listbox]')).toHaveLength(6)
     await panel.setProps({ rangeGrouping: 'endpoint' })
@@ -108,14 +110,14 @@ it('keeps endpoint clocks when reversing dates and switches views only from the 
   }
 })
 
-it('keeps start and end time headings above the values in date-only endpoint mode', () => {
+it('shows just the dates in date-only endpoint mode', () => {
   const panel = mount(DateRangePicker, {
     props: { rangeGrouping: 'endpoint', modelValue: ['2026-12-02', '2026-12-05'] },
   })
   try {
     const switches = panel.findAll('.c-range-grouping-summary button')
-    expect(switches.map((button) => button.get('span').text())).toEqual(['开始时间', '结束时间'])
-    expect(switches.map((button) => button.get('small').text())).toEqual(['2026-12-02', '2026-12-05'])
+    expect(switches.every((button) => !button.find('small').exists())).toBe(true)
+    expect(switches.map((button) => button.text())).toEqual(['2026-12-02', '2026-12-05'])
   } finally {
     panel.unmount()
   }
@@ -298,6 +300,7 @@ it('shows endpoint order feedback until the end time is corrected', async () => 
       rangeGrouping: 'endpoint',
       showTime: true,
       disableConfirm: false,
+      shortcuts: [{ label: '最近三天', value: ['2026-12-01 09:00:00', '2026-12-03 18:00:00'] }],
       modelValue: ['2026-12-02 23:03:00', '2026-12-03 23:00:00'],
     },
   })
@@ -307,7 +310,12 @@ it('shows endpoint order feedback until the end time is corrected', async () => 
       .findAll('.c-picker-cell-in-view')
       .find((day) => day.text() === '2')
       .trigger('click')
-    expect(panel.get('[role=alert]').text()).toContain('结束时间不能早于开始时间')
+    const row = panel.get('.c-grouped-date-clock')
+    expect(panel.findAll('[role=alert]')).toHaveLength(1)
+    expect(row.get('[role=alert]').text()).toContain('结束时间不能早于开始时间')
+    const shortcuts = row.get('.c-date-shortcuts--bottom')
+    expect(shortcuts.element.nextElementSibling).toBe(row.get('[role=alert]').element)
+    expect(row.get(':scope > button').exists()).toBe(true)
     expect(panel.emitted('update:modelValue')).toBeUndefined()
     await panel
       .findAll('.c-range-quick-time [role=option]')

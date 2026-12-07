@@ -244,6 +244,7 @@ const lang: CedarLang = {
     },
     dateRangeOrderError: 'End date cannot be earlier than start date. Adjust the range.',
     dateTimeRangeOrderError: 'End time cannot be earlier than start time. Adjust the range.',
+    selectDate: 'Select date',
     selectTime: 'Select time',
     today: 'Today',
     now: 'Now',

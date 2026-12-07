@@ -1,5 +1,7 @@
 <template>
-  <RangePickerPanel v-bind="{ ...$attrs, ...rangePanelProps }" />
+  <RangePickerPanel :order-error="orderError" v-bind="{ ...$attrs, ...rangePanelProps }">
+    <template v-if="$slots['summary-shortcuts']" #summary-shortcuts><slot name="summary-shortcuts" /></template>
+  </RangePickerPanel>
 </template>
 
 <script lang="ts">
@@ -48,7 +50,7 @@ export default defineComponent({
     RangePickerPanel,
   },
   inheritAttrs: false,
-  props: dateRangePickerProps,
+  props: { ...dateRangePickerProps, orderError: String },
   emits: {
     'grouped-select': (_value: (CalendarValue | undefined)[], _part: 'date' | 'time') => true,
     /**

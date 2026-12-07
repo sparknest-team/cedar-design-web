@@ -3,7 +3,7 @@ import type {
   CascaderEditMode,
   CascaderInstance,
   DateInstance,
-  DateRangeInstance,
+  DateRange,
   InputNumberInstance,
   InputTagInstance,
   TextareaInstance,
@@ -29,7 +29,7 @@ inputnumber.blur()
 declare const date: DateInstance
 date.focus()
 date.blur()
-declare const daterange: DateRangeInstance
+declare const daterange: InstanceType<typeof DateRange>
 daterange.focus()
 daterange.blur()
 declare const time: TimeInstance
