@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/style/color/
+permalink: /en/guide/style/color/
 ---
 
 # Style Color

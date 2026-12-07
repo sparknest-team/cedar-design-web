@@ -3,12 +3,13 @@ import sharedPackage from '../../../shared/package.json'
 import usePackage from '../../../use/package.json'
 import iconPackage from '../../../icons/package.json'
 import { version as vueVersion } from 'vue'
-import { prepareDocsBuild } from '@sparknest/vuepress-plugins-vue/docs-build'
+import { prepareCedarDocs } from '../../scripts/prepare-docs.mjs'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { browserTargets } from '@cedar-design/cli-vue'
 import path from 'path'
 import { viteBundler } from '@vuepress/bundler-vite'
 import hopeTheme from './theme'
+import { publicDocRoutes } from './i18n/routes'
 import { localizedPages } from './i18n/pages'
 import { defineDemoSite } from '@sparknest/vuepress-plugins-vue'
 // import { prismjsPlugin } from '@vuepress/plugin-prismjs'
@@ -24,7 +25,7 @@ import { bundleThemeStyles } from './theme-styles'
 import { bundleThemeClient } from './theme-client'
 import { flattenStyleImports } from './style-imports'
 
-if (process.argv.includes('build')) prepareDocsBuild('cedar', process.cwd(), 'docs/.vuepress/public', 'dist')
+if (process.argv.includes('build')) prepareCedarDocs('dist')
 
 const projRoot = path.resolve(__dirname, '../../')
 const siteExports = readSiteExports(path.resolve(projRoot, 'src'))
@@ -74,16 +75,18 @@ export default defineDemoSite({
   temp: docsTemp,
   // debug: true,
   theme: hopeTheme,
-  pagePatterns: ['../README.md', '../CHANGELOG.md', '**/*.md', '!.vuepress', '!node_modules', '../src/**/*.md'],
+  pagePatterns: ['../README.md', '**/*.md', '!.vuepress', '!node_modules', '../src/**/*.md'],
   markdown: {},
   locales: {
     '/': {
       lang: 'zh-CN',
     },
-    '/en/': { lang: 'en-US', title: 'Cedar Design Web', description: 'Vue component library' },
+    '/zh-CN/': { lang: 'zh-CN' },
+    '/en-US/': { lang: 'en-US', title: 'Cedar Design Web', description: 'Vue component library' },
   },
   plugins: [
     atomicTempPlugin(),
+    publicDocRoutes(),
     localizedPages(),
   ],
   bundler: viteBundler({

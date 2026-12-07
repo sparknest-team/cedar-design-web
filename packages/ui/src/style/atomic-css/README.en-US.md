@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/style/atomic-css/
+permalink: /en/guide/style/atomic-css/
 ---
 
 # Style Atomic Css
@@ -116,7 +116,7 @@ In v4, write `c:p-4`, `c:bg-primary` and `c:sm:p-4`. The preset sets the prefix.
 
 ---
 
-See [Common patterns](/en/components/style/atomic-usage/) for all Flex/spacing/sizing/overflow/radius classes. Only utilities mapped to Cedar tokens are listed below.
+See [Common patterns](/en/guide/style/atomic-usage/) for all Flex/spacing/sizing/overflow/radius classes. Only utilities mapped to Cedar tokens are listed below.
 
 ## Optional configuration
 

@@ -39,7 +39,7 @@ permalink: /practices/utility-spec/
 
 间距与宽高仅由 Uno / Tailwind preset 按具体数值生成，不再提供语义档固定类。
 `c-mt-16`（16px）、`c-h-10`（10px）、`c-w-full`（100%）；Maple 将前缀换成 `mp-`。
-日常分类见 [常用写法](/components/style/atomic-usage/)。
+日常分类见 [常用写法](/guide/style/atomic-usage/)。
 
 ### 布局 / 圆角 / 阴影 / 海拔
 

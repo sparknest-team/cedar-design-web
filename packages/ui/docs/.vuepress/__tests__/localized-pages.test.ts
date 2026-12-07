@@ -16,11 +16,11 @@ test('regenerates fallback English content on source HMR without replacing autho
   try {
     const filePath = join(folder, 'README.md')
     await writeFile(filePath, '# Input\n\n## 案例\n\n原文。')
-    const page = { filePath, path: '/input/', frontmatter: {} }
+    const page = { filePath, path: '/zh-CN/input/', frontmatter: {} }
     const app = { env: { isDev: true }, pages: [page] } as any
     const plugin = localizedPages() as any
     await plugin.onInitialized(app)
-    expect(app.pages[1].path).toBe('/en/input/')
+    expect(app.pages[1].path).toBe('/en-US/input/')
     expect(app.pages[1].content).toContain('## Examples')
     // Config reloads reuse the plugin before the next app has resolved pages.
     await expect(plugin.extendsPage(page, { env: { isDev: true } })).resolves.toBeUndefined()
@@ -44,15 +44,15 @@ test('parallel fallbacks finish in source order and retain authored English page
     const originals = await Promise.all(Array.from({ length: 19 }, async (_, i) => {
       const filePath = join(folder, `${i}.md`)
       await writeFile(filePath, `# Page ${i}\n\n## 案例\n`)
-      return { filePath, path: `/page-${i}/`, frontmatter: {} }
+      return { filePath, path: `/zh-CN/page-${i}/`, frontmatter: {} }
     }))
-    const authored = { path: '/en/page-4/', frontmatter: { lang: 'en-US' } }
+    const authored = { path: '/en-US/page-4/', frontmatter: { lang: 'en-US' } }
     const app = { env: { isDev: true }, pages: [...originals, authored] } as any
     const plugin = localizedPages() as any
     await plugin.onInitialized(app)
     expect(app.pages[19]).toBe(authored)
     expect(app.pages.slice(20).map((page: any) => page.path)).toEqual(
-      originals.filter((_, i) => i !== 4).map(page => `/en${page.path}`),
+      originals.filter((_, i) => i !== 4).map(page => `/en-US/${page.path.slice(7)}`),
     )
     expect(app.pages.slice(20).every((page: any) => page.content.includes('## Examples'))).toBe(true)
   } finally { await rm(folder, { recursive: true, force: true }) }

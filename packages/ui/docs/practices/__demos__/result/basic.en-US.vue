@@ -96,7 +96,7 @@ onMounted(() => {
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')

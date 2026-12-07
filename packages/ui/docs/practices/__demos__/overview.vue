@@ -46,7 +46,7 @@ const pages = [
 ];
 function open(page) {
   router.push(
-    `${route.path.startsWith("/en/") ? "/en" : ""}/practices/${page.slug}/`,
+    `${route.path.startsWith("/en-US/") ? "/en-US" : "/zh-CN"}/practices/${page.slug}/`,
   );
 }
 </script>

@@ -102,7 +102,7 @@ Exports ThemeProvider, themeProviderProps, ThemeProviderProps, ThemeProviderInst
 | `--c-color-border-1` … `--c-color-border-4`                       | Border semantics                         |
 | `--c-color-scheme` / `--c-color-body` / `--c-color-text`          | Theme switching / body                   |
 
-See [Palette](/en/components/palette/) for the complete palettes and [Color](/en/components/style/color/) for semantic utility classes.
+See [Palette](/en/guide/style/palette/) for the complete palettes and [Color](/en/guide/style/color/) for semantic utility classes.
 
 <!-- component-css-variables:start -->
 

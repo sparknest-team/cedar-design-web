@@ -1,11 +1,11 @@
 ---
-permalink: /components/style/color/
+permalink: /guide/style/color/
 ---
 
 # 颜色 Color
 
 语义色工具类带库前缀：Cedar `c-*`，Maple `mp-*`（变量 `--c-*` / `--mp-*`）。
-完整色阶与语义变量见 [色板 Palette](/components/palette/)。
+完整色阶与语义变量见 [色板 Palette](/guide/style/palette/)。
 
 - 业务页用类名（`c-text-1`）；主题覆盖 / 组件 token 用变量（`--c-color-text-1`）
 - 点击 Class 可快捷复制

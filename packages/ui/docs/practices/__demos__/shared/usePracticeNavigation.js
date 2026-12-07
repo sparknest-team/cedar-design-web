@@ -12,13 +12,13 @@ export function usePracticeNavigation() {
   };
   function go(page, query = {}) {
     router.push({
-      path: `${route.path.startsWith("/en/") ? "/en" : ""}/practices/${page}/`,
+      path: `${route.path.startsWith("/en-US/") ? "/en-US" : "/zh-CN"}/practices/${page}/`,
       query,
     });
   }
   function href(page, query = {}) {
     return router.resolve({
-      path: `${route.path.startsWith("/en/") ? "/en" : ""}/practices/${page}/`,
+      path: `${route.path.startsWith("/en-US/") ? "/en-US" : "/zh-CN"}/practices/${page}/`,
       query,
     }).href;
   }

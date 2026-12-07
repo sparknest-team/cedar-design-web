@@ -44,19 +44,28 @@ test('practice pages use the getting started menu while standards stay in the co
   const zh = zhSideBar as Record<string, unknown>
   const en = enSideBar as Record<string, unknown>
   expect(JSON.stringify(componentSideBar)).not.toContain('"link":"/practices/"')
-  expect(JSON.stringify(zh['/practices/'])).toContain('/practices/dashboard/')
-  expect(zh['/practices/utility-spec/']).toBe(componentSideBar)
-  expect(JSON.stringify(en['/en/practices/'])).toContain('/en/practices/form/')
+  expect(JSON.stringify(zh['/zh-CN/practices/'])).toContain('/practices/dashboard/')
+  expect(JSON.stringify(en['/en-US/practices/'])).toContain('/en-US/practices/form/')
   const items = zhNavBar as Array<{text: string, activeMatch: string}>
   expect(items.map(item => item.text)).toEqual(['开始使用', '组件', 'AI 与工具'])
   const start = new RegExp(items.find(item => item.text === '开始使用')!.activeMatch)
   const components = new RegExp(items.find(item => item.text === '组件')!.activeMatch)
-  for (const prefix of ['', '/en']) {
-    for (const slug of modes) {
-      expect(start.test(`${prefix}/practices/${slug}/`)).toBe(true)
-      expect(components.test(`${prefix}/practices/${slug}/`)).toBe(false)
+  for (const prefix of ['/zh-CN', '/en-US']) {
+    const sidebar = prefix === '/zh-CN' ? zh : en
+    type Entry = { link?: string, children?: Entry[] }
+    const menu = sidebar[`${prefix}/guide/`] as Entry[]
+    function check(entries: Entry[]) {
+      for (const { link, children } of entries) {
+        if (link) {
+          expect(start.test(link), link).toBe(true)
+          expect(components.test(link), link).toBe(false)
+          const match = Object.keys(sidebar).filter(key => link.startsWith(key)).sort((a, b) => b.length - a.length)[0]
+          expect(sidebar[match], link).toEqual(menu)
+        }
+        if (children) check(children)
+      }
     }
-    expect(components.test(`${prefix}/practices/utility-spec/`)).toBe(true)
+    check(menu)
   }
 })
 
