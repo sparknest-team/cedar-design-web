@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/palette/
+permalink: /en/guide/style/palette/
 ---
 
 # Style Palette

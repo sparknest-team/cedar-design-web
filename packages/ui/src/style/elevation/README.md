@@ -1,5 +1,5 @@
 ---
-permalink: /components/style/elevation/
+permalink: /guide/style/elevation/
 ---
 
 # 海拔 Elevation

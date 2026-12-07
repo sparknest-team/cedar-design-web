@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/style/typography/
+permalink: /en/guide/style/typography/
 ---
 
 # Style Typography

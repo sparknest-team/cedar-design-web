@@ -7,15 +7,15 @@ const route = useRoute()
 const router = useRouter()
 const navbarTarget = shallowRef<Element | null>(null)
 const currentTheme = ref<CedarDocsTheme>('lightTheme')
-const english = computed(() => route.path.startsWith('/en/'))
+const english = computed(() => route.path.startsWith('/en-US/'))
 const themeOptions = computed(() => [
   { value: 'lightTheme', label: english.value ? 'Default Light' : '默认亮色' },
   { value: 'darkTheme', label: english.value ? 'Default Dark' : '默认暗色' },
 ])
 function selectTheme(value: string) { if (value === 'lightTheme' || value === 'darkTheme') { currentTheme.value = value; setDocsTheme(value) } }
 function selectLanguage(value: string) {
-  const path = route.path.replace(/^\/en(?=\/)/, '')
-  router.push({ path: value === 'en-US' ? `/en${path}` : path, query: route.query, hash: route.hash })
+  const path = route.path.replace(/^\/(?:zh-CN|en-US)(?=\/)/, '')
+  router.push({ path: `/${value === 'en-US' ? 'en-US' : 'zh-CN'}${path}`, query: route.query, hash: route.hash })
 }
 function syncTheme(event: Event) { currentTheme.value = (event as CustomEvent<CedarDocsTheme>).detail }
 let observer: MutationObserver | undefined

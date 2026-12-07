@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/style/utilities/
+permalink: /en/guide/style/utilities/
 ---
 
 # Style Utilities

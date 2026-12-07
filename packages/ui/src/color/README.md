@@ -12,7 +12,7 @@ permalink: /components/color/
 
 默认触发器是原生按钮，支持 Tab、Enter 和空格。传入的 `id` 位于该按钮，可与 FormItem 标签的 `for` 关联。当标签未指定 `for` 或 `for` 与按钮 `id` 一致时，按钮名称由表单标签和本地化的“选择颜色”组成；`aria-label` 或 `aria-labelledby` 优先。没有表单标签时使用本地化的“选择颜色”。自定义触发器插槽应自行提供可访问名称和键盘操作。
 
-纯面板请使用 [`ColorPicker`](/components/color-picker/)（默认无触发器）。设计 Token 色板见 [颜色 Color](/components/style/color/)。
+纯面板请使用 [`ColorPicker`](/components/color-picker/)（默认无触发器）。设计 Token 色板见 [颜色 Color](/guide/style/color/)。
 
 ## 基础示例
 

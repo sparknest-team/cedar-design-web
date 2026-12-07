@@ -5,18 +5,18 @@ import catalog from "../configs/component-catalog.json";
 const route = useRoute();
 const mobile = false;
 const english = computed(
-  () => route.path.startsWith("/en/") || route.path.startsWith("/en-US/"),
+  () => route.path.startsWith("/en-US/"),
 );
 const language = computed(() => (english.value ? "en-US" : "zh-CN"));
 const mobileURL = computed(() => {
   const origin = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? 'http://localhost:8080' : 'https://maple.show'
+    ? 'http://localhost:8080' : 'https://maple.show/vue'
   return `${origin}/${language.value}/showcase/`
 });
 const link = (id) =>
   mobile
     ? `/${language.value}/${id}`
-    : `${english.value ? "/en" : ""}/showcase/${id === "overview" ? "" : id + "/"}`;
+    : `${english.value ? "/en-US" : "/zh-CN"}/showcase/${id === "overview" ? "" : id + "/"}`;
 const topics = [
   {
     id: 'loading', doc: 'showcaseLoading', title: '加载与等待',
@@ -180,7 +180,7 @@ function restart() {
       <div class="showcase-hub__actions">
         <RouterLink :to="link(mobile ? 'showcaseStrengths' : 'strengths')"
           >核心特点 →</RouterLink
-        ><RouterLink :to="`${english ? '/en' : ''}/practices/`">最佳实践 →</RouterLink><RouterLink :to="link(mobile ? 'showcaseComponents' : 'components')"
+        ><RouterLink :to="`${english ? '/en-US' : '/zh-CN'}/practices/`">最佳实践 →</RouterLink><RouterLink :to="link(mobile ? 'showcaseComponents' : 'components')"
           >对照 10 个组件库 ↗</RouterLink
         ><a
           v-if="!mobile"

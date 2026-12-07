@@ -1,5 +1,5 @@
 ---
-permalink: /components/style/typography/
+permalink: /guide/style/typography/
 ---
 
 # 字体排版 Typography
