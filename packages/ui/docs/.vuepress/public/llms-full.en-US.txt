@@ -32366,18 +32366,22 @@ const projectLabel = computed(() => projects.find((item) => item.key === project
             <c-input v-model="keyword" placeholder="Enter task keyword" aria-label="Task keyword" />
             <c-space>
               <c-button
-                @click="() => {
-appliedKeyword = keyword.trim()
-                  close()
-                  }"
+                @click="
+                  () => {
+                    appliedKeyword = keyword.trim()
+                    close()
+                  }
+                "
                 >Apply</c-button
               >
               <c-button
-                @click="() => {
-keyword = ''
-                  appliedKeyword = ''
-                  close()
-                  }"
+                @click="
+                  () => {
+                    keyword = ''
+                    appliedKeyword = ''
+                    close()
+                  }
+                "
                 >Reset</c-button
               >
               <c-button @click="close()">Close</c-button>
@@ -40667,10 +40671,12 @@ Example source: src/scheduler/__demos__/event-dialog.en-US.vue
         <c-space>
           <c-button
             :disabled="saving"
-            @click="() => {
-cellOpen = false
-              open = true
-              }"
+            @click="
+              () => {
+                cellOpen = false
+                open = true
+              }
+            "
             >Advanced edit</c-button
           >
           <c-button :disabled="saving" @click="cellOpen = false">Cancel creation</c-button>
@@ -41131,10 +41137,12 @@ Example source: src/scheduler/__demos__/event-popover.en-US.vue
         <c-space>
           <c-button
             :disabled="saving"
-            @click="() => {
-cellOpen = false
-              open = true
-              }"
+            @click="
+              () => {
+                cellOpen = false
+                open = true
+              }
+            "
             >Advanced edit</c-button
           >
           <c-button :disabled="saving" @click="cellOpen = false">Cancel creation</c-button>
@@ -43649,10 +43657,12 @@ Example source: src/scheduler/__demos__/task-calendar-workbench.en-US.vue
                     :class="deadlineClass(task(node.taskId))"
                     :draggable="!disabled"
                     @dragstart="beginPending(node.taskId, startDrag, $event)"
-                    @dragend="() => {
-cancelDrag()
-                      endDrag()
-                      }"
+                    @dragend="
+                      () => {
+                        cancelDrag()
+                        endDrag()
+                      }
+                    "
                   >
                     <strong>{{ task(node.taskId)?.title }}</strong>
                     <span>{{ resource(task(node.taskId)?.deviceId)?.label }}</span>
@@ -70959,9 +70969,38 @@ Document: llms/en-US/guide/ai.md
 
 # AI quick start
 
-Give your assistant the official llms.txt index, target platform, installed version and task. Ask it to read relevant component and scenario documentation, check real APIs and verify success, empty, error and recovery states.
+Ask your coding assistant to look up the API for the Cedar Vue version installed in your project and read a Vue example in your preferred language.
 
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+**For assistants with MCP support**, connect to the Cedar website and call `list_versions` to see available releases. [Connect to Cedar Vue MCP](llms/en-US/guide/mcp.md)
+
+**For assistants with web access**, start with the site's documentation index and open the component Markdown as needed. [Use the LLM documentation index](llms/en-US/guide/llms.md)
+
+Try this request:
+
+> Check which version of @cedar-design/ui-vue this project has installed. Read its English Select documentation and basic example, then implement a clearable device selector. Include the version you used.
+
+## Find a best practice for a business page
+
+Cedar's business scenarios are its official best practices. For a creation flow with draft recovery, call `search_practices` with a short workflow keyword or the id `form`, then call `get_practice` for that id. Read the workflow, Vue entry and local data and navigation modules. Preserve the paths and use the project's Cedar registration and Vue Router setup. For navigation after submission, retrieve the linked `detail` scenario from the same release.
+
+Pass `locale: "en-US"` for the English dashboard, list, cards, details, multi-step form and results examples. Each English demo can be copied as a single Vue file. For example, search for “draft recovery”, then retrieve the [multi-step project form](llms/en-US/practices/form.md).
+
+### Instructions for a project's AGENTS.md
+
+For assistants that read repository instructions, copy this section into the consuming project's `AGENTS.md`:
+
+```markdown
+## Cedar Vue
+
+- Resolve the installed @cedar-design/ui-vue version from the project or lockfile. Pass that exact version and the requested locale to Cedar MCP.
+- For business pages, call search_practices with a scenario or workflow keyword, then get_practice to read its intended use, workflow, entry and dependencies. Follow the returned routes for cross-page flows.
+- For individual APIs use get_component, then get_demo to read the referenced Vue example.
+- Name the scenario and version used and identify project-specific adaptations. Report missing versions or languages explicitly before choosing an alternative.
+```
+
+## Maintain official examples
+
+Use a component example to explain a specific API or interaction. Use a business practice to explain the user's task, recommended component composition and integration points for data, routing and services. Reuse existing examples where possible. If multiple implementations fit a workflow, describe when to choose each under “When to use”. Each release collects the authored practice pages, their referenced examples and local modules.
 
 ---
 
@@ -72081,11 +72120,60 @@ Document: llms/en-US/guide/mcp.md
 
 <!-- Source: docs/guide/mcp.en-US.md; locale: en-US; page: /en/guide/mcp/ -->
 
-# MCP setup and troubleshooting
+# MCP setup
 
-An official public MCP service is not available yet. Use the LLM documentation index today. Published service addresses, client configuration, version matching and troubleshooting will be documented here when available.
+Add a remote MCP server to your coding assistant with the URL `https://cedar.show/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs and Vue examples in Chinese and English for the available releases.
 
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+## Configure your client
+
+**Cursor** uses the project's `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "cedar-vue": { "url": "https://cedar.show/mcp" }
+  }
+}
+```
+
+**VS Code** uses the project's `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "cedar-vue": { "type": "http", "url": "https://cedar.show/mcp" }
+  }
+}
+```
+
+Other remote MCP clients can use the same URL. Enable the server and call `list_versions` to see which releases are available.
+
+## Query your project's version
+
+Ask your assistant to read the exact installed version of `@cedar-design/ui-vue` from the consuming project or its lockfile. The remote server receives that value in the `version` argument. For example:
+
+> Use Cedar Vue MCP to read the English Select documentation for my installed version. Fetch the multiple-selection demo referenced on that page and return the Vue source and version.
+
+## Find components and business examples
+
+| Tool | Purpose |
+| --- | --- |
+| `list_versions` | List releases synced to the website |
+| `search_practices` | Find official business practices by scenario or keyword; omit the query to list them |
+| `get_practice` | Read the workflow, routes, Vue entry and its local dependency sources |
+| `search_components` | Find component ids by name or documentation keyword |
+| `get_component` | Read the component Markdown, API tables and demo references |
+| `get_demo` | Read the complete Vue source using the page's exact `src` |
+
+Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+
+Older snapshots still serve component queries. Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](llms/en-US/guide/ai.md) for project instructions.
+
+## Verify the connection and version
+
+- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/mcp`. A connected client lists the six tools above.
+- **Unavailable version**: Call `list_versions`. A missing snapshot returns an error. Maintainers can backfill a release from its original tag.
+- **A recently edited demo still shows old code**: Query the new release after publication and sync. Library contributors can use the repository's local stdio server to read working-tree edits immediately.
 
 ---
 
@@ -72291,9 +72379,9 @@ Document: llms/en-US/guide/solutions.md
 
 # CLI and solution access
 
-Open Features and scenarios to explore complete workflows and inspect example source. One-command scenario installation and Registry distribution are not available yet. Component development tooling is distinct from scenario installation.
+Explore the [team dashboard](llms/en-US/practices/dashboard.md) and [project list](llms/en-US/practices/list.md) to see the recommended workflows and example files. Use Cedar MCP to find a scenario for your installed release and read its source with local dependencies. See [scenario lookup and project instructions](llms/en-US/guide/ai.md).
 
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+The component development CLI is intended for library development. Copy practice files into a consuming project using the returned paths. One-command scenario installation and registry distribution are currently unavailable.
 
 ---
 
@@ -72361,6 +72449,2725 @@ See the [quick start guide](llms/en-US/guide/quickstart.md) for setup, component
 ## Contributors
 
 孟帅 · 吴甲明
+
+---
+
+Document: llms/en-US/practices/card.md
+
+<!-- Source: docs/en/practices/card.md; locale: en-US; page: /en/practices/card/ -->
+
+# Project cards
+
+## When to use
+
+Choose cards when people recognize a project by its name, owner and schedule. Use a consistent summary on each card and keep favorites separate from project status.
+
+## Try the workflow
+
+Favorite a project, select “Favorites only” and run the search. Change its owner or budget, then open the detail page to check the saved values. Clear the filters to see all active projects again.
+
+Example source: docs/practices/__demos__/card/basic.en-US.vue
+
+```vue
+<script setup>
+import { computed, onMounted, reactive, ref, toRef, watch } from 'vue'
+import {
+  Button as CButton,
+  Card as CCard,
+  Checkbox as CCheckbox,
+  ConfigProvider as CConfigProvider,
+  Date as CDate,
+  Dialog as CDialog,
+  cedarEnUS,
+  Empty as CEmpty,
+  Form as CForm,
+  FormItem as CFormItem,
+  Grid as CGrid,
+  GridItem as CGridItem,
+  Input as CInput,
+  InputNumber as CInputNumber,
+  PageHeader as CPageHeader,
+  Progress as CProgress,
+  Select as CSelect,
+  Space as CSpace,
+  Tag as CTag,
+  Textarea as CTextarea,
+  TypographyParagraph as CTypographyParagraph,
+} from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'cedar-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+function setArchived(ids, archived = true) {
+  rows.value
+    .filter((row) => ids.includes(row.key))
+    .forEach((row) => {
+      row.archived = archived
+      record(row.key, `${archived ? 'Archived' : 'Restored'} project: ${row.name}`)
+    })
+}
+
+function toggleFavorite(row) {
+  favorites.value = favorites.value.includes(row.key)
+    ? favorites.value.filter((id) => id !== row.key)
+    : [...favorites.value, row.key]
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const statusOptions = ['All', 'Not started', 'In progress', 'Completed'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categoryOptions = [{ value: 'All', label: 'All categories' }, ...categories]
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const createOpen = ref(false)
+
+const editingKey = ref(null)
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function startCreate() {
+  editingKey.value = null
+  draft.value = fresh()
+  createOpen.value = true
+}
+
+function startEdit(row) {
+  editingKey.value = row.key
+  draft.value = clone(row)
+  createOpen.value = true
+}
+
+function create({ errors } = {}) {
+  if (errors || projectError(draft.value)) {
+    notice.value = errors ? 'Check the required fields.' : projectError(draft.value)
+    return null
+  }
+  const row = saveProject(draft.value, editingKey.value)
+  if (!row) return null
+  const editing = Boolean(editingKey.value)
+  createOpen.value = false
+  clear()
+  notice.value = `${editing ? 'Saved' : 'Created'} ${row.name}.`
+  return row
+}
+
+function restore(row) {
+  setArchived([row.key], false)
+  notice.value = `Restored ${row.name}.`
+}
+
+function favorite(row) {
+  toggleFavorite(row)
+  notice.value = `Favorite projects: ${favorites.value.length}.`
+}
+
+function href(page, query = {}) {
+  const current = typeof window === 'undefined' ? '' : window.location.pathname
+  const marker = '/en/practices/'
+  const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
+  const search = new URLSearchParams(query).toString()
+  return base + marker + page + '/' + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [{ required: true, whitespace: true, message: 'This field is required.' }]
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+</script>
+<template>
+  <c-config-provider :locale="cedarEnUS">
+    <c-space class="practice-page" direction="column" block size="lg"
+      ><c-page-header
+        title="Project cards"
+        subtitle="Browse by category and manage the favorites and details shown in the project list"
+        :show-back="false"
+        ><template #extra
+          ><c-space wrap><c-button status="primary" @click="startCreate">Quick create</c-button></c-space></template
+        ></c-page-header
+      ><c-space wrap size="sm"
+        ><c-button @click="go('dashboard')">Dashboard</c-button><c-button @click="go('list')">Project list</c-button
+        ><c-button @click="go('card')">Card view</c-button
+        ><c-button status="primary" @click="go('form')">New request</c-button></c-space
+      ><c-typography-paragraph
+        >Local sample workspace · Changes are shared across these pages for this tab. You can restore archived projects.
+        Reset restores the sample data.</c-typography-paragraph
+      ><c-card title="Filter projects"
+        ><c-form :model="query" layout="vertical" @submit="search"
+          ><c-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
+            ><c-grid-item
+              ><c-form-item label="Keyword"
+                ><c-input
+                  v-model="query.keyword"
+                  placeholder="Project name, ID, owner or category"
+                  edit-mode="direct"
+                  clearable /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Project status"
+                ><c-select
+                  v-model="query.status"
+                  :options="statusOptions"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Category"
+                ><c-select
+                  v-model="query.category"
+                  :options="categoryOptions"
+                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+          ><c-space wrap
+            ><c-checkbox v-model="query.archived" edit-mode="direct">Show archived projects</c-checkbox
+            ><c-checkbox v-model="query.favorites" edit-mode="direct">Favorites only</c-checkbox
+            ><c-button html-type="submit" status="primary">Search projects</c-button
+            ><c-button @click="clear">Clear filters</c-button></c-space
+          ></c-form
+        ></c-card
+      ><c-typography-paragraph
+        >Projects: {{ filtered.length }} · Favorites: {{ favorites.length }}</c-typography-paragraph
+      ><c-grid :cols="{ xs: 1, md: 2, xl: 3 }" :col-gap="16" :row-gap="16"
+        ><c-grid-item v-for="row in filtered" :key="row.key"
+          ><c-card :title="row.name" :subtitle="row.key" :description="row.owner + ' · ' + row.category"
+            ><template #title-action
+              ><c-tag :status="row.status === 'Completed' ? 'success' : 'primary'">{{ row.status }}</c-tag></template
+            ><c-space direction="column" block
+              ><c-typography-paragraph>{{ row.description }}</c-typography-paragraph
+              ><c-progress :percent="row.progress" /><c-tag
+                >Due {{ row.dueDate || 'Unscheduled' }} · Budget {{ money(row.budget) }} CNY</c-tag
+              ></c-space
+            ><template #footer
+              ><c-space wrap
+                ><c-button status="primary" @click="go('detail', { project: row.key })">Open project</c-button
+                ><c-button :aria-pressed="favorites.includes(row.key)" @click="favorite(row)">{{
+                  favorites.includes(row.key) ? 'Remove from favorites' : 'Add to favorites'
+                }}</c-button
+                ><c-button v-if="!row.archived" @click="startEdit(row)">Edit details</c-button
+                ><c-button v-else @click="restore(row)">Restore project</c-button></c-space
+              ></template
+            ></c-card
+          ></c-grid-item
+        ></c-grid
+      ><c-empty
+        v-if="!filtered.length"
+        description="No projects match. Change the filters or create a project."
+      /><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph
+      ><c-dialog
+        v-model:open="createOpen"
+        :title="editingKey ? 'Edit project details' : 'Create a project'"
+        :footer="false"
+        :unmount-on-close="true"
+        ><c-form :model="draft" layout="vertical" @submit="create"
+          ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><c-grid-item
+              ><c-form-item label="Project name" field="name" :rules="required" feedback
+                ><c-input
+                  v-model="draft.name"
+                  edit-mode="direct"
+                  placeholder="Project name" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Owner" field="owner" :rules="required" feedback
+                ><c-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Category" field="category"
+                ><c-select
+                  v-model="draft.category"
+                  :options="categories"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Priority" field="priority"
+                ><c-select
+                  v-model="draft.priority"
+                  :options="priorities"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Start date" field="startDate"
+                ><c-date
+                  v-model="draft.startDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Due date" field="dueDate"
+                ><c-date
+                  v-model="draft.dueDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Project budget (CNY)" field="budget"
+                ><c-input-number
+                  v-model="draft.budget"
+                  :min="0"
+                  :precision="2"
+                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+          ><c-form-item label="Description" field="description"
+            ><c-textarea
+              v-model="draft.description"
+              edit-mode="direct"
+              placeholder="Goals, deliverables and acceptance criteria" /></c-form-item
+          ><c-space wrap
+            ><c-button html-type="submit" status="primary">{{
+              editingKey ? 'Save project' : 'Create project'
+            }}</c-button
+            ><c-button @click="createOpen = false">Cancel</c-button></c-space
+          ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph></c-form
+        ></c-dialog
+      ></c-space
+    >
+  </c-config-provider>
+</template>
+<style scoped>
+.practice-page {
+  width: 100%;
+  min-width: 0;
+}
+.practice-page :deep(.c-grid-item) {
+  min-width: 0;
+}
+.practice-page :deep(.c-grid) {
+  width: 100%;
+}
+.practice-page :deep(.c-space__item) {
+  min-width: 0;
+}
+</style>
+```
+
+## Use this example in a project
+
+Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
+
+To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
+
+[Project details](llms/en-US/practices/detail.md)
+
+---
+
+Document: llms/en-US/practices/dashboard.md
+
+<!-- Source: docs/en/practices/dashboard.md; locale: en-US; page: /en/practices/dashboard/ -->
+
+# Team dashboard
+
+## When to use
+
+Use the dashboard when a team needs to review its budget and outstanding work, then open the records behind those numbers. Apply one category filter to the metrics, task queue and recent activity.
+
+## Try the workflow
+
+Choose a category and note the number of projects in scope. Deliver a pending project, then check the completion rate and activity log. Open the project list or details to see the same change.
+
+Example source: docs/practices/__demos__/dashboard/basic.en-US.vue
+
+```vue
+<script setup>
+import { computed, onMounted, reactive, ref, toRef, watch } from 'vue'
+import {
+  Button as CButton,
+  Card as CCard,
+  ConfigProvider as CConfigProvider,
+  cedarEnUS,
+  Empty as CEmpty,
+  Form as CForm,
+  FormItem as CFormItem,
+  Grid as CGrid,
+  GridItem as CGridItem,
+  PageHeader as CPageHeader,
+  Progress as CProgress,
+  Select as CSelect,
+  Space as CSpace,
+  Statistic as CStatistic,
+  TypographyParagraph as CTypographyParagraph,
+} from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+const storageKey = 'cedar-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function deliverProject(row) {
+  row.tasks.forEach((task) => {
+    task.done = true
+  })
+  row.status = 'Completed'
+  row.progress = 100
+  record(row.key, `Project delivered: ${row.name}`)
+}
+
+function resetWorkspace() {
+  rows.value = initialProjects()
+  favorites.value = []
+  savedDraft.value = null
+  latest.value = null
+  activity.value = []
+
+  record('', 'Sample workspace restored')
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categoryOptions = [{ value: 'All', label: 'All categories' }, ...categories]
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const activeKey = ref(null)
+
+const detailOpen = ref(false)
+
+const createOpen = ref(false)
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function finish(row) {
+  deliverProject(row)
+  notice.value = `‘${row.name}’ is complete. Metrics and details are up to date.`
+}
+
+function reset() {
+  resetWorkspace()
+  clear()
+  activeKey.value = null
+  detailOpen.value = false
+  createOpen.value = false
+  selected.value = []
+  notice.value = 'Sample workspace reset.'
+}
+
+function href(page, query = {}) {
+  const current = typeof window === 'undefined' ? '' : window.location.pathname
+  const marker = '/en/practices/'
+  const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
+  const search = new URLSearchParams(query).toString()
+  return base + marker + page + '/' + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const category = ref('All')
+
+const visible = computed(() =>
+  projects.value.filter((row) => category.value === 'All' || row.category === category.value),
+)
+
+const completed = computed(() => visible.value.filter((row) => row.status === 'Completed').length)
+
+const completion = computed(() =>
+  visible.value.length ? Math.round((completed.value / visible.value.length) * 100) : 0,
+)
+
+const totalBudget = computed(() => visible.value.reduce((sum, row) => sum + row.budget, 0))
+
+const visibleEvents = computed(() =>
+  activity.value
+    .filter((event) => !event.project || visible.value.some((row) => row.key === event.project))
+    .slice(0, 6),
+)
+
+const pending = computed(() => visible.value.filter((row) => row.status !== 'Completed').slice(0, 4))
+
+const timeLabel = (value) => new Date(value).toLocaleString('en-US')
+</script>
+<template>
+  <c-config-provider :locale="cedarEnUS">
+    <c-space class="practice-page" direction="column" block size="lg"
+      ><c-page-header
+        title="Team dashboard"
+        subtitle="Project metrics, outstanding tasks, deliveries and team activity"
+        :show-back="false"
+        ><template #extra
+          ><c-space wrap><c-button @click="reset">Reset workspace</c-button></c-space></template
+        ></c-page-header
+      ><c-space wrap size="sm"
+        ><c-button @click="go('dashboard')">Dashboard</c-button><c-button @click="go('list')">Project list</c-button
+        ><c-button @click="go('card')">Card view</c-button
+        ><c-button status="primary" @click="go('form')">New request</c-button></c-space
+      ><c-typography-paragraph
+        >Local sample workspace · Changes are shared across these pages for this tab. You can restore archived projects.
+        Reset restores the sample data.</c-typography-paragraph
+      ><c-card title="Overview"
+        ><c-form layout="vertical"
+          ><c-form-item label="Scope"
+            ><c-select v-model="category" :options="categoryOptions" edit-mode="direct" /></c-form-item></c-form
+        ><c-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
+          ><c-grid-item><c-statistic title="Projects in scope" :value="visible.length" /></c-grid-item
+          ><c-grid-item><c-statistic title="Delivered projects" :value="completed" /></c-grid-item
+          ><c-grid-item><c-statistic title="Budget (CNY)" :value="totalBudget" show-group-separator /></c-grid-item
+          ><c-grid-item
+            ><c-statistic title="Completion rate" :value="completion" suffix="%" /></c-grid-item></c-grid></c-card
+      ><c-grid :cols="{ xs: 1, lg: 2 }" :col-gap="16" :row-gap="16"
+        ><c-grid-item
+          ><c-card title="My tasks"
+            ><c-space direction="column" block
+              ><c-card
+                v-for="row in pending"
+                :key="row.key"
+                :title="row.name"
+                :description="row.owner + ' · Due ' + row.dueDate"
+                ><c-progress :percent="row.progress" /><template #footer
+                  ><c-space wrap
+                    ><c-button @click="go('detail', { project: row.key })">Open project</c-button
+                    ><c-button @click="finish(row)">Mark delivered</c-button></c-space
+                  ></template
+                ></c-card
+              ><c-empty
+                v-if="!pending.length"
+                description="All projects in this scope have been delivered." /></c-space></c-card></c-grid-item
+        ><c-grid-item
+          ><c-space direction="column" block
+            ><c-card title="Deliveries by category"
+              ><c-space direction="column" block
+                ><c-space v-for="item in categories" :key="item.value" direction="column" block
+                  ><c-typography-paragraph
+                    >{{ item.label }} ·
+                    {{ projects.filter((row) => row.category === item.value && row.status === 'Completed').length }}
+                    /
+                    {{ projects.filter((row) => row.category === item.value).length }}
+                    Completed</c-typography-paragraph
+                  ><c-progress
+                    :percent="
+                      projects.filter((row) => row.category === item.value).length
+                        ? Math.round(
+                            (projects.filter((row) => row.category === item.value && row.status === 'Completed')
+                              .length /
+                              projects.filter((row) => row.category === item.value).length) *
+                              100,
+                          )
+                        : 0
+                    " /></c-space></c-space></c-card
+            ><c-card title="Recent activity"
+              ><c-space direction="column" block
+                ><c-typography-paragraph v-for="event in visibleEvents" :key="event.key"
+                  >{{ timeLabel(event.at) }} · {{ event.text }}</c-typography-paragraph
+                ><c-empty
+                  v-if="!visibleEvents.length"
+                  description="No activity yet" /></c-space></c-card></c-space></c-grid-item></c-grid
+      ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph></c-space
+    >
+  </c-config-provider>
+</template>
+<style scoped>
+.practice-page {
+  width: 100%;
+  min-width: 0;
+}
+.practice-page :deep(.c-grid-item) {
+  min-width: 0;
+}
+.practice-page :deep(.c-grid) {
+  width: 100%;
+}
+.practice-page :deep(.c-space__item) {
+  min-width: 0;
+}
+</style>
+```
+
+## Use this example in a project
+
+Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
+
+To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
+
+[Project list](llms/en-US/practices/list.md)
+
+---
+
+Document: llms/en-US/practices/detail.md
+
+<!-- Source: docs/en/practices/detail.md; locale: en-US; page: /en/practices/detail/ -->
+
+# Project details
+
+## When to use
+
+Use one detail page to manage information, delivery tasks and history for a single project. Address it by project ID so links from list and card views open the same record.
+
+## Try the workflow
+
+Open a project, edit its details and cancel to confirm that the original values are retained. Save an edit, complete a task and add an update. Check progress and activity in the dashboard. Archived records can be restored from the list.
+
+Example source: docs/practices/__demos__/detail/basic.en-US.vue
+
+```vue
+<script setup>
+import { computed, onMounted, reactive, ref, toRef, watch } from 'vue'
+import {
+  Button as CButton,
+  Card as CCard,
+  Checkbox as CCheckbox,
+  ConfigProvider as CConfigProvider,
+  Date as CDate,
+  Descriptions as CDescriptions,
+  Dialog as CDialog,
+  cedarEnUS,
+  Empty as CEmpty,
+  Form as CForm,
+  FormItem as CFormItem,
+  Grid as CGrid,
+  GridItem as CGridItem,
+  Input as CInput,
+  InputNumber as CInputNumber,
+  PageHeader as CPageHeader,
+  Progress as CProgress,
+  Result as CResult,
+  Select as CSelect,
+  Space as CSpace,
+  Step as CStep,
+  Steps as CSteps,
+  TabPane as CTabPane,
+  Tabs as CTabs,
+  Tag as CTag,
+  Textarea as CTextarea,
+  TypographyParagraph as CTypographyParagraph,
+} from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'cedar-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+function deliverProject(row) {
+  row.tasks.forEach((task) => {
+    task.done = true
+  })
+  row.status = 'Completed'
+  row.progress = 100
+  record(row.key, `Project delivered: ${row.name}`)
+}
+
+function setArchived(ids, archived = true) {
+  rows.value
+    .filter((row) => ids.includes(row.key))
+    .forEach((row) => {
+      row.archived = archived
+      record(row.key, `${archived ? 'Archived' : 'Restored'} project: ${row.name}`)
+    })
+}
+
+function toggleTask(row, key, done) {
+  const task = row.tasks.find((item) => item.key === key)
+  if (!task) return
+  task.done = done
+  row.progress = Math.round((row.tasks.filter((item) => item.done).length / row.tasks.length) * 100)
+  row.status = row.progress === 100 ? 'Completed' : row.progress ? 'In progress' : 'Not started'
+  record(row.key, `${done ? 'Completed' : 'Reopened'} task: ${task.title}`)
+}
+
+function recordNote(row, text) {
+  const value = text.trim()
+  if (!value) return false
+  record(row.key, `Update: ${value}`)
+  return true
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const createOpen = ref(false)
+
+const archiveOpen = ref(false)
+
+const editingKey = ref(null)
+
+const pendingArchive = ref([])
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function finish(row) {
+  deliverProject(row)
+  notice.value = `‘${row.name}’ is complete. Metrics and details are up to date.`
+}
+
+function startEdit(row) {
+  editingKey.value = row.key
+  draft.value = clone(row)
+  createOpen.value = true
+}
+
+function create({ errors } = {}) {
+  if (errors || projectError(draft.value)) {
+    notice.value = errors ? 'Check the required fields.' : projectError(draft.value)
+    return null
+  }
+  const row = saveProject(draft.value, editingKey.value)
+  if (!row) return null
+  const editing = Boolean(editingKey.value)
+  createOpen.value = false
+  clear()
+  notice.value = `${editing ? 'Saved' : 'Created'} ${row.name}.`
+  return row
+}
+
+function requestArchive(ids) {
+  pendingArchive.value = ids
+  archiveOpen.value = true
+}
+
+function confirmArchive() {
+  setArchived(pendingArchive.value)
+  selected.value = []
+  archiveOpen.value = false
+  notice.value = 'Projects archived. Use the archive filter to restore them.'
+}
+
+function restore(row) {
+  setArchived([row.key], false)
+  notice.value = `Restored ${row.name}.`
+}
+
+const params = ref({})
+
+onMounted(() => {
+  params.value = Object.fromEntries(new URLSearchParams(window.location.search))
+})
+
+function href(page, query = {}) {
+  const current = typeof window === 'undefined' ? '' : window.location.pathname
+  const marker = '/en/practices/'
+  const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
+  const search = new URLSearchParams(query).toString()
+  return base + marker + page + '/' + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [{ required: true, whitespace: true, message: 'This field is required.' }]
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+const project = computed(() => rows.value.find((row) => row.key === (params.value.project || projects.value[0]?.key)))
+
+const noteText = ref('')
+
+const projectEvents = computed(() => activity.value.filter((event) => event.project === project.value?.key))
+
+const info = computed(() =>
+  project.value
+    ? [
+        { label: 'Project ID', value: project.value.key },
+        { label: 'Owner', value: project.value.owner },
+        { label: 'Category', value: project.value.category },
+        { label: 'Priority', value: project.value.priority },
+        { label: 'Start date', value: project.value.startDate },
+        { label: 'Due date', value: project.value.dueDate },
+        { label: 'Budget', value: money(project.value.budget) + ' CNY' },
+        {
+          label: 'Current status',
+          value: project.value.archived ? 'Archived' : project.value.status,
+        },
+      ]
+    : [],
+)
+
+function addNote() {
+  if (recordNote(project.value, noteText.value)) {
+    noteText.value = ''
+    notice.value = 'Update added to the project history and dashboard.'
+  }
+}
+
+const timeLabel = (value) => new Date(value).toLocaleString('en-US')
+</script>
+<template>
+  <c-config-provider :locale="cedarEnUS">
+    <c-space class="practice-page" direction="column" block size="lg"
+      ><c-result
+        v-if="!project"
+        status="404"
+        title="Project not found"
+        subtitle="The workspace may have been reset, or the project ID may be invalid."
+        ><template #extra><c-button @click="go('list')">Back to project list</c-button></template></c-result
+      ><template v-else
+        ><c-page-header
+          title="Project details"
+          subtitle="Project details, tasks and activity stay in sync across pages"
+          :show-back="false"
+          ><template #extra
+            ><c-space wrap
+              ><c-button v-if="!project.archived" @click="startEdit(project)">Edit project</c-button
+              ><c-button
+                v-if="!project.archived"
+                :disabled="project.status === 'Completed'"
+                status="primary"
+                @click="finish(project)"
+                >Mark delivered</c-button
+              ><c-button v-if="project.archived" @click="restore(project)">Restore project</c-button
+              ><c-button v-else @click="requestArchive([project.key])">Archive project</c-button></c-space
+            ></template
+          ></c-page-header
+        ><c-space wrap size="sm"
+          ><c-button @click="go('dashboard')">Dashboard</c-button><c-button @click="go('list')">Project list</c-button
+          ><c-button @click="go('card')">Card view</c-button
+          ><c-button status="primary" @click="go('form')">New request</c-button></c-space
+        ><c-card :title="project.name" :subtitle="project.key" :description="project.description"
+          ><template #title-action
+            ><c-tag>{{ project.archived ? 'Archived' : project.status }}</c-tag></template
+          ><c-progress :percent="project.progress" /><c-steps
+            :model-value="project.status === 'Completed' ? 3 : project.status === 'In progress' ? 2 : 1"
+            ><c-step>Create project</c-step><c-step>Delivery</c-step><c-step>Delivered</c-step></c-steps
+          ></c-card
+        ><c-tabs default-value="info"
+          ><c-tab-pane name="info" title="Project information"
+            ><c-card title="Project details"
+              ><c-descriptions :data="info" :column="{ xs: 1, md: 2 }" bordered /></c-card></c-tab-pane
+          ><c-tab-pane name="tasks" title="Tasks"
+            ><c-card title="Delivery tasks"
+              ><c-space direction="column" block
+                ><c-checkbox
+                  v-for="task in project.tasks"
+                  :key="task.key"
+                  :model-value="task.done"
+                  :disabled="project.archived"
+                  @update:model-value="(checked) => toggleTask(project, task.key, checked)"
+                  >{{ task.title }}</c-checkbox
+                ></c-space
+              ></c-card
+            ></c-tab-pane
+          ><c-tab-pane name="history" title="Activity log"
+            ><c-card title="Project activity"
+              ><c-space direction="column" block
+                ><c-typography-paragraph v-for="event in projectEvents" :key="event.key"
+                  >{{ timeLabel(event.at) }} · {{ event.text }}</c-typography-paragraph
+                ><c-empty
+                  v-if="!projectEvents.length"
+                  description="No updates for this project yet" /></c-space></c-card></c-tab-pane></c-tabs
+        ><c-card title="New update"
+          ><c-form layout="vertical"
+            ><c-form-item label="Update"
+              ><c-textarea
+                v-model="noteText"
+                placeholder="Describe progress, risks or next steps"
+                :disabled="project.archived"
+                edit-mode="direct" /></c-form-item></c-form
+          ><c-button status="primary" :disabled="!noteText.trim() || project.archived" @click="addNote"
+            >Add update</c-button
+          ></c-card
+        ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph
+        ><c-dialog
+          v-model:open="createOpen"
+          :title="editingKey ? 'Edit project details' : 'Create a project'"
+          :footer="false"
+          :unmount-on-close="true"
+          ><c-form :model="draft" layout="vertical" @submit="create"
+            ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+              ><c-grid-item
+                ><c-form-item label="Project name" field="name" :rules="required" feedback
+                  ><c-input
+                    v-model="draft.name"
+                    edit-mode="direct"
+                    placeholder="Project name" /></c-form-item></c-grid-item
+              ><c-grid-item
+                ><c-form-item label="Owner" field="owner" :rules="required" feedback
+                  ><c-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></c-form-item></c-grid-item
+              ><c-grid-item
+                ><c-form-item label="Category" field="category"
+                  ><c-select
+                    v-model="draft.category"
+                    :options="categories"
+                    edit-mode="direct" /></c-form-item></c-grid-item
+              ><c-grid-item
+                ><c-form-item label="Priority" field="priority"
+                  ><c-select
+                    v-model="draft.priority"
+                    :options="priorities"
+                    edit-mode="direct" /></c-form-item></c-grid-item
+              ><c-grid-item
+                ><c-form-item label="Start date" field="startDate"
+                  ><c-date
+                    v-model="draft.startDate"
+                    value-format="YYYY-MM-DD"
+                    edit-mode="direct" /></c-form-item></c-grid-item
+              ><c-grid-item
+                ><c-form-item label="Due date" field="dueDate"
+                  ><c-date
+                    v-model="draft.dueDate"
+                    value-format="YYYY-MM-DD"
+                    edit-mode="direct" /></c-form-item></c-grid-item
+              ><c-grid-item
+                ><c-form-item label="Project budget (CNY)" field="budget"
+                  ><c-input-number
+                    v-model="draft.budget"
+                    :min="0"
+                    :precision="2"
+                    edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+            ><c-form-item label="Description" field="description"
+              ><c-textarea
+                v-model="draft.description"
+                edit-mode="direct"
+                placeholder="Goals, deliverables and acceptance criteria" /></c-form-item
+            ><c-space wrap
+              ><c-button html-type="submit" status="primary">{{
+                editingKey ? 'Save project' : 'Create project'
+              }}</c-button
+              ><c-button @click="createOpen = false">Cancel</c-button></c-space
+            ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph></c-form
+          ></c-dialog
+        ><c-dialog v-model:open="archiveOpen" title="Archive selected projects?" :footer="false"
+          ><c-space direction="column" block
+            ><c-typography-paragraph
+              >Archive the selected projects? Their tasks and history are kept. Restore them using the ‘Archived’
+              filter.</c-typography-paragraph
+            ><c-space wrap
+              ><c-button status="warning" @click="confirmArchive">Confirm archive</c-button
+              ><c-button @click="archiveOpen = false">Keep project</c-button></c-space
+            ></c-space
+          ></c-dialog
+        ></template
+      ></c-space
+    >
+  </c-config-provider>
+</template>
+<style scoped>
+.practice-page {
+  width: 100%;
+  min-width: 0;
+}
+.practice-page :deep(.c-grid-item) {
+  min-width: 0;
+}
+.practice-page :deep(.c-grid) {
+  width: 100%;
+}
+.practice-page :deep(.c-space__item) {
+  min-width: 0;
+}
+</style>
+```
+
+## Use this example in a project
+
+Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
+
+To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
+
+[Team dashboard](llms/en-US/practices/dashboard.md)
+
+---
+
+Document: llms/en-US/practices/form.md
+
+<!-- Source: docs/en/practices/form.md; locale: en-US; page: /en/practices/form/ -->
+
+# Multi-step project form
+
+## When to use
+
+Use a multi-step form when a project request needs draft recovery and a budget review before submission. Validate required fields before advancing and allow a retry from the review step.
+
+## Try the workflow
+
+Continue with an empty name to see validation. Enter a name and owner, set the schedule and budget, and save a draft. Refresh this tab and restore it. At review, simulate a failed submission and retry. Open the new project from the success screen.
+
+Example source: docs/practices/__demos__/form/basic.en-US.vue
+
+```vue
+<script setup>
+import { onMounted, reactive, ref, toRef, watch } from 'vue'
+import {
+  Button as CButton,
+  Card as CCard,
+  Checkbox as CCheckbox,
+  ConfigProvider as CConfigProvider,
+  Date as CDate,
+  cedarEnUS,
+  Form as CForm,
+  FormItem as CFormItem,
+  Grid as CGrid,
+  GridItem as CGridItem,
+  Input as CInput,
+  InputNumber as CInputNumber,
+  PageHeader as CPageHeader,
+  Result as CResult,
+  Select as CSelect,
+  Space as CSpace,
+  Step as CStep,
+  Steps as CSteps,
+  Textarea as CTextarea,
+  TypographyParagraph as CTypographyParagraph,
+} from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'cedar-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const activity = toRef(sample, 'activity')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function href(page, query = {}) {
+  const current = typeof window === 'undefined' ? '' : window.location.pathname
+  const marker = '/en/practices/'
+  const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
+  const search = new URLSearchParams(query).toString()
+  return base + marker + page + '/' + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [{ required: true, whitespace: true, message: 'This field is required.' }]
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+const step = ref(0)
+
+const failNext = ref(false)
+
+const committed = ref(null)
+
+const formMessage = ref('Enter the project information, set a schedule and budget, then review your request.')
+
+onMounted(() => {
+  if (savedDraft.value) formMessage.value = 'A saved draft is available. Restore it to continue.'
+})
+
+function next({ errors } = {}) {
+  if (errors) {
+    formMessage.value = 'Complete the required fields.'
+    return
+  }
+  if (step.value === 1 && projectError(draft.value)) {
+    formMessage.value = projectError(draft.value)
+    return
+  }
+  step.value++
+  formMessage.value =
+    step.value === 2 ? 'Review your request. You can still go back and edit it.' : 'Set the project schedule.'
+}
+
+function saveDraft() {
+  savedDraft.value = JSON.parse(JSON.stringify(draft.value))
+  formMessage.value = 'Draft saved. Return to this page or refresh this tab to restore it.'
+}
+
+function restoreDraft() {
+  if (savedDraft.value) {
+    draft.value = JSON.parse(JSON.stringify(savedDraft.value))
+    step.value = 0
+    formMessage.value = 'Your saved draft has been restored.'
+  }
+}
+
+function submit() {
+  if (failNext.value) {
+    failNext.value = false
+    formMessage.value = 'Save failed. Your entries are still here. Retry to submit the request.'
+    return
+  }
+  const row = saveProject(draft.value)
+  if (!row) {
+    formMessage.value = projectError(draft.value)
+    return
+  }
+  committed.value = row
+  savedDraft.value = null
+  step.value = 3
+  formMessage.value = 'Project created. Open it in the list, cards or dashboard.'
+}
+
+function resetForm() {
+  step.value = 0
+  draft.value = fresh()
+  committed.value = null
+  failNext.value = false
+  formMessage.value = 'Form cleared. Existing projects are unchanged.'
+}
+</script>
+<template>
+  <c-config-provider :locale="cedarEnUS">
+    <c-space class="practice-page" direction="column" block size="lg"
+      ><c-page-header
+        title="New project request"
+        subtitle="Project information → Plan and budget → Review → Complete"
+        :show-back="false"
+        ><template #extra
+          ><c-space wrap><c-button @click="resetForm">Clear form</c-button></c-space></template
+        ></c-page-header
+      ><c-space wrap size="sm"
+        ><c-button @click="go('dashboard')">Dashboard</c-button><c-button @click="go('list')">Project list</c-button
+        ><c-button @click="go('card')">Card view</c-button
+        ><c-button status="primary" @click="go('form')">New request</c-button></c-space
+      ><c-card
+        ><c-steps :model-value="step + 1"
+          ><c-step>Project information</c-step><c-step>Plan and budget</c-step><c-step>Review</c-step
+          ><c-step>Complete</c-step></c-steps
+        ></c-card
+      ><c-card v-if="step === 0" title="Project information"
+        ><c-form :model="draft" layout="vertical" @submit="next"
+          ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><c-grid-item
+              ><c-form-item label="Project name" field="name" :rules="required" feedback
+                ><c-input
+                  v-model="draft.name"
+                  edit-mode="direct"
+                  placeholder="Project name" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Owner" field="owner" :rules="required" feedback
+                ><c-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Category" field="category"
+                ><c-select
+                  v-model="draft.category"
+                  :options="categories"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Priority" field="priority"
+                ><c-select
+                  v-model="draft.priority"
+                  :options="priorities"
+                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+          ><c-space wrap
+            ><c-button html-type="submit" status="primary">Next: plan and budget</c-button
+            ><c-button @click="saveDraft">Save draft</c-button
+            ><c-button :disabled="!savedDraft" @click="restoreDraft">Restore draft</c-button></c-space
+          ></c-form
+        ></c-card
+      ><c-card v-else-if="step === 1" title="Plan and budget"
+        ><c-form :model="draft" layout="vertical" @submit="next"
+          ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><c-grid-item
+              ><c-form-item label="Start date" field="startDate"
+                ><c-date
+                  v-model="draft.startDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Due date" field="dueDate"
+                ><c-date
+                  v-model="draft.dueDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Project budget (CNY)" field="budget"
+                ><c-input-number
+                  v-model="draft.budget"
+                  :min="0"
+                  :precision="2"
+                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+          ><c-form-item label="Description" field="description"
+            ><c-textarea
+              v-model="draft.description"
+              edit-mode="direct"
+              placeholder="Goals, deliverables and acceptance criteria" /></c-form-item
+          ><c-space wrap
+            ><c-button html-type="submit" status="primary">Next: review</c-button
+            ><c-button @click="step = 0">Back</c-button><c-button @click="saveDraft">Save draft</c-button></c-space
+          ></c-form
+        ></c-card
+      ><c-card v-else-if="step === 2" title="Review your request"
+        ><c-space direction="column" block
+          ><c-typography-paragraph>Project: {{ draft.name }} · Owner: {{ draft.owner }}</c-typography-paragraph
+          ><c-typography-paragraph
+            >Category: {{ draft.category }} · Priority: {{ draft.priority }} · Budget:
+            {{ money(draft.budget) }} CNY</c-typography-paragraph
+          ><c-typography-paragraph
+            >Schedule: {{ draft.startDate || 'Unscheduled' }} to
+            {{ draft.dueDate || 'Unscheduled' }}</c-typography-paragraph
+          ><c-typography-paragraph>Description: {{ draft.description || 'Not provided' }}</c-typography-paragraph
+          ><c-checkbox v-model="failNext">Simulate a failed submission</c-checkbox
+          ><c-space wrap
+            ><c-button status="primary" @click="submit">{{
+              formMessage.includes('failed') ? 'Retry submission' : 'Create project'
+            }}</c-button
+            ><c-button @click="step = 0">Back to edit</c-button></c-space
+          ></c-space
+        ></c-card
+      ><c-card v-else
+        ><c-result status="success" title="Project created" :subtitle="committed.key + ' · ' + committed.name"
+          ><template #extra
+            ><c-space wrap
+              ><c-button status="primary" @click="go('detail', { project: committed.key })"
+                >View project details</c-button
+              ><c-button @click="go('list')">Back to project list</c-button
+              ><c-button @click="resetForm">Create another</c-button></c-space
+            ></template
+          ></c-result
+        ></c-card
+      ><c-typography-paragraph role="status" aria-live="polite">{{ formMessage }}</c-typography-paragraph></c-space
+    >
+  </c-config-provider>
+</template>
+<style scoped>
+.practice-page {
+  width: 100%;
+  min-width: 0;
+}
+.practice-page :deep(.c-grid-item) {
+  min-width: 0;
+}
+.practice-page :deep(.c-grid) {
+  width: 100%;
+}
+.practice-page :deep(.c-space__item) {
+  min-width: 0;
+}
+</style>
+```
+
+## Use this example in a project
+
+Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
+
+To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
+
+[Project details](llms/en-US/practices/detail.md)
+
+---
+
+Document: llms/en-US/practices/list.md
+
+<!-- Source: docs/en/practices/list.md; locale: en-US; page: /en/practices/list/ -->
+
+# Project list
+
+## When to use
+
+Use a searchable list when operators need to find records by several criteria and act on the results. Keep the draft filters, applied filters and selected rows separate so that each batch action has a clear scope.
+
+## Try the workflow
+
+Search by project name, owner or ID and combine category and status filters. Edit a project, select multiple rows and archive them. Turn on “Show archived projects”, search again and restore a record. CSV export includes the filtered results across all pages.
+
+Example source: docs/practices/__demos__/list/basic.en-US.vue
+
+```vue
+<script setup>
+import { computed, onMounted, reactive, ref, toRef, watch } from 'vue'
+import {
+  Button as CButton,
+  Card as CCard,
+  Checkbox as CCheckbox,
+  ConfigProvider as CConfigProvider,
+  Date as CDate,
+  Dialog as CDialog,
+  cedarEnUS,
+  Empty as CEmpty,
+  Form as CForm,
+  FormItem as CFormItem,
+  Grid as CGrid,
+  GridItem as CGridItem,
+  Input as CInput,
+  InputNumber as CInputNumber,
+  Link as CLink,
+  PageHeader as CPageHeader,
+  Pagination as CPagination,
+  Progress as CProgress,
+  Select as CSelect,
+  Space as CSpace,
+  Statistic as CStatistic,
+  Table as CTable,
+  Tag as CTag,
+  Textarea as CTextarea,
+  TypographyParagraph as CTypographyParagraph,
+} from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'cedar-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+function deliverProject(row) {
+  row.tasks.forEach((task) => {
+    task.done = true
+  })
+  row.status = 'Completed'
+  row.progress = 100
+  record(row.key, `Project delivered: ${row.name}`)
+}
+
+function setArchived(ids, archived = true) {
+  rows.value
+    .filter((row) => ids.includes(row.key))
+    .forEach((row) => {
+      row.archived = archived
+      record(row.key, `${archived ? 'Archived' : 'Restored'} project: ${row.name}`)
+    })
+}
+
+function resetWorkspace() {
+  rows.value = initialProjects()
+  favorites.value = []
+  savedDraft.value = null
+  latest.value = null
+  activity.value = []
+
+  record('', 'Sample workspace restored')
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const statusOptions = ['All', 'Not started', 'In progress', 'Completed'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categoryOptions = [{ value: 'All', label: 'All categories' }, ...categories]
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const pageRows = computed(() => filtered.value.slice((current.value - 1) * 4, current.value * 4))
+
+watch(
+  () => filtered.value.length,
+  (length) => {
+    current.value = Math.min(current.value, Math.max(1, Math.ceil(length / 4)))
+  },
+  { flush: 'sync' },
+)
+
+const done = computed(() => projects.value.filter((row) => row.status === 'Completed').length)
+
+const budget = computed(() => projects.value.reduce((sum, row) => sum + row.budget, 0))
+
+const overdue = computed(
+  () => projects.value.filter((row) => row.status !== 'Completed' && row.dueDate && row.dueDate < day(0)).length,
+)
+
+const activeKey = ref(null)
+
+const detailOpen = ref(false)
+
+const createOpen = ref(false)
+
+const archiveOpen = ref(false)
+
+const editingKey = ref(null)
+
+const pendingArchive = ref([])
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function finish(row) {
+  deliverProject(row)
+  notice.value = `‘${row.name}’ is complete. Metrics and details are up to date.`
+}
+
+function finishSelected() {
+  const batch = filtered.value.filter((row) => selected.value.includes(row.key))
+  batch.forEach(deliverProject)
+  notice.value = `Completed ${batch.length} selected projects.`
+  selected.value = []
+}
+
+function startCreate() {
+  editingKey.value = null
+  draft.value = fresh()
+  createOpen.value = true
+}
+
+function startEdit(row) {
+  editingKey.value = row.key
+  draft.value = clone(row)
+  createOpen.value = true
+}
+
+function create({ errors } = {}) {
+  if (errors || projectError(draft.value)) {
+    notice.value = errors ? 'Check the required fields.' : projectError(draft.value)
+    return null
+  }
+  const row = saveProject(draft.value, editingKey.value)
+  if (!row) return null
+  const editing = Boolean(editingKey.value)
+  createOpen.value = false
+  clear()
+  notice.value = `${editing ? 'Saved' : 'Created'} ${row.name}.`
+  return row
+}
+
+function requestArchive(ids) {
+  pendingArchive.value = ids
+  archiveOpen.value = true
+}
+
+function confirmArchive() {
+  setArchived(pendingArchive.value)
+  selected.value = []
+  archiveOpen.value = false
+  notice.value = 'Projects archived. Use the archive filter to restore them.'
+}
+
+function restore(row) {
+  setArchived([row.key], false)
+  notice.value = `Restored ${row.name}.`
+}
+
+function reset() {
+  resetWorkspace()
+  clear()
+  activeKey.value = null
+  detailOpen.value = false
+  createOpen.value = false
+  selected.value = []
+  notice.value = 'Sample workspace reset.'
+}
+
+function csv() {
+  const escape = (value) =>
+    `"${String(typeof value === 'string' && /^[=+@-]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`
+  return (
+    '\ufeff' +
+    [
+      ['Project ID', 'Project name', 'Owner', 'Category', 'Status', 'Budget', 'Due date'],
+      ...filtered.value.map((row) => [row.key, row.name, row.owner, row.category, row.status, row.budget, row.dueDate]),
+    ]
+      .map((line) => line.map(escape).join(','))
+      .join('\r\n')
+  )
+}
+
+function exportCsv() {
+  const url = URL.createObjectURL(new Blob([csv()], { type: 'text/csv;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'Project search results.csv'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  notice.value = `Exported ${filtered.value.length} matching records.`
+}
+
+function href(page, query = {}) {
+  const current = typeof window === 'undefined' ? '' : window.location.pathname
+  const marker = '/en/practices/'
+  const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
+  const search = new URLSearchParams(query).toString()
+  return base + marker + page + '/' + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [{ required: true, whitespace: true, message: 'This field is required.' }]
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+const columns = [
+  { title: 'Project / ID', slotName: 'project' },
+  { title: 'Owner', dataIndex: 'owner' },
+  { title: 'Progress and status', slotName: 'state' },
+  { title: 'Budget', slotName: 'budget' },
+  { title: 'Due date', dataIndex: 'dueDate' },
+  { title: 'Actions', slotName: 'actions' },
+]
+</script>
+<template>
+  <c-config-provider :locale="cedarEnUS">
+    <c-space class="practice-page" direction="column" block size="lg"
+      ><c-page-header
+        title="Project management"
+        subtitle="Search, edit, deliver and archive projects in one list"
+        :show-back="false"
+        ><template #extra
+          ><c-space wrap
+            ><c-button @click="exportCsv">Export filtered results</c-button
+            ><c-button @click="reset">Reset workspace</c-button
+            ><c-button status="primary" @click="startCreate">Quick create</c-button></c-space
+          ></template
+        ></c-page-header
+      ><c-space wrap size="sm"
+        ><c-button @click="go('dashboard')">Dashboard</c-button><c-button @click="go('list')">Project list</c-button
+        ><c-button @click="go('card')">Card view</c-button
+        ><c-button status="primary" @click="go('form')">New request</c-button></c-space
+      ><c-typography-paragraph
+        >Local sample workspace · Changes are shared across these pages for this tab. You can restore archived projects.
+        Reset restores the sample data.</c-typography-paragraph
+      ><c-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
+        ><c-grid-item
+          ><c-card><c-statistic title="Active projects" :value="projects.length" /></c-card></c-grid-item
+        ><c-grid-item
+          ><c-card><c-statistic title="Delivered" :value="done" /></c-card></c-grid-item
+        ><c-grid-item
+          ><c-card><c-statistic title="Overdue" :value="overdue" /></c-card></c-grid-item
+        ><c-grid-item
+          ><c-card
+            ><c-statistic
+              title="Total budget (CNY)"
+              :value="budget"
+              show-group-separator /></c-card></c-grid-item></c-grid
+      ><c-card title="Filter projects"
+        ><c-form :model="query" layout="vertical" @submit="search"
+          ><c-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
+            ><c-grid-item
+              ><c-form-item label="Keyword"
+                ><c-input
+                  v-model="query.keyword"
+                  placeholder="Project name, ID, owner or category"
+                  edit-mode="direct"
+                  clearable /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Project status"
+                ><c-select
+                  v-model="query.status"
+                  :options="statusOptions"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Category"
+                ><c-select
+                  v-model="query.category"
+                  :options="categoryOptions"
+                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+          ><c-space wrap
+            ><c-checkbox v-model="query.archived" edit-mode="direct">Show archived projects</c-checkbox
+            ><c-checkbox v-model="query.favorites" edit-mode="direct">Favorites only</c-checkbox
+            ><c-button html-type="submit" status="primary">Search projects</c-button
+            ><c-button @click="clear">Clear filters</c-button></c-space
+          ></c-form
+        ></c-card
+      ><c-card title="Project register"
+        ><template #title-action
+          ><c-space wrap
+            ><c-button :disabled="!selected.length || applied.archived" @click="finishSelected"
+              >Deliver selected ({{ selected.length }})</c-button
+            ><c-button :disabled="!selected.length || applied.archived" @click="requestArchive([...selected])"
+              >Archive selected</c-button
+            ></c-space
+          ></template
+        ><c-table
+          :columns="columns"
+          :data="pageRows"
+          :pagination="false"
+          row-key="key"
+          v-model:selected-keys="selected"
+          :row-selection="{ type: 'checkbox', showCheckedAll: true }"
+          ><template #project="{ record }"
+            ><c-space direction="column" size="xs"
+              ><c-link
+                :href="href('detail', { project: record.key })"
+                @click.prevent="go('detail', { project: record.key })"
+                >{{ record.name }}</c-link
+              ><c-tag>{{ record.key }} · {{ record.category }}</c-tag></c-space
+            ></template
+          ><template #state="{ record }"
+            ><c-space direction="column" block size="xs"
+              ><c-tag :status="record.status === 'Completed' ? 'success' : 'primary'">{{ record.status }}</c-tag
+              ><c-progress :percent="record.progress" /></c-space></template
+          ><template #budget="{ record }">{{ money(record.budget) }} CNY</template
+          ><template #actions="{ record }"
+            ><c-space wrap
+              ><c-button size="sm" @click="go('detail', { project: record.key })">Details</c-button
+              ><c-button v-if="!record.archived" size="sm" @click="startEdit(record)">Edit</c-button
+              ><c-button
+                v-if="!record.archived"
+                size="sm"
+                :disabled="record.status === 'Completed'"
+                @click="finish(record)"
+                >Deliver</c-button
+              ><c-button v-if="record.archived" size="sm" @click="restore(record)">Restore</c-button
+              ><c-button v-else size="sm" @click="requestArchive([record.key])">Archive</c-button></c-space
+            ></template
+          ></c-table
+        ><c-empty
+          v-if="!filtered.length"
+          description="No matching projects. Clear the filters to see all projects." /><template #footer
+          ><c-pagination v-model="current" :total="filtered.length" :page-size="4" /></template></c-card
+      ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph
+      ><c-dialog
+        v-model:open="createOpen"
+        :title="editingKey ? 'Edit project details' : 'Create a project'"
+        :footer="false"
+        :unmount-on-close="true"
+        ><c-form :model="draft" layout="vertical" @submit="create"
+          ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><c-grid-item
+              ><c-form-item label="Project name" field="name" :rules="required" feedback
+                ><c-input
+                  v-model="draft.name"
+                  edit-mode="direct"
+                  placeholder="Project name" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Owner" field="owner" :rules="required" feedback
+                ><c-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Category" field="category"
+                ><c-select
+                  v-model="draft.category"
+                  :options="categories"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Priority" field="priority"
+                ><c-select
+                  v-model="draft.priority"
+                  :options="priorities"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Start date" field="startDate"
+                ><c-date
+                  v-model="draft.startDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Due date" field="dueDate"
+                ><c-date
+                  v-model="draft.dueDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="direct" /></c-form-item></c-grid-item
+            ><c-grid-item
+              ><c-form-item label="Project budget (CNY)" field="budget"
+                ><c-input-number
+                  v-model="draft.budget"
+                  :min="0"
+                  :precision="2"
+                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
+          ><c-form-item label="Description" field="description"
+            ><c-textarea
+              v-model="draft.description"
+              edit-mode="direct"
+              placeholder="Goals, deliverables and acceptance criteria" /></c-form-item
+          ><c-space wrap
+            ><c-button html-type="submit" status="primary">{{
+              editingKey ? 'Save project' : 'Create project'
+            }}</c-button
+            ><c-button @click="createOpen = false">Cancel</c-button></c-space
+          ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph></c-form
+        ></c-dialog
+      ><c-dialog v-model:open="archiveOpen" title="Archive selected projects?" :footer="false"
+        ><c-space direction="column" block
+          ><c-typography-paragraph
+            >Archive the selected projects? Their tasks and history are kept. Restore them using the ‘Archived’
+            filter.</c-typography-paragraph
+          ><c-space wrap
+            ><c-button status="warning" @click="confirmArchive">Confirm archive</c-button
+            ><c-button @click="archiveOpen = false">Keep project</c-button></c-space
+          ></c-space
+        ></c-dialog
+      ></c-space
+    >
+  </c-config-provider>
+</template>
+<style scoped>
+.practice-page {
+  width: 100%;
+  min-width: 0;
+}
+.practice-page :deep(.c-grid-item) {
+  min-width: 0;
+}
+.practice-page :deep(.c-grid) {
+  width: 100%;
+}
+.practice-page :deep(.c-space__item) {
+  min-width: 0;
+}
+</style>
+```
+
+## Use this example in a project
+
+Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
+
+To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
+
+[Project details](llms/en-US/practices/detail.md)
+
+---
+
+Document: llms/en-US/practices/result.md
+
+<!-- Source: docs/en/practices/result.md; locale: en-US; page: /en/practices/result/ -->
+
+# Results and recovery
+
+## When to use
+
+Use a result page when an operation has ended and the user needs a clear next action. Offer a retry for a temporary failure, link to the list for a missing record, or start a request when there are no projects.
+
+## Try the workflow
+
+Create a project in the form first. In the result selector, try a service error and retry, then try restricted access, a missing project and the empty state. On success, open the latest saved project. These states simulate responses locally.
+
+Example source: docs/practices/__demos__/result/basic.en-US.vue
+
+```vue
+<script setup>
+import { computed, onMounted, reactive, ref, toRef, watch } from 'vue'
+import {
+  Button as CButton,
+  Card as CCard,
+  ConfigProvider as CConfigProvider,
+  cedarEnUS,
+  Form as CForm,
+  FormItem as CFormItem,
+  PageHeader as CPageHeader,
+  Result as CResult,
+  Select as CSelect,
+  Space as CSpace,
+  TypographyParagraph as CTypographyParagraph,
+} from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+const storageKey = 'cedar-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const latest = toRef(sample, 'latest')
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const params = ref({})
+
+onMounted(() => {
+  params.value = Object.fromEntries(new URLSearchParams(window.location.search))
+})
+
+function href(page, query = {}) {
+  const current = typeof window === 'undefined' ? '' : window.location.pathname
+  const marker = '/en/practices/'
+  const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
+  const search = new URLSearchParams(query).toString()
+  return base + marker + page + '/' + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const state = ref('success')
+
+onMounted(() => {
+  state.value = String(params.value.state || 'success')
+})
+
+const retries = ref(0)
+
+const lastProject = computed(() => rows.value.find((row) => row.key === (params.value.project || latest.value)))
+
+const resultOptions = [
+  { value: 'success', label: 'Success' },
+  { value: '500', label: 'Service error' },
+  { value: '403', label: 'Access denied' },
+  { value: '404', label: 'Project not found' },
+  { value: 'empty', label: 'No projects' },
+]
+
+const content = computed(
+  () =>
+    ({
+      success: [
+        'Success',
+        lastProject.value
+          ? `${lastProject.value.key} · ${lastProject.value.name}`
+          : 'Return to the project list or start a new request.',
+      ],
+      500: ['Could not save', 'This example simulates a temporary failure. Retry to continue.'],
+      403: ['Access restricted', 'This example simulates restricted access. Return to the dashboard.'],
+      404: ['Project not found', 'Choose a project from the list to open its current details.'],
+      empty: ['No projects yet', 'Create a request to start a project with a delivery checklist.'],
+    })[state.value] || ['Unknown result', 'Select a result below.'],
+)
+
+function recover() {
+  if (state.value === '500') {
+    retries.value++
+    state.value = 'success'
+    notice.value = `Retry ${retries.value} succeeded.`
+  } else if (state.value === 'empty') go('form')
+  else go('list')
+}
+</script>
+<template>
+  <c-config-provider :locale="cedarEnUS">
+    <c-space class="practice-page" direction="column" block size="lg"
+      ><c-page-header
+        title="Results and recovery"
+        subtitle="Choose the next action for a project or recover from an error"
+        :show-back="false"
+        ><template #extra><c-space wrap></c-space></template></c-page-header
+      ><c-space wrap size="sm"
+        ><c-button @click="go('dashboard')">Dashboard</c-button><c-button @click="go('list')">Project list</c-button
+        ><c-button @click="go('card')">Card view</c-button
+        ><c-button status="primary" @click="go('form')">New request</c-button></c-space
+      ><c-card title="View result"
+        ><c-form layout="vertical"
+          ><c-form-item label="Result to preview"
+            ><c-select v-model="state" :options="resultOptions" edit-mode="direct" /></c-form-item></c-form></c-card
+      ><c-card
+        ><c-result
+          :status="resultOptions.some((item) => item.value === state) ? state : 'warning'"
+          :title="content[0]"
+          :subtitle="content[1]"
+          ><template #extra
+            ><c-space wrap
+              ><c-button status="primary" @click="recover">{{
+                state === '500' ? 'Retry' : state === 'empty' ? 'New project request' : 'Back to project list'
+              }}</c-button
+              ><c-button v-if="state === 'success' && lastProject" @click="go('detail', { project: lastProject.key })"
+                >View latest project</c-button
+              ><c-button @click="go('dashboard')">Back to dashboard</c-button></c-space
+            ></template
+          ></c-result
+        ></c-card
+      ><c-typography-paragraph role="status" aria-live="polite">{{ notice }}</c-typography-paragraph></c-space
+    >
+  </c-config-provider>
+</template>
+<style scoped>
+.practice-page {
+  width: 100%;
+  min-width: 0;
+}
+.practice-page :deep(.c-grid-item) {
+  min-width: 0;
+}
+.practice-page :deep(.c-grid) {
+  width: 100%;
+}
+.practice-page :deep(.c-space__item) {
+  min-width: 0;
+}
+</style>
+```
+
+## Use this example in a project
+
+Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
+
+To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
+
+[Multi-step project form](llms/en-US/practices/form.md)
 
 ---
 

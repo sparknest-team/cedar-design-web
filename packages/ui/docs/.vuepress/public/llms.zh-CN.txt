@@ -127,7 +127,7 @@ Documentation language: zh-CN.
 - [i18n](./llms/zh-CN/guide/i18n.md): /guide/i18n/
 - [按需引入](./llms/zh-CN/guide/import-on-demand.md): /guide/import-on-demand/
 - [LLM 文档](./llms/zh-CN/guide/llms.md): /guide/llms/
-- [MCP 接入与故障排查](./llms/zh-CN/guide/mcp.md): /guide/mcp/
+- [MCP 接入](./llms/zh-CN/guide/mcp.md): /guide/mcp/
 - [平台选择与兼容性](./llms/zh-CN/guide/platform.md): /guide/platform/
 - [questions](./llms/zh-CN/guide/questions.md): /guide/questions/
 - [快速开始](./llms/zh-CN/guide/quickstart.md): /guide/quickstart/
