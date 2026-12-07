@@ -43,7 +43,10 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
   await once(listener, 'listening')
   t.after(() => new Promise((resolve) => listener.close(resolve)))
   const client = new Client({ name: 'http-test', version: '1.0.0' })
-  const url = new URL(`http://127.0.0.1:${listener.address().port}/mcp`)
+  const url = new URL(`http://127.0.0.1:${listener.address().port}/vue/mcp`)
+  for (const path of ['/mcp', '/react/mcp']) {
+    assert.equal((await fetch(new URL(path, url), { method: 'POST' })).status, 404)
+  }
   await client.connect(new StreamableHTTPClientTransport(url))
   t.after(() => client.close())
   const call = (name, args) => client.callTool({ name, arguments: args })

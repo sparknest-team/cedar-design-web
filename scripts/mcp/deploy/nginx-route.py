@@ -11,7 +11,7 @@ import tempfile
 TOKENS = re.compile(r'''\#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|(?:\\.|\$\{[^}]*\}|[^\s{};#"'\\])+|[{};]''')
 ROUTE = """
     # Cedar Vue documentation MCP
-    location = /mcp {
+    location = /vue/mcp {
         proxy_pass http://127.0.0.1:4319;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
@@ -103,8 +103,8 @@ def main():
     if ROUTE in part:
         print(f'MCP route already configured in {path}')
         return
-    if any(d[:1] == ['location'] and '/mcp' in d[1:] for d in block['directives']):
-        print(f'Using existing /mcp location in {path}; the HTTPS probe will verify it.')
+    if any(d[:1] == ['location'] and '/vue/mcp' in d[1:] for d in block['directives']):
+        print(f'Using existing /vue/mcp location in {path}; the HTTPS probe will verify it.')
         return
     offset = block['offset']
     original = text.encode(errors='surrogateescape')

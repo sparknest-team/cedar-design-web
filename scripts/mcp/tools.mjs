@@ -9,7 +9,7 @@ function result(text, version, route) {
   if (version)
     content.push({
       type: 'text',
-      text: `@cedar-design/ui-vue@${version}` + (route ? ` · Website: https://cedar.show${route}` : ''),
+      text: `@cedar-design/ui-vue@${version}` + (route ? ` · Website: https://cedar.show/vue${route}` : ''),
     })
   return { content }
 }

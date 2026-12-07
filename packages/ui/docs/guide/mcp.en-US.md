@@ -6,7 +6,7 @@ lang: en-US
 
 # MCP setup
 
-Add a remote MCP server to your coding assistant with the URL `https://cedar.show/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs and Vue examples in Chinese and English for the available releases.
+Add a remote MCP server to your coding assistant with the URL `https://cedar.show/vue/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs and Vue examples in Chinese and English for the available releases.
 
 ## Configure your client
 
@@ -15,7 +15,7 @@ Add a remote MCP server to your coding assistant with the URL `https://cedar.sho
 ```json
 {
   "mcpServers": {
-    "cedar-vue": { "url": "https://cedar.show/mcp" }
+    "cedar-vue": { "url": "https://cedar.show/vue/mcp" }
   }
 }
 ```
@@ -25,7 +25,7 @@ Add a remote MCP server to your coding assistant with the URL `https://cedar.sho
 ```json
 {
   "servers": {
-    "cedar-vue": { "type": "http", "url": "https://cedar.show/mcp" }
+    "cedar-vue": { "type": "http", "url": "https://cedar.show/vue/mcp" }
   }
 }
 ```
@@ -55,6 +55,6 @@ Older snapshots still serve component queries. Practice tools use authored pages
 
 ## Verify the connection and version
 
-- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/mcp`. A connected client lists the six tools above.
+- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/vue/mcp`. A connected client lists the six tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error. Maintainers can backfill a release from its original tag.
 - **A recently edited demo still shows old code**: Query the new release after publication and sync. Library contributors can use the repository's local stdio server to read working-tree edits immediately.

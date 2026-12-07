@@ -22,7 +22,7 @@ export function createHttpApp(directory) {
       throw error
     }
   }
-  app.post('/mcp', async (req, res) => {
+  app.post('/vue/mcp', async (req, res) => {
     if (req.headers.origin && req.headers.origin !== 'https://cedar.show') return res.sendStatus(403)
     const server = new McpServer({ name: 'cedar-vue', version: '1.0.0' })
     server.registerTool(
@@ -53,6 +53,6 @@ export function createHttpApp(directory) {
     await server.connect(transport)
     await transport.handleRequest(req, res, req.body)
   })
-  app.all('/mcp', (_req, res) => res.set('Allow', 'POST').sendStatus(405))
+  app.all('/vue/mcp', (_req, res) => res.set('Allow', 'POST').sendStatus(405))
   return app
 }

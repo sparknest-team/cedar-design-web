@@ -16,6 +16,7 @@ SITE = '''server { listen 80; server_name cedar.show; return 301 https://$host$r
 server {
     listen [::]:443 ssl;
     server_name "cedar.show" www.cedar.show;
+    location = /react/mcp { proxy_pass http://react; }
     location / { add_header X-Example "quoted # and }"; }
 }
 server { listen 443 ssl; server_name maple.show; }

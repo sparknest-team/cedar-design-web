@@ -89,7 +89,7 @@ fi
 healthy=false
 if "${admin[@]}" systemctl restart cedar-mcp.service; then
   for attempt in 1 2 3 4 5; do
-    if "$release/bin/node" "$release/verify-http.mjs" http://127.0.0.1:4319/mcp; then
+    if "$release/bin/node" "$release/verify-http.mjs" http://127.0.0.1:4319/vue/mcp; then
       healthy=true
       break
     fi
@@ -108,5 +108,5 @@ fi
 "${admin[@]}" systemctl enable cedar-mcp.service
 "${admin[@]}" systemctl enable --now cedar-mcp-sync.timer
 "${admin[@]}" python3 "$script_dir/deploy/nginx-route.py" "${site_args[@]}"
-"$release/bin/node" "$release/verify-http.mjs" https://cedar.show/mcp
-echo 'Cedar MCP is available at https://cedar.show/mcp. Snapshot sync is scheduled every five minutes.'
+"$release/bin/node" "$release/verify-http.mjs" https://cedar.show/vue/mcp
+echo 'Cedar MCP is available at https://cedar.show/vue/mcp. Snapshot sync is scheduled every five minutes.'
