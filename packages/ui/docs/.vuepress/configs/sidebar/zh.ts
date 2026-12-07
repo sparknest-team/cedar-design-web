@@ -118,8 +118,7 @@ export const startSideBar: SidebarArrayOptions = [
 ];
 export const aiSideBar: SidebarArrayOptions = [{ text: "AI 与工具", children: [
   { text: "AI 快速开始", link: "/guide/ai/" },
-  { text: "MCP 接入与故障排查", link: "/guide/mcp/" },
-  { text: "CLI 与方案获取", link: "/guide/solutions/" },
+  { text: "MCP 接入", link: "/guide/mcp/" },
   { text: "Skill 与团队规则", link: "/guide/skills/" },
   { text: "工具和内容参考", link: "/guide/tools/" },
   { text: "LLM 文档", link: "/guide/llms/" },

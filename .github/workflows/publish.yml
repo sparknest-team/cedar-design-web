@@ -79,3 +79,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/publish-tags.mjs --push --releases
+      - name: Attach versioned component docs and demos to the Cedar Vue release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/mcp/publish-snapshot.sh

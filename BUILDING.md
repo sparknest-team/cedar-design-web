@@ -145,3 +145,37 @@ CEDAR_SERIES_BUSY_MAX=25 CEDAR_SERIES_STDDEV_MAX=8 \
 CEDAR_SERIES_DIR=/private/tmp/cedar-scheduler-final-scope-series-20261024 \
 /opt/homebrew/bin/node scripts/browser/docs-cold-series.mjs
 ```
+
+## 官网 MCP 部署
+
+官网机器使用 Linux、systemd 和 Nginx。拉取包含部署脚本的 Cedar Vue 代码后，以部署账号在仓库根目录运行：
+
+```sh
+bash scripts/mcp/deploy.sh
+```
+
+准备项目指定版本的 Node（见 `.nvmrc`）、npm、GitHub CLI、Python 3.8+ 和 `flock`，部署账号需要 sudo 权限。Nginx 的 `cedar.show` HTTPS 虚拟主机应已启用。同步任务以部署账号（通过 sudo 调用时为原账号）的身份访问 GitHub Releases，可使用该账号的持久化 `gh` 登录，或以 root 权限在 `/etc/cedar-mcp-sync.env` 中配置只读 `GH_TOKEN` 并设置权限为 0600。仅用于 Git 拉代码的 SSH 密钥不能用于下载 GitHub API 附件。
+
+脚本将服务安装到 `/opt/cedar-mcp`，使用独立的 systemd 用户监听 `127.0.0.1:4319`。它会立即同步一次，启用开机自启和五分钟同步定时器，随后为 Cedar 的 HTTPS 虚拟主机添加精确匹配的 `/vue/mcp` 路由。Nginx 校验或重载失败时会恢复原配置。脚本验证本机及公网入口的工具列表和版本列表；已有快照时，还会从选定版本读取中英文 Select 示例。首次部署时若 Release 还没有快照，验证输出会显示等待首次发布。
+
+如果同一机器存在多个 Cedar HTTPS 配置，可显式指定 `nginx -T` 列出的活动文件，例如：
+
+```sh
+bash scripts/mcp/deploy.sh --nginx-site /etc/nginx/sites-enabled/cedar.show
+```
+
+脚本要求目标 server 块专用于 `cedar.show`（可包含 `www.cedar.show`）。如果与 Maple 等其他域名共用一个 server 块，请先为 Cedar 单独配置 HTTPS 虚拟主机。若该块已有 `/vue/mcp` 路由，脚本会保留它并通过公网请求验证。
+
+### 发版与运维
+
+Cedar Vue 的发布工作流从精确的 `@cedar-design/ui-vue@<version>` tag 生成中英文组件文档与 demo，上传 `<version>.json.gz` 到对应的 GitHub Release。定时器下载尚缺的附件，校验通过后移入 `/srv/cedar/mcp-data`。运行中的服务在下次查询时即可使用新版本。更新 MCP 服务代码后，拉取代码并重跑部署脚本即可。若需要补录旧版，由具有 Release 写权限的发布账号执行 `bash scripts/mcp/publish-snapshot.sh 1.7.0`。
+
+```sh
+systemctl status cedar-mcp.service cedar-mcp-sync.timer
+systemctl list-timers cedar-mcp-sync.timer
+journalctl -u cedar-mcp-sync.service -n 50
+sudo systemctl start cedar-mcp-sync.service
+/opt/cedar-mcp/current/bin/node /opt/cedar-mcp/current/verify-http.mjs https://cedar.show/vue/mcp
+```
+
+确认公网探针通过后，按现有流程发布“AI 与工具”的静态文档。开发机测试使用 `npm ci --prefix scripts/mcp` 和 `npm test --prefix scripts/mcp`；要实时读取工作区，可将 stdio 客户端的命令设为 `node`，参数设为 `scripts/mcp/server.mjs` 的绝对路径。
