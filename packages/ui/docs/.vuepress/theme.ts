@@ -9,6 +9,7 @@ const hostname = process.env.HOSTNAME ?? 'https://xxx.com/pages/cedar-design-web
 export default hopeTheme(
   {
     hostname,
+    pageInfo: false,
 
     author: {
       name: '孟帅、吴甲明',
