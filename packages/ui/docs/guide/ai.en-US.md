@@ -20,7 +20,7 @@ Try this request:
 
 Cedar's business scenarios are its official best practices. For a creation flow with draft recovery, call `search_practices` with a short workflow keyword or the id `form`, then call `get_practice` for that id. Read the workflow, Vue entry and local data and navigation modules. Preserve the paths and use the project's Cedar registration and Vue Router setup. For navigation after submission, retrieve the linked `detail` scenario from the same release.
 
-The six original business pages are authored in Chinese. Request `zh-CN` to read those examples. English component documentation is available independently.
+Pass `locale: "en-US"` for the English dashboard, list, cards, details, multi-step form and results examples. Each English demo can be copied as a single Vue file. For example, search for “draft recovery”, then retrieve the [multi-step project form](/en/practices/form/).
 
 ### Instructions for a project's AGENTS.md
 

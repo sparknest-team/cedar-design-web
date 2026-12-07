@@ -49,7 +49,7 @@ Ask your assistant to read the exact installed version of `@cedar-design/ui-vue`
 
 Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
 
-Older snapshots still serve component queries. Practice tools use authored pages in the requested release and language. For the original Chinese scenarios, explicitly request `zh-CN`. See [AI quick start](/en/guide/ai/) for project instructions.
+Older snapshots still serve component queries. Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](/en/guide/ai/) for project instructions.
 
 ## Troubleshooting
 

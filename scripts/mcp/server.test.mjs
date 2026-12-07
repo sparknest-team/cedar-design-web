@@ -80,3 +80,23 @@ test('discover the official draft workflow and return the entry and every import
   }
   assert.equal((await call('get_practice', { practice: '../form' })).isError, true)
 })
+
+test('English scenario search and detail return the English page and its standalone site demo', async (t) => {
+  const client = await connect(t)
+  const call = (name, args) => client.callTool({ name, arguments: { locale: 'en-US', ...args } })
+  const hits = await call('search_practices', { query: 'draft recovery' })
+  assert.match(hits.content[0].text, /^form — Multi-step project form/)
+  const all = await call('search_practices', {})
+  const docs = new URL('../../packages/ui/docs/', import.meta.url)
+  for (const id of ['dashboard', 'list', 'card', 'detail', 'form', 'result']) {
+    assert.ok(all.content[0].text.includes(id + ' —'))
+    const { content } = await call('get_practice', { practice: id })
+    const path = 'practices/__demos__/' + id + '/basic.en-US.vue'
+    const markdown = await readFile(new URL('en/practices/' + id + '.md', docs), 'utf8')
+    const source = await readFile(new URL(path, docs), 'utf8')
+    assert.ok(content[0].text.includes(markdown))
+    assert.ok(markdown.includes('<demo src="../../' + path + '">'))
+    assert.deepEqual(content.slice(2).map((block) => block.text), [path + '\n\n' + source])
+    assert.doesNotMatch(source, /from\s+['"]\.|\p{Script=Han}/u)
+  }
+})

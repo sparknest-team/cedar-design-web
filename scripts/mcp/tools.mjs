@@ -72,7 +72,7 @@ export function registerTools(server, load, versionInput = {}) {
           locale +
           '\nEntry: ' +
           page.entries.join(', ') +
-          '\nUse Vue 3, vue-router and registered Cedar Vue components. Preserve relative paths. For cross-page flows retrieve the linked scenarios in the same version.\n' +
+          '\nUse the dependencies shown in the example and preserve relative paths. For cross-page flows retrieve the linked scenarios in the same version.\n' +
           routes,
       })
       for (const path of page.files) response.content.push({ type: 'text', text: path + '\n\n' + files[path] })
