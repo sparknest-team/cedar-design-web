@@ -1,10 +1,10 @@
 ---
-title: MCP setup and troubleshooting
+title: MCP setup
 permalink: /en/guide/mcp/
 lang: en-US
 ---
 
-# MCP setup and troubleshooting
+# MCP setup
 
 Add a remote MCP server to your coding assistant with the URL `https://cedar.show/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs and Vue examples in Chinese and English for the available releases.
 
@@ -38,6 +38,8 @@ Ask your assistant to read the exact installed version of `@cedar-design/ui-vue`
 
 > Use Cedar Vue MCP to read the English Select documentation for my installed version. Fetch the multiple-selection demo referenced on that page and return the Vue source and version.
 
+## Find components and business examples
+
 | Tool | Purpose |
 | --- | --- |
 | `list_versions` | List releases synced to the website |
@@ -51,7 +53,7 @@ Pass the same `version` and `locale` to all lookup tools. The default locale is 
 
 Older snapshots still serve component queries. Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](/en/guide/ai/) for project instructions.
 
-## Troubleshooting
+## Verify the connection and version
 
 - **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/mcp`. A connected client lists the six tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error. Maintainers can backfill a release from its original tag.
