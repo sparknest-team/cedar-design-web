@@ -9,7 +9,7 @@ actions:
     link: /guide/quickstart/
     type: primary
   - text: 探索移动端 Maple ↗
-    link: https://maple.show
+    link: https://maple.show/vue/zh-CN/
     type: default
 features:
   - title: 双端同构
@@ -35,7 +35,7 @@ Cedar 是 Maple 的桌面端同构组件库。两端对齐组件 API、交互语
 | 面向场景 | 桌面端 · 鼠标与键盘 | 移动端 · 触控操作 |
 | 组件约定 | 统一 API 与行为语义 | 统一 API 与行为语义 |
 | 主题体系 | 语义 Token · 品牌定制 · 亮暗主题 | 语义 Token · 品牌定制 · 亮暗主题 |
-| 开始探索 | 当前站点 | [前往 Maple ↗](https://maple.show) |
+| 开始探索 | 当前站点 | [前往 Maple ↗](https://maple.show/vue/zh-CN/) |
 
 ## 从 Cedar 开始
 
@@ -43,7 +43,7 @@ Cedar 是 Maple 的桌面端同构组件库。两端对齐组件 API、交互语
 pnpm add @cedar-design/ui-vue
 ```
 
-按照[快速上手](/guide/quickstart/)完成安装、组件引入和样式配置。移动端应用可前往 [Maple Design Mobile](https://maple.show)。
+按照[快速上手](/guide/quickstart/)完成安装、组件引入和样式配置。移动端应用可前往 [Maple Design Mobile](https://maple.show/vue/zh-CN/)。
 
 ## 贡献者
 

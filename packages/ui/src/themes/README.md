@@ -104,7 +104,7 @@ import { Themes } from '@cedar-design/ui-vue'
 | `--c-color-border-1` … `--c-color-border-4` | 边框语义 |
 | `--c-color-scheme` / `--c-color-body` / `--c-color-text` | 主题切换 / body |
 
-完整色阶见 [色板 Palette](/components/palette/)，语义工具类见 [颜色 Color](/components/style/color/)。
+完整色阶见 [色板 Palette](/guide/style/palette/)，语义工具类见 [颜色 Color](/guide/style/color/)。
 
 <!-- component-css-variables:start -->
 

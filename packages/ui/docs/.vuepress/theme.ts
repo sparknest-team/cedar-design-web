@@ -27,13 +27,13 @@ export default hopeTheme(
     // docsDir: 'demo/theme-docs/src',
 
     locales: {
-      '/en/': {
+      '/en-US/': {
         selectLanguageName: 'English',
         navbar: translateNavigation(zhNavBar),
         sidebar: enSideBar,
         prevLink: false, nextLink: false,
       },
-      '/': {
+      '/zh-CN/': {
         selectLanguageName: '简体中文',
         // Navbar
         navbar: zhNavBar,
@@ -50,7 +50,7 @@ export default hopeTheme(
       // Cedar supplies its own SVG icons; the theme icon plugin loads Iconify from a CDN.
       icon: false,
       activeHeaderLinks: false,
-      redirect: { switchLocale: false },
+      redirect: { switchLocale: false, config: { '/': '/zh-CN/' } },
       photoSwipe: false,
       components: {
         components: ['Badge', 'VPCard'],

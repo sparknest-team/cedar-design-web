@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/style/atomic-usage/
+permalink: /en/guide/style/atomic-usage/
 ---
 
 # Style Atomic Usage

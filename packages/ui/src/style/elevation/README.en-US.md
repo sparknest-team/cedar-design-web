@@ -1,6 +1,6 @@
 ---
 lang: en-US
-permalink: /en/components/style/elevation/
+permalink: /en/guide/style/elevation/
 ---
 
 # Style Elevation

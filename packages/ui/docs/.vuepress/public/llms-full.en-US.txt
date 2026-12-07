@@ -10,7 +10,7 @@ Documentation language: en-US.
 
 Document: llms/en-US/changelog.md
 
-<!-- Source: docs/guide/changelog.en-US.md; locale: en-US; page: /en/changelog/ -->
+<!-- Source: docs/guide/changelog.en-US.md; locale: en-US; page: /en-US/changelog/ -->
 
 # Changelog
 
@@ -20,21 +20,17 @@ Document: llms/en-US/changelog.md
 
 Document: llms/en-US/components.md
 
-<!-- Source: docs/en/components/README.md; locale: en-US; page: /en/components/ -->
+<!-- Source: docs/en/components/README.md; locale: en-US; page: /en-US/components/ -->
 
 # Components
 
 <Catalog base="/en/components/" :level="1" hide-heading />
 
-## Style utilities
-
-<Catalog base="/en/components/style/" :level="1" hide-heading />
-
 ---
 
 Document: llms/en-US/components/affix.md
 
-<!-- Source: src/affix/README.en-US.md; locale: en-US; page: /en/components/affix/ -->
+<!-- Source: src/affix/README.en-US.md; locale: en-US; page: /en-US/components/affix/ -->
 
 # Affix
 
@@ -395,7 +391,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/alert.md
 
-<!-- Source: src/alert/README.en-US.md; locale: en-US; page: /en/components/alert/ -->
+<!-- Source: src/alert/README.en-US.md; locale: en-US; page: /en-US/components/alert/ -->
 
 # Alert
 
@@ -944,7 +940,7 @@ Built-in motion follows `prefers-reduced-motion: reduce`. Reduced motion does no
 
 Document: llms/en-US/components/anchor.md
 
-<!-- Source: src/anchor/README.en-US.md; locale: en-US; page: /en/components/anchor/ -->
+<!-- Source: src/anchor/README.en-US.md; locale: en-US; page: /en-US/components/anchor/ -->
 
 # Anchor
 
@@ -1211,7 +1207,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/auto-complete.md
 
-<!-- Source: src/auto-complete/README.en-US.md; locale: en-US; page: /en/components/auto-complete/ -->
+<!-- Source: src/auto-complete/README.en-US.md; locale: en-US; page: /en-US/components/auto-complete/ -->
 
 # AutoComplete
 
@@ -1900,7 +1896,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/avatar.md
 
-<!-- Source: src/avatar/README.en-US.md; locale: en-US; page: /en/components/avatar/ -->
+<!-- Source: src/avatar/README.en-US.md; locale: en-US; page: /en-US/components/avatar/ -->
 
 # Avatar
 
@@ -2551,7 +2547,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/components/back-top.md
 
-<!-- Source: src/back-top/README.en-US.md; locale: en-US; page: /en/components/back-top/ -->
+<!-- Source: src/back-top/README.en-US.md; locale: en-US; page: /en-US/components/back-top/ -->
 
 # BackTop
 
@@ -2978,7 +2974,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/badge.md
 
-<!-- Source: src/badge/README.en-US.md; locale: en-US; page: /en/components/badge/ -->
+<!-- Source: src/badge/README.en-US.md; locale: en-US; page: /en-US/components/badge/ -->
 
 # Badge
 
@@ -3533,7 +3529,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/breadcrumb.md
 
-<!-- Source: src/breadcrumb/README.en-US.md; locale: en-US; page: /en/components/breadcrumb/ -->
+<!-- Source: src/breadcrumb/README.en-US.md; locale: en-US; page: /en-US/components/breadcrumb/ -->
 
 # Breadcrumb
 
@@ -3999,7 +3995,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/button.md
 
-<!-- Source: src/button/README.en-US.md; locale: en-US; page: /en/components/button/ -->
+<!-- Source: src/button/README.en-US.md; locale: en-US; page: /en-US/components/button/ -->
 
 # Button
 
@@ -5039,7 +5035,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/calendar.md
 
-<!-- Source: src/calendar/README.en-US.md; locale: en-US; page: /en/components/calendar/ -->
+<!-- Source: src/calendar/README.en-US.md; locale: en-US; page: /en-US/components/calendar/ -->
 
 # Calendar
 
@@ -5467,7 +5463,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/card.md
 
-<!-- Source: src/card/README.en-US.md; locale: en-US; page: /en/components/card/ -->
+<!-- Source: src/card/README.en-US.md; locale: en-US; page: /en-US/components/card/ -->
 
 # Card
 
@@ -6172,7 +6168,7 @@ Use `--c-card-content-row-margin` for horizontal content spacing. `--c-card-anim
 
 Document: llms/en-US/components/carousel.md
 
-<!-- Source: src/carousel/README.en-US.md; locale: en-US; page: /en/components/carousel/ -->
+<!-- Source: src/carousel/README.en-US.md; locale: en-US; page: /en-US/components/carousel/ -->
 
 # Carousel
 
@@ -7253,7 +7249,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/cascader.md
 
-<!-- Source: src/cascader/README.en-US.md; locale: en-US; page: /en/components/cascader/ -->
+<!-- Source: src/cascader/README.en-US.md; locale: en-US; page: /en-US/components/cascader/ -->
 
 # Cascader
 
@@ -8725,7 +8721,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/checkbox.md
 
-<!-- Source: src/checkbox/README.en-US.md; locale: en-US; page: /en/components/checkbox/ -->
+<!-- Source: src/checkbox/README.en-US.md; locale: en-US; page: /en-US/components/checkbox/ -->
 
 # Checkbox
 
@@ -9794,7 +9790,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/col.md
 
-<!-- Source: src/col/README.en-US.md; locale: en-US; page: /en/components/col/ -->
+<!-- Source: src/col/README.en-US.md; locale: en-US; page: /en-US/components/col/ -->
 
 # Col
 
@@ -9955,7 +9951,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/collapse.md
 
-<!-- Source: src/collapse/README.en-US.md; locale: en-US; page: /en/components/collapse/ -->
+<!-- Source: src/collapse/README.en-US.md; locale: en-US; page: /en-US/components/collapse/ -->
 
 # Collapse
 
@@ -10597,7 +10593,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/components/color-picker.md
 
-<!-- Source: src/color-picker/README.en-US.md; locale: en-US; page: /en/components/color-picker/ -->
+<!-- Source: src/color-picker/README.en-US.md; locale: en-US; page: /en-US/components/color-picker/ -->
 
 # Color Picker
 
@@ -10836,7 +10832,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/color.md
 
-<!-- Source: src/color/README.en-US.md; locale: en-US; page: /en/components/color/ -->
+<!-- Source: src/color/README.en-US.md; locale: en-US; page: /en-US/components/color/ -->
 
 # Color
 
@@ -10960,7 +10956,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/config-provider.md
 
-<!-- Source: src/config-provider/README.en-US.md; locale: en-US; page: /en/components/config-provider/ -->
+<!-- Source: src/config-provider/README.en-US.md; locale: en-US; page: /en-US/components/config-provider/ -->
 
 # Config Provider
 
@@ -11081,7 +11077,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/count-to.md
 
-<!-- Source: src/count-to/README.en-US.md; locale: en-US; page: /en/components/count-to/ -->
+<!-- Source: src/count-to/README.en-US.md; locale: en-US; page: /en-US/components/count-to/ -->
 
 # Count To
 
@@ -11409,7 +11405,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/countdown.md
 
-<!-- Source: src/countdown/README.en-US.md; locale: en-US; page: /en/components/countdown/ -->
+<!-- Source: src/countdown/README.en-US.md; locale: en-US; page: /en-US/components/countdown/ -->
 
 # Countdown
 
@@ -11667,7 +11663,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/date-picker.md
 
-<!-- Source: src/date/picker/README.en-US.md; locale: en-US; page: /en/components/date-picker/ -->
+<!-- Source: src/date/picker/README.en-US.md; locale: en-US; page: /en-US/components/date-picker/ -->
 
 # Date Picker
 
@@ -12333,7 +12329,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/date-range.md
 
-<!-- Source: src/date-range/README.en-US.md; locale: en-US; page: /en/components/date-range/ -->
+<!-- Source: src/date-range/README.en-US.md; locale: en-US; page: /en-US/components/date-range/ -->
 
 # DateRange
 
@@ -13481,7 +13477,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/date.md
 
-<!-- Source: src/date/README.en-US.md; locale: en-US; page: /en/components/date/ -->
+<!-- Source: src/date/README.en-US.md; locale: en-US; page: /en-US/components/date/ -->
 
 # Date
 
@@ -14988,7 +14984,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/descriptions.md
 
-<!-- Source: src/descriptions/README.en-US.md; locale: en-US; page: /en/components/descriptions/ -->
+<!-- Source: src/descriptions/README.en-US.md; locale: en-US; page: /en-US/components/descriptions/ -->
 
 # Descriptions
 
@@ -15385,7 +15381,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/dialog.md
 
-<!-- Source: src/dialog/README.en-US.md; locale: en-US; page: /en/components/dialog/ -->
+<!-- Source: src/dialog/README.en-US.md; locale: en-US; page: /en-US/components/dialog/ -->
 
 # Dialog
 
@@ -16652,7 +16648,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/divider.md
 
-<!-- Source: src/divider/README.en-US.md; locale: en-US; page: /en/components/divider/ -->
+<!-- Source: src/divider/README.en-US.md; locale: en-US; page: /en-US/components/divider/ -->
 
 # Divider
 
@@ -17091,7 +17087,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/drawer.md
 
-<!-- Source: src/drawer/README.en-US.md; locale: en-US; page: /en/components/drawer/ -->
+<!-- Source: src/drawer/README.en-US.md; locale: en-US; page: /en-US/components/drawer/ -->
 
 # Drawer
 
@@ -17764,7 +17760,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/ellipsis.md
 
-<!-- Source: src/ellipsis/README.en-US.md; locale: en-US; page: /en/components/ellipsis/ -->
+<!-- Source: src/ellipsis/README.en-US.md; locale: en-US; page: /en-US/components/ellipsis/ -->
 
 # Ellipsis
 
@@ -18008,7 +18004,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/empty.md
 
-<!-- Source: src/empty/README.en-US.md; locale: en-US; page: /en/components/empty/ -->
+<!-- Source: src/empty/README.en-US.md; locale: en-US; page: /en-US/components/empty/ -->
 
 # Empty
 
@@ -18224,7 +18220,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/field-decorator.md
 
-<!-- Source: src/field-decorator/README.en-US.md; locale: en-US; page: /en/components/field-decorator/ -->
+<!-- Source: src/field-decorator/README.en-US.md; locale: en-US; page: /en-US/components/field-decorator/ -->
 
 # Field Decorator
 
@@ -18639,7 +18635,7 @@ Prefix these suffixes with `--c-field-` / `--mp-field-`: `variant-outline-border
 
 Document: llms/en-US/components/filter-form.md
 
-<!-- Source: src/filter-form/README.en-US.md; locale: en-US; page: /en/components/filter-form/ -->
+<!-- Source: src/filter-form/README.en-US.md; locale: en-US; page: /en-US/components/filter-form/ -->
 
 # Filter Form
 
@@ -19163,7 +19159,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/form.md
 
-<!-- Source: src/form/README.en-US.md; locale: en-US; page: /en/components/form/ -->
+<!-- Source: src/form/README.en-US.md; locale: en-US; page: /en-US/components/form/ -->
 
 # Form
 
@@ -22982,7 +22978,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/grid.md
 
-<!-- Source: src/grid/README.en-US.md; locale: en-US; page: /en/components/grid/ -->
+<!-- Source: src/grid/README.en-US.md; locale: en-US; page: /en-US/components/grid/ -->
 
 # Grid
 
@@ -23165,7 +23161,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/hover.md
 
-<!-- Source: src/hover/README.en-US.md; locale: en-US; page: /en/components/hover/ -->
+<!-- Source: src/hover/README.en-US.md; locale: en-US; page: /en-US/components/hover/ -->
 
 # Hover
 
@@ -23266,7 +23262,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/icon.md
 
-<!-- Source: src/icon/README.en-US.md; locale: en-US; page: /en/components/icon/ -->
+<!-- Source: src/icon/README.en-US.md; locale: en-US; page: /en-US/components/icon/ -->
 
 # Icon
 
@@ -23964,7 +23960,7 @@ Built-in motion follows prefers-reduced-motion: reduce: content and state feedba
 
 Document: llms/en-US/components/image.md
 
-<!-- Source: src/image/README.en-US.md; locale: en-US; page: /en/components/image/ -->
+<!-- Source: src/image/README.en-US.md; locale: en-US; page: /en-US/components/image/ -->
 
 # Image
 
@@ -24978,7 +24974,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/infinite-scroll.md
 
-<!-- Source: src/infinite-scroll/README.en-US.md; locale: en-US; page: /en/components/infinite-scroll/ -->
+<!-- Source: src/infinite-scroll/README.en-US.md; locale: en-US; page: /en-US/components/infinite-scroll/ -->
 
 # Infinite Scroll
 
@@ -25323,7 +25319,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/input-number.md
 
-<!-- Source: src/input-number/README.en-US.md; locale: en-US; page: /en/components/input-number/ -->
+<!-- Source: src/input-number/README.en-US.md; locale: en-US; page: /en-US/components/input-number/ -->
 
 # InputNumber
 
@@ -26369,7 +26365,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/input-tag.md
 
-<!-- Source: src/input-tag/README.en-US.md; locale: en-US; page: /en/components/input-tag/ -->
+<!-- Source: src/input-tag/README.en-US.md; locale: en-US; page: /en-US/components/input-tag/ -->
 
 # InputTag
 
@@ -27022,7 +27018,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/input.md
 
-<!-- Source: src/input/README.en-US.md; locale: en-US; page: /en/components/input/ -->
+<!-- Source: src/input/README.en-US.md; locale: en-US; page: /en-US/components/input/ -->
 
 # Input
 
@@ -28044,7 +28040,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/layout.md
 
-<!-- Source: src/layout/README.en-US.md; locale: en-US; page: /en/components/layout/ -->
+<!-- Source: src/layout/README.en-US.md; locale: en-US; page: /en-US/components/layout/ -->
 
 # Layout
 
@@ -28522,7 +28518,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/link.md
 
-<!-- Source: src/link/README.en-US.md; locale: en-US; page: /en/components/link/ -->
+<!-- Source: src/link/README.en-US.md; locale: en-US; page: /en-US/components/link/ -->
 
 # Link
 
@@ -28854,7 +28850,7 @@ Size variables: `--c-link-size-xs-font-size`, `--c-link-size-sm-font-size`, `--c
 
 Document: llms/en-US/components/list.md
 
-<!-- Source: src/list/README.en-US.md; locale: en-US; page: /en/components/list/ -->
+<!-- Source: src/list/README.en-US.md; locale: en-US; page: /en-US/components/list/ -->
 
 # List
 
@@ -29315,7 +29311,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/loading.md
 
-<!-- Source: src/loading/README.en-US.md; locale: en-US; page: /en/components/loading/ -->
+<!-- Source: src/loading/README.en-US.md; locale: en-US; page: /en-US/components/loading/ -->
 
 # Loading
 
@@ -29592,7 +29588,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/map.md
 
-<!-- Source: src/map/README.en-US.md; locale: en-US; page: /en/components/map/ -->
+<!-- Source: src/map/README.en-US.md; locale: en-US; page: /en-US/components/map/ -->
 
 # Map
 
@@ -29888,7 +29884,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/mention.md
 
-<!-- Source: src/mention/README.en-US.md; locale: en-US; page: /en/components/mention/ -->
+<!-- Source: src/mention/README.en-US.md; locale: en-US; page: /en-US/components/mention/ -->
 
 # Mention
 
@@ -30458,7 +30454,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/menu.md
 
-<!-- Source: src/menu/README.en-US.md; locale: en-US; page: /en/components/menu/ -->
+<!-- Source: src/menu/README.en-US.md; locale: en-US; page: /en-US/components/menu/ -->
 
 # Menu
 
@@ -31190,7 +31186,7 @@ Use `--c-menu-option-bg-selected` for selected rows and `--c-menu-option-bg-sele
 
 Document: llms/en-US/components/message.md
 
-<!-- Source: src/message/README.en-US.md; locale: en-US; page: /en/components/message/ -->
+<!-- Source: src/message/README.en-US.md; locale: en-US; page: /en-US/components/message/ -->
 
 # Message
 
@@ -31922,7 +31918,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/nav-menu.md
 
-<!-- Source: src/nav-menu/README.en-US.md; locale: en-US; page: /en/components/nav-menu/ -->
+<!-- Source: src/nav-menu/README.en-US.md; locale: en-US; page: /en-US/components/nav-menu/ -->
 
 # Nav Menu
 
@@ -33095,7 +33091,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/notification.md
 
-<!-- Source: src/notification/README.en-US.md; locale: en-US; page: /en/components/notification/ -->
+<!-- Source: src/notification/README.en-US.md; locale: en-US; page: /en-US/components/notification/ -->
 
 # Notification
 
@@ -33353,7 +33349,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/overflow-list.md
 
-<!-- Source: src/overflow-list/README.en-US.md; locale: en-US; page: /en/components/overflow-list/ -->
+<!-- Source: src/overflow-list/README.en-US.md; locale: en-US; page: /en-US/components/overflow-list/ -->
 
 # Overflow List
 
@@ -33484,7 +33480,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/overlay.md
 
-<!-- Source: src/overlay/README.en-US.md; locale: en-US; page: /en/components/overlay/ -->
+<!-- Source: src/overlay/README.en-US.md; locale: en-US; page: /en-US/components/overlay/ -->
 
 # Overlay
 
@@ -33596,7 +33592,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/components/page-header.md
 
-<!-- Source: src/page-header/README.en-US.md; locale: en-US; page: /en/components/page-header/ -->
+<!-- Source: src/page-header/README.en-US.md; locale: en-US; page: /en-US/components/page-header/ -->
 
 # Page Header
 
@@ -33854,7 +33850,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/pagination.md
 
-<!-- Source: src/pagination/README.en-US.md; locale: en-US; page: /en/components/pagination/ -->
+<!-- Source: src/pagination/README.en-US.md; locale: en-US; page: /en-US/components/pagination/ -->
 
 # Pagination
 
@@ -34353,166 +34349,9 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 ---
 
-Document: llms/en-US/components/palette.md
-
-<!-- Source: src/style/palette/README.en-US.md; locale: en-US; page: /en/components/palette/ -->
-
-# Style Palette
-
-## Basic examples
-
-### Colors
-
-Example source: src/style/palette/__demos__/colors.en-US.vue
-
-```vue
-<template>
-  <div class="palette-demo">
-    <div class="section-title">Semantic color scale</div>
-    <div class="hue-grid">
-      <div v-for="hue in functionalHues" :key="hue.name" class="hue-block">
-        <div class="hue-label">{{ hue.label }}</div>
-        <div class="swatch-row">
-          <div
-            v-for="step in steps"
-            :key="`${hue.name}-${step}`"
-            class="swatch"
-            :style="{
-              background: `rgb(var(--c-${hue.name}-${step}))`,
-              color: step > 5 ? '#fff' : '#000',
-            }"
-            :title="`--c-${hue.name}-${step}`"
-          >
-            <span class="swatch-name">{{ step }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-title">Hue scale</div>
-    <div class="hue-grid">
-      <div v-for="hue in chromaticHues" :key="hue.name" class="hue-block">
-        <div class="hue-label">{{ hue.label }}</div>
-        <div class="swatch-row">
-          <div
-            v-for="step in steps"
-            :key="`${hue.name}-${step}`"
-            class="swatch"
-            :style="{
-              background: `rgb(var(--c-${hue.name}-${step}))`,
-              color: step > 5 ? '#fff' : '#000',
-            }"
-            :title="`--c-${hue.name}-${step}`"
-          >
-            <span class="swatch-name">{{ step }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-
-const functionalHues = [
-  { name: 'primary', label: 'Primary (Primary color)' },
-  { name: 'success', label: 'Success' },
-  { name: 'warning', label: 'Warning' },
-  { name: 'danger', label: 'Danger' },
-  { name: 'link', label: 'Link' },
-  { name: 'gray', label: 'Gray' },
-]
-
-const chromaticHues = [
-  { name: 'brand', label: 'Brand' },
-  { name: 'red', label: 'Red' },
-  { name: 'orangered', label: 'Orangered' },
-  { name: 'orange', label: 'Orange' },
-  { name: 'gold', label: 'Gold' },
-  { name: 'yellow', label: 'Yellow' },
-  { name: 'lime', label: 'Lime' },
-  { name: 'green', label: 'Green' },
-  { name: 'cyan', label: 'Cyan' },
-  { name: 'blue', label: 'Blue' },
-  { name: 'purple', label: 'Purple' },
-  { name: 'pinkpurple', label: 'Pinkpurple' },
-  { name: 'magenta', label: 'Magenta' },
-]
-</script>
-
-<style lang="less" scoped>
-.palette-demo {
-  color: var(--c-color-text-1);
-}
-
-.section-title {
-  margin: 16px 0 12px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.hue-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 20px;
-  margin-bottom: 8px;
-}
-
-.hue-block {
-  min-width: 0;
-}
-
-.hue-label {
-  margin-bottom: 6px;
-  font-size: 13px;
-  color: var(--c-color-text-3);
-}
-
-.swatch-row {
-  display: flex;
-  gap: 2px;
-  overflow: hidden;
-  border-radius: var(--c-border-radius-md, 4px);
-}
-
-.swatch {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.swatch-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0 2px;
-}
-
-@media (max-width: 991px) {
-  .hue-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767px) {
-  .hue-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-```
-
----
-
 Document: llms/en-US/components/paper.md
 
-<!-- Source: src/paper/README.en-US.md; locale: en-US; page: /en/components/paper/ -->
+<!-- Source: src/paper/README.en-US.md; locale: en-US; page: /en-US/components/paper/ -->
 
 # Paper
 
@@ -34685,7 +34524,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/people-select.md
 
-<!-- Source: src/people-select/README.en-US.md; locale: en-US; page: /en/components/people-select/ -->
+<!-- Source: src/people-select/README.en-US.md; locale: en-US; page: /en-US/components/people-select/ -->
 
 # PeopleSelect
 
@@ -35053,7 +34892,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/popconfirm.md
 
-<!-- Source: src/popconfirm/README.en-US.md; locale: en-US; page: /en/components/popconfirm/ -->
+<!-- Source: src/popconfirm/README.en-US.md; locale: en-US; page: /en-US/components/popconfirm/ -->
 
 # Popconfirm
 
@@ -35347,7 +35186,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/popover.md
 
-<!-- Source: src/popover/README.en-US.md; locale: en-US; page: /en/components/popover/ -->
+<!-- Source: src/popover/README.en-US.md; locale: en-US; page: /en-US/components/popover/ -->
 
 # Popover
 
@@ -35498,7 +35337,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/progress-group.md
 
-<!-- Source: src/progress-group/README.en-US.md; locale: en-US; page: /en/components/progress-group/ -->
+<!-- Source: src/progress-group/README.en-US.md; locale: en-US; page: /en-US/components/progress-group/ -->
 
 # Progress Group
 
@@ -35848,7 +35687,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/progress.md
 
-<!-- Source: src/progress/README.en-US.md; locale: en-US; page: /en/components/progress/ -->
+<!-- Source: src/progress/README.en-US.md; locale: en-US; page: /en-US/components/progress/ -->
 
 # Progress
 
@@ -36169,7 +36008,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/radio.md
 
-<!-- Source: src/radio/README.en-US.md; locale: en-US; page: /en/components/radio/ -->
+<!-- Source: src/radio/README.en-US.md; locale: en-US; page: /en-US/components/radio/ -->
 
 # Radio
 
@@ -37148,7 +36987,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/rate.md
 
-<!-- Source: src/rate/README.en-US.md; locale: en-US; page: /en/components/rate/ -->
+<!-- Source: src/rate/README.en-US.md; locale: en-US; page: /en-US/components/rate/ -->
 
 # Rate
 
@@ -37499,7 +37338,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/resize-box.md
 
-<!-- Source: src/resize-box/README.en-US.md; locale: en-US; page: /en/components/resize-box/ -->
+<!-- Source: src/resize-box/README.en-US.md; locale: en-US; page: /en-US/components/resize-box/ -->
 
 # Resize Box
 
@@ -37784,7 +37623,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/result.md
 
-<!-- Source: src/result/README.en-US.md; locale: en-US; page: /en/components/result/ -->
+<!-- Source: src/result/README.en-US.md; locale: en-US; page: /en-US/components/result/ -->
 
 # Result
 
@@ -38120,7 +37959,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/ripple.md
 
-<!-- Source: src/ripple/README.en-US.md; locale: en-US; page: /en/components/ripple/ -->
+<!-- Source: src/ripple/README.en-US.md; locale: en-US; page: /en-US/components/ripple/ -->
 
 # Ripple
 
@@ -38235,7 +38074,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/row.md
 
-<!-- Source: src/row/README.en-US.md; locale: en-US; page: /en/components/row/ -->
+<!-- Source: src/row/README.en-US.md; locale: en-US; page: /en-US/components/row/ -->
 
 # Row
 
@@ -38494,7 +38333,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/scheduler.md
 
-<!-- Source: src/scheduler/README.en-US.md; locale: en-US; page: /en/components/scheduler/ -->
+<!-- Source: src/scheduler/README.en-US.md; locale: en-US; page: /en-US/components/scheduler/ -->
 
 # Scheduler
 
@@ -45495,7 +45334,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/scrollbar.md
 
-<!-- Source: src/scrollbar/README.en-US.md; locale: en-US; page: /en/components/scrollbar/ -->
+<!-- Source: src/scrollbar/README.en-US.md; locale: en-US; page: /en-US/components/scrollbar/ -->
 
 # Scrollbar
 
@@ -45715,7 +45554,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/search.md
 
-<!-- Source: src/search/README.en-US.md; locale: en-US; page: /en/components/search/ -->
+<!-- Source: src/search/README.en-US.md; locale: en-US; page: /en-US/components/search/ -->
 
 # Search
 
@@ -46318,7 +46157,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/section.md
 
-<!-- Source: src/section/README.en-US.md; locale: en-US; page: /en/components/section/ -->
+<!-- Source: src/section/README.en-US.md; locale: en-US; page: /en-US/components/section/ -->
 
 # Section
 
@@ -46638,7 +46477,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/segmented.md
 
-<!-- Source: src/segmented/README.en-US.md; locale: en-US; page: /en/components/segmented/ -->
+<!-- Source: src/segmented/README.en-US.md; locale: en-US; page: /en-US/components/segmented/ -->
 
 # Segmented
 
@@ -46920,7 +46759,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/select.md
 
-<!-- Source: src/select/README.en-US.md; locale: en-US; page: /en/components/select/ -->
+<!-- Source: src/select/README.en-US.md; locale: en-US; page: /en-US/components/select/ -->
 
 # Select
 
@@ -49022,7 +48861,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/skeleton.md
 
-<!-- Source: src/skeleton/README.en-US.md; locale: en-US; page: /en/components/skeleton/ -->
+<!-- Source: src/skeleton/README.en-US.md; locale: en-US; page: /en-US/components/skeleton/ -->
 
 # Skeleton
 
@@ -49297,7 +49136,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/slider.md
 
-<!-- Source: src/slider/README.en-US.md; locale: en-US; page: /en/components/slider/ -->
+<!-- Source: src/slider/README.en-US.md; locale: en-US; page: /en-US/components/slider/ -->
 
 # Slider
 
@@ -49706,7 +49545,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/space.md
 
-<!-- Source: src/space/README.en-US.md; locale: en-US; page: /en/components/space/ -->
+<!-- Source: src/space/README.en-US.md; locale: en-US; page: /en-US/components/space/ -->
 
 # Space
 
@@ -50186,7 +50025,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/split-button.md
 
-<!-- Source: src/split-button/README.en-US.md; locale: en-US; page: /en/components/split-button/ -->
+<!-- Source: src/split-button/README.en-US.md; locale: en-US; page: /en-US/components/split-button/ -->
 
 # Split Button
 
@@ -50710,7 +50549,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/split.md
 
-<!-- Source: src/split/README.en-US.md; locale: en-US; page: /en/components/split/ -->
+<!-- Source: src/split/README.en-US.md; locale: en-US; page: /en-US/components/split/ -->
 
 # Split
 
@@ -50870,7 +50709,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/statistic.md
 
-<!-- Source: src/statistic/README.en-US.md; locale: en-US; page: /en/components/statistic/ -->
+<!-- Source: src/statistic/README.en-US.md; locale: en-US; page: /en-US/components/statistic/ -->
 
 # Statistic
 
@@ -51179,7 +51018,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/steps.md
 
-<!-- Source: src/steps/README.en-US.md; locale: en-US; page: /en/components/steps/ -->
+<!-- Source: src/steps/README.en-US.md; locale: en-US; page: /en-US/components/steps/ -->
 
 # Steps
 
@@ -51890,2481 +51729,9 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 ---
 
-Document: llms/en-US/components/style/atomic-css.md
-
-<!-- Source: src/style/atomic-css/README.en-US.md; locale: en-US; page: /en/components/style/atomic-css/ -->
-
-# Style Atomic Css
-
-## Basic examples
-
-### Starter
-
-Example source: src/style/atomic-css/__demos__/starter.en-US.vue
-
-```vue
-<template>
-  <div class="starter-card">
-    <div class="starter-title">First standalone card</div>
-    <div class="starter-description">Combine utility classes to lay out the example.</div>
-
-    <div class="starter-row">
-      <span class="starter-tag">c-flex c-items-center c-gap-8</span>
-      <span class="starter-status">Success</span>
-    </div>
-
-    <c-button class="starter-button">c-bg-primary · hover:c-opacity-80</c-button>
-  </div>
-</template>
-
-<style scoped>
-/* Equivalent visual preview. In an application, styles come from UnoCSS or Tailwind Generate. */
-.starter-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 420px;
-  padding: 16px;
-  border: 1px solid var(--c-color-border-2);
-  border-radius: 8px;
-  background: var(--c-color-body);
-}
-
-.starter-title {
-  color: var(--c-color-primary);
-  font-size: var(--c-font-size-lg);
-  font-weight: 600;
-}
-
-.starter-description {
-  color: var(--c-color-text-3);
-}
-
-.starter-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 6px;
-  background: var(--c-color-fill-2);
-}
-
-.starter-tag {
-  color: var(--c-color-text-2);
-  font-family: monospace;
-  font-size: 12px;
-}
-
-.starter-status {
-  color: var(--c-color-success);
-}
-
-.starter-button {
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  background: var(--c-color-primary);
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.starter-button:hover {
-  opacity: 0.8;
-}
-</style>
-```
-
-### Overview
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/atomic-css/__demos__/overview.en-US.vue
-
-```vue
-<template>
-  <c-space direction="column" block size="md">
-    <c-alert status="info">
-      Preset injects the theme at build time. Fixed utility classes provide CSS.Both can be used together.
-    </c-alert>
-    <c-table :columns="columns" :data="data" :pagination="false" />
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-const columns = [
-  { title: 'Capability', dataIndex: 'kind' },
-  { title: 'Example', dataIndex: 'example' },
-  { title: 'Description', dataIndex: 'note' },
-]
-
-const data = [
-  {
-    kind: 'Preset color',
-    example: 'c-bg-primary / c-text-success',
-    note: 'Requires configuration @cedar-design/preset-*',
-  },
-  {
-    kind: 'Preset font size',
-    example: 'c-text-xs / c-text-lg',
-    note: 'Mount --c-font-size-*',
-  },
-  {
-    kind: 'Preset Breakpoint',
-    example: 'sm: / md: / lg: / xl:',
-    note: 'Match design values',
-  },
-  {
-    kind: 'Fixed Utilities',
-    example: 'c-text-1 / c-fill-1',
-    note: 'utilities Semantic color without Uno/TW',
-  },
-]
-</script>
-```
-
-## Colors, typography and spacing
-
-### Colors
-
-Example source: src/style/atomic-css/__demos__/colors.en-US.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="lg">
-    <div>
-      <div class="label">Background c-bg-*</div>
-      <div class="row">
-        <div v-for="item in bgItems" :key="item.cls" class="swatch" :style="item.style">
-          <code>{{ item.cls }}</code>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="label">Text c-text-*</div>
-      <div class="row text-row">
-        <span v-for="item in textItems" :key="item.cls" class="text-chip" :style="item.style">
-          {{ item.cls }}
-        </span>
-      </div>
-    </div>
-    <div>
-      <div class="label">Border c-border-*</div>
-      <div class="row">
-        <div v-for="item in borderItems" :key="item.cls" class="border-chip" :style="item.style">
-          <code>{{ item.cls }}</code>
-        </div>
-      </div>
-    </div>
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-const bgItems = [
-  {
-    cls: 'c-bg-body',
-    style: {
-      background: 'var(--c-color-body)',
-      color: 'var(--c-color-text-1)',
-    },
-  },
-  {
-    cls: 'c-bg-primary',
-    style: { background: 'var(--c-color-primary)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-info',
-    style: { background: 'var(--c-color-info)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-success',
-    style: { background: 'var(--c-color-success)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-warning',
-    style: { background: 'var(--c-color-warning)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-danger',
-    style: { background: 'var(--c-color-danger)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-disabled',
-    style: {
-      background: 'var(--c-color-disabled)',
-      color: 'var(--c-color-text-1)',
-    },
-  },
-]
-
-const textItems = [
-  { cls: 'c-text-primary', style: { color: 'var(--c-color-primary)' } },
-  { cls: 'c-text-info', style: { color: 'var(--c-color-info)' } },
-  { cls: 'c-text-success', style: { color: 'var(--c-color-success)' } },
-  { cls: 'c-text-warning', style: { color: 'var(--c-color-warning)' } },
-  { cls: 'c-text-danger', style: { color: 'var(--c-color-danger)' } },
-  { cls: 'c-text-disabled', style: { color: 'var(--c-color-disabled)' } },
-]
-
-const borderItems = [
-  { cls: 'c-border-primary', style: { borderColor: 'var(--c-color-primary)' } },
-  { cls: 'c-border-info', style: { borderColor: 'var(--c-color-info)' } },
-  { cls: 'c-border-success', style: { borderColor: 'var(--c-color-success)' } },
-  { cls: 'c-border-warning', style: { borderColor: 'var(--c-color-warning)' } },
-  { cls: 'c-border-danger', style: { borderColor: 'var(--c-color-danger)' } },
-]
-</script>
-
-<style scoped lang="scss">
-.label {
-  margin-bottom: 8px;
-  color: var(--c-color-text-3);
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.swatch {
-  min-width: 110px;
-  padding: 10px 12px;
-  border-radius: 4px;
-  border: 1px solid var(--c-color-border-2);
-  font-size: 12px;
-  text-align: center;
-}
-
-.text-row {
-  gap: 16px;
-  align-items: center;
-}
-
-.text-chip {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.border-chip {
-  min-width: 110px;
-  padding: 10px 12px;
-  border-width: 2px;
-  border-style: solid;
-  border-radius: 4px;
-  text-align: center;
-}
-</style>
-```
-
-### Font Size
-
-Example source: src/style/atomic-css/__demos__/font-size.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="md">
-    <div
-      v-for="item in items"
-      :key="item.className"
-      class="line"
-      :style="{ fontSize: item.size }"
-    >
-      <code class="tag">{{ item.className }}</code>
-      <span>Cedar Design — {{ item.label }}</span>
-    </div>
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-const items = [
-  { label: "xs / 10px", className: "c-text-xs", size: "var(--c-font-size-xs)" },
-  { label: "sm / 12px", className: "c-text-sm", size: "var(--c-font-size-sm)" },
-  { label: "md / 14px", className: "c-text-md", size: "var(--c-font-size-md)" },
-  { label: "lg / 16px", className: "c-text-lg", size: "var(--c-font-size-lg)" },
-];
-</script>
-
-<style scoped lang="scss">
-.line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  color: var(--c-color-text-1);
-}
-
-.tag {
-  font-size: 12px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--c-color-fill-2);
-  color: var(--c-color-text-2);
-}
-</style>
-```
-
-### Spacing
-
-Example source: src/style/atomic-css/__demos__/spacing.en-US.vue
-
-```vue
-<template>
-  <div class="spacing-demo">
-    <div class="spacing-row">
-      <code>c-p-4 · 4px</code>
-      <div class="spacing-stage"><div class="spacing-box c-p-4">Content</div></div>
-    </div>
-    <div class="spacing-row">
-      <code>c-p-8 · 8px</code>
-      <div class="spacing-stage"><div class="spacing-box c-p-8">Content</div></div>
-    </div>
-    <div class="spacing-row">
-      <code>c-p-16 · 16px</code>
-      <div class="spacing-stage">
-        <div class="spacing-box c-p-16">Content</div>
-      </div>
-    </div>
-    <div class="spacing-row">
-      <code>c-px-24 c-py-8 · 24px / 8px</code>
-      <div class="spacing-stage">
-        <div class="spacing-box c-px-24 c-py-8">Content</div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<style scoped>
-.spacing-demo {
-  display: grid;
-  gap: 16px;
-}
-
-.spacing-row {
-  display: grid;
-  grid-template-columns: minmax(210px, 1fr) 2fr;
-  align-items: center;
-  gap: 16px;
-}
-
-.spacing-stage {
-  background: var(--c-color-fill-2);
-  border-radius: 4px;
-}
-
-.spacing-box {
-  width: fit-content;
-  color: #fff;
-  background: var(--c-color-primary);
-}
-
-/* Tailwind Generate. */
-.c-p-4 {
-  padding: 4px;
-}
-.c-p-8 {
-  padding: 8px;
-}
-.c-p-16 {
-  padding: 16px;
-}
-.c-px-24 {
-  padding-right: 24px;
-  padding-left: 24px;
-}
-.c-py-8 {
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-@media (max-width: 600px) {
-  .spacing-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-</style>
-```
-
-## Responsive layout and composition
-
-### Breakpoints
-
-Preview configuration: `:columns="columns"`, `:data="rows"`, `:pagination="false"`.
-
-Example source: src/style/atomic-css/__demos__/breakpoints.en-US.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="md">
-    <div class="hint">
-      Resize the browser to see the active breakpoint. Class names look like
-      <code>sm:c-bg-info</code>。
-    </div>
-    <div class="box">
-      <div class="label">Active ≥</div>
-      <strong class="value">{{ active }}</strong>
-    </div>
-    <c-table :columns="columns" :data="rows" :pagination="false" />
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
-
-const width = ref(typeof window !== 'undefined' ? window.innerWidth : 0)
-
-const onResize = () => {
-  width.value = window.innerWidth
-}
-
-onMounted(() => {
-  width.value = window.innerWidth
-  window.addEventListener('resize', onResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', onResize)
-})
-
-const active = computed(() => {
-  const w = width.value
-  if (w >= 1920) return 'xl (1920px)'
-  if (w >= 1200) return 'lg (1200px)'
-  if (w >= 992) return 'md (992px)'
-  if (w >= 768) return 'sm (768px)'
-  return 'base (< sm)'
-})
-
-const columns = [
-  { title: 'Prefix', dataIndex: 'prefix' },
-  { title: 'Minimum width', dataIndex: 'min' },
-  { title: 'Example class', dataIndex: 'cls' },
-]
-
-const rows = [
-  { prefix: 'sm:', min: '768px', cls: 'sm:c-bg-info' },
-  { prefix: 'md:', min: '992px', cls: 'md:c-bg-warning' },
-  { prefix: 'lg:', min: '1200px', cls: 'lg:c-bg-danger' },
-  { prefix: 'xl:', min: '1920px', cls: 'xl:c-bg-success' },
-]
-</script>
-
-<style scoped lang="scss">
-.hint {
-  font-size: 13px;
-  color: var(--c-color-text-3);
-}
-
-.box {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 12px 16px;
-  border-radius: 4px;
-  background: var(--c-color-primary);
-  color: #fff;
-}
-
-.label {
-  opacity: 0.85;
-  font-size: 13px;
-}
-
-.value {
-  font-size: 18px;
-}
-</style>
-```
-
-### Combined
-
-Example source: src/style/atomic-css/__demos__/combined.en-US.vue
-
-```vue
-<template>
-  <div class="demo">
-    <div class="card body">
-      <div class="title">c-bg-body + c-text-md</div>
-      <div class="row">
-        <span class="primary">c-text-primary</span>
-        <span class="success">c-text-success</span>
-        <span class="danger">c-text-danger</span>
-      </div>
-      <div class="banner">
-        <div class="banner-inner">
-          c-bg-primary · Uno / TW <code>c-text-lg</code>
-          <div class="sub">Overlay: sm:c-bg-info → md:c-bg-warning → lg:c-bg-danger → xl:c-bg-success</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<style scoped lang="scss">
-.demo {
-  font-size: var(--c-font-size-md);
-}
-
-.card {
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid var(--c-color-border-2);
-}
-
-.body {
-  background: var(--c-color-body);
-  color: var(--c-color-text-1);
-}
-
-.title {
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.primary {
-  color: var(--c-color-primary);
-}
-
-.success {
-  color: var(--c-color-success);
-}
-
-.danger {
-  color: var(--c-color-danger);
-}
-
-.banner {
-  padding: 16px;
-  border-radius: 4px;
-  background: var(--c-color-primary);
-  color: #fff;
-  font-size: var(--c-font-size-lg);
-
-  @media (min-width: 768px) {
-    background: var(--c-color-info);
-  }
-
-  @media (min-width: 992px) {
-    background: var(--c-color-warning);
-  }
-
-  @media (min-width: 1200px) {
-    background: var(--c-color-danger);
-  }
-
-  @media (min-width: 1920px) {
-    background: var(--c-color-success);
-  }
-}
-
-.sub {
-  margin-top: 6px;
-  font-size: var(--c-font-size-sm);
-  opacity: 0.9;
-}
-
-code {
-  font-size: 12px;
-  opacity: 0.95;
-}
-</style>
-```
-
-## UnoCSS
-
-### Installation
-
-```shell
-pnpm add -D @cedar-design/preset-unocss-vue unocss
-```
-
-### Configuration
-
-```js
-// uno.config.ts
-import { presetCedar } from '@cedar-design/preset-unocss-vue'
-import { defineConfig } from 'unocss'
-
-export default defineConfig({
-  presets: [presetCedar()],
-})
-```
-
-Optional `presetCedar({ colors, fontSize, breakpoints })`; `false` disables a section.
-
-### Load theme variables first
-
-```js
-import '@cedar-design/ui-vue/style'
-
-// Or import a theme stylesheet containing --c-* variables
-```
-
----
-
-## Tailwind CSS
-
-### Installation
-
-```shell
-pnpm add -D @cedar-design/preset-tailwindcss-vue tailwindcss
-```
-
-### Tailwind v3
-
-```js
-// tailwind.config.js
-import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
-
-export default {
-  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
-  presets: [presetCedar()],
-}
-```
-
-### Tailwind v4
-
-```js
-// tailwind.config.js
-import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
-
-export default {
-  presets: [presetCedar({ tailwindVersion: 4 })],
-}
-```
-
-```css
-/* src/style.css */
-@import 'tailwindcss';
-@config '../tailwind.config.js';
-```
-
-In v4, write `c:p-4`, `c:bg-primary` and `c:sm:p-4`. The preset sets the prefix. Keep the CSS import as shown.
-
----
-
-See [Common patterns](llms/en-US/components/style/atomic-usage.md) for all Flex/spacing/sizing/overflow/radius classes. Only utilities mapped to Cedar tokens are listed below.
-
-## Optional configuration
-
-```js
-presetCedar({
-  colors: true, // or false / partial key overrides
-  fontSize: true, // false disables it; custom fontSize maps are accepted
-  // Uno:
-  breakpoints: true,
-  // TW:
-  // screens: true,
-})
-```
-
-### Custom theme mapping
-
-`colors`/`fontSize` may override part of the defaults; omitted keys retain default mappings:
-
-```js
-presetCedar({
-  colors: {
-    primary: 'var(--app-color-brand)',
-    danger: 'var(--app-color-error)',
-  },
-  fontSize: {
-    md: '15px',
-  },
-})
-```
-
-`false` disables the corresponding Cedar theme mapping. Generator-native utilities may still exist but are independent of Cedar variables.
-
----
-
-## Corresponding Maple configuration
-
-Maple's UnoCSS preset includes `presetUno` with an `mp-` prefix:
-
-```js
-import { presetMaple } from '@nio-pow/preset-unocss'
-import { defineConfig } from 'unocss'
-
-export default defineConfig({
-  presets: [presetMaple()],
-})
-```
-
-Both Maple UnoCSS/Tailwind presets generate `mp-bg-primary`, `mp-text-primary` and `mp-border mp-border-primary` without unprefixed aliases.
-
-Tailwind `prefix` is global; one Tailwind instance should not load Cedar/Maple presets with different prefixes simultaneously.
-
----
-
-## Notes
-
-- The preset includes the framework's full atomic classes with `c-` prefixes, e.g. `c-flex`/`c-p-16`.
-- Classes must start with `c-`, e.g. `c-bg-primary`; no unprefixed aliases.
-- Choose UnoCSS or Tailwind CSS; do not enable both generators in one app.
-- Cedar/Maple share theme key names. Even with different UnoCSS utility prefixes, avoid merging both themes in one config or matching colors may overwrite by preset order.
-
----
-
-Document: llms/en-US/components/style/atomic-usage.md
-
-<!-- Source: src/style/atomic-usage/README.en-US.md; locale: en-US; page: /en/components/style/atomic-usage/ -->
-
-# Style Atomic Usage
-
-## Basic examples
-
-### Combined
-
-Example source: src/style/atomic-css/__demos__/combined.en-US.vue
-
-```vue
-<template>
-  <div class="demo">
-    <div class="card body">
-      <div class="title">c-bg-body + c-text-md</div>
-      <div class="row">
-        <span class="primary">c-text-primary</span>
-        <span class="success">c-text-success</span>
-        <span class="danger">c-text-danger</span>
-      </div>
-      <div class="banner">
-        <div class="banner-inner">
-          c-bg-primary · Uno / TW <code>c-text-lg</code>
-          <div class="sub">Overlay: sm:c-bg-info → md:c-bg-warning → lg:c-bg-danger → xl:c-bg-success</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<style scoped lang="scss">
-.demo {
-  font-size: var(--c-font-size-md);
-}
-
-.card {
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid var(--c-color-border-2);
-}
-
-.body {
-  background: var(--c-color-body);
-  color: var(--c-color-text-1);
-}
-
-.title {
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.primary {
-  color: var(--c-color-primary);
-}
-
-.success {
-  color: var(--c-color-success);
-}
-
-.danger {
-  color: var(--c-color-danger);
-}
-
-.banner {
-  padding: 16px;
-  border-radius: 4px;
-  background: var(--c-color-primary);
-  color: #fff;
-  font-size: var(--c-font-size-lg);
-
-  @media (min-width: 768px) {
-    background: var(--c-color-info);
-  }
-
-  @media (min-width: 992px) {
-    background: var(--c-color-warning);
-  }
-
-  @media (min-width: 1200px) {
-    background: var(--c-color-danger);
-  }
-
-  @media (min-width: 1920px) {
-    background: var(--c-color-success);
-  }
-}
-
-.sub {
-  margin-top: 6px;
-  font-size: var(--c-font-size-sm);
-  opacity: 0.9;
-}
-
-code {
-  font-size: 12px;
-  opacity: 0.95;
-}
-</style>
-```
-
-## Spacing and responsive layout
-
-### Spacing
-
-Example source: src/style/atomic-css/__demos__/spacing.en-US.vue
-
-```vue
-<template>
-  <div class="spacing-demo">
-    <div class="spacing-row">
-      <code>c-p-4 · 4px</code>
-      <div class="spacing-stage"><div class="spacing-box c-p-4">Content</div></div>
-    </div>
-    <div class="spacing-row">
-      <code>c-p-8 · 8px</code>
-      <div class="spacing-stage"><div class="spacing-box c-p-8">Content</div></div>
-    </div>
-    <div class="spacing-row">
-      <code>c-p-16 · 16px</code>
-      <div class="spacing-stage">
-        <div class="spacing-box c-p-16">Content</div>
-      </div>
-    </div>
-    <div class="spacing-row">
-      <code>c-px-24 c-py-8 · 24px / 8px</code>
-      <div class="spacing-stage">
-        <div class="spacing-box c-px-24 c-py-8">Content</div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<style scoped>
-.spacing-demo {
-  display: grid;
-  gap: 16px;
-}
-
-.spacing-row {
-  display: grid;
-  grid-template-columns: minmax(210px, 1fr) 2fr;
-  align-items: center;
-  gap: 16px;
-}
-
-.spacing-stage {
-  background: var(--c-color-fill-2);
-  border-radius: 4px;
-}
-
-.spacing-box {
-  width: fit-content;
-  color: #fff;
-  background: var(--c-color-primary);
-}
-
-/* Tailwind Generate. */
-.c-p-4 {
-  padding: 4px;
-}
-.c-p-8 {
-  padding: 8px;
-}
-.c-p-16 {
-  padding: 16px;
-}
-.c-px-24 {
-  padding-right: 24px;
-  padding-left: 24px;
-}
-.c-py-8 {
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-@media (max-width: 600px) {
-  .spacing-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-</style>
-```
-
-### Breakpoints
-
-Preview configuration: `:columns="columns"`, `:data="rows"`, `:pagination="false"`.
-
-Example source: src/style/atomic-css/__demos__/breakpoints.en-US.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="md">
-    <div class="hint">
-      Resize the browser to see the active breakpoint. Class names look like
-      <code>sm:c-bg-info</code>。
-    </div>
-    <div class="box">
-      <div class="label">Active ≥</div>
-      <strong class="value">{{ active }}</strong>
-    </div>
-    <c-table :columns="columns" :data="rows" :pagination="false" />
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
-
-const width = ref(typeof window !== 'undefined' ? window.innerWidth : 0)
-
-const onResize = () => {
-  width.value = window.innerWidth
-}
-
-onMounted(() => {
-  width.value = window.innerWidth
-  window.addEventListener('resize', onResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', onResize)
-})
-
-const active = computed(() => {
-  const w = width.value
-  if (w >= 1920) return 'xl (1920px)'
-  if (w >= 1200) return 'lg (1200px)'
-  if (w >= 992) return 'md (992px)'
-  if (w >= 768) return 'sm (768px)'
-  return 'base (< sm)'
-})
-
-const columns = [
-  { title: 'Prefix', dataIndex: 'prefix' },
-  { title: 'Minimum width', dataIndex: 'min' },
-  { title: 'Example class', dataIndex: 'cls' },
-]
-
-const rows = [
-  { prefix: 'sm:', min: '768px', cls: 'sm:c-bg-info' },
-  { prefix: 'md:', min: '992px', cls: 'md:c-bg-warning' },
-  { prefix: 'lg:', min: '1200px', cls: 'lg:c-bg-danger' },
-  { prefix: 'xl:', min: '1920px', cls: 'xl:c-bg-success' },
-]
-</script>
-
-<style scoped lang="scss">
-.hint {
-  font-size: 13px;
-  color: var(--c-color-text-3);
-}
-
-.box {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 12px 16px;
-  border-radius: 4px;
-  background: var(--c-color-primary);
-  color: #fff;
-}
-
-.label {
-  opacity: 0.85;
-  font-size: 13px;
-}
-
-.value {
-  font-size: 18px;
-}
-</style>
-```
-
-## Colors and typography
-
-### Colors
-
-Example source: src/style/atomic-css/__demos__/colors.en-US.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="lg">
-    <div>
-      <div class="label">Background c-bg-*</div>
-      <div class="row">
-        <div v-for="item in bgItems" :key="item.cls" class="swatch" :style="item.style">
-          <code>{{ item.cls }}</code>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="label">Text c-text-*</div>
-      <div class="row text-row">
-        <span v-for="item in textItems" :key="item.cls" class="text-chip" :style="item.style">
-          {{ item.cls }}
-        </span>
-      </div>
-    </div>
-    <div>
-      <div class="label">Border c-border-*</div>
-      <div class="row">
-        <div v-for="item in borderItems" :key="item.cls" class="border-chip" :style="item.style">
-          <code>{{ item.cls }}</code>
-        </div>
-      </div>
-    </div>
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-const bgItems = [
-  {
-    cls: 'c-bg-body',
-    style: {
-      background: 'var(--c-color-body)',
-      color: 'var(--c-color-text-1)',
-    },
-  },
-  {
-    cls: 'c-bg-primary',
-    style: { background: 'var(--c-color-primary)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-info',
-    style: { background: 'var(--c-color-info)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-success',
-    style: { background: 'var(--c-color-success)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-warning',
-    style: { background: 'var(--c-color-warning)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-danger',
-    style: { background: 'var(--c-color-danger)', color: '#fff' },
-  },
-  {
-    cls: 'c-bg-disabled',
-    style: {
-      background: 'var(--c-color-disabled)',
-      color: 'var(--c-color-text-1)',
-    },
-  },
-]
-
-const textItems = [
-  { cls: 'c-text-primary', style: { color: 'var(--c-color-primary)' } },
-  { cls: 'c-text-info', style: { color: 'var(--c-color-info)' } },
-  { cls: 'c-text-success', style: { color: 'var(--c-color-success)' } },
-  { cls: 'c-text-warning', style: { color: 'var(--c-color-warning)' } },
-  { cls: 'c-text-danger', style: { color: 'var(--c-color-danger)' } },
-  { cls: 'c-text-disabled', style: { color: 'var(--c-color-disabled)' } },
-]
-
-const borderItems = [
-  { cls: 'c-border-primary', style: { borderColor: 'var(--c-color-primary)' } },
-  { cls: 'c-border-info', style: { borderColor: 'var(--c-color-info)' } },
-  { cls: 'c-border-success', style: { borderColor: 'var(--c-color-success)' } },
-  { cls: 'c-border-warning', style: { borderColor: 'var(--c-color-warning)' } },
-  { cls: 'c-border-danger', style: { borderColor: 'var(--c-color-danger)' } },
-]
-</script>
-
-<style scoped lang="scss">
-.label {
-  margin-bottom: 8px;
-  color: var(--c-color-text-3);
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.swatch {
-  min-width: 110px;
-  padding: 10px 12px;
-  border-radius: 4px;
-  border: 1px solid var(--c-color-border-2);
-  font-size: 12px;
-  text-align: center;
-}
-
-.text-row {
-  gap: 16px;
-  align-items: center;
-}
-
-.text-chip {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.border-chip {
-  min-width: 110px;
-  padding: 10px 12px;
-  border-width: 2px;
-  border-style: solid;
-  border-radius: 4px;
-  text-align: center;
-}
-</style>
-```
-
-Example source: src/style/atomic-css/__demos__/font-size.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="md">
-    <div
-      v-for="item in items"
-      :key="item.className"
-      class="line"
-      :style="{ fontSize: item.size }"
-    >
-      <code class="tag">{{ item.className }}</code>
-      <span>Cedar Design — {{ item.label }}</span>
-    </div>
-  </c-space>
-</template>
-
-<script lang="ts" setup>
-const items = [
-  { label: "xs / 10px", className: "c-text-xs", size: "var(--c-font-size-xs)" },
-  { label: "sm / 12px", className: "c-text-sm", size: "var(--c-font-size-sm)" },
-  { label: "md / 14px", className: "c-text-md", size: "var(--c-font-size-md)" },
-  { label: "lg / 16px", className: "c-text-lg", size: "var(--c-font-size-lg)" },
-];
-</script>
-
-<style scoped lang="scss">
-.line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  color: var(--c-color-text-1);
-}
-
-.tag {
-  font-size: 12px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--c-color-fill-2);
-  color: var(--c-color-text-2);
-}
-</style>
-```
-
----
-
-Document: llms/en-US/components/style/color.md
-
-<!-- Source: src/style/color/README.en-US.md; locale: en-US; page: /en/components/style/color/ -->
-
-# Style Color
-
-## Basic examples
-
-### Fill
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/color/__demos__/fill.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="data" :pagination="false" />
-</template>
-
-<script lang="ts" setup>
-import { h, reactive } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Css Variable/Variable preview',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText('var(--' + data.record.class + ')')
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
-      )
-    },
-  },
-  {
-    title: 'Description',
-    dataIndex: 'description',
-  },
-]
-
-const data = reactive([
-  {
-    properties: 'var(--c-color-fill-1)',
-    description: 'Light/Disabled',
-    class: 'c-fill-1',
-  },
-  {
-    properties: 'var(--c-color-fill-2)',
-    description: 'General/Floating on white',
-    class: 'c-fill-2',
-  },
-  {
-    properties: 'var(--c-color-fill-3)',
-    description: 'Dark/Floating on gray',
-    class: 'c-fill-3',
-  },
-  {
-    properties: 'var(--c-color-fill-4)',
-    description: 'Weight/Special case',
-    class: 'c-fill-4',
-  },
-])
-</script>
-<style lang="scss" scoped></style>
-```
-
-## Applying colors
-
-### Border
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/color/__demos__/border.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="data" :pagination="false" />
-</template>
-
-<script lang="ts" setup>
-import { h, reactive } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Css Variable/Variable preview',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText('var(--' + data.record.class + ')')
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
-      )
-    },
-  },
-  {
-    title: 'Description',
-    dataIndex: 'description',
-  },
-]
-
-const data = reactive([
-  {
-    properties: 'var(--c-color-border-1)',
-    description: 'Light theme',
-    class: 'c-color-border-1',
-  },
-  {
-    properties: 'var(--c-color-border-2)',
-    description: 'Normal',
-    class: 'c-color-border-2',
-  },
-  {
-    properties: 'var(--c-color-border-3)',
-    description: 'Dark/Floating',
-    class: 'c-color-border-3',
-  },
-  {
-    properties: 'var(--c-color-border-4)',
-    description: 'Weight/Button outline',
-    class: 'c-color-border-4',
-  },
-])
-</script>
-<style lang="scss" scoped></style>
-```
-
-### Text
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/color/__demos__/text.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="data" :pagination="false" />
-</template>
-
-<script lang="ts" setup>
-import { h, reactive } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Css Variable/Variable preview',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText('var(--' + data.record.class + ')')
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
-      )
-    },
-  },
-  {
-    title: 'Description',
-    dataIndex: 'description',
-  },
-]
-
-const data = reactive([
-  {
-    properties: 'var(--c-color-text-1)',
-    description: 'Emphasis/Headings and primary text',
-    class: 'c-text-1',
-  },
-  {
-    properties: 'var(--c-color-text-2)',
-    description: 'Secondary emphasis/Headings and secondary text Icon',
-    class: 'c-text-2',
-  },
-  {
-    properties: 'var(--c-color-text-3)',
-    description: 'Secondary information and tertiary text',
-    class: 'c-text-3',
-  },
-  {
-    properties: 'var(--c-color-text-4)',
-    description: 'Disabled appearance / Placeholder',
-    class: 'c-text-4',
-  },
-])
-</script>
-<style lang="scss" scoped></style>
-```
-
-### Background
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/color/__demos__/background.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="data" :pagination="false" />
-</template>
-
-<script lang="ts" setup>
-import { h, reactive } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Css Variable/Variable preview',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText('var(--' + data.record.class + ')')
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
-      )
-    },
-  },
-  {
-    title: 'Description',
-    dataIndex: 'description',
-  },
-]
-
-const data = reactive([
-  {
-    properties: 'var(--c-color-bg-white)',
-    description: 'White top-level background',
-    class: 'c-bg-0',
-  },
-  {
-    properties: 'var(--c-color-bg-1)',
-    description: 'Normal/General',
-    class: 'c-bg-1',
-  },
-  {
-    properties: 'var(--c-color-bg-2)',
-    description: 'Weight/Special case',
-    class: 'c-bg-2',
-  },
-])
-</script>
-<style lang="scss" scoped></style>
-```
-
----
-
-Document: llms/en-US/components/style/elevation.md
-
-<!-- Source: src/style/elevation/README.en-US.md; locale: en-US; page: /en/components/style/elevation/ -->
-
-# Style Elevation
-
-## Basic examples
-
-### Class
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/elevation/__demos__/class.vue
-
-```vue
-<template>
-  <c-space direction="column" fill size="lg">
-    <c-table :columns="columns" :data="data" :pagination="false" />
-  </c-space>
-</template>
-<script lang="ts" setup>
-import { h } from "vue";
-import { Message } from "@cedar-design/ui-vue";
-
-const columns = [
-  {
-    title: "Class",
-    dataIndex: "class",
-    render: (data) => {
-      return h(
-        "div",
-        {
-          style: {
-            cursor: "pointer",
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success("copy success");
-              })
-              .catch(() => {
-                Message.fail("copy fail");
-              });
-          },
-        },
-        data.record.class,
-      );
-    },
-  },
-  {
-    title: "Properties",
-    dataIndex: "properties",
-  },
-];
-
-const data = Array.from({ length: 25 }, (_, i) => ({
-  class: `c-elevation--${i}`,
-  properties: `Material elevation level ${i}`,
-}));
-</script>
-```
-
-## Shadow composition
-
-### Demo
-
-Example source: src/style/elevation/__demos__/demo.vue
-
-```vue
-<template>
-  <c-space class="elevation-demo" :size="[24, 24]" wrap>
-    <div
-      v-for="level in 25"
-      :key="level"
-      class="elevation-item"
-      :class="`c-elevation--${level - 1}`"
-    >
-      {{ level - 1 }}
-    </div>
-  </c-space>
-</template>
-
-<style lang="scss">
-.elevation-demo {
-  margin-top: 8px;
-}
-
-.elevation-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 4px;
-  background: var(--c-color-bg-1);
-}
-</style>
-```
-
----
-
-Document: llms/en-US/components/style/typography.md
-
-<!-- Source: src/style/typography/README.en-US.md; locale: en-US; page: /en/components/style/typography/ -->
-
-# Style Typography
-
-## Basic examples
-
-### Font
-
-Preview configuration: `:columns="columns2"`, `:data="dataFont"`, `:pagination="false"`.
-
-Example source: src/style/typography/__demos__/font.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns2" :data="dataFont" :pagination="false" />
-</template>
-<script lang="ts" setup>
-import { h } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns2 = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Properties/Effective CSS',
-    dataIndex: 'properties',
-    render: (data) => {
-      return [
-        h('div', {
-          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-        h('div', {
-          class: data.record.class,
-          style: 'margin-top: 10px;',
-          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-      ]
-    },
-  },
-]
-const dataFont = [
-  {
-    class: 'c-text-body-2-regular',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-1);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 12px;\nfont-weight: 400;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-body-2-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-1);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 12px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-body-1-regular',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 14px;\nfont-weight: 400;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-body-1-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 14px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-subtitle-2-regular',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 16px;\nfont-weight: 400;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-subtitle-2-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 16px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-subtitle-1-regular',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-2);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 18px;\nfont-weight: 400;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-subtitle-1-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-2);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 18px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-heading-4-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-1);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 20px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-heading-3-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-2);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 24px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-heading-2-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-3);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 32px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'c-text-heading-1-semibold',
-    properties:
-      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-4);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family:Auto;\nfont-size: 40px;\nfont-weight: 600;\nline-height: 1.5;',
-  },
-  {
-    class: 'text-number-7-regular',
-    properties:
-      'font-family: var(--c-font-number-regular);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family: Barlow;\nfont-size: 14px;\nfont-weight: 400;\nline-height: 1.5;',
-  },
-  {
-    class: 'text-number-7-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-blod);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family: Barlow;\nfont-size: 14px;\nfont-weight: 700;\nline-height: 1.5;',
-  },
-  {
-    class: 'text-number-6-regular',
-    properties:
-      'font-family: var(--c-font-number-regular);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family: Barlow;\nfont-size: 16px;\nfont-weight: 400;\nline-height: 1.5;',
-  },
-  {
-    class: 'text-number-6-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-bold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family: Barlow;\nfont-size: 16px;\nfont-weight: 700;\nline-height: 1.5;',
-  },
-  {
-    class: 'text-number-5-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-subtitle-2);\nfont-weight: var(--c-font-weight-bold);\nline-height: var(--c-line-height-default);',
-    effective: 'font-family: Barlow;\nfont-size: 18px;\nfont-weight: 700;\nline-height: 1.5;',
-  },
-  {
-    class: 'text-number-4-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-1);\nfont-weight: var(--c-font-weight-bold);\nline-height: 24px;',
-    effective: 'font-family: Barlow;\nfont-size: 20px;\nfont-weight: 700;\nline-height: 1;',
-  },
-  {
-    class: 'text-number-3-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-2);\nfont-weight: var(--c-font-weight-bold);\nline-height: 29px;',
-    effective: 'font-family: Barlow;\nfont-size: 24px;\nfont-weight: 700;\nline-height: 1;',
-  },
-  {
-    class: 'text-number-2-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-3);\nfont-weight: var(--c-font-weight-bold);\nline-height: 38px;',
-    effective: 'font-family: Barlow;\nfont-size: 32px;\nfont-weight: 700;\nline-height: 1;',
-  },
-  {
-    class: 'text-number-1-bold',
-    properties:
-      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-4);\nfont-weight: var(--c-font-weight-bold);\nline-height: 48px;',
-    effective: 'font-family: Barlow;\nfont-size: 40px;\nfont-weight: 700;\nline-height: 1;',
-  },
-]
-</script>
-
-<style lang="scss">
-.table-line-height-unset .c-table-td {
-  line-height: unset;
-}
-</style>
-```
-
-## Font size and face
-
-### Font Size
-
-Preview configuration: `:columns="columns"`, `:data="dataSize"`, `:pagination="false"`.
-
-Example source: src/style/typography/__demos__/font-size.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="dataSize" :pagination="false" class="table-line-height-unset" />
-</template>
-<script lang="ts" setup>
-import { h } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Properties/Effective CSS',
-    dataIndex: 'properties',
-    render: (data) => {
-      return [
-        h('div', {
-          style: 'font-weight: 500;',
-          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-        h('div', {
-          class: data.record.class,
-          style: 'margin-top: 5px;',
-          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-      ]
-    },
-  },
-]
-
-const dataSize = [
-  {
-    class: 'font-size-body-1',
-    properties: 'font-size: var(--c-font-size-body-1);',
-    effective: 'font-size: 12px;',
-  },
-  {
-    class: 'font-size-body-2',
-    properties: 'font-size: var(--c-font-size-body-2);',
-    effective: 'font-size: 14px;',
-  },
-  {
-    class: 'font-size-subtitle-1',
-    properties: 'font-size: var(--c-font-size-subtitle-1);',
-    effective: 'font-size: 16px;',
-  },
-  {
-    class: 'font-size-subtitle-2',
-    properties: 'font-size: var(--c-font-size-subtitle-2);',
-    effective: 'font-size: 18px;',
-  },
-  {
-    class: 'font-size-heading-1',
-    properties: 'font-size: var(--c-font-size-heading-1);',
-    effective: 'font-size: 20px;',
-  },
-  {
-    class: 'font-size-heading-2',
-    properties: 'font-size: var(--c-font-size-heading-2);',
-    effective: 'font-size: 24px;',
-  },
-  {
-    class: 'font-size-heading-3',
-    properties: 'font-size: var(--c-font-size-heading-3);',
-    effective: 'font-size: 32px;',
-  },
-  {
-    class: 'font-size-heading-4',
-    properties: 'font-size: var(--c-font-size-heading-4);',
-    effective: 'font-size: 40px;',
-  },
-  {
-    class: 'font-size-display-1',
-    properties: 'font-size: var(--c-font-size-display-1);',
-    effective: 'font-size: 48px;',
-  },
-  {
-    class: 'font-size-display-2',
-    properties: 'font-size: var(--c-font-size-display-2);',
-    effective: 'font-size: 56px;',
-  },
-]
-</script>
-
-<style lang="scss">
-.table-line-height-unset .c-table-td {
-  line-height: unset;
-}
-</style>
-```
-
-### Font Family
-
-Preview configuration: `:columns="columns"`, `:data="dataFamily"`, `:pagination="false"`.
-
-Example source: src/style/typography/__demos__/font-family.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="dataFamily" :pagination="false" />
-</template>
-<script lang="ts" setup>
-import { h } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Properties/Effective CSS',
-    dataIndex: 'properties',
-    render: (data) => {
-      return [
-        h('div', {
-          style: 'font-weight: 500;',
-          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-        h('div', {
-          class: data.record.class,
-          style: 'margin-top: 5px;',
-          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-      ]
-    },
-  },
-]
-
-const dataFamily = [
-  {
-    class: 'font-regular',
-    properties: 'font-family: var(--c-font-regular);',
-    effective: 'font-family: Auto;',
-  },
-  {
-    class: 'font-number',
-    properties: 'font-family: var(--c-font-number-bold);',
-    effective: 'font-family: Barlow-Bold;',
-  },
-  {
-    class: 'font-number-regular',
-    properties: 'font-family: var(--c-font-number-regular);',
-    effective: 'font-family: Barlow-Regular;',
-  },
-  {
-    class: 'font-number-bold',
-    properties: 'font-family: var(--c-font-number-bold);',
-    effective: 'font-family: Barlow-Bold;',
-  },
-]
-</script>
-
-<style lang="scss">
-.table-line-height-unset .c-table-td {
-  line-height: unset;
-}
-</style>
-```
-
-### Font Weight
-
-Preview configuration: `:columns="columns"`, `:data="dataWeight"`, `:pagination="false"`.
-
-Example source: src/style/typography/__demos__/font-weight.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="dataWeight" :pagination="false" />
-</template>
-<script lang="ts" setup>
-import { h } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Properties/Effective CSS',
-    dataIndex: 'properties',
-    render: (data) => {
-      return [
-        h('div', {
-          style: 'font-weight: 500;',
-          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-        h('div', {
-          class: data.record.class,
-          style: 'margin-top: 5px;',
-          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-      ]
-    },
-  },
-]
-
-const dataWeight = [
-  {
-    class: 'font-weight-thin',
-    properties: 'font-weight: var(--c-font-weight-thin);',
-    effective: 'font-weight: 100;',
-  },
-  {
-    class: 'font-weight-x-light',
-    properties: 'font-weight: var(--c-font-weight-x-light);',
-    effective: 'font-weight: 200;',
-  },
-  {
-    class: 'font-weight-light',
-    properties: 'font-weight: var(--c-font-weight-light);',
-    effective: 'font-weight: 300;',
-  },
-  {
-    class: 'font-weight-regular',
-    properties: 'font-weight: var(--c-font-weight-regular);',
-    effective: 'font-weight: 400;',
-  },
-  {
-    class: 'font-weight-medium',
-    properties: 'font-weight: var(--c-font-weight-medium);',
-    effective: 'font-weight: 500;',
-  },
-  {
-    class: 'font-weight-semibold',
-    properties: 'font-weight: var(--c-font-weight-semibold);',
-    effective: 'font-weight: 600;',
-  },
-  {
-    class: 'font-weight-bold',
-    properties: 'font-weight: var(--c-font-weight-bold);',
-    effective: 'font-weight: 700;',
-  },
-  {
-    class: 'font-weight-x-bold',
-    properties: 'font-weight: var(--c-font-weight-x-bold);',
-    effective: 'font-weight: 800;',
-  },
-  {
-    class: 'font-weight-xx-bold',
-    properties: 'font-weight: var(--c-font-weight-xx-bold);',
-    effective: 'font-weight: 900;',
-  },
-]
-</script>
-
-<style lang="scss"></style>
-```
-
-## Alignment and line height
-
-### Text Align
-
-Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
-
-Example source: src/style/typography/__demos__/text-align.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="data" :pagination="false" />
-</template>
-<script lang="ts" setup>
-import { h } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Effective CSS',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h('div', {
-        innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-      })
-    },
-  },
-]
-const data = [
-  {
-    class: 'c-text-left',
-    properties: 'text-align: left !important;',
-    effective: 'text-align: left !important;',
-  },
-  {
-    class: 'c-text-center',
-    properties: 'text-align: center !important;',
-    effective: 'text-align: center !important;',
-  },
-  {
-    class: 'c-text-right',
-    properties: 'text-align: right !important;',
-    effective: 'text-align: right !important;',
-  },
-  {
-    class: 'c-text-justify',
-    properties: 'text-align: justify !important;',
-    effective: 'text-align: justify !important;',
-  },
-]
-</script>
-
-<style lang="scss"></style>
-```
-
-### Line Height
-
-Preview configuration: `:columns="columns"`, `:data="dataLineHeight"`, `:pagination="false"`.
-
-Example source: src/style/typography/__demos__/line-height.en-US.vue
-
-```vue
-<template>
-  <c-table :columns="columns" :data="dataLineHeight" :pagination="false" />
-</template>
-<script lang="ts" setup>
-import { h } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Properties/Effective CSS',
-    dataIndex: 'properties',
-    render: (data) => {
-      return [
-        h('div', {
-          style: 'font-weight: 500;',
-          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-        h('div', {
-          class: data.record.class,
-          style: 'margin-top: 5px;',
-          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
-        }),
-      ]
-    },
-  },
-]
-
-const dataLineHeight = [
-  {
-    class: 'line-height-1',
-    properties: 'line-height: var(--c-line-height-default);',
-    effective: 'line-height: 1.5;',
-  },
-]
-</script>
-
-<style lang="scss"></style>
-```
-
----
-
-Document: llms/en-US/components/style/utilities.md
-
-<!-- Source: src/style/utilities/README.en-US.md; locale: en-US; page: /en/components/style/utilities/ -->
-
-# Style Utilities
-
-## Basic examples
-
-### Overview
-
-Example source: src/style/utilities/__demos__/overview.vue
-
-```vue
-<template>
-  <div class="overview">
-    <section class="block">
-      <div class="label c-text-3">Color text</div>
-      <div class="row c-flex c-items-center">
-        <span class="c-text-1 c-mr-16">c-text-1</span>
-        <span class="c-text-2 c-mr-16">c-text-2</span>
-        <span class="c-text-3 c-mr-16">c-text-3</span>
-        <span class="c-text-4">c-text-4</span>
-      </div>
-    </section>
-
-    <section class="block c-mt-24">
-      <div class="label c-text-3">Background</div>
-      <div class="row c-flex c-items-center">
-        <div class="swatch c-bg-0 border-box c-p-8 c-mr-8">c-bg-0</div>
-        <div class="swatch c-bg-1 c-p-8 c-mr-8">c-bg-1</div>
-        <div class="swatch c-bg-2 c-p-8">c-bg-2</div>
-      </div>
-    </section>
-
-    <section class="block c-mt-24">
-      <div class="label c-text-3">Spacing</div>
-      <div class="spacing-stage c-fill-2 c-p-16">
-        <div class="box c-fill-2 c-mt-16 c-px-8">
-          <div class="inner c-bg-0">c-mt-16 c-px-8</div>
-        </div>
-        <div class="box c-fill-3 c-mx-16 c-py-8">
-          <div class="inner c-bg-0">c-mx-16 c-py-8</div>
-        </div>
-        <div class="box c-fill-4 c-p-24">
-          <div class="inner c-bg-0">c-p-24</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block c-mt-24">
-      <div class="label c-text-3">Flex</div>
-      <div class="c-flex c-justify-between c-items-center c-fill-2 c-p-16">
-        <div class="chip c-fill-1 c-p-8">start</div>
-        <div class="chip c-fill-2 c-p-8">between</div>
-        <div class="chip c-fill-3 c-p-8">end</div>
-      </div>
-    </section>
-  </div>
-</template>
-
-<script lang="ts" setup></script>
-
-<style lang="scss" scoped>
-.overview {
-  font-size: 13px;
-}
-
-.label {
-  margin-bottom: 8px;
-}
-
-.swatch {
-  min-width: 72px;
-  text-align: center;
-  border: 1px solid var(--c-color-border-2);
-}
-
-.border-box {
-  border: 1px solid var(--c-color-border-2);
-}
-
-.spacing-stage {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.box {
-  display: inline-block;
-}
-
-.inner {
-  min-width: 88px;
-  text-align: center;
-  line-height: 32px;
-}
-
-.chip {
-  min-width: 64px;
-  text-align: center;
-}
-</style>
-```
-
----
-
 Document: llms/en-US/components/switch.md
 
-<!-- Source: src/switch/README.en-US.md; locale: en-US; page: /en/components/switch/ -->
+<!-- Source: src/switch/README.en-US.md; locale: en-US; page: /en-US/components/switch/ -->
 
 # Switch
 
@@ -54867,7 +52234,7 @@ Defaults use the corresponding system roles, such as var(--c-sys-color-content-s
 
 Document: llms/en-US/components/table-column-manager.md
 
-<!-- Source: src/table-column-manager/README.en-US.md; locale: en-US; page: /en/components/table-column-manager/ -->
+<!-- Source: src/table-column-manager/README.en-US.md; locale: en-US; page: /en-US/components/table-column-manager/ -->
 
 # Table Column Manager
 
@@ -55833,7 +53200,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/table.md
 
-<!-- Source: src/table/README.en-US.md; locale: en-US; page: /en/components/table/ -->
+<!-- Source: src/table/README.en-US.md; locale: en-US; page: /en-US/components/table/ -->
 
 # Table
 
@@ -60075,7 +57442,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/tabs.md
 
-<!-- Source: src/tabs/README.en-US.md; locale: en-US; page: /en/components/tabs/ -->
+<!-- Source: src/tabs/README.en-US.md; locale: en-US; page: /en-US/components/tabs/ -->
 
 # Tabs
 
@@ -60894,7 +58261,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/tag.md
 
-<!-- Source: src/tag/README.en-US.md; locale: en-US; page: /en/components/tag/ -->
+<!-- Source: src/tag/README.en-US.md; locale: en-US; page: /en-US/components/tag/ -->
 
 # Tag
 
@@ -61514,7 +58881,7 @@ Built-in motion follows `prefers-reduced-motion: reduce`. Reduced motion does no
 
 Document: llms/en-US/components/textarea.md
 
-<!-- Source: src/textarea/README.en-US.md; locale: en-US; page: /en/components/textarea/ -->
+<!-- Source: src/textarea/README.en-US.md; locale: en-US; page: /en-US/components/textarea/ -->
 
 # Textarea
 
@@ -62123,7 +59490,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/theme-provider.md
 
-<!-- Source: src/theme-provider/README.en-US.md; locale: en-US; page: /en/components/theme-provider/ -->
+<!-- Source: src/theme-provider/README.en-US.md; locale: en-US; page: /en-US/components/theme-provider/ -->
 
 # ThemeProvider
 
@@ -62149,7 +59516,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/time-picker.md
 
-<!-- Source: src/time/picker/README.en-US.md; locale: en-US; page: /en/components/time-picker/ -->
+<!-- Source: src/time/picker/README.en-US.md; locale: en-US; page: /en-US/components/time-picker/ -->
 
 # Time Picker
 
@@ -62457,7 +59824,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/time-range.md
 
-<!-- Source: src/time-range/README.en-US.md; locale: en-US; page: /en/components/time-range/ -->
+<!-- Source: src/time-range/README.en-US.md; locale: en-US; page: /en-US/components/time-range/ -->
 
 # TimeRange
 
@@ -63414,7 +60781,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/components/time.md
 
-<!-- Source: src/time/README.en-US.md; locale: en-US; page: /en/components/time/ -->
+<!-- Source: src/time/README.en-US.md; locale: en-US; page: /en-US/components/time/ -->
 
 # Time
 
@@ -64563,7 +61930,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/timeline.md
 
-<!-- Source: src/timeline/README.en-US.md; locale: en-US; page: /en/components/timeline/ -->
+<!-- Source: src/timeline/README.en-US.md; locale: en-US; page: /en-US/components/timeline/ -->
 
 # Timeline
 
@@ -65316,7 +62683,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/tooltip.md
 
-<!-- Source: src/tooltip/README.en-US.md; locale: en-US; page: /en/components/tooltip/ -->
+<!-- Source: src/tooltip/README.en-US.md; locale: en-US; page: /en-US/components/tooltip/ -->
 
 # Tooltip
 
@@ -65767,7 +63134,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/transfer.md
 
-<!-- Source: src/transfer/README.en-US.md; locale: en-US; page: /en/components/transfer/ -->
+<!-- Source: src/transfer/README.en-US.md; locale: en-US; page: /en-US/components/transfer/ -->
 
 # Transfer
 
@@ -66278,7 +63645,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/tree-select.md
 
-<!-- Source: src/tree-select/README.en-US.md; locale: en-US; page: /en/components/tree-select/ -->
+<!-- Source: src/tree-select/README.en-US.md; locale: en-US; page: /en-US/components/tree-select/ -->
 
 # TreeSelect
 
@@ -66688,7 +64055,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/tree.md
 
-<!-- Source: src/tree/README.en-US.md; locale: en-US; page: /en/components/tree/ -->
+<!-- Source: src/tree/README.en-US.md; locale: en-US; page: /en-US/components/tree/ -->
 
 # Tree
 
@@ -68130,7 +65497,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/trigger.md
 
-<!-- Source: src/trigger/README.en-US.md; locale: en-US; page: /en/components/trigger/ -->
+<!-- Source: src/trigger/README.en-US.md; locale: en-US; page: /en-US/components/trigger/ -->
 
 # Trigger
 
@@ -68418,7 +65785,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/typography.md
 
-<!-- Source: src/typography/README.en-US.md; locale: en-US; page: /en/components/typography/ -->
+<!-- Source: src/typography/README.en-US.md; locale: en-US; page: /en-US/components/typography/ -->
 
 # Typography
 
@@ -69006,7 +66373,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/upload.md
 
-<!-- Source: src/upload/README.en-US.md; locale: en-US; page: /en/components/upload/ -->
+<!-- Source: src/upload/README.en-US.md; locale: en-US; page: /en-US/components/upload/ -->
 
 # Upload
 
@@ -70201,7 +67568,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/verification-code.md
 
-<!-- Source: src/verification-code/README.en-US.md; locale: en-US; page: /en/components/verification-code/ -->
+<!-- Source: src/verification-code/README.en-US.md; locale: en-US; page: /en-US/components/verification-code/ -->
 
 # Verification Code
 
@@ -70609,7 +67976,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/components/watermark.md
 
-<!-- Source: src/watermark/README.en-US.md; locale: en-US; page: /en/components/watermark/ -->
+<!-- Source: src/watermark/README.en-US.md; locale: en-US; page: /en-US/components/watermark/ -->
 
 # Watermark
 
@@ -70963,9 +68330,20 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 ---
 
+Document: llms/en-US/guide.md
+
+<!-- Source: docs/en/guide/README.md; locale: en-US; page: /en-US/guide/ -->
+
+# Getting started
+
+- [Installation and quick start](llms/en-US/guide/quickstart.md)
+- [Styles](llms/en-US/guide/style.md)
+
+---
+
 Document: llms/en-US/guide/ai.md
 
-<!-- Source: docs/guide/ai.en-US.md; locale: en-US; page: /en/guide/ai/ -->
+<!-- Source: docs/guide/ai.en-US.md; locale: en-US; page: /en-US/guide/ai/ -->
 
 # AI quick start
 
@@ -71006,7 +68384,7 @@ Use a component example to explain a specific API or interaction. Use a business
 
 Document: llms/en-US/guide/configuration.md
 
-<!-- Source: docs/en/guide/configuration.md; locale: en-US; page: /en/guide/configuration/ -->
+<!-- Source: docs/en/guide/configuration.md; locale: en-US; page: /en-US/guide/configuration/ -->
 
 # Defaults and global configuration
 
@@ -71041,7 +68419,7 @@ This is a module singleton shared by applications and server requests using the 
 
 Document: llms/en-US/guide/controlled-uncontrolled.md
 
-<!-- Source: docs/en/guide/controlled-uncontrolled.md; locale: en-US; page: /en/guide/controlled-uncontrolled/ -->
+<!-- Source: docs/en/guide/controlled-uncontrolled.md; locale: en-US; page: /en-US/guide/controlled-uncontrolled/ -->
 
 # Controlled state, defaults and clear values: learn by interaction
 
@@ -71574,7 +68952,7 @@ Source references: both libraries' packages/_-ui/src/input/use-input-value.ts, i
 
 Document: llms/en-US/guide/empty-values.md
 
-<!-- Source: docs/en/guide/empty-values.md; locale: en-US; page: /en/guide/empty-values/ -->
+<!-- Source: docs/en/guide/empty-values.md; locale: en-US; page: /en-US/guide/empty-values/ -->
 
 # Empty recognition, clear output and reading placeholders
 
@@ -71905,7 +69283,7 @@ We use Form/FormItem inheritance and action-time factories, preserving component
 
 Document: llms/en-US/guide/import-on-demand.md
 
-<!-- Source: docs/en/guide/import-on-demand.md; locale: en-US; page: /en/guide/import-on-demand/ -->
+<!-- Source: docs/en/guide/import-on-demand.md; locale: en-US; page: /en-US/guide/import-on-demand/ -->
 
 # Import on demand
 
@@ -72060,7 +69438,7 @@ CedarResolver({ importStyle: false })
 
 Document: llms/en-US/guide/llms.md
 
-<!-- Source: docs/guide/llms.en-US.md; locale: en-US; page: /en/guide/llms/ -->
+<!-- Source: docs/guide/llms.en-US.md; locale: en-US; page: /en-US/guide/llms/ -->
 
 # LLM documentation
 
@@ -72118,7 +69496,7 @@ Files are regenerated during each documentation site build and deployed with the
 
 Document: llms/en-US/guide/mcp.md
 
-<!-- Source: docs/guide/mcp.en-US.md; locale: en-US; page: /en/guide/mcp/ -->
+<!-- Source: docs/guide/mcp.en-US.md; locale: en-US; page: /en-US/guide/mcp/ -->
 
 # MCP setup
 
@@ -72179,7 +69557,7 @@ Older snapshots still serve component queries. Practice tools use authored pages
 
 Document: llms/en-US/guide/platform.md
 
-<!-- Source: docs/guide/platform.en-US.md; locale: en-US; page: /en/guide/platform/ -->
+<!-- Source: docs/guide/platform.en-US.md; locale: en-US; page: /en-US/guide/platform/ -->
 
 # Platforms and compatibility
 
@@ -72315,13 +69693,13 @@ The page should display a `Webpack 4 works` button with an icon. Clicking it set
 - When integrating, retain your application's entry, output, extensions and other loaders/plugins. Prefix aliases do not replace all `exports` mappings. Other exports, such as `package.json` or Maple's `json/*` and `highlight/*`, need mappings based on the installed version.
 - This configuration validates only the minimal application shown here. It does not guarantee ongoing Webpack 4 compatibility, provide runtime API polyfills or CSS fallbacks for older browsers, or verify every component's behavior.
 
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](https://maple.show/vue/en-US/)
 
 ---
 
 Document: llms/en-US/guide/quickstart.md
 
-<!-- Source: docs/en/guide/quickstart.md; locale: en-US; page: /en/guide/quickstart/ -->
+<!-- Source: docs/en/guide/quickstart.md; locale: en-US; page: /en-US/guide/quickstart/ -->
 
 # Quick start
 
@@ -72354,6 +69732,34 @@ import '@cedar-design/ui-vue/button/style'
 
 The component style entry includes the required foundation styles. Run your project’s development command to see the button.
 
+## Use a CDN
+
+Save the following as `index.html` and open it in a browser. Click the button to increment the counter.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedar CDN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cedar-design/ui-vue@1.7.1/umd/cedar.css">
+</head>
+<body>
+  <div id="app">
+    <c-button status="primary" @click="count++">Clicks {{ count }}</c-button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.46/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@cedar-design/ui-vue@1.7.1/umd/cedar.js"></script>
+  <script>
+    Vue.createApp({ data: () => ({ count: 0 }) }).use(Cedar.default).mount('#app')
+  </script>
+</body>
+</html>
+```
+
+UNPKG mirror · [JS](https://unpkg.com/@cedar-design/ui-vue@1.7.1/umd/cedar.js) · [CSS](https://unpkg.com/@cedar-design/ui-vue@1.7.1/umd/cedar.css)
+
 ## Next steps
 
 - [Import on demand](llms/en-US/guide/import-on-demand.md): configure automatic imports, manual imports or full registration.
@@ -72363,19 +69769,19 @@ The component style entry includes the required foundation styles. Run your proj
 
 Document: llms/en-US/guide/skills.md
 
-<!-- Source: docs/guide/skills.en-US.md; locale: en-US; page: /en/guide/skills/ -->
+<!-- Source: docs/guide/skills.en-US.md; locale: en-US; page: /en-US/guide/skills/ -->
 
 # Skills and team rules
 
 Agree on version checks, official examples, semantic tokens and type and interaction verification. An installable official Skill is not available yet. Record team rules in AGENTS.md and link to official documentation instead of copying API tables.
 
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](https://maple.show/vue/en-US/)
 
 ---
 
 Document: llms/en-US/guide/solutions.md
 
-<!-- Source: docs/guide/solutions.en-US.md; locale: en-US; page: /en/guide/solutions/ -->
+<!-- Source: docs/guide/solutions.en-US.md; locale: en-US; page: /en-US/guide/solutions/ -->
 
 # CLI and solution access
 
@@ -72385,9 +69791,2648 @@ The component development CLI is intended for library development. Copy practice
 
 ---
 
+Document: llms/en-US/guide/style.md
+
+<!-- Source: docs/en/guide/style/README.md; locale: en-US; page: /en-US/guide/style/ -->
+
+# Styles
+
+<Catalog base="/en/guide/style/" :level="1" hide-heading />
+
+---
+
+Document: llms/en-US/guide/style/atomic-css.md
+
+<!-- Source: src/style/atomic-css/README.en-US.md; locale: en-US; page: /en-US/guide/style/atomic-css/ -->
+
+# Style Atomic Css
+
+## Basic examples
+
+### Starter
+
+Example source: src/style/atomic-css/__demos__/starter.en-US.vue
+
+```vue
+<template>
+  <div class="starter-card">
+    <div class="starter-title">First standalone card</div>
+    <div class="starter-description">Combine utility classes to lay out the example.</div>
+
+    <div class="starter-row">
+      <span class="starter-tag">c-flex c-items-center c-gap-8</span>
+      <span class="starter-status">Success</span>
+    </div>
+
+    <c-button class="starter-button">c-bg-primary · hover:c-opacity-80</c-button>
+  </div>
+</template>
+
+<style scoped>
+/* Equivalent visual preview. In an application, styles come from UnoCSS or Tailwind Generate. */
+.starter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  padding: 16px;
+  border: 1px solid var(--c-color-border-2);
+  border-radius: 8px;
+  background: var(--c-color-body);
+}
+
+.starter-title {
+  color: var(--c-color-primary);
+  font-size: var(--c-font-size-lg);
+  font-weight: 600;
+}
+
+.starter-description {
+  color: var(--c-color-text-3);
+}
+
+.starter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--c-color-fill-2);
+}
+
+.starter-tag {
+  color: var(--c-color-text-2);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.starter-status {
+  color: var(--c-color-success);
+}
+
+.starter-button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--c-color-primary);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.starter-button:hover {
+  opacity: 0.8;
+}
+</style>
+```
+
+### Overview
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/atomic-css/__demos__/overview.en-US.vue
+
+```vue
+<template>
+  <c-space direction="column" block size="md">
+    <c-alert status="info">
+      Preset injects the theme at build time. Fixed utility classes provide CSS.Both can be used together.
+    </c-alert>
+    <c-table :columns="columns" :data="data" :pagination="false" />
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+const columns = [
+  { title: 'Capability', dataIndex: 'kind' },
+  { title: 'Example', dataIndex: 'example' },
+  { title: 'Description', dataIndex: 'note' },
+]
+
+const data = [
+  {
+    kind: 'Preset color',
+    example: 'c-bg-primary / c-text-success',
+    note: 'Requires configuration @cedar-design/preset-*',
+  },
+  {
+    kind: 'Preset font size',
+    example: 'c-text-xs / c-text-lg',
+    note: 'Mount --c-font-size-*',
+  },
+  {
+    kind: 'Preset Breakpoint',
+    example: 'sm: / md: / lg: / xl:',
+    note: 'Match design values',
+  },
+  {
+    kind: 'Fixed Utilities',
+    example: 'c-text-1 / c-fill-1',
+    note: 'utilities Semantic color without Uno/TW',
+  },
+]
+</script>
+```
+
+## Colors, typography and spacing
+
+### Colors
+
+Example source: src/style/atomic-css/__demos__/colors.en-US.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="lg">
+    <div>
+      <div class="label">Background c-bg-*</div>
+      <div class="row">
+        <div v-for="item in bgItems" :key="item.cls" class="swatch" :style="item.style">
+          <code>{{ item.cls }}</code>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Text c-text-*</div>
+      <div class="row text-row">
+        <span v-for="item in textItems" :key="item.cls" class="text-chip" :style="item.style">
+          {{ item.cls }}
+        </span>
+      </div>
+    </div>
+    <div>
+      <div class="label">Border c-border-*</div>
+      <div class="row">
+        <div v-for="item in borderItems" :key="item.cls" class="border-chip" :style="item.style">
+          <code>{{ item.cls }}</code>
+        </div>
+      </div>
+    </div>
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+const bgItems = [
+  {
+    cls: 'c-bg-body',
+    style: {
+      background: 'var(--c-color-body)',
+      color: 'var(--c-color-text-1)',
+    },
+  },
+  {
+    cls: 'c-bg-primary',
+    style: { background: 'var(--c-color-primary)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-info',
+    style: { background: 'var(--c-color-info)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-success',
+    style: { background: 'var(--c-color-success)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-warning',
+    style: { background: 'var(--c-color-warning)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-danger',
+    style: { background: 'var(--c-color-danger)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-disabled',
+    style: {
+      background: 'var(--c-color-disabled)',
+      color: 'var(--c-color-text-1)',
+    },
+  },
+]
+
+const textItems = [
+  { cls: 'c-text-primary', style: { color: 'var(--c-color-primary)' } },
+  { cls: 'c-text-info', style: { color: 'var(--c-color-info)' } },
+  { cls: 'c-text-success', style: { color: 'var(--c-color-success)' } },
+  { cls: 'c-text-warning', style: { color: 'var(--c-color-warning)' } },
+  { cls: 'c-text-danger', style: { color: 'var(--c-color-danger)' } },
+  { cls: 'c-text-disabled', style: { color: 'var(--c-color-disabled)' } },
+]
+
+const borderItems = [
+  { cls: 'c-border-primary', style: { borderColor: 'var(--c-color-primary)' } },
+  { cls: 'c-border-info', style: { borderColor: 'var(--c-color-info)' } },
+  { cls: 'c-border-success', style: { borderColor: 'var(--c-color-success)' } },
+  { cls: 'c-border-warning', style: { borderColor: 'var(--c-color-warning)' } },
+  { cls: 'c-border-danger', style: { borderColor: 'var(--c-color-danger)' } },
+]
+</script>
+
+<style scoped lang="scss">
+.label {
+  margin-bottom: 8px;
+  color: var(--c-color-text-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--c-color-border-2);
+  font-size: 12px;
+  text-align: center;
+}
+
+.text-row {
+  gap: 16px;
+  align-items: center;
+}
+
+.text-chip {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.border-chip {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 4px;
+  text-align: center;
+}
+</style>
+```
+
+### Font Size
+
+Example source: src/style/atomic-css/__demos__/font-size.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="md">
+    <div
+      v-for="item in items"
+      :key="item.className"
+      class="line"
+      :style="{ fontSize: item.size }"
+    >
+      <code class="tag">{{ item.className }}</code>
+      <span>Cedar Design — {{ item.label }}</span>
+    </div>
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+const items = [
+  { label: "xs / 10px", className: "c-text-xs", size: "var(--c-font-size-xs)" },
+  { label: "sm / 12px", className: "c-text-sm", size: "var(--c-font-size-sm)" },
+  { label: "md / 14px", className: "c-text-md", size: "var(--c-font-size-md)" },
+  { label: "lg / 16px", className: "c-text-lg", size: "var(--c-font-size-lg)" },
+];
+</script>
+
+<style scoped lang="scss">
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--c-color-text-1);
+}
+
+.tag {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--c-color-fill-2);
+  color: var(--c-color-text-2);
+}
+</style>
+```
+
+### Spacing
+
+Example source: src/style/atomic-css/__demos__/spacing.en-US.vue
+
+```vue
+<template>
+  <div class="spacing-demo">
+    <div class="spacing-row">
+      <code>c-p-4 · 4px</code>
+      <div class="spacing-stage"><div class="spacing-box c-p-4">Content</div></div>
+    </div>
+    <div class="spacing-row">
+      <code>c-p-8 · 8px</code>
+      <div class="spacing-stage"><div class="spacing-box c-p-8">Content</div></div>
+    </div>
+    <div class="spacing-row">
+      <code>c-p-16 · 16px</code>
+      <div class="spacing-stage">
+        <div class="spacing-box c-p-16">Content</div>
+      </div>
+    </div>
+    <div class="spacing-row">
+      <code>c-px-24 c-py-8 · 24px / 8px</code>
+      <div class="spacing-stage">
+        <div class="spacing-box c-px-24 c-py-8">Content</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.spacing-demo {
+  display: grid;
+  gap: 16px;
+}
+
+.spacing-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) 2fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.spacing-stage {
+  background: var(--c-color-fill-2);
+  border-radius: 4px;
+}
+
+.spacing-box {
+  width: fit-content;
+  color: #fff;
+  background: var(--c-color-primary);
+}
+
+/* Tailwind Generate. */
+.c-p-4 {
+  padding: 4px;
+}
+.c-p-8 {
+  padding: 8px;
+}
+.c-p-16 {
+  padding: 16px;
+}
+.c-px-24 {
+  padding-right: 24px;
+  padding-left: 24px;
+}
+.c-py-8 {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .spacing-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+</style>
+```
+
+## Responsive layout and composition
+
+### Breakpoints
+
+Preview configuration: `:columns="columns"`, `:data="rows"`, `:pagination="false"`.
+
+Example source: src/style/atomic-css/__demos__/breakpoints.en-US.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="md">
+    <div class="hint">
+      Resize the browser to see the active breakpoint. Class names look like
+      <code>sm:c-bg-info</code>。
+    </div>
+    <div class="box">
+      <div class="label">Active ≥</div>
+      <strong class="value">{{ active }}</strong>
+    </div>
+    <c-table :columns="columns" :data="rows" :pagination="false" />
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+
+const width = ref(typeof window !== 'undefined' ? window.innerWidth : 0)
+
+const onResize = () => {
+  width.value = window.innerWidth
+}
+
+onMounted(() => {
+  width.value = window.innerWidth
+  window.addEventListener('resize', onResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', onResize)
+})
+
+const active = computed(() => {
+  const w = width.value
+  if (w >= 1920) return 'xl (1920px)'
+  if (w >= 1200) return 'lg (1200px)'
+  if (w >= 992) return 'md (992px)'
+  if (w >= 768) return 'sm (768px)'
+  return 'base (< sm)'
+})
+
+const columns = [
+  { title: 'Prefix', dataIndex: 'prefix' },
+  { title: 'Minimum width', dataIndex: 'min' },
+  { title: 'Example class', dataIndex: 'cls' },
+]
+
+const rows = [
+  { prefix: 'sm:', min: '768px', cls: 'sm:c-bg-info' },
+  { prefix: 'md:', min: '992px', cls: 'md:c-bg-warning' },
+  { prefix: 'lg:', min: '1200px', cls: 'lg:c-bg-danger' },
+  { prefix: 'xl:', min: '1920px', cls: 'xl:c-bg-success' },
+]
+</script>
+
+<style scoped lang="scss">
+.hint {
+  font-size: 13px;
+  color: var(--c-color-text-3);
+}
+
+.box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--c-color-primary);
+  color: #fff;
+}
+
+.label {
+  opacity: 0.85;
+  font-size: 13px;
+}
+
+.value {
+  font-size: 18px;
+}
+</style>
+```
+
+### Combined
+
+Example source: src/style/atomic-css/__demos__/combined.en-US.vue
+
+```vue
+<template>
+  <div class="demo">
+    <div class="card body">
+      <div class="title">c-bg-body + c-text-md</div>
+      <div class="row">
+        <span class="primary">c-text-primary</span>
+        <span class="success">c-text-success</span>
+        <span class="danger">c-text-danger</span>
+      </div>
+      <div class="banner">
+        <div class="banner-inner">
+          c-bg-primary · Uno / TW <code>c-text-lg</code>
+          <div class="sub">Overlay: sm:c-bg-info → md:c-bg-warning → lg:c-bg-danger → xl:c-bg-success</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.demo {
+  font-size: var(--c-font-size-md);
+}
+
+.card {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--c-color-border-2);
+}
+
+.body {
+  background: var(--c-color-body);
+  color: var(--c-color-text-1);
+}
+
+.title {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.primary {
+  color: var(--c-color-primary);
+}
+
+.success {
+  color: var(--c-color-success);
+}
+
+.danger {
+  color: var(--c-color-danger);
+}
+
+.banner {
+  padding: 16px;
+  border-radius: 4px;
+  background: var(--c-color-primary);
+  color: #fff;
+  font-size: var(--c-font-size-lg);
+
+  @media (min-width: 768px) {
+    background: var(--c-color-info);
+  }
+
+  @media (min-width: 992px) {
+    background: var(--c-color-warning);
+  }
+
+  @media (min-width: 1200px) {
+    background: var(--c-color-danger);
+  }
+
+  @media (min-width: 1920px) {
+    background: var(--c-color-success);
+  }
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: var(--c-font-size-sm);
+  opacity: 0.9;
+}
+
+code {
+  font-size: 12px;
+  opacity: 0.95;
+}
+</style>
+```
+
+## UnoCSS
+
+### Installation
+
+```shell
+pnpm add -D @cedar-design/preset-unocss-vue unocss
+```
+
+### Configuration
+
+```js
+// uno.config.ts
+import { presetCedar } from '@cedar-design/preset-unocss-vue'
+import { defineConfig } from 'unocss'
+
+export default defineConfig({
+  presets: [presetCedar()],
+})
+```
+
+Optional `presetCedar({ colors, fontSize, breakpoints })`; `false` disables a section.
+
+### Load theme variables first
+
+```js
+import '@cedar-design/ui-vue/style'
+
+// Or import a theme stylesheet containing --c-* variables
+```
+
+---
+
+## Tailwind CSS
+
+### Installation
+
+```shell
+pnpm add -D @cedar-design/preset-tailwindcss-vue tailwindcss
+```
+
+### Tailwind v3
+
+```js
+// tailwind.config.js
+import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
+
+export default {
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+  presets: [presetCedar()],
+}
+```
+
+### Tailwind v4
+
+```js
+// tailwind.config.js
+import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
+
+export default {
+  presets: [presetCedar({ tailwindVersion: 4 })],
+}
+```
+
+```css
+/* src/style.css */
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+```
+
+In v4, write `c:p-4`, `c:bg-primary` and `c:sm:p-4`. The preset sets the prefix. Keep the CSS import as shown.
+
+---
+
+See [Common patterns](llms/en-US/guide/style/atomic-usage.md) for all Flex/spacing/sizing/overflow/radius classes. Only utilities mapped to Cedar tokens are listed below.
+
+## Optional configuration
+
+```js
+presetCedar({
+  colors: true, // or false / partial key overrides
+  fontSize: true, // false disables it; custom fontSize maps are accepted
+  // Uno:
+  breakpoints: true,
+  // TW:
+  // screens: true,
+})
+```
+
+### Custom theme mapping
+
+`colors`/`fontSize` may override part of the defaults; omitted keys retain default mappings:
+
+```js
+presetCedar({
+  colors: {
+    primary: 'var(--app-color-brand)',
+    danger: 'var(--app-color-error)',
+  },
+  fontSize: {
+    md: '15px',
+  },
+})
+```
+
+`false` disables the corresponding Cedar theme mapping. Generator-native utilities may still exist but are independent of Cedar variables.
+
+---
+
+## Corresponding Maple configuration
+
+Maple's UnoCSS preset includes `presetUno` with an `mp-` prefix:
+
+```js
+import { presetMaple } from '@nio-pow/preset-unocss'
+import { defineConfig } from 'unocss'
+
+export default defineConfig({
+  presets: [presetMaple()],
+})
+```
+
+Both Maple UnoCSS/Tailwind presets generate `mp-bg-primary`, `mp-text-primary` and `mp-border mp-border-primary` without unprefixed aliases.
+
+Tailwind `prefix` is global; one Tailwind instance should not load Cedar/Maple presets with different prefixes simultaneously.
+
+---
+
+## Notes
+
+- The preset includes the framework's full atomic classes with `c-` prefixes, e.g. `c-flex`/`c-p-16`.
+- Classes must start with `c-`, e.g. `c-bg-primary`; no unprefixed aliases.
+- Choose UnoCSS or Tailwind CSS; do not enable both generators in one app.
+- Cedar/Maple share theme key names. Even with different UnoCSS utility prefixes, avoid merging both themes in one config or matching colors may overwrite by preset order.
+
+---
+
+Document: llms/en-US/guide/style/atomic-usage.md
+
+<!-- Source: src/style/atomic-usage/README.en-US.md; locale: en-US; page: /en-US/guide/style/atomic-usage/ -->
+
+# Style Atomic Usage
+
+## Basic examples
+
+### Combined
+
+Example source: src/style/atomic-css/__demos__/combined.en-US.vue
+
+```vue
+<template>
+  <div class="demo">
+    <div class="card body">
+      <div class="title">c-bg-body + c-text-md</div>
+      <div class="row">
+        <span class="primary">c-text-primary</span>
+        <span class="success">c-text-success</span>
+        <span class="danger">c-text-danger</span>
+      </div>
+      <div class="banner">
+        <div class="banner-inner">
+          c-bg-primary · Uno / TW <code>c-text-lg</code>
+          <div class="sub">Overlay: sm:c-bg-info → md:c-bg-warning → lg:c-bg-danger → xl:c-bg-success</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.demo {
+  font-size: var(--c-font-size-md);
+}
+
+.card {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--c-color-border-2);
+}
+
+.body {
+  background: var(--c-color-body);
+  color: var(--c-color-text-1);
+}
+
+.title {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.primary {
+  color: var(--c-color-primary);
+}
+
+.success {
+  color: var(--c-color-success);
+}
+
+.danger {
+  color: var(--c-color-danger);
+}
+
+.banner {
+  padding: 16px;
+  border-radius: 4px;
+  background: var(--c-color-primary);
+  color: #fff;
+  font-size: var(--c-font-size-lg);
+
+  @media (min-width: 768px) {
+    background: var(--c-color-info);
+  }
+
+  @media (min-width: 992px) {
+    background: var(--c-color-warning);
+  }
+
+  @media (min-width: 1200px) {
+    background: var(--c-color-danger);
+  }
+
+  @media (min-width: 1920px) {
+    background: var(--c-color-success);
+  }
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: var(--c-font-size-sm);
+  opacity: 0.9;
+}
+
+code {
+  font-size: 12px;
+  opacity: 0.95;
+}
+</style>
+```
+
+## Spacing and responsive layout
+
+### Spacing
+
+Example source: src/style/atomic-css/__demos__/spacing.en-US.vue
+
+```vue
+<template>
+  <div class="spacing-demo">
+    <div class="spacing-row">
+      <code>c-p-4 · 4px</code>
+      <div class="spacing-stage"><div class="spacing-box c-p-4">Content</div></div>
+    </div>
+    <div class="spacing-row">
+      <code>c-p-8 · 8px</code>
+      <div class="spacing-stage"><div class="spacing-box c-p-8">Content</div></div>
+    </div>
+    <div class="spacing-row">
+      <code>c-p-16 · 16px</code>
+      <div class="spacing-stage">
+        <div class="spacing-box c-p-16">Content</div>
+      </div>
+    </div>
+    <div class="spacing-row">
+      <code>c-px-24 c-py-8 · 24px / 8px</code>
+      <div class="spacing-stage">
+        <div class="spacing-box c-px-24 c-py-8">Content</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.spacing-demo {
+  display: grid;
+  gap: 16px;
+}
+
+.spacing-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) 2fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.spacing-stage {
+  background: var(--c-color-fill-2);
+  border-radius: 4px;
+}
+
+.spacing-box {
+  width: fit-content;
+  color: #fff;
+  background: var(--c-color-primary);
+}
+
+/* Tailwind Generate. */
+.c-p-4 {
+  padding: 4px;
+}
+.c-p-8 {
+  padding: 8px;
+}
+.c-p-16 {
+  padding: 16px;
+}
+.c-px-24 {
+  padding-right: 24px;
+  padding-left: 24px;
+}
+.c-py-8 {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .spacing-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+</style>
+```
+
+### Breakpoints
+
+Preview configuration: `:columns="columns"`, `:data="rows"`, `:pagination="false"`.
+
+Example source: src/style/atomic-css/__demos__/breakpoints.en-US.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="md">
+    <div class="hint">
+      Resize the browser to see the active breakpoint. Class names look like
+      <code>sm:c-bg-info</code>。
+    </div>
+    <div class="box">
+      <div class="label">Active ≥</div>
+      <strong class="value">{{ active }}</strong>
+    </div>
+    <c-table :columns="columns" :data="rows" :pagination="false" />
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+
+const width = ref(typeof window !== 'undefined' ? window.innerWidth : 0)
+
+const onResize = () => {
+  width.value = window.innerWidth
+}
+
+onMounted(() => {
+  width.value = window.innerWidth
+  window.addEventListener('resize', onResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', onResize)
+})
+
+const active = computed(() => {
+  const w = width.value
+  if (w >= 1920) return 'xl (1920px)'
+  if (w >= 1200) return 'lg (1200px)'
+  if (w >= 992) return 'md (992px)'
+  if (w >= 768) return 'sm (768px)'
+  return 'base (< sm)'
+})
+
+const columns = [
+  { title: 'Prefix', dataIndex: 'prefix' },
+  { title: 'Minimum width', dataIndex: 'min' },
+  { title: 'Example class', dataIndex: 'cls' },
+]
+
+const rows = [
+  { prefix: 'sm:', min: '768px', cls: 'sm:c-bg-info' },
+  { prefix: 'md:', min: '992px', cls: 'md:c-bg-warning' },
+  { prefix: 'lg:', min: '1200px', cls: 'lg:c-bg-danger' },
+  { prefix: 'xl:', min: '1920px', cls: 'xl:c-bg-success' },
+]
+</script>
+
+<style scoped lang="scss">
+.hint {
+  font-size: 13px;
+  color: var(--c-color-text-3);
+}
+
+.box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--c-color-primary);
+  color: #fff;
+}
+
+.label {
+  opacity: 0.85;
+  font-size: 13px;
+}
+
+.value {
+  font-size: 18px;
+}
+</style>
+```
+
+## Colors and typography
+
+### Colors
+
+Example source: src/style/atomic-css/__demos__/colors.en-US.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="lg">
+    <div>
+      <div class="label">Background c-bg-*</div>
+      <div class="row">
+        <div v-for="item in bgItems" :key="item.cls" class="swatch" :style="item.style">
+          <code>{{ item.cls }}</code>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Text c-text-*</div>
+      <div class="row text-row">
+        <span v-for="item in textItems" :key="item.cls" class="text-chip" :style="item.style">
+          {{ item.cls }}
+        </span>
+      </div>
+    </div>
+    <div>
+      <div class="label">Border c-border-*</div>
+      <div class="row">
+        <div v-for="item in borderItems" :key="item.cls" class="border-chip" :style="item.style">
+          <code>{{ item.cls }}</code>
+        </div>
+      </div>
+    </div>
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+const bgItems = [
+  {
+    cls: 'c-bg-body',
+    style: {
+      background: 'var(--c-color-body)',
+      color: 'var(--c-color-text-1)',
+    },
+  },
+  {
+    cls: 'c-bg-primary',
+    style: { background: 'var(--c-color-primary)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-info',
+    style: { background: 'var(--c-color-info)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-success',
+    style: { background: 'var(--c-color-success)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-warning',
+    style: { background: 'var(--c-color-warning)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-danger',
+    style: { background: 'var(--c-color-danger)', color: '#fff' },
+  },
+  {
+    cls: 'c-bg-disabled',
+    style: {
+      background: 'var(--c-color-disabled)',
+      color: 'var(--c-color-text-1)',
+    },
+  },
+]
+
+const textItems = [
+  { cls: 'c-text-primary', style: { color: 'var(--c-color-primary)' } },
+  { cls: 'c-text-info', style: { color: 'var(--c-color-info)' } },
+  { cls: 'c-text-success', style: { color: 'var(--c-color-success)' } },
+  { cls: 'c-text-warning', style: { color: 'var(--c-color-warning)' } },
+  { cls: 'c-text-danger', style: { color: 'var(--c-color-danger)' } },
+  { cls: 'c-text-disabled', style: { color: 'var(--c-color-disabled)' } },
+]
+
+const borderItems = [
+  { cls: 'c-border-primary', style: { borderColor: 'var(--c-color-primary)' } },
+  { cls: 'c-border-info', style: { borderColor: 'var(--c-color-info)' } },
+  { cls: 'c-border-success', style: { borderColor: 'var(--c-color-success)' } },
+  { cls: 'c-border-warning', style: { borderColor: 'var(--c-color-warning)' } },
+  { cls: 'c-border-danger', style: { borderColor: 'var(--c-color-danger)' } },
+]
+</script>
+
+<style scoped lang="scss">
+.label {
+  margin-bottom: 8px;
+  color: var(--c-color-text-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--c-color-border-2);
+  font-size: 12px;
+  text-align: center;
+}
+
+.text-row {
+  gap: 16px;
+  align-items: center;
+}
+
+.text-chip {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.border-chip {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 4px;
+  text-align: center;
+}
+</style>
+```
+
+Example source: src/style/atomic-css/__demos__/font-size.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="md">
+    <div
+      v-for="item in items"
+      :key="item.className"
+      class="line"
+      :style="{ fontSize: item.size }"
+    >
+      <code class="tag">{{ item.className }}</code>
+      <span>Cedar Design — {{ item.label }}</span>
+    </div>
+  </c-space>
+</template>
+
+<script lang="ts" setup>
+const items = [
+  { label: "xs / 10px", className: "c-text-xs", size: "var(--c-font-size-xs)" },
+  { label: "sm / 12px", className: "c-text-sm", size: "var(--c-font-size-sm)" },
+  { label: "md / 14px", className: "c-text-md", size: "var(--c-font-size-md)" },
+  { label: "lg / 16px", className: "c-text-lg", size: "var(--c-font-size-lg)" },
+];
+</script>
+
+<style scoped lang="scss">
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--c-color-text-1);
+}
+
+.tag {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--c-color-fill-2);
+  color: var(--c-color-text-2);
+}
+</style>
+```
+
+---
+
+Document: llms/en-US/guide/style/color.md
+
+<!-- Source: src/style/color/README.en-US.md; locale: en-US; page: /en-US/guide/style/color/ -->
+
+# Style Color
+
+## Basic examples
+
+### Fill
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/color/__demos__/fill.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="data" :pagination="false" />
+</template>
+
+<script lang="ts" setup>
+import { h, reactive } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Css Variable/Variable preview',
+    dataIndex: 'effective',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText('var(--' + data.record.class + ')')
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
+      )
+    },
+  },
+  {
+    title: 'Description',
+    dataIndex: 'description',
+  },
+]
+
+const data = reactive([
+  {
+    properties: 'var(--c-color-fill-1)',
+    description: 'Light/Disabled',
+    class: 'c-fill-1',
+  },
+  {
+    properties: 'var(--c-color-fill-2)',
+    description: 'General/Floating on white',
+    class: 'c-fill-2',
+  },
+  {
+    properties: 'var(--c-color-fill-3)',
+    description: 'Dark/Floating on gray',
+    class: 'c-fill-3',
+  },
+  {
+    properties: 'var(--c-color-fill-4)',
+    description: 'Weight/Special case',
+    class: 'c-fill-4',
+  },
+])
+</script>
+<style lang="scss" scoped></style>
+```
+
+## Applying colors
+
+### Border
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/color/__demos__/border.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="data" :pagination="false" />
+</template>
+
+<script lang="ts" setup>
+import { h, reactive } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Css Variable/Variable preview',
+    dataIndex: 'effective',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText('var(--' + data.record.class + ')')
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
+      )
+    },
+  },
+  {
+    title: 'Description',
+    dataIndex: 'description',
+  },
+]
+
+const data = reactive([
+  {
+    properties: 'var(--c-color-border-1)',
+    description: 'Light theme',
+    class: 'c-color-border-1',
+  },
+  {
+    properties: 'var(--c-color-border-2)',
+    description: 'Normal',
+    class: 'c-color-border-2',
+  },
+  {
+    properties: 'var(--c-color-border-3)',
+    description: 'Dark/Floating',
+    class: 'c-color-border-3',
+  },
+  {
+    properties: 'var(--c-color-border-4)',
+    description: 'Weight/Button outline',
+    class: 'c-color-border-4',
+  },
+])
+</script>
+<style lang="scss" scoped></style>
+```
+
+### Text
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/color/__demos__/text.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="data" :pagination="false" />
+</template>
+
+<script lang="ts" setup>
+import { h, reactive } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Css Variable/Variable preview',
+    dataIndex: 'effective',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText('var(--' + data.record.class + ')')
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
+      )
+    },
+  },
+  {
+    title: 'Description',
+    dataIndex: 'description',
+  },
+]
+
+const data = reactive([
+  {
+    properties: 'var(--c-color-text-1)',
+    description: 'Emphasis/Headings and primary text',
+    class: 'c-text-1',
+  },
+  {
+    properties: 'var(--c-color-text-2)',
+    description: 'Secondary emphasis/Headings and secondary text Icon',
+    class: 'c-text-2',
+  },
+  {
+    properties: 'var(--c-color-text-3)',
+    description: 'Secondary information and tertiary text',
+    class: 'c-text-3',
+  },
+  {
+    properties: 'var(--c-color-text-4)',
+    description: 'Disabled appearance / Placeholder',
+    class: 'c-text-4',
+  },
+])
+</script>
+<style lang="scss" scoped></style>
+```
+
+### Background
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/color/__demos__/background.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="data" :pagination="false" />
+</template>
+
+<script lang="ts" setup>
+import { h, reactive } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Css Variable/Variable preview',
+    dataIndex: 'effective',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText('var(--' + data.record.class + ')')
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
+      )
+    },
+  },
+  {
+    title: 'Description',
+    dataIndex: 'description',
+  },
+]
+
+const data = reactive([
+  {
+    properties: 'var(--c-color-bg-white)',
+    description: 'White top-level background',
+    class: 'c-bg-0',
+  },
+  {
+    properties: 'var(--c-color-bg-1)',
+    description: 'Normal/General',
+    class: 'c-bg-1',
+  },
+  {
+    properties: 'var(--c-color-bg-2)',
+    description: 'Weight/Special case',
+    class: 'c-bg-2',
+  },
+])
+</script>
+<style lang="scss" scoped></style>
+```
+
+---
+
+Document: llms/en-US/guide/style/elevation.md
+
+<!-- Source: src/style/elevation/README.en-US.md; locale: en-US; page: /en-US/guide/style/elevation/ -->
+
+# Style Elevation
+
+## Basic examples
+
+### Class
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/elevation/__demos__/class.vue
+
+```vue
+<template>
+  <c-space direction="column" fill size="lg">
+    <c-table :columns="columns" :data="data" :pagination="false" />
+  </c-space>
+</template>
+<script lang="ts" setup>
+import { h } from "vue";
+import { Message } from "@cedar-design/ui-vue";
+
+const columns = [
+  {
+    title: "Class",
+    dataIndex: "class",
+    render: (data) => {
+      return h(
+        "div",
+        {
+          style: {
+            cursor: "pointer",
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success("copy success");
+              })
+              .catch(() => {
+                Message.fail("copy fail");
+              });
+          },
+        },
+        data.record.class,
+      );
+    },
+  },
+  {
+    title: "Properties",
+    dataIndex: "properties",
+  },
+];
+
+const data = Array.from({ length: 25 }, (_, i) => ({
+  class: `c-elevation--${i}`,
+  properties: `Material elevation level ${i}`,
+}));
+</script>
+```
+
+## Shadow composition
+
+### Demo
+
+Example source: src/style/elevation/__demos__/demo.vue
+
+```vue
+<template>
+  <c-space class="elevation-demo" :size="[24, 24]" wrap>
+    <div
+      v-for="level in 25"
+      :key="level"
+      class="elevation-item"
+      :class="`c-elevation--${level - 1}`"
+    >
+      {{ level - 1 }}
+    </div>
+  </c-space>
+</template>
+
+<style lang="scss">
+.elevation-demo {
+  margin-top: 8px;
+}
+
+.elevation-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  background: var(--c-color-bg-1);
+}
+</style>
+```
+
+---
+
+Document: llms/en-US/guide/style/palette.md
+
+<!-- Source: src/style/palette/README.en-US.md; locale: en-US; page: /en-US/guide/style/palette/ -->
+
+# Style Palette
+
+## Basic examples
+
+### Colors
+
+Example source: src/style/palette/__demos__/colors.en-US.vue
+
+```vue
+<template>
+  <div class="palette-demo">
+    <div class="section-title">Semantic color scale</div>
+    <div class="hue-grid">
+      <div v-for="hue in functionalHues" :key="hue.name" class="hue-block">
+        <div class="hue-label">{{ hue.label }}</div>
+        <div class="swatch-row">
+          <div
+            v-for="step in steps"
+            :key="`${hue.name}-${step}`"
+            class="swatch"
+            :style="{
+              background: `rgb(var(--c-${hue.name}-${step}))`,
+              color: step > 5 ? '#fff' : '#000',
+            }"
+            :title="`--c-${hue.name}-${step}`"
+          >
+            <span class="swatch-name">{{ step }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Hue scale</div>
+    <div class="hue-grid">
+      <div v-for="hue in chromaticHues" :key="hue.name" class="hue-block">
+        <div class="hue-label">{{ hue.label }}</div>
+        <div class="swatch-row">
+          <div
+            v-for="step in steps"
+            :key="`${hue.name}-${step}`"
+            class="swatch"
+            :style="{
+              background: `rgb(var(--c-${hue.name}-${step}))`,
+              color: step > 5 ? '#fff' : '#000',
+            }"
+            :title="`--c-${hue.name}-${step}`"
+          >
+            <span class="swatch-name">{{ step }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+const functionalHues = [
+  { name: 'primary', label: 'Primary (Primary color)' },
+  { name: 'success', label: 'Success' },
+  { name: 'warning', label: 'Warning' },
+  { name: 'danger', label: 'Danger' },
+  { name: 'link', label: 'Link' },
+  { name: 'gray', label: 'Gray' },
+]
+
+const chromaticHues = [
+  { name: 'brand', label: 'Brand' },
+  { name: 'red', label: 'Red' },
+  { name: 'orangered', label: 'Orangered' },
+  { name: 'orange', label: 'Orange' },
+  { name: 'gold', label: 'Gold' },
+  { name: 'yellow', label: 'Yellow' },
+  { name: 'lime', label: 'Lime' },
+  { name: 'green', label: 'Green' },
+  { name: 'cyan', label: 'Cyan' },
+  { name: 'blue', label: 'Blue' },
+  { name: 'purple', label: 'Purple' },
+  { name: 'pinkpurple', label: 'Pinkpurple' },
+  { name: 'magenta', label: 'Magenta' },
+]
+</script>
+
+<style lang="less" scoped>
+.palette-demo {
+  color: var(--c-color-text-1);
+}
+
+.section-title {
+  margin: 16px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin-bottom: 8px;
+}
+
+.hue-block {
+  min-width: 0;
+}
+
+.hue-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--c-color-text-3);
+}
+
+.swatch-row {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: var(--c-border-radius-md, 4px);
+}
+
+.swatch {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+@media (max-width: 991px) {
+  .hue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hue-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+```
+
+---
+
+Document: llms/en-US/guide/style/typography.md
+
+<!-- Source: src/style/typography/README.en-US.md; locale: en-US; page: /en-US/guide/style/typography/ -->
+
+# Style Typography
+
+## Basic examples
+
+### Font
+
+Preview configuration: `:columns="columns2"`, `:data="dataFont"`, `:pagination="false"`.
+
+Example source: src/style/typography/__demos__/font.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns2" :data="dataFont" :pagination="false" />
+</template>
+<script lang="ts" setup>
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns2 = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Properties/Effective CSS',
+    dataIndex: 'properties',
+    render: (data) => {
+      return [
+        h('div', {
+          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+        h('div', {
+          class: data.record.class,
+          style: 'margin-top: 10px;',
+          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+      ]
+    },
+  },
+]
+const dataFont = [
+  {
+    class: 'c-text-body-2-regular',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-1);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 12px;\nfont-weight: 400;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-body-2-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-1);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 12px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-body-1-regular',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 14px;\nfont-weight: 400;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-body-1-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 14px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-subtitle-2-regular',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 16px;\nfont-weight: 400;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-subtitle-2-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 16px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-subtitle-1-regular',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-2);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 18px;\nfont-weight: 400;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-subtitle-1-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-subtitle-2);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 18px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-heading-4-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-1);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 20px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-heading-3-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-2);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 24px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-heading-2-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-3);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 32px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'c-text-heading-1-semibold',
+    properties:
+      'font-family: var(--c-font-regular);\nfont-size: var(--c-font-size-heading-4);\nfont-weight: var(--c-font-weight-semibold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family:Auto;\nfont-size: 40px;\nfont-weight: 600;\nline-height: 1.5;',
+  },
+  {
+    class: 'text-number-7-regular',
+    properties:
+      'font-family: var(--c-font-number-regular);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family: Barlow;\nfont-size: 14px;\nfont-weight: 400;\nline-height: 1.5;',
+  },
+  {
+    class: 'text-number-7-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-body-2);\nfont-weight: var(--c-font-weight-blod);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family: Barlow;\nfont-size: 14px;\nfont-weight: 700;\nline-height: 1.5;',
+  },
+  {
+    class: 'text-number-6-regular',
+    properties:
+      'font-family: var(--c-font-number-regular);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-regular);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family: Barlow;\nfont-size: 16px;\nfont-weight: 400;\nline-height: 1.5;',
+  },
+  {
+    class: 'text-number-6-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-subtitle-1);\nfont-weight: var(--c-font-weight-bold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family: Barlow;\nfont-size: 16px;\nfont-weight: 700;\nline-height: 1.5;',
+  },
+  {
+    class: 'text-number-5-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-subtitle-2);\nfont-weight: var(--c-font-weight-bold);\nline-height: var(--c-line-height-default);',
+    effective: 'font-family: Barlow;\nfont-size: 18px;\nfont-weight: 700;\nline-height: 1.5;',
+  },
+  {
+    class: 'text-number-4-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-1);\nfont-weight: var(--c-font-weight-bold);\nline-height: 24px;',
+    effective: 'font-family: Barlow;\nfont-size: 20px;\nfont-weight: 700;\nline-height: 1;',
+  },
+  {
+    class: 'text-number-3-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-2);\nfont-weight: var(--c-font-weight-bold);\nline-height: 29px;',
+    effective: 'font-family: Barlow;\nfont-size: 24px;\nfont-weight: 700;\nline-height: 1;',
+  },
+  {
+    class: 'text-number-2-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-3);\nfont-weight: var(--c-font-weight-bold);\nline-height: 38px;',
+    effective: 'font-family: Barlow;\nfont-size: 32px;\nfont-weight: 700;\nline-height: 1;',
+  },
+  {
+    class: 'text-number-1-bold',
+    properties:
+      'font-family: var(--c-font-number-bold);\nfont-size: var(--c-font-size-heading-4);\nfont-weight: var(--c-font-weight-bold);\nline-height: 48px;',
+    effective: 'font-family: Barlow;\nfont-size: 40px;\nfont-weight: 700;\nline-height: 1;',
+  },
+]
+</script>
+
+<style lang="scss">
+.table-line-height-unset .c-table-td {
+  line-height: unset;
+}
+</style>
+```
+
+## Font size and face
+
+### Font Size
+
+Preview configuration: `:columns="columns"`, `:data="dataSize"`, `:pagination="false"`.
+
+Example source: src/style/typography/__demos__/font-size.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="dataSize" :pagination="false" class="table-line-height-unset" />
+</template>
+<script lang="ts" setup>
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Properties/Effective CSS',
+    dataIndex: 'properties',
+    render: (data) => {
+      return [
+        h('div', {
+          style: 'font-weight: 500;',
+          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+        h('div', {
+          class: data.record.class,
+          style: 'margin-top: 5px;',
+          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+      ]
+    },
+  },
+]
+
+const dataSize = [
+  {
+    class: 'font-size-body-1',
+    properties: 'font-size: var(--c-font-size-body-1);',
+    effective: 'font-size: 12px;',
+  },
+  {
+    class: 'font-size-body-2',
+    properties: 'font-size: var(--c-font-size-body-2);',
+    effective: 'font-size: 14px;',
+  },
+  {
+    class: 'font-size-subtitle-1',
+    properties: 'font-size: var(--c-font-size-subtitle-1);',
+    effective: 'font-size: 16px;',
+  },
+  {
+    class: 'font-size-subtitle-2',
+    properties: 'font-size: var(--c-font-size-subtitle-2);',
+    effective: 'font-size: 18px;',
+  },
+  {
+    class: 'font-size-heading-1',
+    properties: 'font-size: var(--c-font-size-heading-1);',
+    effective: 'font-size: 20px;',
+  },
+  {
+    class: 'font-size-heading-2',
+    properties: 'font-size: var(--c-font-size-heading-2);',
+    effective: 'font-size: 24px;',
+  },
+  {
+    class: 'font-size-heading-3',
+    properties: 'font-size: var(--c-font-size-heading-3);',
+    effective: 'font-size: 32px;',
+  },
+  {
+    class: 'font-size-heading-4',
+    properties: 'font-size: var(--c-font-size-heading-4);',
+    effective: 'font-size: 40px;',
+  },
+  {
+    class: 'font-size-display-1',
+    properties: 'font-size: var(--c-font-size-display-1);',
+    effective: 'font-size: 48px;',
+  },
+  {
+    class: 'font-size-display-2',
+    properties: 'font-size: var(--c-font-size-display-2);',
+    effective: 'font-size: 56px;',
+  },
+]
+</script>
+
+<style lang="scss">
+.table-line-height-unset .c-table-td {
+  line-height: unset;
+}
+</style>
+```
+
+### Font Family
+
+Preview configuration: `:columns="columns"`, `:data="dataFamily"`, `:pagination="false"`.
+
+Example source: src/style/typography/__demos__/font-family.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="dataFamily" :pagination="false" />
+</template>
+<script lang="ts" setup>
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Properties/Effective CSS',
+    dataIndex: 'properties',
+    render: (data) => {
+      return [
+        h('div', {
+          style: 'font-weight: 500;',
+          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+        h('div', {
+          class: data.record.class,
+          style: 'margin-top: 5px;',
+          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+      ]
+    },
+  },
+]
+
+const dataFamily = [
+  {
+    class: 'font-regular',
+    properties: 'font-family: var(--c-font-regular);',
+    effective: 'font-family: Auto;',
+  },
+  {
+    class: 'font-number',
+    properties: 'font-family: var(--c-font-number-bold);',
+    effective: 'font-family: Barlow-Bold;',
+  },
+  {
+    class: 'font-number-regular',
+    properties: 'font-family: var(--c-font-number-regular);',
+    effective: 'font-family: Barlow-Regular;',
+  },
+  {
+    class: 'font-number-bold',
+    properties: 'font-family: var(--c-font-number-bold);',
+    effective: 'font-family: Barlow-Bold;',
+  },
+]
+</script>
+
+<style lang="scss">
+.table-line-height-unset .c-table-td {
+  line-height: unset;
+}
+</style>
+```
+
+### Font Weight
+
+Preview configuration: `:columns="columns"`, `:data="dataWeight"`, `:pagination="false"`.
+
+Example source: src/style/typography/__demos__/font-weight.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="dataWeight" :pagination="false" />
+</template>
+<script lang="ts" setup>
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Properties/Effective CSS',
+    dataIndex: 'properties',
+    render: (data) => {
+      return [
+        h('div', {
+          style: 'font-weight: 500;',
+          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+        h('div', {
+          class: data.record.class,
+          style: 'margin-top: 5px;',
+          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+      ]
+    },
+  },
+]
+
+const dataWeight = [
+  {
+    class: 'font-weight-thin',
+    properties: 'font-weight: var(--c-font-weight-thin);',
+    effective: 'font-weight: 100;',
+  },
+  {
+    class: 'font-weight-x-light',
+    properties: 'font-weight: var(--c-font-weight-x-light);',
+    effective: 'font-weight: 200;',
+  },
+  {
+    class: 'font-weight-light',
+    properties: 'font-weight: var(--c-font-weight-light);',
+    effective: 'font-weight: 300;',
+  },
+  {
+    class: 'font-weight-regular',
+    properties: 'font-weight: var(--c-font-weight-regular);',
+    effective: 'font-weight: 400;',
+  },
+  {
+    class: 'font-weight-medium',
+    properties: 'font-weight: var(--c-font-weight-medium);',
+    effective: 'font-weight: 500;',
+  },
+  {
+    class: 'font-weight-semibold',
+    properties: 'font-weight: var(--c-font-weight-semibold);',
+    effective: 'font-weight: 600;',
+  },
+  {
+    class: 'font-weight-bold',
+    properties: 'font-weight: var(--c-font-weight-bold);',
+    effective: 'font-weight: 700;',
+  },
+  {
+    class: 'font-weight-x-bold',
+    properties: 'font-weight: var(--c-font-weight-x-bold);',
+    effective: 'font-weight: 800;',
+  },
+  {
+    class: 'font-weight-xx-bold',
+    properties: 'font-weight: var(--c-font-weight-xx-bold);',
+    effective: 'font-weight: 900;',
+  },
+]
+</script>
+
+<style lang="scss"></style>
+```
+
+## Alignment and line height
+
+### Text Align
+
+Preview configuration: `:columns="columns"`, `:data="data"`, `:pagination="false"`.
+
+Example source: src/style/typography/__demos__/text-align.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="data" :pagination="false" />
+</template>
+<script lang="ts" setup>
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Effective CSS',
+    dataIndex: 'effective',
+    render: (data) => {
+      return h('div', {
+        innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+      })
+    },
+  },
+]
+const data = [
+  {
+    class: 'c-text-left',
+    properties: 'text-align: left !important;',
+    effective: 'text-align: left !important;',
+  },
+  {
+    class: 'c-text-center',
+    properties: 'text-align: center !important;',
+    effective: 'text-align: center !important;',
+  },
+  {
+    class: 'c-text-right',
+    properties: 'text-align: right !important;',
+    effective: 'text-align: right !important;',
+  },
+  {
+    class: 'c-text-justify',
+    properties: 'text-align: justify !important;',
+    effective: 'text-align: justify !important;',
+  },
+]
+</script>
+
+<style lang="scss"></style>
+```
+
+### Line Height
+
+Preview configuration: `:columns="columns"`, `:data="dataLineHeight"`, `:pagination="false"`.
+
+Example source: src/style/typography/__demos__/line-height.en-US.vue
+
+```vue
+<template>
+  <c-table :columns="columns" :data="dataLineHeight" :pagination="false" />
+</template>
+<script lang="ts" setup>
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const columns = [
+  {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data) => {
+      return h(
+        'div',
+        {
+          style: {
+            cursor: 'pointer',
+          },
+          onClick: () => {
+            navigator.clipboard
+              .writeText(data.record.class)
+              .then(() => {
+                Message.success('copy success')
+              })
+              .catch((err) => {
+                Message.fail('copy fail')
+              })
+          },
+        },
+        data.record.class,
+      )
+    },
+  },
+  {
+    title: 'Properties/Effective CSS',
+    dataIndex: 'properties',
+    render: (data) => {
+      return [
+        h('div', {
+          style: 'font-weight: 500;',
+          innerHTML: `<div>${data.record.properties.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+        h('div', {
+          class: data.record.class,
+          style: 'margin-top: 5px;',
+          innerHTML: `<div>${data.record.effective?.replaceAll('\n', '<br/>')}</div>`, // equivalent to v-html
+        }),
+      ]
+    },
+  },
+]
+
+const dataLineHeight = [
+  {
+    class: 'line-height-1',
+    properties: 'line-height: var(--c-line-height-default);',
+    effective: 'line-height: 1.5;',
+  },
+]
+</script>
+
+<style lang="scss"></style>
+```
+
+---
+
+Document: llms/en-US/guide/style/utilities.md
+
+<!-- Source: src/style/utilities/README.en-US.md; locale: en-US; page: /en-US/guide/style/utilities/ -->
+
+# Style Utilities
+
+## Basic examples
+
+### Overview
+
+Example source: src/style/utilities/__demos__/overview.vue
+
+```vue
+<template>
+  <div class="overview">
+    <section class="block">
+      <div class="label c-text-3">Color text</div>
+      <div class="row c-flex c-items-center">
+        <span class="c-text-1 c-mr-16">c-text-1</span>
+        <span class="c-text-2 c-mr-16">c-text-2</span>
+        <span class="c-text-3 c-mr-16">c-text-3</span>
+        <span class="c-text-4">c-text-4</span>
+      </div>
+    </section>
+
+    <section class="block c-mt-24">
+      <div class="label c-text-3">Background</div>
+      <div class="row c-flex c-items-center">
+        <div class="swatch c-bg-0 border-box c-p-8 c-mr-8">c-bg-0</div>
+        <div class="swatch c-bg-1 c-p-8 c-mr-8">c-bg-1</div>
+        <div class="swatch c-bg-2 c-p-8">c-bg-2</div>
+      </div>
+    </section>
+
+    <section class="block c-mt-24">
+      <div class="label c-text-3">Spacing</div>
+      <div class="spacing-stage c-fill-2 c-p-16">
+        <div class="box c-fill-2 c-mt-16 c-px-8">
+          <div class="inner c-bg-0">c-mt-16 c-px-8</div>
+        </div>
+        <div class="box c-fill-3 c-mx-16 c-py-8">
+          <div class="inner c-bg-0">c-mx-16 c-py-8</div>
+        </div>
+        <div class="box c-fill-4 c-p-24">
+          <div class="inner c-bg-0">c-p-24</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block c-mt-24">
+      <div class="label c-text-3">Flex</div>
+      <div class="c-flex c-justify-between c-items-center c-fill-2 c-p-16">
+        <div class="chip c-fill-1 c-p-8">start</div>
+        <div class="chip c-fill-2 c-p-8">between</div>
+        <div class="chip c-fill-3 c-p-8">end</div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script lang="ts" setup></script>
+
+<style lang="scss" scoped>
+.overview {
+  font-size: 13px;
+}
+
+.label {
+  margin-bottom: 8px;
+}
+
+.swatch {
+  min-width: 72px;
+  text-align: center;
+  border: 1px solid var(--c-color-border-2);
+}
+
+.border-box {
+  border: 1px solid var(--c-color-border-2);
+}
+
+.spacing-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.box {
+  display: inline-block;
+}
+
+.inner {
+  min-width: 88px;
+  text-align: center;
+  line-height: 32px;
+}
+
+.chip {
+  min-width: 64px;
+  text-align: center;
+}
+</style>
+```
+
+---
+
 Document: llms/en-US/guide/theme.md
 
-<!-- Source: docs/guide/theme.en-US.md; locale: en-US; page: /en/guide/theme/ -->
+<!-- Source: docs/guide/theme.en-US.md; locale: en-US; page: /en-US/guide/theme/ -->
 
 # Theme Customization
 
@@ -72397,35 +72442,19 @@ See [Theme Customization](llms/en-US/themes.md) for presets, variable overrides,
 
 Document: llms/en-US/guide/tools.md
 
-<!-- Source: docs/guide/tools.en-US.md; locale: en-US; page: /en/guide/tools/ -->
+<!-- Source: docs/guide/tools.en-US.md; locale: en-US; page: /en-US/guide/tools/ -->
 
 # Tools and content reference
 
 Use component manuals for APIs and minimal examples, scenarios for complete implementations, and the LLM index for AI-readable references. Verify results against your installed version and runtime behavior.
 
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
-
----
-
-Document: llms/en-US/guide/updates.md
-
-<!-- Source: docs/guide/updates.en-US.md; locale: en-US; page: /en/guide/updates/ -->
-
-# Updates and migration
-
-Check package versions and release notes before upgrading. Review affected props, events, types and theme variables, keep the dependency lockfile and verify critical workflows. Do not assume API compatibility without migration guidance.
-
-## Changelog
-
-[Read the changelog](llms/en-US/changelog.md)
-
-[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+[LLM documentation](llms/en-US/guide/llms.md) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](https://maple.show/vue/en-US/)
 
 ---
 
 Document: llms/en-US/index.md
 
-<!-- Source: docs/en/README.md; locale: en-US; page: /en/ -->
+<!-- Source: docs/en/README.md; locale: en-US; page: /en-US/ -->
 
 ## Cedar × Maple. Two platforms, one architecture.
 
@@ -72436,7 +72465,7 @@ Cedar is the desktop counterpart to Maple. The two libraries align component API
 | Platform | Desktop · mouse and keyboard | Mobile · touch |
 | Components | Shared API and behavior conventions | Shared API and behavior conventions |
 | Themes | Semantic tokens · brand themes · light and dark modes | Semantic tokens · brand themes · light and dark modes |
-| Explore | You are here | [Visit Maple ↗](https://maple.show/en-US/) |
+| Explore | You are here | [Visit Maple ↗](https://maple.show/vue/en-US/) |
 
 ## Start with Cedar
 
@@ -72444,7 +72473,7 @@ Cedar is the desktop counterpart to Maple. The two libraries align component API
 pnpm add @cedar-design/ui-vue
 ```
 
-See the [quick start guide](llms/en-US/guide/quickstart.md) for setup, component imports and styles. For mobile applications, explore [Maple Design Mobile](https://maple.show/en-US/).
+See the [quick start guide](llms/en-US/guide/quickstart.md) for setup, component imports and styles. For mobile applications, explore [Maple Design Mobile](https://maple.show/vue/en-US/).
 
 ## Contributors
 
@@ -72454,7 +72483,7 @@ See the [quick start guide](llms/en-US/guide/quickstart.md) for setup, component
 
 Document: llms/en-US/practices/card.md
 
-<!-- Source: docs/en/practices/card.md; locale: en-US; page: /en/practices/card/ -->
+<!-- Source: docs/en/practices/card.md; locale: en-US; page: /en-US/practices/card/ -->
 
 # Project cards
 
@@ -72764,7 +72793,7 @@ function favorite(row) {
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')
@@ -72944,7 +72973,7 @@ To connect the six examples, mount them at their corresponding `/en/practices/<s
 
 Document: llms/en-US/practices/dashboard.md
 
-<!-- Source: docs/en/practices/dashboard.md; locale: en-US; page: /en/practices/dashboard/ -->
+<!-- Source: docs/en/practices/dashboard.md; locale: en-US; page: /en-US/practices/dashboard/ -->
 
 # Team dashboard
 
@@ -73166,7 +73195,7 @@ function reset() {
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')
@@ -73307,7 +73336,7 @@ To connect the six examples, mount them at their corresponding `/en/practices/<s
 
 Document: llms/en-US/practices/detail.md
 
-<!-- Source: docs/en/practices/detail.md; locale: en-US; page: /en/practices/detail/ -->
+<!-- Source: docs/en/practices/detail.md; locale: en-US; page: /en-US/practices/detail/ -->
 
 # Project details
 
@@ -73653,7 +73682,7 @@ onMounted(() => {
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')
@@ -73878,7 +73907,7 @@ To connect the six examples, mount them at their corresponding `/en/practices/<s
 
 Document: llms/en-US/practices/form.md
 
-<!-- Source: docs/en/practices/form.md; locale: en-US; page: /en/practices/form/ -->
+<!-- Source: docs/en/practices/form.md; locale: en-US; page: /en-US/practices/form/ -->
 
 # Multi-step project form
 
@@ -74075,7 +74104,7 @@ const draft = ref(fresh())
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')
@@ -74296,7 +74325,7 @@ To connect the six examples, mount them at their corresponding `/en/practices/<s
 
 Document: llms/en-US/practices/list.md
 
-<!-- Source: docs/en/practices/list.md; locale: en-US; page: /en/practices/list/ -->
+<!-- Source: docs/en/practices/list.md; locale: en-US; page: /en-US/practices/list/ -->
 
 # Project list
 
@@ -74706,7 +74735,7 @@ function exportCsv() {
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')
@@ -74942,7 +74971,7 @@ To connect the six examples, mount them at their corresponding `/en/practices/<s
 
 Document: llms/en-US/practices/result.md
 
-<!-- Source: docs/en/practices/result.md; locale: en-US; page: /en/practices/result/ -->
+<!-- Source: docs/en/practices/result.md; locale: en-US; page: /en-US/practices/result/ -->
 
 # Results and recovery
 
@@ -75055,7 +75084,7 @@ onMounted(() => {
 
 function href(page, query = {}) {
   const current = typeof window === 'undefined' ? '' : window.location.pathname
-  const marker = '/en/practices/'
+  const marker = '/en-US/practices/'
   const base = current.includes(marker) ? current.slice(0, current.indexOf(marker)) : ''
   const search = new URLSearchParams(query).toString()
   return base + marker + page + '/' + (search ? '?' + search : '')
@@ -75173,7 +75202,7 @@ To connect the six examples, mount them at their corresponding `/en/practices/<s
 
 Document: llms/en-US/showcase/loading.md
 
-<!-- Source: docs/en/showcase/loading.md; locale: en-US; page: /en/showcase/loading/ -->
+<!-- Source: docs/en/showcase/loading.md; locale: en-US; page: /en-US/showcase/loading/ -->
 
 # Loading and waiting
 
@@ -75529,7 +75558,7 @@ const check: PopconfirmBeforeConfirm = (payload, done, { signal }) => {
 
 Document: llms/en-US/showcase/strengths.md
 
-<!-- Source: docs/en/showcase/strengths.md; locale: en-US; page: /en/showcase/strengths/ -->
+<!-- Source: docs/en/showcase/strengths.md; locale: en-US; page: /en-US/showcase/strengths/ -->
 
 # Core features
 
@@ -75760,7 +75789,7 @@ useUploader、列管理 hook 与 Scheduler 纯核心为自定义界面和业务�
 
 Document: llms/en-US/themes.md
 
-<!-- Source: src/themes/README.en-US.md; locale: en-US; page: /en/themes/ -->
+<!-- Source: src/themes/README.en-US.md; locale: en-US; page: /en-US/themes/ -->
 
 # Theme Customization
 
@@ -75984,7 +76013,7 @@ Exports ThemeProvider, themeProviderProps, ThemeProviderProps, ThemeProviderInst
 | `--c-color-border-1` … `--c-color-border-4`                       | Border semantics                         |
 | `--c-color-scheme` / `--c-color-body` / `--c-color-text`          | Theme switching / body                   |
 
-See [Palette](llms/en-US/components/palette.md) for the complete palettes and [Color](llms/en-US/components/style/color.md) for semantic utility classes.
+See [Palette](llms/en-US/guide/style/palette.md) for the complete palettes and [Color](llms/en-US/guide/style/color.md) for semantic utility classes.
 
 <!-- component-css-variables:start -->
 

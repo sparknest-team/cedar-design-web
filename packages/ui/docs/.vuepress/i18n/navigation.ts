@@ -56,7 +56,6 @@ const labels: Record<string, string> = {
   "Utility 规范": "Utility guidelines",
   "Design Token 与 CSS 变量分层": "Design tokens and CSS variable layers",
   开发指南: "Guide",
-  跨端复用标记说明: "Cross-platform reuse",
   快速上手: "Quick start",
   快速开始: "Quick start",
   按需引入: "Import on demand",
@@ -85,9 +84,9 @@ export function translateNavigation(items: any): any {
   if (Array.isArray(items)) return items.map(translateNavigation);
   if (typeof items === "string")
     return items.startsWith("/") &&
-      !items.startsWith("/en/") &&
+      !items.startsWith("/en-US/") &&
       !items.startsWith("//")
-      ? `/en${items}`
+      ? `/en-US${items.replace(/^\/zh-CN\//, "/")}`
       : items;
   if (!items || typeof items !== "object") return items;
   const result = { ...items };
@@ -107,10 +106,10 @@ export function translateNavigation(items: any): any {
   }
   if (
     result.link?.startsWith("/") &&
-    !result.link.startsWith("/en/") &&
+    !result.link.startsWith("/en-US/") &&
     !result.link.startsWith("//")
   )
-    result.link = `/en${result.link}`;
+    result.link = `/en-US${result.link.replace(/^\/zh-CN\//, "/")}`;
   if (result.children) result.children = translateNavigation(result.children);
   return result;
 }
