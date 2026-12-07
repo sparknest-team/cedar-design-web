@@ -6,6 +6,49 @@ lang: en-US
 
 # MCP setup and troubleshooting
 
-An official public MCP service is not available yet. Use the LLM documentation index today. Published service addresses, client configuration, version matching and troubleshooting will be documented here when available.
+Add a remote MCP server to your coding assistant with the URL `https://cedar.show/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs and Vue examples in Chinese and English for the available releases.
 
-[LLM documentation](/en/guide/llms/) · [Cedar](https://cedar.show/en/) · [Maple](https://maple.show/en-US/)
+## Configure your client
+
+**Cursor** uses the project's `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "cedar-vue": { "url": "https://cedar.show/mcp" }
+  }
+}
+```
+
+**VS Code** uses the project's `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "cedar-vue": { "type": "http", "url": "https://cedar.show/mcp" }
+  }
+}
+```
+
+Other remote MCP clients can use the same URL. Enable the server and call `list_versions` to see which releases are available.
+
+## Query your project's version
+
+Ask your assistant to read the exact installed version of `@cedar-design/ui-vue` from the consuming project or its lockfile. The remote server receives that value in the `version` argument. For example:
+
+> Use Cedar Vue MCP to read the English Select documentation for my installed version. Fetch the multiple-selection demo referenced on that page and return the Vue source and version.
+
+| Tool | Purpose |
+| --- | --- |
+| `list_versions` | List releases synced to the website |
+| `search_components` | Find component ids by name or documentation keyword |
+| `get_component` | Read the component Markdown, API tables and demo references |
+| `get_demo` | Read the complete Vue source using the page's exact `src` |
+
+Pass the same `version` and `locale` to the last three tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+
+## Troubleshooting
+
+- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/mcp`. A connected client lists the four tools above.
+- **Unavailable version**: Call `list_versions`. A missing snapshot returns an error. Maintainers can backfill a release from its original tag.
+- **A recently edited demo still shows old code**: Query the new release after publication and sync. Library contributors can use the repository's local stdio server to read working-tree edits immediately.

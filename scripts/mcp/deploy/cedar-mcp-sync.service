@@ -1,0 +1,17 @@
+[Unit]
+Description=Sync Cedar Vue MCP snapshots from GitHub Releases
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@SYNC_USER@
+Environment=PATH=/opt/cedar-mcp/current/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-/etc/cedar-mcp-sync.env
+ExecStart=/bin/bash /opt/cedar-mcp/current/sync-snapshots.sh /srv/cedar/mcp-data
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/cedar/mcp-data
+PrivateTmp=yes

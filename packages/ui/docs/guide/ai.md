@@ -6,6 +6,12 @@ lang: zh-CN
 
 # AI 快速开始
 
-先向 AI 提供官方 llms.txt 文档索引，再提供项目平台、已安装版本和业务需求。要求 AI 按需读取组件与场景资料，核对真实 API，并验证正常、空结果、失败和恢复流程。
+用 AI 编写 Cedar Vue 页面时，可以让助手查询项目所用版本的组件 API，再从对应语言的文档里取可复制的 Vue 示例。
 
-[LLM documentation](/guide/llms/) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+**使用支持 MCP 的编程助手**，在助手里连接 Cedar 官网，调用 `list_versions` 查看可查版本。[接入 Cedar Vue MCP](/guide/mcp/)
+
+**使用能读取网页的助手**，把官网的文档索引交给它，按组件打开 Markdown。[使用 LLM 文档索引](/guide/llms/)
+
+可以从这个需求开始：
+
+> 读取我项目实际安装的 @cedar-design/ui-vue 版本，查这个版本的中文 Select 文档和基础示例，再实现一个可以清空的设备选择框。请注明用到的版本。

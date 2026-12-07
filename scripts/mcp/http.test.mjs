@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
+import { createHttpApp } from './http.mjs'
+import { buildSnapshot } from './snapshots.mjs'
+
+test('one HTTP endpoint serves exact versions, both languages, and newly published snapshots', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'cedar-http-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const source = join(root, 'src')
+  const demo = join(source, 'shared', '__demos__')
+  await mkdir(demo, { recursive: true })
+  await mkdir(join(source, 'select'))
+  const src = '../shared/__demos__/demo.vue'
+  async function publish(version) {
+    await writeFile(join(demo, 'demo.vue'), version)
+    for (const [lang, file, prefix] of [
+      ['zh-CN', 'README.md', ''],
+      ['en-US', 'README.en-US.md', '/en'],
+    ]) {
+      await writeFile(
+        join(source, 'select', file),
+        `---\npermalink: ${prefix}/components/select/\n---\n# Select\n${lang} ${version}\n<demo src="${src}"></demo>`,
+      )
+    }
+    await writeFile(join(root, version + '.json.gz'), await buildSnapshot(source, version))
+  }
+  await publish('1.0.0')
+  const listener = createHttpApp(root).listen(0, '127.0.0.1')
+  await once(listener, 'listening')
+  t.after(() => new Promise((resolve) => listener.close(resolve)))
+  const client = new Client({ name: 'http-test', version: '1.0.0' })
+  const url = new URL(`http://127.0.0.1:${listener.address().port}/mcp`)
+  await client.connect(new StreamableHTTPClientTransport(url))
+  t.after(() => client.close())
+  const call = (name, args) => client.callTool({ name, arguments: args })
+  assert.equal((await call('list_versions', {})).content[0].text, '1.0.0')
+  await publish('1.1.0')
+  assert.deepEqual((await call('list_versions', {})).content[0].text.split('\n'), ['1.1.0', '1.0.0'])
+  for (const version of ['1.1.0', '1.0.0']) {
+    for (const locale of ['zh-CN', 'en-US']) {
+      const args = { version, locale, component: 'select' }
+      assert.ok((await call('get_component', args)).content[0].text.includes(locale + ' ' + version))
+      assert.equal((await call('get_demo', { ...args, src })).content[0].text, version)
+    }
+  }
+  assert.equal((await call('get_component', { component: 'select', version: '9.9.9' })).isError, true)
+  assert.equal((await call('get_component', { component: 'select', version: '../src' })).isError, true)
+  assert.equal((await fetch(url, { method: 'POST', headers: { origin: 'https://unrelated.example' } })).status, 403)
+})
