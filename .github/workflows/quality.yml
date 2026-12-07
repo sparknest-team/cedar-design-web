@@ -64,6 +64,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
         working-directory: maple-design-mobile
       - run: pnpm install --frozen-lockfile
+      - name: Verify local and remote Cedar MCP clients
+        run: |
+          npm ci --prefix scripts/mcp --ignore-scripts
+          npm test --prefix scripts/mcp
+          python3 -B scripts/mcp/deploy/test_nginx_route.py
+          bash -n scripts/mcp/deploy.sh
+          systemd-analyze calendar '*:0/5'
       - run: pnpm exec ui-build-check ci-toolchain-check
       - run: pnpm exec ui-build-check case-paths-check
       - run: node --test scripts/quality/demo-i18n-ci.test.mjs
