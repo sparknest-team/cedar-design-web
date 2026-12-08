@@ -149,7 +149,12 @@ Dividers follow Card and are disabled by default. Enable them separately with `t
 
 ### Drawer Slots
 
-`default`, `header`, `title`, `footer`. The `footer` slot receives `confirm`, `cancel` and `close` methods.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Drawer content. | — |
+| `header` | Replace the header. | — |
+| `title` | Customize the title. | — |
+| `footer` | Customize footer actions. | `{ confirm, cancel, close }` |
 
 Footer confirm/cancel/close, built-in controls, overlay and Escape are beforeClose requests; instance confirm()/cancel() are guarded too. Instance close(), Drawer.open() handle close() and parent open=false are direct commands for completion or explicit exit, bypassing the guard without extra confirm/cancel. Controlled close() still only requests update:open(false); a rejecting parent remains authoritative. Direct closing aborts pending guards and invalidates late results. close() returns void and does not await leave; use closed/onClosed for completion.
 

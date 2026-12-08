@@ -318,6 +318,13 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 开启 `disable-confirm` 时，有效选择会立即确认。值未改变时仍可触发 `confirm`，仅在值改变时触发 `change`。
 
+### TimePicker Slots
+
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `actions` | 自定义操作区。value 是草稿值，可根据 canConfirm 禁用确认按钮。 | `{ confirm, canConfirm, value }` |
+| `extra` | 面板的附加内容。 | — |
+
 ### 字段通知与公开类型
 
 字段 update:modelValue/change 使用 TimeModelValue（范围字段为 TimeRangeModelValue）：普通选择提交格式化字符串，显式清空可保留 null、时间戳、Date 或范围数组等属性允许的配置值。清空的辅助 Date 可以是 undefined；范围为空数组时辅助值也是空数组。清空不发送 select，select 仍表示用户选择的格式化草稿，范围选择可以暂时不完整。
@@ -334,17 +341,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 字段 focus(index?)、blur() 作用于真实输入或触发区，不改变模型。read 插槽接收 value、text；suffix-icon 接收 focus、popupOpen；clear-icon 接收受保护的 clear(event?)。prefix、selected、suffix 和 extra 无作用域参数，范围另有 separator。Cedar direct 模式支持 default 自定义触发区；Maple 不支持。
 
 actions 和 extra 属于面板草稿，Cedar direct 转发；Maple direct 不转发，延迟编辑转发。面板 confirm() 不是外层字段最终保存入口。纯面板只有 actions/extra 插槽，没有字段 read、clear-icon 或 loading-icon 插槽；独立面板没有公开 ref.confirm() 方法，定制确认使用 actions.confirm。
-
-### 面板事件
-
-纯面板业务事件为 update:modelValue、change、select、confirm。select 通知候选，确认有效后通知 confirm；值实际改变时才通知 update:modelValue 和 change。关闭、清空、焦点等字段事件不属于纯面板。
-
-面板 actions 的完整作用域如下；extra 无参数。
-
-```ts
-import type { TimeValue } from '@cedar-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: TimeValue | Array<TimeValue | undefined> | undefined }
-```
 
 ### 显式保存守卫
 
