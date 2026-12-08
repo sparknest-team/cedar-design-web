@@ -7458,9 +7458,8 @@ Example source: src/cascader/__demos__/basic.vue
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import type { CascaderProps } from '@cedar-design/ui-vue'
 
-const value = ref<CascaderProps['modelValue']>()
+const value = ref()
 
 const options = [
   {
@@ -13065,10 +13064,10 @@ Example source: src/date-range/__demos__/field-panel-tools.vue
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateRangeProps } from '@cedar-design/ui-vue'
 
 const grouping = ref<'part' | 'endpoint'>('part')
-const selected = ref(['2025-01-15 09:00:00', '2025-01-20 18:00:00'])
+const initial = ['2025-01-15 09:00:00', '2025-01-20 18:00:00']
+const selected = ref<unknown>(initial)
 const viewport = ref(['2025-01-01 00:00:00', '2025-02-01 00:00:00'])
 const notice = ref('')
 const shortcutNotice = ref('')
@@ -13085,7 +13084,7 @@ function recentRange(months: number) {
   }
   return [start, end]
 }
-const shortcuts: NonNullable<DateRangeProps['shortcuts']> = [
+const shortcuts = [
   { label: '最近三天', value: () => recentRange(0) },
   { label: '最近一个月', value: () => recentRange(1) },
   { label: '最近半年', value: () => recentRange(6) },
@@ -13098,7 +13097,7 @@ function navigate(value: unknown) {
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
   notice.value = String(texts)
 }
-function choose(shortcut: (typeof shortcuts)[number]) {
+function choose(shortcut: { label?: unknown }) {
   shortcutNotice.value = String(shortcut.label)
 }
 </script>
@@ -13125,7 +13124,8 @@ function choose(shortcut: (typeof shortcuts)[number]) {
   <c-date-range
     :range-grouping="grouping"
     show-time
-    v-model="selected"
+    :default-value="initial"
+    @update:model-value="selected = $event"
     :input-editable="false"
     format="DD/MM/YYYY HH:mm:ss"
     :picker-value="viewport"
@@ -13206,17 +13206,16 @@ Example source: src/date-range/__demos__/passthrough-options.vue
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateRangeProps } from '@cedar-design/ui-vue'
 
 const open = ref(false)
-const popupOptions: DateRangeProps['popupProps'] = {
+const popupOptions = {
   placement: 'top-start',
   popupTranslate: [0, -8],
-  popupContainer: false,
+  popupContainer: false as const,
 }
 </script>
 <template>
-  <c-space direction="column" fill>
+  <c-space direction="column" block>
     <c-button @click="open = !open">{{ open ? '关闭面板' : '打开面板' }}</c-button>
     <c-date-range edit-mode="direct" v-model:open="open" :popup-props="popupOptions" aria-label="透传配置示例" />
     <p role="status">顶层 open：{{ open }}；嵌套配置：向上展开并调整偏移。</p>
@@ -14377,9 +14376,9 @@ Example source: src/date/picker/__demos__/field-panel-tools.vue
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateProps } from '@cedar-design/ui-vue'
 
-const selected = ref('2025-01-15 09:00:00')
+const initial = '2025-01-15 09:00:00'
+const selected = ref<unknown>(initial)
 const viewport = ref('2025-01-01 00:00:00')
 const notice = ref('')
 const shortcutNotice = ref('')
@@ -14396,7 +14395,7 @@ function recentRange(months: number) {
   }
   return [start, end]
 }
-const shortcuts: NonNullable<DateProps['shortcuts']> = [
+const shortcuts = [
   { label: '最近三天', value: () => recentRange(0)[0] },
   { label: '最近一个月', value: () => recentRange(1)[0] },
   { label: '最近半年', value: () => recentRange(6)[0] },
@@ -14408,7 +14407,7 @@ function navigate(value: unknown) {
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
   notice.value = String(texts)
 }
-function choose(shortcut: (typeof shortcuts)[number]) {
+function choose(shortcut: { label?: unknown }) {
   shortcutNotice.value = String(shortcut.label)
 }
 </script>
@@ -14416,7 +14415,8 @@ function choose(shortcut: (typeof shortcuts)[number]) {
 <template>
   <c-date
     show-time
-    v-model="selected"
+    :default-value="initial"
+    @update:model-value="selected = $event"
     :input-editable="false"
     format="DD/MM/YYYY HH:mm:ss"
     :date-picker-props="{ pickerValue: viewport, shortcuts }"
@@ -48269,11 +48269,11 @@ const value = ref("a");
 
 ### 清空值
 
-`SelectValue` 包含 `undefined`。默认单选清空发出 `''`；当前候选中有 `value: ''` 时发出 `undefined`，用于区分清空与选中空字符串选项。`change` 和 `update:modelValue` 均使用 `SelectValue` 类型。
+清空单选时，`change` 和 `update:modelValue` 默认都发出 `''`。如果选项中有 `value: ''`，清空时会发出 `undefined`，以区别于选中该选项。
 
 `empty-value` 指定清空输出；省略时保留原有默认值。单选可使用 `() => undefined` 明确返回 undefined；多选应返回符合模型形状的数组。存在不可清除的禁用选中项时，优先保留这些项，不执行清空覆盖。受控模式仍需父级接受更新。
 
-根入口与组件入口均导出 `SelectValue`、`SelectEmptyValue`。
+根入口与组件入口均导出 `SelectEmptyValue`。
 
 ### Select Props
 
@@ -65116,30 +65116,33 @@ Example source: src/tree/__demos__/draggable.vue
 
 ```vue
 <template>
-  <c-checkbox v-model="checked" style="margin-bottom: 20px"> checkable </c-checkbox>
+  <c-checkbox v-model="checked" style="margin-bottom: 20px"> 显示复选框 </c-checkbox>
   <c-tree class="tree-demo" draggable blockNode :checkable="checked" :data="treeData" @drop="onDrop" />
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { Checkbox as CCheckbox, Tree as CTree } from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/checkbox/style'
+import '@cedar-design/ui-vue/tree/style'
 
 const defaultTreeData = [
   {
-    label: 'Trunk 0-0',
+    label: '主节点 0-0',
     value: '0-0',
     children: [
       {
-        label: 'Leaf 0-0-1',
+        label: '叶节点 0-0-1',
         value: '0-0-1',
       },
       {
-        label: 'Branch 0-0-2',
+        label: '分支 0-0-2',
         value: '0-0-2',
         disableCheckbox: true,
         children: [
           {
             draggable: false,
-            label: 'Leaf 0-0-2-1 (Drag disabled)',
+            label: '叶节点 0-0-2-1 （禁止拖动）',
             value: '0-0-2-1',
           },
         ],
@@ -65147,26 +65150,26 @@ const defaultTreeData = [
     ],
   },
   {
-    label: 'Trunk 0-1',
+    label: '主节点 0-1',
     value: '0-1',
     children: [
       {
-        label: 'Branch 0-1-1',
+        label: '分支 0-1-1',
         value: '0-1-1',
         checkable: false,
         children: [
           {
-            label: 'Leaf 0-1-1-1',
+            label: '叶节点 0-1-1-1',
             value: '0-1-1-1',
           },
           {
-            label: 'Leaf 0-1-1-2',
+            label: '叶节点 0-1-1-2',
             value: '0-1-1-2',
           },
         ],
       },
       {
-        label: 'Leaf 0-1-2',
+        label: '叶节点 0-1-2',
         value: '0-1-2',
       },
     ],
@@ -65174,37 +65177,33 @@ const defaultTreeData = [
 ]
 
 const treeData = ref(defaultTreeData)
-const checkedValues = ref([])
 const checked = ref(false)
 
-function onDrop({ dragNode, dropNode, dropPosition }) {
-  const data = treeData.value
-  const loop = (data, key, callback) => {
-    data.some((item, index, arr) => {
-      if (item.key === key) {
-        callback(item, index, arr)
-        return true
-      }
-      if (item.children) {
-        return loop(item.children, key, callback)
-      }
-      return false
-    })
+function findSiblings(nodes, value) {
+  if (nodes.some(node => node.value === value)) return nodes
+  for (const node of nodes) {
+    if (node.children) {
+      const siblings = findSiblings(node.children, value)
+      if (siblings) return siblings
+    }
   }
+}
 
-  loop(data, dragNode.key, (_, index, arr) => {
-    arr.splice(index, 1)
-  })
-
+function onDrop({ dragNode, dropNode, dropPosition }) {
+  const source = findSiblings(treeData.value, dragNode.value)
+  const target = findSiblings(treeData.value, dropNode.value)
+  if (!source || !target || dragNode.value === dropNode.value) return
+  const sourceIndex = source.findIndex(node => node.value === dragNode.value)
+  const moved = source[sourceIndex]
+  if (moved.children && findSiblings(moved.children, dropNode.value)) return
+  source.splice(sourceIndex, 1)
+  const targetIndex = target.findIndex(node => node.value === dropNode.value)
   if (dropPosition === 0) {
-    loop(data, dropNode.key, (item) => {
-      item.children = item.children || []
-      item.children.push(dragNode)
-    })
+    const parent = target[targetIndex]
+    if (!parent.children) parent.children = []
+    parent.children.push(moved)
   } else {
-    loop(data, dropNode.key, (_, index, arr) => {
-      arr.splice(dropPosition < 0 ? index : index + 1, 0, dragNode)
-    })
+    target.splice(targetIndex + (dropPosition === 1 ? 1 : 0), 0, moved)
   }
 }
 </script>
