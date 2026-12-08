@@ -1,5 +1,21 @@
 # @cedar-design/ui-vue
 
+## 1.7.4
+
+### Patch Changes
+
+- [#89](https://github.com/sparknest-team/cedar-design-web/pull/89) [`896bdfb`](https://github.com/sparknest-team/cedar-design-web/commit/896bdfb85d5338efd523a2340a307cb33551fa89) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 新增文档站部署脚本，支持通过本地环境变量文件配置 SSH 部署和 rsync 预演。
+
+- [#88](https://github.com/sparknest-team/cedar-design-web/pull/88) [`aa9b7ae`](https://github.com/sparknest-team/cedar-design-web/commit/aa9b7ae81a7732f36ba3edf3bb9bba2dc4b29602) Thanks [@sparknest-team](https://github.com/sparknest-team)! - The root `pnpm build:doc` command always builds the documentation site with the `/vue/` deployment prefix.
+
+- [#92](https://github.com/sparknest-team/cedar-design-web/pull/92) [`170cc86`](https://github.com/sparknest-team/cedar-design-web/commit/170cc86e6d0ff8c75df6b9fea32bcce30535c173) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复 macOS 自带的 openrsync 不支持 `-s` 导致文档站部署失败的问题。
+
+- [#93](https://github.com/sparknest-team/cedar-design-web/pull/93) [`02a38b9`](https://github.com/sparknest-team/cedar-design-web/commit/02a38b95ba551f522f3ba944ad3bc8d8fa37ce24) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Remove the SelectValue type export. Use SelectProps['modelValue'] for the selection value type.
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.7.4
+  - @cedar-design/shared-vue@1.7.4
+  - @cedar-design/use-vue@1.7.4
+
 ## 1.7.3
 
 ### Patch Changes
