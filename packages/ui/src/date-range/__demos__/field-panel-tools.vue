@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateRangeProps } from '@cedar-design/ui-vue'
 
 const grouping = ref<'part' | 'endpoint'>('part')
-const selected = ref(['2025-01-15 09:00:00', '2025-01-20 18:00:00'])
+const initial = ['2025-01-15 09:00:00', '2025-01-20 18:00:00']
+const selected = ref<unknown>(initial)
 const viewport = ref(['2025-01-01 00:00:00', '2025-02-01 00:00:00'])
 const notice = ref('')
 const shortcutNotice = ref('')
@@ -20,7 +20,7 @@ function recentRange(months: number) {
   }
   return [start, end]
 }
-const shortcuts: NonNullable<DateRangeProps['shortcuts']> = [
+const shortcuts = [
   { label: '最近三天', value: () => recentRange(0) },
   { label: '最近一个月', value: () => recentRange(1) },
   { label: '最近半年', value: () => recentRange(6) },
@@ -33,7 +33,7 @@ function navigate(value: unknown) {
 function observe(_value: unknown, _dates: unknown, texts: unknown) {
   notice.value = String(texts)
 }
-function choose(shortcut: (typeof shortcuts)[number]) {
+function choose(shortcut: { label?: unknown }) {
   shortcutNotice.value = String(shortcut.label)
 }
 </script>
@@ -60,7 +60,8 @@ function choose(shortcut: (typeof shortcuts)[number]) {
   <c-date-range
     :range-grouping="grouping"
     show-time
-    v-model="selected"
+    :default-value="initial"
+    @update:model-value="selected = $event"
     :input-editable="false"
     format="DD/MM/YYYY HH:mm:ss"
     :picker-value="viewport"

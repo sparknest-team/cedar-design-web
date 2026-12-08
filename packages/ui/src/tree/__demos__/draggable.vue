@@ -1,28 +1,31 @@
 <template>
-  <c-checkbox v-model="checked" style="margin-bottom: 20px"> checkable </c-checkbox>
+  <c-checkbox v-model="checked" style="margin-bottom: 20px"> 显示复选框 </c-checkbox>
   <c-tree class="tree-demo" draggable blockNode :checkable="checked" :data="treeData" @drop="onDrop" />
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { Checkbox as CCheckbox, Tree as CTree } from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/checkbox/style'
+import '@cedar-design/ui-vue/tree/style'
 
 const defaultTreeData = [
   {
-    label: 'Trunk 0-0',
+    label: '主节点 0-0',
     value: '0-0',
     children: [
       {
-        label: 'Leaf 0-0-1',
+        label: '叶节点 0-0-1',
         value: '0-0-1',
       },
       {
-        label: 'Branch 0-0-2',
+        label: '分支 0-0-2',
         value: '0-0-2',
         disableCheckbox: true,
         children: [
           {
             draggable: false,
-            label: 'Leaf 0-0-2-1 (Drag disabled)',
+            label: '叶节点 0-0-2-1 （禁止拖动）',
             value: '0-0-2-1',
           },
         ],
@@ -30,26 +33,26 @@ const defaultTreeData = [
     ],
   },
   {
-    label: 'Trunk 0-1',
+    label: '主节点 0-1',
     value: '0-1',
     children: [
       {
-        label: 'Branch 0-1-1',
+        label: '分支 0-1-1',
         value: '0-1-1',
         checkable: false,
         children: [
           {
-            label: 'Leaf 0-1-1-1',
+            label: '叶节点 0-1-1-1',
             value: '0-1-1-1',
           },
           {
-            label: 'Leaf 0-1-1-2',
+            label: '叶节点 0-1-1-2',
             value: '0-1-1-2',
           },
         ],
       },
       {
-        label: 'Leaf 0-1-2',
+        label: '叶节点 0-1-2',
         value: '0-1-2',
       },
     ],
@@ -57,37 +60,33 @@ const defaultTreeData = [
 ]
 
 const treeData = ref(defaultTreeData)
-const checkedValues = ref([])
 const checked = ref(false)
 
-function onDrop({ dragNode, dropNode, dropPosition }) {
-  const data = treeData.value
-  const loop = (data, key, callback) => {
-    data.some((item, index, arr) => {
-      if (item.key === key) {
-        callback(item, index, arr)
-        return true
-      }
-      if (item.children) {
-        return loop(item.children, key, callback)
-      }
-      return false
-    })
+function findSiblings(nodes, value) {
+  if (nodes.some(node => node.value === value)) return nodes
+  for (const node of nodes) {
+    if (node.children) {
+      const siblings = findSiblings(node.children, value)
+      if (siblings) return siblings
+    }
   }
+}
 
-  loop(data, dragNode.key, (_, index, arr) => {
-    arr.splice(index, 1)
-  })
-
+function onDrop({ dragNode, dropNode, dropPosition }) {
+  const source = findSiblings(treeData.value, dragNode.value)
+  const target = findSiblings(treeData.value, dropNode.value)
+  if (!source || !target || dragNode.value === dropNode.value) return
+  const sourceIndex = source.findIndex(node => node.value === dragNode.value)
+  const moved = source[sourceIndex]
+  if (moved.children && findSiblings(moved.children, dropNode.value)) return
+  source.splice(sourceIndex, 1)
+  const targetIndex = target.findIndex(node => node.value === dropNode.value)
   if (dropPosition === 0) {
-    loop(data, dropNode.key, (item) => {
-      item.children = item.children || []
-      item.children.push(dragNode)
-    })
+    const parent = target[targetIndex]
+    if (!parent.children) parent.children = []
+    parent.children.push(moved)
   } else {
-    loop(data, dropNode.key, (_, index, arr) => {
-      arr.splice(dropPosition < 0 ? index : index + 1, 0, dragNode)
-    })
+    target.splice(targetIndex + (dropPosition === 1 ? 1 : 0), 0, moved)
   }
 }
 </script>

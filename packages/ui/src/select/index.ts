@@ -25,7 +25,6 @@ export { optgroupProps }
 export { selectProps, optionProps }
 export type {
   SelectOptionsLoader,
-  SelectValue,
   SelectEmptyValue,
   OptionSearchField,
   SelectOption,

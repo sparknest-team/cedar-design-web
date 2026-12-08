@@ -109,7 +109,7 @@ Compare node sizes, full-row blocks and connecting lines separately from selecti
 - `checkable`: Whether to add a checkbox before the node, function format is supported since `2.27.0`
 - `data`: Pass in `data` to generate the corresponding tree structure
 
-<demo src="./__demos__/draggable.vue"></demo>
+<demo src="./__demos__/draggable.en-US.vue"></demo>
 
 ## Async data and virtualization
 
