@@ -7,9 +7,8 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import type { CascaderProps } from '@cedar-design/ui-vue'
 
-const value = ref<CascaderProps['modelValue']>()
+const value = ref()
 
 const options = [
   {
