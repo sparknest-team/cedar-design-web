@@ -143,7 +143,12 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 
 ### Drawer Slots
 
-`default`、`header`、`title`、`footer`。`footer` 获得 `confirm`、`cancel`、`close` 三个方法。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 抽屉正文。 | — |
+| `header` | 替换整个页头。 | — |
+| `title` | 自定义标题。 | — |
+| `footer` | 自定义页脚操作。 | `{ confirm, cancel, close }` |
 
 footer 的 confirm、cancel、close 和内置按钮、遮罩、Esc 都是守卫请求，走 beforeClose；实例 confirm()/cancel() 也走守卫。实例 close()、Drawer.open() 返回句柄的 close()、父级直接设置 open=false 是不经过守卫的关闭命令，用于业务完成或主动退出，不额外发 confirm/cancel。受控实例的 close() 仍只请求 update:open(false)，父级拒绝时不会强改模型。直接关闭会终止当前守卫并使迟到结果失效；close() 返回 void，不等待离场，完成请监听 closed/onClosed。
 

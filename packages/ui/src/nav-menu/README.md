@@ -204,6 +204,13 @@ Item 的选中值、展开状态、事件、插槽上下文及 `select/close/set
 
 ### NavMenuOption Slots
 
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 独立的 NavMenuItem 子项。 | — |
+| `label` | 选项文字。 | `{ option, active, expanded, level }` |
+| `icon` | 选项图标。 | `{ option, active, expanded, level }` |
+| `extra` | 选项附加内容。 | `{ option, active, expanded, level }` |
+
 默认插槽用于放置独立的 `CNavMenuItem`。存在默认插槽时，横向菜单使用滚动，`responsive` 不进行更多收纳。
 
 label/icon/extra 渲染函数、同名插槽及 nodeProps 均接收 `{ option, active, expanded, level }`。`active` 只表示当前节点自身匹配 modelValue，祖先路径强调留在内部；`expanded` 表示分支展开，level 从 0 开始。

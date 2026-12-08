@@ -149,6 +149,13 @@ Vertical Up/Down and horizontal Left/Right move focus; Home/End reach first/last
 
 ### NavMenuOption Slots
 
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Independent NavMenuItem children. | — |
+| `label` | Option label. | `{ option, active, expanded, level }` |
+| `icon` | Option icon. | `{ option, active, expanded, level }` |
+| `extra` | Additional option content. | `{ option, active, expanded, level }` |
+
 The default slot contains independent `CNavMenuItem` entries. When present, horizontal menus scroll rather than using `responsive` overflow collection.
 
 label/icon/extra render functions, same-name slots and nodeProps receive `{ option, active, expanded, level }`. `active` means this node itself matches modelValue; ancestor-path emphasis is internal. `expanded` describes branch expansion; level starts at 0.
