@@ -157,6 +157,10 @@ With open-trigger-target="icon", use the input area to edit or copy and the suff
 
 <demo src="./__demos__/async-devices.en-US.vue"></demo>
 
+In direct mode, Arrow Down requests opening when the field is closed. Once opened, the first enabled option becomes active if no option is already active and focus remains in the field, including when options arrive asynchronously. Losing focus, closing, or interacting again cancels the pending activation. A controlled `open` changes only when the parent accepts the request.
+
+When a menu option has focus, Enter or Space activates it. Search inputs and nested checkboxes keep their own keyboard behavior. In a multiple-selection editor, search results form a named group; Tab reaches each checkbox and Space or Enter toggles it.
+
 ## API
 
 In direct mode, the hierarchical popup is a named dialog containing column menus. The root menu uses the localized selection prompt. Each submenu is named after its full parent path, including when its parent row scrolls out of the virtual window. With the popup open and the input focused, press ArrowDown to enter an enabled menu item, then use the arrow keys to navigate the hierarchy. A panel branch's `aria-expanded` reflects whether its child column is actually displayed; focus or hover alone does not mark it expanded. Leaves have no `aria-expanded`. Selectable leaves and selectable strict-mode branches in a single-select hierarchical menu use `menuitemradio` and `aria-checked`; expansion-only branches remain `menuitem`, and selectable items in a multiple-select hierarchy expose unchecked, checked, or mixed state. Tab enters or leaves the menu, arrow keys move focus, and Space toggles selection. Clicking the checkbox also toggles selection. Custom slot controls retain their own tab stops. Single-select hierarchical panels have one Tab entry; arrow keys move between columns and options, while Tab or Shift+Tab leaves the menu. With virtualization, the entry remains among rendered options; custom interactive controls in option slots manage their own focus. Search results do not declare hidden submenus. Direct single-select search uses `listbox` and `option`, with the input referencing the popup and active item; editor single-select search uses `menuitemradio` and `aria-checked`, with one Tab entry. Hovering another option does not move that entry while an option owns focus. Multiple-select search retains checkboxes. Direct multiple-select search uses a named dialog by default; ArrowDown from the open input focuses the first enabled checkbox, and Space toggles it. Explicit popup roles or external relationships remain caller-controlled. After hydration, same-root popups use ID references. Browsers with ARIA element reflection can also associate the input with a popup in an ancestor root (such as the document body) and its active single-select option. For sibling or descendant shadow roots, render the popup in the input’s root to establish the relationship. On the server, inline popups receive automatic ID references. For teleported popups, the component determines the available relationship after hydration. For direct single- or multiple-select search inside Shadow DOM, set `:popup-container="false"` to render the popup inline in the same root as the input, allowing the automatic `aria-controls` relationship and, for single selection, `aria-activedescendant`. Inline rendering can be affected by ancestor clipping and stacking; verify the actual layout and test with assistive technology. In multiple-select editor search, ArrowDown in the search input focuses the first enabled result checkbox; focus stays in the input if none is available. In direct single-select search, the popup icon adds no Tab stop; click it or press ArrowDown in the input to open.
@@ -257,24 +261,46 @@ option({ data }) receives normalized CascaderOptionInfo; data.raw is the origina
 
 Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadScope, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
 
-### Cascader Events / Methods
+### Cascader Events
 
-In direct mode, Arrow Down requests opening when the field is closed. Once opened, the first enabled option becomes active if no option is already active and focus remains in the field, including when options arrive asynchronously. Losing focus, closing, or interacting again cancels the pending activation. A controlled `open` changes only when the parent accepts the request.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `update:model-value` | Requests a model update on commit. | `value` |
+| `change` | Emitted when the selection is committed. Editing a draft does not trigger it. | `value` |
+| `update:open` | Requests a change to popup visibility. | `open: boolean` |
+| `open-change` | Reports a change to popup visibility. | `open: boolean` |
+| `update:input-value` | Requests a search text update. | `text: string` |
+| `input-value-change` | Emitted when the search text changes. | `text: string` |
+| `search` | Emitted when the user searches. | `text: string` |
+| `focus` | The field gains focus. | `event: FocusEvent` |
+| `blur` | The field loses focus. | `event: FocusEvent` |
+| `keydown` | Call `preventDefault()` to suppress built-in keyboard handling. | `event: KeyboardEvent` |
+| `clear` | Emitted when the user clears the selection. | `event: Event` |
+| `load-error` | Loading options failed. | `error: unknown` |
 
-When a menu option has focus, Enter or Space activates it. Search inputs and nested checkboxes keep their own keyboard behavior. In a multiple-selection editor, search results form a named group; Tab reaches each checkbox and Space or Enter toggles it.
+### Cascader Methods
 
-- `keydown(event)`: keyboard event from the field, candidate menu, or editor panel; `preventDefault()` suppresses internal keyboard handling.
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `focus` | Focus the field. | — |
+| `blur` | Blur the field. | — |
+| `refresh` | Reload options supplied by a function. Returns `Promise<void>`. | — |
 
-- `update:modelValue`, `change(value)`: emitted on commit, not while editing a draft.
-- `update:open`, `open-change(open)`: request an expanded-state change.
-- `update:inputValue`, `input-value-change(text)`, `search(text)`: search state.
-- `focus(event)`, `blur(event)`, `clear(event)`: native field events; only the field owner notifies Form.
-- `load-error(error)`: current options source failure notification; listener Promises are not collected.
-- Methods: `focus()`, `blur()` and `refresh(): Promise<void>`; refresh does not open the editor.
+### Cascader Slots
 
-### Slots and option data
-
-Use `label({ data })` for custom `selected` labels; `selected` replaces the whole selection area. Also supports `prefix`, `suffix`, `clear-icon({ clear })`, `arrow-icon`, `loading-icon`, `search-icon`, `empty`, and `option({ data })`.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `option` | Customize an option. | `{ data }` |
+| `label` | Customize an individual selected label. | `{ data }` |
+| `selected` | Replace the entire selection area. | — |
+| `prefix` | Field prefix. | — |
+| `suffix` | Field suffix. | — |
+| `clear-icon` | Clear control. Call `clear(event?)` to clear the selection. | `{ clear }` |
+| `arrow-icon` | Dropdown arrow. | `{ focus, menuOpen }` |
+| `loading-icon` | Loading indicator. | — |
+| `search-icon` | Search icon. | — |
+| `empty` | Content for an empty option list. | — |
+| `read` | Content in read mode. | `{ value, text }` |
 
 Option `label` is searchable plain text. Use `render` or the `option` slot for custom `option` content, and `format-label` or `label` slot for selected content. Values identify selections; labels never do. `disabled` blocks selection/removal, and `tagProps` customizes selected tags.
 

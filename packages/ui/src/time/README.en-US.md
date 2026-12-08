@@ -296,6 +296,13 @@ During deferred editing, clearing retains the configured valid empty-value and c
 
 With `disable-confirm`, a valid selection confirms immediately. An unchanged value can still emit `confirm`; only a changed value emits `change`.
 
+### TimePicker Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `actions` | Customize panel actions. value is the draft. Use canConfirm to enable the confirm button. | `{ confirm, canConfirm, value }` |
+| `extra` | Additional panel content. | — |
+
 ### Field notifications and public types
 
 Field update:modelValue/change use TimeModelValue (TimeRangeModelValue for ranges). Normal selections commit formatted strings; explicit clears retain configured null, timestamps, Date objects or range arrays accepted by the property. Auxiliary dates may be undefined; clearing a range to an empty array also yields an empty auxiliary array. Clear does not emit select. Select remains a formatted user draft, which may be incomplete for a range.
@@ -311,22 +318,6 @@ Events notify only; listener Promises are not collected. update:modelValue and c
 Field focus(index?)/blur() target the actual input or trigger without changing model. read receives value/text, suffix-icon receives focus/popupOpen, and clear-icon receives guarded clear(event?). prefix, selected, suffix and extra are unscoped; ranges also have separator. Cedar direct mode has a custom default trigger slot; Maple does not.
 
 actions/extra belong to panel draft: Cedar direct forwards them, Maple direct does not, and deferred editing forwards them. Panel confirm() is not the outer field final-save entry point. Pure panels have actions/extra, without field read/clear-icon/loading-icon slots. Standalone panels expose no ref.confirm() method; custom confirmation uses actions.confirm.
-
-### Panel Events
-
-Pure-panel business events are update:modelValue, change, select and confirm. select reports candidates; valid confirmation notifies confirm, while update:modelValue/change only occur for an actual value change. Field opening, clearing and focus events do not belong to pure panels.
-
-Complete panel actions scope below; extra has no arguments.
-
-```ts
-import type { TimeValue } from '@cedar-design/ui-vue'
-
-type PanelActionsScope = {
-  confirm: () => boolean
-  canConfirm: boolean
-  value: TimeValue | Array<TimeValue | undefined> | undefined
-}
-```
 
 ### Explicit save guard
 

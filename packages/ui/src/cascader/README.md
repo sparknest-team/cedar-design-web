@@ -162,6 +162,10 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 
 单选已选项在右侧显示内置主色对勾。多选使用 Checkbox：可选后代全部未选为未选，部分选中为半选，全部可选叶子选中为全选；禁用叶子不参与全选计算。checkStrictly 开启时父子独立选择，不汇总半选。确认式编辑面板中的选择先作为草稿，确认后才提交。
 
+直接编辑模式下，字段关闭时按方向下键请求展开；展开后若焦点仍在字段且没有活动项，会激活首个可用选项；选项异步到达时也适用。等待期间失焦、关闭或再次操作会取消本次激活。受控 `open` 仅在父组件接受请求后改变。
+
+菜单选项获得焦点时，按 Enter 或空格可操作该选项；搜索输入框和选项内复选框保留各自的键盘行为。 多选编辑器的搜索结果以具名分组呈现，通过 Tab 到达复选框，按空格或 Enter 切换。
+
 ## API
 
 直接模式的分层弹层使用具名对话框，根菜单使用本地化的选择提示，子菜单以完整父级路径命名。父项滚出虚拟窗口后，子菜单仍保留该名称。弹层展开且输入框持有焦点时，按 ↓ 进入可用菜单项，再用方向键浏览层级。面板分支的 `aria-expanded` 表示其子列是否实际显示；聚焦或悬停尚未打开子列时不会标记为已展开。叶节点没有 `aria-expanded`。 单选分层菜单的可选叶节点和严格模式可选分支使用 `menuitemradio` 与 `aria-checked`；仅用于展开的分支保持 `menuitem`，多选分层菜单在可选项上显示未选、已选或部分选中状态。Tab 进入或离开菜单，方向键移动焦点，空格切换选择；点击行内复选框也可切换选择。自定义插槽控件保留各自的 Tab 顺序。 单选分层面板的菜单项共有一个 Tab 入口；方向键在列和选项间移动，Tab 或 Shift+Tab 离开菜单。虚拟滚动时入口保持在当前渲染的选项中，选项插槽内的自定义交互控件仍自行管理焦点。 搜索结果不会声明其未显示的子菜单。 直接模式的单选搜索使用 `listbox` 和 `option`，输入框关联弹层与活动项；编辑器单选搜索使用 `menuitemradio` 和 `aria-checked`，菜单内保留一个 Tab 入口；选项持有焦点时，悬停其他选项不会转移该入口。多选搜索保留复选框。直接模式多选搜索默认使用具名对话框，打开后在输入框按向下方向键进入首个可用复选框，按空格切换；调用方显式指定其他弹层类型或外部关联时保留其设置。接管后，同根使用 ID 关联。在支持 ARIA 元素引用的浏览器中，输入框也可以直接关联祖先根中的弹层（如 body），以及该弹层中的单选活动项。兄弟根或子根中的弹层仍需改为同根渲染才能建立关联。SSR 首屏仅在原地渲染时生成自动关联。使用 Teleport 时，在接管后判断可用的关联方式。 在 Shadow DOM 中使用直接模式单选或多选搜索时，可设置 `:popup-container="false"`，让弹层原地渲染，与输入框保持在同一个根中，以支持自动的 `aria-controls` 关联及单选时的 `aria-activedescendant` 关联。原地渲染可能受到祖先元素的裁剪和层叠顺序影响，应结合实际布局验证；这不能替代真实读屏测试。编辑模式的多选搜索中，在搜索框按向下方向键会聚焦第一个可用的结果复选框；无可用结果时焦点留在搜索框。 直接单选搜索时，弹层图标不占用额外 Tab 停靠点；可点击图标或在输入框按方向下键展开。
@@ -262,24 +266,46 @@ option({ data }) 接收规范化 CascaderOptionInfo，data.raw 是原始选项�
 
 公开类型包含 CascaderBaseValue、CascaderOptionInfo、CascaderReadScope、CascaderEmits、CascaderSlots、CascaderExpose，可从根入口及 cascader 子入口导入。纯 CascaderPanel 只接收选项数组，不接管根候选加载函数。
 
-### Cascader Events / Methods
+### Cascader Events
 
-直接编辑模式下，字段关闭时按方向下键请求展开；展开后若焦点仍在字段且没有活动项，会激活首个可用选项；选项异步到达时也适用。等待期间失焦、关闭或再次操作会取消本次激活。受控 `open` 仅在父组件接受请求后改变。
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `update:model-value` | 请求更新绑定值。 | `value` |
+| `change` | 提交选中值时触发。编辑草稿时不触发。 | `value` |
+| `update:open` | 请求更新展开状态。 | `open: boolean` |
+| `open-change` | 通知展开状态变化。 | `open: boolean` |
+| `update:input-value` | 请求更新搜索文本。 | `text: string` |
+| `input-value-change` | 搜索文本变化时触发。 | `text: string` |
+| `search` | 用户搜索时触发。 | `text: string` |
+| `focus` | 字段获得焦点。 | `event: FocusEvent` |
+| `blur` | 字段失去焦点。 | `event: FocusEvent` |
+| `keydown` | 按键时触发，可调用 `preventDefault()` 阻止内置键盘操作。 | `event: KeyboardEvent` |
+| `clear` | 用户清空选择时触发。 | `event: Event` |
+| `load-error` | 加载选项失败。 | `error: unknown` |
 
-菜单选项获得焦点时，按 Enter 或空格可操作该选项；搜索输入框和选项内复选框保留各自的键盘行为。 多选编辑器的搜索结果以具名分组呈现，通过 Tab 到达复选框，按空格或 Enter 切换。
+### Cascader Methods
 
-- `keydown(event)`：字段、候选菜单或编辑面板按键事件；调用 `preventDefault()` 可阻止内部键盘处理。
+| 方法 | 说明 | 参数 |
+| --- | --- | --- |
+| `focus` | 聚焦字段。 | — |
+| `blur` | 移出字段焦点。 | — |
+| `refresh` | 重新加载函数提供的选项，返回 `Promise<void>`。 | — |
 
-- `update:modelValue`、`change(value)`：提交时触发，编辑草稿不触发。
-- `update:open`、`open-change(open)`：请求改变展开状态。
-- `update:inputValue`、`input-value-change(text)`、`search(text)`：搜索状态。
-- `focus(event)`、`blur(event)`、`clear(event)`：原生字段事件；只有字段所有者通知 Form。
-- `load-error(error)`：当前 options 候选源失败通知，不收集监听器 Promise。
-- 方法：`focus()`、`blur()`、`refresh(): Promise<void>`；refresh 不自动打开编辑器。
+### Cascader Slots
 
-### 插槽与选项数据
-
-使用 `label({ data })` 自定义已选标签，`selected` 替换整个已选区域。还支持 `prefix`、`suffix`、`clear-icon({ clear })`、`arrow-icon`、`loading-icon`、`search-icon`、`empty`、`option({ data })`。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `option` | 自定义候选项内容。 | `{ data }` |
+| `label` | 自定义单个已选标签。 | `{ data }` |
+| `selected` | 替换整个已选区域。 | — |
+| `prefix` | 字段前缀。 | — |
+| `suffix` | 字段后缀。 | — |
+| `clear-icon` | 清空按钮。调用 `clear(event?)` 清空选择。 | `{ clear }` |
+| `arrow-icon` | 下拉箭头。 | `{ focus, menuOpen }` |
+| `loading-icon` | 加载图标。 | — |
+| `search-icon` | 搜索图标。 | — |
+| `empty` | 无候选项时的内容。 | — |
+| `read` | 纯阅读模式的内容。 | `{ value, text }` |
 
 选项 `label` 是用于搜索的纯文本；自定义选项内容使用 `render` 或 `option` 插槽，自定义反显使用 `format-label` 或 `label` 插槽。以 value 而非 label 识别选项。选项的 `disabled` 禁止选择和删除，`tagProps` 可定制已选标签。
 

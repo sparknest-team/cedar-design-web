@@ -152,7 +152,11 @@ duration must be finite and nonnegative. Negative values, NaN and Infinity do no
 
 ### Message Slots
 
-`default`、`icon`、`action`。
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Message content. | — |
+| `icon` | Message icon. | — |
+| `action` | Message action. | — |
 
 A teleported Message keeps its placement and actions through its leave transition when a Card is expanded.
 

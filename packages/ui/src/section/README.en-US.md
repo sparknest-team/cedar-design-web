@@ -55,9 +55,14 @@ Inside Form, Section defaults to heading-line. Pass `show-marker` explicitly to 
 
 ### Section Slots
 
-The default slot controls the body. Omitting it or hiding all its children with `v-if` removes the body container and its spacing. A text interpolation such as `{{ note }}` keeps the container even when the string is empty.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Section content. | — |
+| `title` | Override the title. | — |
+| `description` | Override the description. | — |
+| `extra` | Header actions. | — |
 
-Use the default slot for content and extra for actions. The title and description slots override their respective text props.
+The default slot controls the body. Omitting it or hiding all its children with `v-if` removes the body container and its spacing. A text interpolation such as `{{ note }}` keeps the container even when the string is empty.
 
 ## Types
 
