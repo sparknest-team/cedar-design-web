@@ -1,5 +1,9 @@
 # @cedar-design/cli-vue
 
+## 1.7.4
+
+No changes in this release.
+
 ## 1.7.3
 
 No changes in this release.
