@@ -50,7 +50,6 @@ import { selectProps } from "./props";
 import type {
   OptionValueWithKey,
   SelectOptionData,
-  SelectValue,
 } from "./types";
 import { getKeyFromValue, hasEmptyStringKey } from "./utils";
 
@@ -168,19 +167,19 @@ export function useSelectController(
   };
 
   // value and key
-  const _value = ref<SelectValue>(props.defaultValue);
+  const _value = ref<typeof props.modelValue>(props.defaultValue);
 
   const mergedFieldNames = computed(() => ({
     ...DEFAULT_FIELD_NAMES,
     ...fieldNames?.value,
   }));
 
-  const committedValue = computed<SelectValue>(() =>
+  const committedValue = computed<typeof props.modelValue>(() =>
     props.modelValue !== undefined ? props.modelValue : _value.value,
   );
   const deferred = computed(() => editMode.value !== "direct");
   const needConfirm = computed(() => props.needConfirm ?? props.multiple);
-  const publish = (value: SelectValue) => {
+  const publish = (value: typeof props.modelValue) => {
     _value.value = value;
     emit("update:modelValue", value);
     emit("change", value);
@@ -388,7 +387,7 @@ export function useSelectController(
   });
 
   // update func
-  const getValueFromValueKeys = (valueKeys: string[]): SelectValue => {
+  const getValueFromValueKeys = (valueKeys: string[]): typeof props.modelValue => {
     if (!props.multiple) {
       return (
         optionInfoMap.get(valueKeys[0])?.value ??
