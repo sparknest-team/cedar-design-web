@@ -1,15 +1,7 @@
 diff --git a/src/index.mjs b/src/index.mjs
 --- a/src/index.mjs
 +++ b/src/index.mjs
-@@ -47,7 +47,6 @@ function run(binary, args, cwd) {
-   return new Promise((resolvePromise, reject) => {
-     const child = spawn(binary, args, {
-       cwd, stdio: 'inherit',
--      env: { ...process.env, VUE_CONTENT_MAPPER_WORKERS: process.env.VUE_CONTENT_MAPPER_WORKERS ?? '1' },
-     })
-     child.on('error', reject)
-     child.on('exit', (code) =>
-@@ -357,7 +356,7 @@
+@@ -356,7 +356,7 @@
      logLevel: 'warn',
      plugins: vitePlugins(config),
      build: {
@@ -18,7 +10,7 @@ diff --git a/src/index.mjs b/src/index.mjs
        cssTarget: [...browserTargets],
        copyPublicDir: false,
        emptyOutDir: false,
-@@ -423,14 +422,14 @@
+@@ -422,14 +422,14 @@
      logLevel: 'warn',
      plugins: vitePlugins(config),
      build: {
