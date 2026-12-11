@@ -1,5 +1,9 @@
 # @cedar-design/preset-unocss-vue
 
+## 1.7.6
+
+No changes in this release.
+
 ## 1.7.5
 
 No changes in this release.
