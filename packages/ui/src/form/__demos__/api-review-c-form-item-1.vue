@@ -3,7 +3,7 @@
 import { onBeforeUnmount, onDeactivated, reactive, ref, shallowRef, useId } from 'vue'
 import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-doc-preview-vue'
 import ModelOutput from '../__demo-utils__/ModelOutput.vue'
-import DemoApiReviewPanel from '../../../docs/.vuepress/components/ApiReviewPanel.vue'
+import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-c-form-item-1.config.json'
 
 const formRef = ref()

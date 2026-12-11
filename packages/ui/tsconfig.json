@@ -43,10 +43,11 @@
     "src/**/*.d.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
+    "*.config.ts",
     "*.config.mts",
-    "docs/.vuepress/vitest.config.mts",
+    "docs/site/vitest.config.mts",
     "docs/**/*.ts",
     "docs/**/*.d.ts",
-    "docs/.vuepress/auto-imports.d.ts"
+    "docs/site/auto-imports.d.ts"
   ]
 }

@@ -1,14 +1,12 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { prepareDocsBuild } from '@sparknest/vuepress-plugins-vue/docs-build'
+import { prepareDocsBuild } from '@sparknest/ui-doc-preview-vue/docs-build'
 
 export function prepareCedarDocs(destination) {
-  const output = 'docs/.vuepress/public'
+  const output = 'docs/site/public'
   prepareDocsBuild('cedar', process.cwd(), output, destination)
-  // The shared generator uses authored permalinks for Markdown downloads.
-  // Display the locale-qualified website URL in the index and source headers.
-  const files = readdirSync(output).filter(name => /^llms.*\.txt$/.test(name))
+  const files = readdirSync(output).filter((name) => /^llms.*\.txt$/.test(name))
   function collect(directory) {
     for (const entry of readdirSync(join(output, directory), { withFileTypes: true })) {
       const path = join(directory, entry.name)
