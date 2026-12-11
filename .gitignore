@@ -45,9 +45,10 @@ lib
 **/.cache
 
 # Generated LLM documentation
-packages/ui/docs/.vuepress/public/llms/
-packages/ui/docs/.vuepress/public/llms.txt
-packages/ui/docs/.vuepress/public/llms-full.txt
+packages/ui/docs/site/public/llms/
+packages/ui/docs/site/public/llms.txt
+packages/ui/docs/site/public/llms-full.txt
+packages/ui/docs/site/public/llms*.txt
 
 # Vitest reports and generated artifacts
 .vitest/

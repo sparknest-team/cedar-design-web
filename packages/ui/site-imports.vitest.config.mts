@@ -12,6 +12,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['docs/.vuepress/site-imports.test.ts'],
+    include: ['docs/site/site-imports.test.ts'],
   },
 })

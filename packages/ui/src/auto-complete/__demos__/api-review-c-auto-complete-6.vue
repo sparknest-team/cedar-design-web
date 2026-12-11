@@ -52,7 +52,7 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
 import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-doc-preview-vue'
-import DemoApiReviewPanel from '../../../docs/.vuepress/components/ApiReviewPanel.vue'
+import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-c-auto-complete-6.config.json'
 
 const inputId = useId()

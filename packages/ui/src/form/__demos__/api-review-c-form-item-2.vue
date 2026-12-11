@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { reactive, useId } from 'vue'
 import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-doc-preview-vue'
-import DemoApiReviewPanel from '../../../docs/.vuepress/components/ApiReviewPanel.vue'
+import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-c-form-item-2.config.json'
 
 const demoId = useId()

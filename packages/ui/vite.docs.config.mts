@@ -1,0 +1,157 @@
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { version as vueVersion } from 'vue'
+import { defineConfig, type Plugin } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import vueJsx from '@vitejs/plugin-vue-jsx'
+import components from 'unplugin-vue-components/vite'
+import AutoImport from 'unplugin-auto-import/vite'
+import { browserTargets } from '@cedar-design/cli-vue'
+import { CedarStyleImports } from '@cedar-design/resolver-vue'
+import { vueMarkdownDocs } from '@sparknest/ui-doc-preview-vue/vite'
+import uiPackage from './package.json' with { type: 'json' }
+import previewPackage from '@sparknest/ui-doc-preview-vue/package.json' with { type: 'json' }
+import sharedPackage from '../shared/package.json' with { type: 'json' }
+import usePackage from '../use/package.json' with { type: 'json' }
+import iconPackage from '../icons/package.json' with { type: 'json' }
+import { prepareCedarDocs } from './scripts/prepare-docs.mjs'
+import { resolveCedarDocPage, normalizeCedarDocLink } from './docs/site/i18n/routes'
+import { buildLocalizedFallbackPages } from './docs/site/i18n/pages'
+import {
+  createSiteImportPlugin,
+  createSiteResolver,
+  getSiteComponentExcludes,
+  readSiteExports,
+} from './docs/site/site-imports'
+import { flattenStyleImports } from './docs/site/style-imports'
+
+const projRoot = fileURLToPath(new URL('./', import.meta.url))
+const docsRoot = resolve(projRoot, 'docs')
+const siteExports = readSiteExports(resolve(projRoot, 'src'))
+const base = process.env.FX_BASE || '/'
+
+if (process.argv.includes('build')) prepareCedarDocs('dist')
+
+function uploadMockPlugin(): Plugin {
+  return {
+    name: 'cedar-upload-mock',
+    configureServer(server) {
+      server.middlewares.use('/api/mock/upload', (request, response, next) => {
+        if (request.method !== 'POST') {
+          next()
+          return
+        }
+        let receivedBytes = 0
+        request.on('data', (chunk: Buffer) => {
+          receivedBytes += chunk.length
+        })
+        request.on('end', () => {
+          setTimeout(() => {
+            response.statusCode = 200
+            response.setHeader('Content-Type', 'application/json')
+            response.end(
+              JSON.stringify({
+                code: 0,
+                message: 'Upload completed',
+                data: { url: '/upload-cat.jpg', receivedBytes },
+              }),
+            )
+          }, 600)
+        })
+      })
+    },
+  }
+}
+
+export default defineConfig({
+  base,
+  publicDir: 'docs/site/public',
+  define: {
+    __DEMO_PLAYGROUND__: JSON.stringify({
+      name: uiPackage.name,
+      version: uiPackage.version,
+      iconsVersion: iconPackage.version,
+      vueVersion,
+      demoDependencies: {
+        ...uiPackage.dependencies,
+        [sharedPackage.name]: sharedPackage.version,
+        [usePackage.name]: usePackage.version,
+        [iconPackage.name]: iconPackage.version,
+        '@sparknest/ui-doc-preview-vue': /^link:|^file:/.test(uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'])
+          ? `^${previewPackage.version}`
+          : uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'],
+        'vue-router': uiPackage.devDependencies['vue-router'],
+      },
+    }),
+  },
+  plugins: [
+    uploadMockPlugin(),
+    CedarStyleImports(),
+    createSiteImportPlugin(resolve(projRoot, 'src'), siteExports),
+    vueMarkdownDocs({
+      docsDir: 'docs',
+      pagePatterns: ['../README.md', '**/*.md', '../src/**/*.md'],
+      ignorePatterns: ['site/**'],
+      base,
+      resolvePage: (filePath, rawContent) => resolveCedarDocPage(docsRoot, filePath, rawContent),
+      extraPages: buildLocalizedFallbackPages,
+      normalizeLink: normalizeCedarDocLink,
+      components: {
+        ShowcaseOverview: resolve(projRoot, 'docs/site/components/ShowcaseOverview.vue'),
+        PlatformComparison: resolve(projRoot, 'docs/site/components/PlatformComparison.vue'),
+        ComponentComparison: resolve(projRoot, 'docs/site/components/ComponentComparison.vue'),
+      },
+    }),
+    vueJsx(),
+    vue(),
+    components({
+      exclude: getSiteComponentExcludes(resolve(projRoot, 'src')),
+      dts: process.env.CEDAR_DOCS_GENERATE_TYPES === '1',
+      resolvers: [...createSiteResolver(resolve(projRoot, 'src'), siteExports)],
+    }),
+    AutoImport({
+      exclude: getSiteComponentExcludes(resolve(projRoot, 'src')),
+      resolvers: [...createSiteResolver(resolve(projRoot, 'src'), siteExports)],
+      eslintrc: {
+        enabled: process.env.CEDAR_DOCS_GENERATE_TYPES === '1',
+      },
+      dts: process.env.CEDAR_DOCS_GENERATE_TYPES === '1' ? 'docs/site/auto-imports.d.ts' : false,
+    }),
+    flattenStyleImports(resolve(projRoot, 'src')),
+  ],
+  css: {
+    preprocessorMaxWorkers: 0,
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        silenceDeprecations: ['legacy-js-api', 'if-function'],
+      },
+      less: {
+        javascriptEnabled: true,
+      },
+    },
+  },
+  resolve: {
+    dedupe: ['vue', 'vue-router'],
+    alias: [
+      { find: /^@cedar-design\/use-vue$/, replacement: resolve(projRoot, '../use/src/index.ts') },
+      { find: /^@cedar-design\/ui-vue$/, replacement: resolve(projRoot, 'src/index.ts') },
+      { find: /^@cedar-design\/ui-vue\/(.+)\/style$/, replacement: resolve(projRoot, 'src/$1/style') },
+    ],
+  },
+  server: {
+    port: 9991,
+    watch: {
+      ignored: ['**/ui/es/**', '**/ui/lib/**', '**/ui/umd/**'],
+    },
+  },
+  preview: {
+    host: '127.0.0.1',
+    port: 4173,
+  },
+  build: {
+    outDir: 'dist',
+    target: [...browserTargets],
+    cssTarget: [...browserTargets],
+  },
+})

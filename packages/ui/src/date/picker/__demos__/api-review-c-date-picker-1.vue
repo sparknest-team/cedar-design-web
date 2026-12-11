@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-doc-preview-vue'
-import DemoApiReviewPanel from '../../../../docs/.vuepress/components/ApiReviewPanel.vue'
+import DemoApiReviewPanel from '../../../../docs/site/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-c-date-picker-1.config.json'
 
 const limited = ref(true)

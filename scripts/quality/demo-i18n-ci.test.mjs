@@ -63,7 +63,7 @@ function assertMergeGate(workflow, scripts) {
   const shardCommands = scripts['test:shard'].split(' && ')
   assert.equal(shardCommands.length, 2)
   assert.ok(shardCommands[0].includes('--shard="${SHARD:?Set SHARD like 1/4}"'))
-  assert.ok(shardCommands[1].includes('--config docs/.vuepress/vitest.config.mts --shard="$SHARD"'))
+  assert.ok(shardCommands[1].includes('--config docs/site/vitest.config.mts --shard="$SHARD"'))
   assert.doesNotMatch(scripts['quality:fast'], /\bpnpm test\b/)
   assert.ok(scripts.quality.split(' && ').includes('pnpm test'))
 
