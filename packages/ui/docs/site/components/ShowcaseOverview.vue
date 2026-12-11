@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
-import catalog from "../configs/component-catalog.json";
+import { useComponentCatalog } from "./use-component-catalog";
+const { catalog } = useComponentCatalog();
 const route = useRoute();
 const mobile = false;
 const english = computed(

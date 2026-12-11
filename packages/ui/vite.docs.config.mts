@@ -93,6 +93,7 @@ export default defineConfig({
       pagePatterns: ['../README.md', '**/*.md', '../src/**/*.md'],
       ignorePatterns: ['site/**'],
       base,
+      siteTitle: 'Cedar Design Web',
       resolvePage: (filePath, rawContent) => resolveCedarDocPage(docsRoot, filePath, rawContent),
       extraPages: buildLocalizedFallbackPages,
       normalizeLink: normalizeCedarDocLink,
@@ -153,5 +154,16 @@ export default defineConfig({
     outDir: 'dist',
     target: [...browserTargets],
     cssTarget: [...browserTargets],
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-vue', test: /node_modules\/(?:vue|@vue|vue-router)\// },
+            { name: 'vendor-docs-shell', test: /@sparknest\/ui-doc-preview-vue/ },
+            { name: 'vendor-highlight', test: /node_modules\/(?:shiki|highlight\.js|prismjs)\// },
+          ],
+        },
+      },
+    },
   },
 })
