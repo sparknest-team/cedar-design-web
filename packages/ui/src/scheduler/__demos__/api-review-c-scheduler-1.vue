@@ -115,10 +115,7 @@
                       :class="deadlineClass(task(node.taskId))"
                       :draggable="!disabled"
                       @dragstart="beginPending(node.taskId, startDrag, $event)"
-                      @dragend="
-                        cancelDrag()
-                        endDrag()
-                      "
+                      @dragend="(cancelDrag(), endDrag())"
                     >
                       <strong>{{ task(node.taskId)?.title }}</strong>
                       <span>{{ resource(task(node.taskId)?.deviceId)?.label }}</span>
