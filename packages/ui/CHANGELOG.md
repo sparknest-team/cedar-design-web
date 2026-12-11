@@ -1,5 +1,25 @@
 # @cedar-design/ui-vue
 
+## 1.7.6
+
+### Patch Changes
+
+- [#98](https://github.com/sparknest-team/cedar-design-web/pull/98) [`6627aa8`](https://github.com/sparknest-team/cedar-design-web/commit/6627aa864cd910020889096cdf9b69eeb0a22da1) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade `@sparknest/*-vue` tooling to `1.12.0`:
+
+  - Remove `patches/ui-build-js-target.patch` and `patchedDependencies` now that `jsTarget` and `minifyUmd` are built into `@sparknest/ui-build-vue`.
+  - Switch docs search in `DocsShell` to lazy `searchIndexUrl` (`/__docs-search.json`), trimming the docs entry bundle.
+
+- [#100](https://github.com/sparknest-team/cedar-design-web/pull/100) [`6bc3823`](https://github.com/sparknest-team/cedar-design-web/commit/6bc382375ee8265315e767f9b32bcd613d806bc8) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Optimize Cedar Vue documentation site architecture:
+
+  - Upgrade `@sparknest/*-vue` to `^1.13.0` to enable built-in SSG route pre-rendering (`<title>`, `<meta name="description">`, and semantic pre-rendered Markdown HTML per route).
+  - Load `component-catalog.json` lazily as a static hashed JSON asset (`?url` + `fetch`) instead of bundling 2.3 MB JSON into JS chunks.
+  - Configure Rolldown `codeSplitting` vendor groups (`vendor-vue`, `vendor-docs-shell`, `vendor-highlight`) for better caching and smaller entry chunks.
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.7.6
+  - @cedar-design/shared-vue@1.7.6
+  - @cedar-design/use-vue@1.7.6
+
 ## 1.7.5
 
 ### Patch Changes
