@@ -28,8 +28,6 @@
     "lib/**",
     "components/**",
     "types/**",
-    "docs/.vuepress/.cache/**",
-    "docs/.vuepress/.temp/**",
     "src/_utils/maple/test.ts",
     "src/_utils/pick.ts"
   ],

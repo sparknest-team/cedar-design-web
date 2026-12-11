@@ -13,8 +13,7 @@ catalog:
   '@types/node': ^26.6.11
 
 patchedDependencies:
-  '@sparknest/ui-build-vue@1.10.0': patches/ui-build-js-target.patch
-  '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch
+  '@sparknest/ui-build-vue@1.11.0': patches/ui-build-js-target.patch
 
 # 全仓强制统一到 catalog 的 TypeScript 7.1.0-beta，不允许任何旧版本残留。
 # vuepress 文档链对 typescript 是可选 peer，pnpm 会从历史 lock 里挑旧实例挂上，

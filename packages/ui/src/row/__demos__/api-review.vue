@@ -1,9 +1,8 @@
 <script setup>
-import { markRaw } from "vue";
-import DemoApiReviewSuite from "../../../docs/.vuepress/components/ApiReviewSuite.vue";
-import Case0 from "./api-review-main.vue";
-const cases = [
-  { name: "main", label: "c-row · 组合属性", component: markRaw(Case0) },
-];
+import { markRaw } from 'vue'
+import DemoApiReviewSuite from '../../../docs/site/components/ApiReviewSuite.vue'
+import Case0 from './api-review-main.vue'
+
+const cases = [{ name: 'main', label: 'c-row · 组合属性', component: markRaw(Case0) }]
 </script>
 <template><DemoApiReviewSuite :cases="cases" /></template>

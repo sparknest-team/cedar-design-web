@@ -42,7 +42,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-doc-preview-vue'
-import DemoApiReviewPanel from '../../../docs/.vuepress/components/ApiReviewPanel.vue'
+import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-c-textarea-3.config.json'
 
 const value = ref('')
