@@ -12,12 +12,7 @@ catalog:
   tsup: 9.0.0
   '@types/node': ^26.6.11
 
-patchedDependencies:
-  '@sparknest/ui-build-vue@1.11.0': patches/ui-build-js-target.patch
-
 # 全仓强制统一到 catalog 的 TypeScript 7.1.0-beta，不允许任何旧版本残留。
-# vuepress 文档链对 typescript 是可选 peer，pnpm 会从历史 lock 里挑旧实例挂上，
-# 导致锁文件里长期游荡一份 TS6；这里一律收敛到 catalog，不留例外。
 overrides:
   typescript: 'catalog:'
 

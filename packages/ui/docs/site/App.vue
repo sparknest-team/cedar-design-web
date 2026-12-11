@@ -7,7 +7,7 @@ import {
   provideDocsContext,
   useDocsDirection,
 } from '@sparknest/ui-doc-preview-vue'
-import { pages } from 'virtual:docs-site'
+import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import { ThemeProvider } from '../../src/theme-provider'
 import { docsTheme } from './theme-config'
@@ -61,15 +61,6 @@ const activeSidebar = computed(() => {
   return matchedKey ? table[matchedKey] : []
 })
 
-const searchDocs = computed(() =>
-  pages.map((p) => ({
-    path: p.path,
-    title: p.title,
-    lang: p.lang,
-    excerpt: (p.searchText ?? '').slice(0, 120),
-  })),
-)
-
 const notFound = ref(false)
 watch(
   () => route.name,
@@ -90,7 +81,7 @@ watch(
       :home-path="`/${lang}/`"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
-      :search-docs="searchDocs"
+      :search-index-url="searchIndexUrl"
     >
       <template #navbar-end>
         <CedarThemeMenu />
