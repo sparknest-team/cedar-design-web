@@ -1,5 +1,12 @@
 # @cedar-design/resolver-vue
 
+## 1.7.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/shared-vue@1.7.5
+
 ## 1.7.4
 
 ### Patch Changes

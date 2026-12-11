@@ -1,5 +1,15 @@
 # @cedar-design/ui-vue
 
+## 1.7.5
+
+### Patch Changes
+
+- [#96](https://github.com/sparknest-team/cedar-design-web/pull/96) [`161198b`](https://github.com/sparknest-team/cedar-design-web/commit/161198b07dbd2bfd7faa33eac508fc65476cdc7c) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Migrate Cedar Vue documentation site off VuePress to native Vite powered by `@sparknest/ui-doc-preview-vue@1.11.0`.
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.7.5
+  - @cedar-design/shared-vue@1.7.5
+  - @cedar-design/use-vue@1.7.5
+
 ## 1.7.4
 
 ### Patch Changes
