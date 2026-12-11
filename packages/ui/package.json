@@ -147,7 +147,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@mdit-vue/shared": "^4.0.0",
-    "@sparknest/ui-doc-preview-vue": "^1.11.0",
+    "@sparknest/ui-doc-preview-vue": "^1.12.0",
     "@types/fs-extra": "^11.0.4",
     "@types/lodash-es": "^4.17.12",
     "@types/markdown-it": "^14.2.0",
