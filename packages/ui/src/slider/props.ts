@@ -1,8 +1,8 @@
-import { emptyValueProp } from '../_utils/empty-value'
 import type { PropType, VNodeChild } from 'vue'
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
-import type { Orientation } from '../_utils/constant'
+import { semanticStatuses, type Orientation, type SemanticStatus } from '../_utils/constant'
+import { emptyValueProp } from '../_utils/empty-value'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 
 export type SliderValue = number | [number, number]
 export type SliderOrientation = Orientation
@@ -24,13 +24,22 @@ export const sliderProps = {
   /** 位置到文字的映射 */
   marks: Object as PropType<Record<number, string>>,
   /** 整体朝向 */
-  orientation: { type: String as PropType<SliderOrientation>, default: 'horizontal', validator:(value:string)=>['horizontal','vertical'].includes(value) },
+  orientation: {
+    type: String as PropType<SliderOrientation>,
+    default: 'horizontal',
+    validator: (value: string) => ['horizontal', 'vertical'].includes(value),
+  },
   /** 未传时继承表单禁用状态 */
   disabled: { type: Boolean, default: undefined },
   /** 未传时继承表单只读状态 */
   readonly: { type: Boolean, default: undefined },
   /** 未传时继承表单错误状态 */
   error: { type: Boolean, default: undefined },
+  /** 语义状态；未传时继承表单状态 */
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
   /** 显示步长刻度，最多 1000 个 */
   showTicks: Boolean,
   /** 显示 InputNumber 数字输入 */
@@ -40,7 +49,11 @@ export const sliderProps = {
   /** 提示和 aria-valuetext 的格式化 */
   formatTooltip: Function as PropType<SliderTooltipFormatter>,
   /** true 在悬浮/聚焦/拖动时显示；false 隐藏；always 常驻 */
-  showTooltip: { type: [Boolean, String] as PropType<SliderTooltipVisibility>, default: true, validator:(value:unknown)=>typeof value==='boolean'||value==='always' },
+  showTooltip: {
+    type: [Boolean, String] as PropType<SliderTooltipVisibility>,
+    default: true,
+    validator: (value: unknown) => typeof value === 'boolean' || value === 'always',
+  },
   /** 单滑块名称；范围可传两个名称 */
   ariaLabel: [String, Array] as PropType<string | [string, string]>,
   /** 已选轨道颜色 */
@@ -67,7 +80,7 @@ export interface SliderEmits {
   end: [value: SliderValue]
 }
 export interface SliderSlots {
-  read?: (scope:{value:SliderValue|null|undefined;text:string})=>VNodeChild
+  read?: (scope: { value: SliderValue | null | undefined; text: string }) => VNodeChild
   button?: (props: { currentValue: number; index: number }) => VNodeChild
 }
 export interface SliderExpose {

@@ -1,54 +1,310 @@
 {
   "fields": [
     {
-      "name": "model-value",
-      "description": "绑定值",
-      "type": "(Date | string | number)[]",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "type",
-      "description": "选择类型",
-      "type": "'date' | 'month' | 'year' | 'week' | 'quarter'",
-      "defaultValue": "'date'",
+      "name": "range-grouping",
+      "description": "endpoint 用单日历编辑当前端点。part 在两个日历间依次选择起止日期。带时间时，endpoint 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 part。只有 endpoint 显示顶部起止切换栏。",
+      "type": "'endpoint' | 'part'",
+      "defaultValue": "'part' as const",
       "kind": "enum",
-      "options": ["date", "month", "year", "week", "quarter"],
-      "initial": "date"
+      "options": ["endpoint", "part"],
+      "initial": "endpoint"
     },
     {
-      "name": "open",
-      "description": "弹层显隐",
-      "type": "boolean",
+      "name": "before-commit",
+      "description": "显式字段保存守卫，使用 payload、done、context",
+      "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
-      "kind": "boolean"
+      "kind": "scenario"
     },
     {
       "name": "clearable",
-      "description": "可清除",
+      "description": "允许清除；不会绕过禁用、只读或等待状态",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
     },
     {
-      "name": "disabled",
-      "description": "禁用",
-      "type": "boolean | boolean[]",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "name": "shortcuts",
+      "description": "快捷项；值或按需执行的同步值工厂，可含 format/disabled",
+      "type": "DateRangeProps['shortcuts']",
+      "defaultValue": "() => []",
+      "kind": "scenario"
     },
     {
-      "name": "readonly",
-      "description": "只读",
+      "name": "shortcuts-position",
+      "description": "快捷项位置",
+      "type": "'left' | 'bottom' | 'right'",
+      "defaultValue": "'bottom'",
+      "kind": "enum",
+      "options": ["left", "bottom", "right"],
+      "initial": "bottom"
+    },
+    {
+      "name": "preview-shortcut",
+      "description": "悬停/聚焦快捷项时预览，不提交",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "picker-value",
+      "description": "受控日历视口，不是选中值；范围视口含两个日期",
+      "type": "Date | string | number | (Date | string | number | null | undefined)[] | null | undefined",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-picker-value",
+      "description": "初始日历视口，仅初始化读取；优先已选值，再用当前日期",
+      "type": "Date | string | number | (Date | string | number | null | undefined)[] | null | undefined",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "day-start-of-week",
+      "description": "每周第一天，仅日历展示，整数 0～6",
+      "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "defaultValue": "0",
+      "kind": "enum",
+      "options": ["0", "1", "2", "3", "4", "5", "6"],
+      "initial": "0"
+    },
+    {
+      "name": "abbreviation",
+      "description": "月份网格使用缩写，false 使用完整月份名",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-now-button",
+      "description": "显示“此刻”，将当前日期或时间暂存到正在编辑的一端",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-current",
+      "description": "仅高亮当前日期，不改变选择或模型",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控初始开关，仅创建时读取",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-value",
+      "description": "非受控初始值，仅创建时读取",
+      "type": "(Date | string | number | undefined)[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "disable-confirm",
+      "description": "选择后立即提交；false 保留草稿待确认",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "disabled",
+      "description": "禁用整体或分别锁定起止；字段未设时继承 FormItem/Form",
+      "type": "boolean | boolean[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "disabled-date",
+      "description": "返回 true 禁用当前日期，side 为 start/end",
+      "type": "(date: Date, side: DateSide) => boolean DateSide: 'end' | 'start'",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "disabled-time",
+      "description": "按日期与端点返回禁用小时、分钟、秒列表",
+      "type": "(date: Date, side: DateSide) => DateDisabledTime DateSide: 'end' | 'start'",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "edit-mode",
+      "description": "字段编辑模式；未设时继承 FormItem/Form",
+      "type": "'direct' | 'click' | 'dblclick'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["direct", "click", "dblclick"],
+      "initial": "direct"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式的空内容文字",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空后写入的值，也可用函数返回。省略时写入 []",
+      "type": "(Date | string | number | undefined)[] | null | (() => (Date | string | number | undefined)[] | null | undefined)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别列表，覆盖而不合并",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "error",
+      "description": "字段错误展示；未设时继承",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
+    },
+    {
+      "name": "format",
+      "description": "显示与手输格式；函数只展示，无反向手输解析",
+      "type": "string | ((date: Date) => string)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "hint",
+      "description": "浮动占位提示；存在 Form 外置标签时不浮动",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "input-editable",
+      "description": "允许手输；不影响面板选择入口",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading",
+      "description": "手动加载反馈，不从事件返回值推导",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "字段加载展示模式",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": ["default", "line"],
+      "initial": "default"
+    },
+    {
+      "name": "max",
+      "description": "包含上界，非法的已提供边界不会被静默忽略",
+      "type": "Date | string | number",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "min",
+      "description": "包含下界，非法的已提供边界不会被静默忽略",
+      "type": "Date | string | number",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "model-value",
+      "description": "外部日期值；undefined 为非受控，null 为显式空值",
+      "type": "(Date | string | number | undefined)[] | null",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控编辑层开关",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "open-trigger-target",
+      "description": "点击整个字段或仅图标打开；不限制键盘打开",
+      "type": "'field' | 'icon'",
+      "defaultValue": "'field' as const",
+      "kind": "enum",
+      "options": ["field", "icon"],
+      "initial": "field"
+    },
+    {
+      "name": "placeholder",
+      "description": "范围字符串重复用于两端，数组分别指定；未设跟随 Locale",
+      "type": "string | string[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "popup-container",
+      "description": "编辑层挂载容器，false 保持原位",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "popup-props",
+      "description": "Trigger 展示配置；运行时过滤根状态、模型、规则和控制监听器",
+      "type": "Record<string, unknown>",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
+      "name": "read-pretty",
+      "description": "纯阅读展示，不渲染编辑器；独立于 readonly",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读；字段可聚焦复制，不改值或展开编辑",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "separator",
+      "description": "内容拼接或起止显示的分隔文字，允许空串",
+      "type": "string",
+      "defaultValue": "' ~ '",
+      "kind": "string"
+    },
+    {
+      "name": "show-time",
+      "description": "启用时刻精度和时间选择，可见精度由格式决定",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "size",
-      "description": "尺寸",
+      "description": "五档尺寸；字段遵循表单继承",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md'",
       "kind": "enum",
@@ -56,255 +312,118 @@
       "initial": "md"
     },
     {
+      "name": "time-picker-props",
+      "description": "Cedar 日期内时间面板展示配置，不接管日期模型/规则",
+      "type": "DateTimePickerOptions",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
+      "name": "time-zone",
+      "description": "可传 IANA 时区名（如 Asia/Shanghai）。字符串按目标时区的当地时间解析，Date 对象和时间戳表示实际时刻。夏令时跳过的时间无法提交，重复的时间取第一次。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "type",
+      "description": "选择日期的粒度",
+      "type": "'date' | 'month' | 'year' | 'week' | 'quarter'",
+      "defaultValue": "'date'",
+      "kind": "enum",
+      "options": ["date", "month", "year", "week", "quarter"],
+      "initial": "date"
+    },
+    {
+      "name": "value-format",
+      "description": "序列化模型格式，支持 Date、timestamp 或格式字符串；独立于 format",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "variant",
-      "description": "输入框变体",
+      "description": "字段外观",
       "type": "\"filled\" | \"outline\" | \"standard\"",
-      "defaultValue": "'filled'",
+      "defaultValue": "undefined",
       "kind": "enum",
       "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
-      "name": "separator",
-      "description": "分隔符",
-      "type": "string",
-      "defaultValue": "' ~ '",
-      "kind": "string"
-    },
-    {
-      "name": "placeholder",
-      "description": "占位",
-      "type": "string[]",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "disabled-date",
-      "description": "禁用日期",
-      "type": "Function",
-      "defaultValue": "undefined",
-      "kind": "callback"
-    },
-    {
-      "name": "format",
-      "description": "展示格式",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "show-time",
-      "description": "选择时间",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "edit-mode",
-      "type": "'direct' | 'click' | 'dblclick'",
-      "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
-      "kind": "enum",
-      "options": ["direct", "click", "dblclick"],
-      "initial": "direct"
-    },
-    {
-      "name": "read-pretty",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
-      "kind": "boolean"
-    },
-    {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "default-open",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"body\""
-    },
-    {
-      "name": "value-format",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "min",
-      "type": "Date | string | number",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"2026-10-21\""
-    },
-    {
-      "name": "max",
-      "type": "Date | string | number",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"2026-10-21\""
-    },
-    {
-      "name": "disabled-time",
-      "type": "DateRangeProps['disabledTime']",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "disable-confirm",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "default-value",
-      "type": "(Date | string | number)[]",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "popup-props",
-      "type": "Record<string, unknown> & { popupContainer?: PopupContainer }",
-      "defaultValue": "() => ({})",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "time-picker-props",
-      "type": "DateTimePickerOptions",
-      "defaultValue": "() => ({})",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "input-editable",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "error",
+      "name": "exchange-time",
       "type": "boolean",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
-    },
-    {
-      "name": "hint",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "line",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "text-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "#5268cc"
     }
   ],
   "events": [
     "update:modelValue",
-    "select",
     "change",
-    "update:open",
-    "open-change",
-    "clear",
-    "focus",
-    "blur",
-    "click",
+    "select",
     "update:pickerValue",
     "picker-value-change",
-    "select-shortcut"
+    "select-shortcut",
+    "clear",
+    "click",
+    "focus",
+    "blur",
+    "update:open",
+    "open-change",
+    "confirm"
   ],
   "scenarios": [
     {
-      "name": "model-value",
+      "name": "before-commit",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "shortcuts",
+      "kind": "prop",
+      "demos": ["field-panel-tools.en-US.vue", "field-panel-tools.vue"]
+    },
+    {
+      "name": "picker-value",
+      "kind": "prop",
+      "demos": ["field-panel-tools.en-US.vue", "field-panel-tools.vue"]
+    },
+    {
+      "name": "default-picker-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default-value",
+      "kind": "prop",
+      "demos": ["picker/basic.vue", "field-panel-tools.en-US.vue", "field-panel-tools.vue", "picker/show-time.vue"]
     },
     {
       "name": "disabled",
       "kind": "prop",
       "demos": [
+        "boundaries.en-US.vue",
         "boundaries.vue",
+        "entry-boundary.en-US.vue",
         "entry-boundary.vue",
-        "field-panel-tools.vue",
         "picker/disabled-parts.vue",
+        "picker/endpoint-lock.en-US.vue",
         "picker/endpoint-lock.vue",
-        "rejected-close.vue",
-        "state-lab.vue"
+        "rejected-close.en-US.vue",
+        "rejected-close.vue"
       ]
     },
     {
       "name": "disabled-date",
       "kind": "prop",
-      "demos": ["boundaries.vue", "entry-boundary.vue", "picker/disabled-parts.vue"]
-    },
-    {
-      "name": "before-commit",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "min",
-      "kind": "prop",
-      "demos": ["boundaries.vue", "entry-boundary.vue"]
-    },
-    {
-      "name": "max",
-      "kind": "prop",
-      "demos": ["boundaries.vue", "entry-boundary.vue"]
+      "demos": [
+        "boundaries.en-US.vue",
+        "boundaries.vue",
+        "entry-boundary.en-US.vue",
+        "entry-boundary.vue",
+        "picker/disabled-parts.vue"
+      ]
     },
     {
       "name": "disabled-time",
@@ -312,22 +431,159 @@
       "demos": []
     },
     {
-      "name": "default-value",
+      "name": "empty-value",
       "kind": "prop",
-      "demos": ["picker/basic.vue", "picker/show-time.vue"]
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "format",
+      "kind": "prop",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "boundaries.en-US.vue",
+        "boundaries.vue",
+        "field-panel-tools.en-US.vue",
+        "field-panel-tools.vue",
+        "show-time.en-US.vue",
+        "show-time.vue",
+        "state-lab.vue",
+        "string-values.vue"
+      ]
+    },
+    {
+      "name": "max",
+      "kind": "prop",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "boundaries.en-US.vue",
+        "boundaries.vue",
+        "entry-boundary.en-US.vue",
+        "entry-boundary.vue",
+        "picker/quarter-range.en-US.vue",
+        "picker/quarter-range.vue",
+        "picker/range-grouping.en-US.vue",
+        "picker/range-grouping.vue",
+        "quarter-range.en-US.vue",
+        "quarter-range.vue",
+        "range-grouping.en-US.vue",
+        "range-grouping.vue",
+        "show-time.en-US.vue",
+        "show-time.vue"
+      ]
+    },
+    {
+      "name": "min",
+      "kind": "prop",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "boundaries.en-US.vue",
+        "boundaries.vue",
+        "entry-boundary.en-US.vue",
+        "entry-boundary.vue",
+        "field-panel-tools.en-US.vue",
+        "field-panel-tools.vue"
+      ]
+    },
+    {
+      "name": "model-value",
+      "kind": "prop",
+      "demos": ["field-panel-tools.en-US.vue", "field-panel-tools.vue"]
+    },
+    {
+      "name": "placeholder",
+      "kind": "prop",
+      "demos": ["separator.en-US.vue", "separator.vue"]
     },
     {
       "name": "popup-props",
       "kind": "prop",
-      "demos": []
+      "demos": ["passthrough-options.en-US.vue", "passthrough-options.vue"]
     },
     {
       "name": "time-picker-props",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "picker/basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "field-panel-tools.en-US.vue",
+        "field-panel-tools.vue",
+        "picker/show-time.vue"
+      ]
+    },
+    {
+      "name": "selected",
+      "kind": "slot",
+      "demos": ["field-panel-tools.en-US.vue", "field-panel-tools.vue"]
+    },
+    {
+      "name": "suffix-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": ["state-lab.vue"]
+    },
+    {
+      "name": "separator",
+      "kind": "slot",
+      "demos": ["separator.en-US.vue", "separator.vue"]
+    },
+    {
+      "name": "cell",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": ["picker/quarter-range.en-US.vue", "picker/quarter-range.vue"]
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "demos": ["entry-boundary.en-US.vue", "entry-boundary.vue", "rejected-close.en-US.vue", "rejected-close.vue"]
+    },
+    {
+      "name": "focus",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "blur",
+      "kind": "method",
+      "demos": []
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": ["selected", "suffix-icon", "clear-icon", "read", "separator", "cell", "extra", "actions"],
+  "slotDefaults": {
+    "selected": false,
+    "suffix-icon": false,
+    "clear-icon": false,
+    "read": false,
+    "separator": false,
+    "cell": false,
+    "extra": false,
+    "actions": false
+  }
 }

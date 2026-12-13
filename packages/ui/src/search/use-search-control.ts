@@ -1,13 +1,4 @@
-import {
-  computed,
-  getCurrentInstance,
-  nextTick,
-  onActivated,
-  onBeforeUnmount,
-  onDeactivated,
-  ref,
-  watch,
-} from 'vue'
+import { computed, getCurrentInstance, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import type { SetupContext } from 'vue'
 import { useInputForm } from '../input/use-input-form'
 import type { SearchEditMode, SearchResolvedProps } from './props'
@@ -41,7 +32,7 @@ export function useSearchControl(
   const historyMenuVisible = ref(false)
   let disposed = false
   let inactive = false
-  const { mergedDisabled, mergedReadonly, mergedSize, eventHandlers } = useInputForm(props)
+  const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers } = useInputForm(props)
   onActivated(() => {
     inactive = false
   })
@@ -116,8 +107,13 @@ export function useSearchControl(
     historyMenuVisible.value = false
   }
   function handleHistoryMenuVisibleChange(open: boolean) {
-    historyMenuVisible.value = open && !disposed && !inactive && editMode() === 'direct' &&
-      !searchDisabled.value && props.recentSearches.length > 0
+    historyMenuVisible.value =
+      open &&
+      !disposed &&
+      !inactive &&
+      editMode() === 'direct' &&
+      !searchDisabled.value &&
+      props.recentSearches.length > 0
   }
   function openHistory() {
     handleHistoryMenuVisibleChange(true)
@@ -203,6 +199,7 @@ export function useSearchControl(
     mergedDisabled,
     mergedReadonly,
     mergedSize,
+    mergedStatus,
     effectiveShowAction,
     effectiveActionType,
     effectiveActionText,

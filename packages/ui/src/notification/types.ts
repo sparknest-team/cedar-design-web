@@ -1,10 +1,9 @@
 import { AppContext, CSSProperties, RenderFunction } from 'vue'
-import { MESSAGE_TYPES } from '../_utils/constant'
 import type { SurfaceVariant } from '../_utils/surface-variants'
 import { ClassName, RenderContent } from '../_utils/types'
 
-export const notificationTypes = ['default', ...MESSAGE_TYPES] as const
-export type NotificationType = (typeof notificationTypes)[number]
+export const notificationStatuses = ['default', 'info', 'success', 'warning', 'danger'] as const
+export type NotificationStatus = (typeof notificationStatuses)[number]
 
 export type NotificationVariant = SurfaceVariant
 
@@ -48,6 +47,7 @@ export interface NotificationMethod {
 
 export interface NotificationConfig {
   variant?: NotificationVariant
+  status?: NotificationStatus
   /**
    * @zh 内容
    * @en Content
@@ -141,7 +141,7 @@ export interface NotificationReturn {
 export interface NotificationItem {
   variant?: NotificationVariant
   id: number | string
-  type: NotificationType
+  status: NotificationStatus
   content: RenderContent
   style?: CSSProperties
   class?: ClassName

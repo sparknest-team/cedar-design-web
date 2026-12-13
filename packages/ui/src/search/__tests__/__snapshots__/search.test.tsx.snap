@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Search > render 1`] = `
-"<div class=\\"c-search c-search--square\\">
+"<div class=\\"c-search\\">
   <div class=\\"c-input-group c-input-group--size-md c-input-group--variant-outline\\" role=\\"group\\">
     <!--v-if-->
     <!--v-if-->

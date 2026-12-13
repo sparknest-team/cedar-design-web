@@ -6,10 +6,7 @@
       "type": "'line' | 'circle'",
       "defaultValue": "'line'",
       "kind": "enum",
-      "options": [
-        "line",
-        "circle"
-      ],
+      "options": ["line", "circle"],
       "initial": "line"
     },
     {
@@ -47,16 +44,7 @@
       "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "default",
-        "primary",
-        "secondary",
-        "tertiary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
       "initial": "default"
     },
     {
@@ -64,8 +52,7 @@
       "description": "进度颜色或渐变 stop 映射，优先于 status",
       "type": "string | Record<string, string>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "track-color",
@@ -130,16 +117,12 @@
     {
       "name": "color",
       "kind": "prop",
-      "demos": [
-        "advanced.vue"
-      ]
+      "demos": ["advanced.vue"]
     },
     {
       "name": "buffer-color",
       "kind": "prop",
-      "demos": [
-        "advanced.vue"
-      ]
+      "demos": ["advanced.vue"]
     },
     {
       "name": "text",
@@ -147,24 +130,20 @@
       "demos": [
         "basic.vue",
         "advanced.vue",
-        "appearance-comparison.vue"
+        "appearance-comparison.en-US.vue",
+        "appearance-comparison.vue",
+        "basic.en-US.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "appearance-comparison.vue"
-      ]
+      "demos": ["appearance-comparison.en-US.vue", "appearance-comparison.vue"]
     }
   ],
-  "slotNames": [
-    "text",
-    "default"
-  ],
+  "slotNames": ["text", "default"],
   "slotDefaults": {
     "text": true,
     "default": false
-  },
-  "methodNames": []
+  }
 }

@@ -1,19 +1,12 @@
 import type { PropType } from 'vue'
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { componentSizes, semanticStatuses } from '../_utils/constant'
 import type { ComponentSize, SemanticStatus } from '../_utils/constant'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 
 export const badgeModes = ['floating', 'inline'] as const
-export const badgePositions = [
-  'top-right',
-  'top-left',
-  'bottom-right',
-  'bottom-left',
-  'left',
-  'right',
-] as const
+export const badgePositions = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'left', 'right'] as const
 export const badgeInlinePositions = ['start', 'end'] as const
-export const badgeVariants = ['default', 'outline'] as const
+export const badgeVariants = ['default', 'outline', 'tonal'] as const
 
 export type BadgeMode = (typeof badgeModes)[number]
 export type BadgePosition = (typeof badgePositions)[number]
@@ -43,8 +36,7 @@ export const badgeProps = {
   position: {
     type: String as PropType<BadgePosition>,
     default: 'top-right',
-    validator: (value: unknown): value is BadgePosition =>
-      badgePositions.includes(value as BadgePosition),
+    validator: (value: unknown): value is BadgePosition => badgePositions.includes(value as BadgePosition),
   },
   /** 内联徽标位于宿主内容的逻辑 start 或 end，默认 end；仅 inline 模式生效 */
   inlinePosition: {
@@ -56,20 +48,17 @@ export const badgeProps = {
   size: {
     type: String as PropType<ComponentSize>,
     default: 'md',
-    validator: (value: unknown): value is ComponentSize =>
-      componentSizes.includes(value as ComponentSize),
+    validator: (value: unknown): value is ComponentSize => componentSizes.includes(value as ComponentSize),
   },
   status: {
     type: String as PropType<SemanticStatus>,
     default: 'danger',
-    validator: (value: unknown): value is SemanticStatus =>
-      semanticStatuses.includes(value as SemanticStatus),
+    validator: (value: unknown): value is SemanticStatus => semanticStatuses.includes(value as SemanticStatus),
   },
   variant: {
     type: String as PropType<BadgeVariant>,
     default: 'default',
-    validator: (value: unknown): value is BadgeVariant =>
-      badgeVariants.includes(value as BadgeVariant),
+    validator: (value: unknown): value is BadgeVariant => badgeVariants.includes(value as BadgeVariant),
   },
 }
 

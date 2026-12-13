@@ -1,5 +1,5 @@
-import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
 import { VerificationCode } from '../index'
 
@@ -64,5 +64,16 @@ describe('VerificationCode', () => {
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['92'])
 
     wrapper.unmount()
+  })
+
+  test('applies compact collapsed-border modifier when gutter is zero', async () => {
+    const wrapper = mount(VerificationCode, {
+      props: { length: 4, gutter: 0 },
+    })
+    expect(wrapper.classes()).toContain('c-verification-code--compact')
+    await wrapper.setProps({ gutter: 8 })
+    expect(wrapper.classes()).not.toContain('c-verification-code--compact')
+    await wrapper.setProps({ gutter: '0px' })
+    expect(wrapper.classes()).toContain('c-verification-code--compact')
   })
 })

@@ -27,12 +27,13 @@
         :clearable="clearable && !loading"
         :loading="loading"
         :size="mergedSize"
+        :status="mergedStatus"
         :max-tag-count="maxTagCount"
         :disabled="mergedDisabled"
         :readonly="mergedReadonly"
         :open="panelVisible"
         :error="mergedError"
-        :variant="border ? 'outline' : 'standard'"
+        :variant="mergedVariant"
         :placeholder="placeholder"
         :multiple="isMultiple"
         v-bind="$attrs"
@@ -159,6 +160,7 @@ import SelectionField from '../_components/selection-field/SelectionField.vue'
 import { useFormItem } from '../_hooks/use-form-item'
 import useMergeState from '../_hooks/use-merge-state'
 import { useOptionRequest } from '../_hooks/use-option-request'
+import { useSize } from '../_hooks/use-size'
 import { ComponentSize } from '../_utils/constant'
 import { resolveEmptyValue, useEmptyValues } from '../_utils/empty-value'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
@@ -169,6 +171,7 @@ import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
 import { Data } from '../_utils/types'
 import Empty from '../empty'
 import Input from '../input'
+import { inputGroupKey } from '../input/context'
 import Loading from '../loading/Loading.vue'
 import { ScrollbarProps } from '../scrollbar'
 import useTreeData from '../tree/hooks/use-tree-data'
@@ -276,12 +279,23 @@ export default defineComponent({
       selectable,
       dropdownClassName,
     } = toRefs(props)
-    const { mergedDisabled, mergedReadonly, mergedError, mergedSize, eventHandlers } = useFormItem({
-      disabled,
-      readonly: computed(() => props.readonly),
+    const group = inject(inputGroupKey, undefined)
+    const {
+      mergedDisabled,
+      mergedReadonly,
+      mergedError,
+      mergedSize: formSize,
+      mergedStatus,
+      eventHandlers,
+    } = useFormItem({
+      disabled: computed(() => disabled.value ?? group?.disabled.value),
+      readonly: computed(() => props.readonly ?? group?.readonly.value),
       error: computed(() => props.error),
-      size: computed(() => props.size),
+      size: computed(() => props.size ?? group?.size.value),
+      status: computed(() => props.status ?? group?.status.value),
     })
+    const { mergedSize } = useSize(formSize)
+    const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
     const source = useOptionRequest<TreeNodeData>(
       () => props.data,
       () => mergedDisabled.value || !!props.readPretty,
@@ -533,6 +547,8 @@ export default defineComponent({
       mergedReadonly,
       mergedError,
       mergedSize,
+      mergedStatus,
+      mergedVariant,
       searchValue: computedInputValue,
       panelVisible,
       isEmpty,

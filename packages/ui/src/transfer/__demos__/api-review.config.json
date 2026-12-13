@@ -3,37 +3,34 @@
     {
       "name": "data",
       "description": "穿梭框的数据",
-      "type": "TransferItem[]",
-      "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "type": "TransferItem[] / (query, { signal }) => Array / Promise",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "model-value",
       "description": "右侧有序完整状态",
-      "type": "TransferTargetItem[]",
+      "type": "TransferTargetItem[] | null",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
       "description": "非受控状态下的右侧完整状态",
       "type": "TransferTargetItem[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "disabled",
-      "description": "是否禁用",
+      "description": "是否禁用；缺省继承表单",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "readonly",
-      "description": "Read only; inherits form",
+      "description": "是否只读；缺省继承表单",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
@@ -58,10 +55,7 @@
       "type": "'remove' | 'menu'",
       "defaultValue": "'remove'",
       "kind": "enum",
-      "options": [
-        "remove",
-        "menu"
-      ],
+      "options": ["remove", "menu"],
       "initial": "remove"
     },
     {
@@ -76,8 +70,7 @@
       "description": "追加到右侧菜单的自定义操作",
       "type": "TransferTargetAction[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "source-filterable",
@@ -104,8 +97,8 @@
       "name": "filter",
       "description": "自定义过滤函数",
       "type": "TransferFilter",
-      "defaultValue": "(value: string, item: TransferItem) => item.label.toLowerCase().includes(value.toLowerCase())",
-      "kind": "callback"
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "source-filter-placeholder",
@@ -162,35 +155,57 @@
       "description": "Cedar Search 的源搜索框配置",
       "type": "object",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "target-search-props",
       "description": "Cedar Search 的目标搜索框配置",
       "type": "object",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "弹出编辑模式显示清空操作；不改变内联控件的交互。",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "type": "emptyValueProp<TransferTargetItem[]>()",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "scenario"
     },
     {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
+      "description": "编辑模式，未设置时继承 FormItem / Form。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
       "name": "read-pretty",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
+      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
@@ -198,7 +213,7 @@
       "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
@@ -221,90 +236,9 @@
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "TransferItem.value",
-      "description": "data.0 · 选项的值",
-      "type": "string | number",
-      "defaultValue": "-",
-      "kind": "scalar",
-      "path": [
-        "data",
-        0,
-        "value"
-      ]
-    },
-    {
-      "name": "TransferItem.label",
-      "description": "data.0 · 选项的标签",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "data",
-        0,
-        "label"
-      ]
-    },
-    {
-      "name": "TransferItem.disabled",
-      "description": "data.0 · 是否禁用",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "disabled"
-      ]
-    },
-    {
-      "name": "TransferItem.group",
-      "description": "data.0 · 源列表分组标题",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "data",
-        0,
-        "group"
-      ]
-    },
-    {
-      "name": "TransferItem.tip",
-      "description": "data.0 · 选项提示内容",
-      "type": "string | (() => VNodeChild)",
-      "defaultValue": "-",
-      "kind": "node",
-      "initial": "审查提示 / Review tip",
-      "path": [
-        "data",
-        0,
-        "tip"
-      ]
-    },
-    {
-      "name": "TransferItem.required",
-      "description": "data.0 · 是否为必选项，必选项不可删除",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "required"
-      ]
     }
   ],
-  "events": [
-    "change",
-    "search",
-    "rename",
-    "target-action",
-    "update:modelValue",
-    "update:open",
-    "load-error"
-  ],
+  "events": ["load-error", "update:modelValue", "change", "search", "rename", "target-action", "update:open"],
   "scenarios": [
     {
       "name": "data",
@@ -313,9 +247,12 @@
         "basic.vue",
         "custom-header.vue",
         "custom.vue",
+        "grouped.en-US.vue",
         "grouped.vue",
+        "large-data.en-US.vue",
         "large-data.vue",
         "pagination.vue",
+        "search.en-US.vue",
         "search.vue",
         "tree.vue"
       ]
@@ -323,35 +260,27 @@
     {
       "name": "model-value",
       "kind": "prop",
-      "demos": [
-        "custom-header.vue"
-      ]
+      "demos": ["custom-header.vue"]
     },
     {
       "name": "default-value",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "custom-header.vue",
-        "custom.vue",
-        "pagination.vue",
-        "search.vue",
-        "tree.vue"
-      ]
+      "demos": ["basic.vue", "custom-header.vue", "custom.vue", "pagination.vue", "tree.vue"]
     },
     {
       "name": "target-actions",
       "kind": "prop",
-      "demos": [
-        "grouped.vue"
-      ]
+      "demos": ["grouped.en-US.vue", "grouped.vue"]
     },
     {
       "name": "filter",
       "kind": "prop",
       "demos": [
+        "grouped.en-US.vue",
         "grouped.vue",
+        "large-data.en-US.vue",
         "large-data.vue",
+        "search.en-US.vue",
         "search.vue"
       ]
     },
@@ -366,6 +295,16 @@
       "demos": []
     },
     {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "before-commit",
       "kind": "prop",
       "demos": []
@@ -375,8 +314,11 @@
       "kind": "slot",
       "demos": [
         "custom-header.vue",
+        "grouped.en-US.vue",
         "grouped.vue",
+        "large-data.en-US.vue",
         "large-data.vue",
+        "search.en-US.vue",
         "search.vue",
         "tree.vue"
       ]
@@ -384,49 +326,44 @@
     {
       "name": "source-title",
       "kind": "slot",
-      "demos": [
-        "custom-header.vue"
-      ]
+      "demos": ["custom-header.vue"]
     },
     {
       "name": "target",
       "kind": "slot",
-      "demos": [
-        "custom-header.vue",
-        "grouped.vue",
-        "search.vue"
-      ]
+      "demos": ["custom-header.vue", "grouped.en-US.vue", "grouped.vue", "search.en-US.vue", "search.vue"]
     },
     {
       "name": "target-title",
       "kind": "slot",
-      "demos": [
-        "custom-header.vue"
-      ]
+      "demos": ["custom-header.vue"]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": []
     },
     {
       "name": "item",
       "kind": "slot",
       "demos": [
         "custom.vue",
+        "grouped.en-US.vue",
         "grouped.vue",
+        "large-data.en-US.vue",
+        "search.en-US.vue",
+        "search.vue",
         "tree.vue"
       ]
     }
   ],
-  "slotNames": [
-    "source",
-    "source-title",
-    "target",
-    "target-title",
-    "item"
-  ],
+  "slotNames": ["source", "source-title", "target", "target-title", "read", "item"],
   "slotDefaults": {
     "source": false,
     "source-title": false,
     "target": false,
     "target-title": false,
+    "read": false,
     "item": false
-  },
-  "methodNames": []
+  }
 }

@@ -5,8 +5,7 @@
       "description": "数据，与 item 插槽配合",
       "type": "unknown[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "size",
@@ -14,11 +13,7 @@
       "type": "'sm' | 'md' | 'lg'",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "sm",
-        "md",
-        "lg"
-      ],
+      "options": ["sm", "md", "lg"],
       "initial": "md"
     },
     {
@@ -54,53 +49,108 @@
       "description": "数据模式虚拟化；default插槽存在时忽略",
       "type": "ListVirtualListProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "scrollbar",
       "description": "普通列表自定义滚动条；false使用原生滚动",
       "type": "boolean | ListScrollbarProps",
       "defaultValue": "true",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     }
   ],
-  "events": [],
+  "events": ["scroll"],
   "scenarios": [
     {
       "name": "data",
       "kind": "prop",
       "demos": [
         "actions-layout.vue",
+        "bounded-scroll.en-US.vue",
         "bounded-scroll.vue",
         "virtual-lifecycle.vue",
         "virtual-list.vue",
+        "virtual-navigation.en-US.vue",
         "virtual-navigation.vue"
       ]
     },
     {
       "name": "virtual-list-props",
       "kind": "prop",
-      "demos": [
-        "virtual-lifecycle.vue",
-        "virtual-list.vue",
-        "virtual-navigation.vue"
-      ]
+      "demos": ["virtual-lifecycle.vue", "virtual-list.vue", "virtual-navigation.en-US.vue", "virtual-navigation.vue"]
     },
     {
       "name": "scrollbar",
       "kind": "prop",
+      "demos": ["bounded-scroll.en-US.vue", "bounded-scroll.vue"]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "item",
+      "kind": "slot",
       "demos": [
-        "bounded-scroll.vue"
+        "basic.vue",
+        "actions-layout.vue",
+        "bounded-scroll.en-US.vue",
+        "bounded-scroll.vue",
+        "prefix-suffix.en-US.vue",
+        "prefix-suffix.vue",
+        "size.vue",
+        "virtual-lifecycle.vue",
+        "virtual-list.vue",
+        "virtual-navigation.en-US.vue",
+        "virtual-navigation.vue"
       ]
+    },
+    {
+      "name": "header",
+      "kind": "slot",
+      "demos": ["basic.vue", "bounded-scroll.en-US.vue", "bounded-scroll.vue", "size.vue"]
+    },
+    {
+      "name": "footer",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "empty",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "prefix",
+      "kind": "slot",
+      "demos": [
+        "actions-layout.vue",
+        "prefix-suffix.en-US.vue",
+        "prefix-suffix.vue",
+        "virtual-list.vue",
+        "virtual-navigation.en-US.vue",
+        "virtual-navigation.vue"
+      ]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
+      "demos": ["actions-layout.vue", "prefix-suffix.en-US.vue", "prefix-suffix.vue"]
+    },
+    {
+      "name": "scroll-into-view",
+      "kind": "method",
+      "demos": ["virtual-lifecycle.vue", "virtual-navigation.en-US.vue", "virtual-navigation.vue"]
     }
   ],
-  "slotNames": [
-    "header"
-  ],
+  "slotNames": ["header", "item", "footer", "empty", "prefix", "suffix"],
   "slotDefaults": {
-    "header": true
-  },
-  "methodNames": []
+    "header": true,
+    "item": false,
+    "footer": false,
+    "empty": false,
+    "prefix": false,
+    "suffix": false
+  }
 }

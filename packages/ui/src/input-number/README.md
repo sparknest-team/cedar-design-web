@@ -125,6 +125,7 @@ InputNumber 用于编辑和提交业务数字。
 | step | 正的有限步长 | `number` | `1` |
 | disabled | 是否禁用，可继承 Form | `boolean` | `-` |
 | error | 是否为错误状态，可继承 FormItem | `boolean` | `-` |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max | 最大提交边界，允许正无穷 | `number` | `Infinity` |
 | min | 最小提交边界，允许负无穷 | `number` | `-Infinity` |
 | formatter | 编辑器展示格式，不修改业务数值 | `InputNumberFormatter` | `undefined` |

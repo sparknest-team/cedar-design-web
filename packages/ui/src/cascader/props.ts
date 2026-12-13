@@ -1,5 +1,3 @@
-import {validSelectionCount,validSearchDelay} from '../_utils/selection-validation'
-import { fieldLoadingProps } from '../field-decorator/props'
 import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
@@ -10,8 +8,9 @@ import { emptyValueProp } from '../_utils/empty-value'
 import { formControlVariants, type FormControlVariant } from '../_utils/form-control'
 import type { OptionSearchField } from '../_utils/option-data'
 import { popupContainerProp } from '../_utils/popup-container'
+import { validSearchDelay, validSelectionCount } from '../_utils/selection-validation'
 import type { Data } from '../_utils/types'
-import { fieldDecoratorProps } from '../field-decorator/props'
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
 import type { TriggerProps } from '../trigger'
 import type { CascaderFieldNames, CascaderOption } from './types'
 
@@ -39,16 +38,13 @@ export const cascaderProps = {
   },
   autoFitPopupWidth: { type: Boolean, default: false },
   hint: fieldDecoratorProps.hint,
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
   readonly: { type: Boolean, default: undefined },
   variant: {
     type: String as PropType<FormControlVariant>,
     default: undefined,
     validator: (value: FormControlVariant) => formControlVariants.includes(value),
   },
+  status: fieldDecoratorProps.status,
   /**
    * @zh 绑定值是否为路径
    * @en Whether the value is a path
@@ -272,7 +268,10 @@ export const cascaderProps = {
   fallbackOption: {
     type: [Boolean, Function] as PropType<
       | boolean
-      | ((value: string | number | Record<string, unknown> | (string | number | Record<string, unknown>)[]) => { value: unknown; label: string })
+      | ((value: string | number | Record<string, unknown> | (string | number | Record<string, unknown>)[]) => {
+          value: unknown
+          label: string
+        })
     >,
     default: true,
   },

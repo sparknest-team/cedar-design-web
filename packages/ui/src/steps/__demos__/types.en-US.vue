@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import type { StepsType } from "@cedar-design/ui-vue";
+import { ref } from 'vue'
+import type { StepsType } from '@cedar-design/ui-vue'
 
-const current = ref(2);
-const statuses = ["wait", "process", "finish", "error"] as const;
-const status = ref<(typeof statuses)[number]>("process");
-const types: StepsType[] = ["default", "arrow", "dot", "navigation"];
+const current = ref(2)
+const statuses = ['wait', 'process', 'finish', 'error'] as const
+const status = ref<(typeof statuses)[number]>('process')
+const types: StepsType[] = ['default', 'arrow', 'dot', 'navigation']
 </script>
 
 <template>
@@ -19,7 +19,7 @@ const types: StepsType[] = ["default", "arrow", "dot", "navigation"];
           { label: '2', value: 2 },
           { label: '3', value: 3 },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </c-form-item>
@@ -29,23 +29,15 @@ const types: StepsType[] = ["default", "arrow", "dot", "navigation"];
         aria-label="Status"
         :options="statuses.map((value) => ({ label: value, value }))"
     /></c-form-item>
-    <p>
-      Click a step or choose a number to compare four appearances at the same progress.
-    </p>
+    <p>Click a step or choose a number to compare four appearances at the same progress.</p>
     <section v-for="type in types" :key="type" :data-step-type="type">
       <p>
         <code>{{ type }}</code>
       </p>
       <c-steps v-model="current" :type="type" :status="status" changeable>
-        <c-step
-          >Submit<template #description>Details</template></c-step
-        >
-        <c-step
-          >Review<template #description>Review</template></c-step
-        >
-        <c-step
-          >Done<template #description>Complete</template></c-step
-        >
+        <c-step>Submit<template #description>Details</template></c-step>
+        <c-step>Review<template #description>Review</template></c-step>
+        <c-step>Done<template #description>Complete</template></c-step>
       </c-steps>
     </section>
   </section>

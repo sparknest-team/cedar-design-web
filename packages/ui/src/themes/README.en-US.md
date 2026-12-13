@@ -14,7 +14,6 @@ One theme boundary for the entire application or a subtree. A provider around th
 | Brand        | Light                | Dark                |
 | ------------ | -------------------- | ------------------- |
 | Default teal | Themes.default.light | Themes.default.dark |
-| Maple        | Themes.maple.light   | Themes.maple.dark   |
 
 ## Basic examples
 
@@ -50,12 +49,22 @@ Library declarative popups inherit their owning Vue provider with body, custom p
 import { Themes } from '@cedar-design/ui-vue'
 </script>
 
-<c-theme-provider :theme="Themes.maple.dark">
+<c-theme-provider :theme="Themes.default.dark">
   <App />
 </c-theme-provider>
 ```
 
 Import Themes from the library root. Update presets and custom variables through reactive props; no static method mutates the document root. Explicit style-vars take precedence over theme defaults, and fixed color overrides are inherited by descendants.
+
+## Corner Radius and Shape Hierarchy
+
+Cedar separates control corner geometry into three orthogonal layers so brand themes and local component shapes compose cleanly:
+
+| Layer                    | Control                                                                                                                                                       | Design intent & when to use                                                                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme default radius     | `--c-sys-radius-sm / md / lg / pill` and `--c-button-border-radius`, `--c-tag-border-radius`, `--c-search-field-radius`                                       | Defines the default corner baseline for an application or scoped `ThemeProvider`. Adjust tokens in a theme preset or `style-vars` to shift an entire surface between sharp and rounded aesthetics.                  |
+| Local geometric intent   | Component `shape` prop (`'default' \| 'rounded' \| 'pill' \| 'circle'` on `Button`; `'default' \| 'rounded' \| 'pill'` on `ButtonGroup`, `Tag`, and `Search`) | `'default'` follows the active theme radius token; pass `shape="pill"`, `shape="circle"`, or `shape="rounded"` for local pill actions, circular icon buttons, or rectangular overrides inside a pill-default theme. |
+| Visual surface hierarchy | Component `variant` prop (`default`, `outline`, `tonal`, `text`, etc.)                                                                                        | Controls fill, border, and foreground emphasis only, never outer corner roundness, and composes freely with any `shape`.                                                                                            |
 
 ## Installation and defaults
 

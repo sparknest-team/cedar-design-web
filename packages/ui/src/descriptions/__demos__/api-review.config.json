@@ -5,8 +5,7 @@
       "description": "描述列表的数据",
       "type": "DescData[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "column",
@@ -28,22 +27,15 @@
       "type": "'horizontal' | 'vertical' | 'inline-horizontal' | 'inline-vertical' | 'inline-auto'",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical",
-        "inline-horizontal",
-        "inline-vertical",
-        "inline-auto"
-      ],
+      "options": ["horizontal", "vertical", "inline-horizontal", "inline-vertical", "inline-auto"],
       "initial": "horizontal"
     },
     {
       "name": "align",
       "description": "文字的对齐位置",
-      "type": "TextAlign | { label?: TextAlign; value?: TextAlign }",
+      "type": "TextAlign | { label?: TextAlign; value?: TextAlign } TextAlign: 'center' | 'left' | 'right'",
       "defaultValue": "'left'",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "size",
@@ -51,13 +43,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -89,10 +75,7 @@
       "type": "'auto' | 'fixed'",
       "defaultValue": "'auto'",
       "kind": "enum",
-      "options": [
-        "auto",
-        "fixed"
-      ],
+      "options": ["auto", "fixed"],
       "initial": "auto"
     },
     {
@@ -101,42 +84,6 @@
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
-    },
-    {
-      "name": "DescData.label",
-      "description": "data.0 · 标签",
-      "type": "string | RenderFunction",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "label"
-      ]
-    },
-    {
-      "name": "DescData.value",
-      "description": "data.0 · 数据",
-      "type": "string | RenderFunction",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "value"
-      ]
-    },
-    {
-      "name": "DescData.span",
-      "description": "data.0 · 所占列数",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "data",
-        0,
-        "span"
-      ]
     }
   ],
   "events": [],
@@ -156,19 +103,17 @@
     {
       "name": "column",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "label-text-alignment.vue",
-        "layout-auto.vue",
-        "singel-column-style.vue"
-      ]
+      "demos": ["basic.vue", "label-text-alignment.vue", "layout-auto.vue", "singel-column-style.vue"]
     },
     {
       "name": "align",
       "kind": "prop",
-      "demos": [
-        "label-text-alignment.vue"
-      ]
+      "demos": ["label-text-alignment.vue"]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
     },
     {
       "name": "value",
@@ -207,15 +152,10 @@
       ]
     }
   ],
-  "slotNames": [
-    "value",
-    "label",
-    "title"
-  ],
+  "slotNames": ["value", "label", "title"],
   "slotDefaults": {
     "value": false,
     "label": false,
     "title": false
-  },
-  "methodNames": []
+  }
 }

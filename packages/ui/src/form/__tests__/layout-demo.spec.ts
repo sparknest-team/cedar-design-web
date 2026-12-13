@@ -1,9 +1,9 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, it } from 'vitest'
-import { addI18nMessages, cedarEnUS, useLocale } from '../../locale'
 import Demo from '../__demos__/layout.vue'
 import Checkbox from '../../checkbox'
 import Input from '../../input'
+import { addI18nMessages, cedarEnUS, useLocale } from '../../locale'
 import { RadioGroup } from '../../radio'
 import Space from '../../space'
 import Form from '../Form.vue'
@@ -97,7 +97,7 @@ it.each(['zh-CN', 'en-US'])(
             } else {
               expect(form.findAll('.c-field-presentation__reference')).toHaveLength(3)
             }
-            for (const align of ['left', 'center', 'right']) {
+            for (const align of ['start', 'center', 'end']) {
               await controls[3].get(`input[value="${align}"]`).setValue(true)
               for (const content of form.findAll('.c-form-item-content')) {
                 expect((content.element as HTMLElement).style.textAlign).toBe(align)

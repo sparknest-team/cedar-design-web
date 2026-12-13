@@ -27,6 +27,14 @@ Switch the entry between before and after the file list, then compare the three 
 
 <demo src="./__demos__/en-US/trigger-position.vue"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ## Selection and validation
 
 ### Drag and drop
@@ -146,6 +154,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 | directory                   | `boolean`                                                  | `false`        | Select a directory; multiple provides an alternative on unsupported devices                                                                                                               |
 | draggable                   | `boolean`                                                  | `false`        | Enable drag and drop                                                                                                                                                                      |
 | disabled                    | `boolean`                                                  | `undefined`    | Disable interaction; inherits Form, explicit false overrides                                                                                                                              |
+| status                      | `SemanticStatus`                                           | undefined      | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                             |
 | readonly                    | `boolean`                                                  | `undefined`    | Read-only; inherits Form, explicit false overrides                                                                                                                                        |
 | read-pretty                 | `boolean`                                                  | `undefined`    | Pure reading mode: hides the editor and shows the field value. Inherits from FormItem / Form; explicit false overrides inheritance. Resolves to false when unset.                         |
 | action                      | `string`                                                   | `undefined`    | Upload request URL                                                                                                                                                                        |
@@ -204,12 +213,12 @@ UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbna
 
 ### Upload Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `trigger` | custom selection entry. | `{chooseFile, dragOver, disabled, describedBy}` |
-| `item` | customize a whole file item. | `{file, index, remove, retry, abort, replace}` |
-| `remove-button` | customize removal actions. | `{file, index, remove, retry, abort, replace}` |
-| `read` | field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event. | `{value, text}` |
+| Slot            | Description                                                                                                                              | Arguments                                       |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `trigger`       | custom selection entry.                                                                                                                  | `{chooseFile, dragOver, disabled, describedBy}` |
+| `item`          | customize a whole file item.                                                                                                             | `{file, index, remove, retry, abort, replace}`  |
+| `remove-button` | customize removal actions.                                                                                                               | `{file, index, remove, retry, abort, replace}`  |
+| `read`          | field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event. | `{value, text}`                                 |
 
 If your `trigger` slot renders a visible button on the server, set `initial-trigger-interactive` on Upload. The button then supplies the initial keyboard entry. Omit the prop for text or decorative content so the wrapper supplies that entry. After hydration, Upload uses the rendered controls and their visibility. The control is checked again when the viewport resizes or the reduced-motion, color-scheme, or forced-colors preference changes.
 
@@ -272,33 +281,40 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                  | Default / condition                         | Affected styles                           |
-| ----------------------------------------- | ------------------------------------------- | ----------------------------------------- |
-| `--c-upload-action-size`                  | `var(--c-sys-control-touch-target)`         | `height`, `width`                         |
-| `--c-upload-active-color`                 | `var(--c-sys-color-action-primary)`         | `accent-color`, `border-color`, `outline` |
-| `--c-upload-background`                   | `var(--c-sys-color-surface-default)`        | `background`                              |
-| `--c-upload-border-color`                 | `var(--c-sys-color-border-default)`         | `border`                                  |
-| `--c-upload-border-radius`                | `var(--c-sys-radius-md)`                    | `border-radius`                           |
-| `--c-upload-card-size`                    | `calc(var(--c-sys-control-height-md) * 2)`  | `height`, `min-height`, `width`           |
-| `--c-upload-disabled-opacity`             | `0.56`                                      | `opacity`                                 |
-| `--c-upload-duration-background`          | `var(--c-sys-color-surface-tooltip)`        | `background`                              |
-| `--c-upload-duration-color`               | `var(--c-sys-color-content-on-dark)`        | `color`                                   |
-| `--c-upload-duration-font-size`           | `var(--c-sys-font-size-sm)`                 | `font-size`                               |
-| `--c-upload-duration-padding`             | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding`                                 |
-| `--c-upload-duration-radius`              | `var(--c-sys-radius-sm)`                    | `border-radius`                           |
-| `--c-upload-error-color`                  | `var(--c-sys-color-content-danger)`         | `color`                                   |
-| `--c-upload-font-size`                    | `var(--c-sys-font-size-md)`                 | `font-size`                               |
-| `--c-upload-gap`                          | `var(--c-sys-space-4)`                      | `gap`                                     |
-| `--c-upload-hover-background`             | `var(--c-sys-color-state-hover)`            | `background`                              |
-| `--c-upload-item-min-height`              | `var(--c-sys-control-height-md)`            | `min-height`                              |
-| `--c-upload-item-padding`                 | `var(--c-sys-space-4)`                      | `padding`                                 |
-| `--c-upload-progress-height`              | `var(--c-sys-space-2)`                      | `height`                                  |
-| `--c-upload-secondary-text-color`         | `var(--c-sys-color-content-secondary)`      | `color`                                   |
-| `--c-upload-text-color`                   | `var(--c-sys-color-content-primary)`        | `color`                                   |
-| `--c-upload-thumb-size`                   | `var(--c-sys-control-height-lg)`            | `height`, `width`                         |
-| `--c-upload-trigger-draggable-min-height` | `calc(var(--c-sys-control-height-md) * 2)`  | `min-height`                              |
-| `--c-upload-trigger-min-height`           | `var(--c-sys-control-height-md)`            | `min-height`                              |
-| `--c-upload-trigger-padding-horizontal`   | `var(--c-sys-space-6)`                      | `padding-inline`                          |
+| Variable                                  | Default / condition                         | Affected styles                 |
+| ----------------------------------------- | ------------------------------------------- | ------------------------------- |
+| `--c-upload-action-size`                  | `var(--c-sys-control-touch-target)`         | `height`, `width`               |
+| `--c-upload-active-color`                 | `var(--c-sys-color-action-primary)`         | `accent-color`, `border-color`  |
+| `--c-upload-background`                   | `var(--c-sys-color-surface-default)`        | `background`                    |
+| `--c-upload-border-color`                 | `var(--c-sys-color-border-default)`         | `border`                        |
+| `--c-upload-border-radius`                | `var(--c-sys-radius-md)`                    | `border-radius`                 |
+| `--c-upload-card-size`                    | `calc(var(--c-sys-control-height-md) * 2)`  | `height`, `min-height`, `width` |
+| `--c-upload-disabled-opacity`             | `0.56`                                      | `opacity`                       |
+| `--c-upload-duration-background`          | `var(--c-sys-color-surface-tooltip)`        | `background`                    |
+| `--c-upload-duration-color`               | `var(--c-sys-color-content-on-dark)`        | `color`                         |
+| `--c-upload-duration-font-size`           | `var(--c-sys-font-size-sm)`                 | `font-size`                     |
+| `--c-upload-duration-padding`             | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding`                       |
+| `--c-upload-duration-radius`              | `var(--c-sys-radius-sm)`                    | `border-radius`                 |
+| `--c-upload-error-color`                  | `var(--c-sys-color-content-danger)`         | `border-color`, `color`         |
+| `--c-upload-font-size`                    | `var(--c-sys-font-size-md)`                 | `font-size`                     |
+| `--c-upload-gap`                          | `var(--c-sys-space-4)`                      | `gap`                           |
+| `--c-upload-hover-background`             | `var(--c-sys-color-state-hover)`            | `background`                    |
+| `--c-upload-item-min-height`              | `var(--c-sys-control-height-md)`            | `min-height`                    |
+| `--c-upload-item-padding`                 | `var(--c-sys-space-4)`                      | `padding`                       |
+| `--c-upload-progress-height`              | `var(--c-sys-space-2)`                      | `height`                        |
+| `--c-upload-secondary-text-color`         | `var(--c-sys-color-content-secondary)`      | `color`                         |
+| `--c-upload-status-danger-color`          | `var(--c-sys-color-status-danger)`          | `background`, `border-color`    |
+| `--c-upload-status-info-color`            | `var(--c-sys-color-status-info)`            | `background`, `border-color`    |
+| `--c-upload-status-primary-color`         | `var(--c-sys-color-action-primary)`         | `background`, `border-color`    |
+| `--c-upload-status-secondary-color`       | `var(--c-sys-color-content-secondary)`      | `background`, `border-color`    |
+| `--c-upload-status-success-color`         | `var(--c-sys-color-status-success)`         | `background`, `border-color`    |
+| `--c-upload-status-tertiary-color`        | `var(--c-sys-color-content-tertiary)`       | `background`, `border-color`    |
+| `--c-upload-status-warning-color`         | `var(--c-sys-color-status-warning)`         | `background`, `border-color`    |
+| `--c-upload-text-color`                   | `var(--c-sys-color-content-primary)`        | `color`                         |
+| `--c-upload-thumb-size`                   | `var(--c-sys-control-height-lg)`            | `height`, `width`               |
+| `--c-upload-trigger-draggable-min-height` | `calc(var(--c-sys-control-height-md) * 2)`  | `min-height`                    |
+| `--c-upload-trigger-min-height`           | `var(--c-sys-control-height-md)`            | `min-height`                    |
+| `--c-upload-trigger-padding-horizontal`   | `var(--c-sys-space-6)`                      | `padding-inline`                |
 
 </div>
 

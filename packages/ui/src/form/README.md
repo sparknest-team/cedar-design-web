@@ -91,7 +91,7 @@ const contactLabelId = useId()
 
 ## 阅读方向
 
-Form 与 FormItem 的 content-align 支持 start、end、left、center、right，label-align 支持 start、end、left、right；默认内容 start、标签 end。默认 LTR 位置保持不变，RTL 按阅读方向排列；显式 left/right 均为物理对齐。字段覆盖优先于 Form，逐实例标签列样式保持最高优先级。切换方向不重置业务值、校验结果或只读/禁用状态。
+Form 与 FormItem 的 content-align 支持 start、center、end，label-align 支持 start、end；默认内容 start、标签 end。默认 LTR 位置保持不变，RTL 按阅读方向排列。字段覆盖优先于 Form，逐实例标签列样式保持最高优先级。切换方向不重置业务值、校验结果或只读/禁用状态。
 
 组件导出以下类型定义
 
@@ -434,8 +434,8 @@ Form 支持 `direct / click / dblclick`；未设置时保留字段各自的默�
 | wrapper-col-style | 内容列逐实例样式                                                                                        | `CSSProperties`                            |          `-`          |
 | label-col-props   | 标签元素布局选项。参数同 `<col>` 组件一致                                                               | `object`                                   | `span: 5, offset: 0`  |
 | wrapper-col-props | 表单控件布局选项。参数同 `<col>` 组件一致                                                               | `object`                                   | `span: 19, offset: 0` |
-| label-align       | 标签的对齐方向                                                                                          | `'start' \| 'end' \| 'left' \| 'right'`                        |       `'end'`       |
-| `content-align`   | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`            |       `'start'`        |
+| label-align       | 标签的对齐方向                                                                                          | `'start' \| 'end'`                        |       `'end'`       |
+| `content-align`   | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'center' \| 'end'`            |       `'start'`        |
 | `read-pretty`     | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                  |          `-`          |
 | `item-divider` | 在同一组相邻的表单项之间显示分割线 | `boolean` | `false` |
 | `edit-mode`       | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'click' \| 'dblclick'`        |          `-`          |
@@ -526,8 +526,8 @@ import type {
 | validate-trigger  | 触发校验的事件；`clear` 仅由控件清空动作触发，不等同于 `change`                                         | `'change' \| 'input' \| 'focus' \| 'blur' \| 'clear'` |    `'change'`    |
 | size              | 控件尺寸，未传继承 Form；标签外观仍由 Form 布局控制                                                     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                |       `-`        |
 | layout            | 表单项布局；未传继承 Form                                                                               | `'horizontal' \| 'vertical' \| 'inline'`              |       `-`        |
-| label-align       | 标签对齐；未传继承 Form                                                                                 | `'start' \| 'end' \| 'left' \| 'right'`                                   |       `-`        |
-| `content-align`   | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`                       | `-`（继承 Form） |
+| label-align       | 标签对齐；未传继承 Form                                                                                 | `'start' \| 'end'`                                   |       `-`        |
+| `content-align`   | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'center' \| 'end'`                       | `-`（继承 Form） |
 | `read-pretty`     | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                             |       `-`        |
 | `edit-mode`       | 编辑模式；未设置时继承 Form，字段可单独覆盖                                                             | `'direct' \| 'click' \| 'dblclick'`                   |       `-`        |
 | label-col-props   | 标签元素布局选项。参数同 `<col>` 组件一致                                                               | `object`                                              |       `-`        |

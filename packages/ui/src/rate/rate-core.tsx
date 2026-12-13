@@ -1,21 +1,32 @@
-import { useFormErrorDescription } from '../form/error-description'
-import { useFormItemLabel } from '../form/label-context'
-import { computed, defineComponent, h, markRaw, mergeProps, ref, toRaw, watch, withDirectives, type Component } from 'vue'
+import {
+  computed,
+  defineComponent,
+  h,
+  markRaw,
+  mergeProps,
+  ref,
+  toRaw,
+  watch,
+  withDirectives,
+  type Component,
+} from 'vue'
 import { IconFaceFrownFill } from '@cedar-design/icons-vue/icon-face-frown-fill'
 import { IconFaceMehFill } from '@cedar-design/icons-vue/icon-face-meh-fill'
 import { IconFaceSmileFill } from '@cedar-design/icons-vue/icon-face-smile-fill'
 import { IconStar } from '@cedar-design/icons-vue/icon-star'
 import { IconStarFill } from '@cedar-design/icons-vue/icon-star-fill'
 import { IconStarHalfFull } from '@cedar-design/icons-vue/icon-star-half-full'
+import { useDirection } from '../_utils/direction'
 import { resolveEmptyValue } from '../_utils/empty-value'
 import { createNamespace } from '../_utils/global-config'
-import { positiveLength, nonnegativeLength } from '../_utils/size-length'
+import { nonnegativeLength, positiveLength } from '../_utils/size-length'
+import { useFormErrorDescription } from '../form/error-description'
+import { useFormItemLabel } from '../form/label-context'
 import Icon from '../icon'
 import Ripple from '../ripple'
-import { useDirection } from '../_utils/direction'
+import { normalizeRateCount } from './count'
 import { rateProps, type RateColor, type RateIcon as RateIconValue } from './props'
 import { useRateForm } from './use-rate-form'
-import { normalizeRateCount } from './count'
 
 const { n, classes } = createNamespace('rate')
 const defaultIcons = {
@@ -38,7 +49,13 @@ export default defineComponent({
     const labelledBy = computed(() => {
       if (attrs['aria-labelledby'] != null) return attrs['aria-labelledby']
       const label = formLabel?.value
-      if (props.ariaLabel != null || !label?.target || label.target !== attrs.id || (attrs.role && attrs.role !== 'slider')) return undefined
+      if (
+        props.ariaLabel != null ||
+        !label?.target ||
+        label.target !== attrs.id ||
+        (attrs.role && attrs.role !== 'slider')
+      )
+        return undefined
       return label.id
     })
     const root = ref<HTMLElement>()
@@ -50,10 +67,10 @@ export default defineComponent({
     const innerValue = ref<number | null>(props.defaultValue)
     const hoverValue = ref(0)
     const animation = ref(false)
-    const count = computed(() => props.grading ? 5 : normalizeRateCount(props.count))
+    const count = computed(() => (props.grading ? 5 : normalizeRateCount(props.count)))
     const value = computed(() => normalize((props.modelValue !== undefined ? props.modelValue : innerValue.value) ?? 0))
     const displayValue = computed(() => normalize(hoverValue.value || value.value))
-    const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useRateForm(props)
+    const { mergedDisabled, mergedReadonly, mergedError, mergedStatus, eventHandlers } = useRateForm(props)
     const interactionDisabled = computed(() => mergedDisabled.value || mergedReadonly.value)
 
     watch(interactionDisabled, (disabled) => {
@@ -73,8 +90,7 @@ export default defineComponent({
       }
       const previous = value.value
       const normalized = normalize(next)
-      const result =
-        clear && props.clearable && normalized === previous ? resolveEmptyValue(props, 0) : normalized
+      const result = clear && props.clearable && normalized === previous ? resolveEmptyValue(props, 0) : normalized
       if (result === previous) {
         return
       }
@@ -141,7 +157,10 @@ export default defineComponent({
     function renderIcon(icon: RateIconValue | undefined, fallback: keyof typeof defaultIcons) {
       const attrs = {
         class: n('content-icon'),
-        style: { fontSize: positiveLength(props.size, ''), transform: fallback === 'half' && isRtl.value ? 'scaleX(-1)' : undefined },
+        style: {
+          fontSize: positiveLength(props.size, ''),
+          transform: fallback === 'half' && isRtl.value ? 'scaleX(-1)' : undefined,
+        },
       }
       if (typeof icon === 'string') {
         return h(Icon, { ...attrs, name: icon })
@@ -155,7 +174,10 @@ export default defineComponent({
         return
       }
       const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
-      const next = props.allowHalf && (isRtl.value ? rect.right - event.clientX : event.clientX - rect.left) <= rect.width / 2 ? index - 0.5 : index
+      const next =
+        props.allowHalf && (isRtl.value ? rect.right - event.clientX : event.clientX - rect.left) <= rect.width / 2
+          ? index - 0.5
+          : index
       if (hoverValue.value !== next) {
         hoverValue.value = next
         emit('hover-change', next)
@@ -198,31 +220,40 @@ export default defineComponent({
     return () =>
       h(
         'div',
-        mergeProps({
-          ref: root,
-          class: classes(
-            n(),
-            [mergedReadonly.value, n('--readonly')],
-            [mergedDisabled.value, n('--disabled')],
-            [mergedError.value, n('--error')],
-          ),
-          style: { fontSize: positiveLength(props.size, '') },
-          role: 'slider',
-          tabindex: mergedDisabled.value ? undefined : 0,
-          'aria-valuemin': 0,
-          'aria-valuemax': props.grading ? 5 : count.value,
-          'aria-valuenow': value.value,
-          'aria-disabled': mergedDisabled.value || undefined,
-          'aria-readonly': mergedReadonly.value || undefined,
-          'aria-label': props.ariaLabel || undefined,
-          onFocus: () => eventHandlers.value?.onFocus?.(),
-          onBlur: () => {
-            resetHover()
-            eventHandlers.value?.onBlur?.()
+        mergeProps(
+          {
+            ref: root,
+            class: classes(
+              n(),
+              [mergedStatus.value, n(`--status-${mergedStatus.value}`)],
+              [mergedReadonly.value, n('--readonly')],
+              [mergedDisabled.value, n('--disabled')],
+              [mergedError.value, n('--error')],
+            ),
+            style: { fontSize: positiveLength(props.size, '') },
+            role: 'slider',
+            tabindex: mergedDisabled.value ? undefined : 0,
+            'aria-valuemin': 0,
+            'aria-valuemax': props.grading ? 5 : count.value,
+            'aria-valuenow': value.value,
+            'aria-disabled': mergedDisabled.value || undefined,
+            'aria-readonly': mergedReadonly.value || undefined,
+            'aria-label': props.ariaLabel || undefined,
+            onFocus: () => eventHandlers.value?.onFocus?.(),
+            onBlur: () => {
+              resetHover()
+              eventHandlers.value?.onBlur?.()
+            },
+            onKeydown: keydown,
+            onMouseleave: resetHover,
           },
-          onKeydown: keydown,
-          onMouseleave: resetHover,
-        }, attrs, { 'aria-labelledby': labelledBy.value, 'aria-describedby': describeError(attrs['aria-describedby']), 'aria-invalid': mergedError.value ? true : attrs['aria-invalid'] }),
+          attrs,
+          {
+            'aria-labelledby': labelledBy.value,
+            'aria-describedby': describeError(attrs['aria-describedby']),
+            'aria-invalid': mergedError.value ? true : attrs['aria-invalid'],
+          },
+        ),
         Array.from({ length: props.grading ? 5 : count.value }, (_, offset) => {
           const index = offset + 1
           const half = props.allowHalf && index - 0.5 === displayValue.value
@@ -249,7 +280,13 @@ export default defineComponent({
                 onMousemove: (event: MouseEvent) => hover(index, event),
                 onClick: (event: MouseEvent) => {
                   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
-                  setValue(props.allowHalf && (isRtl.value ? rect.right - event.clientX : event.clientX - rect.left) <= rect.width / 2 ? index - 0.5 : index, true)
+                  setValue(
+                    props.allowHalf &&
+                      (isRtl.value ? rect.right - event.clientX : event.clientX - rect.left) <= rect.width / 2
+                      ? index - 0.5
+                      : index,
+                    true,
+                  )
                 },
                 onAnimationend: () => {
                   animation.value = false

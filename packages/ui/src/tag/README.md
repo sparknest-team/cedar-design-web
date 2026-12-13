@@ -101,7 +101,7 @@ show / checked 为受控值时由调用方更新。隐藏时保留淡出效果�
 | color                 | 自定义背景色（outline 时为边框色）   | `string`                                                                                                                                               | -       |
 | text-color            | 自定义文字色                         | `string`                                                                                                                                               | -       |
 | status                | 标签状态色（与 `color` 互斥，`color` 优先） | `'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` |
-| variant               | 标签变体（与 Button 对齐）           | `'default' \| 'outline'`                                                                                                                               | `'default'` |
+| variant               | 标签变体（与 SurfaceVariant 对齐）   | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'`                                                                                            | `'tonal'`   |
 | size                  | 标签的大小                           | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                                                 | `'md'`  |
 | show **(v-model)**    | 标签是否可见                         | `boolean`                                                                                                                                              | -       |
 | default-show          | 标签默认是否可见                     | `boolean`                                                                                                                                              | `true`  |
@@ -112,7 +112,7 @@ show / checked 为受控值时由调用方更新。隐藏时保留淡出效果�
 | model-value **(v-model)** | 标签是否选中（标签可选中时可用）     | `boolean`                                                                                                                                              | -       |
 | default-value       | 标签默认选中状态（标签可选中时可用） | `boolean`                                                                                                                                              | `true`  |
 | nowrap                | 是否启用内容截断内层；根始终单行           | `boolean`                                                                                                                                              | `false` |
-| round                 | 是否为圆角胶囊形                     | `boolean`                                                                                                                                              | `false` |
+| shape                 | 几何形状；默认跟随主题 `--c-tag-border-radius` | `'default' \| 'rounded' \| 'pill'`                                                                                                                     | `'default'` |
 
 ### Tag Events
 
@@ -134,7 +134,7 @@ show / checked 为受控值时由调用方更新。隐藏时保留淡出效果�
 ## Types
 
 ```ts
-import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
+import { Tag, type TagProps, type TagShape, type TagInstance } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
@@ -155,7 +155,7 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-blue-border-color` | `transparent` | `border` |
 | `--c-tag-blue-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-blue-icon-color` | `rgb(var(--c-blue-6))` | `color` |
-| `--c-tag-blue-text-color` | `rgb(var(--c-blue-6))` | `border-color`, `color` |
+| `--c-tag-blue-text-color` | `rgb(var(--c-blue-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-tag-border-type` | `solid` | `border` |
 | `--c-tag-border-width` | `1px` | `border`, `line-height` |
@@ -164,7 +164,7 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-brand-border-color` | `transparent` | `border` |
 | `--c-tag-brand-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-brand-icon-color` | `rgb(var(--c-brand-6))` | `color` |
-| `--c-tag-brand-text-color` | `rgb(var(--c-brand-6))` | `border-color`, `color` |
+| `--c-tag-brand-text-color` | `rgb(var(--c-brand-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-close-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-tag-close-margin-left` | `var(--c-spacing-2)` | `margin-left`, `margin-right` |
 | `--c-tag-custom-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
@@ -173,8 +173,8 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-cyan-border-color` | `transparent` | `border` |
 | `--c-tag-cyan-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-cyan-icon-color` | `rgb(var(--c-cyan-6))` | `color` |
-| `--c-tag-cyan-text-color` | `rgb(var(--c-cyan-6))` | `border-color`, `color` |
-| `--c-tag-default-bg` | `var(--c-sys-color-state-hover)` | `background-color` |
+| `--c-tag-cyan-text-color` | `rgb(var(--c-cyan-6))` | `background-color`, `border-color`, `color` |
+| `--c-tag-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-default-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-tag-default-border-color` | `transparent` | `border-color` |
 | `--c-tag-default-border-color-hover` | `transparent` | `border-color` |
@@ -186,44 +186,44 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-gold-border-color` | `transparent` | `border` |
 | `--c-tag-gold-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-gold-icon-color` | `rgb(var(--c-gold-6))` | `color` |
-| `--c-tag-gold-text-color` | `rgb(var(--c-gold-6))` | `border-color`, `color` |
+| `--c-tag-gold-text-color` | `rgb(var(--c-gold-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-gray-bg` | `rgb(var(--c-gray-2))`<br>`rgba(var(--c-gray-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-gray-bg-hover` | `rgb(var(--c-gray-3))`<br>`rgba(var(--c-gray-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-gray-border-color` | `transparent` | `border` |
 | `--c-tag-gray-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-gray-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-tag-gray-text-color` | `var(--c-sys-color-content-secondary)` | `border-color`, `color` |
+| `--c-tag-gray-text-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `border-color`, `color` |
 | `--c-tag-green-bg` | `rgb(var(--c-green-1))`<br>`rgba(var(--c-green-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-green-bg-hover` | `rgb(var(--c-green-2))`<br>`rgba(var(--c-green-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-green-border-color` | `transparent` | `border` |
 | `--c-tag-green-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-green-icon-color` | `rgb(var(--c-green-6))` | `color` |
-| `--c-tag-green-text-color` | `rgb(var(--c-green-6))` | `border-color`, `color` |
+| `--c-tag-green-text-color` | `rgb(var(--c-green-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-icon-margin-right` | `var(--c-spacing-2)` | `margin-left`, `margin-right` |
 | `--c-tag-lime-bg` | `rgb(var(--c-lime-1))`<br>`rgba(var(--c-lime-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-lime-bg-hover` | `rgb(var(--c-lime-2))`<br>`rgba(var(--c-lime-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-lime-border-color` | `transparent` | `border` |
 | `--c-tag-lime-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-lime-icon-color` | `rgb(var(--c-lime-6))` | `color` |
-| `--c-tag-lime-text-color` | `rgb(var(--c-lime-6))` | `border-color`, `color` |
+| `--c-tag-lime-text-color` | `rgb(var(--c-lime-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-magenta-bg` | `rgb(var(--c-magenta-1))`<br>`rgba(var(--c-magenta-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-magenta-bg-hover` | `rgb(var(--c-magenta-2))`<br>`rgba(var(--c-magenta-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-magenta-border-color` | `transparent` | `border` |
 | `--c-tag-magenta-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-magenta-icon-color` | `rgb(var(--c-magenta-6))` | `color` |
-| `--c-tag-magenta-text-color` | `rgb(var(--c-magenta-6))` | `border-color`, `color` |
+| `--c-tag-magenta-text-color` | `rgb(var(--c-magenta-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-orange-bg` | `rgb(var(--c-orange-1))`<br>`rgba(var(--c-orange-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-orange-bg-hover` | `rgb(var(--c-orange-2))`<br>`rgba(var(--c-orange-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-orange-border-color` | `transparent` | `border` |
 | `--c-tag-orange-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-orange-icon-color` | `rgb(var(--c-orange-6))` | `color` |
-| `--c-tag-orange-text-color` | `rgb(var(--c-orange-6))` | `border-color`, `color` |
+| `--c-tag-orange-text-color` | `rgb(var(--c-orange-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-orangered-bg` | `rgb(var(--c-orangered-1))`<br>`rgba(var(--c-orangered-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-orangered-bg-hover` | `rgb(var(--c-orangered-2))`<br>`rgba(var(--c-orangered-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-orangered-border-color` | `transparent` | `border` |
 | `--c-tag-orangered-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-orangered-icon-color` | `rgb(var(--c-orangered-6))` | `color` |
-| `--c-tag-orangered-text-color` | `rgb(var(--c-orangered-6))` | `border-color`, `color` |
+| `--c-tag-orangered-text-color` | `rgb(var(--c-orangered-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-padding-horizontal` | `var(--c-spacing-4)` | `padding` |
 | `--c-tag-padding-vertical` | `0` | `line-height`, `padding` |
 | `--c-tag-pinkpurple-bg` | `rgb(var(--c-pinkpurple-1))`<br>`rgba(var(--c-pinkpurple-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
@@ -231,20 +231,19 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-pinkpurple-border-color` | `transparent` | `border` |
 | `--c-tag-pinkpurple-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-pinkpurple-icon-color` | `rgb(var(--c-pinkpurple-6))` | `color` |
-| `--c-tag-pinkpurple-text-color` | `rgb(var(--c-pinkpurple-6))` | `border-color`, `color` |
+| `--c-tag-pinkpurple-text-color` | `rgb(var(--c-pinkpurple-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-purple-bg` | `rgb(var(--c-purple-1))`<br>`rgba(var(--c-purple-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-purple-bg-hover` | `rgb(var(--c-purple-2))`<br>`rgba(var(--c-purple-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-purple-border-color` | `transparent` | `border` |
 | `--c-tag-purple-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-purple-icon-color` | `rgb(var(--c-purple-6))` | `color` |
-| `--c-tag-purple-text-color` | `rgb(var(--c-purple-6))` | `border-color`, `color` |
+| `--c-tag-purple-text-color` | `rgb(var(--c-purple-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-red-bg` | `rgb(var(--c-red-1))`<br>`rgba(var(--c-red-6), 0.2)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-red-bg-hover` | `rgb(var(--c-red-2))`<br>`rgba(var(--c-red-6), 0.35)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-tag-red-border-color` | `transparent` | `border` |
 | `--c-tag-red-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-red-icon-color` | `rgb(var(--c-red-6))` | `color` |
-| `--c-tag-red-text-color` | `rgb(var(--c-red-6))` | `border-color`, `color` |
-| `--c-tag-round-radius` | `100px` | `border-radius` |
+| `--c-tag-red-text-color` | `rgb(var(--c-red-6))` | `background-color`, `border-color`, `color` |
 | `--c-tag-size-lg` | `var(--c-size-7)` | `height`, `line-height` |
 | `--c-tag-size-lg-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-tag-size-md` | `var(--c-size-6)` | `height`, `line-height` |
@@ -255,21 +254,23 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-size-xl-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-tag-size-xs` | `var(--c-size-4)` | `height`, `line-height` |
 | `--c-tag-size-xs-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
-| `--c-tag-status-danger-bg-color` | `rgb(var(--c-danger-1))` | `background-color` |
-| `--c-tag-status-danger-text-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-tag-status-info-bg-color` | `rgb(var(--c-blue-1))` | `background-color` |
-| `--c-tag-status-info-text-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-tag-status-primary-bg-color` | `rgb(var(--c-primary-1))` | `background-color` |
-| `--c-tag-status-primary-text-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-tag-status-secondary-bg-color` | `rgb(var(--c-gray-2))` | `background-color` |
-| `--c-tag-status-secondary-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-tag-status-success-bg-color` | `rgb(var(--c-success-1))` | `background-color` |
-| `--c-tag-status-success-text-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-tag-status-tertiary-bg-color` | `rgb(var(--c-gray-1))` | `background-color` |
-| `--c-tag-status-tertiary-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-tag-status-warning-bg-color` | `rgb(var(--c-warning-1))` | `background-color` |
-| `--c-tag-status-warning-text-color` | `var(--c-sys-color-content-warning)` | `color` |
+| `--c-tag-status-danger-bg-color` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-tag-status-danger-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-tag-status-info-bg-color` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-tag-status-info-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-tag-status-primary-bg-color` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-tag-status-primary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-tag-status-secondary-bg-color` | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-status-secondary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-tag-status-success-bg-color` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-tag-status-success-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-tag-status-tertiary-bg-color` | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-status-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-tag-status-warning-bg-color` | `var(--c-sys-color-status-warning)` | `background-color` |
+| `--c-tag-status-warning-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-tag-text-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-tag-variant-default-default-bg-color` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-default-default-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
 | `--c-tag-variant-outline-default-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-tag-variant-outline-default-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-tag-variant-outline-status-danger-color` | `var(--c-sys-color-content-danger)` | `border`, `color` |
@@ -277,8 +278,22 @@ import { Tag, type TagProps, type TagInstance } from '@cedar-design/ui-vue'
 | `--c-tag-variant-outline-status-primary-color` | `var(--c-sys-color-content-brand)` | `border`, `color` |
 | `--c-tag-variant-outline-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `border`, `color` |
 | `--c-tag-variant-outline-status-success-color` | `var(--c-sys-color-content-success)` | `border`, `color` |
-| `--c-tag-variant-outline-status-tertiary-color` | `var(--c-sys-color-content-secondary)` | `border`, `color` |
+| `--c-tag-variant-outline-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `border`, `color` |
 | `--c-tag-variant-outline-status-warning-color` | `var(--c-sys-color-content-warning)` | `border`, `color` |
+| `--c-tag-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-danger-text-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-tag-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-info-text-color` | `var(--c-sys-color-content-info)` | `color` |
+| `--c-tag-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-brand) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-primary-text-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-tag-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-secondary-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-tag-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-success-text-color` | `var(--c-sys-color-content-success)` | `color` |
+| `--c-tag-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-tertiary-text-color` | `var(--c-sys-color-content-tertiary)` | `color` |
+| `--c-tag-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-tag-variant-tonal-status-warning-text-color` | `var(--c-sys-color-content-warning)` | `color` |
 
 </div>
 

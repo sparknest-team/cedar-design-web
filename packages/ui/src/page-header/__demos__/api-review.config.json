@@ -8,6 +8,13 @@
       "kind": "boolean"
     },
     {
+      "name": "back-button-aria-label",
+      "description": "返回按钮的可访问名称",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "title",
       "description": "页头的主标题",
       "type": "string",
@@ -29,42 +36,40 @@
       "kind": "string"
     }
   ],
-  "events": [
-    "back"
-  ],
+  "events": ["back"],
   "scenarios": [
     {
       "name": "header",
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "surface-comparison.vue",
-        "content.vue"
+        "basic.en-US.vue",
+        "content.en-US.vue",
+        "content.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
       "name": "back",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "surface-comparison.vue",
-        "content.vue"
-      ]
+      "demos": ["basic.vue", "basic.en-US.vue", "content.en-US.vue", "content.vue", "surface-comparison.en-US.vue"]
     },
     {
       "name": "avatar",
       "kind": "slot",
-      "demos": [
-        "content.vue"
-      ]
+      "demos": ["content.en-US.vue", "content.vue"]
     },
     {
       "name": "title",
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "surface-comparison.vue",
-        "content.vue"
+        "basic.en-US.vue",
+        "content.en-US.vue",
+        "content.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
@@ -72,8 +77,11 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "surface-comparison.vue",
-        "content.vue"
+        "basic.en-US.vue",
+        "content.en-US.vue",
+        "content.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
@@ -81,43 +89,32 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "surface-comparison.vue",
-        "content.vue"
+        "basic.en-US.vue",
+        "content.en-US.vue",
+        "content.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "surface-comparison.vue"
-      ]
+      "demos": []
     },
     {
       "name": "footer",
       "kind": "slot",
-      "demos": [
-        "content.vue"
-      ]
+      "demos": ["content.en-US.vue", "content.vue"]
     }
   ],
-  "slotNames": [
-    "extra",
-    "header",
-    "back",
-    "avatar",
-    "title",
-    "subtitle",
-    "footer"
-  ],
+  "slotNames": ["title", "extra", "header", "back", "avatar", "subtitle", "footer"],
   "slotDefaults": {
+    "title": true,
     "extra": true,
     "header": false,
     "back": false,
     "avatar": false,
-    "title": false,
     "subtitle": false,
     "footer": false
-  },
-  "methodNames": []
+  }
 }

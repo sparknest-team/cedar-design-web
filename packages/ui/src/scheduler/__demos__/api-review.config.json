@@ -5,8 +5,7 @@
       "description": "日程数据，支持 v-model；传入时受控",
       "type": "SchedulerEvent[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "preview-event",
@@ -20,46 +19,46 @@
       "description": "非受控初始数据",
       "type": "SchedulerEvent[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "mode",
       "description": "当前视图，支持 v-model:mode",
-      "type": "SchedulerMode",
+      "type": "SchedulerMode 'month' | 'week' | 'day' | 'agenda' | 'resource-day' | 'resource-timeline'",
       "defaultValue": "undefined",
-      "kind": "scenario"
+      "kind": "enum",
+      "options": ["month", "week", "day", "agenda", "resource-day", "resource-timeline"],
+      "initial": "month"
     },
     {
       "name": "default-mode",
       "description": "非受控默认视图",
-      "type": "SchedulerMode",
+      "type": "SchedulerMode 'month' | 'week' | 'day' | 'agenda' | 'resource-day' | 'resource-timeline'",
       "defaultValue": "\"week\"",
-      "kind": "scenario"
+      "kind": "enum",
+      "options": ["month", "week", "day", "agenda", "resource-day", "resource-timeline"],
+      "initial": "week"
     },
     {
       "name": "date",
       "description": "定位日期，支持 v-model:date",
       "type": "Date / string / number",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "\"2026-10-21\""
+      "kind": "scenario"
     },
     {
       "name": "default-date",
       "description": "初始定位日期",
       "type": "Date / string / number",
       "defaultValue": "() => new Date()",
-      "kind": "json",
-      "initial": "\"2026-10-21\""
+      "kind": "scenario"
     },
     {
       "name": "resource-dimensions",
       "description": "维度定义 { id, label }[]",
       "type": "SchedulerResourceDimension[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "resource-filters",
@@ -67,9 +66,7 @@
       "type": "import(\"./core\").SchedulerResourceFilters",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "./core"
-      ],
+      "options": ["./core"],
       "initial": "./core"
     },
     {
@@ -78,9 +75,7 @@
       "type": "import(\"./core\").SchedulerResourceFilters",
       "defaultValue": "() => ({})",
       "kind": "enum",
-      "options": [
-        "./core"
-      ],
+      "options": ["./core"],
       "initial": "./core"
     },
     {
@@ -102,8 +97,7 @@
       "description": "当前可见资源行/列及本地选项，不要求全量目录",
       "type": "SchedulerResource[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "resource-label",
@@ -129,10 +123,9 @@
     {
       "name": "modes",
       "description": "允许切换的视图",
-      "type": "SchedulerMode[]",
+      "type": "SchedulerMode[] SchedulerMode: 'month' | 'week' | 'day' | 'agenda' | 'resource-day' | 'resource-timeline'",
       "defaultValue": "() => [...schedulerModes]",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "first-day-of-week",
@@ -212,6 +205,20 @@
       "kind": "number"
     },
     {
+      "name": "zoom",
+      "description": "受控时间线缩放倍数，范围 0.5–4，支持 v-model:zoom",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    },
+    {
+      "name": "default-zoom",
+      "description": "非受控时间线初始缩放倍数，范围 0.5–4",
+      "type": "number",
+      "defaultValue": "1",
+      "kind": "number"
+    },
+    {
       "name": "show-date-header",
       "description": "时间线日期分层表头",
       "type": "boolean",
@@ -238,9 +245,7 @@
       "type": "import(\"./core\").SchedulerRulePolicy",
       "defaultValue": "() => ({})",
       "kind": "enum",
-      "options": [
-        "./core"
-      ],
+      "options": ["./core"],
       "initial": "./core"
     },
     {
@@ -248,8 +253,7 @@
       "description": "任务依赖关系",
       "type": "SchedulerDependency[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "event-layout",
@@ -313,149 +317,126 @@
       "description": "返回 false 取消；异步拦截、保存接口",
       "type": "SchedulerBeforeChange / SchedulerBeforeChange[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "selectable",
+      "description": "启用多选操作",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "selected-keys",
+      "description": "受控选中日程 ID，支持 v-model:selected-keys；共享日程只计一次",
       "type": "string[]",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "[]"
     },
     {
       "name": "default-selected-keys",
+      "description": "非受控初始选中日程 ID；共享日程只计一次",
       "type": "string[]",
       "defaultValue": "() => []",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "[]"
     },
     {
       "name": "history",
+      "description": "对已接受的变更启用撤销与重做",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "history-limit",
+      "description": "历史记录数量，正整数；无效值回退 20",
       "type": "number",
       "defaultValue": "20",
-      "description": "源码公开属性 / Public source prop",
       "kind": "number"
     },
     {
       "name": "before-transaction",
-      "type": "defineListenerProp<SchedulerBeforeTransaction>()",
+      "description": "事务保存守卫，设置后替代 before-change",
+      "type": "SchedulerBeforeTransaction / SchedulerBeforeTransaction[]",
       "defaultValue": "undefined",
-      "description": "统一事务保存钩子；设置后替代 beforeChange，批量操作只调用一次。",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "working-hours",
-      "type": "import(\"./core\").SchedulerWorkingHours[]",
+      "description": "每周工作时间；省略不限制，空数组禁止定时日程",
+      "type": "SchedulerWorkingHours[]",
       "defaultValue": "undefined",
-      "description": "本地周工作时间；未传不限制，空数组禁止定时日程。",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "date-working-hours",
-      "type": "import(\"./core\").SchedulerDateWorkingHours[]",
+      "description": "按日期覆盖工作时间",
+      "type": "SchedulerDateWorkingHours[]",
       "defaultValue": "() => []",
-      "description": "指定日期替换周工作时间；空 intervals 表示当天关闭。",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "disabled-ranges",
-      "type": "import(\"./core\").SchedulerDisabledRange[]",
+      "description": "禁用时间区间，可限定资源",
+      "type": "SchedulerDisabledRange[]",
       "defaultValue": "() => []",
-      "description": "半开区间；可限定资源，如设备维护、会议室停用。",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "zoom",
-      "type": "number",
-      "defaultValue": "undefined",
-      "description": "资源时间线缩放倍数，0.5–4。",
-      "kind": "number"
-    },
-    {
-      "name": "default-zoom",
-      "type": "number",
-      "defaultValue": "1",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "number"
+      "kind": "scenario"
     },
     {
       "name": "scale",
+      "description": "受控资源时间线刻度，支持 v-model:scale",
       "type": "import(\"./core\").SchedulerScale",
       "defaultValue": "undefined",
-      "description": "资源时间线刻度；hour 聚焦定位日，day 展示一周。",
       "kind": "enum",
-      "options": [
-        "./core"
-      ],
+      "options": ["./core"],
       "initial": "./core"
     },
     {
       "name": "default-scale",
+      "description": "非受控资源时间线初始刻度",
       "type": "import(\"./core\").SchedulerScale",
       "defaultValue": "\"day\"",
-      "description": "源码公开属性 / Public source prop",
       "kind": "enum",
-      "options": [
-        "./core"
-      ],
+      "options": ["./core"],
       "initial": "./core"
     },
     {
       "name": "virtual-list-props",
+      "description": "配置后启用资源时间线虚拟滚动",
       "type": "SchedulerVirtualListProps",
       "defaultValue": "undefined",
-      "description": "配置后启用资源时间线虚拟滚动；省略保持完整渲染。",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "resource-group-dimensions",
+      "description": "按维度顺序交叉分组，至少两个不同维度",
       "type": "string[]",
       "defaultValue": "() => []",
-      "description": "资源时间线交叉分组，按维度顺序组合；至少两个不同维度。",
       "kind": "json",
       "initial": "[]"
     },
     {
       "name": "resource-group-by",
+      "description": "资源到稳定分组键的映射",
       "type": "(resource: SchedulerResource) => string",
       "defaultValue": "undefined",
-      "description": "按稳定分组键组织时间线资源，空字符串表示未分组。",
       "kind": "scenario"
     },
     {
       "name": "expanded-keys",
+      "description": "受控展开分组键，支持 v-model:expanded-keys；省略时默认全部展开",
       "type": "string[]",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "[]"
     },
     {
       "name": "default-expanded-keys",
+      "description": "非受控初始展开分组键；省略时默认全部展开",
       "type": "string[]",
       "defaultValue": "undefined",
-      "description": "省略时默认展开所有分组。",
       "kind": "json",
       "initial": "[]"
     }
@@ -475,21 +456,35 @@
     "range-change",
     "resource-error",
     "editor-request",
-    "update:expandedKeys"
+    "update:selectedKeys",
+    "update:scale",
+    "update:expandedKeys",
+    "transaction",
+    "transaction-error"
   ],
   "scenarios": [
     {
       "name": "model-value",
       "kind": "prop",
       "demos": [
+        "async-change.en-US.vue",
         "async-change.vue",
+        "calendar-recurrence.en-US.vue",
         "calendar-recurrence.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "recurrence-following.en-US.vue",
         "recurrence-following.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue",
+        "zoned-recurrence.en-US.vue",
         "zoned-recurrence.vue"
       ]
     },
@@ -498,6 +493,9 @@
       "kind": "prop",
       "demos": [
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue"
       ]
     },
@@ -507,138 +505,94 @@
       "demos": []
     },
     {
-      "name": "mode",
-      "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "advanced-planning.vue",
-        "assignment-load.vue",
-        "async-change.vue",
-        "async-resources.vue",
-        "atomic-swap.vue",
-        "batch-history.vue",
-        "business-calendar.vue",
-        "calendar-integration.vue",
-        "calendar-recurrence.vue",
-        "custom-cards.vue",
-        "custom-editor.vue",
-        "custom-event.vue",
-        "working-hours-comparison.vue",
-        "drag-feedback.vue",
-        "duplicate-events.vue",
-        "equipment.vue",
-        "event-details-example.vue",
-        "external-editor.vue",
-        "hidden-days.vue",
-        "independent-assignments.vue",
-        "interaction-completion.vue",
-        "layout-groups.vue",
-        "maintenance.vue",
-        "now-indicator.vue",
-        "recurrence-following.vue",
-        "recurring-events.vue",
-        "remote-events.vue",
-        "resource-capacity.vue",
-        "resource-cross-groups.vue",
-        "resource-dimensions.vue",
-        "resources.vue",
-        "stacked-events.vue",
-        "task-calendar-details.vue",
-        "task-calendar-workbench.vue",
-        "timeline-groups.vue",
-        "timeline.vue",
-        "virtual-resources.vue",
-        "without-resources.vue",
-        "workbench-punches.vue",
-        "zoned-recurrence.vue"
-      ]
-    },
-    {
-      "name": "default-mode",
-      "kind": "prop",
-      "demos": [
-        "advanced-planning.vue",
-        "assignment-load.vue",
-        "async-change.vue",
-        "async-resources.vue",
-        "atomic-swap.vue",
-        "batch-history.vue",
-        "business-calendar.vue",
-        "calendar-integration.vue",
-        "calendar-recurrence.vue",
-        "custom-editor.vue",
-        "custom-event.vue",
-        "working-hours-comparison.vue",
-        "drag-feedback.vue",
-        "duplicate-events.vue",
-        "equipment.vue",
-        "event-details-example.vue",
-        "external-editor.vue",
-        "hidden-days.vue",
-        "independent-assignments.vue",
-        "layout-groups.vue",
-        "maintenance.vue",
-        "now-indicator.vue",
-        "recurrence-following.vue",
-        "recurring-events.vue",
-        "remote-events.vue",
-        "resource-capacity.vue",
-        "resource-cross-groups.vue",
-        "resource-dimensions.vue",
-        "resources.vue",
-        "stacked-events.vue",
-        "task-calendar-details.vue",
-        "timeline-groups.vue",
-        "timeline.vue",
-        "virtual-resources.vue",
-        "zoned-recurrence.vue"
-      ]
-    },
-    {
       "name": "date",
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "advanced-planning.en-US.vue",
         "advanced-planning.vue",
+        "assignment-load.en-US.vue",
         "assignment-load.vue",
+        "async-change.en-US.vue",
         "async-change.vue",
+        "async-resources.en-US.vue",
         "async-resources.vue",
+        "atomic-swap.en-US.vue",
         "atomic-swap.vue",
+        "basic.en-US.vue",
+        "batch-history.en-US.vue",
         "batch-history.vue",
+        "business-calendar.en-US.vue",
         "business-calendar.vue",
+        "calendar-integration.en-US.vue",
         "calendar-integration.vue",
+        "calendar-recurrence.en-US.vue",
         "calendar-recurrence.vue",
+        "custom-cards.en-US.vue",
         "custom-cards.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
-        "working-hours-comparison.vue",
+        "date-working-hours.vue",
+        "drag-feedback.en-US.vue",
         "drag-feedback.vue",
+        "duplicate-events.en-US.vue",
         "duplicate-events.vue",
+        "equipment.en-US.vue",
         "equipment.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
         "event-summary-popover.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "hidden-days.en-US.vue",
         "hidden-days.vue",
+        "independent-assignments.en-US.vue",
         "independent-assignments.vue",
+        "interaction-completion.en-US.vue",
         "interaction-completion.vue",
+        "layout-groups.en-US.vue",
         "layout-groups.vue",
+        "maintenance.en-US.vue",
         "maintenance.vue",
+        "now-indicator.en-US.vue",
         "now-indicator.vue",
+        "recurrence-following.en-US.vue",
         "recurrence-following.vue",
+        "recurring-events.en-US.vue",
         "recurring-events.vue",
+        "remote-events.en-US.vue",
         "remote-events.vue",
+        "resource-capacity.en-US.vue",
         "resource-capacity.vue",
+        "resource-cross-groups.en-US.vue",
         "resource-cross-groups.vue",
+        "resource-dimensions.en-US.vue",
         "resource-dimensions.vue",
+        "resource-week.en-US.vue",
+        "resource-week.vue",
+        "resources.en-US.vue",
         "resources.vue",
+        "stacked-events.en-US.vue",
         "stacked-events.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue",
+        "timeline-groups.en-US.vue",
         "timeline-groups.vue",
+        "timeline.en-US.vue",
         "timeline.vue",
+        "virtual-resources.en-US.vue",
         "virtual-resources.vue",
+        "without-resources.en-US.vue",
         "without-resources.vue",
         "workbench-punches.vue",
+        "working-hours-comparison.en-US.vue",
+        "working-hours-comparison.vue",
+        "zoned-recurrence.en-US.vue",
         "zoned-recurrence.vue"
       ]
     },
@@ -647,40 +601,80 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "advanced-planning.en-US.vue",
         "advanced-planning.vue",
+        "assignment-load.en-US.vue",
         "assignment-load.vue",
+        "async-change.en-US.vue",
         "async-change.vue",
+        "async-resources.en-US.vue",
         "async-resources.vue",
+        "atomic-swap.en-US.vue",
         "atomic-swap.vue",
+        "basic.en-US.vue",
+        "batch-history.en-US.vue",
         "batch-history.vue",
+        "business-calendar.en-US.vue",
         "business-calendar.vue",
+        "calendar-integration.en-US.vue",
         "calendar-integration.vue",
+        "custom-cards.en-US.vue",
         "custom-cards.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
-        "working-hours-comparison.vue",
+        "date-working-hours.vue",
+        "drag-feedback.en-US.vue",
         "drag-feedback.vue",
+        "duplicate-events.en-US.vue",
         "duplicate-events.vue",
+        "equipment.en-US.vue",
         "equipment.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "hidden-days.en-US.vue",
         "hidden-days.vue",
+        "independent-assignments.en-US.vue",
         "independent-assignments.vue",
+        "interaction-completion.en-US.vue",
         "interaction-completion.vue",
+        "layout-groups.en-US.vue",
         "layout-groups.vue",
+        "maintenance.en-US.vue",
         "maintenance.vue",
+        "recurrence-following.en-US.vue",
         "recurrence-following.vue",
+        "recurring-events.en-US.vue",
         "recurring-events.vue",
+        "resource-capacity.en-US.vue",
         "resource-capacity.vue",
+        "resource-cross-groups.en-US.vue",
         "resource-cross-groups.vue",
+        "resource-dimensions.en-US.vue",
         "resource-dimensions.vue",
+        "resource-week.en-US.vue",
+        "resource-week.vue",
+        "resources.en-US.vue",
         "resources.vue",
+        "stacked-events.en-US.vue",
         "stacked-events.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "timeline-groups.en-US.vue",
         "timeline-groups.vue",
+        "timeline.en-US.vue",
         "timeline.vue",
+        "virtual-resources.en-US.vue",
         "virtual-resources.vue",
+        "without-resources.en-US.vue",
         "without-resources.vue",
+        "working-hours-comparison.en-US.vue",
+        "working-hours-comparison.vue",
+        "zoned-recurrence.en-US.vue",
         "zoned-recurrence.vue"
       ]
     },
@@ -688,9 +682,13 @@
       "name": "resource-dimensions",
       "kind": "prop",
       "demos": [
+        "independent-assignments.en-US.vue",
         "independent-assignments.vue",
+        "resource-cross-groups.en-US.vue",
         "resource-cross-groups.vue",
+        "resource-dimensions.en-US.vue",
         "resource-dimensions.vue",
+        "virtual-resources.en-US.vue",
         "virtual-resources.vue"
       ]
     },
@@ -698,75 +696,108 @@
       "name": "resources",
       "kind": "prop",
       "demos": [
-        "basic.vue",
+        "advanced-planning.en-US.vue",
         "advanced-planning.vue",
+        "assignment-load.en-US.vue",
         "assignment-load.vue",
+        "async-change.en-US.vue",
         "async-change.vue",
+        "async-resources.en-US.vue",
         "async-resources.vue",
+        "atomic-swap.en-US.vue",
         "atomic-swap.vue",
+        "batch-history.en-US.vue",
         "batch-history.vue",
+        "custom-cards.en-US.vue",
         "custom-cards.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
-        "working-hours-comparison.vue",
+        "date-working-hours.vue",
+        "drag-feedback.en-US.vue",
         "drag-feedback.vue",
+        "duplicate-events.en-US.vue",
         "duplicate-events.vue",
+        "equipment.en-US.vue",
         "equipment.vue",
+        "independent-assignments.en-US.vue",
         "independent-assignments.vue",
+        "maintenance.en-US.vue",
         "maintenance.vue",
+        "now-indicator.en-US.vue",
         "now-indicator.vue",
+        "recurring-events.en-US.vue",
         "recurring-events.vue",
+        "resource-capacity.en-US.vue",
         "resource-capacity.vue",
+        "resource-cross-groups.en-US.vue",
         "resource-cross-groups.vue",
+        "resource-dimensions.en-US.vue",
         "resource-dimensions.vue",
+        "resource-week.en-US.vue",
+        "resource-week.vue",
+        "resources.en-US.vue",
         "resources.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue",
+        "timeline-groups.en-US.vue",
         "timeline-groups.vue",
+        "timeline.en-US.vue",
         "timeline.vue",
+        "virtual-resources.en-US.vue",
         "virtual-resources.vue",
-        "workbench-punches.vue"
+        "workbench-punches.vue",
+        "working-hours-comparison.en-US.vue",
+        "working-hours-comparison.vue"
       ]
     },
     {
       "name": "request-resources",
       "kind": "prop",
-      "demos": [
-        "async-resources.vue"
-      ]
+      "demos": ["async-resources.en-US.vue", "async-resources.vue"]
     },
     {
       "name": "resolve-resources",
       "kind": "prop",
-      "demos": [
-        "async-resources.vue"
-      ]
+      "demos": ["async-resources.en-US.vue", "async-resources.vue"]
     },
     {
       "name": "modes",
       "kind": "prop",
       "demos": [
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "hidden-days.en-US.vue",
         "hidden-days.vue",
+        "now-indicator.en-US.vue",
         "now-indicator.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue",
+        "without-resources.en-US.vue",
         "without-resources.vue"
       ]
     },
     {
       "name": "dependencies",
       "kind": "prop",
-      "demos": [
-        "advanced-planning.vue"
-      ]
+      "demos": ["advanced-planning.en-US.vue", "advanced-planning.vue"]
     },
     {
       "name": "event-layout",
       "kind": "prop",
       "demos": [
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "layout-groups.en-US.vue",
         "layout-groups.vue",
+        "stacked-events.en-US.vue",
         "stacked-events.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue"
       ]
     },
@@ -774,12 +805,20 @@
       "name": "before-change",
       "kind": "prop",
       "demos": [
+        "async-change.en-US.vue",
         "async-change.vue",
+        "async-resources.en-US.vue",
         "async-resources.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue"
       ]
     },
@@ -787,11 +826,17 @@
       "name": "before-transaction",
       "kind": "prop",
       "demos": [
+        "batch-history.en-US.vue",
         "batch-history.vue",
+        "business-calendar.en-US.vue",
         "business-calendar.vue",
+        "calendar-integration.en-US.vue",
         "calendar-integration.vue",
+        "duplicate-events.en-US.vue",
         "duplicate-events.vue",
+        "recurring-events.en-US.vue",
         "recurring-events.vue",
+        "remote-events.en-US.vue",
         "remote-events.vue"
       ]
     },
@@ -799,84 +844,121 @@
       "name": "working-hours",
       "kind": "prop",
       "demos": [
+        "business-calendar.en-US.vue",
         "business-calendar.vue",
+        "date-working-hours.vue",
+        "working-hours-comparison.en-US.vue",
         "working-hours-comparison.vue"
       ]
     },
     {
       "name": "date-working-hours",
       "kind": "prop",
-      "demos": [
-        "working-hours-comparison.vue"
-      ]
+      "demos": ["date-working-hours.vue", "working-hours-comparison.en-US.vue", "working-hours-comparison.vue"]
     },
     {
       "name": "disabled-ranges",
       "kind": "prop",
-      "demos": [
-        "business-calendar.vue",
-        "maintenance.vue"
-      ]
+      "demos": ["business-calendar.en-US.vue", "business-calendar.vue", "maintenance.en-US.vue", "maintenance.vue"]
     },
     {
       "name": "virtual-list-props",
       "kind": "prop",
-      "demos": [
-        "virtual-resources.vue"
-      ]
+      "demos": ["virtual-resources.en-US.vue", "virtual-resources.vue"]
     },
     {
       "name": "resource-group-by",
       "kind": "prop",
-      "demos": [
-        "timeline-groups.vue"
-      ]
+      "demos": ["timeline-groups.en-US.vue", "timeline-groups.vue"]
     },
     {
       "name": "event",
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "advanced-planning.en-US.vue",
         "advanced-planning.vue",
+        "assignment-load.en-US.vue",
         "assignment-load.vue",
+        "async-change.en-US.vue",
         "async-change.vue",
+        "async-resources.en-US.vue",
         "async-resources.vue",
+        "atomic-swap.en-US.vue",
         "atomic-swap.vue",
+        "basic.en-US.vue",
+        "batch-history.en-US.vue",
         "batch-history.vue",
+        "business-calendar.en-US.vue",
         "business-calendar.vue",
+        "calendar-integration.en-US.vue",
         "calendar-integration.vue",
+        "calendar-recurrence.en-US.vue",
         "calendar-recurrence.vue",
+        "custom-cards.en-US.vue",
         "custom-cards.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
-        "working-hours-comparison.vue",
+        "date-working-hours.vue",
+        "drag-feedback.en-US.vue",
         "drag-feedback.vue",
+        "duplicate-events.en-US.vue",
         "duplicate-events.vue",
+        "equipment.en-US.vue",
         "equipment.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
         "event-dialog.vue",
+        "event-popover.en-US.vue",
         "event-popover.vue",
         "event-summary-popover.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "hidden-days.en-US.vue",
         "hidden-days.vue",
+        "independent-assignments.en-US.vue",
         "independent-assignments.vue",
+        "interaction-completion.en-US.vue",
         "interaction-completion.vue",
+        "layout-groups.en-US.vue",
         "layout-groups.vue",
+        "maintenance.en-US.vue",
         "maintenance.vue",
+        "recurrence-following.en-US.vue",
         "recurrence-following.vue",
+        "recurring-events.en-US.vue",
         "recurring-events.vue",
+        "remote-events.en-US.vue",
         "remote-events.vue",
+        "resource-capacity.en-US.vue",
         "resource-capacity.vue",
+        "resource-cross-groups.en-US.vue",
         "resource-cross-groups.vue",
+        "resource-dimensions.en-US.vue",
         "resource-dimensions.vue",
+        "resource-week.en-US.vue",
+        "resource-week.vue",
+        "resources.en-US.vue",
         "resources.vue",
+        "stacked-events.en-US.vue",
         "stacked-events.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue",
+        "timeline-groups.en-US.vue",
         "timeline-groups.vue",
+        "timeline.en-US.vue",
         "timeline.vue",
+        "virtual-resources.en-US.vue",
         "virtual-resources.vue",
+        "without-resources.en-US.vue",
         "without-resources.vue",
+        "working-hours-comparison.en-US.vue",
+        "working-hours-comparison.vue",
+        "zoned-recurrence.en-US.vue",
         "zoned-recurrence.vue"
       ]
     },
@@ -884,14 +966,24 @@
       "name": "sidebar",
       "kind": "slot",
       "demos": [
+        "custom-cards.en-US.vue",
         "custom-cards.vue",
+        "drag-feedback.en-US.vue",
         "drag-feedback.vue",
+        "equipment.en-US.vue",
         "equipment.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "layout-groups.en-US.vue",
         "layout-groups.vue",
+        "stacked-events.en-US.vue",
         "stacked-events.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue"
       ]
     },
@@ -899,8 +991,11 @@
       "name": "sidebar-extra",
       "kind": "slot",
       "demos": [
+        "custom-cards.en-US.vue",
         "custom-cards.vue",
+        "equipment.en-US.vue",
         "equipment.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue"
       ]
     },
@@ -908,8 +1003,11 @@
       "name": "resource-header",
       "kind": "slot",
       "demos": [
+        "equipment.en-US.vue",
         "equipment.vue",
+        "resource-capacity.en-US.vue",
         "resource-capacity.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue"
       ]
     },
@@ -917,15 +1015,17 @@
       "name": "toolbar",
       "kind": "slot",
       "demos": [
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue"
       ]
     },
     {
       "name": "column-background",
       "kind": "slot",
-      "demos": [
-        "task-calendar-workbench.vue"
-      ]
+      "demos": ["task-calendar-workbench.en-US.vue", "task-calendar-workbench.vue"]
     },
     {
       "name": "toolbar-extra",
@@ -936,21 +1036,44 @@
       "name": "editor",
       "kind": "slot",
       "demos": [
+        "async-resources.en-US.vue",
+        "calendar-integration.en-US.vue",
         "calendar-integration.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
-        "task-calendar-workbench.vue"
+        "task-calendar-workbench.en-US.vue",
+        "task-calendar-workbench.vue",
+        "without-resources.en-US.vue"
       ]
     },
     {
       "name": "empty",
       "kind": "slot",
       "demos": [
+        "async-change.en-US.vue",
+        "batch-history.en-US.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "interaction-completion.en-US.vue",
+        "resource-cross-groups.en-US.vue",
+        "resource-week.en-US.vue",
+        "resources.en-US.vue",
+        "task-calendar-details.en-US.vue",
         "task-calendar-details.vue",
+        "task-calendar-workbench.en-US.vue",
         "task-calendar-workbench.vue",
+        "timeline-groups.en-US.vue",
+        "timeline.en-US.vue",
+        "virtual-resources.en-US.vue",
         "workbench-punches.vue"
       ]
     },
@@ -958,37 +1081,85 @@
       "name": "change",
       "kind": "method",
       "demos": [
+        "assignment-load.en-US.vue",
         "assignment-load.vue",
+        "async-change.en-US.vue",
         "async-change.vue",
+        "async-resources.en-US.vue",
         "async-resources.vue",
+        "atomic-swap.en-US.vue",
+        "batch-history.en-US.vue",
         "batch-history.vue",
+        "business-calendar.en-US.vue",
         "business-calendar.vue",
+        "calendar-integration.en-US.vue",
         "calendar-integration.vue",
+        "calendar-recurrence.en-US.vue",
         "calendar-recurrence.vue",
+        "custom-editor.en-US.vue",
         "custom-editor.vue",
+        "custom-event.en-US.vue",
         "custom-event.vue",
+        "drag-feedback.en-US.vue",
         "event-details-example.vue",
+        "event-dialog.en-US.vue",
+        "event-popover.en-US.vue",
+        "external-editor.en-US.vue",
         "external-editor.vue",
+        "hidden-days.en-US.vue",
+        "layout-groups.en-US.vue",
+        "recurrence-following.en-US.vue",
         "recurrence-following.vue",
+        "recurring-events.en-US.vue",
         "recurring-events.vue",
+        "remote-events.en-US.vue",
         "remote-events.vue",
+        "resource-capacity.en-US.vue",
         "resource-capacity.vue",
-        "task-calendar-workbench.vue"
+        "resource-cross-groups.en-US.vue",
+        "resource-week.en-US.vue",
+        "resources.en-US.vue",
+        "task-calendar-workbench.en-US.vue",
+        "task-calendar-workbench.vue",
+        "timeline-groups.en-US.vue",
+        "timeline.en-US.vue",
+        "zoned-recurrence.en-US.vue"
       ]
     },
     {
       "name": "duplicate-event",
       "kind": "method",
-      "demos": [
-        "duplicate-events.vue"
-      ]
+      "demos": ["duplicate-events.en-US.vue", "duplicate-events.vue"]
     },
     {
       "name": "go-to-date",
       "kind": "method",
+      "demos": ["resource-capacity.en-US.vue", "resource-capacity.vue"]
+    },
+    {
+      "name": "transaction",
+      "kind": "method",
       "demos": [
-        "resource-capacity.vue"
+        "atomic-swap.en-US.vue",
+        "atomic-swap.vue",
+        "batch-history.en-US.vue",
+        "batch-history.vue",
+        "business-calendar.en-US.vue",
+        "business-calendar.vue",
+        "calendar-integration.en-US.vue",
+        "calendar-integration.vue",
+        "duplicate-events.en-US.vue",
+        "duplicate-events.vue",
+        "recurring-events.en-US.vue",
+        "recurring-events.vue",
+        "remote-events.en-US.vue",
+        "remote-events.vue"
       ]
+    },
+    {
+      "name": "undo",
+      "kind": "method",
+      "demos": ["batch-history.en-US.vue", "batch-history.vue"]
     }
   ],
   "slotNames": [
@@ -1012,10 +1183,5 @@
     "toolbar-extra": false,
     "editor": false,
     "empty": false
-  },
-  "methodNames": [
-    "change",
-    "duplicate-event",
-    "go-to-date"
-  ]
+  }
 }

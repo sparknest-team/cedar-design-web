@@ -1,14 +1,5 @@
 <script setup lang="ts">
-const statuses = [
-  'default',
-  'primary',
-  'secondary',
-  'tertiary',
-  'info',
-  'success',
-  'warning',
-  'danger',
-] as const
+const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] as const
 </script>
 
 <template>
@@ -22,8 +13,9 @@ const statuses = [
         :description="status"
         :content="1"
     /></c-space>
+    <c-space wrap><c-badge v-for="status in statuses" :key="status" :status="status" :content="status" /></c-space>
     <c-space wrap
-      ><c-badge v-for="status in statuses" :key="status" :status="status" :content="status"
+      ><c-badge v-for="status in statuses" :key="status" variant="tonal" :status="status" :content="status"
     /></c-space>
     <c-space wrap
       ><c-badge color="#7816ff" text-color="#ffffff" content="Purple" /><c-badge

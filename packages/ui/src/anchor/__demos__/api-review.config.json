@@ -37,24 +37,14 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "select",
-    "change"
-  ],
+  "events": ["select", "change"],
   "scenarios": [
     {
       "name": "boundary",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "affix.vue",
-        "boundary.vue",
-        "hash.vue",
-        "show-line.vue"
-      ]
+      "demos": ["basic.vue", "affix.vue", "basic.en-US.vue", "boundary.vue", "hash.vue", "show-line.vue"]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

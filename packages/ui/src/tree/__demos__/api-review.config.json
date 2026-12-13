@@ -6,13 +6,7 @@
       "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
@@ -48,7 +42,7 @@
       "description": "是否支持选择",
       "type": "boolean| ((    node: TreeNodeData,    info: {      level: number;      isLeaf: boolean;    }  ) => boolean)",
       "defaultValue": "true",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "check-strictly",
@@ -63,11 +57,7 @@
       "type": "'all' | 'parent' | 'child'",
       "defaultValue": "'all'",
       "kind": "enum",
-      "options": [
-        "all",
-        "parent",
-        "child"
-      ],
+      "options": ["all", "parent", "child"],
       "initial": "all"
     },
     {
@@ -75,64 +65,56 @@
       "description": "默认选中的树节点",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "selected-values",
       "description": "选中的树节点",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-checked-values",
       "description": "默认选中复选框的树节点",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "checked-values",
       "description": "选中复选框的树节点",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-expanded-values",
       "description": "默认展开的节点",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "expanded-values",
       "description": "展开的节点",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "data",
       "description": "传入data,生成对应的树结构",
       "type": "TreeNodeData[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "field-names",
       "description": "指定节点数据中的字段名",
       "type": "TreeFieldNames",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "show-line",
@@ -146,7 +128,7 @@
       "description": "异步加载数据的回调，返回一个 Promise",
       "type": "(node: TreeNodeData) => Promise<void>",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "draggable",
@@ -160,15 +142,28 @@
       "description": "拖拽时是否允许在某节点上释放",
       "type": "(options: {  dropNode: TreeNodeData;  dropPosition: -1 | 0 | 1;}) => boolean",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "filter-tree-node",
+      "description": "筛选节点，保留匹配节点的祖先",
+      "type": "(node: TreeNodeData) => boolean",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "search-value",
+      "description": "按节点标签搜索，不区分大小写",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
     },
     {
       "name": "virtual-list-props",
-      "description": "传递虚拟列表属性，传入此参数以开启虚拟滚动，[VirtualListProps](#VirtualListProps)",
+      "description": "传递虚拟列表属性，传入此参数以开启虚拟滚动，[VirtualListProps](#virtuallistprops)",
       "type": "VirtualListProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "default-expand-selected",
@@ -196,8 +191,7 @@
       "description": "半选状态的节点.仅在 checkable 且 checkStrictly 时生效",
       "type": "Array<string | number>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "only-check-leaf",
@@ -219,24 +213,8 @@
       "type": "'expand'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "expand"
-      ],
+      "options": ["expand"],
       "initial": "expand"
-    },
-    {
-      "name": "filter-tree-node",
-      "type": "FilterTreeNode",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "search-value",
-      "type": "string",
-      "defaultValue": "''",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
     },
     {
       "name": "disable-select-action-only",
@@ -244,374 +222,60 @@
       "defaultValue": "false",
       "description": "// internal",
       "kind": "boolean"
-    },
-    {
-      "name": "TreeNodeData.value",
-      "description": "data.0 · 唯一标示",
-      "type": "string | number",
-      "defaultValue": "-",
-      "kind": "scalar",
-      "path": [
-        "data",
-        0,
-        "value"
-      ]
-    },
-    {
-      "name": "TreeNodeData.label",
-      "description": "data.0 · 该节点显示的标题",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "data",
-        0,
-        "label"
-      ]
-    },
-    {
-      "name": "TreeNodeData.selectable",
-      "description": "data.0 · 是否允许选中",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "selectable"
-      ]
-    },
-    {
-      "name": "TreeNodeData.disabled",
-      "description": "data.0 · 是否禁用节点",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "disabled"
-      ]
-    },
-    {
-      "name": "TreeNodeData.disable-checkbox",
-      "description": "data.0 · 是否禁用复选框",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "disableCheckbox"
-      ]
-    },
-    {
-      "name": "TreeNodeData.checkable",
-      "description": "data.0 · 是否显示多选框",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "checkable"
-      ]
-    },
-    {
-      "name": "TreeNodeData.draggable",
-      "description": "data.0 · 是否可以拖拽",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "draggable"
-      ]
-    },
-    {
-      "name": "TreeNodeData.is-leaf",
-      "description": "data.0 · 是否是叶子节点。动态加载时有效",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "isLeaf"
-      ]
-    },
-    {
-      "name": "TreeNodeData.icon",
-      "description": "data.0 · 节点的图标",
-      "type": "() => VNode",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "icon"
-      ]
-    },
-    {
-      "name": "TreeNodeData.switcher-icon",
-      "description": "data.0 · 定制 switcher 图标，优先级大于 tree",
-      "type": "() => VNode",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "switcherIcon"
-      ]
-    },
-    {
-      "name": "TreeNodeData.loading-icon",
-      "description": "data.0 · 定制 loading 图标，优先级大于 tree",
-      "type": "() => VNode",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "loadingIcon"
-      ]
-    },
-    {
-      "name": "TreeNodeData.drag-icon",
-      "description": "data.0 · 定制 drag 图标，优先级大于 tree",
-      "type": "() => VNode",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "dragIcon"
-      ]
-    },
-    {
-      "name": "TreeNodeData.children",
-      "description": "data.0 · 子节点",
-      "type": "TreeNodeData[]",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]",
-      "path": [
-        "data",
-        0,
-        "children"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.value",
-      "description": "field-names · 指定 value 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "value",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "value"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.label",
-      "description": "field-names · 指定 label 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "label",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "label"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.disabled",
-      "description": "field-names · 指定 disabled 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "disabled",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "disabled"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.children",
-      "description": "field-names · 指定 children 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "children",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "children"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.is-leaf",
-      "description": "field-names · 指定 isLeaf 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "isLeaf",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "isLeaf"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.disable-checkbox",
-      "description": "field-names · 指定 disableCheckbox 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "disableCheckbox",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "disableCheckbox"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.checkable",
-      "description": "field-names · 指定 checkable 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "checkable",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "checkable"
-      ]
-    },
-    {
-      "name": "TreeFieldNames.icon",
-      "description": "field-names · 指定 icon 在 TreeNodeData 中的字段名",
-      "type": "string",
-      "defaultValue": "checkable",
-      "kind": "string",
-      "path": [
-        "field-names",
-        "icon"
-      ]
-    },
-    {
-      "name": "VirtualListProps.height",
-      "description": "virtual-list-props · 可视区域高度",
-      "type": "number | string",
-      "defaultValue": "-",
-      "kind": "scalar",
-      "path": [
-        "virtual-list-props",
-        "height"
-      ]
-    },
-    {
-      "name": "VirtualListProps.threshold",
-      "description": "virtual-list-props · 开启虚拟滚动的元素数量阈值，当数据数量小于阈值时不会开启虚拟滚动。",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "virtual-list-props",
-        "threshold"
-      ]
-    },
-    {
-      "name": "VirtualListProps.is-static-item-height",
-      "description": "virtual-list-props · （已废除）元素高度是否是固定的。请使用 fixedSize",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "virtual-list-props",
-        "isStaticItemHeight"
-      ]
-    },
-    {
-      "name": "VirtualListProps.fixed-size",
-      "description": "virtual-list-props · 元素高度是否是固定的。",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "virtual-list-props",
-        "fixedSize"
-      ]
-    },
-    {
-      "name": "VirtualListProps.estimated-size",
-      "description": "virtual-list-props · 元素高度不固定时的预估高度。",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "virtual-list-props",
-        "estimatedSize"
-      ]
-    },
-    {
-      "name": "VirtualListProps.buffer",
-      "description": "virtual-list-props · 视口边界外提前挂载的元素数量。",
-      "type": "number",
-      "defaultValue": "10",
-      "kind": "number",
-      "path": [
-        "virtual-list-props",
-        "buffer"
-      ]
     }
   ],
   "events": [
+    "update:selectedValues",
+    "update:checkedValues",
+    "update:halfCheckedValues",
+    "update:expandedValues",
     "select",
     "check",
     "expand",
+    "load-error",
     "drag-start",
     "drag-end",
     "drag-over",
     "drag-leave",
-    "drop",
-    "update:expandedValues",
-    "load-error",
-    "update:selectedValues",
-    "update:checkedValues",
-    "update:halfCheckedValues"
+    "drop"
   ],
   "scenarios": [
     {
       "name": "checkable",
       "kind": "prop",
       "demos": [
+        "appearance-comparison.en-US.vue",
+        "appearance-comparison.vue",
         "checkable.vue",
         "checked-strategy.vue",
         "control.vue",
+        "draggable.en-US.vue",
         "draggable.vue",
         "render-extra.vue",
-        "appearance-comparison.vue",
         "virtual.vue"
       ]
     },
     {
       "name": "selectable",
       "kind": "prop",
-      "demos": [
-        "field-names.vue",
-        "render-extra.vue"
-      ]
+      "demos": ["field-names.vue", "render-extra.vue"]
     },
     {
       "name": "default-selected-values",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "field-names.vue",
-        "appearance-comparison.vue"
-      ]
+      "demos": ["basic.vue", "appearance-comparison.en-US.vue", "appearance-comparison.vue", "field-names.vue"]
     },
     {
       "name": "selected-values",
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "appearance-comparison.en-US.vue",
+        "appearance-comparison.vue",
         "control.vue",
         "field-names.vue",
         "multiple.vue",
-        "appearance-comparison.vue"
+        "render-extra.vue"
       ]
     },
     {
@@ -622,37 +286,29 @@
     {
       "name": "checked-values",
       "kind": "prop",
-      "demos": [
-        "checkable.vue",
-        "checked-strategy.vue",
-        "control.vue",
-        "draggable.vue"
-      ]
+      "demos": ["checkable.vue", "checked-strategy.vue", "control.vue", "render-extra.vue"]
     },
     {
       "name": "default-expanded-values",
       "kind": "prop",
-      "demos": [
-        "basic.vue"
-      ]
+      "demos": ["basic.vue"]
     },
     {
       "name": "expanded-values",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "control.vue"
-      ]
+      "demos": ["basic.vue", "control.vue"]
     },
     {
       "name": "data",
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue",
         "checkable.vue",
         "checked-strategy.vue",
         "control.vue",
+        "draggable.en-US.vue",
         "draggable.vue",
         "field-names.vue",
         "icons.vue",
@@ -667,31 +323,15 @@
     {
       "name": "field-names",
       "kind": "prop",
-      "demos": [
-        "field-names.vue"
-      ]
+      "demos": ["field-names.vue"]
     },
     {
       "name": "load-more",
       "kind": "prop",
-      "demos": [
-        "load-more.vue"
-      ]
+      "demos": ["load-more.vue"]
     },
     {
       "name": "allow-drop",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "virtual-list-props",
-      "kind": "prop",
-      "demos": [
-        "virtual.vue"
-      ]
-    },
-    {
-      "name": "half-checked-values",
       "kind": "prop",
       "demos": []
     },
@@ -701,14 +341,26 @@
       "demos": []
     },
     {
+      "name": "virtual-list-props",
+      "kind": "prop",
+      "demos": ["virtual.vue"]
+    },
+    {
+      "name": "half-checked-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "label",
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue",
         "checkable.vue",
         "checked-strategy.vue",
         "control.vue",
+        "draggable.en-US.vue",
         "draggable.vue",
         "field-names.vue",
         "icons.vue",
@@ -723,9 +375,7 @@
     {
       "name": "extra",
       "kind": "slot",
-      "demos": [
-        "render-extra.vue"
-      ]
+      "demos": ["render-extra.vue"]
     },
     {
       "name": "drag-icon",
@@ -740,26 +390,27 @@
     {
       "name": "switcher-icon",
       "kind": "slot",
-      "demos": [
-        "icons.vue"
-      ]
+      "demos": ["icons.vue"]
     },
     {
       "name": "icon",
       "kind": "slot",
-      "demos": [
-        "field-names.vue",
-        "icons.vue",
-        "node-icon.vue",
-        "render-extra.vue"
-      ]
+      "demos": ["field-names.vue", "icons.vue", "node-icon.vue", "render-extra.vue"]
+    },
+    {
+      "name": "tree-slot-label",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "toggle-check",
+      "kind": "method",
+      "demos": ["control.vue"]
     },
     {
       "name": "scroll-into-view",
       "kind": "method",
-      "demos": [
-        "virtual.vue"
-      ]
+      "demos": ["virtual.vue"]
     },
     {
       "name": "get-selected-nodes",
@@ -812,33 +463,14 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "label",
-    "extra",
-    "drag-icon",
-    "loading-icon",
-    "switcher-icon",
-    "icon"
-  ],
+  "slotNames": ["label", "extra", "drag-icon", "loading-icon", "switcher-icon", "icon", "tree-slot-label"],
   "slotDefaults": {
     "label": false,
     "extra": false,
     "drag-icon": false,
     "loading-icon": false,
     "switcher-icon": false,
-    "icon": false
-  },
-  "methodNames": [
-    "scroll-into-view",
-    "get-selected-nodes",
-    "get-checked-nodes",
-    "get-half-checked-nodes",
-    "get-expanded-nodes",
-    "check-all",
-    "check-node",
-    "select-all",
-    "select-node",
-    "expand-all",
-    "expand-node"
-  ]
+    "icon": false,
+    "tree-slot-label": false
+  }
 }

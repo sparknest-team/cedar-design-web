@@ -19,7 +19,7 @@ Show the current stage in a sequence of steps.
 
 ### Appearance Lab
 
-Preview configuration: `layout="vertical"`, `aria-label="status"`, `options`, `variant="button"`.
+Preview configuration: `layout="vertical"`, `aria-label="status"`, `options`, `variant="enclosed"`.
 
 <demo src="./__demos__/appearance-lab.en-US.vue"></demo>
 
@@ -32,7 +32,7 @@ All four types share one current-step and status model. Click a step or select 1
 
 #### Types
 
-Preview configuration: `aria-label="Current step"`, `options`, `variant="button"`, `size="sm"`.
+Preview configuration: `aria-label="Current step"`, `options`, `variant="enclosed"`, `size="sm"`.
 
 #### Error
 

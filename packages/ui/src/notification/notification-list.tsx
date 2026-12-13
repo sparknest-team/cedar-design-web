@@ -76,7 +76,7 @@ export default defineComponent({
           return (
             <Notification
               key={getItemKey(item)}
-              type={item.type}
+              status={item.status}
               variant={item.variant}
               style={item.style}
               class={item.class}

@@ -29,6 +29,12 @@ Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping
 
 ## Appearance and presentation
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ### Size
 
 - `size`: Controls the component size.
@@ -224,7 +230,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- | ------------------------- |
 | `range-grouping`          | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.                                                                                                           | `endpoint \| part`                                                | `part`                    |
 | `before-commit`           | Explicit field-save guard using payload, done and context                                                                                                                                        | `BeforeFieldCommit`                                               | `undefined`               |
-| `blur-color`              | Color while unfocused                                                                                                                                                                            | `string`                                                          | Theme default             |
 | `clearable`               | Allow clearing with disabled, readonly and pending guards                                                                                                                                        | `boolean`                                                         | `true`                    |
 | `default-open`            | Initial uncontrolled opening, read only at creation                                                                                                                                              | `boolean`                                                         | `false`                   |
 | `default-value`           | Initial uncontrolled value, read only at creation                                                                                                                                                | `TimeValue[]`                                                     | `undefined`               |
@@ -238,12 +243,11 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `empty-value`             | Clear output or factory, independent of empty-value recognition                                                                                                                                  | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined`               |
 | `empty-values`            | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                   | `readonly unknown[]`                                              | Inherited/family default  |
 | `error`                   | Field error presentation, inherited when unset                                                                                                                                                   | `boolean`                                                         | Inherited, finally false  |
-| `focus-color`             | Color while focused                                                                                                                                                                              | `string`                                                          | Theme default             |
+| `status`                  | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                                    | `SemanticStatus`                                                  | `undefined`               |
 | `format`                  | String parsing, display and output format; 12-hour defaults include a                                                                                                                            | `string`                                                          | From use12Hours           |
 | `hide-disabled-options`   | Hide disabled time options; clocks retain tick positions                                                                                                                                         | `boolean`                                                         | `false`                   |
 | `hint`                    | Floating placeholder hint, suppressed by an outer Form label                                                                                                                                     | `boolean`                                                         | `false`                   |
 | `input-editable`          | Allow text input without removing panel selection                                                                                                                                                | `boolean`                                                         | `true`                    |
-| `line`                    | Show the field border or underline                                                                                                                                                               | `boolean`                                                         | `true`                    |
 | `loading`                 | Manual loading feedback, independent of event return values                                                                                                                                      | `boolean`                                                         | `false`                   |
 | `loading-mode`            | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default \| line`                                                 | `default`                 |
 | `max`                     | Maximum inclusive clock time in HH:mm or HH:mm:ss                                                                                                                                                | `string`                                                          | `undefined`               |
@@ -260,7 +264,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `show-next-day`           | Ranges only: allow an earlier end time as next day without swapping endpoints                                                                                                                    | `boolean`                                                         | `false`                   |
 | `size`                    | Five sizes, following field Form inheritance                                                                                                                                                     | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`         | Inherited, finally md     |
 | `step`                    | Hour/minute/second steps from midnight; invalid steps fall back to 1                                                                                                                             | `TimeStep`                                                        | Effective steps are all 1 |
-| `text-color`              | Content text color                                                                                                                                                                               | `string`                                                          | Theme default             |
 | `time-range-picker-props` | Range-panel presentation options; model, rules and state remain owned by the field                                                                                                               | `TimePanelPresentationProps`                                      | `{}`                      |
 | `use12-hours`             | 12-hour panel; disabled-hour callbacks still use 0–23                                                                                                                                            | `boolean`                                                         | `false`                   |
 | `variant`                 | Field appearance                                                                                                                                                                                 | `filled \| outline \| standard`                                   | `outline`                 |
@@ -313,10 +316,10 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 ### TimeRangePicker Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
+| Slot      | Description                                                                               | Arguments                        |
+| --------- | ----------------------------------------------------------------------------------------- | -------------------------------- |
 | `actions` | Customize panel actions. value is the draft. Use canConfirm to enable the confirm button. | `{ confirm, canConfirm, value }` |
-| `extra` | Additional panel content. | — |
+| `extra`   | Additional panel content.                                                                 | —                                |
 
 ### Field notifications and public types
 

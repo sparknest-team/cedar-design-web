@@ -18,6 +18,14 @@ permalink: /components/checkbox/
 
 <demo src="./__demos__/basic.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ## 分组与布局
 
 ### 选项声明方式对比
@@ -186,6 +194,9 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | model-value (v-model) | 受控值 | boolean \| (string \| number \| boolean)[] \| null | undefined |
 | default-value | 非受控初始值 | boolean \| (string \| number \| boolean)[] \| null | false |
 | value                  | 数组/分组模式的选项标识            | string\|number\|boolean  | true      |
+| variant | 复选框外观变体；分组设置优先 | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
+| size | 分段控件尺寸；未设置时继承分组或表单 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled               | 是否禁用；未设置时继承表单/分组    | boolean                  | undefined |
 | readonly               | 是否只读；未设置时继承表单/分组    | boolean                  | undefined |
 | error                  | 错误态；未设置时继承表单/分组      | boolean                  | undefined |
@@ -248,8 +259,12 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | model-value (v-model) | 受控值 | (string \| number \| boolean)[] \| null | undefined |
 | default-value         | 非受控初始值                                                | (string \| number \| boolean)[]                                                                                              | []           |
 | max                   | 最多可选数量 设为 0 时不可新增选择，已有选择会保留。 | number                                                                                                     | undefined    |
+| variant | 复选框组外观变体 | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
+| size | 复选框组尺寸；未设置时继承表单 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | 组内选中项的语义色彩状态；省略保持默认外观 | `SemanticStatus` | undefined |
 | options               | 选项；传入时替代默认插槽                                    | Array<string \| number \| boolean \| CheckboxOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined`  |
 | orientation           | 复选组内选项的横纵排列，默认 horizontal；不表示文字阅读方向 | Orientation<br>`'horizontal' \| 'vertical'` | 'horizontal' |
+| block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
 | error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                    | undefined    |
@@ -348,7 +363,7 @@ import type { CheckboxProps } from "@cedar-design/ui-vue";
 | `--c-checkbox-control-color` | `var(--c-sys-color-border-default)` | `color` |
 | `--c-checkbox-control-color-checked` | `var(--c-sys-color-action-primary)` | `color` |
 | `--c-checkbox-control-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
-| `--c-checkbox-control-color-error` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-checkbox-control-color-error` | `var(--c-sys-color-content-danger)` | `box-shadow`, `color` |
 | `--c-checkbox-control-size` | `14px` | `height`, `width` |
 | `--c-checkbox-group-gap` | `var(--c-spacing-7)` | `gap` |
 | `--c-checkbox-label-font-size` | `var(--c-font-size-body-3)` | `font-size` |
@@ -356,6 +371,22 @@ import type { CheckboxProps } from "@cedar-design/ui-vue";
 | `--c-checkbox-label-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-checkbox-label-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
 | `--c-checkbox-mark-color` | `var(--c-sys-color-surface-default)` | `background-color`, `color` |
+| `--c-checkbox-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `color` |
+| `--c-checkbox-status-danger-text-color` | `var(--c-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--c-checkbox-status-default-color` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background`, `color` |
+| `--c-checkbox-status-default-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-checkbox-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `color` |
+| `--c-checkbox-status-info-text-color` | `var(--c-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--c-checkbox-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `color` |
+| `--c-checkbox-status-primary-text-color` | `var(--c-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--c-checkbox-status-secondary-color` | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | `background`, `color` |
+| `--c-checkbox-status-secondary-text-color` | `var(--c-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--c-checkbox-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `color` |
+| `--c-checkbox-status-success-text-color` | `var(--c-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--c-checkbox-status-tertiary-color` | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | `background`, `color` |
+| `--c-checkbox-status-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-checkbox-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `color` |
+| `--c-checkbox-status-warning-text-color` | `var(--c-sys-color-content-on-dark)` | `background-color`, `color` |
 
 </div>
 

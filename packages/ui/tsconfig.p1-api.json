@@ -72,7 +72,6 @@
     "type-tests/upload-contract.vue",
     "type-tests/config-provider-contract.vue",
     "type-tests/message-contract.ts",
-    "type-tests/segmented-contract.ts",
     "type-tests/color-contract.ts",
     "type-tests/calendar-mode.ts",
     "type-tests/split-button-contract.ts",

@@ -70,13 +70,13 @@ describe('SplitButton copied contract', () => {
       triggerButtonProps: {
         variant: 'outline',
         status: 'danger',
-        round: true,
+        shape: 'circle',
       },
     })
     const arrow = wrapper.findAll('button')[1]
     expect(arrow.classes().some((name) => name.endsWith('--variant-outline'))).toBe(true)
     expect(arrow.classes().some((name) => name.endsWith('--status-danger'))).toBe(true)
-    expect(arrow.classes().some((name) => name.endsWith('--round'))).toBe(true)
+    expect(arrow.classes().some((name) => name.endsWith('--shape-circle'))).toBe(true)
   })
 
   test('keep-open selection still emits feedback', async () => {
@@ -284,4 +284,22 @@ test('embedded menu uses the public Menu defaults', () => {
     wrapper?.unmount()
     Menu.setPropsDefaults({ elevation })
   }
+})
+
+test('disabled outline/standard borders stay neutral and partial-disabled seams yield to enabled buttons', async () => {
+  const [{ readFile }, path, less] = await Promise.all([
+    import('node:fs/promises'),
+    import('node:path'),
+    import('less'),
+  ])
+  const buttonStyleDir = path.resolve(import.meta.dirname, '../../button/style')
+  const indexLess = path.join(buttonStyleDir, 'index.less')
+  const { css } = await less.default.render(await readFile(indexLess, 'utf8'), { filename: indexLess })
+  expect(css).toContain('.c-button--variant-outline.c-button--status-default')
+  expect(css).not.toContain('.c-button--variant-outline.c-button--status-default:not(.c-button--disabled)')
+  expect(css).toMatch(/\.c-button--variant-standard\s*\{\s*border-color:\s*var\(--c-sys-color-border-default\)/)
+  expect(css).toContain('.c-button__border')
+  expect(css).toContain('.c-button__border-state')
+  expect(css).toContain('margin-left: calc(-1 * var(--c-internal-button-border-width));')
+  expect(css).toContain('border-right-color: transparent;')
 })

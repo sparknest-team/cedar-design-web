@@ -97,7 +97,7 @@ import { FormContext, formInjectionKey, FormItemInfo, formItemInjectionKey } fro
 import { provideFormErrorDescription } from './error-description'
 import FormItemLabel from './FormItemLabel.vue'
 import FormItemMessage from './FormItemMessage.vue'
-import { resolveFormItemStatus } from './item-decoration'
+import { mapValidateStatusToSemanticStatus, resolveFormItemStatus } from './item-decoration'
 import { formItemProps } from './item-props'
 import { provideFormItemLabel } from './label-context'
 import type { FormItemSlots } from './types'
@@ -450,6 +450,7 @@ export default defineComponent({
       reactive({
         eventHandlers,
         size: computed(() => props.size ?? formCtx.size),
+        status: computed(() => mapValidateStatusToSemanticStatus(computedValidateStatus.value) ?? formItemCtx?.status),
         disabled: computedDisabled,
         readonly: computedReadonly,
         error: isError,
@@ -586,7 +587,6 @@ export default defineComponent({
     const labelColCls = computed(() => [
       `${prefixCls}-label-col`,
       {
-        [`${prefixCls}-label-col-left`]: resolvedLayout.labelAlign.value === 'left',
         [`${prefixCls}-label-col-flex`]: resolvedLayout.fixedLabel.value,
       },
     ])

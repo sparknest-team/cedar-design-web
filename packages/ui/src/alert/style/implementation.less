@@ -74,8 +74,8 @@
 
   .alert-emphasis(@type, @accent) {
     &--variant-default&--@{type} {
-      background-color: color-mix(in srgb, @accent 92%, black);
-      color: var(--c-sys-color-content-on-dark);
+      background-color: var(~'--c-alert-default-@{type}-bg');
+      color: var(--c-alert-default-solid-color);
     }
     &--variant-text&--@{type} {
       background-color: transparent;
@@ -87,8 +87,8 @@
   .alert-emphasis(warning, var(--c-sys-color-status-warning));
   .alert-emphasis(danger, var(--c-sys-color-status-danger));
   &--variant-default&--default {
-    color: var(--c-sys-color-content-on-dark);
-    background-color: var(--c-color-black);
+    color: var(--c-alert-default-default-color);
+    background-color: var(--c-alert-default-default-bg);
   }
   &--variant-text&--default {
     color: var(--c-sys-color-content-primary);

@@ -1,14 +1,10 @@
-import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
+import type { CSSProperties, ExtractPropTypes, PropType } from 'vue'
 import { readingDirectionProp } from '../_utils/direction'
-import type { DialogBeforeClose } from "./types";
-import { popupContainerProp } from "../_utils/popup-container";
-import type {
-  CSSProperties,
-  ExtractPropTypes,
-  PropType,
-} from "vue";
-import type { ButtonProps } from "../button";
-import type { DialogAction, DialogType } from "./types";
+import { popupContainerProp } from '../_utils/popup-container'
+import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
+import type { ButtonProps } from '../button'
+import type { DialogBeforeClose } from './types'
+import { dialogStatuses, type DialogAction, type DialogStatus } from './types'
 
 export const dialogProps = {
   /** 标题与内容之间的分割线，默认关闭。 */
@@ -42,19 +38,20 @@ export const dialogProps = {
   title: String,
   message: String,
   messageAlign: {
-    type: String as PropType<"left" | "center" | "right">,
-    default: "left",
+    type: String as PropType<'left' | 'center' | 'right'>,
+    default: 'left',
   },
-  type: {
-    type: String as PropType<DialogType>,
+  status: {
+    type: String as PropType<DialogStatus>,
+    validator: (value: DialogStatus) => dialogStatuses.includes(value),
   },
   simple: {
     type: Boolean,
     default: false,
   },
   titleAlign: {
-    type: String as PropType<"start" | "center">,
-    default: "center",
+    type: String as PropType<'start' | 'center'>,
+    default: 'center',
   },
   alignCenter: {
     type: Boolean,
@@ -137,18 +134,18 @@ export const dialogProps = {
     type: String,
     default: (props: Record<string, any>) => {
       if (props.fullscreen) {
-        return "fade-in-standard";
+        return 'fade-in-standard'
       }
-      return "fade-modal";
+      return 'fade-modal'
     },
   },
   dialogAnimationName: {
     type: String,
     default: (props: Record<string, any>) => {
       if (props.fullscreen) {
-        return "zoom-in";
+        return 'zoom-in'
       }
-      return "zoom-modal";
+      return 'zoom-modal'
     },
   },
   bodyClass: {
@@ -164,11 +161,9 @@ export const dialogProps = {
   ariaLabel: String,
   closeButtonAriaLabel: {
     type: String,
-    default: "Close dialog",
+    default: 'Close dialog',
   },
   zIndex: Number,
-};
+}
 
-export type DialogProps = import("../_utils/public-props").CompatiblePublicProps<
-  typeof dialogProps
->;
+export type DialogProps = import('../_utils/public-props').CompatiblePublicProps<typeof dialogProps>

@@ -1,5 +1,5 @@
 import { InjectionKey } from 'vue'
-import { ComponentSize } from '../_utils/constant'
+import { ComponentSize, SemanticStatus } from '../_utils/constant'
 import { Data } from '../_utils/types'
 import { FieldData, FieldRule, FormItemEventHandler, ValidatedError, ValidateStatus } from './types'
 import type { FormLayoutOptions } from './use-form-item-layout'
@@ -31,6 +31,7 @@ export interface FormContext extends FormLayoutOptions {
 export interface FormItemContext {
   eventHandlers: FormItemEventHandler
   size: ComponentSize | undefined
+  status?: SemanticStatus
   disabled: boolean
   readonly: boolean
   error: boolean

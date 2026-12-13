@@ -20,7 +20,7 @@
       "type": "'radio'|'button'",
       "defaultValue": "'radio'",
       "kind": "enum",
-      "options": ["radio", "button"],
+      "options": ["radio", "capsule", "enclosed"],
       "initial": "radio"
     },
     {

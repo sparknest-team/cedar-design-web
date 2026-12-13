@@ -97,14 +97,14 @@
     color: var(~'--c-notification-warning-icon-color');
   }
 
-  &-error {
-    color: var(--c-notification-error-content-color);
-    background-color: var(~'--c-notification-error-bg');
-    border-color: var(~'--c-notification-error-border-color');
+  &-danger {
+    color: var(--c-notification-danger-content-color);
+    background-color: var(~'--c-notification-danger-bg');
+    border-color: var(~'--c-notification-danger-border-color');
   }
 
-  &-error &-icon {
-    color: var(~'--c-notification-error-icon-color');
+  &-danger &-icon {
+    color: var(~'--c-notification-danger-icon-color');
   }
 
   &-left {
@@ -155,12 +155,12 @@
     color: var(~'--c-notification-warning-content-color');
   }
 
-  &-error &-title {
-    color: var(~'--c-notification-error-title-color');
+  &-danger &-title {
+    color: var(~'--c-notification-danger-title-color');
   }
 
-  &-error &-content {
-    color: var(~'--c-notification-error-content-color');
+  &-danger &-content {
+    color: var(~'--c-notification-danger-content-color');
   }
 
   &-footer {
@@ -277,36 +277,38 @@
   }
 }
 
-.notification-variants(@type, @palette, @accent) {
-  .c-notification-@{type}.c-notification--variant-default {
-    background-color: color-mix(in srgb, @accent 92%, black);
+.notification-variants(@status, @palette, @accent) {
+  .c-notification-@{status}.c-notification--variant-default {
+    background-color: var(~'--c-notification-default-@{status}-bg');
     color: var(--c-sys-color-content-on-dark);
     border-color: transparent;
   }
-  .c-notification-@{type}.c-notification--variant-standard {
+  .c-notification-@{status}.c-notification--variant-standard {
     .standard-surface(@palette);
   }
-  .c-notification-@{type}.c-notification--variant-text {
+  .c-notification-@{status}.c-notification--variant-text {
+    background-color: var(--c-notification-normal-bg);
     color: @accent;
     border-color: transparent;
   }
-  .c-notification-@{type}.c-notification--variant-outline {
+  .c-notification-@{status}.c-notification--variant-outline {
+    background-color: var(--c-notification-normal-bg);
     color: @accent;
     border-color: @accent;
   }
-  .c-notification-@{type}.c-notification--variant-tonal {
-    .standard-surface(@palette);
+  .c-notification-@{status}.c-notification--variant-tonal {
+    background-color: var(~'--c-notification-tonal-@{status}-bg');
     border-color: transparent;
   }
 }
 .notification-variants(default, neutral, var(--c-sys-color-content-primary));
 .c-notification-default.c-notification--variant-default {
-  background-color: var(--c-color-black);
+  color: var(--c-notification-default-default-color);
 }
-.notification-variants(info, blue, var(--c-sys-color-status-info));
+.notification-variants(info, info, var(--c-sys-color-status-info));
 .notification-variants(success, success, var(--c-sys-color-status-success));
 .notification-variants(warning, warning, var(--c-sys-color-status-warning));
-.notification-variants(error, danger, var(--c-sys-color-status-danger));
+.notification-variants(danger, danger, var(--c-sys-color-status-danger));
 
 .c-notification:is(.c-notification--variant-default, .c-notification--variant-text, .c-notification--variant-outline) {
   .c-notification-title,

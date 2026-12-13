@@ -1,5 +1,5 @@
 <template>
-  <c-radio-group v-model="size" variant="button">
+  <c-radio-group v-model="size" variant="enclosed">
     <c-radio value="xs">xs</c-radio>
     <c-radio value="sm">sm</c-radio>
     <c-radio value="md">md</c-radio>
@@ -11,6 +11,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+
 const size = ref('md')
 const data = [
   {

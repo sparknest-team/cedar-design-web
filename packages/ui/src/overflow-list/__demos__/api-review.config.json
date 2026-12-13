@@ -2,49 +2,43 @@
   "fields": [
     {
       "name": "min",
-      "description": "最少展示的元素个数",
+      "description": "有限非负数，向下取整并限制到项目总数；达到总数时全部保留，即使超出容器。非法值回退为 0。",
       "type": "number",
       "defaultValue": "0",
       "kind": "number"
     },
     {
       "name": "margin",
-      "description": "项目间隔",
+      "description": "项目之间额外的逻辑间距，单位 px；保留项目自有 margin。有限非负数，非法值回退为 8。",
       "type": "number",
       "defaultValue": "8",
       "kind": "number"
     },
     {
       "name": "from",
-      "description": "折叠方向",
+      "description": "折叠数据序列的起点或终点，不随 RTL 改变数据顺序。非法值回退为 end。",
       "type": "'start' | 'end'",
       "defaultValue": "'end'",
       "kind": "enum",
-      "options": [
-        "start",
-        "end"
-      ],
+      "options": ["start", "end"],
       "initial": "end"
     }
   ],
-  "events": [
-    "change"
-  ],
+  "events": ["change"],
   "scenarios": [
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
     {
       "name": "overflow",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "from.vue"
-      ]
+      "demos": ["basic.vue", "from.vue"]
     }
   ],
-  "slotNames": [
-    "overflow"
-  ],
+  "slotNames": ["overflow"],
   "slotDefaults": {
     "overflow": false
-  },
-  "methodNames": []
+  }
 }

@@ -29,7 +29,7 @@ import __apiReviewRawConfig from './api-review.config.json'
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></c-radio>
-      <c-radio-group v-model="type" variant="button">
+      <c-radio-group v-model="type" variant="enclosed">
         <c-radio value="rounded1" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
           >Rounded1<template v-if="__apiReview.slotEnabled['radio']" #radio="__reviewSlot"
             ><DemoReviewSlot

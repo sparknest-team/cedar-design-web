@@ -1,16 +1,20 @@
+import type { PropType } from 'vue'
+import { buttonShapes, componentSizes, semanticStatuses } from '../_utils/constant'
+import type { ButtonShape, ComponentSize, SemanticStatus } from '../_utils/constant'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
+import type { LoadingSize, LoadingType } from '../loading/props'
 import { buttonVariants, type ButtonVariant } from './variant'
+
 export { buttonVariants } from './variant'
 export type { ButtonVariant } from './variant'
-import type { PropType } from "vue";
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
-import { componentSizes, semanticStatuses } from "../_utils/constant";
-import type { ComponentSize, SemanticStatus } from "../_utils/constant";
-import type { LoadingType, LoadingSize } from "../loading/props";
 
-export const buttonHtmlTypes = ["button", "submit", "reset"] as const;
-export const buttonComponents = ["button", "a"] as const;
-export const buttonLoadingModes = ["default", "fill", "line"] as const;
-export type ButtonLoadingMode = (typeof buttonLoadingModes)[number];
+export { buttonShapes } from '../_utils/constant'
+export type { ButtonShape } from '../_utils/constant'
+
+export const buttonHtmlTypes = ['button', 'submit', 'reset'] as const
+export const buttonComponents = ['button', 'a'] as const
+export const buttonLoadingModes = ['default', 'fill', 'line'] as const
+export type ButtonLoadingMode = (typeof buttonLoadingModes)[number]
 
 export const buttonProps = {
   /** 主题色，省略时继承按钮组 */
@@ -31,35 +35,36 @@ export const buttonProps = {
   /** 原生按钮类型 */
   htmlType: {
     type: String as PropType<(typeof buttonHtmlTypes)[number]>,
-    default: "button",
-    validator: (v: (typeof buttonHtmlTypes)[number]) =>
-      buttonHtmlTypes.includes(v),
+    default: 'button',
+    validator: (v: (typeof buttonHtmlTypes)[number]) => buttonHtmlTypes.includes(v),
   },
   /** 根元素 */
   component: {
     type: String as PropType<(typeof buttonComponents)[number]>,
-    default: "button",
-    validator: (v: (typeof buttonComponents)[number]) =>
-      buttonComponents.includes(v),
+    default: 'button',
+    validator: (v: (typeof buttonComponents)[number]) => buttonComponents.includes(v),
   },
-  /** 圆形按钮 */
-  round: Boolean,
+  /** 几何形状，省略时继承按钮组，默认跟随主题 Token */
+  shape: {
+    type: String as PropType<ButtonShape>,
+    validator: (v: ButtonShape) => buttonShapes.includes(v),
+  },
   /** 占满可用宽度 */
   block: Boolean,
   /** 外部加载状态，阻止点击 */
   loading: Boolean,
   /** 加载动画，与 Loading.type 一致；line 模式不适用 */
-  loadingType: { type: String as PropType<LoadingType>, default: "circle" },
+  loadingType: { type: String as PropType<LoadingType>, default: 'circle' },
   /** 加载布局：行内、覆盖或底部进度线 */
   loadingMode: {
     type: String as PropType<ButtonLoadingMode>,
-    default: "default",
+    default: 'default',
     validator: (v: ButtonLoadingMode) => buttonLoadingModes.includes(v),
   },
   /** 加载指示器尺寸：xs/sm/md/lg/xl 对应 12/14/16/18/20px，数字为 px；省略时跟随按钮尺寸，line 模式不适用 */
   loadingSize: [String, Number] as PropType<LoadingSize>,
   /** 加载颜色 */
-  loadingColor: { type: String, default: "currentColor" },
+  loadingColor: { type: String, default: 'currentColor' },
   /** 禁用，省略时继承按钮组 */
   disabled: { type: Boolean, default: undefined },
   /** 点击水波 */
@@ -79,8 +84,7 @@ export const buttonProps = {
   },
   /** 图标文字纵向排列，省略时继承按钮组 */
   stacked: { type: Boolean, default: undefined },
-
-};
-export type ButtonProps = ExtractPublicPropTypes<typeof buttonProps>;
-export { buttonGroupProps } from "./group-props";
-export type { ButtonGroupProps } from "./group-props";
+}
+export type ButtonProps = ExtractPublicPropTypes<typeof buttonProps>
+export { buttonGroupProps, buttonGroupShapes } from './group-props'
+export type { ButtonGroupProps, ButtonGroupShape } from './group-props'

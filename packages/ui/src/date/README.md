@@ -167,7 +167,6 @@ permalink: /components/date/
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
-| `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
 | `date-picker-props` | 日期面板展示选项，根拥有模型、规则和类型 | `DatePickerOptions` | `{}` |
 | `default-open` | 非受控初始开关，仅创建时读取 | `boolean` | `false` |
@@ -181,11 +180,10 @@ permalink: /components/date/
 | `empty-value` | 清空后写入的值，也可用函数返回。省略时写入 `undefined` | `Date \| string \| number \| null \| (() => Date \| string \| number \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并 | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
-| `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-| `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
 | `loading-mode` | 字段加载展示模式 | `default \| line` | default |
 | `max` | 包含上界，非法的已提供边界不会被静默忽略 | `Date \| string \| number` | `undefined` |
@@ -201,7 +199,6 @@ permalink: /components/date/
 | `separator` | 内容拼接或起止显示的分隔文字，允许空串 | `string` | `, ` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `size` | 五档尺寸；字段遵循表单继承 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | 继承，最终 md |
-| `text-color` | 内容文字颜色 | `string` | 主题缺省 |
 | `time-picker-props` | Cedar 日期内时间面板展示配置，不接管日期模型/规则 | `DateTimePickerOptions` | `{}` |
 | `time-zone` | 可传 IANA 时区名（如 `Asia/Shanghai`）。字符串按目标时区的当地时间解析，Date 对象和时间戳表示实际时刻。夏令时跳过的时间无法提交，重复的时间取第一次。 | `string` | 系统本地时区 |
 | `type` | 选择日期的粒度 | `date \| month \| year \| week \| quarter` | `date` |

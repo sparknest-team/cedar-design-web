@@ -1,3 +1,6 @@
+@c-input-group-item: ~':is(.c-field-decorator, .c-input-group-label, .c-color-picker, .c-button:not(.c-button--variant-text), :has(.c-field-decorator))';
+@c-input-group-enabled-item: ~':is(.c-field-decorator:not(.c-field-decorator--disabled), .c-input-group-label, .c-color-picker:not(.c-color-picker-disabled), .c-button:not(.c-button--variant-text):not(.c-button--disabled), :has(.c-field-decorator:not(.c-field-decorator--disabled)))';
+
 .c-input-group {
   display: inline-flex;
   align-items: stretch;
@@ -7,21 +10,91 @@
   > * {
     min-width: 0;
   }
-  > *:not(:first-child) {
-    margin-inline-start: calc(-1 * var(--c-field-border-width));
+
+  &:not(&--variant-filled):not(&--variant-standard) {
+    > @{c-input-group-item} + @{c-input-group-item} {
+      margin-inline-start: calc(-1 * var(--c-field-border-width));
+    }
+    // 静态底边层单侧透明避让：消除暗色与品牌主题半透明边框在 -1px 叠边处的双倍叠色，同时保留禁用项相邻时可用项的完整边界
+    &:not(.c-input-group--disabled) > @{c-input-group-enabled-item} + @{c-input-group-item} {
+      &.c-field-decorator > .c-field-decorator__border:not(fieldset),
+      .c-field-decorator > .c-field-decorator__border:not(fieldset),
+      &.c-color-picker > .c-color-picker__border,
+      .c-color-picker > .c-color-picker__border,
+      &.c-button--variant-outline:is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary)
+        > .c-button__border,
+      .c-button--variant-outline:is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary)
+        > .c-button__border {
+        border-inline-start-color: transparent;
+      }
+    }
   }
-  > *:not(:first-child) .c-field-decorator,
-  > .c-input-group-label:not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
+
+  > @{c-input-group-item} + @{c-input-group-item} {
+    &:is(.c-field-decorator, .c-input-group-label, .c-color-picker, .c-button),
+    :is(.c-field-decorator, .c-color-picker, .c-button:not(.c-button--variant-text)) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
   }
-  > *:not(:last-child) .c-field-decorator,
-  > .c-input-group-label:not(:last-child) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+
+  > @{c-input-group-item}:has(+ @{c-input-group-item}) {
+    &:is(.c-field-decorator, .c-input-group-label, .c-color-picker, .c-button),
+    :is(.c-field-decorator, .c-color-picker, .c-button:not(.c-button--variant-text)) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
   }
-  .c-field-decorator:focus-within {
+
+  // 多级状态优先级阶梯：disabled/default (0) < status/error (1) < hover (2) < focus/open (3)
+  > *:is(
+      .c-field-decorator--error,
+      .c-field-decorator--status-primary,
+      .c-field-decorator--status-secondary,
+      .c-field-decorator--status-tertiary,
+      .c-field-decorator--status-info,
+      .c-field-decorator--status-success,
+      .c-field-decorator--status-warning,
+      .c-field-decorator--status-danger,
+      .c-color-picker--error,
+      .c-color-picker--status-primary,
+      .c-color-picker--status-secondary,
+      .c-color-picker--status-tertiary,
+      .c-color-picker--status-info,
+      .c-color-picker--status-success,
+      .c-color-picker--status-warning,
+      .c-color-picker--status-danger,
+      :has(
+        .c-field-decorator--error,
+        .c-field-decorator--status-primary,
+        .c-field-decorator--status-secondary,
+        .c-field-decorator--status-tertiary,
+        .c-field-decorator--status-info,
+        .c-field-decorator--status-success,
+        .c-field-decorator--status-warning,
+        .c-field-decorator--status-danger
+      )
+    ) {
+    position: relative;
     z-index: 1;
+  }
+
+  > *:hover:not(.c-input-group-label):not(.c-field-decorator--disabled):not(.c-button--disabled):not(
+      .c-color-picker-disabled
+    ):not(:has(.c-field-decorator--disabled, .c-button--disabled)) {
+    position: relative;
+    z-index: 2;
+  }
+
+  > *:is(
+      .c-field-decorator--focus,
+      .c-color-picker--open,
+      :focus-within,
+      :focus-visible,
+      :has(.c-field-decorator--focus, .c-field-decorator:focus-within, :focus-visible)
+    ) {
+    position: relative;
+    z-index: 3;
   }
 
   &-label {
@@ -46,7 +119,15 @@
   }
   &--disabled .c-input-group-label {
     color: var(--c-field-control-text-color-disabled);
+    border-color: var(--c-field-variant-outline-border-color-disabled);
     cursor: not-allowed;
+  }
+  &--disabled&--variant-filled .c-input-group-label {
+    background: var(--c-field-variant-filled-background-disabled);
+    border-color: transparent;
+  }
+  &--disabled&--variant-standard .c-input-group-label {
+    border-bottom-color: var(--c-field-variant-standard-line-color-disabled);
   }
   .size(@size) {
     &--size-@{size} .c-input-group-label {

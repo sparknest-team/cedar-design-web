@@ -1,396 +1,369 @@
 {
   "fields": [
     {
-      "name": "edit-mode",
-      "type": "'direct' | 'click' | 'dblclick'",
-      "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
-      "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
-      "initial": "direct"
-    },
-    {
-      "name": "read-pretty",
+      "name": "need-confirm",
+      "description": "仅弹出编辑模式生效。单选默认点选即提交并关闭，设为 true 时先编辑草稿、再点确认；多选默认保留确认。提交仍执行表单校验和 before-commit，拒绝时不关闭。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
-    },
-    {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "open",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 弹出框是否可见\n@en Whether the pop-up box is visible\n@v-model\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "default-open",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 默认弹出框是否可见\n@en Whether the default pop-up box is visible",
-      "kind": "boolean"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "@zh 弹出框的挂载容器\n@en Mount container for pop-up box\n/",
-      "kind": "json",
-      "initial": "\"body\""
-    },
-    {
-      "name": "disabled",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否禁用\n@en Whether to disable",
-      "kind": "boolean"
-    },
-    {
-      "name": "loading",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否为加载中状态\n@en Whether it is loading state",
-      "kind": "boolean"
-    },
-    {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否为错误状态\n@en Whether it is an error state",
-      "kind": "boolean"
-    },
-    {
-      "name": "size",
-      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-      "defaultValue": "undefined",
-      "description": "@zh 选择框的大小\n@en The size of the selection box.\n@values 'xs','sm','md','lg','xl'\n@default-value 'md'",
-      "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
-      "initial": "xs"
-    },
-    {
-      "name": "border",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "@zh 是否显示边框\n@en Whether to show the border",
-      "kind": "boolean"
-    },
-    {
-      "name": "filterable",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "是否启用搜索；省略时单选关闭、多选开启",
-      "kind": "boolean"
-    },
-    {
-      "name": "clearable",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否允许清除\n@en Whether to allow clear",
-      "kind": "boolean"
-    },
-    {
-      "name": "placeholder",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "@zh 提示文案\n@en Prompt copy",
-      "kind": "string"
-    },
-    {
-      "name": "max-tag-count",
-      "type": "number",
-      "defaultValue": "undefined",
-      "description": "@zh 最多显示的标签数量，仅在多选模式有效\n@en The maximum number of labels displayed, only valid in multi-select mode",
-      "kind": "number"
-    },
-    {
-      "name": "multiple",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否支持多选\n@en Whether to support multiple selection",
-      "kind": "boolean"
-    },
-    {
-      "name": "default-value",
-      "type": "string | number | Array<string | number> | LabelValue | LabelValue[]",
-      "defaultValue": "undefined",
-      "description": "@zh 默认值\n@en Default value",
-      "kind": "json",
-      "initial": "[]"
     },
     {
       "name": "model-value",
-      "type": "string | number | Array<string | number> | LabelValue | LabelValue[]",
+      "description": "受控业务值；支持节点标识、标签值、同类数组及 null。",
+      "type": "TreeSelectValue",
       "defaultValue": "undefined",
-      "description": "@zh 绑定值\n@en Value",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
-      "name": "field-names",
-      "type": "TreeFieldNames",
+      "name": "default-value",
+      "description": "仅创建时读取的非受控初始值。",
+      "type": "TreeSelectValue",
       "defaultValue": "undefined",
-      "description": "@zh 指定节点数据中的字段名\n@en Specify the field name in the node data",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "data",
-      "type": "TreeNodeData[]",
-      "defaultValue": "() => []",
-      "description": "@zh 数据\n@en Data",
-      "kind": "json",
-      "initial": "[]"
+      "description": "根候选数组或 (query, { signal }) 加载函数。",
+      "type": "readonly TreeNodeData[] / OptionsLoader<TreeNodeData>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "multiple",
+      "description": "启用多选，同时决定未显式指定 filterable 时的默认搜索。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
     },
     {
       "name": "label-in-value",
+      "description": "提交标签值对象；显式标签优先于候选名称。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "@zh 设置value格式。默认是string，设置为true时候，value格式为： { label: string, value: string }\n@en Set the value format. The default is string, when set to true, the value format is: {label: string, value: string}",
       "kind": "boolean"
     },
     {
       "name": "tree-checkable",
+      "description": "使用树勾选并产生多值模型；单独开启不自动启用搜索。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "@zh 是否展示复选框\n@en Whether to show checkbox",
       "kind": "boolean"
     },
     {
       "name": "tree-check-strictly",
+      "description": "父子节点独立勾选。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "@zh 父子节点是否关联\n@en Whether the parent and child nodes are related",
       "kind": "boolean"
     },
     {
       "name": "tree-checked-strategy",
+      "description": "关联勾选时的回显策略，沿用 Tree 规则。",
       "type": "'all' | 'parent' | 'child'",
       "defaultValue": "'all'",
-      "description": "@zh 定制回显方式\n@en Customized echo method",
       "kind": "enum",
-      "options": [
-        "all",
-        "parent",
-        "child"
-      ],
+      "options": ["all", "parent", "child"],
       "initial": "all"
     },
     {
-      "name": "tree-props",
-      "type": "Partial<TreeProps>",
-      "defaultValue": "undefined",
-      "description": "@zh 可以接受所有 [Tree](/vue/component/tree) 组件的Props\n@en Can accept Props of all [Tree](/vue/component/tree) components",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "trigger-props",
-      "type": "Partial<TriggerProps>",
-      "defaultValue": "undefined",
-      "description": "@zh 可以接受所有 [Trigger](/vue/component/trigger) 组件的Props\n@en Can accept Props of all [Trigger](/vue/component/trigger) components",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "dropdown-style",
-      "type": "CSSProperties",
-      "defaultValue": "undefined",
-      "description": "@zh 下拉框样式\n@en Drop-down box style",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "dropdown-class-name",
-      "type": "string | string[]",
-      "defaultValue": "undefined",
-      "description": "@zh 下拉框样式 class\n@en Drop-down box style class",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "filter-tree-node",
-      "type": "(searchKey: string, nodeData: TreeNodeData) => boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 自定义节点过滤函数\n@en Custom node filter function",
-      "kind": "callback"
-    },
-    {
-      "name": "load-more",
-      "type": "(nodeData: TreeNodeData) => Promise<void>",
-      "defaultValue": "undefined",
-      "description": "@zh 动态加载数据\n@en Load data dynamically",
-      "kind": "callback"
-    },
-    {
-      "name": "disable-filter",
+      "name": "filterable",
+      "description": "显式值优先；缺省只跟随 multiple，不跟随 tree-checkable。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "@zh 禁用内部过滤逻辑\n@en Disable internal filtering logic",
       "kind": "boolean"
     },
     {
-      "name": "fallback-option",
-      "type": "boolean | ((value: number | string) => TreeNodeData | boolean)",
-      "defaultValue": "true",
-      "description": "@zh 为 value 中找不到匹配项的 key 定义节点数据\n@en Customize node data for keys that do not match options\n@version 2.22.0\n/",
-      "kind": "callback"
-    },
-    {
-      "name": "selectable",
-      "type": "boolean | 'leaf' | ((node: TreeNodeData, info: { isLeaf: boolean; level: number }) => boolean)",
-      "defaultValue": "true",
-      "description": "@zh 设置可选择的节点，默认全部可选\n@en Set the nodes that can be selected, all can be selected by default\n@version 2.27.0\n/",
-      "kind": "callback"
-    },
-    {
-      "name": "scrollbar",
-      "type": "boolean | ScrollbarProps",
-      "defaultValue": "true",
-      "description": "@zh 是否开启虚拟滚动条\n@en Whether to enable virtual scroll bar\n@version 2.39.0\n/",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "show-header-on-empty",
+      "name": "retain-input-value",
+      "description": "选择后保留搜索文本。",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "@zh 空状态时是否显示header\n@en Whether to display the header in the empty state\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "show-footer-on-empty",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "@zh 空状态时是否显示footer\n@en Whether to display the footer in the empty state\n/",
       "kind": "boolean"
     },
     {
       "name": "input-value",
+      "description": "受控搜索文本，独立于业务选中值。",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "@zh 输入框的值\n@en The value of the input\n@v-model\n@version 2.55.0\n/",
       "kind": "string"
     },
     {
       "name": "default-input-value",
+      "description": "非受控搜索文本初始值。",
       "type": "string",
       "defaultValue": "''",
-      "description": "@zh 输入框的默认值（非受控模式）\n@en The default value of the input (uncontrolled mode)\n@version 2.55.0\n/",
       "kind": "string"
     },
     {
-      "name": "retain-input-value",
-      "description": "选中后保留搜索文本",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
       "name": "case-sensitive",
-      "description": "内置本地过滤是否区分大小写；自定义过滤函数优先",
+      "description": "内置节点搜索区分大小写；自定义回调优先。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "search-fields",
-      "type": "readonly ('label' | 'value')[]",
-      "defaultValue": "['label']",
-      "description": "内置匹配字段，多字段 OR；默认 label",
-      "kind": "json",
-      "initial": "[\"label\"]"
+      "description": "内置搜索字段，经 field-names 映射。",
+      "type": "readonly OptionSearchField[] OptionSearchField: 'label' | 'value'",
+      "defaultValue": "() => ['label']",
+      "kind": "scenario"
     },
     {
-      "name": "loading-mode",
-      "type": "\"default\" | \"line\"",
-      "defaultValue": "'default'",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "enum",
-      "options": [
-        "default",
-        "line"
-      ],
-      "initial": "default"
+      "name": "filter-tree-node",
+      "description": "自定义节点过滤回调。",
+      "type": "(searchKey, nodeData) => boolean",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
-      "name": "need-confirm",
+      "name": "disable-filter",
+      "description": "关闭内部节点过滤；可用于已由业务筛选的数据。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "弹出编辑是否需要确认；未设置时单选即提交，多选保留确认。",
       "kind": "boolean"
     },
     {
-      "name": "open-trigger-target",
-      "type": "'field' | 'icon'",
-      "defaultValue": "'field' as const",
-      "description": "源码公开属性 / Public source prop",
+      "name": "field-names",
+      "description": "业务节点字段映射，节点标识要求全树唯一。",
+      "type": "TreeFieldNames",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "load-more",
+      "description": "节点懒加载，沿用 Tree 的加载协议。",
+      "type": "(nodeData) => Promise<void>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "fallback-option",
+      "description": "候选缺失时的同步节点回退；false 隐藏未匹配值。",
+      "type": "boolean / function",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "selectable",
+      "description": "可选择节点规则；leaf 只允许叶节点。",
+      "type": "boolean / leaf / function",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "tree-props",
+      "description": "内部树配置，顶层托管字段优先；建议用 TreeSelectTreeOptions 检查边界。",
+      "type": "Partial<TreeProps>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "trigger-props",
+      "description": "候选浮层配置，顶层展开和挂载策略优先。",
+      "type": "Partial<TriggerProps>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "dropdown-style",
+      "description": "候选内容样式。",
+      "type": "CSSProperties",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "{}"
+    },
+    {
+      "name": "dropdown-class-name",
+      "description": "候选内容附加类名。",
+      "type": "string / string[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "scrollbar",
+      "description": "候选区域滚动条配置。",
+      "type": "boolean / ScrollbarProps",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "show-header-on-empty",
+      "description": "候选为空时保留 header 内容。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-footer-on-empty",
+      "description": "候选为空时保留 footer 内容。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "placeholder",
+      "description": "默认选择字段占位内容。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "size",
+      "description": "选择字段尺寸，省略时继承分组和表单。",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "field",
-        "icon"
-      ],
-      "initial": "field"
+      "options": ["xs", "sm", "md", "lg", "xl"],
+      "initial": "xs"
+    },
+    {
+      "name": "variant",
+      "description": "选择字段外观变体，省略时继承 InputGroup，默认 outline。",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["filled", "outline", "standard"],
+      "initial": "filled"
+    },
+    {
+      "name": "max-tag-count",
+      "description": "已选标签展示数量上限；省略或 0 不限制。",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    },
+    {
+      "name": "disabled",
+      "description": "禁用编辑，省略时继承表单。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读，省略时继承表单；不等同于纯阅读。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "错误状态，省略时继承表单。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
+    },
+    {
+      "name": "loading",
+      "description": "字段和候选等待反馈；暂停选择、清空、移除和确认，保留搜索及关闭。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": ["default", "line"],
+      "initial": "default"
+    },
+    {
+      "name": "clearable",
+      "description": "允许清空；延迟模式先修改草稿。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
     },
     {
       "name": "empty-value",
-      "type": "emptyValueProp<TreeNodeValue | TreeNodeValue[] | undefined>()",
+      "description": "清空结果覆盖；支持节点值、数组、null 及工厂，省略保留既有规则。",
+      "type": "TreeSelectProps['emptyValue']",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "scenario"
     },
     {
       "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/)",
       "type": "readonly unknown[]",
       "defaultValue": "undefined",
-      "description": "模型空值识别；不改变受控判定或清空输出。",
       "kind": "scenario"
     },
     {
       "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "纯阅读空值文案；字段 > FormItem > Form，缺省为 '-'。",
       "kind": "string"
     },
     {
-      "name": "readonly",
+      "name": "read-pretty",
+      "description": "统一纯阅读状态，省略时继承表单。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "清空动作产生的模型值；省略保留原默认值。 只读；未设置时继承 Form / FormItem。",
       "kind": "boolean"
-    }
-  ],
-  "events": [
-    "click",
-    "update:open",
-    "update:modelValue"
-  ],
-  "scenarios": [
-    {
-      "name": "before-commit",
-      "kind": "prop",
-      "demos": []
     },
     {
-      "name": "filterable",
+      "name": "edit-mode",
+      "description": "编辑入口，省略时继承表单，否则 direct。",
+      "type": "'direct' | 'click' | 'dblclick'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["direct", "click", "dblclick"],
+      "initial": "direct"
+    },
+    {
+      "name": "before-commit",
+      "description": "确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。",
+      "type": "BeforeFieldCommit",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控候选层或延迟编辑层状态。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控展开初始值。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "顶层挂载目标：选择器、HTMLElement 或 false。",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "open-trigger-target",
+      "description": "点击字段或只点击展开图标进入编辑；保留键盘入口。",
+      "type": "'field' | 'icon'",
+      "defaultValue": "'field' as const",
+      "kind": "enum",
+      "options": ["field", "icon"],
+      "initial": "field"
+    }
+  ],
+  "events": ["keydown", "clear", "load-error", "update:modelValue", "update:open"],
+  "scenarios": [
+    {
+      "name": "model-value",
       "kind": "prop",
       "demos": []
     },
@@ -400,37 +373,35 @@
       "demos": []
     },
     {
-      "name": "model-value",
+      "name": "data",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "basic.en-US.vue",
+        "multiple.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue",
+        "retain-input-value.vue",
+        "search-matching.en-US.vue",
+        "search-matching.vue"
+      ]
+    },
+    {
+      "name": "search-fields",
+      "kind": "prop",
+      "demos": ["search-matching.en-US.vue", "search-matching.vue"]
+    },
+    {
+      "name": "filter-tree-node",
       "kind": "prop",
       "demos": []
     },
     {
       "name": "field-names",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "data",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "tree-props",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "trigger-props",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "dropdown-class-name",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "filter-tree-node",
       "kind": "prop",
       "demos": []
     },
@@ -447,53 +418,121 @@
     {
       "name": "selectable",
       "kind": "prop",
+      "demos": ["basic.vue", "basic.en-US.vue"]
+    },
+    {
+      "name": "tree-props",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "basic.en-US.vue",
+        "multiple.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue"
+      ]
+    },
+    {
+      "name": "trigger-props",
+      "kind": "prop",
+      "demos": ["passthrough-options.en-US.vue", "passthrough-options.vue"]
+    },
+    {
+      "name": "dropdown-class-name",
+      "kind": "prop",
       "demos": []
     },
     {
       "name": "scrollbar",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "before-commit",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "trigger",
+      "kind": "slot",
+      "demos": [
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": ["multiple.vue"]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "basic.en-US.vue",
+        "multiple.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue",
+        "retain-input-value.vue",
+        "search-matching.en-US.vue",
+        "search-matching.vue"
+      ]
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "arrow-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "tree-slot-",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "tree-slot-label",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "refresh",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "focus",
+      "kind": "method",
+      "demos": []
     }
   ],
-  "slotNames": [
-    "read",
-    "trigger",
-    "prefix",
-    "suffix",
-    "selected",
-    "label",
-    "header",
-    "footer",
-    "empty",
-    "loader",
-    "clear-icon",
-    "arrow-icon",
-    "loading-icon",
-    "search-icon",
-    "tree-slot-switcher-icon",
-    "tree-slot-icon",
-    "tree-slot-label",
-    "tree-slot-extra"
-  ],
+  "slotNames": ["trigger", "read", "label", "clear-icon", "arrow-icon", "tree-slot-", "tree-slot-label"],
   "slotDefaults": {
-    "read": false,
     "trigger": false,
-    "prefix": false,
-    "suffix": false,
-    "selected": false,
+    "read": false,
     "label": false,
-    "header": false,
-    "footer": false,
-    "empty": false,
-    "loader": false,
     "clear-icon": false,
     "arrow-icon": false,
-    "loading-icon": false,
-    "search-icon": false,
-    "tree-slot-switcher-icon": false,
-    "tree-slot-icon": false,
-    "tree-slot-label": false,
-    "tree-slot-extra": false
-  },
-  "methodNames": []
+    "tree-slot-": false,
+    "tree-slot-label": false
+  }
 }

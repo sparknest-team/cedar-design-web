@@ -11,7 +11,7 @@ export default {
       Dialog.alert({
         title: 'Alert',
         message: 'This is an alert description.',
-        type: 'info',
+        status: 'info',
       })
     }
 

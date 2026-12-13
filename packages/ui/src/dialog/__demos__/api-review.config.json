@@ -1,6 +1,27 @@
 {
   "fields": [
     {
+      "name": "top-divider",
+      "description": "标题与内容之间的分割线",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "bottom-divider",
+      "description": "内容与底部之间的分割线",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "dir",
+      "description": "阅读方向；省略时继承来源作用域。物理 left/right 方位保持原意。",
+      "type": "ReadingDirection (ltr / rtl)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "open",
       "description": "是否显示",
       "type": "boolean",
@@ -34,25 +55,16 @@
       "type": "\"left\" | \"center\" | \"right\"",
       "defaultValue": "\"left\"",
       "kind": "enum",
-      "options": [
-        "left",
-        "center",
-        "right"
-      ],
+      "options": ["left", "center", "right"],
       "initial": "left"
     },
     {
-      "name": "type",
-      "description": "类型图标：info success warning error",
-      "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
+      "name": "status",
+      "description": "状态图标：info success warning danger",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "info",
-        "success",
-        "warning",
-        "error"
-      ],
+      "options": ["info", "success", "warning", "danger"],
       "initial": "info"
     },
     {
@@ -82,10 +94,7 @@
       "type": "\"start\" | \"center\"",
       "defaultValue": "\"center\"",
       "kind": "enum",
-      "options": [
-        "start",
-        "center"
-      ],
+      "options": ["start", "center"],
       "initial": "center"
     },
     {
@@ -218,19 +227,17 @@
     },
     {
       "name": "confirm-button-props",
-      "description": "确认按钮 props",
+      "description": "确认按钮 props；默认 primary + default，可覆盖",
       "type": "ButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "cancel-button-props",
       "description": "取消按钮 props",
       "type": "ButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "footer",
@@ -244,8 +251,7 @@
       "description": "对话框 class",
       "type": "string | any[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "dialog-style",
@@ -260,8 +266,7 @@
       "description": "内容区 class",
       "type": "string | any[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "body-style",
@@ -322,10 +327,10 @@
     },
     {
       "name": "before-close",
-      "description": "before hook; synchronous void waits for done; first completion wins",
-      "type": "boolean | Promise<boolean | void> | done callback",
+      "description": "返回 boolean/Promise 或调用 done；首次完成生效",
+      "type": "DialogBeforeClose",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "aria-label",
@@ -340,40 +345,26 @@
       "defaultValue": "\"Close dialog\"",
       "description": "源码公开属性 / Public source prop",
       "kind": "string"
-    },
-    {
-      "name": "top-divider",
-      "description": "标题与内容之间的分割线",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "bottom-divider",
-      "description": "内容与底部之间的分割线",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
     }
   ],
-  "events": [
-    "open",
-    "opened",
-    "close",
-    "closed",
-    "confirm",
-    "cancel",
-    "click-overlay",
-    "key-escape",
-    "update:open"
-  ],
+  "events": ["open", "opened", "close", "closed", "confirm", "cancel", "click-overlay", "key-escape", "update:open"],
   "scenarios": [
+    {
+      "name": "dir",
+      "kind": "prop",
+      "demos": [
+        "dividers.en-US.vue",
+        "dividers.vue",
+        "guard-protocol.vue",
+        "message.vue",
+        "service-container.en-US.vue",
+        "service-container.vue"
+      ]
+    },
     {
       "name": "confirm-button-props",
       "kind": "prop",
-      "demos": [
-        "confirm.vue"
-      ]
+      "demos": ["confirm.vue"]
     },
     {
       "name": "cancel-button-props",
@@ -388,17 +379,12 @@
     {
       "name": "body-class",
       "kind": "prop",
-      "demos": [
-        "advanced.vue"
-      ]
+      "demos": ["advanced.vue"]
     },
     {
       "name": "before-close",
       "kind": "prop",
-      "demos": [
-        "async.vue",
-        "form.vue"
-      ]
+      "demos": ["async.vue", "form.vue", "guard-protocol.vue"]
     },
     {
       "name": "default",
@@ -407,9 +393,9 @@
         "alert.vue",
         "confirm.vue",
         "custom-text.vue",
-        "draggable.vue",
+        "dividers.en-US.vue",
         "form.vue",
-        "size-comparison.vue",
+        "guard-protocol.vue",
         "message.vue",
         "no-padding.vue"
       ]
@@ -425,23 +411,26 @@
         "confirm.vue",
         "custom-footer.vue",
         "custom-text.vue",
+        "dividers.en-US.vue",
+        "dividers.vue",
+        "draggable.en-US.vue",
         "draggable.vue",
         "form.vue",
-        "size-comparison.vue",
         "global.vue",
         "max-height.vue",
         "message.vue",
         "no-padding.vue",
-        "simple.vue"
+        "service-container.en-US.vue",
+        "service-container.vue",
+        "simple.vue",
+        "size-comparison.en-US.vue",
+        "size-comparison.vue"
       ]
     },
     {
       "name": "footer",
       "kind": "slot",
-      "demos": [
-        "advanced.vue",
-        "custom-footer.vue"
-      ]
+      "demos": ["advanced.vue", "custom-footer.vue"]
     },
     {
       "name": "dialog.open",
@@ -494,13 +483,9 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "title",
-    "footer"
-  ],
+  "slotNames": ["title", "footer"],
   "slotDefaults": {
     "title": false,
     "footer": false
-  },
-  "methodNames": []
+  }
 }

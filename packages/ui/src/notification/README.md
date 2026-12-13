@@ -16,11 +16,13 @@ permalink: /components/notification/
 
 <demo src="./__demos__/basic.vue"></demo>
 
+## 外观与状态
+
 ### 外观
 
 RTL 布局中，指定左、右角仍对应屏幕的左、右侧；文字、图标和操作按钮随阅读方向排列。
 
-调用方法决定状态：`Notification.default()`、`.info()`、`.success()`、`.warning()` 或 `.error()`。选项 `variant` 可取 `default`、`standard`、`text`、`outline`、`tonal`。省略该选项时使用原有的通知浮层外观。
+调用方法决定状态：`Notification.default()`、`.info()`、`.success()`、`.warning()` 或 `.error()`（`.error()` 对应 `status: 'danger'`）。选项 `variant` 可取 `default`、`standard`、`text`、`outline`、`tonal`，默认 `'standard'`。
 
 <demo src="./__demos__/variants.vue"></demo>
 
@@ -80,7 +82,8 @@ import { Notification, type NotificationProps, type NotificationInstance } from 
 | style            | 样式                        | `CSSProperties`                                      |   `-`   |        |
 | class            | 样式类名                    | `ClassName`                                          |   `-`   |        |
 | position         | 通知自身在可视区域中的物理角落，默认 top-right；四角使用上下在前的 kebab-case 拼写 | `'top-left'\|'top-right'\|'bottom-left'\|'bottom-right'` | `top-right` |        |
-| variant | 视觉变体 | `NotificationVariant` | 原有通知浮层 | |
+| status | 语义状态（`.error()` 快捷方法默认映射为 `'danger'`） | `'default' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | |
+| variant | 视觉变体 | `NotificationVariant` | `'standard'` | |
 | showIcon         | 是否显示图标                | `boolean`                                            | `true`  |        |
 | closable         | 是否可关闭                  | `boolean`                                            | `false` |        |
 | duration         | 显示的持续时间，单位为 `ms` | `number`                                             | `3000`  |        |
@@ -90,7 +93,7 @@ import { Notification, type NotificationProps, type NotificationInstance } from 
 | closeButtonAriaLabel | 关闭按钮的无障碍名称 | `string` | `Close notification` | |
 | onClose          | 关闭时的回调函数            | `(id: number \| string) => void`                     |   `-`   |        |
 
-`NotificationConfig` 是服务调用配置；`NotificationProps` 对应底层视图的 `type`（默认 `default`）、`variant`、`showIcon`、`closable`、`duration`、`resetOnUpdate` 和 `closeButtonAriaLabel`，不等同于服务配置。同一 ID 的通知更新时，仅显式传入 `duration` 会重启计时；未传时继续当前计时。
+`NotificationConfig` 是服务调用配置；`NotificationProps` 对应底层视图的 `status`（默认 `default`）、`variant`（默认 `standard`）、`showIcon`、`closable`、`duration`、`resetOnUpdate` 和 `closeButtonAriaLabel`，不等同于服务配置。同一 ID 的通知更新时，仅显式传入 `duration` 会重启计时；未传时继续当前计时。
 
 ### NotificationReturn
 
@@ -101,7 +104,7 @@ import { Notification, type NotificationProps, type NotificationInstance } from 
 组件导出以下类型定义
 
 ```ts
-import type { NotificationInstance, NotificationConfig, NotificationReturn, NotificationType, NotificationVariant } from '@cedar-design/ui-vue'
+import type { NotificationInstance, NotificationConfig, NotificationReturn, NotificationStatus, NotificationVariant } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables
@@ -128,11 +131,17 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 | `--c-notification-close-icon-right` | `var(--c-spacing-6)` | `inset-inline-end` |
 | `--c-notification-close-icon-top` | `var(--c-spacing-6)` | `top` |
 | `--c-notification-content-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-notification-error-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-notification-error-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
-| `--c-notification-error-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-notification-error-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-notification-error-title-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-notification-danger-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-notification-danger-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
+| `--c-notification-danger-content-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-notification-danger-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-notification-danger-title-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-notification-default-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-notification-default-default-bg` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-notification-default-default-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-notification-default-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-notification-default-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-notification-default-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
 | `--c-notification-footer-margin-top` | `var(--c-spacing-7)` | `margin-top` |
 | `--c-notification-icon-font-size` | `24px` | `font-size` |
 | `--c-notification-icon-margin-right` | `var(--c-spacing-7)` | `padding-inline-end` |
@@ -159,6 +168,11 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 | `--c-notification-title-font-size` | `var(--c-font-size-title-1)` | `font-size` |
 | `--c-notification-title-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
 | `--c-notification-title-margin-bottom` | `var(--c-spacing-2)` | `margin-top` |
+| `--c-notification-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-notification-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-notification-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-notification-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-notification-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-notification-transition-duration` | `var(--c-transition-duration-2)` | `transition` |
 | `--c-notification-transition-duration-enter` | `var(--c-transition-duration-4)` | `transition` |
 | `--c-notification-transition-duration-leave` | `var(--c-transition-duration-3)` | `transition` |

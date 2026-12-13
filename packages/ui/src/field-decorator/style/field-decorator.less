@@ -10,7 +10,7 @@
   min-height: var(--c-internal-field-height);
   width: 100%;
   padding: 0 var(--c-field-padding-horizontal);
-  color: var(--c-field-custom-text, var(--c-field-control-text-color));
+  color: var(--c-field-control-text-color);
   font-size: var(--c-internal-field-font-size);
   line-height: var(--c-field-line-height);
   border: 0;
@@ -91,7 +91,7 @@
     max-width: var(--c-internal-field-content-width, calc(100% - var(--c-field-padding-horizontal) * 2));
     margin: 0;
     overflow: hidden;
-    color: var(--c-field-custom-blur, var(--c-field-placeholder-text-color));
+    color: var(--c-field-placeholder-text-color);
     font-size: inherit;
     line-height: var(--c-field-line-height);
     white-space: nowrap;
@@ -174,7 +174,7 @@
   &&--variant-outline&--focus > &__border-state,
   &&--variant-outline:focus-within > &__border-state {
     opacity: 1;
-    border-color: var(--c-field-custom-focus, var(--c-field-variant-outline-border-color-focus));
+    border-color: var(--c-field-variant-outline-border-color-focus);
   }
 
   &--variant-filled {
@@ -193,7 +193,7 @@
   &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
   &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
     opacity: 1;
-    border-bottom-color: var(--c-field-custom-focus, var(--c-field-variant-standard-line-color-focus));
+    border-bottom-color: var(--c-field-variant-standard-line-color-focus);
     border-bottom-width: var(--c-field-variant-standard-line-size-focus);
   }
 
@@ -204,12 +204,11 @@
     .c-field-decorator__border,
     .c-field-decorator__border-state {
       border: 0;
-      border-bottom: var(--c-field-variant-standard-line-size) solid
-        var(--c-field-custom-blur, var(--c-field-variant-standard-line-color));
+      border-bottom: var(--c-field-variant-standard-line-size) solid var(--c-field-variant-standard-line-color);
     }
     .c-field-decorator__border-state {
       border-bottom-width: var(--c-field-variant-standard-line-size-focus);
-      border-bottom-color: var(--c-field-custom-focus, var(--c-field-variant-standard-line-color-focus));
+      border-bottom-color: var(--c-field-variant-standard-line-color-focus);
       transform: scaleX(0);
       transition: transform var(--c-field-hint-duration);
       opacity: 1;
@@ -221,7 +220,7 @@
   }
 
   &&--focus &__placeholder {
-    color: var(--c-field-custom-focus, var(--c-field-focus-color));
+    color: var(--c-field-focus-color);
   }
 
   &&--error {

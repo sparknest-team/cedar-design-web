@@ -3,21 +3,36 @@
     {
       "name": "model-value",
       "description": "绑定值",
-      "type": "string",
+      "type": "string | null",
       "defaultValue": "undefined",
       "kind": "string"
+    },
+    {
+      "name": "loading",
+      "description": "加载展示；不隐式禁用输入",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": ["default", "line"],
+      "initial": "default"
     },
     {
       "name": "model-modifiers",
       "description": "v-model 修饰符，支持 trim",
       "type": "{ trim?: boolean }",
       "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
-      "description": "默认值（非受控状态）",
+      "description": "非受控初始值，仅创建时读取；后续修改不重置输入，不回写父级",
       "type": "string",
       "defaultValue": "''",
       "kind": "string"
@@ -48,6 +63,13 @@
       "kind": "boolean"
     },
     {
+      "name": "empty-value",
+      "description": "清空输出；省略时清空返回空字符串，不影响手动删除",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "disabled",
       "description": "是否禁用，可继承 Form",
       "type": "boolean",
@@ -69,6 +91,15 @@
       "kind": "boolean"
     },
     {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
+    },
+    {
       "name": "placeholder",
       "description": "提示文字",
       "type": "string",
@@ -81,37 +112,6 @@
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
-    },
-    {
-      "name": "line",
-      "description": "是否绘制边框或底线",
-      "type": "boolean",
-      "defaultValue": "true",
-      "kind": "boolean"
-    },
-    {
-      "name": "text-color",
-      "description": "输入文字颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "description": "聚焦提示及支持的边框通道；不控制 caret",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "description": "未聚焦时提示颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
     },
     {
       "name": "aria-label",
@@ -130,17 +130,18 @@
     {
       "name": "enterkeyhint",
       "description": "移动端虚拟键盘回车键提示",
-      "type": "string",
+      "type": "'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'",
       "defaultValue": "undefined",
-      "kind": "string"
+      "kind": "enum",
+      "options": ["enter", "done", "go", "next", "previous", "search", "send"],
+      "initial": "enter"
     },
     {
       "name": "max-length",
-      "description": "输入值的最大长度",
+      "description": "有限非负长度或 { length, errorOnly? }；0 不限；非法值提示并回退不限",
       "type": "number | { length: number; errorOnly?: boolean }",
       "defaultValue": "0",
-      "kind": "json",
-      "initial": "{\"length\":20,\"errorOnly\":false}"
+      "kind": "scenario"
     },
     {
       "name": "show-word-limit",
@@ -154,71 +155,98 @@
       "description": "字符长度的计算方法",
       "type": "(value: string) => number",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "word-slice",
       "description": "字符截取方法，同 wordLength 一起使用",
       "type": "(value: string, maxLength: number) => string",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "type",
+      "description": "输入类型：text/password/number/tel/email",
+      "type": "\"text\" | \"password\" | \"number\" | \"tel\" | \"email\"",
+      "defaultValue": "'text'",
+      "kind": "enum",
+      "options": ["text", "password", "number", "tel", "email"],
+      "initial": "text"
     },
     {
       "name": "edit-mode",
+      "description": "编辑模式；继承 FormItem/Form",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
       "name": "read-pretty",
+      "description": "纯阅读展示；继承 FormItem/Form",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"body\""
-    },
-    {
       "name": "open",
+      "description": "延迟编辑层的受控打开状态",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始打开状态；仅创建时读取",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
-      "name": "type",
-      "type": "\"text\" | \"password\" | \"number\" | \"tel\" | \"email\"",
-      "defaultValue": "'text'",
-      "description": "输入类型，number 使用文本输入与归一化。",
-      "kind": "enum",
-      "options": ["text", "password", "number", "tel", "email"],
-      "initial": "text"
+      "name": "before-commit",
+      "description": "延迟保存审批：(payload, done, context)",
+      "type": "BeforeFieldCommit",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "popup-container",
+      "description": "延迟编辑层挂载目标；false 原地渲染",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
     }
   ],
-  "events": ["input", "change", "press-enter", "clear", "focus", "blur", "update:modelValue", "update:open"],
+  "events": [
+    "input",
+    "change",
+    "press-enter",
+    "clear",
+    "focus",
+    "blur",
+    "update:modelValue",
+    "update:open",
+    "keydown",
+    "click",
+    "visibility-change",
+    "update:visibility"
+  ],
   "scenarios": [
     {
       "name": "model-modifiers",
@@ -226,9 +254,14 @@
       "demos": []
     },
     {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": ["commit-protocol.vue", "empty-value.vue"]
+    },
+    {
       "name": "max-length",
       "kind": "prop",
-      "demos": ["word-limit.vue"]
+      "demos": ["word-limit.en-US.vue", "word-limit.vue"]
     },
     {
       "name": "word-length",
@@ -243,22 +276,38 @@
     {
       "name": "before-commit",
       "kind": "prop",
+      "demos": ["commit-protocol.vue"]
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
       "demos": []
     },
     {
       "name": "suffix",
       "kind": "slot",
-      "demos": ["prefix.vue"]
+      "demos": ["prefix.en-US.vue", "prefix.vue"]
     },
     {
       "name": "prefix",
       "kind": "slot",
-      "demos": ["floating-hint.vue", "prefix.vue"]
+      "demos": ["floating-hint.en-US.vue", "floating-hint.vue", "prefix.en-US.vue", "prefix.vue"]
     },
     {
       "name": "clear-icon",
       "kind": "slot",
-      "demos": ["prefix.vue"]
+      "demos": ["prefix.en-US.vue", "prefix.vue"]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "default-value.en-US.vue",
+        "group-state.en-US.vue",
+        "group-state.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
     },
     {
       "name": "focus",
@@ -276,11 +325,11 @@
       "demos": ["group.vue"]
     }
   ],
-  "slotNames": ["suffix", "prefix", "clear-icon"],
+  "slotNames": ["suffix", "prefix", "clear-icon", "read"],
   "slotDefaults": {
     "suffix": false,
     "prefix": false,
-    "clear-icon": false
-  },
-  "methodNames": ["focus", "blur", "select"]
+    "clear-icon": false,
+    "read": false
+  }
 }

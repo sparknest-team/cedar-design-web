@@ -22,10 +22,19 @@
   --c-alert-action-margin-left: var(--c-sys-space-5);
   --c-alert-close-margin-left: var(--c-sys-space-4);
 
+  // ---- default (solid) ----
+  --c-alert-default-default-bg: var(--c-color-black);
+  --c-alert-default-default-color: var(--c-sys-color-content-on-dark);
+  --c-alert-default-info-bg: var(--c-sys-color-status-info);
+  --c-alert-default-success-bg: var(--c-sys-color-status-success);
+  --c-alert-default-warning-bg: var(--c-sys-color-status-warning);
+  --c-alert-default-danger-bg: var(--c-sys-color-status-danger);
+  --c-alert-default-solid-color: var(--c-sys-color-content-on-dark);
+
   // standard 与 tonal 使用 Section 的浅底色，outline 使用状态描边。
   // ---- standard ----
-  --c-alert-standard-info-bg: color-mix(in srgb, rgb(var(~'--c-blue-1')) 45%, var(--c-sys-color-surface-default));
-  --c-alert-standard-info-border: rgb(var(~'--c-blue-3'));
+  --c-alert-standard-info-bg: color-mix(in srgb, rgb(var(~'--c-info-1')) 45%, var(--c-sys-color-surface-default));
+  --c-alert-standard-info-border: rgb(var(~'--c-info-3'));
   --c-alert-standard-info-title: var(--c-sys-color-content-primary);
   --c-alert-standard-info-content: var(--c-sys-color-content-secondary);
   --c-alert-standard-info-icon: var(--c-sys-color-status-info);
@@ -48,42 +57,34 @@
   --c-alert-standard-danger-content: var(--c-sys-color-content-secondary);
   --c-alert-standard-danger-icon: var(--c-sys-color-status-danger);
 
-  --c-alert-standard-default-bg: color-mix(
-    in srgb,
-    var(--c-sys-color-surface-muted) 60%,
-    var(--c-sys-color-surface-default)
-  );
+  --c-alert-standard-default-bg: color-mix(in srgb, rgb(var(~'--c-gray-2')) 60%, var(--c-sys-color-surface-default));
   --c-alert-standard-default-border: var(--c-sys-color-border-default);
   --c-alert-standard-default-title: var(--c-sys-color-content-primary);
   --c-alert-standard-default-content: var(--c-sys-color-content-secondary);
   --c-alert-standard-default-icon: var(--c-sys-color-content-secondary);
 
-  // ---- tonal ----（与 standard 同浅填充，无描边）
-  --c-alert-tonal-info-bg: color-mix(in srgb, rgb(var(~'--c-blue-1')) 45%, var(--c-sys-color-surface-default));
+  // ---- tonal ----（半透明浅底，无描边）
+  --c-alert-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent);
   --c-alert-tonal-info-title: var(--c-sys-color-content-primary);
   --c-alert-tonal-info-content: var(--c-sys-color-content-secondary);
   --c-alert-tonal-info-icon: var(--c-sys-color-status-info);
 
-  --c-alert-tonal-success-bg: color-mix(in srgb, rgb(var(~'--c-success-1')) 45%, var(--c-sys-color-surface-default));
+  --c-alert-tonal-success-bg: color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent);
   --c-alert-tonal-success-title: var(--c-sys-color-content-primary);
   --c-alert-tonal-success-content: var(--c-sys-color-content-secondary);
   --c-alert-tonal-success-icon: var(--c-sys-color-status-success);
 
-  --c-alert-tonal-warning-bg: color-mix(in srgb, rgb(var(~'--c-warning-1')) 45%, var(--c-sys-color-surface-default));
+  --c-alert-tonal-warning-bg: color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent);
   --c-alert-tonal-warning-title: var(--c-sys-color-content-primary);
   --c-alert-tonal-warning-content: var(--c-sys-color-content-secondary);
   --c-alert-tonal-warning-icon: var(--c-sys-color-status-warning);
 
-  --c-alert-tonal-danger-bg: color-mix(in srgb, rgb(var(~'--c-danger-1')) 45%, var(--c-sys-color-surface-default));
+  --c-alert-tonal-danger-bg: color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent);
   --c-alert-tonal-danger-title: var(--c-sys-color-content-primary);
   --c-alert-tonal-danger-content: var(--c-sys-color-content-secondary);
   --c-alert-tonal-danger-icon: var(--c-sys-color-status-danger);
 
-  --c-alert-tonal-default-bg: color-mix(
-    in srgb,
-    var(--c-sys-color-surface-muted) 60%,
-    var(--c-sys-color-surface-default)
-  );
+  --c-alert-tonal-default-bg: color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent);
   --c-alert-tonal-default-title: var(--c-sys-color-content-primary);
   --c-alert-tonal-default-content: var(--c-sys-color-content-secondary);
   --c-alert-tonal-default-icon: var(--c-sys-color-content-secondary);
@@ -113,4 +114,14 @@
   --c-alert-outline-default-title: var(--c-sys-color-content-primary);
   --c-alert-outline-default-content: var(--c-sys-color-content-secondary);
   --c-alert-outline-default-icon: var(--c-sys-color-content-secondary);
+}
+
+:root[cedar-theme='dark'] {
+  --c-alert-default-default-bg: rgb(var(--c-gray-9));
+  --c-alert-default-default-color: var(--c-sys-color-content-on-bright);
+  --c-alert-tonal-default-bg: color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent);
+  --c-alert-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent);
+  --c-alert-tonal-success-bg: color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent);
+  --c-alert-tonal-warning-bg: color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent);
+  --c-alert-tonal-danger-bg: color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent);
 }

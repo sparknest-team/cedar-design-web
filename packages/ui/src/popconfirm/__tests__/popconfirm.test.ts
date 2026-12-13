@@ -1,13 +1,14 @@
-import { describe, expect, test } from "vitest";
-import { Popconfirm, popconfirmProps } from "../index";
+import { describe, expect, test } from 'vitest'
+import { Popconfirm, popconfirmProps } from '../index'
 
-describe("Popconfirm", () => {
-  test("exposes a validated public contract", () => {
-    expect(Popconfirm.name).toBe("CPopconfirm");
-    expect(popconfirmProps.type.default).toBe("info");
-    expect(popconfirmProps.type.validator("warning")).toBe(true);
-    expect(popconfirmProps.type.validator("invalid" as never)).toBe(false);
-    expect(popconfirmProps.beforeConfirm).toBeTypeOf("function");
-    expect(popconfirmProps.beforeCancel).toBeTypeOf("function");
-  });
-});
+describe('Popconfirm', () => {
+  test('exposes a validated public contract', () => {
+    expect(Popconfirm.name).toBe('CPopconfirm')
+    expect(popconfirmProps.status.default).toBe('info')
+    expect(popconfirmProps.status.validator('warning')).toBe(true)
+    expect(popconfirmProps.status.validator('danger')).toBe(true)
+    expect(popconfirmProps.status.validator('error' as never)).toBe(false)
+    expect(popconfirmProps.beforeConfirm).toBeTypeOf('function')
+    expect(popconfirmProps.beforeCancel).toBeTypeOf('function')
+  })
+})

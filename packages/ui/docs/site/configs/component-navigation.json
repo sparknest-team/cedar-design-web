@@ -284,12 +284,6 @@
       "route": "/components/switch/"
     },
     {
-      "id": "segmented",
-      "name": "Segmented 分段控制器",
-      "group": "entry",
-      "route": "/components/segmented/"
-    },
-    {
       "id": "slider",
       "name": "Slider 滑块",
       "group": "entry",

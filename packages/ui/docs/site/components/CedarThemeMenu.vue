@@ -53,10 +53,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .cedar-docs-tools {
-  --docs-tools-text: var(--c-color-text-2);
-  --docs-tools-bg: var(--c-color-bg-2);
-  --docs-tools-border: var(--c-color-border-2);
-  --docs-tools-hover: var(--c-color-fill-2);
-  --docs-tools-brand: var(--c-sys-color-content-brand);
+  --docs-tools-text: var(--site-text);
+  --docs-tools-bg: var(--site-bg);
+  --docs-tools-border: var(--site-line);
+  --docs-tools-hover: var(--site-panel);
+  --docs-tools-brand: var(--site-accent);
 }
 </style>

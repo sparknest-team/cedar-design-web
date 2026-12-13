@@ -29,6 +29,12 @@ When a FormItem label has no explicit `for`, the inline panel is named as a grou
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ### Disabled
 
 - `default-value`: Default value (uncontrolled state)
@@ -75,20 +81,23 @@ When disabled, the palette and sliders leave the Tab order, and the inputs and f
 
 ### ColorPicker Props
 
-| Parameter                 | Description                   | Type                                   | Default |
-| ------------------------- | ----------------------------- | -------------------------------------- | ------- |
-| model-value **(v-model)** | Bound value                   | `string`                               | `-`     |
-| default-value             | Default                       | `string`                               | `-`     |
-| format                    | Color value format            | `'hex' \| 'rgb'`                       | `-`     |
-| size                      | Size                          | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`  |
-| show-text                 | Show color value              | `boolean`                              | `false` |
-| show-history              | Show history colors           | `boolean`                              | `false` |
-| show-preset               | Show preset colors            | `boolean`                              | `false` |
-| disabled                  | Disable interaction           | `boolean`                              | `false` |
-| disabled-alpha            | Disable alpha                 | `boolean`                              | `false` |
-| hide-trigger              | Panel only, without a trigger | `boolean`                              | `true`  |
-| history-colors            | History colors                | `string[]`                             | `-`     |
-| preset-colors             | Preset colors                 | `string[]`                             | `-`     |
+| Parameter                 | Description                                                                                   | Type                                   | Default     |
+| ------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- |
+| model-value **(v-model)** | Bound value                                                                                   | `string`                               | `-`         |
+| default-value             | Default                                                                                       | `string`                               | `-`         |
+| format                    | Color value format                                                                            | `'hex' \| 'rgb'`                       | `-`         |
+| size                      | Size; inherits FormItem / Form when omitted                                                   | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`      |
+| variant                   | Trigger visual variant; inherits InputGroup when omitted                                      | `'filled' \| 'outline' \| 'standard'`  | `'outline'` |
+| show-text                 | Show color value                                                                              | `boolean`                              | `false`     |
+| show-history              | Show history colors                                                                           | `boolean`                              | `false`     |
+| show-preset               | Show preset colors                                                                            | `boolean`                              | `false`     |
+| disabled                  | Disable interaction                                                                           | `boolean`                              | `false`     |
+| status                    | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`                       | undefined   |
+| error                     | Whether the field is in an error state; inherits FormItem when omitted                        | `boolean`                              | `false`     |
+| disabled-alpha            | Disable alpha                                                                                 | `boolean`                              | `false`     |
+| hide-trigger              | Panel only, without a trigger                                                                 | `boolean`                              | `true`      |
+| history-colors            | History colors                                                                                | `string[]`                             | `-`         |
+| preset-colors             | Preset colors                                                                                 | `string[]`                             | `-`         |
 
 ### Forwarded configuration precedence
 
@@ -118,11 +127,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-color-picker-control-bar-handle-size`         | `var(--c-size-4)`                                                                                      | `height`, `width`                                                  |
 | `--c-color-picker-control-bar-height`              | `14px`                                                                                                 | `height`                                                           |
 | `--c-color-picker-control-bar-width`               | `182px`                                                                                                | `width`                                                            |
+| `--c-color-picker-error-color`                     | `var(--c-sys-color-status-danger)`                                                                     | `box-shadow`                                                       |
 | `--c-color-picker-input-bg-color`                  | `var(--c-color-fill-2)`                                                                                | `background-color`                                                 |
 | `--c-color-picker-input-border-radius`             | `var(--c-border-radius-sm)`                                                                            | `border-radius`                                                    |
 | `--c-color-picker-input-size-lg-padding`           | `calc((var(--c-field-size-lg-height) - var(--c-color-picker-preview-size-lg)) / 2) var(--c-spacing-3)` | `padding`                                                          |
 | `--c-color-picker-input-size-md-padding`           | `calc((var(--c-field-size-md-height) - var(--c-color-picker-preview-size-md)) / 2) var(--c-spacing-2)` | `padding`                                                          |
 | `--c-color-picker-input-size-sm-padding`           | `calc((var(--c-field-size-sm-height) - var(--c-color-picker-preview-size-sm)) / 2) var(--c-spacing-2)` | `padding`                                                          |
+| `--c-color-picker-input-size-xl-padding`           | `calc((var(--c-field-size-xl-height) - var(--c-color-picker-preview-size-xl)) / 2) var(--c-spacing-3)` | `padding`                                                          |
 | `--c-color-picker-input-size-xs-padding`           | `calc((var(--c-field-size-xs-height) - var(--c-color-picker-preview-size-xs)) / 2) var(--c-spacing-2)` | `padding`                                                          |
 | `--c-color-picker-palette-handle-border-size`      | `var(--c-border-width-2)`                                                                              | `border`                                                           |
 | `--c-color-picker-palette-handle-size`             | `var(--c-size-4)`                                                                                      | `height`, `width`                                                  |
@@ -157,7 +168,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-color-picker-preview-size-lg`                 | `26px`                                                                                                 | `height`, `padding`, `width`                                       |
 | `--c-color-picker-preview-size-md`                 | `var(--c-size-6)`                                                                                      | `height`, `padding`, `width`                                       |
 | `--c-color-picker-preview-size-sm`                 | `22px`                                                                                                 | `height`, `padding`, `width`                                       |
+| `--c-color-picker-preview-size-xl`                 | `32px`                                                                                                 | `height`, `padding`, `width`                                       |
 | `--c-color-picker-preview-size-xs`                 | `var(--c-size-4)`                                                                                      | `height`, `padding`, `width`                                       |
+| `--c-color-picker-status-danger-color`             | `var(--c-sys-color-status-danger)`                                                                     | `background-color`, `box-shadow`                                   |
+| `--c-color-picker-status-info-color`               | `var(--c-sys-color-status-info)`                                                                       | `background-color`, `box-shadow`                                   |
+| `--c-color-picker-status-primary-color`            | `var(--c-sys-color-action-primary)`                                                                    | `background-color`, `box-shadow`                                   |
+| `--c-color-picker-status-secondary-color`          | `var(--c-sys-color-content-secondary)`                                                                 | `background-color`, `box-shadow`                                   |
+| `--c-color-picker-status-success-color`            | `var(--c-sys-color-status-success)`                                                                    | `background-color`, `box-shadow`                                   |
+| `--c-color-picker-status-tertiary-color`           | `var(--c-sys-color-content-tertiary)`                                                                  | `background-color`, `box-shadow`                                   |
+| `--c-color-picker-status-warning-color`            | `var(--c-sys-color-status-warning)`                                                                    | `background-color`, `box-shadow`                                   |
 | `--c-color-picker-value-font-color`                | `var(--c-color-text-1)`                                                                                | `color`                                                            |
 | `--c-color-picker-value-font-color-disabled`       | `var(--c-color-text-4)`                                                                                | `color`                                                            |
 | `--c-color-picker-value-font-size`                 | `var(--c-field-size-md-font-size)`                                                                     | `font-size`                                                        |

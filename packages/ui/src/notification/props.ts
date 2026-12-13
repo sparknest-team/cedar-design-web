@@ -1,16 +1,17 @@
-import type { ExtractPropTypes, PropType } from 'vue'
+import type { PropType } from 'vue'
 import { surfaceVariants, type SurfaceVariant } from '../_utils/surface-variants'
-import { notificationTypes, type NotificationType } from './types'
+import { notificationStatuses, type NotificationStatus } from './types'
 
 export const notificationProps = {
   variant: {
     type: String as PropType<SurfaceVariant>,
+    default: 'standard',
     validator: (value: SurfaceVariant) => surfaceVariants.includes(value),
   },
-  type: {
-    type: String as PropType<NotificationType>,
+  status: {
+    type: String as PropType<NotificationStatus>,
     default: 'default',
-    validator: (value: NotificationType) => notificationTypes.includes(value),
+    validator: (value: NotificationStatus) => notificationStatuses.includes(value),
   },
   showIcon: { type: Boolean, default: true },
   closable: Boolean,

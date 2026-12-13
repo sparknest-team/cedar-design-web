@@ -1,0 +1,36 @@
+.c-field-decorator {
+  .field-status(@status) {
+    &--status-@{status}:not(&--disabled):not(&--error) {
+      .c-field-decorator__placeholder {
+        color: var(~'--c-field-status-@{status}-color');
+      }
+      &.c-field-decorator--variant-outline {
+        .c-field-decorator__border,
+        .c-field-decorator__border-state {
+          border-color: var(~'--c-field-status-@{status}-color');
+        }
+      }
+      &.c-field-decorator--variant-standard {
+        .c-field-decorator__border,
+        .c-field-decorator__border-state {
+          border-bottom-color: var(~'--c-field-status-@{status}-color');
+        }
+      }
+      &.c-field-decorator--variant-filled {
+        background: var(~'--c-field-status-@{status}-background');
+        .c-field-decorator__border-state {
+          border-color: transparent;
+          border-bottom-color: var(~'--c-field-status-@{status}-color');
+        }
+      }
+    }
+  }
+
+  .field-status(primary);
+  .field-status(secondary);
+  .field-status(tertiary);
+  .field-status(info);
+  .field-status(success);
+  .field-status(warning);
+  .field-status(danger);
+}

@@ -19,6 +19,14 @@ Select a parent to check its available children. `tree-checked-strategy="child"`
 
 <demo src="./__demos__/en-US/multiple.vue"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ## Data and options
 
 ### Search Matching
@@ -85,11 +93,12 @@ Inherits source dir. Horizontal keys expand, enter children, return or collapse 
 | show-footer-on-empty  | boolean                                                                 | false                           | Retain footer content when candidates are empty.                                                                                                                                                                                                                         |
 | placeholder           | string                                                                  | undefined                       | Placeholder for the default selection field.                                                                                                                                                                                                                             |
 | size                  | ComponentSize<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                 | undefined                       | Selection field size, inherited from group and form when omitted.                                                                                                                                                                                                        |
-| border                | boolean                                                                 | true                            | The default field uses filled; false switches to standard.                                                                                                                                                                                                               |
+| variant               | FormControlVariant<br>`'filled' \| 'outline' \| 'standard'`             | `'outline'`                     | Selection field visual variant, inherited from InputGroup when omitted; defaults to outline.                                                                                                                                                                             |
 | max-tag-count         | number                                                                  | undefined                       | Maximum displayed selected tags; omission or 0 leaves the count unlimited.                                                                                                                                                                                               |
 | disabled              | boolean                                                                 | undefined                       | Disable editing; inherited from the form when omitted.                                                                                                                                                                                                                   |
 | readonly              | boolean                                                                 | undefined                       | Readonly, inherited from the form when omitted; distinct from pure reading.                                                                                                                                                                                              |
 | error                 | boolean                                                                 | undefined                       | Error state, inherited from the form when omitted.                                                                                                                                                                                                                       |
+| status                | `SemanticStatus`                                                        | undefined                       | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                                                                                                            |
 | loading               | boolean                                                                 | false                           | Field and candidate waiting feedback; pauses selection, clearing, removal and confirmation while retaining search and closing.                                                                                                                                           |
 | loading-mode          | 'default' / 'line'                                                      | 'default'                       | Field indicator or bottom loading line; does not change the popup loader scope.                                                                                                                                                                                          |
 | clearable             | boolean                                                                 | false                           | Allow clearing; deferred modes first update the draft.                                                                                                                                                                                                                   |

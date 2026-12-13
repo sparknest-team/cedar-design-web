@@ -4,7 +4,7 @@ import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-
 import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-c-switch-1.config.json'
 
-const variants = ['circle', 'round', 'line', 'tonal'] as const
+const variants = ['default', 'outline', 'tonal', 'line'] as const
 </script>
 
 <template>

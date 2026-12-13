@@ -1,7 +1,9 @@
 export const componentSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 export type ComponentSize = (typeof componentSizes)[number]
-export const BORDER_SHAPES = ['square', 'round', 'circle'] as const
-export type BorderShape = (typeof BORDER_SHAPES)[number]
+export const controlShapes = ['default', 'rounded', 'pill'] as const
+export type ControlShape = (typeof controlShapes)[number]
+export const buttonShapes = ['default', 'rounded', 'pill', 'circle'] as const
+export type ButtonShape = (typeof buttonShapes)[number]
 export const semanticStatuses = [
   'default',
   'primary',
@@ -13,8 +15,6 @@ export const semanticStatuses = [
   'danger',
 ] as const
 export type SemanticStatus = (typeof semanticStatuses)[number]
-export const MESSAGE_TYPES = ['info', 'success', 'warning', 'error'] as const
-export type MessageType = (typeof MESSAGE_TYPES)[number]
 export { triggerEvents as TRIGGER_EVENTS } from '../trigger/contract'
 export type { TriggerEvent } from '../trigger/contract'
 export const orientations = ['horizontal', 'vertical'] as const

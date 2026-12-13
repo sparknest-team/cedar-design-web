@@ -9,9 +9,9 @@
     },
     {
       "name": "placement",
-      "description": "弹出位置",
-      "type": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
-      "defaultValue": "'top'",
+      "description": "浮层相对触发元素的首选方位，默认 top；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧",
+      "type": "\"top\" | \"top-start\" | \"top-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\" | \"right\" | \"right-start\" | \"right-end\"",
+      "defaultValue": "\"top\"",
       "kind": "enum",
       "options": [
         "top",
@@ -44,17 +44,12 @@
       "kind": "boolean"
     },
     {
-      "name": "type",
-      "description": "气泡确认框的类型",
-      "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
-      "defaultValue": "'info'",
+      "name": "status",
+      "description": "气泡确认框的语义状态",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "\"info\"",
       "kind": "enum",
-      "options": [
-        "info",
-        "success",
-        "warning",
-        "error"
-      ],
+      "options": ["info", "success", "warning", "danger"],
       "initial": "info"
     },
     {
@@ -83,24 +78,21 @@
       "description": "确认按钮的Props",
       "type": "ButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "cancel-button-props",
       "description": "取消按钮的Props",
       "type": "ButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "content-class",
       "description": "弹出框内容的类名",
       "type": "ClassName",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "content-style",
@@ -115,8 +107,7 @@
       "description": "弹出框箭头的类名",
       "type": "ClassName",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "arrow-style",
@@ -136,25 +127,20 @@
     },
     {
       "name": "before-confirm",
-      "description": "before hook; synchronous void waits for done; first completion wins",
-      "type": "boolean | Promise<boolean | void> | done callback",
+      "description": "返回 boolean/Promise 或调用 done；首次完成生效",
+      "type": "PopconfirmBeforeConfirm",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "before-cancel",
-      "description": "before hook; synchronous void waits for done; first completion wins",
-      "type": "boolean | Promise<boolean | void> | done callback",
+      "description": "返回 boolean/Promise 或调用 done；首次完成生效",
+      "type": "PopconfirmBeforeCancel",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "open-change",
-    "confirm",
-    "cancel",
-    "update:open"
-  ],
+  "events": ["update:open", "open-change", "guard-error", "confirm", "cancel"],
   "scenarios": [
     {
       "name": "confirm-button-props",
@@ -179,13 +165,21 @@
     {
       "name": "before-confirm",
       "kind": "prop",
-      "demos": [
-        "async.vue"
-      ]
+      "demos": ["async.vue", "guard-protocol.vue"]
     },
     {
       "name": "before-cancel",
       "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": ["guard-protocol.vue"]
+    },
+    {
+      "name": "reference",
+      "kind": "slot",
       "demos": []
     },
     {
@@ -196,22 +190,13 @@
     {
       "name": "content",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "async.vue",
-        "custom.vue",
-        "placement.vue",
-        "type.vue"
-      ]
+      "demos": ["basic.vue", "async.vue", "custom.vue", "placement.vue", "type.vue"]
     }
   ],
-  "slotNames": [
-    "icon",
-    "content"
-  ],
+  "slotNames": ["reference", "icon", "content"],
   "slotDefaults": {
+    "reference": false,
     "icon": false,
     "content": false
-  },
-  "methodNames": []
+  }
 }

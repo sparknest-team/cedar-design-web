@@ -15,10 +15,16 @@
   <div
     v-else
     :aria-busy="loading || undefined"
-    :class="[classes(n(), n(`--${shape}`)), attrs.class]"
+    :class="[classes(n(), [shape !== 'default', n(`--shape-${shape}`)]), attrs.class]"
     :style="[{ background }, attrs.style as StyleValue]"
   >
-    <SearchInputGroup :size="mergedSize" :disabled="mergedDisabled" :readonly="mergedReadonly" :variant="variant">
+    <SearchInputGroup
+      :size="mergedSize"
+      :status="mergedStatus"
+      :disabled="mergedDisabled"
+      :readonly="mergedReadonly"
+      :variant="variant"
+    >
       <label v-if="!fields.length && (label || slots.label)" :for="getReferenceId()" :class="n('label')">
         <slot name="label">{{ label }}</slot>
       </label>
@@ -56,12 +62,10 @@
           :max-length="maxLength"
           :autofocus="autofocus"
           :enterkeyhint="enterkeyhint || 'search'"
-          :text-color="textColor"
-          :focus-color="focusColor"
-          :blur-color="blurColor"
           :style="{ background: inputBackground }"
           :placeholder="searchPlaceholder"
           :size="mergedSize"
+          :status="mergedStatus"
           :disabled="mergedDisabled"
           :readonly="mergedReadonly"
           :edit-mode="editMode"
@@ -192,6 +196,7 @@ const {
   mergedDisabled,
   mergedReadonly,
   mergedSize,
+  mergedStatus,
   effectiveShowAction,
   effectiveActionType,
   effectiveActionText,

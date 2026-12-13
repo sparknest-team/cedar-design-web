@@ -5,27 +5,18 @@
       "description": "命令树",
       "type": "MenuOptionData[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "field-names",
       "description": "label/value/children/disabled 字段映射",
       "type": "MenuFieldNames",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "model-value",
       "description": "当前激活值，用于受控高亮",
-      "type": "MenuValue",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "default-value",
-      "description": "非受控初始值，仅创建时读取",
       "type": "MenuValue",
       "defaultValue": "undefined",
       "kind": "scenario"
@@ -47,15 +38,10 @@
     {
       "name": "trigger",
       "description": "根菜单触发方式",
-      "type": "'hover' | 'click' | 'focus' | 'contextMenu'",
+      "type": "'hover' | 'click' | 'focus' | 'contextMenu' 或数组",
       "defaultValue": "'click'",
       "kind": "enum",
-      "options": [
-        "hover",
-        "click",
-        "focus",
-        "contextMenu"
-      ],
+      "options": ["hover", "click", "focus", "contextMenu"],
       "initial": "click"
     },
     {
@@ -64,29 +50,38 @@
       "type": "'click' | 'hover'",
       "defaultValue": "'hover' as MenuSubmenuTrigger",
       "kind": "enum",
-      "options": [
-        "click",
-        "hover"
-      ],
+      "options": ["click", "hover"],
       "initial": "click"
     },
     {
       "name": "placement",
-      "description": "弹出位置",
-      "type": "MenuPlacement",
+      "description": "浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧",
+      "type": "MenuPlacement 'left' | 'right' | 'bottom' | 'top' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end'",
       "defaultValue": "'bottom'",
-      "kind": "scenario"
+      "kind": "enum",
+      "options": [
+        "left",
+        "right",
+        "bottom",
+        "top",
+        "top-start",
+        "top-end",
+        "bottom-start",
+        "bottom-end",
+        "left-start",
+        "left-end",
+        "right-start",
+        "right-end"
+      ],
+      "initial": "bottom"
     },
     {
       "name": "strategy",
       "description": "根菜单及全部子菜单的定位策略",
       "type": "'absolute' | 'fixed'",
-      "defaultValue": "undefined",
+      "defaultValue": "'absolute'",
       "kind": "enum",
-      "options": [
-        "absolute",
-        "fixed"
-      ],
+      "options": ["absolute", "fixed"],
       "initial": "absolute"
     },
     {
@@ -128,116 +123,120 @@
     },
     {
       "name": "align-point",
-      "description": "浮层跟随鼠标位置",
+      "description": "按触发时的鼠标坐标定位；打开后保持该位置，再次右键时更新",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
+      "name": "default-value",
+      "description": "非受控初始选中值",
+      "type": "MenuValue",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "size",
+      "description": "菜单项尺寸",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md'",
-      "description": "源码公开属性 / Public source prop",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
       "name": "unmount-on-close",
+      "description": "关闭后是否卸载面板",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "reference",
+      "description": "外部触发元素或选择器",
       "type": "MenuReference",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "body"
+      "kind": "scenario"
     },
     {
       "name": "popup-class",
-      "type": "[String, Array, Object]",
+      "description": "定位层类名",
+      "type": "string / array / object",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "offset-x",
-      "type": "string | number",
+      "description": "相对触发器的横向偏移",
+      "type": "string / number",
       "defaultValue": "0",
-      "description": "源码公开属性 / Public source prop",
       "kind": "scalar"
     },
     {
       "name": "offset-y",
-      "type": "string | number",
+      "description": "相对触发器的纵向偏移",
+      "type": "string / number",
       "defaultValue": "0",
-      "description": "源码公开属性 / Public source prop",
       "kind": "scalar"
     },
     {
       "name": "mouse-enter-delay",
+      "description": "悬停打开延迟，单位毫秒",
       "type": "number",
       "defaultValue": "100",
-      "description": "源码公开属性 / Public source prop",
       "kind": "number"
     },
     {
       "name": "mouse-leave-delay",
+      "description": "悬停关闭延迟，单位毫秒",
       "type": "number",
       "defaultValue": "100",
-      "description": "源码公开属性 / Public source prop",
       "kind": "number"
     },
     {
       "name": "close-on-click-reference",
+      "description": "再次点击触发器是否关闭",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "cover",
+      "description": "浮层是否覆盖触发器",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "elevation",
-      "type": "[Boolean, Number]",
+      "description": "默认阴影、关闭阴影或指定层级",
+      "type": "boolean / number",
       "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
-      "initial": "2"
+      "initial": "true"
     }
   ],
-  "events": [
-    "update:modelValue",
-    "open-change",
-    "select",
-    "update:open"
-  ],
+  "events": ["update:modelValue", "open-change", "select", "update:open", "key-escape", "click-outside", "click"],
   "scenarios": [
     {
       "name": "options",
       "kind": "prop",
       "demos": [
         "basic.vue",
-        "structure-comparison.vue",
+        "active-rendering.en-US.vue",
+        "active-rendering.vue",
+        "basic.en-US.vue",
+        "context-menu.en-US.vue",
+        "context-menu.vue",
+        "disabled.en-US.vue",
+        "popup-height.en-US.vue",
         "popup-height.vue",
+        "positioning.en-US.vue",
         "positioning.vue",
-        "selection.vue"
+        "selection.en-US.vue",
+        "selection.vue",
+        "structure-comparison.en-US.vue",
+        "structure-comparison.vue"
       ]
     },
     {
@@ -251,11 +250,9 @@
       "demos": []
     },
     {
-      "name": "placement",
+      "name": "default-value",
       "kind": "prop",
-      "demos": [
-        "placement.vue"
-      ]
+      "demos": []
     },
     {
       "name": "reference",
@@ -268,12 +265,12 @@
       "demos": []
     },
     {
-      "name": "elevation",
-      "kind": "prop",
-      "demos": []
+      "name": "default",
+      "kind": "slot",
+      "demos": ["active-rendering.en-US.vue", "active-rendering.vue"]
     },
     {
-      "name": "default",
+      "name": "reference",
       "kind": "slot",
       "demos": []
     },
@@ -281,22 +278,29 @@
       "name": "content",
       "kind": "slot",
       "demos": [
+        "active-rendering.en-US.vue",
+        "active-rendering.vue",
+        "context-menu.en-US.vue",
         "context-menu.vue",
+        "controlled.en-US.vue",
         "controlled.vue",
+        "disabled.en-US.vue",
         "disabled.vue",
+        "footer.en-US.vue",
         "footer.vue",
         "placement.vue",
+        "popup-height.en-US.vue",
         "popup-height.vue",
+        "structure-comparison.en-US.vue",
+        "structure-comparison.vue",
+        "trigger.en-US.vue",
         "trigger.vue"
       ]
     },
     {
       "name": "footer",
       "kind": "slot",
-      "demos": [
-        "footer.vue",
-        "positioning.vue"
-      ]
+      "demos": ["footer.en-US.vue", "footer.vue", "positioning.en-US.vue", "positioning.vue"]
     },
     {
       "name": "option-label",
@@ -311,22 +315,28 @@
     {
       "name": "option-extra",
       "kind": "slot",
+      "demos": ["active-rendering.en-US.vue", "active-rendering.vue"]
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": ["basic.vue", "basic.en-US.vue", "structure-comparison.en-US.vue", "structure-comparison.vue"]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
       "demos": []
     }
   ],
-  "slotNames": [
-    "content",
-    "footer",
-    "option-label",
-    "option-icon",
-    "option-extra"
-  ],
+  "slotNames": ["reference", "content", "footer", "option-label", "option-icon", "option-extra", "icon", "suffix"],
   "slotDefaults": {
+    "reference": false,
     "content": false,
     "footer": false,
     "option-label": false,
     "option-icon": false,
-    "option-extra": false
-  },
-  "methodNames": []
+    "option-extra": false,
+    "icon": false,
+    "suffix": false
+  }
 }

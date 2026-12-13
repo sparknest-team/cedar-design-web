@@ -5,6 +5,6 @@ exports[`Button > render 1`] = `
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
-  <div class=\\"c-hover-overlay\\"></div>
+  <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
 </button>"
 `;

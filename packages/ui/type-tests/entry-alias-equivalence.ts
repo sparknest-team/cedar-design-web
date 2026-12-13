@@ -85,8 +85,6 @@ import Scrollbar from '../src/scrollbar'
 import OriginalScrollbar from '../src/scrollbar/Scrollbar.vue'
 import Search from '../src/search'
 import OriginalSearch from '../src/search/search.vue'
-import Segmented from '../src/segmented'
-import OriginalSegmented from '../src/segmented/segmented'
 import Slider from '../src/slider'
 import OriginalSlider from '../src/slider/presentation'
 import Space from '../src/space'
@@ -280,8 +278,6 @@ const inferScrollbar = () => withInstall(OriginalScrollbar, Object.assign(Origin
 export type _ScrollbarCompatibility = Assert<Same<ReturnType<typeof inferScrollbar>, typeof Scrollbar>>
 const inferSearch = () => withInstall(OriginalSearch as WithNativeFieldAttributes<typeof OriginalSearch>)
 export type _SearchCompatibility = Assert<Same<ReturnType<typeof inferSearch>, typeof Search>>
-const inferSegmented = () => withInstall(OriginalSegmented, Object.assign(OriginalSegmented, {}))
-export type _SegmentedCompatibility = Assert<Same<ReturnType<typeof inferSegmented>, typeof Segmented>>
 const inferSpace = () => withInstall(OriginalSpace, Object.assign(OriginalSpace, {}))
 export type _SpaceCompatibility = Assert<Same<ReturnType<typeof inferSpace>, typeof Space>>
 const inferSplitButton = () => withInstall(OriginalSplitButton)

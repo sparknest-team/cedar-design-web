@@ -22,6 +22,12 @@ permalink: /components/color/
 
 ## 外观与状态
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ### 尺寸
 
 <demo src="./__demos__/size.vue"></demo>
@@ -35,11 +41,14 @@ permalink: /components/color/
 | `model-value`        | 绑定值             | `string`                     | `-`     |
 | `default-value` | 非受控初始值 | `string` | `undefined` |
 | `format`             | 颜色格式           | `hex \| rgb`                 | `-`     |
-| `size`               | 尺寸               | `xs \| sm \| md \| lg \| xl` | `md`    |
+| `size`               | 尺寸；未设置时继承 FormItem / Form | `xs \| sm \| md \| lg \| xl` | `md`    |
+| `variant`            | 外观变体；未设置时继承 InputGroup | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | `show-text`          | 显示颜色值         | `boolean`                    | `false` |
 | `show-history`       | 显示历史颜色       | `boolean`                    | `false` |
 | `show-preset`        | 显示预设颜色       | `boolean`                    | `false` |
 | `disabled`           | 禁用，未设置时继承表单 | `boolean` | `undefined` |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
+| `error` | 是否为错误状态；未设置时继承 FormItem | `boolean` | `false` |
 | `readonly` | 只读，未设置时继承表单 | `boolean` | `undefined` |
 | `disabled-alpha`     | 禁用透明通道       | `boolean`                    | `false` |
 | `history-colors` | 历史颜色 | `string[]` | `undefined` |

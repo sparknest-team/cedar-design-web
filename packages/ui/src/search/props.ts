@@ -1,4 +1,5 @@
 import type { ExtractPropTypes, PropType } from 'vue'
+import { controlShapes, type ControlShape } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
@@ -6,7 +7,8 @@ import type { ButtonProps } from '../button'
 import { fieldLoadingProps } from '../field-decorator/props'
 import { inputProps } from '../input/props'
 
-export type SearchShape = 'square' | 'round'
+export const searchShapes = controlShapes
+export type SearchShape = ControlShape
 export type { FieldEditMode as SearchEditMode } from '../_components/field-presentation/context'
 export type SearchActionType = 'cancel' | 'search'
 
@@ -62,10 +64,11 @@ export const searchProps = {
   buttonProps: Object as PropType<ButtonProps>,
   /** 搜索框左侧文本 */
   label: String,
-  /** 内层搜索框形状 */
+  /** 内层搜索框形状，默认跟随主题 Token */
   shape: {
     type: String as PropType<SearchShape>,
-    default: 'square',
+    default: 'default',
+    validator: (value: SearchShape) => searchShapes.includes(value),
   },
   /** 外层背景色 */
   background: String,
@@ -94,10 +97,8 @@ export const searchProps = {
   disabled: inputProps.disabled,
   autofocus: inputProps.autofocus,
   enterkeyhint: inputProps.enterkeyhint,
-  textColor: inputProps.textColor,
-  focusColor: inputProps.focusColor,
-  blurColor: inputProps.blurColor,
   size: inputProps.size,
+  status: inputProps.status,
   variant: { ...inputProps.variant, default: 'outline' },
   /** 是否允许清空 */
   clearable: { type: Boolean, default: false },

@@ -9,10 +9,83 @@
     },
     {
       "name": "default-value",
-      "description": "非受控初始实际值；省略时使用 uncheckedValue",
+      "description": "",
       "type": "string / number / boolean",
       "defaultValue": "undefined",
-      "kind": "scalar"
+      "kind": "scenario"
+    },
+    {
+      "name": "clearable",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "",
+      "type": "SwitchValue | null | (() => SwitchValue | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "edit-mode",
+      "description": "",
+      "type": "'direct' | 'click' | 'dblclick'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["direct", "click", "dblclick"],
+      "initial": "direct"
+    },
+    {
+      "name": "read-pretty",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "before-commit",
+      "description": "",
+      "type": "BeforeFieldCommit",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
     },
     {
       "name": "checked-value",
@@ -31,16 +104,20 @@
     {
       "name": "variant",
       "description": "",
-      "type": "\"circle\" | \"round\" | \"line\" | \"tonal\"",
-      "defaultValue": "'circle'",
+      "type": "\"default\" | \"outline\" | \"tonal\" | \"line\"",
+      "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "circle",
-        "round",
-        "line",
-        "tonal"
-      ],
-      "initial": "circle"
+      "options": ["default", "outline", "tonal", "line"],
+      "initial": "default"
+    },
+    {
+      "name": "shape",
+      "description": "",
+      "type": "\"default\" | \"rounded\" | \"pill\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": ["default", "rounded", "pill"],
+      "initial": "default"
     },
     {
       "name": "size",
@@ -48,25 +125,30 @@
       "type": "sm / md / lg",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "sm",
-        "md",
-        "lg"
-      ],
+      "options": ["sm", "md", "lg"],
       "initial": "sm"
+    },
+    {
+      "name": "status",
+      "description": "",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
     },
     {
       "name": "disabled",
       "description": "",
       "type": "boolean",
-      "defaultValue": "false",
+      "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "readonly",
       "description": "",
       "type": "boolean",
-      "defaultValue": "false",
+      "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
@@ -79,9 +161,9 @@
     {
       "name": "before-change",
       "description": "",
-      "type": "(nextValue: SwitchValue) => boolean / void / Promise<boolean / void>",
+      "type": "(payload, done, context) => boolean / void / Promise<boolean / void>",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "checked-text",
@@ -135,93 +217,29 @@
       "defaultValue": "true",
       "kind": "json",
       "initial": "true"
-    },
-    {
-      "name": "edit-mode",
-      "type": "'direct' | 'click' | 'dblclick'",
-      "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
-      "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
-      "initial": "direct"
-    },
-    {
-      "name": "read-pretty",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
-      "kind": "boolean"
-    },
-    {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "open",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "default-open",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"body\""
     }
   ],
-  "events": [
-    "click",
-    "update:modelValue",
-    "change",
-    "focus",
-    "blur",
-    "update:open"
-  ],
+  "events": ["click", "update:modelValue", "change", "focus", "blur", "update:open"],
   "scenarios": [
     {
       "name": "model-value",
       "kind": "prop",
-      "demos": [
-        "events.vue"
-      ]
+      "demos": ["events.vue"]
     },
     {
-      "name": "checked-value",
+      "name": "default-value",
       "kind": "prop",
-      "demos": [
-        "custom-value.vue"
-      ]
+      "demos": ["basic.vue", "loading.vue"]
     },
     {
-      "name": "unchecked-value",
+      "name": "empty-value",
       "kind": "prop",
-      "demos": [
-        "custom-value.vue"
-      ]
+      "demos": []
     },
     {
-      "name": "before-change",
+      "name": "empty-values",
       "kind": "prop",
-      "demos": [
-        "switch-interception.vue"
-      ]
+      "demos": []
     },
     {
       "name": "before-commit",
@@ -229,54 +247,46 @@
       "demos": []
     },
     {
+      "name": "checked-value",
+      "kind": "prop",
+      "demos": ["custom-value.vue"]
+    },
+    {
+      "name": "unchecked-value",
+      "kind": "prop",
+      "demos": ["custom-value.vue"]
+    },
+    {
+      "name": "before-change",
+      "kind": "prop",
+      "demos": ["switch-interception.vue"]
+    },
+    {
       "name": "checked",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "custom-color.vue",
-        "custom-icon.vue",
-        "custom-text.vue",
-        "custom-value.vue",
-        "state-lab.vue",
-        "loading.vue"
-      ]
+      "demos": ["custom-color.vue", "custom-icon.vue", "custom-text.vue", "custom-value.vue"]
     },
     {
       "name": "unchecked",
       "kind": "slot",
-      "demos": [
-        "custom-color.vue",
-        "custom-icon.vue",
-        "custom-text.vue",
-        "custom-value.vue"
-      ]
+      "demos": ["custom-color.vue", "custom-icon.vue", "custom-text.vue", "custom-value.vue"]
     },
     {
       "name": "checked-icon",
       "kind": "slot",
-      "demos": [
-        "custom-icon.vue"
-      ]
+      "demos": ["custom-icon.vue"]
     },
     {
       "name": "unchecked-icon",
       "kind": "slot",
-      "demos": [
-        "custom-icon.vue"
-      ]
+      "demos": ["custom-icon.vue"]
     }
   ],
-  "slotNames": [
-    "checked",
-    "unchecked",
-    "checked-icon",
-    "unchecked-icon"
-  ],
+  "slotNames": ["checked", "unchecked", "checked-icon", "unchecked-icon"],
   "slotDefaults": {
     "checked": false,
     "unchecked": false,
     "checked-icon": false,
     "unchecked-icon": false
-  },
-  "methodNames": []
+  }
 }

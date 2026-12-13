@@ -1,28 +1,62 @@
-@import "../../style/theme/local-scope.less";
-@import "../../style/theme/index.less";
+@import '../../style/theme/local-scope.less';
+@import '../../style/theme/index.less';
 
 :root {
   --c-tag-fade-duration: var(--c-sys-motion-duration-fast);
-  // default(filled): palette-1 surface + readable system content; border transparent
-  --c-tag-status-primary-bg-color: rgb(var(--c-primary-1));
-  --c-tag-status-primary-text-color: var(--c-sys-color-content-brand);
-  --c-tag-status-secondary-bg-color: rgb(var(--c-gray-2));
-  --c-tag-status-secondary-text-color: var(--c-sys-color-content-secondary);
-  --c-tag-status-tertiary-bg-color: rgb(var(--c-gray-1));
-  --c-tag-status-tertiary-text-color: var(--c-sys-color-content-secondary);
-  --c-tag-status-info-bg-color: rgb(var(--c-blue-1));
-  --c-tag-status-info-text-color: var(--c-sys-color-content-info);
-  --c-tag-status-success-bg-color: rgb(var(--c-success-1));
-  --c-tag-status-success-text-color: var(--c-sys-color-content-success);
-  --c-tag-status-warning-bg-color: rgb(var(--c-warning-1));
-  --c-tag-status-warning-text-color: var(--c-sys-color-content-warning);
-  --c-tag-status-danger-bg-color: rgb(var(--c-danger-1));
-  --c-tag-status-danger-text-color: var(--c-sys-color-content-danger);
+  // variant=default (solid filled)
+  --c-tag-variant-default-default-bg-color: var(--c-color-black);
+  --c-tag-variant-default-default-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-primary-bg-color: var(--c-sys-color-action-primary);
+  --c-tag-status-primary-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-secondary-bg-color: rgb(var(--c-gray-7));
+  --c-tag-status-secondary-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-tertiary-bg-color: rgb(var(--c-gray-6));
+  --c-tag-status-tertiary-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-info-bg-color: var(--c-sys-color-status-info);
+  --c-tag-status-info-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-success-bg-color: var(--c-sys-color-status-success);
+  --c-tag-status-success-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-warning-bg-color: var(--c-sys-color-status-warning);
+  --c-tag-status-warning-text-color: var(--c-sys-color-content-on-dark);
+  --c-tag-status-danger-bg-color: var(--c-sys-color-status-danger);
+  --c-tag-status-danger-text-color: var(--c-sys-color-content-on-dark);
+
+  // variant=tonal (translucent tonal surface + readable system content)
+  --c-tag-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--c-sys-color-content-brand) 12%, transparent);
+  --c-tag-variant-tonal-status-primary-text-color: var(--c-sys-color-content-brand);
+  --c-tag-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-secondary) 7%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-secondary-text-color: var(--c-sys-color-content-secondary);
+  --c-tag-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-tertiary) 5%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-tertiary-text-color: var(--c-sys-color-content-tertiary);
+  --c-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent);
+  --c-tag-variant-tonal-status-info-text-color: var(--c-sys-color-content-info);
+  --c-tag-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-success) 12%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-success-text-color: var(--c-sys-color-content-success);
+  --c-tag-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-warning) 12%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-warning-text-color: var(--c-sys-color-content-warning);
+  --c-tag-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent);
+  --c-tag-variant-tonal-status-danger-text-color: var(--c-sys-color-content-danger);
 
   // outline: 透明背景 + 同色文字与描边
   --c-tag-variant-outline-status-primary-color: var(--c-sys-color-content-brand);
   --c-tag-variant-outline-status-secondary-color: var(--c-sys-color-content-secondary);
-  --c-tag-variant-outline-status-tertiary-color: var(--c-sys-color-content-secondary);
+  --c-tag-variant-outline-status-tertiary-color: var(--c-sys-color-content-tertiary);
   --c-tag-variant-outline-status-info-color: var(--c-sys-color-content-info);
   --c-tag-variant-outline-status-success-color: var(--c-sys-color-content-success);
   --c-tag-variant-outline-status-warning-color: var(--c-sys-color-content-warning);
@@ -32,17 +66,16 @@
 
   --c-tag-border-width: 1px;
   --c-tag-border-type: solid;
-  --c-tag-padding-horizontal: var(~"--c-spacing-4");
+  --c-tag-padding-horizontal: var(~'--c-spacing-4');
   --c-tag-padding-vertical: 0;
-  --c-tag-icon-margin-right: var(~"--c-spacing-2");
-  --c-tag-text-font-weight: var(~"--c-font-weight-500");
+  --c-tag-icon-margin-right: var(~'--c-spacing-2');
+  --c-tag-text-font-weight: var(~'--c-font-weight-500');
   --c-tag-border-radius: var(--c-sys-radius-sm);
-  --c-tag-round-radius: 100px;
-  --c-tag-size-xs: var(~"--c-size-4");
-  --c-tag-size-sm: var(~"--c-size-5");
-  --c-tag-size-md: var(~"--c-size-6");
-  --c-tag-size-lg: var(~"--c-size-7");
-  --c-tag-size-xl: var(~"--c-size-8");
+  --c-tag-size-xs: var(~'--c-size-4');
+  --c-tag-size-sm: var(~'--c-size-5');
+  --c-tag-size-md: var(~'--c-size-6');
+  --c-tag-size-lg: var(~'--c-size-7');
+  --c-tag-size-xl: var(~'--c-size-8');
   --c-tag-size-xs-font-size: var(--c-sys-font-size-xs);
   --c-tag-size-sm-font-size: var(--c-sys-font-size-xs);
   --c-tag-size-md-font-size: var(--c-sys-font-size-xs);
@@ -50,95 +83,124 @@
   --c-tag-size-xl-font-size: var(--c-sys-font-size-md);
   --c-tag-bg-not-checked-hover: var(--c-sys-color-state-hover);
   --c-tag-custom-text-color: var(--c-sys-color-content-on-dark);
-  --c-tag-default-bg: var(--c-sys-color-state-hover);
-  --c-tag-default-bg-hover: var(~"--c-color-fill-3");
+  --c-tag-default-bg: color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent);
+  --c-tag-default-bg-hover: var(~'--c-color-fill-3');
   --c-tag-default-icon-color: var(--c-sys-color-content-secondary);
   --c-tag-default-text-color: var(--c-sys-color-content-primary);
   --c-tag-default-border-color: transparent;
   --c-tag-default-border-color-hover: transparent;
-  --c-tag-red-bg: rgb(var(~"--c-red-1"));
-  --c-tag-red-bg-hover: rgb(var(~"--c-red-2"));
+  --c-tag-red-bg: rgb(var(~'--c-red-1'));
+  --c-tag-red-bg-hover: rgb(var(~'--c-red-2'));
   --c-tag-red-border-color: transparent;
   --c-tag-red-border-color-hover: transparent;
   --c-tag-red-icon-color: rgb(var(--c-red-6));
   --c-tag-red-text-color: rgb(var(--c-red-6));
-  --c-tag-orangered-bg: rgb(var(~"--c-orangered-1"));
-  --c-tag-orangered-bg-hover: rgb(var(~"--c-orangered-2"));
+  --c-tag-orangered-bg: rgb(var(~'--c-orangered-1'));
+  --c-tag-orangered-bg-hover: rgb(var(~'--c-orangered-2'));
   --c-tag-orangered-border-color: transparent;
   --c-tag-orangered-border-color-hover: transparent;
   --c-tag-orangered-icon-color: rgb(var(--c-orangered-6));
   --c-tag-orangered-text-color: rgb(var(--c-orangered-6));
-  --c-tag-orange-bg: rgb(var(~"--c-orange-1"));
-  --c-tag-orange-bg-hover: rgb(var(~"--c-orange-2"));
+  --c-tag-orange-bg: rgb(var(~'--c-orange-1'));
+  --c-tag-orange-bg-hover: rgb(var(~'--c-orange-2'));
   --c-tag-orange-border-color: transparent;
   --c-tag-orange-border-color-hover: transparent;
   --c-tag-orange-icon-color: rgb(var(--c-orange-6));
   --c-tag-orange-text-color: rgb(var(--c-orange-6));
-  --c-tag-gold-bg: rgb(var(~"--c-gold-1"));
+  --c-tag-gold-bg: rgb(var(~'--c-gold-1'));
   --c-tag-gold-bg-hover: rgb(var(--c-gold-2));
   --c-tag-gold-border-color: transparent;
   --c-tag-gold-border-color-hover: transparent;
   --c-tag-gold-icon-color: rgb(var(--c-gold-6));
   --c-tag-gold-text-color: rgb(var(--c-gold-6));
-  --c-tag-lime-bg: rgb(var(~"--c-lime-1"));
-  --c-tag-lime-bg-hover: rgb(var(~"--c-lime-2"));
+  --c-tag-lime-bg: rgb(var(~'--c-lime-1'));
+  --c-tag-lime-bg-hover: rgb(var(~'--c-lime-2'));
   --c-tag-lime-border-color: transparent;
   --c-tag-lime-border-color-hover: transparent;
   --c-tag-lime-icon-color: rgb(var(--c-lime-6));
   --c-tag-lime-text-color: rgb(var(--c-lime-6));
-  --c-tag-green-bg: rgb(var(~"--c-green-1"));
-  --c-tag-green-bg-hover: rgb(var(~"--c-green-2"));
+  --c-tag-green-bg: rgb(var(~'--c-green-1'));
+  --c-tag-green-bg-hover: rgb(var(~'--c-green-2'));
   --c-tag-green-border-color: transparent;
   --c-tag-green-border-color-hover: transparent;
   --c-tag-green-icon-color: rgb(var(--c-green-6));
   --c-tag-green-text-color: rgb(var(--c-green-6));
-  --c-tag-cyan-bg: rgb(var(~"--c-cyan-1"));
-  --c-tag-cyan-bg-hover: rgb(var(~"--c-cyan-2"));
+  --c-tag-cyan-bg: rgb(var(~'--c-cyan-1'));
+  --c-tag-cyan-bg-hover: rgb(var(~'--c-cyan-2'));
   --c-tag-cyan-border-color: transparent;
   --c-tag-cyan-border-color-hover: transparent;
   --c-tag-cyan-icon-color: rgb(var(--c-cyan-6));
   --c-tag-cyan-text-color: rgb(var(--c-cyan-6));
-  --c-tag-blue-bg: rgb(var(~"--c-blue-1"));
-  --c-tag-blue-bg-hover: rgb(var(~"--c-blue-2"));
+  --c-tag-blue-bg: rgb(var(~'--c-blue-1'));
+  --c-tag-blue-bg-hover: rgb(var(~'--c-blue-2'));
   --c-tag-blue-border-color: transparent;
   --c-tag-blue-border-color-hover: transparent;
   --c-tag-blue-icon-color: rgb(var(--c-blue-6));
   --c-tag-blue-text-color: rgb(var(--c-blue-6));
-  --c-tag-brand-bg: rgb(var(~"--c-brand-1"));
-  --c-tag-brand-bg-hover: rgb(var(~"--c-brand-2"));
+  --c-tag-brand-bg: rgb(var(~'--c-brand-1'));
+  --c-tag-brand-bg-hover: rgb(var(~'--c-brand-2'));
   --c-tag-brand-border-color: transparent;
   --c-tag-brand-border-color-hover: transparent;
   --c-tag-brand-icon-color: rgb(var(--c-brand-6));
   --c-tag-brand-text-color: rgb(var(--c-brand-6));
-  --c-tag-purple-bg: rgb(var(~"--c-purple-1"));
-  --c-tag-purple-bg-hover: rgb(var(~"--c-purple-2"));
+  --c-tag-purple-bg: rgb(var(~'--c-purple-1'));
+  --c-tag-purple-bg-hover: rgb(var(~'--c-purple-2'));
   --c-tag-purple-border-color: transparent;
   --c-tag-purple-border-color-hover: transparent;
   --c-tag-purple-icon-color: rgb(var(--c-purple-6));
   --c-tag-purple-text-color: rgb(var(--c-purple-6));
-  --c-tag-pinkpurple-bg: rgb(var(~"--c-pinkpurple-1"));
-  --c-tag-pinkpurple-bg-hover: rgb(var(~"--c-pinkpurple-2"));
+  --c-tag-pinkpurple-bg: rgb(var(~'--c-pinkpurple-1'));
+  --c-tag-pinkpurple-bg-hover: rgb(var(~'--c-pinkpurple-2'));
   --c-tag-pinkpurple-border-color: transparent;
   --c-tag-pinkpurple-border-color-hover: transparent;
   --c-tag-pinkpurple-icon-color: rgb(var(--c-pinkpurple-6));
   --c-tag-pinkpurple-text-color: rgb(var(--c-pinkpurple-6));
-  --c-tag-magenta-bg: rgb(var(~"--c-magenta-1"));
-  --c-tag-magenta-bg-hover: rgb(var(~"--c-magenta-2"));
+  --c-tag-magenta-bg: rgb(var(~'--c-magenta-1'));
+  --c-tag-magenta-bg-hover: rgb(var(~'--c-magenta-2'));
   --c-tag-magenta-border-color: transparent;
   --c-tag-magenta-border-color-hover: transparent;
   --c-tag-magenta-icon-color: rgb(var(--c-magenta-6));
   --c-tag-magenta-text-color: rgb(var(--c-magenta-6));
-  --c-tag-gray-bg: rgb(var(~"--c-gray-2"));
-  --c-tag-gray-bg-hover: rgb(var(~"--c-gray-3"));
+  --c-tag-gray-bg: rgb(var(~'--c-gray-2'));
+  --c-tag-gray-bg-hover: rgb(var(~'--c-gray-3'));
   --c-tag-gray-border-color: transparent;
   --c-tag-gray-border-color-hover: transparent;
   --c-tag-gray-icon-color: var(--c-sys-color-content-secondary);
   --c-tag-gray-text-color: var(--c-sys-color-content-secondary);
-  --c-tag-close-margin-left: var(~"--c-spacing-2");
+  --c-tag-close-margin-left: var(~'--c-spacing-2');
   --c-tag-close-font-size: var(--c-sys-font-size-xs);
 }
 
-:root[cedar-theme="dark"] {
+:root[cedar-theme='dark'] {
+  --c-tag-default-bg: color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent);
+  --c-tag-variant-default-default-bg-color: rgb(var(--c-gray-9));
+  --c-tag-variant-default-default-text-color: var(--c-sys-color-content-on-bright);
+  --c-tag-status-secondary-bg-color: rgb(var(--c-gray-4));
+  --c-tag-status-tertiary-bg-color: rgb(var(--c-gray-2));
+  --c-tag-status-tertiary-text-color: var(--c-sys-color-content-primary);
+  --c-tag-variant-tonal-status-primary-bg-color: color-mix(in srgb, var(--c-sys-color-content-brand) 18%, transparent);
+  --c-tag-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 8%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 4%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent);
+  --c-tag-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-success) 18%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-warning) 18%,
+    transparent
+  );
+  --c-tag-variant-tonal-status-danger-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent);
   @preset-colors: red, orangered, orange, gold, lime, green, cyan, blue, brand, purple, pinkpurple, magenta, gray;
   each(@preset-colors, {
     --c-tag-@{value}-bg: ~'rgba(var(--c-@{value}-6), 0.2)';

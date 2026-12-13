@@ -181,13 +181,20 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-border-width` | `1px` | `border` |
 | `--c-alert-close-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-alert-close-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
+| `--c-alert-default-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-alert-default-default-bg` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-alert-default-default-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-alert-default-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-alert-default-solid-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-alert-default-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-alert-default-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
 | `--c-alert-font-size-content` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-alert-font-size-title` | `var(--c-sys-font-size-lg)` | `font-size` |
+| `--c-alert-font-size-title` | `var(--c-sys-font-size-lg)` | `font-size`, `min-height` |
 | `--c-alert-font-weight-title` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-alert-icon-margin-right` | `var(--c-sys-space-4)` | `margin-inline-end` |
 | `--c-alert-icon-size` | `16px` | `font-size` |
 | `--c-alert-line-height` | `1.5715` | `line-height` |
-| `--c-alert-line-height-title` | `1.5` | `line-height` |
+| `--c-alert-line-height-title` | `1.5` | `line-height`, `min-height` |
 | `--c-alert-outline-danger-border` | `var(--c-sys-color-status-danger)` | `border-color` |
 | `--c-alert-outline-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-outline-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
@@ -217,13 +224,13 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-standard-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
 | `--c-alert-standard-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-default-bg` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-default-bg` | `color-mix(in srgb, rgb(var(--c-gray-2)) 60%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-default-border` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-alert-standard-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
-| `--c-alert-standard-info-border` | `rgb(var(--c-blue-3))` | `border-color` |
+| `--c-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--c-info-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-info-border` | `rgb(var(--c-info-3))` | `border-color` |
 | `--c-alert-standard-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-info-icon` | `var(--c-sys-color-status-info)` | `color` |
 | `--c-alert-standard-info-title` | `var(--c-sys-color-content-primary)` | `color` |
@@ -238,23 +245,23 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-standard-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
 | `--c-alert-standard-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-alert-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-top` |
-| `--c-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-alert-tonal-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
 | `--c-alert-tonal-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-alert-tonal-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-alert-tonal-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-info-icon` | `var(--c-sys-color-status-info)` | `color` |
 | `--c-alert-tonal-info-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-alert-tonal-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-success-icon` | `var(--c-sys-color-status-success)` | `color` |
 | `--c-alert-tonal-success-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-alert-tonal-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
 | `--c-alert-tonal-warning-title` | `var(--c-sys-color-content-primary)` | `color` |

@@ -15,6 +15,12 @@ Keyboard and pointer rating selection.
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ### Readonly
 
 - `readonly`: Displays the current value without allowing edits.
@@ -95,6 +101,7 @@ before-commit uses ({ value, previousValue }, done, { signal }). Return a boolea
 | clearable      | Click the current score again to clear; keyboard boundaries do not clear                                                                                                       | boolean                          | false         |
 | grading        | Fixed five-face rating; overrides slots and icon props                                                                                                                         | boolean                          | false         |
 | disabled       | Disable interaction; inherits Form when omitted                                                                                                                                | boolean                          | undefined     |
+| status         | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                  | `SemanticStatus`                 | undefined     |
 | readonly       | Focusable but not editable; inherits Form when omitted                                                                                                                         | boolean                          | undefined     |
 | aria-label     | Accessible business label                                                                                                                                                      | string                           | undefined     |
 | size           | Icon dimension: number/numeric string in px, otherwise CSS length                                                                                                              | number \| string                 | Style default |
@@ -171,6 +178,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-rate-min-height`                 | `var(--c-size-md)`                             | `min-height`              |
 | `--c-rate-scale-duration`             | `var(--c-transition-duration-4)`               | `animation`               |
 | `--c-rate-size`                       | `var(--c-font-size-title-3)`                   | `font-size`               |
+| `--c-rate-status-danger-color`        | `var(--c-sys-color-status-danger)`             | `color`                   |
+| `--c-rate-status-default-color`       | `var(--c-sys-color-content-primary)`           | `color`                   |
+| `--c-rate-status-info-color`          | `var(--c-sys-color-status-info)`               | `color`                   |
+| `--c-rate-status-primary-color`       | `var(--c-sys-color-action-primary)`            | `color`                   |
+| `--c-rate-status-secondary-color`     | `var(--c-sys-color-content-secondary)`         | `color`                   |
+| `--c-rate-status-success-color`       | `var(--c-sys-color-status-success)`            | `color`                   |
+| `--c-rate-status-tertiary-color`      | `var(--c-sys-color-content-tertiary)`          | `color`                   |
+| `--c-rate-status-warning-color`       | `var(--c-sys-color-status-warning)`            | `color`                   |
 | `--c-rate-transition-duration`        | `var(--c-transition-duration-2)`               | `transition`              |
 | `--c-rate-transition-timing-function` | `var(--c-transition-timing-function-standard)` | `animation`, `transition` |
 

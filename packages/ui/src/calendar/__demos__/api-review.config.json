@@ -5,16 +5,42 @@
       "description": "绑定值",
       "type": "date",
       "defaultValue": "undefined",
-      "kind": "date",
-      "initial": "2026-10-21"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
       "description": "默认值（非受控状态）",
       "type": "date",
       "defaultValue": "undefined",
-      "kind": "date",
-      "initial": "2026-10-21"
+      "kind": "scenario"
+    },
+    {
+      "name": "allow-select",
+      "description": "是否允许选择日期",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "panel",
+      "description": "是否使用紧凑面板",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "panel-width",
+      "description": "紧凑面板宽度，单位为像素",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    },
+    {
+      "name": "panel-today-btn",
+      "description": "是否显示面板底部今天按钮",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
       "name": "mode",
@@ -22,10 +48,7 @@
       "type": "'month' | 'year'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "month",
-        "year"
-      ],
+      "options": ["month", "year"],
       "initial": "month"
     },
     {
@@ -34,10 +57,7 @@
       "type": "'month' | 'year'",
       "defaultValue": "'month'",
       "kind": "enum",
-      "options": [
-        "month",
-        "year"
-      ],
+      "options": ["month", "year"],
       "initial": "month"
     },
     {
@@ -45,8 +65,7 @@
       "description": "显示的模式",
       "type": "('month' | 'year')[]",
       "defaultValue": "() => ['month', 'year']",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "day-start-of-week",
@@ -54,10 +73,7 @@
       "type": "0 | 1",
       "defaultValue": "0",
       "kind": "enum",
-      "options": [
-        "0",
-        "1"
-      ],
+      "options": ["0", "1"],
       "initial": "0"
     },
     {
@@ -66,42 +82,9 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
-    },
-    {
-      "name": "allow-select",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "panel",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "panel-width",
-      "type": "number",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "number"
-    },
-    {
-      "name": "panel-today-btn",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
     }
   ],
-  "events": [
-    "change",
-    "panel-change",
-    "update:modelValue",
-    "update:mode"
-  ],
+  "events": ["change", "update:mode", "panel-change", "update:modelValue"],
   "scenarios": [
     {
       "name": "model-value",
@@ -116,31 +99,21 @@
     {
       "name": "modes",
       "kind": "prop",
-      "demos": [
-        "modes.vue"
-      ]
+      "demos": ["modes.en-US.vue", "modes.vue"]
     },
     {
       "name": "header",
       "kind": "slot",
-      "demos": [
-        "custom-header.vue"
-      ]
+      "demos": ["custom-header.en-US.vue", "custom-header.vue"]
     },
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "custom-cell.vue",
-        "modes.vue"
-      ]
+      "demos": ["custom-cell.en-US.vue", "custom-cell.vue", "modes.en-US.vue", "modes.vue"]
     }
   ],
-  "slotNames": [
-    "header"
-  ],
+  "slotNames": ["header"],
   "slotDefaults": {
     "header": false
-  },
-  "methodNames": []
+  }
 }
