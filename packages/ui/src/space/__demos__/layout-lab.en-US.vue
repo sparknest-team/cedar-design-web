@@ -18,7 +18,7 @@ const __demoLayout = __demoReactive({
             { label: 'row', value: 'row' },
             { label: 'column', value: 'column' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
@@ -33,7 +33,7 @@ const __demoLayout = __demoReactive({
             { label: 'baseline', value: 'baseline' },
             { label: 'stretch', value: 'stretch' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>

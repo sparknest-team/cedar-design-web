@@ -12,8 +12,7 @@
       "description": "设置路径",
       "type": "BreadcrumbRoute[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "separator",
@@ -21,87 +20,46 @@
       "type": "string | number",
       "defaultValue": "'/'",
       "kind": "scalar"
-    },
-    {
-      "name": "BreadcrumbRoute.label",
-      "description": "routes.0 · 面包屑名称",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "routes",
-        0,
-        "label"
-      ]
-    },
-    {
-      "name": "BreadcrumbRoute.path",
-      "description": "routes.0 · 跳转路径(a标签的href)",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "routes",
-        0,
-        "path"
-      ]
-    },
-    {
-      "name": "BreadcrumbRoute.children",
-      "description": "routes.0 · 下拉菜单展示项",
-      "type": "{label:string,path:string}[]",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]",
-      "path": [
-        "routes",
-        0,
-        "children"
-      ]
     }
   ],
-  "events": [],
+  "events": ["select", "click"],
   "scenarios": [
     {
       "name": "routes",
       "kind": "prop",
-      "demos": [
-        "droplist.vue",
-        "max-count.vue",
-        "routes.vue"
-      ]
+      "demos": ["droplist.vue", "max-count.en-US.vue", "max-count.vue", "routes.vue"]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": ["droplist.vue", "max-count.en-US.vue", "max-count.vue", "routes.vue"]
     },
     {
       "name": "more-icon",
       "kind": "slot",
-      "demos": [
-        "max-count.vue"
-      ]
+      "demos": ["max-count.en-US.vue", "max-count.vue"]
     },
     {
       "name": "item-render",
       "kind": "slot",
-      "demos": [
-        "routes.vue"
-      ]
+      "demos": ["routes.vue"]
     },
     {
       "name": "separator",
       "kind": "slot",
-      "demos": [
-        "custom-split.vue"
-      ]
+      "demos": ["custom-split.vue"]
+    },
+    {
+      "name": "droplist",
+      "kind": "slot",
+      "demos": ["droplist.vue"]
     }
   ],
-  "slotNames": [
-    "more-icon",
-    "item-render",
-    "separator"
-  ],
+  "slotNames": ["more-icon", "item-render", "separator", "droplist"],
   "slotDefaults": {
     "more-icon": false,
     "item-render": false,
-    "separator": false
-  },
-  "methodNames": []
+    "separator": false,
+    "droplist": false
+  }
 }

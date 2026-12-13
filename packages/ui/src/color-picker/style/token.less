@@ -1,4 +1,4 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 @import '../../style/theme/index.less';
 
 :root {
@@ -6,6 +6,7 @@
   --c-color-picker-preview-size-sm: 22px;
   --c-color-picker-preview-size-md: var(~'--c-size-6');
   --c-color-picker-preview-size-lg: 26px;
+  --c-color-picker-preview-size-xl: 32px;
 
   --c-color-picker-preview-border-size: var(~'--c-border-width-1');
   --c-color-picker-preview-border-color: var(~'--c-color-border-2');
@@ -25,6 +26,10 @@
     var(~'--c-spacing-2');
   --c-color-picker-input-size-lg-padding: calc(
       (var(~'--c-field-size-lg-height') - var(~'--c-color-picker-preview-size-lg')) / 2
+    )
+    var(~'--c-spacing-3');
+  --c-color-picker-input-size-xl-padding: calc(
+      (var(~'--c-field-size-xl-height') - var(~'--c-color-picker-preview-size-xl')) / 2
     )
     var(~'--c-spacing-3');
 
@@ -74,4 +79,12 @@
   --c-color-picker-panel-block-border-radius: var(~'--c-border-radius-sm');
 
   --c-color-picker-panel-border-color: var(~'--c-color-border-2');
+  --c-color-picker-error-color: var(--c-sys-color-status-danger);
+  --c-color-picker-status-primary-color: var(--c-sys-color-action-primary);
+  --c-color-picker-status-secondary-color: var(--c-sys-color-content-secondary);
+  --c-color-picker-status-tertiary-color: var(--c-sys-color-content-tertiary);
+  --c-color-picker-status-info-color: var(--c-sys-color-status-info);
+  --c-color-picker-status-success-color: var(--c-sys-color-status-success);
+  --c-color-picker-status-warning-color: var(--c-sys-color-status-warning);
+  --c-color-picker-status-danger-color: var(--c-sys-color-status-danger);
 }

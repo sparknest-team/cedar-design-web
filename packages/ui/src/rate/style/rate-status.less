@@ -1,0 +1,17 @@
+.c-rate {
+  .rate-status(@status) {
+    &--status-@{status}:not(&--disabled):not(&--error) {
+      --c-internal-rate-active-color: var(~'--c-rate-status-@{status}-color');
+      --c-internal-rate-focus-color: var(~'--c-rate-status-@{status}-color');
+    }
+  }
+
+  .rate-status(default);
+  .rate-status(primary);
+  .rate-status(secondary);
+  .rate-status(tertiary);
+  .rate-status(info);
+  .rate-status(success);
+  .rate-status(warning);
+  .rate-status(danger);
+}

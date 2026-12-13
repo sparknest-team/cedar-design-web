@@ -15,11 +15,13 @@ Set theme variables on the container that receives the popup.
 
 <demo src="./__demos__/basic.vue"></demo>
 
+## Appearance and states
+
 ### Appearance
 
 Left and right corners stay fixed in RTL. Text, icons and actions follow reading direction.
 
-The service method selects the status: `Notification.default()`, `.info()`, `.success()`, `.warning()`, or `.error()`. Its `variant` option accepts `default`, `standard`, `text`, `outline`, or `tonal`. Omit the option for the original notification surface.
+The service method selects the status: `Notification.default()`, `.info()`, `.success()`, `.warning()`, or `.error()` (where `.error()` maps to `status: 'danger'`). Its `variant` option accepts `default`, `standard`, `text`, `outline`, or `tonal` (default `'standard'`).
 
 <demo src="./__demos__/variants.en-US.vue"></demo>
 
@@ -70,26 +72,27 @@ import { Notification, type NotificationInstance, type NotificationProps } from 
 
 ### NotificationConfig
 
-| Parameter            | Description                                                                                                                         | Type                                                     |            Default            | Version |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | :---------------------------: | :------ |
-| content              | Content                                                                                                                             | `RenderContent`                                          |              `-`              |         |
-| title                | Title                                                                                                                               | `RenderContent`                                          |              `-`              |         |
-| icon                 | Icon                                                                                                                                | `RenderFunction`                                         |              `-`              |         |
-| id                   | Unique id                                                                                                                           | `string`                                                 |              `-`              |         |
-| style                | Style                                                                                                                               | `CSSProperties`                                          |              `-`              |         |
-| class                | Class name                                                                                                                          | `ClassName`                                              |              `-`              |         |
-| position             | Physical corner of the notification itself in the viewport, default top-right. Corner values use vertical-first kebab-case spelling | `'top-left'\|'top-right'\|'bottom-left'\|'bottom-right'` |          `top-right`          |         |
-| variant              | Appearance variant                                                                                                                  | `NotificationVariant`                                    | Original notification surface |         |
-| showIcon             | Whether to show the icon                                                                                                            | `boolean`                                                |            `true`             |         |
-| closable             | Whether closable                                                                                                                    | `boolean`                                                |            `false`            |         |
-| duration             | Display duration in `ms`                                                                                                            | `number`                                                 |            `3000`             |         |
-| footer               | Footer content                                                                                                                      | `RenderFunction`                                         |              `-`              | 2.25.0  |
-| closeIcon            | Close-button icon                                                                                                                   | `RenderFunction`                                         |              `-`              |         |
-| closeIconElement     | Close-button element                                                                                                                | `RenderFunction`                                         |              `-`              |         |
-| closeButtonAriaLabel | Accessible name for the close button                                                                                                | `string`                                                 |     `Close notification`      |         |
-| onClose              | Close callback                                                                                                                      | `(id: number \| string) => void`                         |              `-`              |         |
+| Parameter            | Description                                                                                                                         | Type                                                        |       Default        | Version |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | :------------------: | :------ |
+| content              | Content                                                                                                                             | `RenderContent`                                             |         `-`          |         |
+| title                | Title                                                                                                                               | `RenderContent`                                             |         `-`          |         |
+| icon                 | Icon                                                                                                                                | `RenderFunction`                                            |         `-`          |         |
+| id                   | Unique id                                                                                                                           | `string`                                                    |         `-`          |         |
+| style                | Style                                                                                                                               | `CSSProperties`                                             |         `-`          |         |
+| class                | Class name                                                                                                                          | `ClassName`                                                 |         `-`          |         |
+| position             | Physical corner of the notification itself in the viewport, default top-right. Corner values use vertical-first kebab-case spelling | `'top-left'\|'top-right'\|'bottom-left'\|'bottom-right'`    |     `top-right`      |         |
+| status               | Semantic status (`.error()` maps to `'danger'`)                                                                                     | `'default' \| 'info' \| 'success' \| 'warning' \| 'danger'` |     `'default'`      |         |
+| variant              | Appearance variant                                                                                                                  | `NotificationVariant`                                       |     `'standard'`     |         |
+| showIcon             | Whether to show the icon                                                                                                            | `boolean`                                                   |        `true`        |         |
+| closable             | Whether closable                                                                                                                    | `boolean`                                                   |       `false`        |         |
+| duration             | Display duration in `ms`                                                                                                            | `number`                                                    |        `3000`        |         |
+| footer               | Footer content                                                                                                                      | `RenderFunction`                                            |         `-`          | 2.25.0  |
+| closeIcon            | Close-button icon                                                                                                                   | `RenderFunction`                                            |         `-`          |         |
+| closeIconElement     | Close-button element                                                                                                                | `RenderFunction`                                            |         `-`          |         |
+| closeButtonAriaLabel | Accessible name for the close button                                                                                                | `string`                                                    | `Close notification` |         |
+| onClose              | Close callback                                                                                                                      | `(id: number \| string) => void`                            |         `-`          |         |
 
-`NotificationConfig` configures service calls; `NotificationProps` describes the underlying view fields `type` (default: `default`), `variant`, `showIcon`, `closable`, `duration`, `resetOnUpdate`, and `closeButtonAriaLabel` and is not the service configuration. Updating an active ID resets its timer only when `duration` is explicitly supplied; otherwise the current timer continues.
+`NotificationConfig` configures service calls; `NotificationProps` describes the underlying view fields `status` (default: `default`), `variant` (default: `standard`), `showIcon`, `closable`, `duration`, `resetOnUpdate`, and `closeButtonAriaLabel` and is not the service configuration. Updating an active ID resets its timer only when `duration` is explicitly supplied; otherwise the current timer continues.
 
 ### NotificationReturn
 
@@ -104,7 +107,7 @@ import type {
   NotificationConfig,
   NotificationInstance,
   NotificationReturn,
-  NotificationType,
+  NotificationStatus,
   NotificationVariant,
 } from '@cedar-design/ui-vue'
 ```
@@ -121,66 +124,77 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                            | Default / condition                             | Affected styles      |
-| --------------------------------------------------- | ----------------------------------------------- | -------------------- |
-| `--c-notification-border-radius`                    | `var(--c-border-radius-md)`                     | `border-radius`      |
-| `--c-notification-border-style`                     | `solid`                                         | `border`             |
-| `--c-notification-border-width`                     | `1px`                                           | `border`             |
-| `--c-notification-box-shadow`                       | `0 4px 12px rgba(0, 0, 0, 0.15)`                | `box-shadow`         |
-| `--c-notification-close-icon-color`                 | `var(--c-sys-color-content-secondary)`          | `color`              |
-| `--c-notification-close-icon-font-size`             | `12px`                                          | `font-size`          |
-| `--c-notification-close-icon-hover-size`            | `20px`                                          | `height`, `width`    |
-| `--c-notification-close-icon-right`                 | `var(--c-spacing-6)`                            | `inset-inline-end`   |
-| `--c-notification-close-icon-top`                   | `var(--c-spacing-6)`                            | `top`                |
-| `--c-notification-content-font-size`                | `var(--c-font-size-body-3)`                     | `font-size`          |
-| `--c-notification-error-bg`                         | `var(--c-sys-color-surface-overlay)`            | `background-color`   |
-| `--c-notification-error-border-color`               | `var(--c-sys-color-border-default)`             | `border-color`       |
-| `--c-notification-error-content-color`              | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-error-icon-color`                 | `var(--c-sys-color-content-danger)`             | `color`              |
-| `--c-notification-error-title-color`                | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-footer-margin-top`                | `var(--c-spacing-7)`                            | `margin-top`         |
-| `--c-notification-icon-font-size`                   | `24px`                                          | `font-size`          |
-| `--c-notification-icon-margin-right`                | `var(--c-spacing-7)`                            | `padding-inline-end` |
-| `--c-notification-info-bg`                          | `var(--c-sys-color-surface-overlay)`            | `background-color`   |
-| `--c-notification-info-border-color`                | `var(--c-sys-color-border-default)`             | `border-color`       |
-| `--c-notification-info-content-color`               | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-info-icon-color`                  | `var(--c-sys-color-content-info)`               | `color`              |
-| `--c-notification-info-title-color`                 | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-margin-bottom`                    | `var(--c-spacing-8)`                            | `margin-bottom`      |
-| `--c-notification-normal-bg`                        | `var(--c-sys-color-surface-overlay)`            | `background-color`   |
-| `--c-notification-normal-border-color`              | `var(--c-sys-color-border-default)`             | `border`             |
-| `--c-notification-normal-content-color`             | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-normal-icon-color`                | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-normal-title-color`               | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-padding-bottom`                   | `var(--c-spacing-8)`                            | `padding`            |
-| `--c-notification-padding-left`                     | `var(--c-spacing-8)`                            | `padding`, `width`   |
-| `--c-notification-padding-right`                    | `var(--c-spacing-8)`                            | `padding`, `width`   |
-| `--c-notification-padding-top`                      | `var(--c-spacing-8)`                            | `padding`            |
-| `--c-notification-success-bg`                       | `var(--c-sys-color-surface-overlay)`            | `background-color`   |
-| `--c-notification-success-border-color`             | `var(--c-sys-color-border-default)`             | `border-color`       |
-| `--c-notification-success-content-color`            | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-success-icon-color`               | `var(--c-sys-color-content-success)`            | `color`              |
-| `--c-notification-success-title-color`              | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-title-font-size`                  | `var(--c-font-size-title-1)`                    | `font-size`          |
-| `--c-notification-title-font-weight`                | `var(--c-font-weight-500)`                      | `font-weight`        |
-| `--c-notification-title-margin-bottom`              | `var(--c-spacing-2)`                            | `margin-top`         |
-| `--c-notification-transition-duration`              | `var(--c-transition-duration-2)`                | `transition`         |
-| `--c-notification-transition-duration-enter`        | `var(--c-transition-duration-4)`                | `transition`         |
-| `--c-notification-transition-duration-leave`        | `var(--c-transition-duration-3)`                | `transition`         |
-| `--c-notification-transition-timing-function`       | `var(--c-transition-timing-function-linear)`    | `transition`         |
-| `--c-notification-transition-timing-function-enter` | `var(--c-transition-timing-function-overshoot)` | `transition`         |
-| `--c-notification-transition-timing-function-leave` | `var(--c-transition-timing-function-standard)`  | `transition`         |
-| `--c-notification-warning-bg`                       | `var(--c-sys-color-surface-overlay)`            | `background-color`   |
-| `--c-notification-warning-border-color`             | `var(--c-sys-color-border-default)`             | `border-color`       |
-| `--c-notification-warning-content-color`            | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-warning-icon-color`               | `var(--c-sys-color-content-warning)`            | `color`              |
-| `--c-notification-warning-title-color`              | `var(--c-sys-color-content-primary)`            | `color`              |
-| `--c-notification-width`                            | `300px`                                         | `width`              |
-| `--c-notification-wrapper-margin-bottom`            | `var(--c-spacing-8)`                            | `bottom`             |
-| `--c-notification-wrapper-margin-left`              | `var(--c-spacing-8)`                            | `left`               |
-| `--c-notification-wrapper-margin-right`             | `var(--c-spacing-8)`                            | `right`              |
-| `--c-notification-wrapper-margin-top`               | `var(--c-spacing-8)`                            | `top`                |
-| `--c-notification-z-index`                          | `var(--c-z-index-notification)`                 | `z-index`            |
+| Variable                                            | Default / condition                                                                                                                                                                 | Affected styles      |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `--c-notification-border-radius`                    | `var(--c-border-radius-md)`                                                                                                                                                         | `border-radius`      |
+| `--c-notification-border-style`                     | `solid`                                                                                                                                                                             | `border`             |
+| `--c-notification-border-width`                     | `1px`                                                                                                                                                                               | `border`             |
+| `--c-notification-box-shadow`                       | `0 4px 12px rgba(0, 0, 0, 0.15)`                                                                                                                                                    | `box-shadow`         |
+| `--c-notification-close-icon-color`                 | `var(--c-sys-color-content-secondary)`                                                                                                                                              | `color`              |
+| `--c-notification-close-icon-font-size`             | `12px`                                                                                                                                                                              | `font-size`          |
+| `--c-notification-close-icon-hover-size`            | `20px`                                                                                                                                                                              | `height`, `width`    |
+| `--c-notification-close-icon-right`                 | `var(--c-spacing-6)`                                                                                                                                                                | `inset-inline-end`   |
+| `--c-notification-close-icon-top`                   | `var(--c-spacing-6)`                                                                                                                                                                | `top`                |
+| `--c-notification-content-font-size`                | `var(--c-font-size-body-3)`                                                                                                                                                         | `font-size`          |
+| `--c-notification-danger-bg`                        | `var(--c-sys-color-surface-overlay)`                                                                                                                                                | `background-color`   |
+| `--c-notification-danger-border-color`              | `var(--c-sys-color-border-default)`                                                                                                                                                 | `border-color`       |
+| `--c-notification-danger-content-color`             | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-danger-icon-color`                | `var(--c-sys-color-content-danger)`                                                                                                                                                 | `color`              |
+| `--c-notification-danger-title-color`               | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-default-danger-bg`                | `var(--c-sys-color-status-danger)`                                                                                                                                                  | `background-color`   |
+| `--c-notification-default-default-bg`               | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`)                                                                                                      | `background-color`   |
+| `--c-notification-default-default-color`            | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`)                                                                        | `color`              |
+| `--c-notification-default-info-bg`                  | `var(--c-sys-color-status-info)`                                                                                                                                                    | `background-color`   |
+| `--c-notification-default-success-bg`               | `var(--c-sys-color-status-success)`                                                                                                                                                 | `background-color`   |
+| `--c-notification-default-warning-bg`               | `var(--c-sys-color-status-warning)`                                                                                                                                                 | `background-color`   |
+| `--c-notification-footer-margin-top`                | `var(--c-spacing-7)`                                                                                                                                                                | `margin-top`         |
+| `--c-notification-icon-font-size`                   | `24px`                                                                                                                                                                              | `font-size`          |
+| `--c-notification-icon-margin-right`                | `var(--c-spacing-7)`                                                                                                                                                                | `padding-inline-end` |
+| `--c-notification-info-bg`                          | `var(--c-sys-color-surface-overlay)`                                                                                                                                                | `background-color`   |
+| `--c-notification-info-border-color`                | `var(--c-sys-color-border-default)`                                                                                                                                                 | `border-color`       |
+| `--c-notification-info-content-color`               | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-info-icon-color`                  | `var(--c-sys-color-content-info)`                                                                                                                                                   | `color`              |
+| `--c-notification-info-title-color`                 | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-margin-bottom`                    | `var(--c-spacing-8)`                                                                                                                                                                | `margin-bottom`      |
+| `--c-notification-normal-bg`                        | `var(--c-sys-color-surface-overlay)`                                                                                                                                                | `background-color`   |
+| `--c-notification-normal-border-color`              | `var(--c-sys-color-border-default)`                                                                                                                                                 | `border`             |
+| `--c-notification-normal-content-color`             | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-normal-icon-color`                | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-normal-title-color`               | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-padding-bottom`                   | `var(--c-spacing-8)`                                                                                                                                                                | `padding`            |
+| `--c-notification-padding-left`                     | `var(--c-spacing-8)`                                                                                                                                                                | `padding`, `width`   |
+| `--c-notification-padding-right`                    | `var(--c-spacing-8)`                                                                                                                                                                | `padding`, `width`   |
+| `--c-notification-padding-top`                      | `var(--c-spacing-8)`                                                                                                                                                                | `padding`            |
+| `--c-notification-success-bg`                       | `var(--c-sys-color-surface-overlay)`                                                                                                                                                | `background-color`   |
+| `--c-notification-success-border-color`             | `var(--c-sys-color-border-default)`                                                                                                                                                 | `border-color`       |
+| `--c-notification-success-content-color`            | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-success-icon-color`               | `var(--c-sys-color-content-success)`                                                                                                                                                | `color`              |
+| `--c-notification-success-title-color`              | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-title-font-size`                  | `var(--c-font-size-title-1)`                                                                                                                                                        | `font-size`          |
+| `--c-notification-title-font-weight`                | `var(--c-font-weight-500)`                                                                                                                                                          | `font-weight`        |
+| `--c-notification-title-margin-bottom`              | `var(--c-spacing-2)`                                                                                                                                                                | `margin-top`         |
+| `--c-notification-tonal-danger-bg`                  | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`)    | `background-color`   |
+| `--c-notification-tonal-default-bg`                 | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color`   |
+| `--c-notification-tonal-info-bg`                    | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`)        | `background-color`   |
+| `--c-notification-tonal-success-bg`                 | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`)  | `background-color`   |
+| `--c-notification-tonal-warning-bg`                 | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`)  | `background-color`   |
+| `--c-notification-transition-duration`              | `var(--c-transition-duration-2)`                                                                                                                                                    | `transition`         |
+| `--c-notification-transition-duration-enter`        | `var(--c-transition-duration-4)`                                                                                                                                                    | `transition`         |
+| `--c-notification-transition-duration-leave`        | `var(--c-transition-duration-3)`                                                                                                                                                    | `transition`         |
+| `--c-notification-transition-timing-function`       | `var(--c-transition-timing-function-linear)`                                                                                                                                        | `transition`         |
+| `--c-notification-transition-timing-function-enter` | `var(--c-transition-timing-function-overshoot)`                                                                                                                                     | `transition`         |
+| `--c-notification-transition-timing-function-leave` | `var(--c-transition-timing-function-standard)`                                                                                                                                      | `transition`         |
+| `--c-notification-warning-bg`                       | `var(--c-sys-color-surface-overlay)`                                                                                                                                                | `background-color`   |
+| `--c-notification-warning-border-color`             | `var(--c-sys-color-border-default)`                                                                                                                                                 | `border-color`       |
+| `--c-notification-warning-content-color`            | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-warning-icon-color`               | `var(--c-sys-color-content-warning)`                                                                                                                                                | `color`              |
+| `--c-notification-warning-title-color`              | `var(--c-sys-color-content-primary)`                                                                                                                                                | `color`              |
+| `--c-notification-width`                            | `300px`                                                                                                                                                                             | `width`              |
+| `--c-notification-wrapper-margin-bottom`            | `var(--c-spacing-8)`                                                                                                                                                                | `bottom`             |
+| `--c-notification-wrapper-margin-left`              | `var(--c-spacing-8)`                                                                                                                                                                | `left`               |
+| `--c-notification-wrapper-margin-right`             | `var(--c-spacing-8)`                                                                                                                                                                | `right`              |
+| `--c-notification-wrapper-margin-top`               | `var(--c-spacing-8)`                                                                                                                                                                | `top`                |
+| `--c-notification-z-index`                          | `var(--c-z-index-notification)`                                                                                                                                                     | `z-index`            |
 
 </div>
 

@@ -1,21 +1,17 @@
-import { fieldLoadingProps } from '../field-decorator/props'
-import { openTriggerTargetProp } from "../_components/picker-field/open-trigger";
-import { emptyValueProp } from "../_utils/empty-value";
+import type { PropType } from 'vue'
+import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
+import type { ComponentSize } from '../_utils/constant'
+import { componentSizes } from '../_utils/constant'
+import { emptyValueProp } from '../_utils/empty-value'
+import type { FormControlVariant } from '../_utils/form-control'
+import { formControlVariants } from '../_utils/form-control'
+import { popupContainerProp } from '../_utils/popup-container'
 import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
-import type { PropType } from "vue";
-import { fieldPresentationProps } from "../_components/field-presentation/props";
-import type { ComponentSize } from "../_utils/constant";
-import { componentSizes } from "../_utils/constant";
-import type { FormControlVariant } from "../_utils/form-control";
-import { formControlVariants } from "../_utils/form-control";
-import { popupContainerProp } from "../_utils/popup-container";
-import { fieldDecoratorProps } from "../field-decorator/props";
-import type { TriggerProps } from "../trigger/props";
-import type { TimePickerProps } from "./picker/props";
-import type {
-  TimePanelPresentationProps,
-  TimePopupPresentationProps,
-} from "./presentation-props";
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
+import type { TriggerProps } from '../trigger/props'
+import type { TimePickerProps } from './picker/props'
+import type { TimePanelPresentationProps, TimePopupPresentationProps } from './presentation-props'
 
 /** Inclusive 24-hour clock bounds, independent of display format. */
 export const timeProps = {
@@ -33,11 +29,6 @@ export const timeProps = {
   },
   /** 浮动提示；有 Form 外置标签时不启用。 */
   hint: fieldDecoratorProps.hint,
-  /** 是否显示边框或底线。 */
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
   /** 最早可选时间，HH:mm 或 HH:mm:ss，包含端点。 */
   min: String,
   /** 最晚可选时间，HH:mm 或 HH:mm:ss，包含端点。 */
@@ -66,6 +57,7 @@ export const timeProps = {
     type: String as PropType<ComponentSize>,
     validator: (value: ComponentSize) => componentSizes.includes(value),
   },
+  status: fieldDecoratorProps.status,
   /**
    * @zh 输入框变体
    * @en Input variant
@@ -74,18 +66,17 @@ export const timeProps = {
    */
   variant: {
     type: String as PropType<FormControlVariant>,
-    default: "outline",
-    validator: (value: FormControlVariant) =>
-      formControlVariants.includes(value),
+    default: undefined,
+    validator: (value: FormControlVariant) => formControlVariants.includes(value),
   },
   placeholder: String,
   format: String,
   use12Hours: Boolean,
   step: {
     type: Object as PropType<{
-      hour?: number;
-      minute?: number;
-      second?: number;
+      hour?: number
+      minute?: number
+      second?: number
     }>,
   },
   disabledHours: {
@@ -95,20 +86,14 @@ export const timeProps = {
     type: Function as PropType<(selectedHour?: number) => number[]>,
   },
   disabledSeconds: {
-    type: Function as PropType<
-      (selectedHour?: number, selectedMinute?: number) => number[]
-    >,
+    type: Function as PropType<(selectedHour?: number, selectedMinute?: number) => number[]>,
   },
   disableConfirm: Boolean,
   error: { type: Boolean, default: undefined },
   timePickerProps: {
-    type: Object as PropType<
-      TimePanelPresentationProps<
-        TimePickerProps & { class?: unknown; style?: StyleValue }
-      >
-    >,
+    type: Object as PropType<TimePanelPresentationProps<TimePickerProps & { class?: unknown; style?: StyleValue }>>,
     default: () => ({}),
   },
-};
+}
 
-export type TimeProps = import('../_utils/public-props').CompatiblePublicProps<typeof timeProps>;
+export type TimeProps = import('../_utils/public-props').CompatiblePublicProps<typeof timeProps>

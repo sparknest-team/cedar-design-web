@@ -33,6 +33,14 @@ Run `pnpm check:style-vars` before submitting changes.
 
 品牌字体入口：`--c-sys-font-family`（默认 `initial`，未设置时保留原字体回退）。字体文件由业务通过 `@font-face` 配置，组件库不隐式请求品牌 CDN。
 
+## Shape and corner radius
+
+Corner roundness and control geometry follow three orthogonal layers:
+
+1. **Theme & Design Tokens (`sys-radius-*` + component `*-radius`)**: Global brand and platform default corners belong in CSS tokens (`--c-sys-radius-sm | md | lg | pill` and component tokens such as `--c-button-border-radius`, `--c-tag-border-radius`, `--c-search-field-radius`). Switching between rectangular and capsule-default brand skins only changes token values without changing component templates.
+2. **Component `shape` prop**: Controls local geometric intent on an instance (`'default' | 'rounded' | 'pill' | 'circle'` on `Button`, `'default' | 'rounded' | 'pill'` on `ButtonGroup`, `Tag`, and `Search`). `'default'` inherits the active theme's component radius token; explicit `'rounded'`, `'pill'`, and `'circle'` support bidirectional overrides (including opting back into `'rounded'` inside a capsule-default theme).
+3. **Component `variant` prop**: Strictly expresses visual surface hierarchy (fill, outline, tonal, text) and never controls outer corner roundness.
+
 ## Semantic content colors
 
 Colored content uses the corresponding action or status color by default.

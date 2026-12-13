@@ -213,12 +213,9 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `disabled`                    | Disabled state; explicit values override inherited Form / Group state                                                                                                                                                                                                    | `boolean`                                                     | `undefined`                                                  |
 | `readonly`                    | Read-only state; explicit values override inherited Form / Group state                                                                                                                                                                                                   | `boolean`                                                     | `undefined`                                                  |
 | `error`                       | Error state; explicit values override inherited Form / Group state                                                                                                                                                                                                       | `boolean`                                                     | `undefined`                                                  |
+| `status`                      | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                                                                                                            | `SemanticStatus`                                              | `undefined`                                                  |
 | `placeholder`                 | Placeholder                                                                                                                                                                                                                                                              | `string`                                                      | `—`                                                          |
 | `hint`                        | Enable the floating hint                                                                                                                                                                                                                                                 | `boolean`                                                     | `false`                                                      |
-| `line`                        | Show the underline in the standard variant                                                                                                                                                                                                                               | `boolean`                                                     | `true`                                                       |
-| `text-color`                  | Custom per-instance text color; prefer tokens for static themes                                                                                                                                                                                                          | `string`                                                      | `—`                                                          |
-| `focus-color`                 | Custom per-instance focused color; prefer tokens for static themes                                                                                                                                                                                                       | `string`                                                      | `—`                                                          |
-| `blur-color`                  | Custom per-instance unfocused color; prefer tokens for static themes                                                                                                                                                                                                     | `string`                                                      | `—`                                                          |
 | `loading`                     | Loading pauses selection, clearing, tag removal and confirmation; retains values while search and closing remain available.                                                                                                                                              | `boolean`                                                     | `false`                                                      |
 | `loading-mode`                | Use default for an indicator or line for a progress line. While loading, users can search; selection and confirmation are paused.                                                                                                                                        | `default / line`                                              | `default`                                                    |
 | `show-tags`                   | Show tags; false displays separated text                                                                                                                                                                                                                                 | `boolean`                                                     | `true`                                                       |
@@ -255,52 +252,52 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 
 ### Select Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | Supply Option or Optgroup children. | — |
-| `header` | Menu header. | — |
-| `footer` | Menu footer. | — |
-| `trigger` | Customize the trigger. | — |
-| `option` | Customize an option. | `{ data }` |
-| `label` | Customize an individual selected label. | `{ data }` |
-| `selected` | Replace the entire selection area. | — |
-| `prefix` | Field prefix. | — |
-| `suffix` | Field suffix. | — |
-| `clear-icon` | Clear control. Call `clear(event?)` to clear the selection. | `{ clear }` |
-| `arrow-icon` | Dropdown arrow. | `{ focus, menuOpen }` |
-| `loading-icon` | Loading indicator. | — |
-| `search-icon` | Search icon. | — |
-| `empty` | Content for an empty option list. | — |
-| `read` | Content in read mode. | `{ value, text }` |
+| Slot           | Description                                                 | Arguments             |
+| -------------- | ----------------------------------------------------------- | --------------------- |
+| `default`      | Supply Option or Optgroup children.                         | —                     |
+| `header`       | Menu header.                                                | —                     |
+| `footer`       | Menu footer.                                                | —                     |
+| `trigger`      | Customize the trigger.                                      | —                     |
+| `option`       | Customize an option.                                        | `{ data }`            |
+| `label`        | Customize an individual selected label.                     | `{ data }`            |
+| `selected`     | Replace the entire selection area.                          | —                     |
+| `prefix`       | Field prefix.                                               | —                     |
+| `suffix`       | Field suffix.                                               | —                     |
+| `clear-icon`   | Clear control. Call `clear(event?)` to clear the selection. | `{ clear }`           |
+| `arrow-icon`   | Dropdown arrow.                                             | `{ focus, menuOpen }` |
+| `loading-icon` | Loading indicator.                                          | —                     |
+| `search-icon`  | Search icon.                                                | —                     |
+| `empty`        | Content for an empty option list.                           | —                     |
+| `read`         | Content in read mode.                                       | `{ value, text }`     |
 
 ### Select Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
-| `update:model-value` | Requests a model update on commit. | `value` |
-| `change` | Emitted when the selection is committed. Editing a draft does not trigger it. | `value` |
-| `update:open` | Requests a change to popup visibility. | `open: boolean` |
-| `open-change` | Reports a change to popup visibility. | `open: boolean` |
-| `update:input-value` | Requests a search text update. | `text: string` |
-| `input-value-change` | Emitted when the search text changes. | `text: string` |
-| `search` | Emitted when the user searches. | `text: string` |
-| `focus` | The field gains focus. | `event: FocusEvent` |
-| `blur` | The field loses focus. | `event: FocusEvent` |
-| `keydown` | Call `preventDefault()` to suppress built-in keyboard handling. | `event: KeyboardEvent` |
-| `clear` | Emitted when the user clears the selection. | `event: Event` |
-| `load-error` | Loading options failed. | `error: unknown` |
-| `remove` | A selected option was removed. | `value` |
-| `exceed-limit` | The attempted selection exceeds the limit. | `value, event` |
-| `dropdown-scroll` | The menu scrolled. | `event: Event` |
-| `dropdown-reach-bottom` | The menu reached the bottom. | `event: Event` |
+| Event                   | Description                                                                   | Arguments              |
+| ----------------------- | ----------------------------------------------------------------------------- | ---------------------- |
+| `update:model-value`    | Requests a model update on commit.                                            | `value`                |
+| `change`                | Emitted when the selection is committed. Editing a draft does not trigger it. | `value`                |
+| `update:open`           | Requests a change to popup visibility.                                        | `open: boolean`        |
+| `open-change`           | Reports a change to popup visibility.                                         | `open: boolean`        |
+| `update:input-value`    | Requests a search text update.                                                | `text: string`         |
+| `input-value-change`    | Emitted when the search text changes.                                         | `text: string`         |
+| `search`                | Emitted when the user searches.                                               | `text: string`         |
+| `focus`                 | The field gains focus.                                                        | `event: FocusEvent`    |
+| `blur`                  | The field loses focus.                                                        | `event: FocusEvent`    |
+| `keydown`               | Call `preventDefault()` to suppress built-in keyboard handling.               | `event: KeyboardEvent` |
+| `clear`                 | Emitted when the user clears the selection.                                   | `event: Event`         |
+| `load-error`            | Loading options failed.                                                       | `error: unknown`       |
+| `remove`                | A selected option was removed.                                                | `value`                |
+| `exceed-limit`          | The attempted selection exceeds the limit.                                    | `value, event`         |
+| `dropdown-scroll`       | The menu scrolled.                                                            | `event: Event`         |
+| `dropdown-reach-bottom` | The menu reached the bottom.                                                  | `event: Event`         |
 
 ### Select Methods
 
-| Method | Description | Arguments |
-| --- | --- | --- |
-| `focus` | Focus the field. | — |
-| `blur` | Blur the field. | — |
-| `refresh` | Reload options supplied by a function. Returns `Promise<void>`. | — |
+| Method    | Description                                                     | Arguments |
+| --------- | --------------------------------------------------------------- | --------- |
+| `focus`   | Focus the field.                                                | —         |
+| `blur`    | Blur the field.                                                 | —         |
+| `refresh` | Reload options supplied by a function. Returns `Promise<void>`. | —         |
 
 Root and component entries export `SelectEmits`、`SelectSlots`、`SelectExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose includes focus, blur and refresh.
 

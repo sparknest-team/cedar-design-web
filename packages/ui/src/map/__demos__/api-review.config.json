@@ -2,31 +2,36 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "地图的初始值，表示所选位置的信息。",
+      "description": "受控位置模型，组件不修改传入对象。",
       "type": "Object",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
       "description": "用来设置默认地图中心点",
       "type": "{ [key in valueKeyAlias[keys]]: any }",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
+    },
+    {
+      "name": "sdk",
+      "description": "显式地图 SDK 适配器；替换或移除时重新初始化",
+      "type": "MapSdk",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "driver",
-      "description": "Fetch.genDriiver的返回值",
-      "type": "Driver",
+      "description": "SDK 驱动对象",
+      "type": "object",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
       "name": "fetch",
-      "description": "Fetch.genFetch的返回值",
-      "type": "CoreService",
+      "description": "带 get/post 的服务对象",
+      "type": "MapFetch",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
@@ -40,9 +45,9 @@
     {
       "name": "geocoder-handler",
       "description": "用于处理地图编码服务的响应。",
-      "type": "(longitude: number, latitude: number)=>{})",
+      "type": "MapGeocoderHandler",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "base-path",
@@ -57,6 +62,14 @@
       "type": "Boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "MapSelect 对话框挂载容器；Map 本身不使用",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
     },
     {
       "name": "show-name",
@@ -92,11 +105,7 @@
       "type": "'amaps' | 'google' | 'qqmaps'",
       "defaultValue": "'qqmaps'",
       "kind": "enum",
-      "options": [
-        "amaps",
-        "google",
-        "qqmaps"
-      ],
+      "options": ["amaps", "google", "qqmaps"],
       "initial": "qqmaps"
     },
     {
@@ -111,42 +120,22 @@
       "description": "一个字符串数组，表示要在地图上显示的值列表。",
       "type": "Array",
       "defaultValue": "() => ['longitude', 'latitude', 'address', 'name', 'adcode', 'countryCode', 'city', 'country']",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "value-key-alias",
       "description": "一个对象，表示地图键到值的映射关系。",
       "type": "Object",
       "defaultValue": "() => ({\n      longitude: 'longitude',\n      latitude: 'latitude',\n      address: 'address',\n      name: 'name',\n      adcode: 'adcode',\n      countryCode: 'countryCode',\n      city: 'city',\n      country: 'country',\n    })",
-      "kind": "string",
-      "initial": "review-class"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"body\""
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "change",
-    "init",
-    "loading:address",
-    "loaded:address",
-    "update:modelValue"
-  ],
+  "events": ["error", "change", "init", "loading:address", "loaded:address", "update:modelValue", "clear"],
   "scenarios": [
     {
       "name": "model-value",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "google.vue",
-        "use-vmodel.vue"
-      ]
+      "demos": []
     },
     {
       "name": "default-value",
@@ -154,50 +143,36 @@
       "demos": []
     },
     {
+      "name": "sdk",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "driver",
       "kind": "prop",
-      "demos": [
-        "use-vmodel.vue"
-      ]
+      "demos": []
     },
     {
       "name": "fetch",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "google.vue",
-        "use-vmodel.vue"
-      ]
+      "demos": []
     },
     {
       "name": "geocoder-handler",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "auth.vue",
-        "google.vue"
-      ]
+      "demos": []
     },
     {
       "name": "value-key-scope",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "google.vue",
-        "use-vmodel.vue"
-      ]
+      "demos": []
     },
     {
       "name": "value-key-alias",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "google.vue",
-        "use-vmodel.vue"
-      ]
+      "demos": []
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

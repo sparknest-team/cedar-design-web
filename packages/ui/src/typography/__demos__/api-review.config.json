@@ -3,19 +3,10 @@
     {
       "name": "status",
       "description": "文本语义状态",
-      "type": "SemanticStatus",
+      "type": "SemanticStatus 'default' | 'primary' | 'secondary' | 'tertiary' | 'info' | 'success' | 'warning' | 'danger'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "default",
-        "primary",
-        "secondary",
-        "tertiary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
       "initial": "default"
     },
     {
@@ -30,8 +21,7 @@
       "description": "添加标记样式",
       "type": "boolean | { color: string }",
       "defaultValue": "false",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "underline",
@@ -56,7 +46,7 @@
     },
     {
       "name": "disabled",
-      "description": "禁用状态",
+      "description": "禁用复制、编辑和展开按钮，保留文本及省略测量",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -105,7 +95,7 @@
     },
     {
       "name": "copy-delay",
-      "description": "复制成功后，复制按钮恢复到可点击状态的延迟时间，单位是毫秒",
+      "description": "复制成功反馈的显示时长（毫秒）；期间仍可再次复制",
       "type": "number",
       "defaultValue": "3000",
       "kind": "number"
@@ -115,117 +105,34 @@
       "description": "自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig)",
       "type": "boolean | EllipsisConfig",
       "defaultValue": "false",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "edit-tooltip-props",
       "description": "编辑按钮 Tooltip 配置",
       "type": "object",
       "defaultValue": "-",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "copy-tooltip-props",
       "description": "拷贝按钮 Tooltip 配置",
       "type": "object",
       "defaultValue": "-",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "EllipsisConfig.rows",
-      "description": "ellipsis · 显示省略的行数",
-      "type": "number",
-      "defaultValue": "1",
-      "kind": "number",
-      "path": [
-        "ellipsis",
-        "rows"
-      ]
-    },
-    {
-      "name": "EllipsisConfig.expandable",
-      "description": "ellipsis · 是否支持展开/折叠",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "ellipsis",
-        "expandable"
-      ]
-    },
-    {
-      "name": "EllipsisConfig.ellipsis-str",
-      "description": "ellipsis · 省略号",
-      "type": "string",
-      "defaultValue": "'...'",
-      "kind": "string",
-      "path": [
-        "ellipsis",
-        "ellipsisStr"
-      ]
-    },
-    {
-      "name": "EllipsisConfig.suffix",
-      "description": "ellipsis · 后缀",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "ellipsis",
-        "suffix"
-      ]
-    },
-    {
-      "name": "EllipsisConfig.show-tooltip",
-      "description": "ellipsis · 配置省略时的弹出框",
-      "type": "boolean | { type: 'tooltip' | 'popover'; props: Record<string, any> }",
-      "defaultValue": "false",
-      "kind": "json",
-      "initial": "{}",
-      "path": [
-        "ellipsis",
-        "showTooltip"
-      ]
-    },
-    {
-      "name": "EllipsisConfig.css",
-      "description": "ellipsis · 是否使用 CSS 省略（此模式暂不支持展开、自定义省略号和后缀）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "ellipsis",
-        "css"
-      ]
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "edit-start",
-    "change",
-    "edit-end",
-    "copy",
-    "ellipsis",
-    "expand"
-  ],
+  "events": ["edit-start", "update:editing", "update:editText", "change", "edit-end", "copy", "ellipsis", "expand"],
   "scenarios": [
     {
       "name": "mark",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "text.vue"
-      ]
+      "demos": ["basic.vue", "text.vue"]
     },
     {
       "name": "ellipsis",
       "kind": "prop",
-      "demos": [
-        "ellipsis.vue",
-        "scheduler-lifecycle.vue"
-      ]
+      "demos": ["ellipsis.vue", "scheduler-lifecycle.en-US.vue", "scheduler-lifecycle.vue"]
     },
     {
       "name": "edit-tooltip-props",
@@ -238,11 +145,14 @@
       "demos": []
     },
     {
+      "name": "default",
+      "kind": "slot",
+      "demos": ["basic.vue", "paragraph.vue"]
+    },
+    {
       "name": "expand-node",
       "kind": "slot",
-      "demos": [
-        "ellipsis.vue"
-      ]
+      "demos": ["ellipsis.vue"]
     },
     {
       "name": "copy-icon",
@@ -255,15 +165,10 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "expand-node",
-    "copy-icon",
-    "copy-tooltip"
-  ],
+  "slotNames": ["expand-node", "copy-icon", "copy-tooltip"],
   "slotDefaults": {
     "expand-node": false,
     "copy-icon": false,
     "copy-tooltip": false
-  },
-  "methodNames": []
+  }
 }

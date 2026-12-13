@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { reactive as __demoReactive } from "vue";
-const __demoAppearance = __demoReactive({ status: "wait", size: "md" });
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
+const __demoAppearance = __demoReactive({ status: 'wait', size: 'md' })
+
 const demoCompareFields = [
-  { name: "status", values: ["wait", "process", "finish", "error"] },
-  { name: "size", values: ["sm", "md"] },
-];
-const demoCompareAxis = demoRef("status");
+  { name: 'status', values: ['wait', 'process', 'finish', 'error'] },
+  { name: 'size', values: ['sm', 'md'] },
+]
+const demoCompareAxis = demoRef('status')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -27,7 +25,7 @@ const demoComparedOptions = demoComputed(
             { label: 'finish', value: 'finish' },
             { label: 'error', value: 'error' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
@@ -39,12 +37,15 @@ const demoComparedOptions = demoComputed(
             { label: 'sm', value: 'sm' },
             { label: 'md', value: 'md' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -60,10 +61,7 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <c-steps
-          :model-value="2"
-          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-        >
+        <c-steps :model-value="2" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">
           <c-step>Succeeded</c-step>
           <c-step>Processing</c-step>
           <c-step>Pending</c-step>

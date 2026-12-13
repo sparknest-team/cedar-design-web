@@ -453,11 +453,11 @@ exports[`TimePicker > render 1`] = `
   <div class=\\"c-timepicker-footer-btn-wrapper\\"><button class=\\"c-button c-button--size-xs c-button--status-default c-button--variant-outline\\" type=\\"button\\">
       <!--v-if-->
       <!--v-if--><span class=\\"c-button__content\\">此刻</span>
-      <div class=\\"c-hover-overlay\\"></div>
+      <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
     </button><button class=\\"c-button c-button--size-xs c-button--status-default c-button--variant-text c-button--disabled\\" type=\\"button\\" disabled=\\"\\">
       <!--v-if-->
       <!--v-if--><span class=\\"c-button__content\\">确定</span>
-      <div class=\\"c-hover-overlay\\"></div>
+      <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
     </button></div>
 </div>"
 `;

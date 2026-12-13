@@ -1,6 +1,6 @@
 <template>
   <div>
-    <c-radio-group v-model="currentStatus" variant="button" style="margin-bottom: 16px">
+    <c-radio-group v-model="currentStatus" variant="enclosed" style="margin-bottom: 16px">
       <c-radio v-for="status in statuses" :key="status" :value="status">{{ status }}</c-radio>
     </c-radio-group>
     <c-steps changeable :model-value="current" :status="currentStatus" @change="setCurrent">

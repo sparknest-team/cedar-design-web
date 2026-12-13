@@ -1,6 +1,13 @@
 {
   "fields": [
     {
+      "name": "open",
+      "description": "是否显示（组件） 支持 v-model:open。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "id",
       "description": "队列内唯一标识，相同 id 更新原实例",
       "type": "string | number",
@@ -10,7 +17,7 @@
     {
       "name": "status",
       "description": "语义状态",
-      "type": "'default' | 'primary' | 'info' | 'success' | 'warning' | 'danger'",
+      "type": "\"default\" | \"primary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "'default'",
       "kind": "enum",
       "options": ["default", "primary", "info", "success", "warning", "danger"],
@@ -18,29 +25,28 @@
     },
     {
       "name": "loading",
-      "description": "显示加载图标",
+      "description": "用旋转图标替换内置状态图标，颜色仍由 status 决定。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "overlay",
-      "description": "是否显示背景层",
+      "description": "显示遮罩并阻止点击背景，适用于普通消息和加载提示。",
       "type": "boolean",
       "defaultValue": "false",
-      "kind": "boolean",
-      "initial": false
+      "kind": "boolean"
     },
     {
       "name": "overlay-class",
-      "description": "背景层 class",
+      "description": "遮罩的自定义类名。",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "overlay-style",
-      "description": "背景层 style",
+      "description": "遮罩的自定义样式。默认主题为 60% 不透明度的黑色。",
       "type": "CSSProperties",
       "defaultValue": "undefined",
       "kind": "json",
@@ -49,7 +55,7 @@
     {
       "name": "variant",
       "description": "视觉强调层级",
-      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
+      "type": "\"default\" | \"standard\" | \"text\" | \"outline\" | \"tonal\"",
       "defaultValue": "'default'",
       "kind": "enum",
       "options": ["default", "standard", "text", "outline", "tonal"],
@@ -57,7 +63,7 @@
     },
     {
       "name": "position",
-      "description": "显示位置",
+      "description": "消息自身在可视区域中的 top/center/bottom 区域，默认 top；不相对触发元素定位",
       "type": "\"top\" | \"center\" | \"bottom\"",
       "defaultValue": "'top'",
       "kind": "enum",
@@ -69,24 +75,21 @@
       "description": "内容",
       "type": "MessageContent",
       "defaultValue": "undefined",
-      "kind": "node",
-      "initial": "审查内容 / Review content"
+      "kind": "scenario"
     },
     {
       "name": "icon",
       "description": "自定义图标",
       "type": "MessageContent",
       "defaultValue": "undefined",
-      "kind": "node",
-      "initial": "审查内容 / Review content"
+      "kind": "scenario"
     },
     {
       "name": "action",
       "description": "操作区内容",
       "type": "MessageContent",
       "defaultValue": "undefined",
-      "kind": "node",
-      "initial": "审查内容 / Review content"
+      "kind": "scenario"
     },
     {
       "name": "duration",
@@ -97,7 +100,7 @@
     },
     {
       "name": "show-icon",
-      "description": "是否显示状态图标",
+      "description": "所有状态默认显示图标，设为 false 隐藏",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -137,21 +140,16 @@
       "defaultValue": "undefined",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "open",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
     }
   ],
-  "events": ["update:open"],
+  "events": ["update:open", "open", "opened", "close", "closed"],
   "scenarios": [
     {
       "name": "content",
       "kind": "prop",
       "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "closable.vue",
         "custom-icon.vue",
         "location.vue",
@@ -159,13 +157,14 @@
         "time.vue",
         "type.vue",
         "update.vue",
+        "variant.en-US.vue",
         "variant.vue"
       ]
     },
     {
       "name": "icon",
       "kind": "prop",
-      "demos": ["custom-icon.vue", "type.vue"]
+      "demos": ["appearance-lab.en-US.vue", "custom-icon.vue", "type.vue"]
     },
     {
       "name": "action",
@@ -173,10 +172,41 @@
       "demos": ["component.vue"]
     },
     {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "closable.vue",
+        "custom-icon.vue",
+        "loading.vue",
+        "location.vue",
+        "multiple.vue",
+        "pause-on-hover.vue",
+        "time.vue",
+        "type.vue",
+        "update.vue",
+        "variant.en-US.vue",
+        "variant.vue"
+      ]
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": ["appearance-lab.en-US.vue", "custom-icon.vue", "type.vue"]
+    },
+    {
+      "name": "action",
+      "kind": "slot",
+      "demos": ["component.vue"]
+    },
+    {
       "name": "message",
       "kind": "method",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
         "closable.vue",
         "component.vue",
         "custom-icon.vue",
@@ -187,6 +217,11 @@
         "type.vue",
         "update.vue"
       ]
+    },
+    {
+      "name": "message.loading",
+      "kind": "method",
+      "demos": []
     },
     {
       "name": "message.clear",
@@ -202,11 +237,16 @@
       "name": "message.reset-default-options",
       "kind": "method",
       "demos": []
+    },
+    {
+      "name": "restart-timer",
+      "kind": "method",
+      "demos": []
     }
   ],
-  "slotNames": ["action"],
+  "slotNames": ["action", "icon"],
   "slotDefaults": {
-    "action": true
-  },
-  "methodNames": ["message", "message.clear", "message.set-default-options", "message.reset-default-options"]
+    "action": true,
+    "icon": false
+  }
 }

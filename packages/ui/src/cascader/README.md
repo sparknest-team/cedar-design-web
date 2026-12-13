@@ -196,12 +196,9 @@ load-more 属性有提供 done 函数进行回调，可以在回调中传入懒�
 | `disabled` | 禁用状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `readonly` | 只读状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `error` | 错误状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `placeholder` | 占位文本 | `string` | `—` |
 | `hint` | 是否启用浮动提示 | `boolean` | `false` |
-| `line` | 是否显示 standard 变体的下划线 | `boolean` | `true` |
-| `text-color` | 逐实例自定义文字颜色；静态主题优先使用 token | `string` | `—` |
-| `focus-color` | 逐实例自定义聚焦颜色；静态主题优先使用 token | `string` | `—` |
-| `blur-color` | 逐实例自定义未聚焦颜色；静态主题优先使用 token | `string` | `—` |
 | `loading` | 加载时暂停选择、清空、标签移除与确认；保留已有值，搜索和关闭仍可用。 | `boolean` | `false` |
 | `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |
 | `search-fields` | 内置路径搜索字段，默认 label；自定义过滤回调优先。 | `readonly OptionSearchField[]`<br>`OptionSearchField: 'label' \| 'value'` | `['label']` |

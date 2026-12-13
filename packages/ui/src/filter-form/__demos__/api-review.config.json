@@ -2,26 +2,24 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "表单值",
+      "description": "表单值；未传入时使用 default-value",
       "type": "Record<string, unknown>",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "default-value",
-      "description": "非受控初始值，仅创建时读取",
+      "description": "仅创建时读取的初始值",
       "type": "Record<string, unknown>",
-      "defaultValue": "undefined",
-      "kind": "json"
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
     },
     {
       "name": "fields",
       "description": "筛选项 schema",
       "type": "FilterFormField[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "field-map",
@@ -35,8 +33,7 @@
       "description": "透传 Form 校验规则",
       "type": "object",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "collapsed",
@@ -57,171 +54,32 @@
       "description": "响应式列数",
       "type": "number | object",
       "defaultValue": "() => ({ xs: 1, sm: 2, md: 3, lg: 3, xl: 4, xxl: 5 })",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "grid-props",
-      "description": "Grid 其余属性",
-      "type": "object",
+      "description": "透传 Grid 属性，优先于容器给出的同名配置",
+      "type": "Record<string, unknown>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "change-debounce",
-      "description": "change 防抖毫秒",
+      "description": "change 防抖毫秒；0 立即通知，非有限数或负数回退 500",
       "type": "number",
       "defaultValue": "500",
       "kind": "number"
-    },
-    {
-      "name": "FilterFormField.component",
-      "description": "fields.0 · Vue 组件，或 fieldMap 的 key",
-      "type": "string | Component",
-      "defaultValue": "-",
-      "kind": "component",
-      "options": [
-        "Button",
-        "Input",
-        "Tag",
-        "Checkbox"
-      ],
-      "initial": "Input",
-      "path": [
-        "fields",
-        0,
-        "component"
-      ]
-    },
-    {
-      "name": "FilterFormField.field",
-      "description": "fields.0 · 表单字段路径",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "field"
-      ]
-    },
-    {
-      "name": "FilterFormField.label",
-      "description": "fields.0 · 标签",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "label"
-      ]
-    },
-    {
-      "name": "FilterFormField.visible",
-      "description": "fields.0 · 是否渲染",
-      "type": "boolean",
-      "defaultValue": "true",
-      "kind": "boolean",
-      "path": [
-        "fields",
-        0,
-        "visible"
-      ]
-    },
-    {
-      "name": "FilterFormField.auto-emit-change",
-      "description": "fields.0 · 输入过程是否触发 change",
-      "type": "boolean",
-      "defaultValue": "true",
-      "kind": "boolean",
-      "path": [
-        "fields",
-        0,
-        "autoEmitChange"
-      ]
-    },
-    {
-      "name": "FilterFormField.props",
-      "description": "fields.0 · 透传给字段组件",
-      "type": "object",
-      "defaultValue": "-",
-      "kind": "string",
-      "initial": "review-class",
-      "path": [
-        "fields",
-        0,
-        "props"
-      ]
-    },
-    {
-      "name": "FilterFormField.grid-item-props",
-      "description": "fields.0 · GridItem 属性",
-      "type": "object",
-      "defaultValue": "-",
-      "kind": "string",
-      "initial": "review-class",
-      "path": [
-        "fields",
-        0,
-        "gridItemProps"
-      ]
-    },
-    {
-      "name": "FilterFormField.form-item-props",
-      "description": "fields.0 · FormItem 属性",
-      "type": "object",
-      "defaultValue": "-",
-      "kind": "string",
-      "initial": "review-class",
-      "path": [
-        "fields",
-        0,
-        "formItemProps"
-      ]
-    },
-    {
-      "name": "FilterFormFieldRegistration.component",
-      "description": "field-map.$first · 字段组件",
-      "type": "Component",
-      "defaultValue": "-",
-      "kind": "component",
-      "options": [
-        "Button",
-        "Input",
-        "Tag",
-        "Checkbox"
-      ],
-      "initial": "Input",
-      "path": [
-        "field-map",
-        "$first",
-        "component"
-      ]
-    },
-    {
-      "name": "FilterFormFieldRegistration.default-props",
-      "description": "field-map.$first · 默认 props",
-      "type": "object",
-      "defaultValue": "-",
-      "kind": "string",
-      "initial": "review-class",
-      "path": [
-        "field-map",
-        "$first",
-        "defaultProps"
-      ]
     }
   ],
-  "events": [
-    "update:modelValue",
-    "update:collapsed",
-    "change"
-  ],
+  "events": ["update:modelValue", "update:collapsed", "change"],
   "scenarios": [
     {
       "name": "model-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default-value",
       "kind": "prop",
       "demos": []
     },
@@ -230,23 +88,26 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "above-table.en-US.vue",
+        "above-table.vue",
+        "async-options.en-US.vue",
         "async-options.vue",
+        "basic.en-US.vue",
+        "inside-card.en-US.vue",
+        "inside-card.vue",
+        "registered-fields.en-US.vue",
         "registered-fields.vue"
       ]
     },
     {
       "name": "field-map",
       "kind": "prop",
-      "demos": [
-        "registered-fields.vue"
-      ]
+      "demos": ["registered-fields.en-US.vue", "registered-fields.vue"]
     },
     {
       "name": "rules",
       "kind": "prop",
-      "demos": [
-        "basic.vue"
-      ]
+      "demos": ["basic.vue", "basic.en-US.vue"]
     },
     {
       "name": "cols",
@@ -263,22 +124,16 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "async-options.vue"
+        "async-options.en-US.vue",
+        "async-options.vue",
+        "basic.en-US.vue",
+        "inside-card.en-US.vue",
+        "inside-card.vue"
       ]
-    },
-    {
-      "name": "form-ref",
-      "kind": "method",
-      "demos": []
     }
   ],
-  "slotNames": [
-    "actions"
-  ],
+  "slotNames": ["actions"],
   "slotDefaults": {
     "actions": true
-  },
-  "methodNames": [
-    "form-ref"
-  ]
+  }
 }

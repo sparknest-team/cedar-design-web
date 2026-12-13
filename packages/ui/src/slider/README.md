@@ -16,6 +16,14 @@ permalink: /components/slider/
 
 <demo src="./__demos__/basic.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ## 布局与排列
 
 ### 垂直方向
@@ -78,6 +86,7 @@ permalink: /components/slider/
 | disabled | boolean | undefined | 禁用交互，省略时继承表单。 |
 | readonly | boolean | undefined | 只读保留焦点和提示，禁止改变数值。 |
 | error | boolean | undefined | 错误外观，省略时继承表单。 |
+| status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | marks | Record<number, string> | undefined | 范围内位置的文字标记。 |
 | show-ticks | boolean | false | 显示步长刻度，最多 1000 个。 |
 | show-input | boolean | false | 显示附带 InputNumber；范围模式显示两个。滑块的 aria-describedby 也用于数字输入，并与表单错误说明合并。显式 aria-description 会透传给滑块及数字输入；浏览器优先使用可解析的 aria-describedby，两者不一定合并。 |
@@ -150,7 +159,7 @@ import { Slider, type SliderProps, type SliderInstance } from '@cedar-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-slider-active-color` | `var(--c-sys-color-action-primary)` | `background`, `outline` |
+| `--c-slider-active-color` | `var(--c-sys-color-action-primary)` | `background` |
 | `--c-slider-control-height` | `var(--c-sys-control-height-md)` | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--c-slider-disabled-color` | `var(--c-sys-color-content-disabled)` | `background`, `border-color` |
 | `--c-slider-error-color` | `var(--c-sys-color-content-danger)` | `background`, `border-color` |
@@ -158,6 +167,14 @@ import { Slider, type SliderProps, type SliderInstance } from '@cedar-design/ui-
 | `--c-slider-gap` | `var(--c-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
 | `--c-slider-input-width` | `80px` | `width` |
 | `--c-slider-radius` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-slider-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `border-color` |
+| `--c-slider-status-default-color` | `var(--c-sys-color-content-primary)` | `background`, `border-color` |
+| `--c-slider-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-color` |
+| `--c-slider-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `border-color` |
+| `--c-slider-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background`, `border-color` |
+| `--c-slider-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `border-color` |
+| `--c-slider-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--c-slider-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `border-color` |
 | `--c-slider-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-slider-thumb-border-color` | `var(--c-sys-color-action-primary)` | `border` |
 | `--c-slider-thumb-color` | `var(--c-sys-color-surface-default)` | `background` |

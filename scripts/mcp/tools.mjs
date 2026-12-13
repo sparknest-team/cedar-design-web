@@ -3,7 +3,10 @@ import { demoReferences } from './catalog.mjs'
 import { findPractices } from './practices.mjs'
 
 const locale = z.enum(['zh-CN', 'en-US']).default('zh-CN')
-const component = z.string().min(1).describe('Component id from search_components, e.g. select or date-picker')
+const component = z
+  .string()
+  .min(1)
+  .describe('Component, theme or style page id from search_components, e.g. select, button, themes or style/utilities')
 function result(text, version, route) {
   const content = [{ type: 'text', text }]
   if (version)
@@ -83,7 +86,7 @@ export function registerTools(server, load, versionInput = {}) {
     'search_components',
     {
       description:
-        'Find Cedar Vue component ids by name, title or literal documentation keyword. Omit query to list all.',
+        'Find Cedar Vue component, theme (`themes`) and style guide (`style/*`) ids by name, title or literal documentation keyword (including tokens, corner radius, shape and variant conventions). Omit query to list all.',
       inputSchema: { ...versionInput, query: z.string().default(''), locale },
     },
     async ({ query, locale, version }) => {
@@ -108,7 +111,7 @@ export function registerTools(server, load, versionInput = {}) {
     'get_component',
     {
       description:
-        'Read the current Cedar Vue component Markdown including API tables and demo src references. Use get_demo for Vue source.',
+        'Read the current Cedar Vue component, theme or style guide Markdown including API/token tables, design layering rules and demo src references. Use get_demo for Vue source.',
       inputSchema: { ...versionInput, component, locale },
     },
     async ({ component, locale, version }) => {

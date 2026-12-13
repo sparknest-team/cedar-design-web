@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref } from 'vue'
 
-const size = ref("md");
-const disabled = ref(false);
+const size = ref('md')
+const disabled = ref(false)
 </script>
 <template>
   <c-space direction="column" :size="16" class="button-group-demo">
@@ -12,7 +12,7 @@ const disabled = ref(false);
           v-model="size"
           aria-label="Button group size"
           :options="['xs', 'sm', 'md', 'lg', 'xl']"
-          variant="button"
+          variant="enclosed"
         />
       </c-form-item>
       <c-form-item label="State" field="disabled"

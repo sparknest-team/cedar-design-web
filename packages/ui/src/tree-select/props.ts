@@ -3,10 +3,12 @@ import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
 import type { OptionsLoader } from '../_hooks/use-option-request'
 import type { ComponentSize } from '../_utils/constant'
+import { componentSizes } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
+import { formControlVariants, type FormControlVariant } from '../_utils/form-control'
 import type { OptionSearchField } from '../_utils/option-data'
 import { popupContainerProp } from '../_utils/popup-container'
-import { fieldLoadingProps } from '../field-decorator/props'
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
 import type { ScrollbarProps } from '../scrollbar'
 import type { TreeFieldNames, TreeNodeData, TreeNodeValue, TreeProps } from '../tree/types'
 import type { TriggerProps } from '../trigger'
@@ -52,14 +54,19 @@ export const treeSelectProps = {
    * */
   size: {
     type: String as PropType<ComponentSize>,
+    validator: (value: ComponentSize) => componentSizes.includes(value),
   },
+  status: fieldDecoratorProps.status,
   /**
-   * @zh 是否显示边框
-   * @en Whether to show the border
+   * @zh 选择框的变体
+   * @en The variant of the tree-select
+   * @values 'filled', 'outline', 'standard'
+   * @default-value 'outline'
    * */
-  border: {
-    type: Boolean,
-    default: true,
+  variant: {
+    type: String as PropType<FormControlVariant>,
+    default: undefined,
+    validator: (value: FormControlVariant) => formControlVariants.includes(value),
   },
   /**
    * @zh 是否允许搜索

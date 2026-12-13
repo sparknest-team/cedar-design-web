@@ -1,4 +1,5 @@
 import type { App, Plugin } from 'vue'
+import { useFormItem } from './_hooks/use-form-item'
 import type { CedarOptions } from './_utils/types'
 import Affix from './affix'
 import Alert from './alert'
@@ -42,6 +43,7 @@ import InputTag from './input-tag'
 import Layout, { LayoutContent, LayoutFooter, LayoutHeader, LayoutSider } from './layout'
 import Link from './link'
 import List, { ListItem } from './list'
+import { addI18nMessages, getLocale, useLocale } from './locale'
 import Map, { MapSelect } from './map'
 import Mention from './mention'
 import Menu, { MenuOption } from './menu'
@@ -68,7 +70,6 @@ import Scheduler from './scheduler'
 import Scrollbar from './scrollbar'
 import Search from './search'
 import Section from './section'
-import Segmented from './segmented'
 import Select, { Optgroup, Option } from './select'
 import Skeleton, { SkeletonLine, SkeletonShape } from './skeleton'
 import Slider from './slider'
@@ -96,8 +97,6 @@ import Typography, { TypographyParagraph, TypographyText, TypographyTitle } from
 import Upload from './upload'
 import VerificationCode from './verification-code'
 import Watermark from './watermark'
-import { addI18nMessages, useLocale, getLocale } from './locale'
-import { useFormItem } from './_hooks/use-form-item'
 
 const components: Record<string, Plugin> = {
   Affix: Affix as Plugin,
@@ -168,7 +167,6 @@ const components: Record<string, Plugin> = {
   Scrollbar: Scrollbar as Plugin,
   Search: Search as Plugin,
   Section: Section as Plugin,
-  Segmented: Segmented as Plugin,
   Select: Select as Plugin,
   Skeleton: Skeleton as Plugin,
   Slider: Slider as Plugin,

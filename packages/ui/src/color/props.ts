@@ -1,8 +1,9 @@
 import type { ExtractPropTypes, PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
-import type { ComponentSize } from '../_utils/constant'
-import { componentSizes } from '../_utils/constant'
+import type { ComponentSize, SemanticStatus } from '../_utils/constant'
+import { componentSizes, semanticStatuses } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
+import { formControlVariants, type FormControlVariant } from '../_utils/form-control'
 import type { ColorPickerProps } from '../color-picker'
 
 export const colorProps = {
@@ -32,8 +33,19 @@ export const colorProps = {
    */
   size: {
     type: String as PropType<ComponentSize>,
-    default: 'md',
     validator: (value: ComponentSize) => componentSizes.includes(value),
+  },
+  variant: {
+    type: String as PropType<FormControlVariant>,
+    validator: (value: FormControlVariant) => formControlVariants.includes(value),
+  },
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
+  error: {
+    type: Boolean,
+    default: undefined,
   },
   /**
    * @zh 显示颜色值

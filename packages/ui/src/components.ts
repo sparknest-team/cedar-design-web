@@ -94,7 +94,6 @@ declare module 'vue' {
     CResizeBox: (typeof import('@cedar-design/ui-vue'))['ResizeBox']
     CResult: (typeof import('@cedar-design/ui-vue'))['Result']
     CSearch: (typeof import('@cedar-design/ui-vue'))['Search']
-    CSegmented: (typeof import('@cedar-design/ui-vue'))['Segmented']
     CSelect: (typeof import('@cedar-design/ui-vue'))['Select']
     COption: (typeof import('@cedar-design/ui-vue'))['Option']
     COptgroup: (typeof import('@cedar-design/ui-vue'))['Optgroup']

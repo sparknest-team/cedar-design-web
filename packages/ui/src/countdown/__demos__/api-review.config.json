@@ -22,45 +22,29 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "change",
-    "end"
-  ],
+  "events": ["change", "end"],
   "scenarios": [
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "format-comparison.vue"
-      ]
+      "demos": ["format-comparison.en-US.vue", "format-comparison.vue"]
     },
     {
       "name": "start",
       "kind": "method",
-      "demos": [
-        "manual.vue"
-      ]
+      "demos": ["manual.en-US.vue", "manual.vue"]
     },
     {
       "name": "pause",
       "kind": "method",
-      "demos": [
-        "manual.vue"
-      ]
+      "demos": ["manual.en-US.vue", "manual.vue"]
     },
     {
       "name": "reset",
       "kind": "method",
-      "demos": [
-        "manual.vue"
-      ]
+      "demos": ["manual.en-US.vue", "manual.vue"]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "start",
-    "pause",
-    "reset"
-  ]
+  "slotDefaults": {}
 }

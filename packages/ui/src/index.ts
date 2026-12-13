@@ -1,14 +1,9 @@
 export { default } from './cedar-vue'
 export { addI18nMessages, useLocale, getLocale } from './locale'
 export { useFormItem } from './_hooks/use-form-item'
-export { componentSizes, semanticStatuses } from './_utils/constant'
+export { componentSizes, controlShapes, semanticStatuses } from './_utils/constant'
 export type { PopupContainer } from './_utils/popup-container'
-export type {
-  ComponentSize,
-  SemanticStatus,
-  MessageType,
-  Orientation,
-} from './_utils/constant'
+export type { ComponentSize, ControlShape, SemanticStatus, Orientation } from './_utils/constant'
 export * from './locale'
 export * from './ellipsis'
 export * from './affix'
@@ -29,7 +24,14 @@ export * from './col'
 export * from './collapse'
 export * from './color'
 export { default as ColorPicker, colorPickerProps, _ColorPickerComponent } from './color-picker'
-export type { ColorPickerInstance, ColorPickerProps, ColorPickerSlots, ColorPickerTriggerSlotProps, RGB, HSV } from './color-picker'
+export type {
+  ColorPickerInstance,
+  ColorPickerProps,
+  ColorPickerSlots,
+  ColorPickerTriggerSlotProps,
+  RGB,
+  HSV,
+} from './color-picker'
 export * from './config-provider'
 export * from './context'
 export * from './count-to'
@@ -82,7 +84,6 @@ export * from './scheduler'
 export * from './scrollbar'
 export * from './search'
 export * from './section'
-export * from './segmented'
 export * from './select'
 export * from './skeleton'
 export * from './slider'

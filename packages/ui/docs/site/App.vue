@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   DemoIframeView,
@@ -19,6 +19,31 @@ import { enSideBar, zhSideBar } from './configs/sidebar'
 useDocsDirection()
 const route = useRoute()
 const isIframeMode = typeof window !== 'undefined' && window.location.pathname.endsWith('-iframe.html')
+const isPlaygroundMode =
+  typeof window !== 'undefined' &&
+  !isIframeMode &&
+  (new URLSearchParams(window.location.search).get('mode') === 'edit' ||
+    window.location.hash.slice(1).startsWith('playground='))
+
+const DemoWorkspace = defineAsyncComponent(async () => {
+  const mod = (await import('@sparknest/ui-doc-preview-vue')) as Record<string, unknown>
+  return (mod.DemoWorkspace as never) ?? { template: '<div />' }
+})
+
+async function loadLocalPlaygroundModules() {
+  const [vue, ui, icons] = await Promise.all([
+    import('vue'),
+    import('../../src/index'),
+    import('@cedar-design/icons-vue'),
+  ])
+  return {
+    vue,
+    '@cedar-design/ui-vue': ui,
+    '@cedar-design/icons-vue': icons,
+  }
+}
+
+const loadLocalPlaygroundCompiler = () => import('@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js')
 
 const currentPage = computed(() => {
   const normalized = route.path
@@ -32,9 +57,19 @@ const currentPage = computed(() => {
 const lang = computed<'zh-CN' | 'en-US'>(() =>
   route.path.startsWith('/en-US/') || route.query.language === 'en-US' ? 'en-US' : 'zh-CN',
 )
+const typesHeadingPattern = /^(?:types?|类型|类型定义|type\s+definitions?)$/i
 const dark = computed(() => docsTheme.value === 'dark')
 const frontmatter = computed(() => currentPage.value?.frontmatter ?? {})
-const headers = computed(() => currentPage.value?.headers ?? [])
+const headers = computed(() => {
+  let inTypesSection = false
+  return (currentPage.value?.headers ?? []).filter((header) => {
+    if (header.level <= 2) {
+      inTypesSection = header.level === 2 && typesHeadingPattern.test(header.title.trim())
+      return true
+    }
+    return !(header.level === 3 && inTypesSection)
+  })
+})
 const pageRef = computed(() => currentPage.value)
 const pagesRef = computed(() => pages)
 
@@ -74,6 +109,11 @@ watch(
 <template>
   <ThemeProvider :theme="docsTheme" style="display: contents">
     <DemoIframeView v-if="isIframeMode" :loaders="iframeLoaders" />
+    <DemoWorkspace
+      v-else-if="isPlaygroundMode"
+      :load-local-modules="loadLocalPlaygroundModules"
+      :load-local-compiler="loadLocalPlaygroundCompiler"
+    />
     <DocsShell
       v-else
       title="Cedar Design Web"

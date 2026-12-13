@@ -1,26 +1,27 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import type { DialogBeforeClose } from "@cedar-design/ui-vue";
-const open = ref(false);
-const mode = ref("promise");
-const allowed = ref(false);
-const status = ref("");
+import { ref } from 'vue'
+import type { DialogBeforeClose } from '@cedar-design/ui-vue'
+
+const open = ref(false)
+const mode = ref('promise')
+const allowed = ref(false)
+const status = ref('')
 const check: DialogBeforeClose = (payload, done, { signal }) => {
-  status.value = `Waiting: ${payload.action}`;
-  if (mode.value === "done") {
+  status.value = `Waiting: ${payload.action}`
+  if (mode.value === 'done') {
     setTimeout(() => {
-      status.value = allowed.value ? "Allowed" : "Rejected";
-      done(!signal.aborted && allowed.value);
-    }, 500);
-    return;
+      status.value = allowed.value ? 'Allowed' : 'Rejected'
+      done(!signal.aborted && allowed.value)
+    }, 500)
+    return
   }
   return new Promise<boolean>((resolve) =>
     setTimeout(() => {
-      status.value = allowed.value ? "Allowed" : "Rejected";
-      resolve(!signal.aborted && allowed.value);
+      status.value = allowed.value ? 'Allowed' : 'Rejected'
+      resolve(!signal.aborted && allowed.value)
     }, 500),
-  );
-};
+  )
+}
 </script>
 <template>
   <c-space direction="column" align="stretch">
@@ -33,16 +34,12 @@ const check: DialogBeforeClose = (payload, done, { signal }) => {
           { value: 'promise', label: 'Promise' },
           { value: 'done', label: 'done callback' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </c-form-item>
     <c-button @click="open = true">Open</c-button>
-    <c-dialog
-      v-model:open="open"
-      :before-close="check"
-      @guard-error="status = 'Error'"
-    >
+    <c-dialog v-model:open="open" :before-close="check" @guard-error="status = 'Error'">
       <template #default
         ><c-button v-if="false" @click="open = true">Confirm action</c-button
         ><span v-else>Close with beforeClose</span></template

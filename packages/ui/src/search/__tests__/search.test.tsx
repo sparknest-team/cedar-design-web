@@ -1,13 +1,26 @@
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
-import { describe, test, expect } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { Search } from '../index'
 
 describe('Search', () => {
   test('render', async () => {
     const wrapper = mount(Search)
     await nextTick()
+    expect(
+      wrapper
+        .find('.c-search')
+        .classes()
+        .some((c) => c.includes('--shape-')),
+    ).toBe(false)
     expect(wrapper.html()).toMatchSnapshot()
+  })
+
+  test('supports explicit rounded and pill shape overrides', async () => {
+    const wrapper = mount(Search, { props: { shape: 'pill' } })
+    expect(wrapper.find('.c-search').classes()).toContain('c-search--shape-pill')
+    await wrapper.setProps({ shape: 'rounded' })
+    expect(wrapper.find('.c-search').classes()).toContain('c-search--shape-rounded')
   })
 
   test('input with fields', async () => {
@@ -15,7 +28,7 @@ describe('Search', () => {
     const wrapper = mount(Search, {
       props: {
         model,
-        'onUpdate:model': nextModel => wrapper.setProps({ model: nextModel }),
+        'onUpdate:model': (nextModel) => wrapper.setProps({ model: nextModel }),
         defaultField: 'name',
         fields: [
           { value: 'id', label: '设备 ID' },

@@ -1,20 +1,31 @@
 <script setup>
-import { markRaw } from 'vue'
-import DemoApiReviewSuite from '../../../docs/site/components/ApiReviewSuite.vue'
-import Case0 from './api-review-main.vue'
-import Case1 from './api-review-service.vue'
+import { onUnmounted } from 'vue'
+import { Notification } from '@cedar-design/ui-vue'
+import { defineReviewConfig } from '@sparknest/ui-doc-preview-vue'
+import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue'
+import __apiReviewRawConfig from './api-review.config.json'
 
-const cases = [
-  {
-    name: 'main',
-    label: 'c-notification · 组合属性',
-    component: markRaw(Case0),
-  },
-  {
-    name: 'service',
-    label: 'Notification · 函数调用与返回句柄',
-    component: markRaw(Case1),
-  },
-]
+function run(action, bindings) {
+  const options = Object.fromEntries(
+    Object.entries(bindings)
+      .filter(([key]) => !key.startsWith('onVnode'))
+      .map(([key, value]) => [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]),
+  )
+  Notification[action]({
+    title: '审查通知',
+    content: '切换属性后再次触发通知',
+    ...options,
+  })
+}
 </script>
-<template><DemoApiReviewSuite :cases="cases" /></template>
+<template>
+  <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
+    <p>修改选项后重新触发。</p>
+    <c-space wrap :size="12"
+      ><c-button @click="run('info', __apiReview.bindings)">info</c-button>
+      <c-button @click="run('success', __apiReview.bindings)">success</c-button>
+      <c-button @click="run('warning', __apiReview.bindings)">warning</c-button>
+      <c-button @click="run('error', __apiReview.bindings)">error</c-button></c-space
+    >
+  </DemoApiReviewPanel>
+</template>

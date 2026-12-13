@@ -26,6 +26,14 @@ permalink: /components/upload/
 
 <demo src="./__demos__/trigger-position.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ## 选择与校验
 
 ### 拖拽上传
@@ -143,6 +151,7 @@ permalink: /components/upload/
 | directory | `boolean` | `false` | 选择文件夹；不支持的设备可使用 multiple 作为回退 |
 | draggable | `boolean` | `false` | 启用拖拽上传 |
 | disabled | `boolean` | `undefined` | 禁用交互；继承 Form，显式 false 优先 |
+| status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | readonly | `boolean` | `undefined` | 只读；继承 Form，显式 false 优先 |
 | read-pretty | `boolean` | `undefined` | 纯阅读模式：隐藏上传编辑器并展示字段值；继承 FormItem / Form，显式 false 覆盖父级，未配置时最终为 false |
 | action | `string` | `undefined` | 上传请求地址 |
@@ -272,7 +281,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-upload-action-size` | `var(--c-sys-control-touch-target)` | `height`, `width` |
-| `--c-upload-active-color` | `var(--c-sys-color-action-primary)` | `accent-color`, `border-color`, `outline` |
+| `--c-upload-active-color` | `var(--c-sys-color-action-primary)` | `accent-color`, `border-color` |
 | `--c-upload-background` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-upload-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-upload-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
@@ -283,7 +292,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | `--c-upload-duration-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
 | `--c-upload-duration-padding` | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding` |
 | `--c-upload-duration-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-upload-error-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-upload-error-color` | `var(--c-sys-color-content-danger)` | `border-color`, `color` |
 | `--c-upload-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-upload-gap` | `var(--c-sys-space-4)` | `gap` |
 | `--c-upload-hover-background` | `var(--c-sys-color-state-hover)` | `background` |
@@ -291,6 +300,13 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | `--c-upload-item-padding` | `var(--c-sys-space-4)` | `padding` |
 | `--c-upload-progress-height` | `var(--c-sys-space-2)` | `height` |
 | `--c-upload-secondary-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-upload-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `border-color` |
+| `--c-upload-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-color` |
+| `--c-upload-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `border-color` |
+| `--c-upload-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background`, `border-color` |
+| `--c-upload-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `border-color` |
+| `--c-upload-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--c-upload-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `border-color` |
 | `--c-upload-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-upload-thumb-size` | `var(--c-sys-control-height-lg)` | `height`, `width` |
 | `--c-upload-trigger-draggable-min-height` | `calc(var(--c-sys-control-height-md) * 2)` | `min-height` |

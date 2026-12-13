@@ -8,7 +8,7 @@ const text = ref('Editable while loading')
 <template>
   <c-space direction="column" :size="16">
     <c-space><c-switch v-model="busy" />Loading</c-space>
-    <c-radio-group v-model="mode" :options="['default', 'line']" variant="button" aria-label="Field loading layout" />
+    <c-radio-group v-model="mode" :options="['default', 'line']" variant="enclosed" aria-label="Field loading layout" />
     <c-form layout="vertical">
       <c-form-item label="Item"><c-input v-model="text" :loading="busy" :loading-mode="mode" /></c-form-item>
       <c-form-item label="Multiline text"

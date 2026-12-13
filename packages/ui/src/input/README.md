@@ -60,7 +60,7 @@ permalink: /components/input/
 
 ### 浮动提示
 
-`hint` 未设置时继承 InputGroup；独立使用的库默认值为 `false`，有外置 FormItem 标签时关闭浮动提示。显式设置 `false` 使用原生 placeholder，显式设置 `true` 仍受外置标签抑制。`text-color`、`focus-color`、`blur-color` 可覆盖文字与提示颜色。
+`hint` 未设置时继承 InputGroup；独立使用的库默认值为 `false`，有外置 FormItem 标签时关闭浮动提示。显式设置 `false` 使用原生 placeholder，显式设置 `true` 仍受外置标签抑制。
 
 <demo src="./__demos__/floating-hint.vue"></demo>
 
@@ -180,12 +180,9 @@ permalink: /components/input/
 | disabled                  | 是否禁用，可继承 Form                                      | `boolean`                                           |     `-`     |
 | readonly                  | 是否只读，可继承 Form                                      | `boolean`                                           |     `-`     |
 | error                     | 是否为错误状态，可继承 FormItem                            | `boolean`                                           |     `-`     |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | placeholder               | 提示文字                                                   | `string`                                            |     `-`     |
 | hint                      | 提示文字是否浮起                                           | `boolean`                                           | 未设置时继承；独立默认 `false` |
-| line                      | 是否绘制边框或底线                                         | `boolean`                                           |   `true`    |
-| text-color                | 输入文字颜色                                               | `string`                                            |     `-`     |
-| focus-color               | 聚焦提示及支持的边框通道；不控制 caret                     | `string`                                            |     `-`     |
-| blur-color                | 未聚焦时提示颜色                                           | `string`                                            |     `-`     |
 | aria-label                | 原生输入框的无障碍标签                                     | `string`                                            |     `-`     |
 | autofocus                 | 是否自动聚焦                                               | `boolean`                                           |   `false`   |
 | enterkeyhint              | 移动端虚拟键盘回车键提示                                   | `string`                                            |     `-`     |
@@ -262,6 +259,7 @@ InputPassword 支持所有 Input 属性、事件、插槽与方法。
 | size     | 组内默认尺寸 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | 继承 Form/ConfigProvider 或 `md` |
 | variant  | 组内默认变体 | `filled \| outline \| standard` | `outline` |
 | disabled | 组内禁用状态 | `boolean`                       | 继承 Form 或 `false`             |
+| status | 组合内输入控件继承的语义色彩状态 | `SemanticStatus` | undefined |
 | readonly | 组内只读状态 | `boolean`                       | 继承 Form 或 `false`             |
 | hint     | 组内浮动提示 | `boolean`                       | 库默认值                         |
 

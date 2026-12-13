@@ -6,17 +6,7 @@
       "type": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"question\" | \"empty\" | \"403\" | \"404\" | \"500\"",
       "defaultValue": "\"info\"",
       "kind": "enum",
-      "options": [
-        "info",
-        "success",
-        "warning",
-        "danger",
-        "question",
-        "empty",
-        "403",
-        "404",
-        "500"
-      ],
+      "options": ["info", "success", "warning", "danger", "question", "empty", "403", "404", "500"],
       "initial": "info"
     },
     {
@@ -53,19 +43,18 @@
     {
       "name": "icon",
       "kind": "slot",
-      "demos": [
-        "all.vue",
-        "custom.vue"
-      ]
+      "demos": ["all.vue", "custom.vue"]
     },
     {
       "name": "title",
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "http-status-comparison.vue",
         "all.vue",
         "custom.vue",
+        "http-status-comparison.en-US.vue",
+        "http-status-comparison.vue",
+        "status-comparison.en-US.vue",
         "status-comparison.vue"
       ]
     },
@@ -74,9 +63,11 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "http-status-comparison.vue",
         "all.vue",
         "custom.vue",
+        "http-status-comparison.en-US.vue",
+        "http-status-comparison.vue",
+        "status-comparison.en-US.vue",
         "status-comparison.vue"
       ]
     },
@@ -85,9 +76,11 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "http-status-comparison.vue",
         "all.vue",
         "custom.vue",
+        "http-status-comparison.en-US.vue",
+        "http-status-comparison.vue",
+        "status-comparison.en-US.vue",
         "status-comparison.vue"
       ]
     },
@@ -97,17 +90,11 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "extra",
-    "icon",
-    "title",
-    "subtitle"
-  ],
+  "slotNames": ["extra", "icon", "title", "subtitle"],
   "slotDefaults": {
     "extra": true,
     "icon": false,
     "title": false,
     "subtitle": false
-  },
-  "methodNames": []
+  }
 }

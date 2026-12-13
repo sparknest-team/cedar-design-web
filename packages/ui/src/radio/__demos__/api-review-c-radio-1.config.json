@@ -25,10 +25,10 @@
     {
       "name": "variant",
       "description": "单选的类型",
-      "type": "\"radio\" | \"button\"",
+      "type": "\"radio\" | \"capsule\" | \"enclosed\"",
       "defaultValue": "'radio' as RadioVariant",
       "kind": "enum",
-      "options": ["radio", "button"],
+      "options": ["radio", "capsule", "enclosed"],
       "initial": "radio"
     },
     {

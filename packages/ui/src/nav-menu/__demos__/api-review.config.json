@@ -5,8 +5,7 @@
       "description": "导航结构",
       "type": "NavMenuOption[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "model-value",
@@ -41,16 +40,14 @@
       "description": "受控展开分支",
       "type": "(string / number)[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-expanded-keys",
       "description": "非受控初始展开分支",
       "type": "(string / number)[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-expand-all",
@@ -79,10 +76,7 @@
       "type": "vertical / horizontal",
       "defaultValue": "'vertical'",
       "kind": "enum",
-      "options": [
-        "vertical",
-        "horizontal"
-      ],
+      "options": ["vertical", "horizontal"],
       "initial": "vertical"
     },
     {
@@ -105,13 +99,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
@@ -126,8 +114,7 @@
       "description": "key/label/children/disabled 字段映射",
       "type": "NavMenuFieldNames",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "responsive",
@@ -177,14 +164,13 @@
       "description": "浮层附加类名",
       "type": "string / array / object",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "overflow-label",
-      "description": "更多入口标签",
+      "description": "更多入口标签；未设置时跟随当前语言",
       "type": "string",
-      "defaultValue": "'更多'",
+      "defaultValue": "undefined",
       "kind": "string"
     },
     {
@@ -192,45 +178,56 @@
       "description": "节点 DOM 属性和事件；内部选择、禁用和键盘语义保留",
       "type": "(context) => Record<string, unknown>",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "update:modelValue",
-    "update:activeItem",
-    "update:expandedKeys",
-    "update:collapsed",
-    "select"
-  ],
+  "events": ["update:modelValue", "update:activeItem", "update:expandedKeys", "update:collapsed", "select"],
   "scenarios": [
     {
       "name": "options",
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
+        "breakpoint.en-US.vue",
         "breakpoint.vue",
+        "collapsed.en-US.vue",
         "collapsed.vue",
+        "controlled.en-US.vue",
         "controlled.vue",
+        "custom-content.en-US.vue",
         "custom-content.vue",
         "custom-items.vue",
+        "entry-state.en-US.vue",
+        "entry-state.vue",
+        "field-names.en-US.vue",
         "field-names.vue",
+        "horizontal-sub-menu.en-US.vue",
         "horizontal-sub-menu.vue",
         "hover-button.vue",
         "hover.vue",
+        "item-controlled.en-US.vue",
+        "item-controlled.vue",
+        "item-label-independent.en-US.vue",
         "item-label-independent.vue",
+        "item-label.en-US.vue",
         "item-label.vue",
+        "items-horizontal.en-US.vue",
         "items-horizontal.vue",
+        "items-vertical.en-US.vue",
         "items-vertical.vue",
+        "panel-state.en-US.vue",
+        "panel-state.vue",
+        "size.en-US.vue",
         "size.vue",
+        "sub-menu.en-US.vue",
         "sub-menu.vue"
       ]
     },
     {
       "name": "expanded-keys",
       "kind": "prop",
-      "demos": [
-        "controlled.vue"
-      ]
+      "demos": ["controlled.en-US.vue", "controlled.vue"]
     },
     {
       "name": "default-expanded-keys",
@@ -240,9 +237,7 @@
     {
       "name": "field-names",
       "kind": "prop",
-      "demos": [
-        "field-names.vue"
-      ]
+      "demos": ["field-names.en-US.vue", "field-names.vue"]
     },
     {
       "name": "popup-class",
@@ -253,6 +248,96 @@
       "name": "node-props",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "collapsed.en-US.vue",
+        "collapsed.vue",
+        "field-names.en-US.vue",
+        "field-names.vue",
+        "panel-state.en-US.vue",
+        "panel-state.vue",
+        "sub-menu.en-US.vue",
+        "sub-menu.vue"
+      ]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "basic.en-US.vue",
+        "breakpoint.en-US.vue",
+        "collapsed.en-US.vue",
+        "controlled.en-US.vue",
+        "custom-content.en-US.vue",
+        "custom-content.vue",
+        "custom-items.vue",
+        "entry-state.en-US.vue",
+        "entry-state.vue",
+        "field-names.en-US.vue",
+        "field-names.vue",
+        "horizontal-sub-menu.en-US.vue",
+        "item-controlled.en-US.vue",
+        "item-controlled.vue",
+        "item-label-independent.en-US.vue",
+        "item-label-independent.vue",
+        "item-label.en-US.vue",
+        "item-label.vue",
+        "items-horizontal.en-US.vue",
+        "items-horizontal.vue",
+        "items-vertical.en-US.vue",
+        "items-vertical.vue",
+        "panel-state.en-US.vue",
+        "panel-state.vue",
+        "size.en-US.vue",
+        "sub-menu.en-US.vue"
+      ]
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": [
+        "basic.en-US.vue",
+        "breakpoint.en-US.vue",
+        "collapsed.en-US.vue",
+        "controlled.en-US.vue",
+        "custom-content.en-US.vue",
+        "custom-content.vue",
+        "horizontal-sub-menu.en-US.vue",
+        "hover-button.vue",
+        "size.en-US.vue",
+        "sub-menu.en-US.vue"
+      ]
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": [
+        "basic.en-US.vue",
+        "breakpoint.en-US.vue",
+        "collapsed.en-US.vue",
+        "controlled.en-US.vue",
+        "custom-content.en-US.vue",
+        "custom-content.vue",
+        "horizontal-sub-menu.en-US.vue",
+        "size.en-US.vue",
+        "sub-menu.en-US.vue"
+      ]
+    },
+    {
+      "name": "close",
+      "kind": "method",
+      "demos": [
+        "custom-items.vue",
+        "items-horizontal.en-US.vue",
+        "items-horizontal.vue",
+        "items-vertical.en-US.vue",
+        "items-vertical.vue",
+        "panel-state.en-US.vue",
+        "panel-state.vue"
+      ]
     },
     {
       "name": "show-option",
@@ -267,9 +352,7 @@
     {
       "name": "resize",
       "kind": "method",
-      "demos": [
-        "breakpoint.vue"
-      ]
+      "demos": ["breakpoint.en-US.vue", "breakpoint.vue"]
     },
     {
       "name": "set-collapsed",
@@ -282,13 +365,10 @@
       "demos": []
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "show-option",
-    "scroll-to",
-    "resize",
-    "set-collapsed",
-    "set-active-item"
-  ]
+  "slotNames": ["label", "icon", "extra"],
+  "slotDefaults": {
+    "label": false,
+    "icon": false,
+    "extra": false
+  }
 }

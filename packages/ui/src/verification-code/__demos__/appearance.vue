@@ -14,13 +14,7 @@
       align="start"
       :gutter="12"
       aria-label="填充验证码"
-    /><c-verification-code
-      default-value="12"
-      :length="4"
-      variant="standard"
-      focus-color="#6750a4"
-      aria-label="线条验证码"
-    />
+    /><c-verification-code default-value="12" :length="4" variant="standard" status="primary" aria-label="线条验证码" />
   </div>
 </template>
 <style scoped>

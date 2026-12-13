@@ -168,7 +168,7 @@ import type { BreadcrumbProps, BreadcrumbItemProps, BreadcrumbRoute } from '@ced
 | `--c-breadcrumb-link-text-color-hover` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-breadcrumb-margin-dropdown-icon-left` | `var(--c-spacing-2)` | `margin-inline-start` |
 | `--c-breadcrumb-margin-separator-horizontal` | `var(--c-spacing-2)` | `margin` |
-| `--c-breadcrumb-padding-text-horizontal` | `var(--c-spacing-2)` | `margin`, `padding` |
+| `--c-breadcrumb-padding-text-horizontal` | `var(--c-spacing-4)` | `margin`, `margin-inline-end`, `padding` |
 | `--c-breadcrumb-separator-color` | `var(--c-color-text-4)` | `color` |
 | `--c-breadcrumb-separator-font-size` | `inherit` | `font-size` |
 | `--c-breadcrumb-separator-margin` | `0 var(--c-breadcrumb-margin-separator-horizontal)` | `margin` |

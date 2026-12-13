@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref } from 'vue'
 
 const mixed = ref(false)
-const variant = ref("default");
-const size = ref("md");
+const variant = ref('default')
+const size = ref('md')
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -13,7 +13,7 @@ const size = ref("md");
           v-model="variant"
           aria-label="Button group variant"
           :options="['default', 'text', 'outline', 'tonal']"
-          variant="button"
+          variant="enclosed"
         />
       </c-form-item>
       <c-form-item label="Size" field="size">
@@ -21,7 +21,7 @@ const size = ref("md");
           v-model="size"
           aria-label="Button group size"
           :options="['xs', 'sm', 'md', 'lg', 'xl']"
-          variant="button"
+          variant="enclosed"
         />
       </c-form-item>
       <c-form-item label="Mixed variants"><c-checkbox v-model="mixed">Text override in middle</c-checkbox></c-form-item>
@@ -36,7 +36,8 @@ const size = ref("md");
         :size="size"
         status="primary"
       >
-        <c-button>Prev</c-button><c-button :variant="mixed ? 'text' : undefined">Info</c-button><c-button>Next</c-button>
+        <c-button>Prev</c-button><c-button :variant="mixed ? 'text' : undefined">Info</c-button
+        ><c-button>Next</c-button>
       </c-button-group>
     </c-space>
   </c-space>

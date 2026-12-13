@@ -208,9 +208,43 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 | `--c-message-close-icon-hover-opacity` | `0.08` | `opacity` |
 | `--c-message-close-icon-hover-size` | `20px` | `height`, `width` |
 | `--c-message-content-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-message-default-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-message-default-danger-border-color` | `transparent` | `border-color` |
+| `--c-message-default-danger-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-danger-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-danger-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-default-bg` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-default-default-border-color` | `transparent` | `border-color` |
+| `--c-message-default-default-close-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-message-default-default-content-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-message-default-default-icon-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-message-default-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-message-default-info-border-color` | `transparent` | `border-color` |
+| `--c-message-default-info-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-info-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-info-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-bg` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-message-default-primary-border-color` | `transparent` | `border-color` |
+| `--c-message-default-primary-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-message-default-success-border-color` | `transparent` | `border-color` |
+| `--c-message-default-success-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
+| `--c-message-default-warning-border-color` | `transparent` | `border-color` |
+| `--c-message-default-warning-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-message-icon-font-size` | `20px` | `font-size` |
 | `--c-message-icon-margin-right` | `var(--c-spacing-4)` | `margin-inline-end`, `margin-inline-start` |
 | `--c-message-margin-bottom` | `var(--c-spacing-7)` | `margin-bottom` |
+| `--c-message-padding-bottom` | `var(--c-spacing-5)` | `padding` |
+| `--c-message-padding-left` | `var(--c-spacing-7)` | `padding` |
+| `--c-message-padding-right` | `var(--c-spacing-7)` | `padding` |
+| `--c-message-padding-top` | `var(--c-spacing-5)` | `padding` |
 | `--c-message-text-danger-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-message-text-danger-border-color` | `transparent` | `border-color` |
 | `--c-message-text-danger-close-color` | `var(--c-sys-color-content-danger)` | `color` |
@@ -222,14 +256,14 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 | `--c-message-text-default-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-text-default-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-text-info-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-message-text-primary-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-message-text-info-border-color` | `transparent` | `border-color` |
-| `--c-message-text-primary-border-color` | `transparent` | `border-color` |
 | `--c-message-text-info-close-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-message-text-primary-close-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-message-text-info-content-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-message-text-primary-content-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-message-text-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
+| `--c-message-text-primary-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-message-text-primary-border-color` | `transparent` | `border-color` |
+| `--c-message-text-primary-close-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-message-text-primary-content-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-message-text-primary-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-message-text-success-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-message-text-success-border-color` | `transparent` | `border-color` |
@@ -241,66 +275,32 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 | `--c-message-text-warning-close-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-message-text-warning-content-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-message-text-warning-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-message-padding-bottom` | `var(--c-spacing-5)` | `padding` |
-| `--c-message-padding-left` | `var(--c-spacing-7)` | `padding` |
-| `--c-message-padding-right` | `var(--c-spacing-7)` | `padding` |
-| `--c-message-padding-top` | `var(--c-spacing-5)` | `padding` |
-| `--c-message-default-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 92%, black)` | `background-color` |
-| `--c-message-default-danger-border-color` | `transparent` | `border-color` |
-| `--c-message-default-danger-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-danger-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-danger-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-default-bg` | `#333` | `background-color` |
-| `--c-message-default-default-border-color` | `transparent` | `border-color` |
-| `--c-message-default-default-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-default-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-default-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 92%, black)` | `background-color` |
-| `--c-message-default-primary-bg` | `color-mix(in srgb, var(--c-sys-color-action-primary) 92%, black)` | `background-color` |
-| `--c-message-default-info-border-color` | `transparent` | `border-color` |
-| `--c-message-default-primary-border-color` | `transparent` | `border-color` |
-| `--c-message-default-info-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-primary-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-info-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-primary-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-info-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-primary-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 92%, black)` | `background-color` |
-| `--c-message-default-success-border-color` | `transparent` | `border-color` |
-| `--c-message-default-success-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-success-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-success-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 92%, black)` | `background-color` |
-| `--c-message-default-warning-border-color` | `transparent` | `border-color` |
-| `--c-message-default-warning-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-warning-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-warning-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-tonal-danger-bg` | `var(--c-color-danger-light-1)` | `background-color` |
+| `--c-message-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-danger-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-danger-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-danger-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-message-tonal-default-bg` | `var(--c-sys-color-surface-muted)` | `background-color` |
+| `--c-message-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-message-tonal-default-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-default-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-default-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-default-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-info-bg` | `var(--c-color-info-light-1)` | `background-color` |
-| `--c-message-tonal-primary-bg` | `var(--c-color-primary-light-1)` | `background-color` |
+| `--c-message-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-message-tonal-info-border-color` | `transparent` | `border-color` |
-| `--c-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-info-close-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-primary-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-info-content-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-primary-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
+| `--c-message-tonal-primary-bg` | `color-mix(in srgb, var(--c-sys-color-action-primary) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-action-primary) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-primary-border-color` | `transparent` | `border-color` |
+| `--c-message-tonal-primary-close-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-message-tonal-primary-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-primary-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-message-tonal-success-bg` | `var(--c-color-success-light-1)` | `background-color` |
+| `--c-message-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-success-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-success-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-success-icon-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-message-tonal-warning-bg` | `var(--c-color-warning-light-1)` | `background-color` |
+| `--c-message-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-message-tonal-warning-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-warning-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-warning-content-color` | `var(--c-sys-color-content-primary)` | `color` |

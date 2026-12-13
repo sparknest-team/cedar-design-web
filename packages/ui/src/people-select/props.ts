@@ -1,16 +1,16 @@
+import type { PropType } from 'vue'
+import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { emptyValueProp } from '../_utils/empty-value'
 import { fieldLoadingProps } from '../field-decorator/props'
-import { emptyValueProp } from "../_utils/empty-value";
-import type { PropType } from "vue";
+import { selectProps } from '../select/props'
 import type {
-  PeopleSelectRenderActions,
-  PeopleSelectOption,
-  PeopleSelectValue,
-  PeopleSelectOptionsLoader,
   PeopleSelectAction,
   PeopleSelectFallbackOption,
-} from "./types";
-import { selectProps } from "../select/props";
-import { fieldPresentationProps } from "../_components/field-presentation/props";
+  PeopleSelectOption,
+  PeopleSelectOptionsLoader,
+  PeopleSelectRenderActions,
+  PeopleSelectValue,
+} from './types'
 
 export const peopleSelectProps = {
   ...fieldLoadingProps,
@@ -36,6 +36,10 @@ export const peopleSelectProps = {
   disabled: { type: Boolean, default: undefined },
   /** 只读；允许回显，不允许打开编辑、选择或清空。 */
   readonly: { type: Boolean, default: undefined },
+  error: selectProps.error,
+  size: selectProps.size,
+  variant: selectProps.variant,
+  status: selectProps.status,
   /** Candidate data; requests and response mapping belong to the caller. */
   options: {
     type: [Array, Function] as PropType<readonly PeopleSelectOption[] | PeopleSelectOptionsLoader>,
@@ -51,14 +55,14 @@ export const peopleSelectProps = {
   },
   defaultText: {
     type: String,
-    default: "-",
+    default: '-',
   },
   multiple: selectProps.multiple,
   modelValue: { type: [String, Array] as PropType<PeopleSelectValue>, default: undefined },
   /** 非受控初始选中人员 ID 或 ID 数组，仅创建时读取。 */
   defaultValue: {
     type: [String, Array] as PropType<string | string[]>,
-    default: (props: { multiple?: boolean }) => props.multiple ? [] : "",
+    default: (props: { multiple?: boolean }) => (props.multiple ? [] : ''),
   },
   isLabel: {
     type: Boolean,
@@ -70,13 +74,11 @@ export const peopleSelectProps = {
   },
   label: {
     type: String,
-    default: "",
+    default: '',
   },
   placeholder: {
     type: String,
   },
-};
+}
 
-export type PeopleSelectProps = import('../_utils/public-props').CompatiblePublicProps<
-  typeof peopleSelectProps
->;
+export type PeopleSelectProps = import('../_utils/public-props').CompatiblePublicProps<typeof peopleSelectProps>

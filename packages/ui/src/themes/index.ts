@@ -1,7 +1,5 @@
 import type { StyleVars } from '../theme-provider'
 import defaultDark from './dark'
-import mapleDark from './maple-dark'
-import mapleLight from './maple-light'
 
 const defaultLight: StyleVars = {
   '--c-color-scheme': 'light',
@@ -31,7 +29,6 @@ const defaultLight: StyleVars = {
 
 const Themes = {
   default: { light: defaultLight, dark: defaultDark },
-  maple: { light: mapleLight, dark: mapleDark },
 }
 
 export type { StyleVars } from '../theme-provider'

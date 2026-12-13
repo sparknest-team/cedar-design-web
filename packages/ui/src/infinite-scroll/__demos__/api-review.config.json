@@ -6,12 +6,7 @@
       "type": "\"idle\" | \"loading\" | \"error\" | \"finished\"",
       "defaultValue": "\"idle\"",
       "kind": "enum",
-      "options": [
-        "idle",
-        "loading",
-        "error",
-        "finished"
-      ],
+      "options": ["idle", "loading", "error", "finished"],
       "initial": "idle"
     },
     {
@@ -40,23 +35,21 @@
       "description": "滚动容器；未传时使用最近滚动父级",
       "type": "string | HTMLElement",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "body"
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "update:status",
-    "load",
-    "retry"
-  ],
+  "events": ["update:status", "load", "retry"],
   "scenarios": [
     {
       "name": "target",
       "kind": "prop",
       "demos": [
+        "custom-status.en-US.vue",
         "custom-status.vue",
+        "error.en-US.vue",
         "error.vue",
         "list.vue",
+        "scheduler-lifecycle.en-US.vue",
         "scheduler-lifecycle.vue"
       ]
     },
@@ -68,56 +61,41 @@
     {
       "name": "loading",
       "kind": "slot",
-      "demos": [
-        "custom-status.vue",
-        "error.vue",
-        "list.vue"
-      ]
+      "demos": ["custom-status.en-US.vue", "custom-status.vue", "error.en-US.vue", "error.vue", "list.vue"]
     },
     {
       "name": "error",
       "kind": "slot",
-      "demos": [
-        "error.vue"
-      ]
+      "demos": ["error.en-US.vue", "error.vue"]
     },
     {
       "name": "finished",
       "kind": "slot",
       "demos": [
+        "custom-status.en-US.vue",
         "custom-status.vue",
+        "error.en-US.vue",
         "error.vue",
         "list.vue",
+        "scheduler-lifecycle.en-US.vue",
         "scheduler-lifecycle.vue"
       ]
     },
     {
       "name": "check",
       "kind": "method",
-      "demos": [
-        "scheduler-lifecycle.vue"
-      ]
+      "demos": ["scheduler-lifecycle.en-US.vue"]
     },
     {
       "name": "retry",
       "kind": "method",
-      "demos": [
-        "error.vue"
-      ]
+      "demos": ["error.en-US.vue", "error.vue"]
     }
   ],
-  "slotNames": [
-    "loading",
-    "finished",
-    "error"
-  ],
+  "slotNames": ["loading", "finished", "error"],
   "slotDefaults": {
     "loading": true,
     "finished": true,
     "error": false
-  },
-  "methodNames": [
-    "check",
-    "retry"
-  ]
+  }
 }

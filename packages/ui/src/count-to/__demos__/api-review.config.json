@@ -43,51 +43,46 @@
       "kind": "scenario"
     }
   ],
-  "events": [
-    "end"
-  ],
+  "events": ["end"],
   "scenarios": [
     {
       "name": "timing-function",
       "kind": "prop",
       "demos": [
+        "easing-replay.en-US.vue",
+        "easing-replay.vue",
+        "number-format-comparison.en-US.vue",
         "number-format-comparison.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "custom.vue"
-      ]
+      "demos": ["custom.vue"]
     },
     {
       "name": "start",
       "kind": "method",
-      "demos": [
-        "manual.vue"
-      ]
+      "demos": ["decimal-floor.en-US.vue", "decimal-floor.vue", "manual.en-US.vue", "manual.vue"]
     },
     {
       "name": "pause",
       "kind": "method",
-      "demos": [
-        "manual.vue"
-      ]
+      "demos": ["manual.en-US.vue", "manual.vue"]
     },
     {
       "name": "reset",
       "kind": "method",
       "demos": [
-        "manual.vue"
+        "easing-replay.en-US.vue",
+        "easing-replay.vue",
+        "manual.en-US.vue",
+        "manual.vue",
+        "zero-duration.en-US.vue",
+        "zero-duration.vue"
       ]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "start",
-    "pause",
-    "reset"
-  ]
+  "slotDefaults": {}
 }

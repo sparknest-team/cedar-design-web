@@ -15,7 +15,7 @@
           v-for="i in length"
           :key="i"
           size="xs"
-          round
+          shape="circle"
           :variant="i === slideNumber ? 'default' : 'tonal'"
           :status="i === slideNumber ? 'primary' : 'default'"
           :aria-label="`Go to page ${i} page`"

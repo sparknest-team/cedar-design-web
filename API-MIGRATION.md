@@ -4,12 +4,12 @@
 
 ## 尺寸
 
-| 组件 | 支持的 size | 含义与默认值 |
-| --- | --- | --- |
-| Progress | xs / sm / md / lg / xl / number / string | 默认 md；circle 为外径，line 为轨道厚度；显式 strokeWidth 优先 |
-| Switch | sm / md / lg | 默认 md；ComponentSize 的已实现子集，不接受像素值；两端支持相同四种造型 |
-| Card | sm / md | 默认 md；内容密度，不是图片尺寸 |
-| Rate | number / string | 评分图标尺寸；数字和数字字符串为 px，CSS 长度按 CSS 解析；省略使用样式默认值 |
+| 组件     | 支持的 size                              | 含义与默认值                                                                 |
+| -------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| Progress | xs / sm / md / lg / xl / number / string | 默认 md；circle 为外径，line 为轨道厚度；显式 strokeWidth 优先               |
+| Switch   | sm / md / lg                             | 默认 md；ComponentSize 的已实现子集，不接受像素值；两端支持相同四种造型      |
+| Card     | sm / md                                  | 默认 md；内容密度，不是图片尺寸                                              |
+| Rate     | number / string                          | 评分图标尺寸；数字和数字字符串为 px，CSS 长度按 CSS 解析；省略使用样式默认值 |
 
 Progress 档位对应外径/轨道厚度（px）：xs=16/2、sm=48/3、md=64/4、lg=80/6、xl=96/8。
 number 和数字字符串表示 px；带单位字符串可用 px/rem/em/vw/vh/% 及 CSS calc/min/max/clamp/var。
@@ -52,7 +52,6 @@ clickToClose 改为 closeOnClickReference。模板使用对应 kebab-case 写法
 Cedar Date 的 week/quarter 为桌面扩展；Progress.percent 与 Switch 的原有差异已在后续确认中统一。
 Table 桌面数据表与移动轻量容器的能力不能直接求 Props 并集。
 实施记录、验收及明确保留差异以 design-ui/audits/api-alignment-plan.md 与 Cedar OpenSpec 任务表为准。
-
 
 ## 定位、事件与枚举补充
 
@@ -123,7 +122,6 @@ Card 不再提供 loading 属性，也不替换正文或因加载状态拦截 cl
 - 两端 ripple、focusable 默认 true；focusable=false 会设置 tabindex=-1，不是禁止程序聚焦。
 - Cedar 样式 Token 改为 Maple 基线命名；例如 button-status-primary-bg-color → button-primary-color、button-size-md-height → button-normal-height（其余尺寸 xs/mini、sm/small、lg/large、xl/xl）。无旧名 alias。default 背景与文字引用基础主题变量，tonal 使用浅色容器。
 
-
 竞赛结果和完整说明：`design-ui/audits/button-race.md`。
 
 ## Grid / Row / Col 同源
@@ -144,3 +142,15 @@ Cedar 内部样式改为 BEM：`c-col-12` → `c-col--span-12`，`c-col-md-12` �
 ## Switch 造型命名收敛
 
 第四种造型统一使用 variant="tonal"；对应变量采用 --c-switch-tonal-* / --mp-switch-tonal-*，包含 width、height、handle-size、border-width、border-color、track-background、text-color、handle-color。旧第四变体及变量需一起迁移，不保留别名。主题独立使用 default / maple × light / dark，不使用造型名作为主题名称。
+
+## 圆角与几何形状统一（shape 与皮肤分层）
+
+常规圆角由全局皮肤 / 组件圆角 Token 定基调，局部几何形态统一由 `shape` 枚举控制，不再在常规业务控件上提供布尔 `round`，不保留兼容别名：
+
+| 组件 / 导出   | 原 API / Token                                                              | 新 API / Token                                                                                   | 破坏性迁移说明                                                                                                                                                                                                                                 |
+| ------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`      | `round: boolean`（原仅渲染 `1:1` 正圆，类名 `--round`）                     | `shape?: 'default' \| 'rounded' \| 'pill' \| 'circle'`（类名 `--shape-{rounded\|pill\|circle}`） | 原 `<c-button round>` / `<mp-button round>` 改为 `shape="circle"`；带文字胶囊按钮使用 `shape="pill"`；在胶囊皮肤（如 Maple Firefly）下局部回退常规圆角矩形使用 `shape="rounded"`；常规按钮省略 `shape` 以跟随 `--{c\|mp}-button-border-radius` |
+| `ButtonGroup` | 无 `shape`                                                                  | `shape?: 'default' \| 'rounded' \| 'pill'`（默认 `'default'`）                                   | 支持连体胶囊分段按钮组（`shape="pill"`）及向子 `Button` 提供默认 `shape` 上下文                                                                                                                                                                |
+| `Tag`         | `round: boolean`、`--{c\|mp}-tag-round-radius`（`100px`）                   | `shape?: 'default' \| 'rounded' \| 'pill'`（默认 `'default'`，类名 `--shape-{rounded\|pill}`）   | 原 `<c-tag round>` / `<mp-tag round>` 改为 `shape="pill"`；删除公开变量 `--{c\|mp}-tag-round-radius`，胶囊形直接消费系统角色 `--{c\|mp}-sys-radius-pill`，默认圆角继续消费 `--{c\|mp}-tag-border-radius`                                       |
+| `Search`      | `shape: 'square' \| 'round'`（Cedar 默认 `'square'`，Maple 默认 `'round'`） | `shape?: 'default' \| 'rounded' \| 'pill'`（两端均默认 `'default'`）                             | 原 `shape="square"` 改为 `shape="rounded"`，原 `shape="round"` 改为 `shape="pill"`；平台默认形态下沉到 `--{c\|mp}-search-field-radius`（Cedar 默认 `var(--c-sys-radius-md)`，Maple 默认 `var(--mp-sys-radius-pill)`）                          |
+| 公共常量      | `BORDER_SHAPES` / `BorderShape`                                             | `controlShapes` / `ControlShape`、`buttonShapes` / `ButtonShape`                                 | 移除未消费的旧常量，统一导出共享形状集合与类型                                                                                                                                                                                                 |

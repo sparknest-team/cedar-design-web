@@ -4,6 +4,6 @@
 }
 
 .standard-surface(@palette) when (@palette = neutral) {
-  background-color: color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default));
+  background-color: color-mix(in srgb, rgb(var(~'--c-gray-2')) 60%, var(--c-sys-color-surface-default));
   border-color: var(--c-sys-color-border-default);
 }

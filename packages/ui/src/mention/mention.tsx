@@ -18,11 +18,13 @@ import {
 import ResizeObserver from '../_components/resize-observer'
 import { useFormItem } from '../_hooks/use-form-item'
 import { useOptionRequest } from '../_hooks/use-option-request'
+import { useSize } from '../_hooks/use-size'
 import { resolveEmptyValue } from '../_utils/empty-value'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isFunction, isNull, isUndefined } from '../_utils/is'
 import { useId } from '../_utils/vue-compat'
 import Input from '../input'
+import { inputGroupKey } from '../input/context'
 import { useSelect } from '../select/hooks/use-select'
 import OptGroup from '../select/Optgroup.vue'
 import Option from '../select/Option.vue'
@@ -76,10 +78,23 @@ export default defineComponent({
       mirrorGeneration++
     }
 
-    const { mergedDisabled, mergedReadonly, eventHandlers } = useFormItem({
-      disabled: toRef(props, 'disabled'),
-      readonly: toRef(props, 'readonly'),
+    const group = inject(inputGroupKey, undefined)
+    const {
+      mergedSize: formSize,
+      mergedStatus,
+      mergedDisabled,
+      mergedReadonly,
+      mergedError,
+      eventHandlers,
+    } = useFormItem({
+      size: computed(() => props.size ?? group?.size.value),
+      status: computed(() => props.status ?? group?.status.value),
+      disabled: computed(() => props.disabled ?? group?.disabled.value),
+      readonly: computed(() => props.readonly ?? group?.readonly.value),
+      error: toRef(props, 'error'),
     })
+    const { mergedSize } = useSize(formSize)
+    const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
 
     const { modelValue } = toRefs(props)
     const source = useOptionRequest(
@@ -1023,6 +1038,11 @@ export default defineComponent({
                 clearable={props.clearable}
                 emptyValue={props.emptyValue}
                 modelValue={displayValue.value}
+                placeholder={props.placeholder}
+                size={mergedSize.value}
+                variant={mergedVariant.value}
+                status={mergedStatus.value}
+                error={mergedError.value}
                 disabled={mergedDisabled.value}
                 readonly={mergedReadonly.value}
                 onInput={handleInput}
@@ -1081,6 +1101,11 @@ export default defineComponent({
             clearable={props.clearable}
             emptyValue={props.emptyValue}
             modelValue={displayValue.value}
+            placeholder={props.placeholder}
+            size={mergedSize.value}
+            variant={mergedVariant.value}
+            status={mergedStatus.value}
+            error={mergedError.value}
             disabled={mergedDisabled.value}
             readonly={mergedReadonly.value}
             onInput={handleInput}

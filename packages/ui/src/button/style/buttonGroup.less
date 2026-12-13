@@ -1,17 +1,43 @@
+@c-button-group-bordered: ~':is(.c-button--variant-outline, .c-button--variant-standard)';
+@c-button-group-neutral: ~':is(.c-button--status-default, .c-button--status-secondary, .c-button--status-tertiary)';
+@c-button-group-semantic: ~':is(.c-button--status-primary, .c-button--status-info, .c-button--status-success, .c-button--status-warning, .c-button--status-danger)';
+@c-button-group-filled: ~':is(.c-button--variant-default, .c-button--variant-tonal)';
+
 .c-button-group {
+  --c-internal-button-group-radius: var(--c-button-border-radius);
+  &--shape-rounded {
+    --c-internal-button-group-radius: var(--c-sys-radius-md);
+  }
+  &--shape-pill {
+    --c-internal-button-group-radius: var(--c-sys-radius-pill);
+  }
   display: inline-flex;
-  border-radius: var(--c-button-border-radius);
+  border-radius: var(--c-internal-button-group-radius);
   max-width: 100%;
   box-sizing: border-box;
   align-items: stretch;
   overflow: visible;
 
   > .c-button {
-    border-radius: var(--c-button-border-radius);
+    border-radius: var(--c-internal-button-group-radius);
     flex-shrink: 0;
     &:active {
       box-shadow: none;
     }
+  }
+
+  // 多级状态优先级阶梯：disabled (0) < default (auto) < semantic status (1) < hover (2) < active / focus-visible (3)
+  > .c-button--disabled {
+    z-index: 0;
+  }
+  > .c-button@{c-button-group-semantic}:not(.c-button--disabled) {
+    z-index: 1;
+  }
+  > .c-button:is(.c-button--hovering, :hover):not(.c-button--disabled):not(.c-button--loading) {
+    z-index: 2;
+  }
+  > .c-button:is(:active, .c-button--focus, :focus-visible):not(.c-button--disabled):not(.c-button--loading) {
+    z-index: 3;
   }
 
   // The group owns joining edges; a child's local text direction must not move them.
@@ -21,41 +47,64 @@
     }
 
     &:dir(ltr) > .c-button:first-child {
-      border-top-left-radius: var(--c-button-border-radius);
-      border-bottom-left-radius: var(--c-button-border-radius);
+      border-top-left-radius: var(--c-internal-button-group-radius);
+      border-bottom-left-radius: var(--c-internal-button-group-radius);
     }
     &:dir(ltr) > .c-button:last-child {
-      border-top-right-radius: var(--c-button-border-radius);
-      border-bottom-right-radius: var(--c-button-border-radius);
+      border-top-right-radius: var(--c-internal-button-group-radius);
+      border-bottom-right-radius: var(--c-internal-button-group-radius);
     }
     &:dir(rtl) > .c-button:first-child {
-      border-top-right-radius: var(--c-button-border-radius);
-      border-bottom-right-radius: var(--c-button-border-radius);
+      border-top-right-radius: var(--c-internal-button-group-radius);
+      border-bottom-right-radius: var(--c-internal-button-group-radius);
     }
     &:dir(rtl) > .c-button:last-child {
-      border-top-left-radius: var(--c-button-border-radius);
-      border-bottom-left-radius: var(--c-button-border-radius);
+      border-top-left-radius: var(--c-internal-button-group-radius);
+      border-bottom-left-radius: var(--c-internal-button-group-radius);
     }
   }
 
-  // Join effective child variants, independently of the group default.
+  // Join effective child variants via dual-layer -1px overlap and static-border yielding.
   &--horizontal:dir(ltr) {
-    > :is(.c-button--variant-outline, .c-button--variant-standard)
-      + :is(.c-button--variant-outline, .c-button--variant-standard) {
-      border-left: none;
+    > @{c-button-group-bordered} + @{c-button-group-bordered} {
+      margin-left: calc(-1 * var(--c-internal-button-border-width));
     }
-    > .c-button--variant-text + .c-button--variant-text {
-      border-left: thin solid currentColor;
+    // 静态底边单侧透明避让与禁用让位：前项可用时，后方中性/禁用项让出左静态边（消除半透明双倍叠色且不覆盖前项可用边）；前项禁用时，后方可用项保留完整四边覆盖禁用边
+    > @{c-button-group-bordered}:not(.c-button--disabled)
+      + @{c-button-group-bordered}:is(@{c-button-group-neutral}, .c-button--disabled)
+      > .c-button__border {
+      border-left-color: transparent;
+    }
+    > @{c-button-group-bordered}.c-button--disabled:has(+ @{c-button-group-bordered}:not(.c-button--disabled))
+      > .c-button__border {
+      border-right-color: transparent;
+    }
+    > @{c-button-group-filled} + @{c-button-group-filled} > .c-button__border {
+      border-left: var(--c-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    > .c-button--variant-text + .c-button--variant-text > .c-button__border {
+      border-left: var(--c-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
     }
   }
 
   &--horizontal:dir(rtl) {
-    > :is(.c-button--variant-outline, .c-button--variant-standard)
-      + :is(.c-button--variant-outline, .c-button--variant-standard) {
-      border-right: none;
+    > @{c-button-group-bordered} + @{c-button-group-bordered} {
+      margin-right: calc(-1 * var(--c-internal-button-border-width));
     }
-    > .c-button--variant-text + .c-button--variant-text {
-      border-right: thin solid currentColor;
+    > @{c-button-group-bordered}:not(.c-button--disabled)
+      + @{c-button-group-bordered}:is(@{c-button-group-neutral}, .c-button--disabled)
+      > .c-button__border {
+      border-right-color: transparent;
+    }
+    > @{c-button-group-bordered}.c-button--disabled:has(+ @{c-button-group-bordered}:not(.c-button--disabled))
+      > .c-button__border {
+      border-left-color: transparent;
+    }
+    > @{c-button-group-filled} + @{c-button-group-filled} > .c-button__border {
+      border-right: var(--c-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    > .c-button--variant-text + .c-button--variant-text > .c-button__border {
+      border-right: var(--c-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
     }
   }
 
@@ -63,7 +112,7 @@
     flex-direction: column;
 
     // Align icon/text columns even when action labels have different lengths.
-    > .c-button:not(.c-button--stacked):not(.c-button--round):not(.c-button--icon-only) {
+    > .c-button:not(.c-button--stacked):not(.c-button--shape-circle):not(.c-button--icon-only) {
       justify-content: flex-start;
     }
 
@@ -82,19 +131,28 @@
         border-radius: 0;
       }
     }
-  }
 
-  &--vertical {
-    > :is(.c-button--variant-outline, .c-button--variant-standard)
-      + :is(.c-button--variant-outline, .c-button--variant-standard) {
-      border-top: none;
+    > @{c-button-group-bordered} + @{c-button-group-bordered} {
+      margin-top: calc(-1 * var(--c-internal-button-border-width));
     }
-    > .c-button--variant-text + .c-button--variant-text {
-      border-top: thin solid currentColor;
+    > @{c-button-group-bordered}:not(.c-button--disabled)
+      + @{c-button-group-bordered}:is(@{c-button-group-neutral}, .c-button--disabled)
+      > .c-button__border {
+      border-top-color: transparent;
+    }
+    > @{c-button-group-bordered}.c-button--disabled:has(+ @{c-button-group-bordered}:not(.c-button--disabled))
+      > .c-button__border {
+      border-bottom-color: transparent;
+    }
+    > @{c-button-group-filled} + @{c-button-group-filled} > .c-button__border {
+      border-top: var(--c-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    > .c-button--variant-text + .c-button--variant-text > .c-button__border {
+      border-top: var(--c-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
     }
   }
 }
 
 .c-button-group > .c-button:only-child {
-  border-radius: var(--c-button-border-radius);
+  border-radius: var(--c-internal-button-group-radius);
 }

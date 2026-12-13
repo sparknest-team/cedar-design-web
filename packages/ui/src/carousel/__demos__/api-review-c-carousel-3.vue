@@ -22,7 +22,7 @@ import __apiReviewRawConfig from './api-review-c-carousel-3.config.json'
             v-for="i in length"
             :key="i"
             size="xs"
-            round
+            shape="circle"
             :variant="i === slideNumber ? 'default' : 'tonal'"
             :status="i === slideNumber ? 'primary' : 'default'"
             :aria-label="`跳转至第 ${i} 页`"

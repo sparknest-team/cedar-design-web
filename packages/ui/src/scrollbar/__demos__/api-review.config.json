@@ -2,27 +2,23 @@
   "fields": [
     {
       "name": "type",
-      "description": "类型",
+      "description": "轨道显示方式",
       "type": "'track' | 'embed'",
       "defaultValue": "'embed'",
       "kind": "enum",
-      "options": [
-        "track",
-        "embed"
-      ],
+      "options": ["track", "embed"],
       "initial": "embed"
     },
     {
       "name": "outer-class",
-      "description": "外层的类名",
-      "type": "string|object|array",
+      "description": "外层类名，支持字符串、布尔类名对象及数组",
+      "type": "ClassName",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "outer-style",
-      "description": "外层的样式",
+      "description": "Vue 样式值，包括 CSS 字符串、对象、数组和条件 false",
       "type": "StyleValue",
       "defaultValue": "undefined",
       "kind": "json",
@@ -50,9 +46,7 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "scroll"
-  ],
+  "events": ["scroll"],
   "scenarios": [
     {
       "name": "outer-class",
@@ -60,11 +54,14 @@
       "demos": []
     },
     {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
       "name": "scroll-to",
       "kind": "method",
-      "demos": [
-        "lifecycle.vue"
-      ]
+      "demos": ["lifecycle.en-US.vue", "lifecycle.vue"]
     },
     {
       "name": "scroll-top",
@@ -78,10 +75,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "scroll-to",
-    "scroll-top",
-    "scroll-left"
-  ]
+  "slotDefaults": {}
 }

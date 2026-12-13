@@ -1,14 +1,15 @@
-import { Comment, Fragment, createSSRApp, h, nextTick, ref } from 'vue'
-import { renderToString } from 'vue/server-renderer'
+import { Comment, createSSRApp, Fragment, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { renderToString } from 'vue/server-renderer'
 import Component from '..'
 import { createNamespace } from '../../_utils/global-config'
+
 const { n } = createNamespace('tag')
 
 describe('tag copied implementation contract', () => {
   it('keeps text-color independent of preset backgrounds and outline borders', () => {
-    for (const variant of ['default', 'outline']) {
+    for (const variant of ['default', 'standard', 'text', 'outline', 'tonal']) {
       const w = mount(Component, { props: { color: 'gold', textColor: '#123456', variant } })
       const tag = w.find('.' + n())
       expect(tag.classes()).toContain(n('--gold'))
@@ -49,12 +50,15 @@ describe('tag copied implementation contract', () => {
     })
     expect(a.emitted('check')).toBeUndefined()
     expect(b.emitted('check')[0][0]).toBe(true)
-    a.unmount(); b.unmount()
+    a.unmount()
+    b.unmount()
   })
 
-
   it('forwards user classes and styles to the actual tag element', () => {
-    const w = mount(Component, { props: { nowrap: true }, attrs: { class: 'custom-tag', style: { maxWidth: '160px' } } })
+    const w = mount(Component, {
+      props: { nowrap: true },
+      attrs: { class: 'custom-tag', style: { maxWidth: '160px' } },
+    })
     const tag = w.find('.' + n())
     expect(tag.classes()).toContain('custom-tag')
     expect(tag.element.style.maxWidth).toBe('160px')

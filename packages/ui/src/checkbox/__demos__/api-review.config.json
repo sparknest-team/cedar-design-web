@@ -3,26 +3,50 @@
     {
       "name": "model-value",
       "description": "受控值",
-      "type": "boolean | (string | number | boolean)[]",
+      "type": "boolean | (string | number | boolean)[] | null",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
       "description": "非受控初始值",
-      "type": "boolean | (string | number | boolean)[]",
+      "type": "boolean | (string | number | boolean)[] | null",
       "defaultValue": "false",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "value",
       "description": "数组/分组模式的选项标识",
       "type": "string|number|boolean",
       "defaultValue": "true",
-      "kind": "json",
-      "initial": "false"
+      "kind": "scenario"
+    },
+    {
+      "name": "variant",
+      "description": "复选框外观变体；分组设置优先",
+      "type": "\"default\" | \"capsule\" | \"enclosed\"",
+      "defaultValue": "'default' as CheckboxVariant",
+      "kind": "enum",
+      "options": ["default", "capsule", "enclosed"],
+      "initial": "default"
+    },
+    {
+      "name": "size",
+      "description": "分段控件尺寸；未设置时继承分组或表单",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["xs", "sm", "md", "lg", "xl"],
+      "initial": "xs"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承分组，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
     },
     {
       "name": "disabled",
@@ -70,7 +94,7 @@
     },
     {
       "name": "icon-size",
-      "description": "数字为 px，字符串为 CSS 长度",
+      "description": "正长度；非法值诊断并回退主题 数值按 px，可用正小数。",
       "type": "number | string",
       "defaultValue": "undefined",
       "kind": "scalar"
@@ -84,7 +108,7 @@
     },
     {
       "name": "uninject-group-context",
-      "description": "脱离外层 CheckboxGroup，仍参与表单",
+      "description": "脱离外层 CheckboxGroup，仍参与表单 此设置在挂载时生效；运行中切换需重新挂载。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -105,69 +129,107 @@
     },
     {
       "name": "edit-mode",
+      "description": "编辑模式，继承 FormItem 和 Form",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
       "name": "read-pretty",
+      "description": "独立阅读状态，显式 false 覆盖父级",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
+      "name": "clearable",
+      "description": "延迟编辑层清空操作，不改变原生取消选择",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "展示层显式清空输出，不控制原生取消勾选",
+      "type": "boolean | (string | number | boolean)[] | null | (() => boolean | (string | number | boolean)[] | null)",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+      "type": "(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "受控编辑层开关，不是内部原生输入焦点",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始开关",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
+      "description": "编辑层挂载容器",
       "type": "string | HTMLElement | false",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
     }
   ],
-  "events": ["update:modelValue", "change", "click", "focus", "blur", "update:open"],
+  "events": ["update:modelValue", "change", "click", "focus", "blur", "update:open", "open-change", "load-error"],
   "scenarios": [
     {
       "name": "model-value",
       "kind": "prop",
-      "demos": ["checked-all-indeterminate.vue", "controlled-mode.vue", "group-state.vue"]
+      "demos": [
+        "checked-all-indeterminate.vue",
+        "checked-custom.vue",
+        "controlled-mode.vue",
+        "group-state.en-US.vue",
+        "group-state.vue"
+      ]
     },
     {
       "name": "default-value",
       "kind": "prop",
       "demos": [
-        "group-declaration-comparison.vue",
         "checked-custom.vue",
+        "control-value.en-US.vue",
         "control-value.vue",
         "controlled-mode.vue",
+        "custom-control.en-US.vue",
         "custom-control.vue",
-        "state-lab.vue",
+        "group-declaration-comparison.en-US.vue",
+        "group-declaration-comparison.vue",
+        "group-state.en-US.vue",
         "group-state.vue",
         "max-checked.vue",
+        "native-control.en-US.vue",
         "native-control.vue"
       ]
     },
@@ -176,21 +238,42 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-options.en-US.vue",
         "async-options.vue",
-        "group-declaration-comparison.vue",
         "checked-all-indeterminate.vue",
         "checked-custom.vue",
+        "control-value.en-US.vue",
         "control-value.vue",
         "controlled-mode.vue",
+        "custom-control.en-US.vue",
         "custom-control.vue",
-        "state-lab.vue",
         "grid.vue",
+        "group-declaration-comparison.en-US.vue",
+        "group-declaration-comparison.vue",
+        "group-methods.en-US.vue",
         "group-methods.vue",
+        "group-state.en-US.vue",
         "group-state.vue",
         "max-checked.vue",
+        "native-control.en-US.vue",
         "native-control.vue",
-        "option-data.vue"
+        "option-data.en-US.vue",
+        "option-data.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
       ]
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
     },
     {
       "name": "before-commit",
@@ -202,31 +285,42 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-options.en-US.vue",
         "async-options.vue",
-        "group-declaration-comparison.vue",
         "checked-all-indeterminate.vue",
         "checked-custom.vue",
+        "control-value.en-US.vue",
         "control-value.vue",
         "controlled-mode.vue",
+        "custom-control.en-US.vue",
         "custom-control.vue",
-        "state-lab.vue",
         "grid.vue",
+        "group-declaration-comparison.en-US.vue",
+        "group-declaration-comparison.vue",
+        "group-methods.en-US.vue",
         "group-methods.vue",
+        "group-state.en-US.vue",
         "group-state.vue",
         "max-checked.vue",
+        "native-control.en-US.vue",
         "native-control.vue",
-        "option-data.vue"
+        "option-data.en-US.vue",
+        "option-data.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
       ]
     },
     {
       "name": "checked-icon",
       "kind": "slot",
-      "demos": ["custom-control.vue"]
+      "demos": ["custom-control.en-US.vue", "custom-control.vue"]
     },
     {
       "name": "unchecked-icon",
       "kind": "slot",
-      "demos": ["custom-control.vue"]
+      "demos": ["custom-control.en-US.vue", "custom-control.vue"]
     },
     {
       "name": "indeterminate-icon",
@@ -238,28 +332,81 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "group-declaration-comparison.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "checked-all-indeterminate.vue",
         "checked-custom.vue",
+        "control-value.en-US.vue",
         "control-value.vue",
         "controlled-mode.vue",
+        "custom-control.en-US.vue",
         "custom-control.vue",
-        "state-lab.vue",
         "grid.vue",
+        "group-declaration-comparison.en-US.vue",
+        "group-declaration-comparison.vue",
+        "group-state.en-US.vue",
         "group-state.vue",
         "max-checked.vue",
-        "native-control.vue"
+        "native-control.en-US.vue",
+        "native-control.vue",
+        "option-data.en-US.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "control-value.en-US.vue",
+        "control-value.vue",
+        "group-methods.en-US.vue",
+        "group-methods.vue",
+        "group-state.en-US.vue",
+        "group-state.vue",
+        "native-control.en-US.vue",
+        "native-control.vue",
+        "option-data.en-US.vue",
+        "option-data.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-options.en-US.vue",
+        "async-options.vue",
+        "custom-control.en-US.vue",
+        "custom-control.vue",
+        "group-declaration-comparison.en-US.vue",
+        "group-declaration-comparison.vue",
+        "group-methods.en-US.vue",
+        "group-methods.vue",
+        "group-state.en-US.vue",
+        "group-state.vue",
+        "native-control.en-US.vue",
+        "native-control.vue",
+        "option-data.en-US.vue",
+        "option-data.vue"
       ]
     },
     {
       "name": "toggle",
       "kind": "method",
-      "demos": ["control-value.vue"]
+      "demos": ["control-value.en-US.vue", "control-value.vue", "native-control.en-US.vue"]
     },
     {
       "name": "focus",
       "kind": "method",
-      "demos": ["control-value.vue"]
+      "demos": [
+        "async-options.en-US.vue",
+        "control-value.en-US.vue",
+        "control-value.vue",
+        "native-control.en-US.vue",
+        "option-data.en-US.vue"
+      ]
     },
     {
       "name": "blur",
@@ -269,20 +416,21 @@
     {
       "name": "check-all",
       "kind": "method",
-      "demos": ["group-methods.vue"]
+      "demos": ["group-methods.en-US.vue", "group-methods.vue"]
     },
     {
       "name": "inverse-all",
       "kind": "method",
-      "demos": ["group-methods.vue"]
+      "demos": ["group-methods.en-US.vue", "group-methods.vue"]
     }
   ],
-  "slotNames": ["checkbox", "checked-icon", "unchecked-icon", "indeterminate-icon"],
+  "slotNames": ["checkbox", "checked-icon", "unchecked-icon", "indeterminate-icon", "read", "label"],
   "slotDefaults": {
     "checkbox": false,
     "checked-icon": false,
     "unchecked-icon": false,
-    "indeterminate-icon": false
-  },
-  "methodNames": ["toggle", "focus", "blur"]
+    "indeterminate-icon": false,
+    "read": false,
+    "label": false
+  }
 }

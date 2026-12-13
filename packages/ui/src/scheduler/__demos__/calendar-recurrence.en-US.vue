@@ -10,7 +10,7 @@
           v-model="preset"
           aria-label="Monthly and yearly recurrence"
           :options="presets"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>

@@ -12,7 +12,7 @@
     {
       "name": "variant",
       "description": "视觉变体",
-      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
+      "type": "\"default\" | \"standard\" | \"text\" | \"outline\" | \"tonal\"",
       "defaultValue": "'standard'",
       "kind": "enum",
       "options": ["default", "standard", "text", "outline", "tonal"],
@@ -82,17 +82,24 @@
     {
       "name": "default",
       "kind": "slot",
-      "demos": ["custom-icon.vue", "appearance-lab.vue"]
+      "demos": ["appearance-lab.en-US.vue", "appearance-lab.vue", "custom-icon.vue"]
     },
     {
       "name": "icon",
       "kind": "slot",
-      "demos": ["dismiss-comparison.vue", "custom-icon.vue", "show-icon.vue", "appearance-lab.vue"]
+      "demos": ["custom-icon.vue", "dismiss-comparison.en-US.vue", "dismiss-comparison.vue", "show-icon.vue"]
     },
     {
       "name": "title",
       "kind": "slot",
-      "demos": ["action.vue", "dismiss-comparison.vue", "show-icon.vue", "content-comparison.vue", "appearance-lab.vue"]
+      "demos": [
+        "action.vue",
+        "content-comparison.en-US.vue",
+        "content-comparison.vue",
+        "dismiss-comparison.en-US.vue",
+        "dismiss-comparison.vue",
+        "show-icon.vue"
+      ]
     },
     {
       "name": "action",
@@ -102,7 +109,7 @@
     {
       "name": "close-icon",
       "kind": "slot",
-      "demos": ["dismiss-comparison.vue"]
+      "demos": ["dismiss-comparison.en-US.vue", "dismiss-comparison.vue"]
     }
   ],
   "slotNames": ["icon", "title", "action", "close-icon"],
@@ -111,6 +118,5 @@
     "title": false,
     "action": false,
     "close-icon": false
-  },
-  "methodNames": []
+  }
 }

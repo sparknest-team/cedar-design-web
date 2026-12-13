@@ -2,14 +2,16 @@
 import { ref } from 'vue'
 import { Notification } from '@cedar-design/ui-vue'
 
-const types = ['default', 'info', 'success', 'warning', 'error'] as const
+const statuses = ['default', 'info', 'success', 'warning', 'danger'] as const
 const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
-const type = ref<(typeof types)[number]>('default')
+const status = ref<(typeof statuses)[number]>('default')
 const variant = ref<(typeof variants)[number]>('standard')
 
 function showNotification() {
-  Notification[type.value]({
+  const method = status.value === 'danger' ? 'error' : status.value
+  Notification[method]({
     id: 'appearance',
+    status: status.value,
     variant: variant.value,
     title: '文件同步',
     content: '查看本次同步详情。',
@@ -22,7 +24,7 @@ function showNotification() {
 <template>
   <c-space direction="column">
     <c-form-item label="状态">
-      <c-radio-group v-model="type" aria-label="状态" :options="types.map((value) => ({ label: value, value }))" />
+      <c-radio-group v-model="status" aria-label="状态" :options="statuses.map((value) => ({ label: value, value }))" />
     </c-form-item>
     <c-form-item label="变体">
       <c-radio-group

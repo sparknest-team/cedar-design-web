@@ -2,224 +2,209 @@
   "fields": [
     {
       "name": "src",
-      "description": "图片获取地址",
+      "description": "缩略图地址",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "preview-src",
+      "description": "预览地址，回退到 src",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "fallback-src",
+      "description": "失败后尝试一次备用地址",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "width",
-      "description": "图片显示宽度",
+      "description": "根元素宽度，数字为 px",
       "type": "string | number",
       "defaultValue": "undefined",
       "kind": "scalar"
     },
     {
       "name": "height",
-      "description": "图片显示高度",
+      "description": "根元素高度，数字为 px",
       "type": "string | number",
       "defaultValue": "undefined",
       "kind": "scalar"
     },
     {
+      "name": "object-fit",
+      "description": "图片填充方式",
+      "type": "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'",
+      "defaultValue": "'fill'",
+      "kind": "enum",
+      "options": ["fill", "contain", "cover", "none", "scale-down"],
+      "initial": "fill"
+    },
+    {
+      "name": "object-position",
+      "description": "图片内容位置",
+      "type": "string",
+      "defaultValue": "'50% 50%'",
+      "kind": "string"
+    },
+    {
+      "name": "radius",
+      "description": "根元素圆角",
+      "type": "string | number",
+      "defaultValue": "0",
+      "kind": "scalar"
+    },
+    {
+      "name": "alt",
+      "description": "图片替代文本，保留空字符串",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "title",
-      "description": "标题",
+      "description": "图片及页脚标题",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "description",
-      "description": "描述，将显示在底部，如果 alt 没有值，则会将其设置给 alt",
+      "description": "页脚说明及 alt 后备",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
-      "name": "object-fit",
-      "description": "确定图片如何适应容器框",
-      "type": "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'",
-      "defaultValue": "'fill'",
-      "kind": "enum",
-      "options": [
-        "fill",
-        "contain",
-        "cover",
-        "none",
-        "scale-down"
-      ],
-      "initial": "fill"
-    },
-    {
-      "name": "alt",
-      "description": "图片的文字描述",
+      "name": "load-description",
+      "description": "最后的 alt 后备",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "hide-footer",
-      "description": "是否隐藏 footer（支持 'never'，错误时仍显示底部）",
+      "description": "隐藏页脚，或在所有加载状态显示",
       "type": "boolean | 'never'",
       "defaultValue": "false",
       "kind": "scenario"
     },
     {
       "name": "footer-position",
-      "description": "底部显示的位置",
+      "description": "页脚位置",
       "type": "'inner' | 'outer'",
       "defaultValue": "'inner'",
       "kind": "enum",
-      "options": [
-        "inner",
-        "outer"
-      ],
+      "options": ["inner", "outer"],
       "initial": "inner"
     },
     {
-      "name": "show-loader",
-      "description": "是否显示加载中效果",
+      "name": "footer-class",
+      "description": "页脚类名",
+      "type": "string | array | object",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "lazy",
+      "description": "浏览器原生懒加载",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
+      "name": "img-props",
+      "description": "缩略图原生属性",
+      "type": "ImgHTMLAttributes",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "previewed-img-props",
+      "description": "单图预览的原生图片属性",
+      "type": "ImgHTMLAttributes",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "show-loader",
+      "description": "加载时显示默认指示器",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "ripple",
+      "description": "启用水波",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "block",
+      "description": "块级布局",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
       "name": "preview-disabled",
-      "description": "是否禁用点击预览",
+      "description": "禁用预览",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "open",
-      "description": "控制预览的打开状态",
+      "description": "单图受控预览状态 支持 v-model:open。",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "default-open",
-      "description": "预览的默认打开状态",
+      "description": "单图非受控初始状态",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "preview-props",
-      "description": "预览的配置项",
-      "type": "ImagePreviewProps",
+      "description": "单图预览配置",
+      "type": "Partial<ImagePreviewProps>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "footer-class",
-      "description": "底部显示区域的类名",
-      "type": "string|array|object",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "popup-container",
-      "description": "预览挂载容器",
+      "description": "预览挂载目标",
       "type": "string | HTMLElement | false",
       "defaultValue": "undefined",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "preview-src",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "fallback-src",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "object-position",
-      "type": "string",
-      "defaultValue": "'50% 50%'",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "radius",
-      "type": "string | number",
-      "defaultValue": "0",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "scalar"
-    },
-    {
-      "name": "load-description",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "lazy",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "img-props",
-      "type": "ImgHTMLAttributes",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{\"alt\":\"审查图片 / Review image\",\"draggable\":false}"
-    },
-    {
-      "name": "previewed-img-props",
-      "type": "ImgHTMLAttributes",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{\"alt\":\"审查图片 / Review image\",\"draggable\":false}"
-    },
-    {
-      "name": "ripple",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "block",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
     }
   ],
   "events": [
-    "open-change"
+    "update:open",
+    "open-change",
+    "click",
+    "load",
+    "error",
+    "key-escape",
+    "long-press",
+    "update:modelValue",
+    "change",
+    ".once"
   ],
   "scenarios": [
     {
       "name": "hide-footer",
       "kind": "prop",
-      "demos": [
-        "hide-footer-never.vue"
-      ]
-    },
-    {
-      "name": "preview-props",
-      "kind": "prop",
-      "demos": [
-        "overlay-closable.vue",
-        "preview-entry.vue",
-        "preview-popup-container.vue"
-      ]
+      "demos": ["hide-footer-never.en-US.vue", "hide-footer-never.vue"]
     },
     {
       "name": "footer-class",
@@ -237,11 +222,29 @@
       "demos": []
     },
     {
+      "name": "preview-props",
+      "kind": "prop",
+      "demos": ["overlay-closable.vue", "preview-entry.en-US.vue", "preview-entry.vue", "preview-popup-container.vue"]
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": ["content-comparison.en-US.vue", "content-comparison.vue"]
+    },
+    {
+      "name": "placeholder",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "loader",
+      "kind": "slot",
+      "demos": ["loader.en-US.vue", "loader.vue"]
+    },
+    {
       "name": "error",
       "kind": "slot",
-      "demos": [
-        "error.vue"
-      ]
+      "demos": ["error.en-US.vue", "error.vue"]
     },
     {
       "name": "error-icon",
@@ -249,71 +252,220 @@
       "demos": []
     },
     {
-      "name": "loader",
-      "kind": "slot",
-      "demos": [
-        "loader.vue"
-      ]
-    },
-    {
-      "name": "extra",
-      "kind": "slot",
-      "demos": [
-        "content-comparison.vue"
-      ]
-    },
-    {
       "name": "preview-actions",
       "kind": "slot",
       "demos": []
     },
     {
-      "name": "image-preview",
-      "kind": "method",
+      "name": "image",
+      "kind": "slot",
       "demos": [
+        "basic.vue",
+        "component-preview-group.en-US.vue",
         "component-preview-group.vue",
+        "component-preview.en-US.vue",
         "component-preview.vue",
+        "content-comparison.en-US.vue",
+        "content-comparison.vue",
+        "controller-lifecycle.en-US.vue",
         "controller-lifecycle.vue",
+        "disable-preview.vue",
+        "error.en-US.vue",
+        "error.vue",
+        "fit-mode.vue",
+        "hide-footer-never.en-US.vue",
+        "hide-footer-never.vue",
+        "imperative-preview.en-US.vue",
         "imperative-preview.vue",
+        "lazy.vue",
+        "loader.en-US.vue",
+        "loader.vue",
+        "overlay-closable.vue",
+        "presentation.vue",
+        "preview-entry.en-US.vue",
+        "preview-entry.vue",
+        "preview-features.en-US.vue",
         "preview-features.vue",
         "preview-group.vue",
+        "preview-popup-container.vue",
+        "ripple.vue",
+        "track-lifecycle.en-US.vue",
         "track-lifecycle.vue"
       ]
     },
     {
-      "name": "image-preview.close",
+      "name": "actions",
+      "kind": "slot",
+      "demos": [
+        "controller-lifecycle.en-US.vue",
+        "controller-lifecycle.vue",
+        "preview-features.en-US.vue",
+        "preview-features.vue",
+        "track-lifecycle.en-US.vue",
+        "track-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "close-icon",
+      "kind": "slot",
+      "demos": ["preview-features.en-US.vue", "preview-features.vue"]
+    },
+    {
+      "name": "overlay",
+      "kind": "slot",
+      "demos": ["overlay-closable.vue"]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "indicator",
+      "kind": "slot",
+      "demos": ["preview-features.en-US.vue", "preview-features.vue"]
+    },
+    {
+      "name": "open",
+      "kind": "method",
+      "demos": [
+        "component-preview-group.en-US.vue",
+        "component-preview-group.vue",
+        "component-preview.en-US.vue",
+        "component-preview.vue",
+        "controller-lifecycle.en-US.vue",
+        "controller-lifecycle.vue",
+        "preview-entry.en-US.vue",
+        "preview-entry.vue",
+        "preview-features.en-US.vue",
+        "preview-features.vue",
+        "track-lifecycle.en-US.vue",
+        "track-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "close",
+      "kind": "method",
+      "demos": [
+        "imperative-preview.en-US.vue",
+        "imperative-preview.vue",
+        "preview-features.en-US.vue",
+        "preview-features.vue",
+        "track-lifecycle.en-US.vue",
+        "track-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "reset",
       "kind": "method",
       "demos": []
     },
     {
-      "name": "image-preview.set-default-options",
+      "name": "zoom-to",
       "kind": "method",
       "demos": []
     },
     {
-      "name": "image-preview.reset-default-options",
+      "name": "zoom-in",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "rotate-left",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "toggle-fullscreen",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "prev",
+      "kind": "method",
+      "demos": [
+        "component-preview-group.en-US.vue",
+        "component-preview-group.vue",
+        "component-preview.en-US.vue",
+        "component-preview.vue",
+        "controller-lifecycle.en-US.vue",
+        "controller-lifecycle.vue",
+        "disable-preview.vue",
+        "fit-mode.vue",
+        "hide-footer-never.en-US.vue",
+        "hide-footer-never.vue",
+        "imperative-preview.en-US.vue",
+        "imperative-preview.vue",
+        "lazy.vue",
+        "loader.en-US.vue",
+        "loader.vue",
+        "overlay-closable.vue",
+        "presentation.vue",
+        "preview-entry.en-US.vue",
+        "preview-entry.vue",
+        "preview-features.en-US.vue",
+        "preview-features.vue",
+        "preview-group.vue",
+        "preview-popup-container.vue",
+        "ripple.vue",
+        "track-lifecycle.en-US.vue",
+        "track-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "to",
+      "kind": "method",
+      "demos": [
+        "component-preview-group.en-US.vue",
+        "component-preview-group.vue",
+        "component-preview.en-US.vue",
+        "component-preview.vue",
+        "controller-lifecycle.en-US.vue",
+        "controller-lifecycle.vue",
+        "error.en-US.vue",
+        "imperative-preview.en-US.vue",
+        "imperative-preview.vue",
+        "loader.en-US.vue",
+        "loader.vue",
+        "presentation.vue",
+        "preview-entry.en-US.vue",
+        "preview-entry.vue",
+        "preview-features.en-US.vue",
+        "preview-features.vue",
+        "track-lifecycle.en-US.vue",
+        "track-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "show-preview",
       "kind": "method",
       "demos": []
     }
   ],
   "slotNames": [
+    "extra",
+    "placeholder",
+    "loader",
     "error",
     "error-icon",
-    "loader",
-    "extra",
-    "preview-actions"
+    "preview-actions",
+    "image",
+    "actions",
+    "close-icon",
+    "overlay",
+    "indicator"
   ],
   "slotDefaults": {
+    "extra": false,
+    "placeholder": false,
+    "loader": false,
     "error": false,
     "error-icon": false,
-    "loader": false,
-    "extra": false,
-    "preview-actions": false
-  },
-  "methodNames": [
-    "image-preview",
-    "image-preview.close",
-    "image-preview.set-default-options",
-    "image-preview.reset-default-options"
-  ]
+    "preview-actions": false,
+    "image": false,
+    "actions": false,
+    "close-icon": false,
+    "overlay": false,
+    "indicator": false
+  }
 }

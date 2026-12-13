@@ -133,7 +133,7 @@ describe('all component demos follow the global language', () => {
     // 从目录取真实示例：Section 改版会增删示例（card 已换成 outline/sizes），
     // 硬编码清单只会把审计变成一次性快照，改名后就失效。
     const examples = readdirSync(resolve(root, 'src/section/__demos__'))
-      .filter((file: string) => file.endsWith('.vue') && !file.endsWith('.en-US.vue'))
+      .filter((file: string) => file.endsWith('.vue') && !file.endsWith('.en-US.vue') && !file.startsWith('api-review'))
       .map((file: string) => file.slice(0, -'.vue'.length))
       .sort()
     expect(examples.length).toBeGreaterThan(0)

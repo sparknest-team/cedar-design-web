@@ -9,7 +9,9 @@
       classes(
         n(),
         n('--variant-' + variant),
+        [shape !== 'default', n('--shape-' + shape)],
         n('--size-' + platform.size.value),
+        [platform.status.value, n('--status-' + platform.status.value)],
         [checked, n('--checked')],
         [busy, n('--loading')],
         [platform.disabled.value, n('--disabled')],
@@ -45,7 +47,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onActivated, onBeforeUnmount, onDeactivated, ref, watch, type CSSProperties, type HTMLAttributes } from 'vue'
+import {
+  computed,
+  inject,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  ref,
+  watch,
+  type CSSProperties,
+  type HTMLAttributes,
+} from 'vue'
 import { fieldEditorControlPending } from '../_components/field-presentation/editor-pending'
 import { invokeBeforeHook } from '../_hooks/use-action-guard'
 import { createNamespace } from '../_utils/global-config'
@@ -69,7 +81,13 @@ const current = computed(() => (props.modelValue === undefined ? internal.value 
 const checked = computed(() => current.value === props.checkedValue)
 const pending = ref(false)
 const editorPending = inject(fieldEditorControlPending, undefined)
-watch(pending, value => { if (editorPending) editorPending.value = value }, { flush: 'sync' })
+watch(
+  pending,
+  (value) => {
+    if (editorPending) editorPending.value = value
+  },
+  { flush: 'sync' },
+)
 const busy = computed(() => props.loading || pending.value)
 const rippleKey = ref(0)
 let active = true

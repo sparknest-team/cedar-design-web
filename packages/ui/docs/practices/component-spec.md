@@ -1,7 +1,7 @@
 # Cedar Design Web 组件开发规范
 
-> 适用范围：`src/<component>/` 下所有新增 / 重构组件。  
-> 本规范由 `button` 与 `divider` 两个组件提炼而来，作为后续组件实现的统一参考。  
+> 适用范围：`src/<component>/` 下所有新增 / 重构组件。
+> 本规范由 `button` 与 `divider` 两个组件提炼而来，作为后续组件实现的统一参考。
 > **凡是新组件 PR，必须按本规范落实；若有偏离，需在 PR 描述中说明原因。**
 >
 > Cedar/Maple 共用的 API、Token、测试、可访问性、SSR 与版本规则以
@@ -186,7 +186,7 @@ Button/SplitButton 的 click 使用普通 Emits 通知，支持 async 监听器�
 | `disabled`                             | `boolean`                                       | 禁用，子组件 `default: undefined` 用于继承父级                                                                                 |
 | `block`                                | `boolean`                                       | 是否撑满父容器宽度                                                                                                             |
 | `loading`                              | `boolean`                                       | 加载中态，禁止触发 click                                                                                                       |
-| `round`                                | `boolean`                                       | 圆形                                                                                                                           |
+| `shape`                                | 组件自有联合类型（`default \| rounded \| pill \| circle` 等） | 局部几何形状覆盖（默认跟随主题圆角 Token；替代旧布尔 `round`）                                                                 |
 | `color`                                | `string`                                        | 自定义背景色（透传到 CSS 变量或 inline style）                                                                                 |
 | `textColor`                            | `string`                                        | 自定义文字色                                                                                                                   |
 | `elevation`                            | `boolean \| number`                             | 阴影/海拔等级，`true` = 默认等级，`false` = 无阴影，`0~24` = 显式等级                                                          |

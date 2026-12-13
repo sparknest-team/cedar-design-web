@@ -24,7 +24,7 @@ const rangeShortcuts = [
         v-model="position"
         aria-label="Panel shortcut position"
         :options="positions"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </c-form-item>

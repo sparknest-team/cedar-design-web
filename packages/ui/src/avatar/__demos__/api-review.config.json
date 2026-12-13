@@ -6,10 +6,7 @@
       "type": "\"circle\" | \"square\"",
       "defaultValue": "'circle'",
       "kind": "enum",
-      "options": [
-        "circle",
-        "square"
-      ],
+      "options": ["circle", "square"],
       "initial": "circle"
     },
     {
@@ -46,11 +43,15 @@
       "type": "\"button\" | \"overlay\"",
       "defaultValue": "'button'",
       "kind": "enum",
-      "options": [
-        "button",
-        "overlay"
-      ],
+      "options": ["button", "overlay"],
       "initial": "button"
+    },
+    {
+      "name": "trigger-aria-label",
+      "description": "交互入口的可访问名称",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
     },
     {
       "name": "trigger-icon-style",
@@ -66,13 +67,7 @@
       "type": "\"fill\" | \"contain\" | \"cover\" | \"none\" | \"scale-down\"",
       "defaultValue": "'cover'",
       "kind": "enum",
-      "options": [
-        "fill",
-        "contain",
-        "cover",
-        "none",
-        "scale-down"
-      ],
+      "options": ["fill", "contain", "cover", "none", "scale-down"],
       "initial": "cover"
     },
     {
@@ -127,11 +122,7 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "click",
-    "load",
-    "error"
-  ],
+  "events": ["click", "load", "error"],
   "scenarios": [
     {
       "name": "default",
@@ -141,25 +132,17 @@
     {
       "name": "error",
       "kind": "slot",
-      "demos": [
-        "fallback.vue"
-      ]
+      "demos": ["fallback.en-US.vue", "fallback.vue"]
     },
     {
       "name": "trigger-icon",
       "kind": "slot",
-      "demos": [
-        "trigger.vue"
-      ]
+      "demos": ["trigger.en-US.vue", "trigger.vue"]
     }
   ],
-  "slotNames": [
-    "error",
-    "trigger-icon"
-  ],
+  "slotNames": ["error", "trigger-icon"],
   "slotDefaults": {
     "error": false,
     "trigger-icon": false
-  },
-  "methodNames": []
+  }
 }

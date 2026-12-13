@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest'
 import { reactive } from 'vue'
+import { expect, test } from 'vitest'
 import { formLayoutProps, type FormContentAlign, type FormLabelAlign } from '../layout-props'
 import { useFormItemLayout } from '../use-form-item-layout'
 
@@ -11,10 +11,17 @@ test('omitted form alignment uses logical start and end without changing LTR pla
   expect(layout.contentJustify.value).toBe('flex-start')
   expect(layout.labelStyle.value).toMatchObject({ justifyContent: 'flex-end' })
 })
-test('physical left/right and logical start/end are distinct alignment contracts', () => {
+test('logical start/center/end alignment maps to flex-start/center/flex-end', () => {
   const parent = reactive<{ contentAlign?: FormContentAlign; labelAlign?: FormLabelAlign }>({})
-  const layout = useFormItemLayout(() => ({}), () => parent)
-  for (const [align, justify] of [['left', 'left'], ['right', 'right'], ['start', 'flex-start'], ['end', 'flex-end'], ['center', 'center']] as const) {
+  const layout = useFormItemLayout(
+    () => ({}),
+    () => parent,
+  )
+  for (const [align, justify] of [
+    ['start', 'flex-start'],
+    ['end', 'flex-end'],
+    ['center', 'center'],
+  ] as const) {
     parent.contentAlign = align
     expect(layout.contentJustify.value).toBe(justify)
     if (align !== 'center') {
@@ -25,9 +32,15 @@ test('physical left/right and logical start/end are distinct alignment contracts
 })
 test('item overrides and explicit label styles retain precedence through alignment changes', () => {
   const parent = reactive({ contentAlign: 'end' as FormContentAlign, labelAlign: 'start' as FormLabelAlign })
-  const item = reactive({ contentAlign: 'left' as FormContentAlign | undefined, labelColStyle: { justifyContent: 'center' } })
-  const layout = useFormItemLayout(() => item, () => parent)
-  expect(layout.contentAlign.value).toBe('left')
+  const item = reactive({
+    contentAlign: 'center' as FormContentAlign | undefined,
+    labelColStyle: { justifyContent: 'center' },
+  })
+  const layout = useFormItemLayout(
+    () => item,
+    () => parent,
+  )
+  expect(layout.contentAlign.value).toBe('center')
   expect(layout.labelStyle.value.justifyContent).toBe('center')
   item.contentAlign = undefined
   expect(layout.contentAlign.value).toBe('end')

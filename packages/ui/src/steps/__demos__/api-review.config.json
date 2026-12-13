@@ -6,36 +6,25 @@
       "type": "\"default\" | \"arrow\" | \"dot\" | \"navigation\"",
       "defaultValue": "'default' as StepsType",
       "kind": "enum",
-      "options": [
-        "default",
-        "arrow",
-        "dot",
-        "navigation"
-      ],
+      "options": ["default", "arrow", "dot", "navigation"],
       "initial": "default"
     },
     {
       "name": "orientation",
-      "description": "步骤条的方向",
+      "description": "步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向",
       "type": "Orientation",
       "defaultValue": "'horizontal' as Orientation",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
+      "options": ["horizontal", "vertical"],
       "initial": "horizontal"
     },
     {
       "name": "content-placement",
-      "description": "内容相对节点的位置",
+      "description": "正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right",
       "type": "\"right\" | \"bottom\"",
       "defaultValue": "'right' as StepsContentPlacement",
       "kind": "enum",
-      "options": [
-        "right",
-        "bottom"
-      ],
+      "options": ["right", "bottom"],
       "initial": "right"
     },
     {
@@ -58,12 +47,7 @@
       "type": "\"wait\" | \"process\" | \"finish\" | \"error\"",
       "defaultValue": "'process' as StepStatus",
       "kind": "enum",
-      "options": [
-        "wait",
-        "process",
-        "finish",
-        "error"
-      ],
+      "options": ["wait", "process", "finish", "error"],
       "initial": "wait"
     },
     {
@@ -79,10 +63,7 @@
       "type": "'sm' | 'md'",
       "defaultValue": "'md' as StepsSize",
       "kind": "enum",
-      "options": [
-        "sm",
-        "md"
-      ],
+      "options": ["sm", "md"],
       "initial": "sm"
     },
     {
@@ -93,18 +74,12 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "change",
-    "update:modelValue"
-  ],
+  "events": ["change", "update:modelValue"],
   "scenarios": [
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "changeable.vue",
-        "vertical.vue"
-      ]
+      "demos": ["changeable.vue", "types.en-US.vue", "types.vue", "vertical.vue"]
     },
     {
       "name": "finish-icon",
@@ -115,15 +90,43 @@
       "name": "error-icon",
       "kind": "slot",
       "demos": []
+    },
+    {
+      "name": "title",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "node",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": ["changeable.vue", "custom-icon.vue", "vertical.vue"]
+    },
+    {
+      "name": "description",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "changeable.vue",
+        "content-placement.vue",
+        "custom-icon.vue",
+        "line-less.vue",
+        "types.en-US.vue",
+        "types.vue"
+      ]
     }
   ],
-  "slotNames": [
-    "finish-icon",
-    "error-icon"
-  ],
+  "slotNames": ["finish-icon", "error-icon", "title", "node", "icon", "description"],
   "slotDefaults": {
     "finish-icon": false,
-    "error-icon": false
-  },
-  "methodNames": []
+    "error-icon": false,
+    "title": false,
+    "node": false,
+    "icon": false,
+    "description": false
+  }
 }

@@ -14,16 +14,19 @@ describe('Badge aligned contract', () => {
     second.unmount()
   })
 
-  test.each(['top-left', 'top-right', 'bottom-left', 'bottom-right', 'left', 'right'])('supports physical position %s in RTL', (position) => {
-    const wrapper = mount(Badge, {
-      props: { content: 1, position },
-      attrs: { dir: 'rtl' },
-      slots: { default: 'anchor' },
-    })
-    expect(wrapper.classes()).toContain('c-badge--position-' + position)
-    expect(wrapper.attributes('dir')).toBe('rtl')
-    wrapper.unmount()
-  })
+  test.each(['top-left', 'top-right', 'bottom-left', 'bottom-right', 'left', 'right'])(
+    'supports physical position %s in RTL',
+    (position) => {
+      const wrapper = mount(Badge, {
+        props: { content: 1, position },
+        attrs: { dir: 'rtl' },
+        slots: { default: 'anchor' },
+      })
+      expect(wrapper.classes()).toContain('c-badge--position-' + position)
+      expect(wrapper.attributes('dir')).toBe('rtl')
+      wrapper.unmount()
+    },
+  )
 
   test('offsets custom content and colors outlines', () => {
     const custom = mount(Badge, {
@@ -38,8 +41,16 @@ describe('Badge aligned contract', () => {
     expect(style).toContain('color: red')
     // The outline background remains controlled by its public CSS variable.
     expect(outline.get('.c-badge__content').element.style.backgroundColor).toBe('')
+    const tonal = mount(Badge, { props: { content: 'New', variant: 'tonal', status: 'primary' } })
+    expect(tonal.classes()).toContain('c-badge--variant-tonal')
+    expect(tonal.classes()).toContain('c-badge--status-primary')
+    const tonalCustom = mount(Badge, { props: { content: 'Custom', variant: 'tonal', color: '#7816ff' } })
+    expect(tonalCustom.get('.c-badge__content').attributes('style')).toContain('color-mix')
+    expect(tonalCustom.get('.c-badge__content').attributes('style')).toContain('color: rgb(120, 22, 255)')
     custom.unmount()
     outline.unmount()
+    tonal.unmount()
+    tonalCustom.unmount()
   })
 })
 
@@ -71,7 +82,10 @@ test('keeps custom content gated by zero and supports finite negative offsets', 
   const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const hidden = mount(Badge, { props: { content: 0 }, slots: { content: 'Custom', default: 'Host' } })
   expect(hidden.find('.c-badge__content-wrapper').exists()).toBe(false)
-  const shown = mount(Badge, { props: { content: 0, showZero: true, offsetX: -3, offsetY: -4 }, slots: { content: 'Custom', default: 'Host' } })
+  const shown = mount(Badge, {
+    props: { content: 0, showZero: true, offsetX: -3, offsetY: -4 },
+    slots: { content: 'Custom', default: 'Host' },
+  })
   expect(shown.get('.c-badge__content-wrapper').text()).toBe('Custom')
   expect(shown.get('.c-badge__content-wrapper').attributes('style')).toContain('-3px')
   expect(shown.get('.c-badge__content-wrapper').attributes('style')).toContain('-4px')

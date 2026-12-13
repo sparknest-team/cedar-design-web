@@ -32,6 +32,12 @@ FormItem 标签未显式指定 `for` 时，内嵌面板作为组关联表单标�
 
 ## 外观与状态
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ### 禁用
 
 <demo src="./__demos__/disabled.vue"></demo>
@@ -71,11 +77,14 @@ RGB / RGBA 使用带括号的函数形式，通道可用逗号或空格分隔；
 | model-value **(v-model)** | 绑定值 | `string` | `-` |
 | default-value | 默认值 | `string` | `-` |
 | format | 颜色值格式 | `'hex' \| 'rgb'` | `-` |
-| size | 尺寸 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| size | 尺寸；未设置时继承 FormItem / Form | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| variant | 触发器外观变体；未设置时继承 InputGroup | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | show-text | 显示颜色值 | `boolean` | `false` |
 | show-history | 显示历史颜色 | `boolean` | `false` |
 | show-preset | 显示预设颜色 | `boolean` | `false` |
 | disabled | 禁用 | `boolean` | `false` |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
+| error | 是否为错误状态；未设置时继承 FormItem | `boolean` | `false` |
 | disabled-alpha | 禁用透明通道 | `boolean` | `false` |
 | hide-trigger | 无触发器，仅面板 | `boolean` | `true` |
 | history-colors | 历史颜色 | `string[]` | `-` |
@@ -110,11 +119,13 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 | `--c-color-picker-control-bar-handle-size` | `var(--c-size-4)` | `height`, `width` |
 | `--c-color-picker-control-bar-height` | `14px` | `height` |
 | `--c-color-picker-control-bar-width` | `182px` | `width` |
+| `--c-color-picker-error-color` | `var(--c-sys-color-status-danger)` | `box-shadow` |
 | `--c-color-picker-input-bg-color` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-color-picker-input-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
 | `--c-color-picker-input-size-lg-padding` | `calc((var(--c-field-size-lg-height) - var(--c-color-picker-preview-size-lg)) / 2) var(--c-spacing-3)` | `padding` |
 | `--c-color-picker-input-size-md-padding` | `calc((var(--c-field-size-md-height) - var(--c-color-picker-preview-size-md)) / 2) var(--c-spacing-2)` | `padding` |
 | `--c-color-picker-input-size-sm-padding` | `calc((var(--c-field-size-sm-height) - var(--c-color-picker-preview-size-sm)) / 2) var(--c-spacing-2)` | `padding` |
+| `--c-color-picker-input-size-xl-padding` | `calc((var(--c-field-size-xl-height) - var(--c-color-picker-preview-size-xl)) / 2) var(--c-spacing-3)` | `padding` |
 | `--c-color-picker-input-size-xs-padding` | `calc((var(--c-field-size-xs-height) - var(--c-color-picker-preview-size-xs)) / 2) var(--c-spacing-2)` | `padding` |
 | `--c-color-picker-palette-handle-border-size` | `var(--c-border-width-2)` | `border` |
 | `--c-color-picker-palette-handle-size` | `var(--c-size-4)` | `height`, `width` |
@@ -149,7 +160,15 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 | `--c-color-picker-preview-size-lg` | `26px` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-md` | `var(--c-size-6)` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-sm` | `22px` | `height`, `padding`, `width` |
+| `--c-color-picker-preview-size-xl` | `32px` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-xs` | `var(--c-size-4)` | `height`, `padding`, `width` |
+| `--c-color-picker-status-danger-color` | `var(--c-sys-color-status-danger)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-info-color` | `var(--c-sys-color-status-info)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-primary-color` | `var(--c-sys-color-action-primary)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `box-shadow` |
 | `--c-color-picker-value-font-color` | `var(--c-color-text-1)` | `color` |
 | `--c-color-picker-value-font-color-disabled` | `var(--c-color-text-4)` | `color` |
 | `--c-color-picker-value-font-size` | `var(--c-field-size-md-font-size)` | `font-size` |

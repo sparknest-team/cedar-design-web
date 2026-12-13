@@ -1,0 +1,22 @@
+.c-slider {
+  .slider-status(@status) {
+    &--status-@{status}:not(&--disabled):not(&--error) {
+      .c-slider__fill,
+      .c-slider__tick--active {
+        background: var(~'--c-slider-status-@{status}-color');
+      }
+      .c-slider__handle {
+        border-color: var(~'--c-slider-status-@{status}-color');
+      }
+    }
+  }
+
+  .slider-status(default);
+  .slider-status(primary);
+  .slider-status(secondary);
+  .slider-status(tertiary);
+  .slider-status(info);
+  .slider-status(success);
+  .slider-status(warning);
+  .slider-status(danger);
+}

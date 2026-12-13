@@ -44,40 +44,27 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "click"
-  ],
+  "events": ["click"],
   "scenarios": [
     {
       "name": "image",
       "kind": "slot",
-      "demos": [
-        "size.vue",
-        "content-comparison.vue"
-      ]
+      "demos": ["content-comparison.en-US.vue", "content-comparison.vue", "size.vue"]
     },
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "size.vue"
-      ]
+      "demos": ["size.vue"]
     },
     {
       "name": "extra",
       "kind": "slot",
-      "demos": [
-        "content-comparison.vue"
-      ]
+      "demos": ["content-comparison.en-US.vue", "content-comparison.vue"]
     }
   ],
-  "slotNames": [
-    "image",
-    "extra"
-  ],
+  "slotNames": ["image", "extra"],
   "slotDefaults": {
     "image": false,
     "extra": false
-  },
-  "methodNames": []
+  }
 }

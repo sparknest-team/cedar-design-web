@@ -1,7 +1,7 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
+import { reactive as __demoReactive } from 'vue'
 
-const __demoLayout = __demoReactive({ align: "start", justify: "start" });
+const __demoLayout = __demoReactive({ align: 'start', justify: 'start' })
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -16,7 +16,7 @@ const __demoLayout = __demoReactive({ align: "start", justify: "start" });
             { label: 'end', value: 'end' },
             { label: 'stretch', value: 'stretch' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
@@ -31,15 +31,13 @@ const __demoLayout = __demoReactive({ align: "start", justify: "start" });
             { label: 'space-around', value: 'space-around' },
             { label: 'space-between', value: 'space-between' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
     </c-form>
     <c-row :gutter="12" v-bind="__demoLayout"
-      ><c-col v-for="i in 3" :key="i" :span="8"
-        ><div class="cell">8</div></c-col
-      ></c-row
+      ><c-col v-for="i in 3" :key="i" :span="8"><div class="cell">8</div></c-col></c-row
     >
   </c-space>
 </template>

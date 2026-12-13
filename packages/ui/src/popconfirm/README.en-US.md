@@ -17,7 +17,7 @@ Provide a focusable trigger in the default slot. Opening moves focus into the no
 
 ## Appearance and states
 
-### Type
+### Status
 
 <demo src="./__demos__/type.vue"></demo>
 
@@ -59,7 +59,7 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 | placement              | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'` | `'top'`  |
 | open **(v-model)**     | Controlled confirmation popup visibility                                                                                                                                                                           | `boolean`                                                                                                                                                            |   `-`    |
 | default-open           | Initial uncontrolled popup visibility                                                                                                                                                                              | `boolean`                                                                                                                                                            | `false`  |
-| type                   | Confirmation status type                                                                                                                                                                                           | `'info' \| 'success' \| 'warning' \| 'error'`                                                                                                                        | `'info'` |
+| status                 | Confirmation semantic status                                                                                                                                                                                       | `'info' \| 'success' \| 'warning' \| 'danger'`                                                                                                                       | `'info'` |
 | confirm-button-text    | Confirm button text                                                                                                                                                                                                | `string`                                                                                                                                                             |   `-`    |
 | cancel-text            | Cancel button text                                                                                                                                                                                                 | `string`                                                                                                                                                             |   `-`    |
 | confirm-button-loading | Confirm button loading state                                                                                                                                                                                       | `boolean`                                                                                                                                                            | `false`  |
@@ -123,7 +123,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-popconfirm-padding-horizontal`              | `var(--c-spacing-7)`                 | `padding`               |
 | `--c-popconfirm-padding-vertical`                | `var(--c-spacing-7)`                 | `padding`               |
 | `--c-popconfirm-status-danger-title-icon-color`  | `var(--c-sys-color-content-danger)`  | `color`                 |
-| `--c-popconfirm-status-info-title-icon-color`    | `var(--c-sys-color-content-brand)`   | `color`                 |
+| `--c-popconfirm-status-info-title-icon-color`    | `var(--c-sys-color-content-info)`    | `color`                 |
 | `--c-popconfirm-status-success-title-icon-color` | `var(--c-sys-color-content-success)` | `color`                 |
 | `--c-popconfirm-title-font-size`                 | `var(--c-font-size-body-3)`          | `font-size`, `height`   |
 | `--c-popconfirm-title-icon-color`                | `var(--c-sys-color-content-warning)` | `color`                 |

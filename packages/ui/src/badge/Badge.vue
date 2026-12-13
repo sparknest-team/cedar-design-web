@@ -7,23 +7,30 @@ defineOptions({ name: createNamespace('badge').name })
 const { n, classes } = createNamespace('badge')
 const props = defineProps(badgeProps)
 const slots = useSlots()
-const computedMode = computed(() => !slots.default && !props.description ? 'inline' : props.mode)
+const computedMode = computed(() => (!slots.default && !props.description ? 'inline' : props.mode))
 const dotComputed = computed(() => props.content === undefined || props.dot)
-const countValue = computed(() => typeof props.content === 'number' ? props.content : null)
-const showValue = computed(() => props.show && (countValue.value === null || (Number.isFinite(countValue.value) && (countValue.value > 0 || (countValue.value === 0 && props.showZero)))))
-const maxValue = computed(() => Number.isFinite(props.max) && props.max >= 0 ? props.max : 99)
-const offsetX = computed(() => Number.isFinite(props.offsetX) ? props.offsetX : 0)
-const offsetY = computed(() => Number.isFinite(props.offsetY) ? props.offsetY : 0)
-const wrapperClass = computed(() => classes(
-  n(),
-  [computedMode.value === 'floating', n(`--position-${props.position}`)],
-  [computedMode.value === 'inline', n(`--inline-position-${props.inlinePosition}`)],
-  n(`--mode-${computedMode.value}`),
-  [dotComputed.value, n('--dot')],
-  n(`--size-${props.size}`),
-  n(`--status-${props.status}`),
-  n(`--variant-${props.variant}`),
-))
+const countValue = computed(() => (typeof props.content === 'number' ? props.content : null))
+const showValue = computed(
+  () =>
+    props.show &&
+    (countValue.value === null ||
+      (Number.isFinite(countValue.value) && (countValue.value > 0 || (countValue.value === 0 && props.showZero)))),
+)
+const maxValue = computed(() => (Number.isFinite(props.max) && props.max >= 0 ? props.max : 99))
+const offsetX = computed(() => (Number.isFinite(props.offsetX) ? props.offsetX : 0))
+const offsetY = computed(() => (Number.isFinite(props.offsetY) ? props.offsetY : 0))
+const wrapperClass = computed(() =>
+  classes(
+    n(),
+    [computedMode.value === 'floating', n(`--position-${props.position}`)],
+    [computedMode.value === 'inline', n(`--inline-position-${props.inlinePosition}`)],
+    n(`--mode-${computedMode.value}`),
+    [dotComputed.value, n('--dot')],
+    n(`--size-${props.size}`),
+    n(`--status-${props.status}`),
+    n(`--variant-${props.variant}`),
+  ),
+)
 const contentWrapperStyle = computed<CSSProperties>(() => {
   const style: CSSProperties = {}
   if (computedMode.value === 'floating') {
@@ -49,6 +56,9 @@ const contentStyle = computed<CSSProperties>(() => {
     if (props.variant === 'outline') {
       style.borderColor = props.color
       style.color = props.color
+    } else if (props.variant === 'tonal') {
+      style.backgroundColor = `color-mix(in srgb, ${props.color} 15%, transparent)`
+      style.color = props.color
     } else style.backgroundColor = props.color
   }
   if (props.textColor) style.color = props.textColor
@@ -65,7 +75,11 @@ const renderedContent = computed(() => {
   <span :class="wrapperClass">
     <span :class="n('wrapper')">
       <template v-if="showValue">
-        <span v-if="$slots.content" :class="classes(n('custom-dot'), n('content-wrapper'))" :style="contentWrapperStyle">
+        <span
+          v-if="$slots.content"
+          :class="classes(n('custom-dot'), n('content-wrapper'))"
+          :style="contentWrapperStyle"
+        >
           <slot name="content" />
         </span>
         <span v-else-if="dotComputed" :class="n('content-wrapper')" :style="contentWrapperStyle">

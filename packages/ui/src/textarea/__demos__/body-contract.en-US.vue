@@ -21,7 +21,7 @@ const record = (name: string) => {
       @update:model-value="record('update:modelValue')"
       @change="record('change')"
     />
-    <c-textarea :line="false" placeholder="Borderless input" focus-color="#137547" :rows="2" />
+    <c-textarea variant="filled" placeholder="Filled input" :rows="2" />
     <p>Enter Preserve line breaks. Submit on blur. change; Clearing sends one complete notification.</p>
     <output>{{ events.join(' → ') || 'Waiting for interaction' }}</output>
   </div>

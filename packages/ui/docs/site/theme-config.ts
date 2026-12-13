@@ -25,12 +25,17 @@ export function getDocsTheme(): CedarDocsTheme {
 }
 
 export function setDocsTheme(theme: CedarDocsTheme, syncColorMode = true) {
-  docsTheme.value = isDark(theme) ? 'dark' : 'light'
+  const mode = isDark(theme) ? 'dark' : 'light'
+  docsTheme.value = mode
   window.localStorage.setItem(STORAGE_KEY, theme)
-  document.documentElement.dataset.cedarDocsTheme = theme
+  const root = document.documentElement
+  root.setAttribute('cedar-theme', mode)
+  root.dataset.cedarDocsTheme = theme
+  root.dataset.docsBrand = 'default'
+  root.style.setProperty('color-scheme', mode)
 
   if (syncColorMode) {
-    document.documentElement.dataset.theme = isDark(theme) ? 'dark' : 'light'
+    root.dataset.theme = mode
   }
 
   window.dispatchEvent(new CustomEvent<CedarDocsTheme>('cedar-docs-theme-change', { detail: theme }))

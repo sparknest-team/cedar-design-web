@@ -26,7 +26,7 @@ const model = ref({
         v-model="editMode"
         aria-label="Field presentation"
         :options="presentations"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </c-form-item>

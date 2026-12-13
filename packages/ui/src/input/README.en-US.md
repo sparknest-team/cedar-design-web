@@ -38,7 +38,7 @@ Choose an axis to compare its available values with the same content and model. 
 
 ### Floating Hint
 
-When `hint` is omitted it inherits InputGroup; the standalone library default is `false`. An outer FormItem label suppresses the floating hint. Explicit `false` uses the native placeholder; explicit `true` remains subject to outer-label suppression. `text-color`, `focus-color`, and `blur-color` override text and hint colors.
+When `hint` is omitted it inherits InputGroup; the standalone library default is `false`. An outer FormItem label suppresses the floating hint. Explicit `false` uses the native placeholder; explicit `true` remains subject to outer-label suppression.
 
 - `variant`: Selects the visual variant.
 
@@ -133,12 +133,9 @@ Toggle loading to compare the default indicator and bottom line. The input remai
 | disabled                  | Disabled state; can inherit from Form                                                                                                                                                            | `boolean`                                                             |                               `-`                                |
 | readonly                  | Readonly state; can inherit from Form                                                                                                                                                            | `boolean`                                                             |                               `-`                                |
 | error                     | Error state; can inherit from FormItem                                                                                                                                                           | `boolean`                                                             |                               `-`                                |
+| status                    | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                                    | `SemanticStatus`                                                      |                            undefined                             |
 | placeholder               | Hint text                                                                                                                                                                                        | `string`                                                              |                               `-`                                |
 | hint                      | Whether hint text floats                                                                                                                                                                         | `boolean`                                                             | Inherits when unset; defaults to `false` when used independently |
-| line                      | Whether to draw a border or underline                                                                                                                                                            | `boolean`                                                             |                              `true`                              |
-| text-color                | Input text color                                                                                                                                                                                 | `string`                                                              |                               `-`                                |
-| focus-color               | Focused hint and supported border colors; does not control the caret                                                                                                                             | `string`                                                              |                               `-`                                |
-| blur-color                | Unfocused hint color                                                                                                                                                                             | `string`                                                              |                               `-`                                |
 | aria-label                | Native input accessible label                                                                                                                                                                    | `string`                                                              |                               `-`                                |
 | autofocus                 | Focus automatically after mount                                                                                                                                                                  | `boolean`                                                             |                             `false`                              |
 | enterkeyhint              | Mobile virtual-keyboard enter-key hint                                                                                                                                                           | `string`                                                              |                               `-`                                |
@@ -210,13 +207,14 @@ InputPassword supports all Input props, events, slots and methods.
 
 ### InputGroup Props
 
-| Parameter | Description                      | Type                                                      | Default                                     |
-| --------- | -------------------------------- | --------------------------------------------------------- | ------------------------------------------- |
-| size      | Default size within the group    | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited from Form/ConfigProvider, or `md` |
-| variant   | Default variant within the group | `filled \| outline \| standard`                           | `outline`                                   |
-| disabled  | Group disabled state             | `boolean`                                                 | Inherited from Form, or `false`             |
-| readonly  | Group readonly state             | `boolean`                                                 | Inherited from Form, or `false`             |
-| hint      | Group floating hint              | `boolean`                                                 | Library default                             |
+| Parameter | Description                                         | Type                                                      | Default                                     |
+| --------- | --------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------- |
+| size      | Default size within the group                       | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited from Form/ConfigProvider, or `md` |
+| variant   | Default variant within the group                    | `filled \| outline \| standard`                           | `outline`                                   |
+| disabled  | Group disabled state                                | `boolean`                                                 | Inherited from Form, or `false`             |
+| status    | Semantic status color inherited by grouped controls | `SemanticStatus`                                          | undefined                                   |
+| readonly  | Group readonly state                                | `boolean`                                                 | Inherited from Form, or `false`             |
+| hint      | Group floating hint                                 | `boolean`                                                 | Library default                             |
 
 ### InputPassword Events
 

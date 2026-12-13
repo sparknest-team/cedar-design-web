@@ -2,7 +2,8 @@ import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { OptionsLoader } from '../_hooks/use-option-request'
 import { emptyValueProp } from '../_utils/empty-value'
-import { fieldLoadingProps } from '../field-decorator/props'
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
+import { inputProps } from '../input/props'
 import type { SelectOptionData, SelectOptionGroup } from '../select/types'
 import type { MentionTokenValue } from './token-codec'
 
@@ -88,4 +89,9 @@ export const mentionProps = {
     type: Boolean,
     default: false,
   },
+  placeholder: inputProps.placeholder,
+  size: inputProps.size,
+  variant: inputProps.variant,
+  status: fieldDecoratorProps.status,
+  error: inputProps.error,
 }
