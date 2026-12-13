@@ -35,6 +35,10 @@ const check: DrawerBeforeClose = (payload, done, { signal }) => {
   }
   return decision
 }
+function closeDirectly() {
+  open.value = false
+  status.value = 'Closed directly'
+}
 </script>
 <template>
   <c-space direction="column" align="stretch">
@@ -59,13 +63,7 @@ const check: DrawerBeforeClose = (payload, done, { signal }) => {
       <c-form-item layout="vertical" label="Allow closing"
         ><c-switch v-model="allowed" aria-label="Allow closing inside drawer"
       /></c-form-item>
-      <c-button
-        @click="
-          open = false
-          status = 'Closed directly'
-        "
-        >Close directly</c-button
-      >
+      <c-button @click="closeDirectly">Close directly</c-button>
       <p role="status">{{ status }}</p>
     </c-drawer>
     <p role="status">{{ status }}</p>
