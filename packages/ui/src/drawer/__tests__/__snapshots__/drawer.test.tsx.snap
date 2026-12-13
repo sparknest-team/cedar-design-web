@@ -17,11 +17,11 @@ exports[`Drawer > render 1`] = `
       <div class=\\"c-drawer-footer\\"><button class=\\"c-button c-button--size-md c-button--status-default c-button--variant-outline\\" type=\\"button\\">
           <!--v-if-->
           <!--v-if--><span class=\\"c-button__content\\">取消</span>
-          <div class=\\"c-hover-overlay\\"></div>
+          <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
         </button><button class=\\"c-button c-button--size-md c-button--status-default c-button--variant-text\\" type=\\"button\\">
           <!--v-if-->
           <!--v-if--><span class=\\"c-button__content\\">确定</span>
-          <div class=\\"c-hover-overlay\\"></div>
+          <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
         </button></div>
     </div>
   </transition-stub>

@@ -12,15 +12,15 @@ function run(action, bindings) {
       .map(([key, value]) => [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]),
   )
   Notification[action]({
-    title: '审查通知 / Review',
-    content: '切换属性后再次触发通知 / Trigger again after changing controls',
+    title: '审查通知',
+    content: '切换属性后再次触发通知',
     ...options,
   })
 }
 </script>
 <template>
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
-    <p>修改选项后重新触发 / Trigger again to apply options.</p>
+    <p>修改选项后重新触发。</p>
     <c-space wrap :size="12"
       ><c-button @click="run('info', __apiReview.bindings)">info</c-button>
       <c-button @click="run('success', __apiReview.bindings)">success</c-button>

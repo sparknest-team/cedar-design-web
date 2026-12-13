@@ -5,7 +5,9 @@
       "description": "已显式注册的图标名称",
       "type": "string",
       "defaultValue": "undefined",
-      "kind": "string"
+      "kind": "enum",
+      "options": ["arrow-left", "arrow-right", "check-circle", "info-circle", "refresh", "search"],
+      "initial": "arrow-left"
     },
     {
       "name": "size",
