@@ -141,6 +141,7 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | variant | 输入框变体 | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | size | 输入框大小 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
 | error | 是否为错误状态，可继承 FormItem | `boolean` | `-` |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max-length | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `number \| { length: number; errorOnly?: boolean }` | `0` |
 | show-word-limit | 是否显示字数统计 | `boolean` | `false` |
 | clearable | 是否允许清空输入框 | `boolean` | `false` |
@@ -150,10 +151,6 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | autofocus | 是否自动聚焦 | `boolean` | `false` |
 | enterkeyhint | 移动端虚拟键盘回车键提示 | `string` | `-` |
 | hint | 提示文字是否浮起 | `boolean` | 未设置时继承；独立默认 `false` |
-| line | 是否绘制边框或底线 | `boolean` | `true` |
-| text-color | 输入文字颜色 | `string` | `-` |
-| focus-color | 聚焦提示及支持的边框通道；不控制 caret | `string` | `-` |
-| blur-color | 未聚焦时提示颜色 | `string` | `-` |
 | rows | 原生正整数行数，支持数字字符串；非法值提示并恢复原生默认行数，实际高度仍受主题约束 | `string \| number` | 原生默认 `2` |
 | resize | 允许纵向调整高度；有效自动高度期间忽略 | `boolean` | `true` |
 | auto-size | 自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量 | `boolean \| { minRows?: number; maxRows?: number }` | `false` |

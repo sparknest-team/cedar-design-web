@@ -2,22 +2,36 @@
   "fields": [
     {
       "name": "scrollable",
-      "description": "是否在自身启用原生滚动（需要约束高度）",
+      "description": "自身原生滚动；需约束高度",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "has-sider",
-      "description": "表示子元素里有 Sider，一般不用指定。可用于服务端渲染时避免样式闪动",
+      "description": "强制横向侧栏布局；可用于 SSR，挂载后也自动识别 Sider",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     }
   ],
-  "events": [],
-  "scenarios": [],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "events": ["layout-sider"],
+  "scenarios": [
+    {
+      "name": "layout-sider",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "collapse.en-US.vue",
+        "collapse.vue",
+        "resize.vue",
+        "sider-options.en-US.vue",
+        "sider-options.vue"
+      ]
+    }
+  ],
+  "slotNames": ["layout-sider"],
+  "slotDefaults": {
+    "layout-sider": false
+  }
 }

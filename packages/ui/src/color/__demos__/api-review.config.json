@@ -8,31 +8,38 @@
       "kind": "string"
     },
     {
+      "name": "default-value",
+      "description": "非受控初始值",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "format",
       "description": "颜色格式",
       "type": "'hex' | 'rgb'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "hex",
-        "rgb"
-      ],
+      "options": ["hex", "rgb"],
       "initial": "hex"
     },
     {
       "name": "size",
-      "description": "尺寸",
+      "description": "尺寸；未设置时继承 FormItem / Form",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-      "defaultValue": "'md'",
+      "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
-      "initial": "md"
+      "options": ["xs", "sm", "md", "lg", "xl"],
+      "initial": "xs"
+    },
+    {
+      "name": "variant",
+      "description": "外观变体；未设置时继承 InputGroup",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["filled", "outline", "standard"],
+      "initial": "filled"
     },
     {
       "name": "show-text",
@@ -57,7 +64,30 @@
     },
     {
       "name": "disabled",
-      "description": "禁用",
+      "description": "禁用，未设置时继承表单",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
+    },
+    {
+      "name": "error",
+      "description": "是否为错误状态；未设置时继承 FormItem",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读，未设置时继承表单",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
@@ -70,31 +100,70 @@
       "kind": "boolean"
     },
     {
+      "name": "history-colors",
+      "description": "历史颜色",
+      "type": "string[]",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "[]"
+    },
+    {
+      "name": "preset-colors",
+      "description": "预设颜色",
+      "type": "string[]",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "[]"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空时使用的值或工厂",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "color-picker-props",
       "description": "透传给 ColorPicker",
       "type": "Partial<ColorPickerProps>",
       "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "弹出编辑模式显示清空操作；不改变内联控件的交互。",
+      "kind": "boolean"
     },
     {
       "name": "edit-mode",
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
+      "description": "编辑模式，未设置时继承 FormItem / Form。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
       "name": "read-pretty",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
+      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
@@ -102,7 +171,7 @@
       "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
@@ -125,47 +194,22 @@
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "readonly",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "default-value",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "@zh 默认值\n@en Default value\n/",
-      "kind": "string"
-    },
-    {
-      "name": "history-colors",
-      "type": "string[]",
-      "defaultValue": "undefined",
-      "description": "@zh 历史颜色\n@en History colors\n/",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "preset-colors",
-      "type": "string[]",
-      "defaultValue": "undefined",
-      "description": "@zh 预设颜色\n@en Preset colors\n/",
-      "kind": "json",
-      "initial": "[]"
     }
   ],
-  "events": [
-    "update:modelValue",
-    "change",
-    "update:open",
-    "open-change"
-  ],
+  "events": ["update:modelValue", "change", "update:open"],
   "scenarios": [
     {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "color-picker-props",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
       "kind": "prop",
       "demos": []
     },
@@ -173,9 +217,20 @@
       "name": "before-commit",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": ["appearance-lab.en-US.vue", "appearance-lab.vue"]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": []
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": ["read"],
+  "slotDefaults": {
+    "read": false
+  }
 }

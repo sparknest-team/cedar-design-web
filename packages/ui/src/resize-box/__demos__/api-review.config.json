@@ -2,56 +2,49 @@
   "fields": [
     {
       "name": "width",
-      "description": "宽度",
+      "description": "当前盒模型的 CSS 宽度；有限非负像素数",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "height",
-      "description": "高度",
+      "description": "当前盒模型的 CSS 高度；有限非负像素数",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "component",
-      "description": "伸缩框的 html 标签",
+      "description": "根 HTML 标签，需提供有效标签名称",
       "type": "string",
       "defaultValue": "'div'",
       "kind": "string"
     },
     {
       "name": "directions",
-      "description": "可以进行伸缩的边，有上、下、左、右可以使用",
-      "type": "('left' | 'right' | 'top' | 'bottom')[]",
-      "defaultValue": "() => ['right']",
-      "kind": "json",
-      "initial": "[]"
+      "description": "显示手柄的物理边，左右位置在 RTL 中保持不变；空数组隐藏所有手柄。",
+      "type": "ResizeBoxDirection[] ResizeBoxDirection: 'left' | 'right' | 'bottom' | 'top'",
+      "defaultValue": "(): ResizeBoxDirection[] => ['right']",
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "moving-start",
-    "moving",
-    "moving-end"
-  ],
+  "events": ["update:width", "update:height", "moving-start", "moving", "moving-end"],
   "scenarios": [
     {
       "name": "directions",
       "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "controlled.vue",
-        "custom-triggers.vue",
-        "layout.vue"
-      ]
+      "demos": ["basic.vue", "controlled.vue", "custom-triggers.vue", "layout.vue"]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
     },
     {
       "name": "resize-trigger",
       "kind": "slot",
-      "demos": [
-        "custom-triggers.vue"
-      ]
+      "demos": ["custom-triggers.vue"]
     },
     {
       "name": "resize-trigger-icon",
@@ -59,13 +52,9 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "resize-trigger",
-    "resize-trigger-icon"
-  ],
+  "slotNames": ["resize-trigger", "resize-trigger-icon"],
   "slotDefaults": {
     "resize-trigger": false,
     "resize-trigger-icon": false
-  },
-  "methodNames": []
+  }
 }

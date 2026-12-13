@@ -1,16 +1,18 @@
-import { defineComponent, computed, nextTick, watch, type SlotsType } from 'vue'
-import { useId } from '../_utils/vue-compat'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import type { ColorPickerSlots, HSV } from './types'
-import Panel from './panel'
-import Trigger from '../trigger'
+import { computed, defineComponent, inject, nextTick, watch, type SlotsType } from 'vue'
+import { useFormItem } from '../_hooks/use-form-item'
+import { useSize } from '../_hooks/use-size'
 import useState from '../_hooks/use-state'
 import { formatInputToHSVA, hsvToRgb, rgbaToHex, rgbToHex } from '../_utils/color'
-import { colorPickerProps } from './props'
-import { useI18n } from '../locale'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { useId } from '../_utils/vue-compat'
 import { provideFormErrorDescriptionBoundary, useFormErrorDescription } from '../form/error-description'
 import { useFormItemLabel } from '../form/label-context'
-
+import { inputGroupKey } from '../input/context'
+import { useI18n } from '../locale'
+import Trigger from '../trigger'
+import Panel from './panel'
+import { colorPickerProps } from './props'
+import type { ColorPickerSlots, HSV } from './types'
 
 const { name } = createNamespace('color-picker')
 
@@ -38,18 +40,47 @@ export default defineComponent({
   setup(props, { attrs, emit, slots }) {
     const { describe: describeError } = useFormErrorDescription()
     provideFormErrorDescriptionBoundary()
+    const group = inject(inputGroupKey, undefined)
+    const {
+      mergedSize: formSize,
+      mergedStatus,
+      mergedDisabled: formDisabled,
+      mergedError,
+    } = useFormItem({
+      size: computed(() => props.size ?? group?.size.value),
+      status: computed(() => props.status ?? group?.status.value),
+      disabled: computed(() => props.disabled ?? group?.disabled.value),
+      error: computed(() => props.error),
+    })
+    const { mergedSize } = useSize(formSize)
+    const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
+    const mergedDisabled = computed(() => Boolean(formDisabled.value || group?.disabled.value))
 
     const prefixCls = getPrefixCls('color-picker')
     const formLabel = useFormItemLabel()
     const actionId = `${prefixCls}-action-${useId()}`
     const autoLabelledBy = computed(() => {
       const label = formLabel?.value
-      if (!label || (label.target && label.target !== attrs.id) || attrs['aria-label'] != null || attrs['aria-labelledby'] != null) return undefined
+      if (
+        !label ||
+        (label.target && label.target !== attrs.id) ||
+        attrs['aria-label'] != null ||
+        attrs['aria-labelledby'] != null
+      )
+        return undefined
       return `${label.id} ${actionId}`
     })
     const autoPanelLabel = computed(() => {
       const label = formLabel?.value
-      if (!label || label.target || attrs['aria-label'] != null || attrs['aria-labelledby'] != null || attrs.role === 'presentation' || attrs.role === 'none') return undefined
+      if (
+        !label ||
+        label.target ||
+        attrs['aria-label'] != null ||
+        attrs['aria-labelledby'] != null ||
+        attrs.role === 'presentation' ||
+        attrs.role === 'none'
+      )
+        return undefined
       return label.id
     })
     const { t } = useI18n()
@@ -65,12 +96,19 @@ export default defineComponent({
       const next = formatInputToHSVA(value)
       const expected = hsvToRgb(next.h, next.s, next.v)
       const current = hsvToRgb(hsv.value.h, hsv.value.s, hsv.value.v)
-      return expected.r === current.r && expected.g === current.g && expected.b === current.b &&
+      return (
+        expected.r === current.r &&
+        expected.g === current.g &&
+        expected.b === current.b &&
         (props.disabledAlpha || Math.round(next.a * 255) === Math.round(alpha.value * 255))
+      )
     }
-    watch(() => props.modelValue, value => {
-      if (value !== undefined && !matchesModel(value)) syncModel(value)
-    })
+    watch(
+      () => props.modelValue,
+      (value) => {
+        if (value !== undefined && !matchesModel(value)) syncModel(value)
+      },
+    )
 
     const color = computed(() => {
       const rgb = hsvToRgb(hsv.value.h, hsv.value.s, hsv.value.v)
@@ -98,7 +136,7 @@ export default defineComponent({
     })
 
     const propose = (value: HSV, nextAlpha: number) => {
-      if (props.disabled) return
+      if (mergedDisabled.value) return
       const previous = formatValue.value
       setHsv(value)
       setAlpha(nextAlpha)
@@ -127,20 +165,28 @@ export default defineComponent({
           data-form-composite={formLabel ? '' : undefined}
           type="button"
           id={attrs.id as string | undefined}
-          disabled={props.disabled}
-          aria-label={attrs['aria-label'] as string || t('colorPicker.trigger')}
+          disabled={mergedDisabled.value}
+          aria-label={(attrs['aria-label'] as string) || t('colorPicker.trigger')}
           aria-labelledby={(attrs['aria-labelledby'] as string | undefined) ?? autoLabelledBy.value}
           aria-describedby={describeError(attrs['aria-describedby'])}
           class={{
             [prefixCls]: true,
-            [`${prefixCls}-size-${props.size}`]: props.size,
-            [`${prefixCls}-disabled`]: props.disabled,
+            [`${prefixCls}-size-${mergedSize.value}`]: Boolean(mergedSize.value),
+            [`${prefixCls}--variant-${mergedVariant.value}`]: Boolean(mergedVariant.value),
+            [`${prefixCls}--status-${mergedStatus.value}`]: Boolean(mergedStatus.value),
+            [`${prefixCls}--error`]: mergedError.value,
+            [`${prefixCls}-disabled`]: mergedDisabled.value,
           }}
         >
-          {autoLabelledBy.value && <span id={actionId} class={`${prefixCls}-sr-only`}>{t('colorPicker.trigger')}</span>}
+          {autoLabelledBy.value && (
+            <span id={actionId} class={`${prefixCls}-sr-only`}>
+              {t('colorPicker.trigger')}
+            </span>
+          )}
           <div class={`${prefixCls}-preview`} style={{ backgroundColor: formatValue.value }} />
           {props.showText && <div class={`${prefixCls}-value`}>{formatValue.value}</div>}
-
+          <span class={`${prefixCls}__border`} aria-hidden="true" />
+          <span class={`${prefixCls}__border-state`} aria-hidden="true" />
         </button>
       )
     }
@@ -148,13 +194,28 @@ export default defineComponent({
     const renderPanel = () => {
       return (
         <Panel
-          {...(props.hideTrigger ? {
-            ...attrs,
-            'data-form-composite': formLabel ? '' : undefined,
-            role: typeof attrs.role === 'string' ? attrs.role : (describeError(attrs['aria-describedby']) || autoPanelLabel.value || attrs['aria-label'] || attrs['aria-labelledby']) ? 'group' : undefined,
-            'aria-labelledby': attrs['aria-labelledby'] ?? autoPanelLabel.value,
-            'aria-describedby': describeError(attrs['aria-describedby']),
-          } : {})}
+          {...(props.hideTrigger
+            ? {
+                ...attrs,
+                class: [
+                  attrs.class,
+                  mergedStatus.value && `${prefixCls}-panel--status-${mergedStatus.value}`,
+                  mergedError.value && `${prefixCls}-panel--error`,
+                ],
+                'data-form-composite': formLabel ? '' : undefined,
+                role:
+                  typeof attrs.role === 'string'
+                    ? attrs.role
+                    : describeError(attrs['aria-describedby']) ||
+                        autoPanelLabel.value ||
+                        attrs['aria-label'] ||
+                        attrs['aria-labelledby']
+                      ? 'group'
+                      : undefined,
+                'aria-labelledby': attrs['aria-labelledby'] ?? autoPanelLabel.value,
+                'aria-describedby': describeError(attrs['aria-describedby']),
+              }
+            : {})}
           color={color.value}
           alpha={alpha.value}
           colorString={colorString.value}
@@ -162,7 +223,7 @@ export default defineComponent({
           presetColors={props.presetColors}
           showHistory={props.showHistory}
           showPreset={props.showPreset}
-          disabled={props.disabled}
+          disabled={mergedDisabled.value}
           disabledAlpha={props.disabledAlpha}
           format={props.format}
           onHsvChange={onHsvChange}
@@ -184,7 +245,8 @@ export default defineComponent({
           placement="bottom-start"
           animationName="slide-dynamic-origin"
           popupOffset={4}
-          disabled={props.disabled}
+          openedClass={slots.default ? undefined : `${prefixCls}--open`}
+          disabled={mergedDisabled.value}
           onUpdate:open={handleOpenChange}
           {...props.triggerProps}
           {...triggerAttrs}

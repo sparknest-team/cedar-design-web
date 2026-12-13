@@ -1,4 +1,5 @@
 import type { PropType } from 'vue'
+import type { SemanticStatus } from '../_utils/constant'
 
 export type FormItemAsteriskPosition = 'start' | 'end'
 export type FormItemValidateStatus = 'success' | 'warning' | 'error' | 'validating'
@@ -9,6 +10,15 @@ export function resolveFormItemStatus(
   automatic: FormItemValidateStatus | '' | undefined,
 ) {
   return explicit ?? automatic
+}
+
+export function mapValidateStatusToSemanticStatus(
+  validateStatus: FormItemValidateStatus | '' | undefined,
+): SemanticStatus | undefined {
+  if (validateStatus === 'error') return 'danger'
+  if (validateStatus === 'warning') return 'warning'
+  if (validateStatus === 'success') return 'success'
+  return undefined
 }
 
 export const formItemDecorationProps = {

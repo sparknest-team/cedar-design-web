@@ -126,11 +126,11 @@
     {
       "name": "label-align",
       "description": "标签对齐；未传继承 Form",
-      "type": "'left' | 'right'",
+      "type": "'start' | 'end'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": ["left", "right"],
-      "initial": "left"
+      "options": ["start", "end"],
+      "initial": "start"
     },
     {
       "name": "label-col-props",

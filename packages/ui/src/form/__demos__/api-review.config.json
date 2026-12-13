@@ -5,8 +5,7 @@
       "description": "表单数据对象",
       "type": "object",
       "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "layout",
@@ -14,11 +13,7 @@
       "type": "'horizontal' | 'vertical' | 'inline'",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical",
-        "inline"
-      ],
+      "options": ["horizontal", "vertical", "inline"],
       "initial": "horizontal"
     },
     {
@@ -27,13 +22,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -64,28 +53,55 @@
       "description": "标签元素布局选项。参数同 <col> 组件一致",
       "type": "object",
       "defaultValue": "() => ({ span: 5, offset: 0 })",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "wrapper-col-props",
       "description": "表单控件布局选项。参数同 <col> 组件一致",
       "type": "object",
       "defaultValue": "() => ({ span: 19, offset: 0 })",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "label-align",
       "description": "标签的对齐方向",
-      "type": "'left' | 'right'",
-      "defaultValue": "'right'",
+      "type": "'start' | 'end'",
+      "defaultValue": "'end'",
       "kind": "enum",
-      "options": [
-        "left",
-        "right"
-      ],
-      "initial": "right"
+      "options": ["start", "end"],
+      "initial": "end"
+    },
+    {
+      "name": "content-align",
+      "description": "内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立",
+      "type": "'start' | 'center' | 'end'",
+      "defaultValue": "'start'",
+      "kind": "enum",
+      "options": ["start", "center", "end"],
+      "initial": "start"
+    },
+    {
+      "name": "read-pretty",
+      "description": "独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "item-divider",
+      "description": "在同一组相邻的表单项之间显示分割线",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "edit-mode",
+      "description": "表单内字段的统一编辑模式；未设置时保留各字段默认值",
+      "type": "'direct' | 'click' | 'dblclick'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["direct", "click", "dblclick"],
+      "initial": "direct"
     },
     {
       "name": "disabled",
@@ -106,8 +122,7 @@
       "description": "表单项校验规则",
       "type": "Record<string, FieldRule | FieldRule[]>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "auto-label-width",
@@ -129,31 +144,22 @@
       "type": "'start' | 'end'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "start",
-        "end"
-      ],
+      "options": ["start", "end"],
       "initial": "start"
     },
     {
-      "name": "edit-mode",
-      "type": "'direct' | 'click' | 'dblclick'",
+      "name": "empty-values",
+      "description": "后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/guide/empty-values/)",
+      "type": "readonly unknown[]",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
-      "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
-      "initial": "direct"
+      "kind": "scenario"
     },
     {
-      "name": "read-pretty",
-      "type": "boolean",
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
-      "kind": "boolean"
+      "kind": "string"
     },
     {
       "name": "scroll-to-error-offset-y",
@@ -161,387 +167,276 @@
       "defaultValue": "0",
       "description": "错误滚动的顶部偏移，数字按 px；支持 px/rem/vw/vh",
       "kind": "scalar"
-    },
-    {
-      "name": "FieldRule.type",
-      "description": "rules.$first.0 · 校验的值的类型，默认为 'string'",
-      "type": "'string'    | 'number'    | 'boolean'    | 'array'    | 'object'    | 'email'    | 'url'    | 'ip'",
-      "defaultValue": "-",
-      "kind": "enum",
-      "options": [
-        "string",
-        "number",
-        "boolean",
-        "array",
-        "object",
-        "email",
-        "url",
-        "ip"
-      ],
-      "initial": "string",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "type"
-      ]
-    },
-    {
-      "name": "FieldRule.required",
-      "description": "rules.$first.0 · 是否必填",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "required"
-      ]
-    },
-    {
-      "name": "FieldRule.message",
-      "description": "rules.$first.0 · 校验失败时展示的信息",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "message"
-      ]
-    },
-    {
-      "name": "FieldRule.length",
-      "description": "rules.$first.0 · 校验长度（string, array）",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "length"
-      ]
-    },
-    {
-      "name": "FieldRule.max-length",
-      "description": "rules.$first.0 · 最大长度（string）",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "maxLength"
-      ]
-    },
-    {
-      "name": "FieldRule.min-length",
-      "description": "rules.$first.0 · 最小长度（string）",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "minLength"
-      ]
-    },
-    {
-      "name": "FieldRule.match",
-      "description": "rules.$first.0 · 匹配校验（string）",
-      "type": "RegExp",
-      "defaultValue": "-",
-      "kind": "regexp",
-      "initial": "^[A-Z]",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "match"
-      ]
-    },
-    {
-      "name": "FieldRule.uppercase",
-      "description": "rules.$first.0 · 大写（string）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "uppercase"
-      ]
-    },
-    {
-      "name": "FieldRule.lowercase",
-      "description": "rules.$first.0 · 小写（string）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "lowercase"
-      ]
-    },
-    {
-      "name": "FieldRule.min",
-      "description": "rules.$first.0 · 最小值（number）",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "min"
-      ]
-    },
-    {
-      "name": "FieldRule.max",
-      "description": "rules.$first.0 · 最大值（number）",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "max"
-      ]
-    },
-    {
-      "name": "FieldRule.equal",
-      "description": "rules.$first.0 · 校验数值（number）",
-      "type": "number",
-      "defaultValue": "-",
-      "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "equal"
-      ]
-    },
-    {
-      "name": "FieldRule.positive",
-      "description": "rules.$first.0 · 正数（number）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "positive"
-      ]
-    },
-    {
-      "name": "FieldRule.negative",
-      "description": "rules.$first.0 · 负数（number）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "negative"
-      ]
-    },
-    {
-      "name": "FieldRule.true",
-      "description": "rules.$first.0 · 是否为 true（boolean）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "true"
-      ]
-    },
-    {
-      "name": "FieldRule.false",
-      "description": "rules.$first.0 · 是否为 false（boolean）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "false"
-      ]
-    },
-    {
-      "name": "FieldRule.includes",
-      "description": "rules.$first.0 · 数组中是否包含给定值（array）",
-      "type": "any[]",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "includes"
-      ]
-    },
-    {
-      "name": "FieldRule.deep-equal",
-      "description": "rules.$first.0 · 数组元素是否相等（array）",
-      "type": "any",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "null",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "deepEqual"
-      ]
-    },
-    {
-      "name": "FieldRule.empty",
-      "description": "rules.$first.0 · 是否为空（object）",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "empty"
-      ]
-    },
-    {
-      "name": "FieldRule.has-keys",
-      "description": "rules.$first.0 · 对象是否包含给定属性（object）",
-      "type": "string[]",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "hasKeys"
-      ]
-    },
-    {
-      "name": "FieldRule.validator",
-      "description": "rules.$first.0 · 自定义校验规则",
-      "type": "(    value: FieldValue | undefined,    callback: (error?: string) => void  ) => void",
-      "defaultValue": "-",
-      "kind": "callback",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "validator"
-      ]
     }
   ],
-  "events": [
-    "submit",
-    "submit-success",
-    "submit-failed",
-    "reset"
-  ],
+  "events": ["submit", "submit-success", "submit-failed", "reset", "on-change", "on-input", "on-focus", "on-blur"],
   "scenarios": [
     {
       "name": "model",
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "async-fields.en-US.vue",
         "async-fields.vue",
+        "async-race.en-US.vue",
         "async-race.vue",
+        "async-validate-form.en-US.vue",
         "async-validate-form.vue",
-        "label-width-comparison.vue",
+        "change-source.en-US.vue",
+        "change-source.vue",
+        "clear-trigger.en-US.vue",
         "clear-trigger.vue",
+        "cross-field.en-US.vue",
         "cross-field.vue",
+        "decoration.en-US.vue",
         "decoration.vue",
         "dynamic-form.vue",
+        "empty-text.vue",
+        "empty-values-validation.vue",
+        "field-choice.en-US.vue",
+        "field-choice.vue",
+        "field-components.en-US.vue",
         "field-components.vue",
+        "field-date.en-US.vue",
+        "field-date.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "field-presentation.en-US.vue",
         "field-presentation.vue",
+        "field-range-boundaries.en-US.vue",
+        "field-range-boundaries.vue",
+        "field-rating.en-US.vue",
+        "field-rating.vue",
+        "field-selection.en-US.vue",
+        "field-selection.vue",
+        "field-specialized.en-US.vue",
+        "field-specialized.vue",
+        "field-time.en-US.vue",
+        "field-time.vue",
+        "field-tree.en-US.vue",
+        "field-tree.vue",
+        "field-upload.en-US.vue",
+        "field-upload.vue",
         "grid-layout.vue",
+        "label-width-comparison.en-US.vue",
+        "label-width-comparison.vue",
+        "layout.en-US.vue",
         "layout.vue",
         "nested-data.vue",
+        "platform-presentation.en-US.vue",
+        "platform-presentation.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue",
+        "review-hook.vue",
         "scroll-assign.vue",
+        "section-actions.en-US.vue",
+        "section-actions.vue",
+        "section.en-US.vue",
+        "section.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue",
         "validate.vue"
       ]
     },
     {
       "name": "label-col-props",
       "kind": "prop",
-      "demos": [
-        "label-width-comparison.vue"
-      ]
+      "demos": ["label-width-comparison.en-US.vue", "label-width-comparison.vue"]
     },
     {
       "name": "wrapper-col-props",
       "kind": "prop",
-      "demos": [
-        "label-width-comparison.vue"
-      ]
+      "demos": ["label-width-comparison.en-US.vue", "label-width-comparison.vue"]
     },
     {
       "name": "rules",
       "kind": "prop",
       "demos": [
+        "async-fields.en-US.vue",
         "async-fields.vue",
+        "async-race.en-US.vue",
         "async-race.vue",
+        "async-validate-form.en-US.vue",
         "async-validate-form.vue",
+        "clear-trigger.en-US.vue",
         "clear-trigger.vue",
+        "cross-field.en-US.vue",
         "cross-field.vue",
+        "field-presentation.en-US.vue",
         "field-presentation.vue",
         "nested-data.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue",
+        "review-hook.vue",
         "scroll-assign.vue",
+        "section.en-US.vue",
+        "section.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue",
         "validate.vue"
+      ]
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": ["empty-values-validation.vue"]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "async-fields.en-US.vue",
+        "async-fields.vue",
+        "async-race.en-US.vue",
+        "async-race.vue",
+        "async-validate-form.en-US.vue",
+        "async-validate-form.vue",
+        "clear-trigger.en-US.vue",
+        "clear-trigger.vue",
+        "cross-field.en-US.vue",
+        "cross-field.vue",
+        "decoration.en-US.vue",
+        "decoration.vue",
+        "disabled.vue",
+        "dynamic-form.vue",
+        "empty-text.vue",
+        "empty-values-validation.vue",
+        "extra.en-US.vue",
+        "extra.vue",
+        "feedback.vue",
+        "field-choice.en-US.vue",
+        "field-choice.vue",
+        "field-components.en-US.vue",
+        "field-components.vue",
+        "field-date.en-US.vue",
+        "field-date.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "field-presentation.en-US.vue",
+        "field-presentation.vue",
+        "field-range-boundaries.en-US.vue",
+        "field-range-boundaries.vue",
+        "field-rating.en-US.vue",
+        "field-rating.vue",
+        "field-selection.en-US.vue",
+        "field-selection.vue",
+        "field-specialized.en-US.vue",
+        "field-specialized.vue",
+        "field-time.en-US.vue",
+        "field-time.vue",
+        "field-tree.en-US.vue",
+        "field-tree.vue",
+        "field-upload.en-US.vue",
+        "field-upload.vue",
+        "grid-layout.vue",
+        "label-width-comparison.en-US.vue",
+        "label-width-comparison.vue",
+        "layout.en-US.vue",
+        "layout.vue",
+        "nested-data.vue",
+        "platform-presentation.en-US.vue",
+        "platform-presentation.vue",
+        "presentation-state.en-US.vue",
+        "presentation-state.vue",
+        "presentation-status.en-US.vue",
+        "presentation-status.vue",
+        "review-hook.vue",
+        "scroll-assign.vue",
+        "section-actions.en-US.vue",
+        "section-actions.vue",
+        "section.en-US.vue",
+        "section.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue",
+        "validate.vue"
+      ]
+    },
+    {
+      "name": "help",
+      "kind": "slot",
+      "demos": [
+        "extra.en-US.vue",
+        "extra.vue",
+        "layout.en-US.vue",
+        "layout.vue",
+        "presentation-status.en-US.vue",
+        "presentation-status.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": [
+        "extra.en-US.vue",
+        "extra.vue",
+        "field-presentation.en-US.vue",
+        "label-width-comparison.en-US.vue",
+        "label-width-comparison.vue",
+        "nested-data.vue",
+        "section-actions.en-US.vue",
+        "section-actions.vue"
       ]
     },
     {
       "name": "validate",
       "kind": "method",
       "demos": [
+        "async-fields.en-US.vue",
         "async-fields.vue",
+        "async-race.en-US.vue",
         "async-race.vue",
+        "clear-trigger.en-US.vue",
         "clear-trigger.vue",
+        "cross-field.en-US.vue",
         "cross-field.vue",
+        "empty-values-validation.vue",
         "feedback.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
         "nested-data.vue",
+        "presentation-status.en-US.vue",
         "presentation-status.vue",
+        "review-hook.vue",
         "scroll-assign.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
         "validate.vue"
       ]
     },
     {
       "name": "validate-field",
       "kind": "method",
-      "demos": [
-        "async-race.vue",
-        "cross-field.vue"
-      ]
+      "demos": ["async-race.en-US.vue", "async-race.vue", "cross-field.en-US.vue", "cross-field.vue"]
     },
     {
       "name": "reset-fields",
       "kind": "method",
       "demos": [
         "basic.vue",
+        "async-fields.en-US.vue",
         "async-fields.vue",
+        "async-race.en-US.vue",
         "async-race.vue",
+        "clear-trigger.en-US.vue",
         "clear-trigger.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue",
         "scroll-assign.vue"
       ]
@@ -550,8 +445,12 @@
       "name": "clear-validate",
       "kind": "method",
       "demos": [
+        "async-fields.en-US.vue",
         "async-fields.vue",
-        "async-race.vue"
+        "async-race.en-US.vue",
+        "async-race.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue"
       ]
     },
     {
@@ -559,10 +458,17 @@
       "kind": "method",
       "demos": [
         "basic.vue",
+        "async-fields.en-US.vue",
         "async-fields.vue",
+        "async-race.en-US.vue",
         "async-race.vue",
+        "async-validate-form.en-US.vue",
         "async-validate-form.vue",
+        "clear-trigger.en-US.vue",
         "clear-trigger.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue",
         "scroll-assign.vue"
       ]
@@ -570,19 +476,13 @@
     {
       "name": "scroll-to-field",
       "kind": "method",
-      "demos": [
-        "scroll-assign.vue"
-      ]
+      "demos": ["scroll-assign.vue"]
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "validate",
-    "validate-field",
-    "reset-fields",
-    "clear-validate",
-    "set-fields",
-    "scroll-to-field"
-  ]
+  "slotNames": ["label", "help", "extra"],
+  "slotDefaults": {
+    "label": false,
+    "help": false,
+    "extra": false
+  }
 }

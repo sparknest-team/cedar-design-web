@@ -18,9 +18,9 @@ permalink: /components/popconfirm/
 
 ## 外观与状态
 
-### 确认框类型
+### 确认框状态
 
-通过 `type` 属性可以设置确认框类型。
+通过 `status` 属性可以设置确认框语义状态。
 
 <demo src="./__demos__/type.vue"></demo>
 
@@ -73,7 +73,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | placement                    | 浮层相对触发元素的首选方位，默认 top；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'` | `'top'`  |
 | open **(v-model)** | 气泡确认框是否可见                                                                        | `boolean`                                                                                                |   `-`    |
 | default-open       | 气泡确认框默认是否可见（非受控模式）                                                      | `boolean`                                                                                                | `false`  |
-| type                        | 气泡确认框的类型                                                                          | `'info' \| 'success' \| 'warning' \| 'error'`                                                            | `'info'` |
+| status                      | 气泡确认框的语义状态                                                                      | `'info' \| 'success' \| 'warning' \| 'danger'`                                                           | `'info'` |
 | confirm-button-text                     | 确认按钮的内容                                                                            | `string`                                                                                                 |   `-`    |
 | cancel-text                 | 取消按钮的内容                                                                            | `string`                                                                                                 |   `-`    |
 | confirm-button-loading                  | 确认按钮是否为加载中状态                                                                  | `boolean`                                                                                                | `false`  |
@@ -137,7 +137,7 @@ import { Popconfirm, type PopconfirmProps, type PopconfirmInstance } from '@ceda
 | `--c-popconfirm-padding-horizontal` | `var(--c-spacing-7)` | `padding` |
 | `--c-popconfirm-padding-vertical` | `var(--c-spacing-7)` | `padding` |
 | `--c-popconfirm-status-danger-title-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-popconfirm-status-info-title-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
+| `--c-popconfirm-status-info-title-icon-color` | `var(--c-sys-color-content-info)` | `color` |
 | `--c-popconfirm-status-success-title-icon-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-popconfirm-title-font-size` | `var(--c-font-size-body-3)` | `font-size`, `height` |
 | `--c-popconfirm-title-icon-color` | `var(--c-sys-color-content-warning)` | `color` |

@@ -16,6 +16,12 @@ permalink: /components/rate/
 
 ## 外观与状态
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ### 只读模式
 
 通过设置 `readonly` 属性让评分组件为只读状态。
@@ -112,6 +118,7 @@ before-commit 使用 ({ value, previousValue }, done, { signal }) 协议；可�
 | clearable      | 重复点击当前分数清空；键盘边界不会清空            | boolean                          | false      |
 | grading        | 固定五级表情评分，优先于插槽和图标                | boolean                          | false      |
 | disabled       | 禁用；缺省继承表单，显式 false 覆盖               | boolean                          | undefined  |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | readonly       | 只读且可聚焦；缺省继承表单                        | boolean                          | undefined  |
 | aria-label     | 评分的业务无障碍名称                              | string                           | undefined  |
 | size           | 图标尺寸；数字/数字字符串为 px，带单位为 CSS 长度 | number \| string                 | 样式默认值 |
@@ -188,6 +195,14 @@ Cedar 默认使用金色星形与紧凑间距；Maple 默认使用主题主色�
 | `--c-rate-min-height` | `var(--c-size-md)` | `min-height` |
 | `--c-rate-scale-duration` | `var(--c-transition-duration-4)` | `animation` |
 | `--c-rate-size` | `var(--c-font-size-title-3)` | `font-size` |
+| `--c-rate-status-danger-color` | `var(--c-sys-color-status-danger)` | `color` |
+| `--c-rate-status-default-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-rate-status-info-color` | `var(--c-sys-color-status-info)` | `color` |
+| `--c-rate-status-primary-color` | `var(--c-sys-color-action-primary)` | `color` |
+| `--c-rate-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-rate-status-success-color` | `var(--c-sys-color-status-success)` | `color` |
+| `--c-rate-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `color` |
+| `--c-rate-status-warning-color` | `var(--c-sys-color-status-warning)` | `color` |
 | `--c-rate-transition-duration` | `var(--c-transition-duration-2)` | `transition` |
 | `--c-rate-transition-timing-function` | `var(--c-transition-timing-function-standard)` | `animation`, `transition` |
 

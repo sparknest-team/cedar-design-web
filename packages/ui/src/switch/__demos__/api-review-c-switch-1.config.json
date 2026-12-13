@@ -32,15 +32,10 @@
       "name": "variant",
       "description": "",
       "type": "\"circle\" | \"round\" | \"line\" | \"tonal\"",
-      "defaultValue": "'circle'",
+      "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "circle",
-        "round",
-        "line",
-        "tonal"
-      ],
-      "initial": "circle"
+      "options": ["default", "outline", "tonal", "line"],
+      "initial": "default"
     },
     {
       "name": "size",
@@ -48,11 +43,7 @@
       "type": "sm / md / lg",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "sm",
-        "md",
-        "lg"
-      ],
+      "options": ["sm", "md", "lg"],
       "initial": "sm"
     },
     {
@@ -142,11 +133,7 @@
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -187,19 +174,8 @@
     }
   ],
   "methodNames": [],
-  "events": [
-    "click",
-    "update:modelValue",
-    "change",
-    "focus",
-    "blur"
-  ],
-  "slotNames": [
-    "checked-icon",
-    "unchecked-icon",
-    "checked",
-    "unchecked"
-  ],
+  "events": ["click", "update:modelValue", "change", "focus", "blur"],
+  "slotNames": ["checked-icon", "unchecked-icon", "checked", "unchecked"],
   "slotDefaults": {
     "checked-icon": true,
     "unchecked-icon": true,

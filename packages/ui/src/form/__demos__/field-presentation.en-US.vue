@@ -37,7 +37,7 @@ const presentationHint = computed(() =>
         aria-label="Form Presentation"
         v-model="editMode"
         :options="modeOptions"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </c-form-item>

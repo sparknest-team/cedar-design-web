@@ -95,14 +95,14 @@ test.each([
   }
 })
 
-test('connects Segmented errors to the group without repeating them on options', async () => {
-  const { default: Segmented } = await import('../../segmented/segmented')
+test('connects RadioGroup segmented errors to the group without repeating them on options', async () => {
+  const { RadioGroup } = await import('../../radio')
   const wrapper = mount(Form, {
     props: { editMode: 'direct', model: { value: 'a' } },
     slots: {
       default: () =>
         h(FormItem, { field: 'value', label: 'Choice' }, () =>
-          h(Segmented, { options: ['a', 'b'], 'aria-describedby': 'external', class: 'custom' }),
+          h(RadioGroup, { variant: 'enclosed', options: ['a', 'b'], 'aria-describedby': 'external', class: 'custom' }),
         ),
     },
   })

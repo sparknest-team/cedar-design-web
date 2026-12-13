@@ -14,11 +14,7 @@
       "type": "'horizontal' | 'vertical' | 'inline'",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical",
-        "inline"
-      ],
+      "options": ["horizontal", "vertical", "inline"],
       "initial": "horizontal"
     },
     {
@@ -27,13 +23,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -78,14 +68,11 @@
     {
       "name": "label-align",
       "description": "标签的对齐方向",
-      "type": "'left' | 'right'",
-      "defaultValue": "'right'",
+      "type": "'start' | 'end'",
+      "defaultValue": "'end'",
       "kind": "enum",
-      "options": [
-        "left",
-        "right"
-      ],
-      "initial": "right"
+      "options": ["start", "end"],
+      "initial": "end"
     },
     {
       "name": "disabled",
@@ -129,10 +116,7 @@
       "type": "'start' | 'end'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "start",
-        "end"
-      ],
+      "options": ["start", "end"],
       "initial": "start"
     },
     {
@@ -141,11 +125,7 @@
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -168,23 +148,9 @@
       "type": "'string'    | 'number'    | 'boolean'    | 'array'    | 'object'    | 'email'    | 'url'    | 'ip'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "string",
-        "number",
-        "boolean",
-        "array",
-        "object",
-        "email",
-        "url",
-        "ip"
-      ],
+      "options": ["string", "number", "boolean", "array", "object", "email", "url", "ip"],
       "initial": "string",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "type"
-      ]
+      "path": ["rules", "$first", 0, "type"]
     },
     {
       "name": "FieldRule.required",
@@ -192,12 +158,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "required"
-      ]
+      "path": ["rules", "$first", 0, "required"]
     },
     {
       "name": "FieldRule.message",
@@ -205,12 +166,7 @@
       "type": "string",
       "defaultValue": "-",
       "kind": "string",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "message"
-      ]
+      "path": ["rules", "$first", 0, "message"]
     },
     {
       "name": "FieldRule.length",
@@ -218,12 +174,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "length"
-      ]
+      "path": ["rules", "$first", 0, "length"]
     },
     {
       "name": "FieldRule.max-length",
@@ -231,12 +182,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "maxLength"
-      ]
+      "path": ["rules", "$first", 0, "maxLength"]
     },
     {
       "name": "FieldRule.min-length",
@@ -244,12 +190,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "minLength"
-      ]
+      "path": ["rules", "$first", 0, "minLength"]
     },
     {
       "name": "FieldRule.match",
@@ -258,12 +199,7 @@
       "defaultValue": "-",
       "kind": "regexp",
       "initial": "^[A-Z]",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "match"
-      ]
+      "path": ["rules", "$first", 0, "match"]
     },
     {
       "name": "FieldRule.uppercase",
@@ -271,12 +207,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "uppercase"
-      ]
+      "path": ["rules", "$first", 0, "uppercase"]
     },
     {
       "name": "FieldRule.lowercase",
@@ -284,12 +215,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "lowercase"
-      ]
+      "path": ["rules", "$first", 0, "lowercase"]
     },
     {
       "name": "FieldRule.min",
@@ -297,12 +223,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "min"
-      ]
+      "path": ["rules", "$first", 0, "min"]
     },
     {
       "name": "FieldRule.max",
@@ -310,12 +231,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "max"
-      ]
+      "path": ["rules", "$first", 0, "max"]
     },
     {
       "name": "FieldRule.equal",
@@ -323,12 +239,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "equal"
-      ]
+      "path": ["rules", "$first", 0, "equal"]
     },
     {
       "name": "FieldRule.positive",
@@ -336,12 +247,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "positive"
-      ]
+      "path": ["rules", "$first", 0, "positive"]
     },
     {
       "name": "FieldRule.negative",
@@ -349,12 +255,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "negative"
-      ]
+      "path": ["rules", "$first", 0, "negative"]
     },
     {
       "name": "FieldRule.true",
@@ -362,12 +263,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "true"
-      ]
+      "path": ["rules", "$first", 0, "true"]
     },
     {
       "name": "FieldRule.false",
@@ -375,12 +271,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "false"
-      ]
+      "path": ["rules", "$first", 0, "false"]
     },
     {
       "name": "FieldRule.includes",
@@ -389,12 +280,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "[]",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "includes"
-      ]
+      "path": ["rules", "$first", 0, "includes"]
     },
     {
       "name": "FieldRule.deep-equal",
@@ -403,12 +289,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "null",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "deepEqual"
-      ]
+      "path": ["rules", "$first", 0, "deepEqual"]
     },
     {
       "name": "FieldRule.empty",
@@ -416,12 +297,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "empty"
-      ]
+      "path": ["rules", "$first", 0, "empty"]
     },
     {
       "name": "FieldRule.has-keys",
@@ -430,12 +306,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "[]",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "hasKeys"
-      ]
+      "path": ["rules", "$first", 0, "hasKeys"]
     },
     {
       "name": "FieldRule.validator",
@@ -443,28 +314,11 @@
       "type": "(    value: FieldValue | undefined,    callback: (error?: string) => void  ) => void",
       "defaultValue": "-",
       "kind": "callback",
-      "path": [
-        "rules",
-        "$first",
-        0,
-        "validator"
-      ]
+      "path": ["rules", "$first", 0, "validator"]
     }
   ],
-  "methodNames": [
-    "validate",
-    "validate-field",
-    "reset-fields",
-    "clear-validate",
-    "set-fields",
-    "scroll-to-field"
-  ],
-  "events": [
-    "submit",
-    "submit-success",
-    "submit-failed",
-    "reset"
-  ],
+  "methodNames": ["validate", "validate-field", "reset-fields", "clear-validate", "set-fields", "scroll-to-field"],
+  "events": ["submit", "submit-success", "submit-failed", "reset"],
   "slotNames": [],
   "slotDefaults": {},
   "scenarios": []

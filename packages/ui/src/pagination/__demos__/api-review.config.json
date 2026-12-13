@@ -94,11 +94,10 @@
     },
     {
       "name": "page-size-props",
-      "description": "公共选择器配置，不能覆盖分页值、选项和尺寸",
+      "description": "可选的条数 Select 受限配置；placement 默认 bottom-start，经 Select.triggerProps 交给 Trigger 自动定位；不能覆盖分页值、选项和尺寸",
       "type": "PaginationPageSizeProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "size",
@@ -106,13 +105,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md' as const",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -175,19 +168,12 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "update:modelValue",
-    "change",
-    "update:pageSize",
-    "page-size-change"
-  ],
+  "events": ["update:modelValue", "change", "update:pageSize", "page-size-change"],
   "scenarios": [
     {
       "name": "page-size-props",
       "kind": "prop",
-      "demos": [
-        "auxiliary-controls-comparison.vue"
-      ]
+      "demos": ["auxiliary-controls-comparison.en-US.vue", "auxiliary-controls-comparison.vue"]
     },
     {
       "name": "total",
@@ -196,11 +182,12 @@
         "basic.vue",
         "all.vue",
         "auto-adjust.vue",
+        "auxiliary-controls-comparison.en-US.vue",
+        "auxiliary-controls-comparison.vue",
         "custom-page-button.vue",
         "disabled.vue",
         "more-page-size.vue",
         "responsive.vue",
-        "auxiliary-controls-comparison.vue",
         "simple.vue",
         "size.vue"
       ]
@@ -208,47 +195,30 @@
     {
       "name": "page-item",
       "kind": "slot",
-      "demos": [
-        "custom-page-button.vue"
-      ]
+      "demos": ["custom-page-button.vue"]
     },
     {
       "name": "page-item-step",
       "kind": "slot",
-      "demos": [
-        "custom-page-button.vue"
-      ]
+      "demos": ["custom-page-button.vue"]
     },
     {
       "name": "page-item-ellipsis",
       "kind": "slot",
-      "demos": [
-        "custom-page-button.vue"
-      ]
+      "demos": ["custom-page-button.vue"]
     },
     {
       "name": "jumper-prepend",
       "kind": "slot",
-      "demos": [
-        "auxiliary-controls-comparison.vue"
-      ]
+      "demos": ["auxiliary-controls-comparison.en-US.vue", "auxiliary-controls-comparison.vue"]
     },
     {
       "name": "jumper-append",
       "kind": "slot",
-      "demos": [
-        "auxiliary-controls-comparison.vue"
-      ]
+      "demos": ["auxiliary-controls-comparison.en-US.vue", "auxiliary-controls-comparison.vue"]
     }
   ],
-  "slotNames": [
-    "total",
-    "page-item",
-    "page-item-step",
-    "page-item-ellipsis",
-    "jumper-prepend",
-    "jumper-append"
-  ],
+  "slotNames": ["total", "page-item", "page-item-step", "page-item-ellipsis", "jumper-prepend", "jumper-append"],
   "slotDefaults": {
     "total": false,
     "page-item": false,
@@ -256,6 +226,5 @@
     "page-item-ellipsis": false,
     "jumper-prepend": false,
     "jumper-append": false
-  },
-  "methodNames": []
+  }
 }

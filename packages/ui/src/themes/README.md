@@ -13,7 +13,6 @@ permalink: /themes/
 | 品牌 | 亮色 | 暗色 |
 | --- | --- | --- |
 | 默认青绿色 | Themes.default.light | Themes.default.dark |
-| 枫叶 | Themes.maple.light | Themes.maple.dark |
 
 ## 基础示例
 
@@ -53,12 +52,22 @@ permalink: /themes/
 import { Themes } from '@cedar-design/ui-vue'
 </script>
 
-<c-theme-provider :theme="Themes.maple.dark">
+<c-theme-provider :theme="Themes.default.dark">
   <App />
 </c-theme-provider>
 ```
 
 从库根入口导入 Themes。预设和自定义变量通过响应式 Props 更新，不提供直接修改文档根节点的静态方法。显式 style-vars 的优先级高于主题默认值，固定颜色覆盖也会向内继承。
+
+## 圆角与几何形状分层
+
+Cedar 将控件圆角拆分为三层正交职责，使品牌皮肤切换与局部组件造型互不耦合：
+
+| 层级 | 控制方式 | 设计意图与适用场景 |
+| --- | --- | --- |
+| 皮肤默认圆角 | `--c-sys-radius-sm / md / lg / pill` 与 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-radius` | 统一定义应用或局部主题区域的默认圆角风格。需要整套界面偏锐利或偏圆润时，在 `ThemeProvider` 的主题预设或 `style-vars` 中调整变量即可。 |
+| 局部几何形态 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 继承当前主题圆角变量；需要胶囊操作钮、纯图标圆形按钮或在胶囊主题内局部回退为圆角矩形时，显式传入 `shape="pill"`、`shape="circle"` 或 `shape="rounded"`。 |
+| 视觉填充层级 | 组件 `variant` 属性（`default`、`outline`、`tonal`、`text` 等） | 仅控制底色、描边与文字对比层级，不改变外轮廓圆角，可与任意 `shape` 和主题圆角自由组合。 |
 
 ## 安装与默认值
 

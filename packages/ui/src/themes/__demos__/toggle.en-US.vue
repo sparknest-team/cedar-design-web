@@ -4,8 +4,6 @@
       <c-space wrap>
         <c-button status="primary" @click="apply(Themes.default.light)">Default light theme</c-button>
         <c-button status="primary" @click="apply(Themes.default.dark)">Default dark theme</c-button>
-        <c-button status="primary" @click="apply(Themes.maple.light)">Maple light</c-button>
-        <c-button status="primary" @click="apply(Themes.maple.dark)">Maple dark</c-button>
       </c-space>
 
       <div class="preview c-rounded-md c-p-16">

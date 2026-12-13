@@ -113,7 +113,6 @@
   "src/scrollbar/__demos__/lifecycle.vue",
   "src/scrollbar/__demos__/thumb-lifecycle.vue",
   "src/search/__demos__/native-form.vue",
-  "src/segmented/__demos__/appearance-state-comparison.vue",
   "src/select/__demos__/appearance-lab.vue",
   "src/select/__demos__/loading.vue",
   "src/skeleton/__demos__/content-comparison.vue",

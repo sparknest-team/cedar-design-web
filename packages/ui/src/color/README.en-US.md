@@ -19,6 +19,12 @@ The default trigger is a native button and supports Tab, Enter and Space. A supp
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ### Size
 
 - `size`: ComponentSize
@@ -35,11 +41,14 @@ The default trigger is a native button and supports Tab, Enter and Space. A supp
 | `model-value`        | Bound value                                                                                                                                                                    | `string`                                   | `-`         |
 | `default-value`      | Initial uncontrolled value                                                                                                                                                     | `string`                                   | `undefined` |
 | `format`             | Color format                                                                                                                                                                   | `hex \| rgb`                               | `-`         |
-| `size`               | Size                                                                                                                                                                           | `xs \| sm \| md \| lg \| xl`               | `md`        |
+| `size`               | Size; inherits FormItem / Form when omitted                                                                                                                                    | `xs \| sm \| md \| lg \| xl`               | `md`        |
+| `variant`            | Visual variant; inherits InputGroup when omitted                                                                                                                               | `'filled' \| 'outline' \| 'standard'`      | `'outline'` |
 | `show-text`          | Show color value                                                                                                                                                               | `boolean`                                  | `false`     |
 | `show-history`       | Show history colors                                                                                                                                                            | `boolean`                                  | `false`     |
 | `show-preset`        | Show preset colors                                                                                                                                                             | `boolean`                                  | `false`     |
 | `disabled`           | Disabled; inherits Form when omitted                                                                                                                                           | `boolean`                                  | `undefined` |
+| `status`             | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                  | `SemanticStatus`                           | `undefined` |
+| `error`              | Whether the field is in an error state; inherits FormItem when omitted                                                                                                         | `boolean`                                  | `false`     |
 | `readonly`           | Readonly; inherits Form when omitted                                                                                                                                           | `boolean`                                  | `undefined` |
 | `disabled-alpha`     | Disable alpha                                                                                                                                                                  | `boolean`                                  | `false`     |
 | `history-colors`     | History colors                                                                                                                                                                 | `string[]`                                 | `undefined` |

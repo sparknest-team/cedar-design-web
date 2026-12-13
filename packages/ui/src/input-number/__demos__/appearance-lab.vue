@@ -1,20 +1,17 @@
 <script setup>
-import { reactive as __demoReactive } from "vue";
-import { ref } from "vue";
-const value = ref(3);
-const __demoAppearance = __demoReactive({ variant: "filled", size: "md" });
+import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, ref } from 'vue'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
+const value = ref(3)
+const __demoAppearance = __demoReactive({ variant: 'filled', size: 'md', status: 'default' })
 const demoCompareFields = [
-  { name: "variant", values: ["filled", "outline", "standard"] },
-  { name: "size", values: ["xs", "sm", "md", "lg", "xl"] },
-];
-const demoCompareAxis = demoRef("variant");
+  { name: 'variant', values: ['filled', 'outline', 'standard'] },
+  { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+  { name: 'status', values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] },
+]
+const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" :size="16">
@@ -28,7 +25,7 @@ const demoComparedOptions = demoComputed(
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
@@ -43,21 +40,36 @@ const demoComparedOptions = demoComputed(
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
+          size="sm"
+        />
+      </c-form-item>
+      <c-form-item layout="vertical" size="sm" label="status">
+        <c-radio-group
+          v-model="__demoAppearance['status']"
+          aria-label="status"
+          :options="[
+            { label: 'default', value: 'default' },
+            { label: 'primary', value: 'primary' },
+            { label: 'secondary', value: 'secondary' },
+            { label: 'tertiary', value: 'tertiary' },
+            { label: 'info', value: 'info' },
+            { label: 'success', value: 'success' },
+            { label: 'warning', value: 'warning' },
+            { label: 'danger', value: 'danger' },
+          ]"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
+    <p class="demo-config-comparison-hint">
+      选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="对比配置"
-      :options="
-        demoCompareFields.map((field) => ({
-          label: field.name,
-          value: field.name,
-        }))
-      "
+      :options="demoCompareFields.map((field) => ({ label: field.name, value: field.name }))"
     />
     <div class="demo-config-comparison">
       <section v-for="sample in demoComparedOptions" :key="String(sample)">
@@ -68,8 +80,9 @@ const demoComparedOptions = demoComputed(
           v-model="value"
           :min="0"
           :max="10"
+          :aria-label="`${demoCompareAxis}=${sample}`"
           v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-        ></c-input-number>
+        />
       </section>
     </div>
   </c-space>

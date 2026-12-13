@@ -23,7 +23,7 @@
     },
     {
       "name": "lock-scroll",
-      "description": "是否锁定挂载容器滚动",
+      "description": "打开时锁定挂载容器的滚动。原地渲染时锁定所在文档的 body。",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -58,15 +58,7 @@
       "kind": "number"
     }
   ],
-  "events": [
-    "update:open",
-    "open",
-    "opened",
-    "close",
-    "closed",
-    "click",
-    "key-escape"
-  ],
+  "events": ["update:open", "open", "opened", "close", "closed", "click", "key-escape"],
   "scenarios": [
     {
       "name": "default",
@@ -75,6 +67,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

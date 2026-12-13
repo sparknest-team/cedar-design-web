@@ -2,102 +2,87 @@
   "fields": [
     {
       "name": "prefix-cls",
+      "description": "省略继承父配置，根回退 c；自定义前缀需要对应构建样式",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "省略继承父配置，根回退 c；自定义前缀需要对应构建样式",
       "kind": "string"
     },
     {
       "name": "locale",
+      "description": "完整语言包；省略继承父配置，整条链未指定时使用全局语言",
       "type": "CedarLang",
       "defaultValue": "undefined",
-      "description": "完整语言包；省略继承父配置，整条链未指定时使用全局语言",
-      "kind": "locale",
-      "options": [
-        "zh-CN",
-        "en-US"
-      ],
-      "initial": "zh-CN"
+      "kind": "scenario"
     },
     {
       "name": "size",
+      "description": "后代默认尺寸；省略继承父配置，组件自己的 size 优先",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
-      "description": "后代默认尺寸；省略继承父配置，组件自己的 size 优先",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
       "name": "global",
+      "description": "setup 时选择应用级注入；不是动态开关，需用于与应用同寿命的根配置",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "setup 时选择应用级注入；不是动态开关，需用于与应用同寿命的根配置",
       "kind": "boolean"
     },
     {
       "name": "update-at-scroll",
+      "description": "省略继承父配置，根回退 false；仅由支持该配置的弹层消费",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "省略继承父配置，根回退 false；仅由支持该配置的弹层消费",
       "kind": "boolean"
     },
     {
       "name": "scroll-to-close",
+      "description": "省略继承父配置，根回退 false；不会主动关闭所有弹层",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "省略继承父配置，根回退 false；不会主动关闭所有弹层",
       "kind": "boolean"
     },
     {
       "name": "dir",
-      "type": "\"ltr\" | \"rtl\"",
-      "defaultValue": "undefined",
       "description": "阅读方向；省略时继承来源作用域。物理 left/right 方位保持原意。",
-      "kind": "enum",
-      "options": [
-        "ltr",
-        "rtl"
-      ]
+      "type": "ReadingDirection (ltr / rtl)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     }
   ],
   "events": [],
   "scenarios": [
     {
+      "name": "locale",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "dir",
+      "kind": "prop",
+      "demos": ["basic.vue", "basic.en-US.vue", "content-overrides.en-US.vue", "content-overrides.vue"]
+    },
+    {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "basic.vue"
-      ]
+      "demos": []
     },
     {
       "name": "empty",
       "kind": "slot",
-      "demos": [
-        "content-overrides.vue"
-      ]
+      "demos": ["content-overrides.en-US.vue", "content-overrides.vue"]
     },
     {
       "name": "loading",
       "kind": "slot",
-      "demos": [
-        "content-overrides.vue"
-      ]
+      "demos": ["content-overrides.en-US.vue", "content-overrides.vue"]
     }
   ],
-  "slotNames": [
-    "empty",
-    "loading"
-  ],
+  "slotNames": ["empty", "loading"],
   "slotDefaults": {
     "empty": false,
     "loading": false
-  },
-  "methodNames": []
+  }
 }

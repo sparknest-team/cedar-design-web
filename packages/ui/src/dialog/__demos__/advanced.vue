@@ -9,7 +9,7 @@
   <c-dialog
     v-model:open="footerHiddenOpen"
     :footer="false"
-    type="info"
+    status="info"
     title="Read Only"
     message="This dialog intentionally has no footer actions."
   />
@@ -17,12 +17,12 @@
     v-model:open="titleHiddenOpen"
     hide-title
     aria-label="Dialog without a visible title"
-    type="warning"
+    status="warning"
     message="Use aria-label when the visible title is hidden."
   />
   <c-dialog
     v-model:open="customBodyOpen"
-    type="info"
+    status="info"
     title="Custom Body"
     message="The body supports custom alignment, classes, and inline styles."
     message-align="center"
@@ -33,22 +33,18 @@
       borderRadius: '8px',
     }"
   />
-  <c-dialog
-    v-model:open="unmountOpen"
-    unmount-on-close
-    title="Unmount on Close"
-  >
+  <c-dialog v-model:open="unmountOpen" unmount-on-close title="Unmount on Close">
     This content is removed from the DOM after the close transition.
   </c-dialog>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref } from 'vue'
 
-const footerHiddenOpen = ref(false);
-const titleHiddenOpen = ref(false);
-const customBodyOpen = ref(false);
-const unmountOpen = ref(false);
+const footerHiddenOpen = ref(false)
+const titleHiddenOpen = ref(false)
+const customBodyOpen = ref(false)
+const unmountOpen = ref(false)
 </script>
 
 <style scoped>

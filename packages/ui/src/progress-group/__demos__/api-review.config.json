@@ -12,8 +12,7 @@
       "description": "分段数据",
       "type": "ProgressGroupItem[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "mode",
@@ -21,10 +20,7 @@
       "type": "'line' | 'circle'",
       "defaultValue": "'line'",
       "kind": "enum",
-      "options": [
-        "line",
-        "circle"
-      ],
+      "options": ["line", "circle"],
       "initial": "line"
     },
     {
@@ -47,13 +43,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
@@ -87,94 +77,12 @@
     },
     {
       "name": "orientation",
-      "description": "排列方向",
-      "type": "'horizontal' | 'vertical'",
+      "description": "线形进度轨的横纵朝向，默认 horizontal；仅 mode=line 生效",
+      "type": "\"horizontal\" | \"vertical\"",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
+      "options": ["horizontal", "vertical"],
       "initial": "horizontal"
-    },
-    {
-      "name": "Item.label",
-      "description": "items.0 · 图例名称",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "items",
-        0,
-        "label"
-      ]
-    },
-    {
-      "name": "Item.value",
-      "description": "items.0 · 分段数值",
-      "type": "number",
-      "defaultValue": "",
-      "kind": "number",
-      "path": [
-        "items",
-        0,
-        "value"
-      ]
-    },
-    {
-      "name": "Item.color",
-      "description": "items.0 · 分段颜色",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "items",
-        0,
-        "color"
-      ]
-    },
-    {
-      "name": "Item.icon",
-      "description": "items.0 · 图例图标组件",
-      "type": "Component",
-      "defaultValue": "",
-      "kind": "component",
-      "options": [
-        "Button",
-        "Input",
-        "Tag",
-        "Checkbox"
-      ],
-      "initial": "Input",
-      "path": [
-        "items",
-        0,
-        "icon"
-      ]
-    },
-    {
-      "name": "Item.slot",
-      "description": "items.0 · 自定义插槽名前缀",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "items",
-        0,
-        "slot"
-      ]
-    },
-    {
-      "name": "Item.tip",
-      "description": "items.0 · 自定义提示文案",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "items",
-        0,
-        "tip"
-      ]
     }
   ],
   "events": [],
@@ -184,10 +92,15 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
-        "circle.vue",
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue",
+        "basic.en-US.vue",
+        "circle.en-US.vue",
+        "circle.vue",
+        "orientation.en-US.vue",
         "orientation.vue",
         "overflow-keyboard.vue",
+        "slots.en-US.vue",
         "slots.vue"
       ]
     },
@@ -196,37 +109,27 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "circle.vue",
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue",
+        "basic.en-US.vue",
+        "circle.en-US.vue",
+        "circle.vue",
+        "orientation.en-US.vue",
         "orientation.vue",
         "overflow-keyboard.vue",
+        "slots.en-US.vue",
         "slots.vue"
       ]
     },
     {
       "name": "tooltip",
       "kind": "slot",
-      "demos": [
-        "overflow-keyboard.vue",
-        "slots.vue"
-      ]
+      "demos": ["overflow-keyboard.vue", "slots.en-US.vue", "slots.vue"]
     }
   ],
-  "slotNames": [
-    "text",
-    "tooltip",
-    "item",
-    "item-leading",
-    "item-label",
-    "item-trailing"
-  ],
+  "slotNames": ["text", "tooltip"],
   "slotDefaults": {
     "text": false,
-    "tooltip": false,
-    "item": false,
-    "item-leading": false,
-    "item-label": false,
-    "item-trailing": false
-  },
-  "methodNames": []
+    "tooltip": false
+  }
 }

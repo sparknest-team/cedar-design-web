@@ -1,4 +1,4 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 /******** Field / Input CSS Variables *******/
 :root {
   --c-field-loading-line-size: 2px;
@@ -57,7 +57,11 @@
   // variant: outline
   --c-field-variant-outline-background: transparent;
   --c-field-variant-outline-border-color: var(--c-sys-color-border-default);
-  --c-field-variant-outline-border-color-hover: color-mix(in srgb, var(--c-field-variant-outline-border-color) 80%, var(--c-sys-color-border-strong));
+  --c-field-variant-outline-border-color-hover: color-mix(
+    in srgb,
+    var(--c-field-variant-outline-border-color) 80%,
+    var(--c-sys-color-border-strong)
+  );
   --c-field-variant-outline-border-color-focus: var(--c-sys-color-action-primary);
   --c-field-variant-outline-border-color-disabled: var(--c-sys-color-border-subtle);
   --c-field-variant-outline-border-color-error: var(--c-sys-color-status-danger);
@@ -73,4 +77,44 @@
   // search
   --c-search-color-icon: var(~'--c-color-text-2');
   --c-search-size-icon: 14px;
+
+  // semantic status
+  --c-field-status-primary-color: var(--c-sys-color-action-primary);
+  --c-field-status-primary-background: color-mix(
+    in srgb,
+    var(--c-field-status-primary-color) 12%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-secondary-color: var(--c-sys-color-content-secondary);
+  --c-field-status-secondary-background: color-mix(
+    in srgb,
+    var(--c-field-status-secondary-color) 10%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-tertiary-color: var(--c-sys-color-content-tertiary);
+  --c-field-status-tertiary-background: color-mix(
+    in srgb,
+    var(--c-field-status-tertiary-color) 10%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-info-color: var(--c-sys-color-status-info);
+  --c-field-status-info-background: color-mix(
+    in srgb,
+    var(--c-field-status-info-color) 12%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-success-color: var(--c-sys-color-status-success);
+  --c-field-status-success-background: color-mix(
+    in srgb,
+    var(--c-field-status-success-color) 12%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-warning-color: var(--c-sys-color-status-warning);
+  --c-field-status-warning-background: color-mix(
+    in srgb,
+    var(--c-field-status-warning-color) 12%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-danger-color: var(--c-sys-color-status-danger);
+  --c-field-status-danger-background: var(--c-field-variant-filled-background-error);
 }

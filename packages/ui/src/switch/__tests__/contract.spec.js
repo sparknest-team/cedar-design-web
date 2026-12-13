@@ -1,4 +1,4 @@
-import { createApp, h, nextTick, ref, KeepAlive } from 'vue'
+import { createApp, h, KeepAlive, nextTick, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, test, vi } from 'vitest'
 import Switch from '..'
@@ -15,17 +15,24 @@ test('renders the common contract', () => {
   expect(wrapper.attributes('aria-checked')).toBe('false')
   wrapper.unmount()
 })
-test.each(['circle', 'round', 'line', 'tonal'])('variant %s', variant => {
+test.each(['default', 'outline', 'tonal', 'line'])('variant %s', (variant) => {
   const wrapper = mount(Switch, { props: { variant } })
   expect(wrapper.classes()).toContain('c-switch--variant-' + variant)
   wrapper.unmount()
 })
-test.each(['sm', 'md', 'lg'])('size %s', size => {
+test.each(['rounded', 'pill'])('shape %s', (shape) => {
+  const wrapper = mount(Switch, { props: { shape } })
+  expect(wrapper.classes()).toContain('c-switch--shape-' + shape)
+  wrapper.unmount()
+})
+test.each(['sm', 'md', 'lg'])('size %s', (size) => {
   const wrapper = mount(Switch, { props: { size } })
   expect(wrapper.classes()).toContain('c-switch--size-' + size)
   wrapper.unmount()
 })
 test('validators reject removed presets', () => {
+  expect(switchProps.variant.validator('circle')).toBe(false)
+  expect(switchProps.variant.validator('round')).toBe(false)
   expect(switchProps.variant.validator('standard')).toBe(false)
   expect(switchProps.size.validator('xl')).toBe(false)
 })
@@ -36,7 +43,8 @@ test('independent uncontrolled instances and custom values', async () => {
   expect(first.emitted('update:modelValue')).toEqual([['no']])
   expect(first.attributes('aria-checked')).toBe('false')
   expect(second.emitted('change')).toBeUndefined()
-  first.unmount(); second.unmount()
+  first.unmount()
+  second.unmount()
 })
 test('controlled values only change after the parent updates', async () => {
   const wrapper = mount(Switch, { props: { modelValue: false } })
@@ -49,63 +57,107 @@ test('controlled values only change after the parent updates', async () => {
 })
 test('update precedes change and all events are emitted once', async () => {
   const order = []
-  const wrapper = mount(Switch, { props: {
-    onClick: () => order.push('click'),
-    'onUpdate:modelValue': () => order.push('update'),
-    onChange: () => order.push('change'),
-  } })
+  const wrapper = mount(Switch, {
+    props: {
+      onClick: () => order.push('click'),
+      'onUpdate:modelValue': () => order.push('update'),
+      onChange: () => order.push('change'),
+    },
+  })
   await wrapper.trigger('click')
   expect(order).toEqual(['click', 'update', 'change'])
   wrapper.unmount()
 })
-test.each(['disabled', 'loading', 'readonly'])('%s blocks changes', async prop => {
+test.each(['disabled', 'loading', 'readonly'])('%s blocks changes', async (prop) => {
   const wrapper = mount(Switch, { props: { [prop]: true } })
   await wrapper.trigger('click')
   expect(wrapper.emitted('change')).toBeUndefined()
   expect(wrapper.emitted('click')?.length ?? 0).toBe(prop === 'readonly' ? 1 : 0)
   wrapper.unmount()
 })
-test.each([false, () => { throw Error('cancel') }, () => Promise.reject(Error('cancel'))])('interceptor cancellation %s', async result => {
+test.each([
+  false,
+  () => {
+    throw Error('cancel')
+  },
+  () => Promise.reject(Error('cancel')),
+])('interceptor cancellation %s', async (result) => {
   const wrapper = mount(Switch, { props: { beforeChange: typeof result === 'function' ? result : () => result } })
-  await wrapper.trigger('click'); await flushPromises()
+  await wrapper.trigger('click')
+  await flushPromises()
   expect(wrapper.emitted('change')).toBeUndefined()
   expect(wrapper.attributes('aria-busy')).toBeUndefined()
   wrapper.unmount()
 })
 test('pending interceptor locks repeated input and commits once', async () => {
   let resolve
-  const beforeChange = vi.fn(() => new Promise(done => { resolve = done }))
+  const beforeChange = vi.fn(
+    () =>
+      new Promise((done) => {
+        resolve = done
+      }),
+  )
   const wrapper = mount(Switch, { props: { beforeChange } })
   await wrapper.trigger('click')
   expect(wrapper.attributes('aria-busy')).toBe('true')
   await wrapper.trigger('click')
   expect(beforeChange).toHaveBeenCalledTimes(1)
-  expect(beforeChange).toHaveBeenCalledWith({ value: true, previousValue: false }, expect.any(Function), expect.objectContaining({ signal: expect.any(AbortSignal) }))
-  resolve(true); await flushPromises()
+  expect(beforeChange).toHaveBeenCalledWith(
+    { value: true, previousValue: false },
+    expect.any(Function),
+    expect.objectContaining({ signal: expect.any(AbortSignal) }),
+  )
+  resolve(true)
+  await flushPromises()
   expect(wrapper.emitted('change')).toHaveLength(1)
   expect(wrapper.attributes('aria-busy')).toBeUndefined()
   wrapper.unmount()
 })
-test.each(['unmount', 'disabled', 'readonly', 'external'])('stale pending result does not commit after %s', async action => {
-  let resolve
-  const wrapper = mount(Switch, { props: { beforeChange: () => new Promise(done => { resolve = done }) } })
-  await wrapper.trigger('click')
-  if (action === 'unmount') wrapper.unmount()
-  else await wrapper.setProps(action === 'external' ? { modelValue: true } : { [action]: true })
-  resolve(true); await flushPromises()
-  expect(wrapper.emitted('change')).toBeUndefined()
-  if (action !== 'unmount') wrapper.unmount()
-})
+test.each(['unmount', 'disabled', 'readonly', 'external'])(
+  'stale pending result does not commit after %s',
+  async (action) => {
+    let resolve
+    const wrapper = mount(Switch, {
+      props: {
+        beforeChange: () =>
+          new Promise((done) => {
+            resolve = done
+          }),
+      },
+    })
+    await wrapper.trigger('click')
+    if (action === 'unmount') wrapper.unmount()
+    else await wrapper.setProps(action === 'external' ? { modelValue: true } : { [action]: true })
+    resolve(true)
+    await flushPromises()
+    expect(wrapper.emitted('change')).toBeUndefined()
+    if (action !== 'unmount') wrapper.unmount()
+  },
+)
 test('deactivation cancels a pending interceptor', async () => {
   const shown = ref(true)
   let resolve
   const change = vi.fn()
-  const wrapper = mount({ render: () => h(KeepAlive, null, { default: () => shown.value ? h(Switch, {
-    beforeChange: () => new Promise(done => { resolve = done }), onChange: change,
-  }) : null }) })
+  const wrapper = mount({
+    render: () =>
+      h(KeepAlive, null, {
+        default: () =>
+          shown.value
+            ? h(Switch, {
+                beforeChange: () =>
+                  new Promise((done) => {
+                    resolve = done
+                  }),
+                onChange: change,
+              })
+            : null,
+      }),
+  })
   await wrapper.get('button').trigger('click')
-  shown.value = false; await nextTick()
-  resolve(true); await flushPromises()
+  shown.value = false
+  await nextTick()
+  resolve(true)
+  await flushPromises()
   expect(change).not.toHaveBeenCalled()
   wrapper.unmount()
 })
@@ -123,7 +175,16 @@ test('keyboard, focus, blur and repeat suppression', async () => {
   wrapper.unmount()
 })
 test('text, icon slots, colors, elevation and ripple are real capabilities', async () => {
-  const wrapper = mount(Switch, { props: { checkedText: 'On', uncheckedText: 'Off', checkedColor: 'red', loadingColor: 'blue', handleElevation: false }, slots: { 'checked-icon': () => '✓' } })
+  const wrapper = mount(Switch, {
+    props: {
+      checkedText: 'On',
+      uncheckedText: 'Off',
+      checkedColor: 'red',
+      loadingColor: 'blue',
+      handleElevation: false,
+    },
+    slots: { 'checked-icon': () => '✓' },
+  })
   expect(wrapper.text()).toBe('Off')
   expect(wrapper.get('.c-switch__handle').attributes('style')).toContain('box-shadow: none')
   await wrapper.trigger('click')

@@ -22,6 +22,14 @@ permalink: /components/tree-select/
 
 <demo src="./__demos__/multiple.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ## 数据与选项
 
 ### 搜索大小写与匹配字段
@@ -103,11 +111,12 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | show-footer-on-empty | boolean | false | 候选为空时保留 footer 内容。 |
 | placeholder | string | undefined | 默认选择字段占位内容。 |
 | size | ComponentSize<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined | 选择字段尺寸，省略时继承分组和表单。 |
-| border | boolean | true | 默认字段为 filled，false 改为 standard。 |
+| variant | FormControlVariant<br>`'filled' \| 'outline' \| 'standard'` | `'outline'` | 选择字段外观变体，省略时继承 InputGroup，默认 outline。 |
 | max-tag-count | number | undefined | 已选标签展示数量上限；省略或 0 不限制。 |
 | disabled | boolean | undefined | 禁用编辑，省略时继承表单。 |
 | readonly | boolean | undefined | 只读，省略时继承表单；不等同于纯阅读。 |
 | error | boolean | undefined | 错误状态，省略时继承表单。 |
+| status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | loading | boolean | false | 字段和候选等待反馈；暂停选择、清空、移除和确认，保留搜索及关闭。 |
 | loading-mode | 'default' / 'line' | 'default' | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 |
 | clearable | boolean | false | 允许清空；延迟模式先修改草稿。 |

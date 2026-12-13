@@ -97,10 +97,12 @@
     animation: c-tabs-enter var(--c-tabs-animation-duration) ease;
   }
   &--variant-line &__nav,
+  &--variant-card &__nav,
   &--variant-outline &__nav {
     position: relative;
   }
   &--variant-line &__nav::before,
+  &--variant-card &__nav::before,
   &--variant-outline &__nav::before {
     content: '';
     position: absolute;
@@ -130,9 +132,25 @@
     border-color: var(--c-tabs-border-color);
     border-radius: var(--c-tabs-radius) var(--c-tabs-radius) 0 0;
   }
+  &--variant-card:not(&--vertical) &__tab + &__tab {
+    margin-inline-start: ~'min(0px, calc(var(--c-tabs-tab-gap) - var(--c-tabs-border-width)))';
+  }
+  &--variant-card &__tab:not(&--tab-disabled):hover {
+    z-index: 1;
+  }
   &--variant-card &--tab-active {
+    z-index: 2;
     background: var(--c-tabs-background);
     border-bottom-color: transparent;
+  }
+  &--variant-card &--tab-active::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(-1 * var(--c-tabs-border-width));
+    height: var(--c-tabs-border-width);
+    background: var(--c-tabs-background);
+    pointer-events: none;
   }
   &--variant-outline &__tab {
     border-color: transparent;

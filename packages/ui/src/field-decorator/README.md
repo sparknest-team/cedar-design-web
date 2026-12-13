@@ -29,6 +29,14 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 
 <demo src="./__demos__/control-sizes.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ## 加载与等待
 
 ### 共享字段加载
@@ -56,16 +64,13 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 | `placeholder` | `string` | 浮动标签文本 |
 | `hint` | `boolean` | `false` |
 | `hint-center` | `boolean` | `true`；多行控件设为 false |
-| `line` | `boolean` | `true`，是否显示边框或底线 |
 | `focused` | `boolean` | 消费者传入焦点状态 |
 | `composing` | `boolean` | 输入法组合期间保持标签浮起 |
 | `disabled` | `boolean` | 消费者合并 Form / Group 后传入的禁用状态 |
 | `readonly` | `boolean` | 消费者合并 Form / Group 后传入的只读状态 |
 | `error` | `boolean` | 消费者合并 Form / Group 后传入的错误状态 |
+| `status` | `SemanticStatus` | `undefined`。语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `clearable` | `boolean` | `false`，是否允许清除 |
-| `text-color` | `string` | 逐实例自定义文字颜色；静态主题优先使用 token |
-| `focus-color` | `string` | 逐实例自定义聚焦颜色；静态主题优先使用 token |
-| `blur-color` | `string` | 逐实例自定义未聚焦颜色；静态主题优先使用 token |
 | `cursor` | `string` | 自定义光标 |
 
 ### FieldDecorator Slots
@@ -107,7 +112,7 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | --- | --- | --- |
 | `--c-field-blur-color` | `var(--c-sys-color-content-tertiary)` | `border-bottom`, `color` |
 | `--c-field-border-radius` | `var(--c-border-radius-md)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start` |
+| `--c-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `padding-inline-start` |
 | `--c-field-caret-color` | `currentColor` | `caret-color` |
 | `--c-field-clear-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-field-clear-icon-size` | `12px` | `font-size` |
@@ -141,12 +146,28 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-size-xl-height` | `44px` | `flex`, `height`, `min-height` |
 | `--c-field-size-xs-font-size` | `12px` | `font-size` |
 | `--c-field-size-xs-height` | `24px` | `flex`, `height`, `min-height`, `padding` |
+| `--c-field-status-danger-background` | `var(--c-field-variant-filled-background-error)` | `background` |
+| `--c-field-status-danger-color` | `var(--c-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-info-background` | `color-mix(in srgb, var(--c-field-status-info-color) 12%, var(--c-field-variant-filled-background))` | `background` |
+| `--c-field-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-primary-background` | `color-mix(in srgb, var(--c-field-status-primary-color) 12%, var(--c-field-variant-filled-background))` | `background` |
+| `--c-field-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-secondary-background` | `color-mix(in srgb, var(--c-field-status-secondary-color) 10%, var(--c-field-variant-filled-background))` | `background` |
+| `--c-field-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-success-background` | `color-mix(in srgb, var(--c-field-status-success-color) 12%, var(--c-field-variant-filled-background))` | `background` |
+| `--c-field-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-tertiary-background` | `color-mix(in srgb, var(--c-field-status-tertiary-color) 10%, var(--c-field-variant-filled-background))` | `background` |
+| `--c-field-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-warning-background` | `color-mix(in srgb, var(--c-field-status-warning-color) 12%, var(--c-field-variant-filled-background))` | `background` |
+| `--c-field-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `border-bottom-color`, `border-color`, `color` |
 | `--c-field-suffix-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-field-variant-filled-background` | `var(--c-sys-color-surface-muted)` | `background` |
 | `--c-field-variant-filled-background-disabled` | `var(--c-color-fill-2)` | `background` |
 | `--c-field-variant-filled-background-error` | `var(--c-color-danger-light-1)` | `background` |
 | `--c-field-variant-filled-background-focus` | `var(--c-color-fill-3)` | `background` |
 | `--c-field-variant-filled-background-hover` | `var(--c-sys-color-state-hover)` | `background` |
+| `--c-field-variant-filled-line-color` | `transparent` | `border-bottom` |
+| `--c-field-variant-filled-line-size` | `1px` | `border-bottom` |
 | `--c-field-variant-outline-background` | `transparent` | `background` |
 | `--c-field-variant-outline-border-color` | `var(--c-sys-color-border-default)` | `border`, `border-color` |
 | `--c-field-variant-outline-border-color-disabled` | `var(--c-sys-color-border-subtle)` | `border-color` |
@@ -175,6 +196,8 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
+
+
 
 ### 错误与禁用边框
 

@@ -12,7 +12,7 @@ const types = ['circle', 'wave', 'cube', 'rect', 'disappear']
   <c-space direction="column" :size="16">
     <c-form layout="vertical" size="sm">
       <c-form-item label="Layout" field="mode">
-        <c-radio-group v-model="mode" :options="modes" aria-label="Loading mode" variant="button" />
+        <c-radio-group v-model="mode" :options="modes" aria-label="Loading mode" variant="enclosed" />
       </c-form-item>
       <c-form-item label="Size" field="size">
         <c-radio-group
@@ -20,7 +20,7 @@ const types = ['circle', 'wave', 'cube', 'rect', 'disappear']
           :disabled="mode === 'line'"
           :options="sizes"
           aria-label="Loading size"
-          variant="button"
+          variant="enclosed"
         />
       </c-form-item>
     </c-form>

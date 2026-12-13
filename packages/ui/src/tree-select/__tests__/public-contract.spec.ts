@@ -2,6 +2,7 @@ import { h } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, test, vi } from 'vitest'
 import TreeSelect from '..'
+import { InputGroup } from '../../input'
 
 const data = [{ value: 'a', label: 'Alpha' }]
 for (const editMode of ['direct', 'click'] as const) {
@@ -102,4 +103,20 @@ test('tree label forwarding retains raw-node and status arguments', async () => 
   } finally {
     owner.unmount()
   }
+})
+
+test('defaults variant to outline, accepts explicit filled/standard, and inherits InputGroup variant', () => {
+  const defaultOwner = mount(TreeSelect, { props: { editMode: 'direct', data } })
+  expect(defaultOwner.get('.c-field-decorator').classes()).toContain('c-field-decorator--variant-outline')
+  defaultOwner.unmount()
+
+  const standardOwner = mount(TreeSelect, { props: { editMode: 'direct', variant: 'standard', data } })
+  expect(standardOwner.get('.c-field-decorator').classes()).toContain('c-field-decorator--variant-standard')
+  standardOwner.unmount()
+
+  const groupedOwner = mount(() =>
+    h(InputGroup, { variant: 'filled' }, () => [h(TreeSelect, { editMode: 'direct', data })]),
+  )
+  expect(groupedOwner.get('.c-field-decorator').classes()).toContain('c-field-decorator--variant-filled')
+  groupedOwner.unmount()
 })

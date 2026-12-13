@@ -46,7 +46,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 
 继承最近的 `dir="ltr|rtl"`，支持运行时切换和局部覆盖。图标与内容按阅读顺序排列，stacked 仍由上到下排列，不整体镜像插槽图形。ButtonGroup 的横向排列、拼接边框与首尾圆角由组方向决定，子按钮可以单独设置文字方向；单个按钮保留完整圆角，纵向组保持上下顺序。使用原生 Tab、Enter、Space 操作，普通按钮组不额外接管左右键；禁用和加载规则保持不变。
 
-使用内置图标，切换四种变体和五档尺寸，对比纯图标、横排图文、上下堆叠。堆叠按钮按内容撑高，上下至少保留 8px 内边距。纯图标只传 icon 插槽；round 控制圆形，stacked 控制上下排列。
+使用内置图标，切换四种变体和五档尺寸，对比纯图标、横排图文、上下堆叠。堆叠按钮按内容撑高，上下至少保留 8px 内边距。纯图标只传 icon 插槽；`shape` 控制几何形状（默认跟随主题 `--c-button-border-radius`，`pill` 为胶囊形，`circle` 为 `1:1` 正圆形，`rounded` 为常规圆角矩形），stacked 控制上下排列。
 
 <demo src="./__demos__/icons.vue"></demo>
 
@@ -123,7 +123,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 | size          | 尺寸；依次采用自身、按钮组、ConfigProvider，最后为 md                                                                  | `xs / sm / md / lg / xl`                  | `undefined`    |
 | html-type     | 原生按钮类型                                                                                     | `button / submit / reset`                 | `button`       |
 | component     | 根标签，链接属性通过 attrs 传入                                                                  | `button / a`                              | `button`       |
-| round         | 圆形按钮                                                                                         | `boolean`                                 | `false`        |
+| shape         | 几何形状；省略时继承按钮组，默认跟随主题 `--c-button-border-radius`                              | `default / rounded / pill / circle`       | `undefined`    |
 | block         | 占满可用宽度                                                                                     | `boolean`                                 | `false`        |
 | loading       | 加载状态，禁止点击和链接跳转                                                                     | `boolean`                                 | `false`        |
 | loading-type  | 加载动画；与 Loading 的 type 相同，line 模式不适用                                               | `circle / wave / cube / rect / disappear` | `circle`       |
@@ -166,6 +166,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 | status | 子按钮默认语义状态；子按钮可覆盖 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | default |
 | size | 子按钮默认尺寸；子按钮可覆盖 | xs / sm / md / lg / xl | undefined |
 | variant | 子按钮默认外观；相邻按钮按生效变体拼接，允许混合 | default / standard / text / outline / tonal | outline |
+| shape | 连体按钮组首尾圆角与子按钮默认形状 | default / rounded / pill | default |
 | color | 子按钮默认自定义色；子按钮可覆盖 | string | undefined |
 | text-color | 子按钮默认文字色；子按钮可覆盖 | string | undefined |
 | disabled | 子按钮默认禁用状态；显式 false 可覆盖组 true | boolean | false |
@@ -175,7 +176,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 
 根元素默认 `role="group"`；使用 `aria-label` 或 `aria-labelledby` 为需要命名的操作组提供名称。原生属性可覆盖 role，普通按钮组仍使用 Tab / Enter / Space，不自动接管方向键。
 
-**继承边界：** status、size、variant、color、text-color、disabled、stacked 按子按钮显式值优先。按钮组未设置 size 时继承 ConfigProvider，最终回退 md。elevation 始终由组管理，子按钮自己的 elevation 不生效。嵌套组使用最近组的配置和默认值，不自动叠加外层禁用。
+**继承边界：** status、size、variant、shape、color、text-color、disabled、stacked 按子按钮显式值优先。按钮组未设置 size 时继承 ConfigProvider，最终回退 md。elevation 始终由组管理，子按钮自己的 elevation 不生效。嵌套组使用最近组的配置和默认值，不自动叠加外层禁用。
 
 ### ButtonGroup Events
 
@@ -187,7 +188,7 @@ Cedar Button 的尺寸优先级为自身 size、按钮组 size、ConfigProvider 
 | --- | --- | --- |
 | default | 连体样式支持组根元素下直接相邻的 Button DOM 节点 | — |
 
-**组合边界：** 额外的 DOM 包装层、前后文本和其他控件不属于连体外观契约。包装层内的按钮仍可能继承配置，但不会获得相同拼接效果。组接管首尾圆角，不保留独立 round 按钮的圆形外观。需要分离排列或任意内容混排时组合 Space；较窄区域由业务选择滚动、缩短文案或切换纵向，不自动换行。
+**组合边界：** 额外的 DOM 包装层、前后文本和其他控件不属于连体外观契约。包装层内的按钮仍可能继承配置，但不会获得相同拼接效果。组接管首尾圆角，不保留独立 `shape="circle"` 按钮的正圆外观。需要分离排列或任意内容混排时组合 Space；较窄区域由业务选择滚动、缩短文案或切换纵向，不自动换行。
 
 ### ButtonGroup Methods
 
@@ -204,8 +205,10 @@ import {
   Button,
   ButtonGroup,
   type ButtonProps,
+  type ButtonShape,
   type ButtonInstance,
   type ButtonGroupProps,
+  type ButtonGroupShape,
   type ButtonGroupInstance,
 } from '@cedar-design/ui-vue'
 ```
@@ -228,19 +231,27 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--c-button-content-gap` | `var(--c-sys-space-3)` | `gap` |
 | `--c-button-danger-color` | `var(--c-sys-color-status-danger)` | `background-color`, `color` |
 | `--c-button-danger-disabled-color` | `rgb(var(--c-danger-3))`<br>`rgba(var(--c-danger-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-danger-foreground-color` | `var(--c-button-danger-color)` | `color` |
-| `--c-button-danger-tonal-color` | `rgb(var(--c-danger-1))` | `background-color` |
-| `--c-button-default-color` | `var(--c-color-black)` | `background-color` |
+| `--c-button-danger-foreground-color` | `var(--c-button-danger-color)`<br>`var(--c-sys-color-status-danger)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-danger-standard-text-color` | `var(--c-button-danger-foreground-color)` | `color` |
+| `--c-button-danger-tonal-color` | `color-mix(in srgb, var(--c-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-danger-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-default-color` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-button-default-foreground-color` | `var(--c-sys-color-content-primary)` | `background-color`, `color` |
-| `--c-button-default-tonal-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
+| `--c-button-default-standard-text-color` | `var(--c-button-default-foreground-color)` | `color` |
+| `--c-button-default-state-layer-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-default-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-button-default-tonal-color` | `color-mix(in srgb, var(--c-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-button-disabled-color` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-button-disabled-solid-text-color` | `var(--c-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[cedar-theme="dark"]`) | `color` |
 | `--c-button-disabled-text-color` | `var(--c-sys-color-content-disabled)` | `color` |
 | `--c-button-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
+| `--c-button-focus-ring-color` | `color-mix(in srgb, var(--c-button-focus-color) 45%, transparent)` | `outline` |
+| `--c-button-focus-ring-offset` | `2px` | `outline-offset` |
+| `--c-button-focus-ring-width` | `2px` | `outline` |
 | `--c-button-info-color` | `var(--c-sys-color-status-info)` | `background-color`, `color` |
-| `--c-button-info-disabled-color` | `rgb(var(--c-blue-3))`<br>`rgba(var(--c-blue-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-info-foreground-color` | `var(--c-button-info-color)` | `color` |
-| `--c-button-info-tonal-color` | `rgb(var(--c-blue-1))` | `background-color` |
+| `--c-button-info-disabled-color` | `rgb(var(--c-info-3))`<br>`rgba(var(--c-info-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-info-foreground-color` | `var(--c-button-info-color)`<br>`var(--c-sys-color-status-info)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-info-standard-text-color` | `var(--c-button-info-foreground-color)` | `color` |
+| `--c-button-info-tonal-color` | `color-mix(in srgb, var(--c-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-info-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-button-lg-height` | `36px` | `height`, `min-width`, `width` |
 | `--c-button-lg-padding` | `0 var(--c-sys-space-7)` | `padding` |
 | `--c-button-loading-duration` | `1s` | `animation` |
@@ -251,12 +262,14 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--c-button-plain-state-opacity-hover` | `0.5` | `opacity` |
 | `--c-button-primary-color` | `var(--c-sys-color-action-primary)` | `background-color`, `color` |
 | `--c-button-primary-disabled-color` | `rgb(var(--c-primary-3))`<br>`rgba(var(--c-primary-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-primary-foreground-color` | `var(--c-button-primary-color)` | `color` |
+| `--c-button-primary-foreground-color` | `var(--c-button-primary-color)`<br>`var(--c-sys-color-action-primary)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-primary-standard-text-color` | `var(--c-button-primary-foreground-color)` | `color` |
 | `--c-button-primary-state-layer-color` | `var(--c-button-solid-state-layer-color)` | `background-color` |
-| `--c-button-primary-tonal-color` | `rgb(var(--c-primary-1))` | `background-color` |
-| `--c-button-secondary-color` | `rgb(var(--c-gray-6))` | `background-color` |
-| `--c-button-secondary-foreground-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-button-secondary-tonal-color` | `rgb(var(--c-gray-2))` | `background-color` |
+| `--c-button-primary-tonal-color` | `color-mix(in srgb, var(--c-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-primary-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-secondary-color` | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-secondary-foreground-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `color` |
+| `--c-button-secondary-standard-text-color` | `var(--c-button-secondary-foreground-color)` | `color` |
+| `--c-button-secondary-tonal-color` | `color-mix(in srgb, var(--c-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-button-sm-height` | `28px` | `height`, `min-width`, `width` |
 | `--c-button-sm-padding` | `0 var(--c-sys-space-5)` | `padding` |
 | `--c-button-solid-state-layer-color` | `var(--c-sys-color-content-on-dark)` | `background-color` |
@@ -267,17 +280,20 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--c-button-state-opacity-hover` | `0.08` | `opacity` |
 | `--c-button-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `color` |
 | `--c-button-success-disabled-color` | `rgb(var(--c-success-3))`<br>`rgba(var(--c-success-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-success-foreground-color` | `var(--c-button-success-color)` | `color` |
-| `--c-button-success-tonal-color` | `rgb(var(--c-success-1))` | `background-color` |
-| `--c-button-tertiary-color` | `rgb(var(--c-gray-7))` | `background-color` |
-| `--c-button-tertiary-foreground-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-button-success-foreground-color` | `var(--c-button-success-color)`<br>`var(--c-sys-color-status-success)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-success-standard-text-color` | `var(--c-button-success-foreground-color)` | `color` |
+| `--c-button-success-tonal-color` | `color-mix(in srgb, var(--c-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-success-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-tertiary-color` | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-tertiary-foreground-color` | `var(--c-sys-color-content-tertiary)` | `background-color`, `color` |
+| `--c-button-tertiary-standard-text-color` | `var(--c-button-tertiary-foreground-color)` | `color` |
 | `--c-button-tertiary-state-layer-color` | `var(--c-sys-color-content-on-bright)`<br>`var(--c-sys-color-content-on-dark)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
-| `--c-button-tertiary-tonal-color` | `rgb(var(--c-gray-1))` | `background-color` |
+| `--c-button-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-button-tertiary-tonal-color` | `color-mix(in srgb, var(--c-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-button-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `color` |
 | `--c-button-warning-disabled-color` | `rgb(var(--c-warning-3))`<br>`rgba(var(--c-warning-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-warning-foreground-color` | `var(--c-button-warning-color)` | `color` |
-| `--c-button-warning-tonal-color` | `rgb(var(--c-warning-1))` | `background-color` |
+| `--c-button-warning-foreground-color` | `var(--c-button-warning-color)`<br>`var(--c-sys-color-status-warning)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-warning-standard-text-color` | `var(--c-button-warning-foreground-color)` | `color` |
+| `--c-button-warning-tonal-color` | `color-mix(in srgb, var(--c-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-warning-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
 | `--c-button-xl-height` | `44px` | `height`, `min-width`, `width` |
 | `--c-button-xl-padding` | `0 var(--c-sys-space-8)` | `padding` |
 | `--c-button-xs-height` | `24px` | `height`, `min-width`, `width` |

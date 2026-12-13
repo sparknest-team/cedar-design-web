@@ -1,6 +1,7 @@
 @import '../../style/standard-surface.less';
 
 .c-button {
+  --c-internal-button-border-width: 1px;
   position: relative;
   display: inline-flex;
   box-sizing: border-box;
@@ -8,7 +9,7 @@
   align-items: center;
   gap: var(--c-button-content-gap);
   outline: none;
-  border: none;
+  border: 0;
   border-radius: var(--c-button-border-radius);
   user-select: none;
   cursor: pointer;
@@ -39,7 +40,13 @@
   &--block {
     width: 100%;
   }
-  &--round {
+  &--shape-rounded {
+    border-radius: var(--c-sys-radius-md);
+  }
+  &--shape-pill {
+    border-radius: var(--c-sys-radius-pill);
+  }
+  &--shape-circle {
     border-radius: 50%;
     flex-shrink: 0;
   }
@@ -61,13 +68,13 @@
       font-size: var(~'--c-@{font}');
     }
     // Minimum padding stays intact when icons or labels need more height.
-    &--size-@{size}&--stacked:not(&--round):not(&--icon-only) {
+    &--size-@{size}&--stacked:not(&--shape-circle):not(&--icon-only) {
       height: auto;
       padding-block: var(--c-sys-space-4);
       min-height: ~'max(@{stack-min-height}, calc(2em + var(--c-button-stacked-gap) + 2 * var(--c-sys-space-4)))';
       min-width: ~'max(@{stack-min-height}, calc(2em + var(--c-button-stacked-gap) + 2 * var(--c-sys-space-4)))';
     }
-    &--size-@{size}&--round,
+    &--size-@{size}&--shape-circle,
     &--size-@{size}&--icon-only {
       width: var(~'--c-button-@{size}-height');
       min-width: var(~'--c-button-@{size}-height');
@@ -80,18 +87,44 @@
   .size(lg, @button-font-size-lg, 64px);
   .size(xl, @button-font-size-xl, 72px);
 
+  &__border,
+  &__border-state {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  &__border-state {
+    opacity: 0;
+    transition:
+      opacity var(--c-sys-motion-duration-standard),
+      border-color var(--c-sys-motion-duration-standard);
+  }
+
   &--variant-text,
   &--variant-outline {
     background-color: transparent;
   }
   &--variant-outline {
-    border: thin solid currentColor;
+    border-color: currentColor;
 
-    &.c-button--status-default:not(.c-button--disabled),
-    &.c-button--status-secondary:not(.c-button--disabled),
-    &.c-button--status-tertiary:not(.c-button--disabled) {
+    &.c-button--status-default,
+    &.c-button--status-secondary,
+    &.c-button--status-tertiary {
       border-color: var(--c-sys-color-border-default);
     }
+  }
+  &--variant-standard {
+    border-color: var(--c-sys-color-border-default);
+  }
+  &--variant-outline > &__border,
+  &--variant-standard > &__border,
+  &--variant-outline > &__border-state,
+  &--variant-standard > &__border-state {
+    border-width: var(--c-internal-button-border-width);
+    border-color: inherit;
   }
   .palette(@status, @solid-text, @solid-layer) {
     &--status-@{status} {
@@ -99,6 +132,9 @@
         color: var(~'--c-button-@{solid-text}');
         background-color: var(~'--c-button-@{status}-color');
         --c-internal-button-state-layer-color: var(~'--c-button-@{solid-layer}');
+      }
+      &.c-button--variant-standard {
+        color: var(~'--c-button-@{status}-standard-text-color');
       }
       &.c-button--variant-text,
       &.c-button--variant-outline,
@@ -116,22 +152,20 @@
   }
   .standard(@status, @palette) {
     &--status-@{status}.c-button--variant-standard:not(.c-button--disabled) {
-      border: thin solid;
       .standard-surface(@palette);
-      color: var(--c-sys-color-content-primary);
       --c-internal-button-state-layer-color: currentColor;
     }
   }
   .standard(default, neutral);
   .standard(primary, primary);
-  .standard(info, blue);
+  .standard(info, info);
   .standard(success, success);
   .standard(warning, warning);
   .standard(danger, danger);
   .standard(secondary, gray);
   .standard(tertiary, gray);
 
-  .palette(default, solid-text-color, solid-state-layer-color);
+  .palette(default, default-text-color, default-state-layer-color);
   .palette(primary, solid-text-color, primary-state-layer-color);
   .palette(info, solid-text-color, solid-state-layer-color);
   .palette(success, solid-text-color, solid-state-layer-color);
@@ -156,6 +190,12 @@
   }
   &--hovering:not(&--disabled):not(&--loading) > .c-hover-overlay {
     opacity: var(--c-internal-button-state-opacity-hover);
+  }
+  &:is(&--variant-outline, &--variant-standard):is(&--hovering, :hover, :active, :focus-visible):not(&--disabled):not(
+      &--loading
+    )
+    > &__border-state {
+    opacity: 1;
   }
   &:not(&--disabled):not(&--loading):active > .c-hover-overlay {
     opacity: var(--c-internal-button-state-opacity-active);
@@ -196,6 +236,10 @@
         &.c-button--variant-default {
           color: var(--c-button-disabled-solid-text-color);
           background-color: var(~'--c-button-@{status}-disabled-color');
+        }
+        &.c-button--variant-standard {
+          background-color: var(~'--c-button-@{status}-tonal-color');
+          border-color: var(~'--c-button-@{status}-disabled-color');
         }
       }
     }

@@ -1,6 +1,13 @@
 {
   "fields": [
     {
+      "name": "aria-label",
+      "description": "分隔手柄的可访问名称，例如“调整导航面板宽度”。留空时使用当前语言的默认名称。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "component",
       "description": "分割框的 html 标签",
       "type": "string",
@@ -9,65 +16,55 @@
     },
     {
       "name": "orientation",
-      "description": "分割的方向",
-      "type": "'horizontal' | 'vertical'",
+      "description": "两个面板的排列轴向，默认 horizontal 表示左右面板；此时分割手柄自身为竖直",
+      "type": "\"horizontal\" | \"vertical\"",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
+      "options": ["horizontal", "vertical"],
       "initial": "horizontal"
     },
     {
       "name": "size",
-      "description": "分割的大小，可以是 0~1 代表百分比，或具体数值的像素，如 300px",
+      "description": "第一面板尺寸。0～1 的无单位值表示比例（0.5 等于 50%），大于 1 表示像素。也可显式传 px 或 %，如 1px。",
       "type": "number|string",
       "defaultValue": "undefined",
       "kind": "scalar"
     },
     {
       "name": "default-size",
-      "description": "默认分割的大小，可以是 0~1 代表百分比，或具体数值的像素，如 300px",
+      "description": "第一面板的初始尺寸，单位同 size。",
       "type": "number|string",
       "defaultValue": "0.5",
       "kind": "scalar"
     },
     {
       "name": "min",
-      "description": "最小阈值，可以是 0~1 代表百分比，或具体数值的像素，如 300px",
+      "description": "第一面板的最小尺寸，单位同 size；优先于 max，并受容器尺寸限制。",
       "type": "number|string",
       "defaultValue": "undefined",
       "kind": "scalar"
     },
     {
       "name": "max",
-      "description": "最大阈值，可以是 0~1 代表百分比，或具体数值的像素，如 300px",
+      "description": "第一面板的最大尺寸，单位同 size。",
       "type": "number|string",
       "defaultValue": "undefined",
       "kind": "scalar"
     },
     {
       "name": "disabled",
-      "description": "是否禁用",
+      "description": "隐藏手柄并保留两个面板的内容。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     }
   ],
-  "events": [
-    "move-start",
-    "moving",
-    "move-end"
-  ],
+  "events": ["update:size", "move-start", "moving", "move-end"],
   "scenarios": [
     {
       "name": "first",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "nested.vue"
-      ]
+      "demos": ["basic.vue", "basic.en-US.vue", "nested.en-US.vue", "nested.vue"]
     },
     {
       "name": "resize-trigger",
@@ -82,23 +79,14 @@
     {
       "name": "second",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "nested.vue"
-      ]
+      "demos": ["basic.vue", "basic.en-US.vue", "nested.en-US.vue", "nested.vue"]
     }
   ],
-  "slotNames": [
-    "first",
-    "second",
-    "resize-trigger",
-    "resize-trigger-icon"
-  ],
+  "slotNames": ["first", "second", "resize-trigger", "resize-trigger-icon"],
   "slotDefaults": {
     "first": true,
     "second": true,
     "resize-trigger": false,
     "resize-trigger-icon": false
-  },
-  "methodNames": []
+  }
 }

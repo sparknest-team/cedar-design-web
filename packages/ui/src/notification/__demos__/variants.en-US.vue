@@ -2,14 +2,16 @@
 import { ref } from 'vue'
 import { Notification } from '@cedar-design/ui-vue'
 
-const types = ['default', 'info', 'success', 'warning', 'error'] as const
+const statuses = ['default', 'info', 'success', 'warning', 'danger'] as const
 const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
-const type = ref<(typeof types)[number]>('default')
+const status = ref<(typeof statuses)[number]>('default')
 const variant = ref<(typeof variants)[number]>('standard')
 
 function showNotification() {
-  Notification[type.value]({
+  const method = status.value === 'danger' ? 'error' : status.value
+  Notification[method]({
     id: 'appearance',
+    status: status.value,
     variant: variant.value,
     title: 'File sync',
     content: 'View the latest sync details.',
@@ -22,7 +24,11 @@ function showNotification() {
 <template>
   <c-space direction="column">
     <c-form-item label="Status">
-      <c-radio-group v-model="type" aria-label="Status" :options="types.map((value) => ({ label: value, value }))" />
+      <c-radio-group
+        v-model="status"
+        aria-label="Status"
+        :options="statuses.map((value) => ({ label: value, value }))"
+      />
     </c-form-item>
     <c-form-item label="Variant">
       <c-radio-group

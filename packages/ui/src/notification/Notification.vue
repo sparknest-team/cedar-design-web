@@ -4,17 +4,17 @@
     :class="[
       prefixCls,
       variant && `${prefixCls}--variant-${variant}`,
-      `${prefixCls}-${type}`,
+      `${prefixCls}-${status}`,
       { [`${prefixCls}-closable`]: closable },
     ]"
   >
     <div v-if="showIcon" :class="`${prefixCls}-left`">
       <div :class="`${prefixCls}-icon`">
         <slot name="icon">
-          <icon-info-circle-fill v-if="type === 'default' || type === 'info'" />
-          <icon-check-circle-fill v-else-if="type === 'success'" />
-          <icon-exclamation-circle-fill v-else-if="type === 'warning'" />
-          <icon-close-circle-fill v-else-if="type === 'error'" />
+          <icon-info-circle-fill v-if="status === 'default' || status === 'info'" />
+          <icon-check-circle-fill v-else-if="status === 'success'" />
+          <icon-exclamation-circle-fill v-else-if="status === 'warning'" />
+          <icon-close-circle-fill v-else-if="status === 'danger'" />
         </slot>
       </div>
     </div>

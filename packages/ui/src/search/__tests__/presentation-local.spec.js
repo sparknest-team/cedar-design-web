@@ -14,7 +14,7 @@ test.each(['outline', 'filled', 'standard'])(
     owners.push(wrapper)
     expect(wrapper.find('.c-input .c-field-decorator--variant-' + variant).exists()).toBe(true)
     const child = wrapper.findComponent(Input)
-    expect(child.props('line')).not.toBe(false)
+    expect(wrapper.find('.c-input .c-field-decorator__border').exists()).toBe(true)
     expect(child.props('size')).toBe('xl')
   },
 )

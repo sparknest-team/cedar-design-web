@@ -17,7 +17,7 @@ const searchFields = computed<('label' | 'value')[]>(() => (mode.value === 'both
 <template>
   <c-space direction="column" align="stretch" fill>
     <c-form-item layout="vertical" size="sm" label="Match field">
-      <c-radio-group v-model="mode" aria-label="Match field" :options="modes" variant="button" size="sm" />
+      <c-radio-group v-model="mode" aria-label="Match field" :options="modes" variant="enclosed" size="sm" />
     </c-form-item>
     <c-space><c-switch v-model="caseSensitive" /><span>Match case</span></c-space>
     <c-tree-select

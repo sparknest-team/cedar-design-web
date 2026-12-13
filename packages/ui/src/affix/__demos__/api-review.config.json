@@ -51,18 +51,17 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "change"
-  ],
+  "events": ["change"],
   "scenarios": [
     {
       "name": "target",
       "kind": "prop",
       "demos": [
         "basic.vue",
-        "offset-container-comparison.vue",
         "controls.vue",
-        "fix-change.vue"
+        "fix-change.vue",
+        "offset-container-comparison.en-US.vue",
+        "offset-container-comparison.vue"
       ]
     },
     {
@@ -73,14 +72,9 @@
     {
       "name": "update-position",
       "kind": "method",
-      "demos": [
-        "controls.vue"
-      ]
+      "demos": ["controls.vue"]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "update-position"
-  ]
+  "slotDefaults": {}
 }

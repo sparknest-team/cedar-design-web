@@ -110,8 +110,10 @@ permalink: /components/switch/
 | popup-container  | 编辑层挂载容器                                               | PopupContainer                                                       | undefined |
 | checked-value    | 选中值                                                       | string / number / boolean                                            | true      |
 | unchecked-value  | 未选中值                                                     | string / number / boolean                                            | false     |
-| variant          | 造型                                                         | circle / round / line / tonal                                        | circle    |
+| variant          | 视觉变体                                                     | `'default' \| 'outline' \| 'tonal' \| 'line'`                        | `'default'` |
+| shape            | 几何形状；默认跟随主题 `--c-switch-border-radius`            | `'default' \| 'rounded' \| 'pill'`                                   | `'default'` |
 | size             | 开关尺寸。Cedar 继承表单或全局尺寸（xs/sm 使用 sm，lg/xl 使用 lg），Maple 使用 md。 | sm / md / lg                                                         | undefined |
+| status | 选中态语义色彩状态；省略保持默认外观 | SemanticStatus | undefined |
 | disabled         | 禁用；表单禁用也阻止交互 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。 | boolean                                                              | undefined |
 | readonly         | 只读；仍可聚焦与通知 click，不切换 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。 | boolean                                                              | undefined |
 | loading          | 加载中；禁止 click 和切换                                    | boolean                                                              | false     |
@@ -172,13 +174,14 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--c-switch-border-radius` | `var(--c-sys-radius-pill)` | `border-radius` |
 | `--c-switch-checked-text-color` | `var(--c-switch-text-color)` | `color` |
 | `--c-switch-disabled-opacity` | `0.5` | `opacity` |
 | `--c-switch-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
 | `--c-switch-focus-width` | `2px` | `box-shadow` |
 | `--c-switch-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-switch-gap` | `var(--c-sys-space-2)` | `inset-inline-start`, `padding-inline` |
-| `--c-switch-handle-background` | `var(--c-sys-color-surface-default)` | `background` |
+| `--c-switch-handle-background` | `var(--c-sys-color-surface-default)` | `background`, `color` |
 | `--c-switch-handle-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-switch-handle-size` | `16px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--c-switch-height` | `24px` | `height` |
@@ -186,23 +189,51 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 | `--c-switch-line-handle-size` | `20px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--c-switch-line-height` | `12px` | `height` |
 | `--c-switch-loading-duration` | `1s` | `animation` |
-| `--c-switch-radius` | `var(--c-sys-radius-pill)` | `border-radius` |
+| `--c-switch-outline-border-color` | `var(--c-sys-color-content-secondary)` | `background`, `border` |
+| `--c-switch-outline-border-width` | `2px` | `border` |
 | `--c-switch-ripple-duration` | `400ms` | `animation` |
 | `--c-switch-ripple-scale` | `2.4` | `transform` |
-| `--c-switch-round-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-switch-shadow-color` | `#0003` | 组件样式 |
 | `--c-switch-size-lg-scale` | `1.2` | `font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--c-switch-size-sm-scale` | `0.8` | `font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
+| `--c-switch-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `border-color`, `color` |
+| `--c-switch-status-danger-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-danger-handle-color` | `var(--c-switch-status-danger-color)` | `color` |
+| `--c-switch-status-danger-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-switch-status-default-color` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background`, `border-color`, `color` |
+| `--c-switch-status-default-handle-background` | `var(--c-switch-handle-background)`<br>`var(--c-sys-color-surface-default)` (`:root[cedar-theme="dark"]`) | `background` |
+| `--c-switch-status-default-handle-color` | `var(--c-switch-status-default-color)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-switch-status-default-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-switch-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-color`, `color` |
+| `--c-switch-status-info-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-info-handle-color` | `var(--c-switch-status-info-color)` | `color` |
+| `--c-switch-status-info-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-switch-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `border-color`, `color` |
+| `--c-switch-status-primary-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-primary-handle-color` | `var(--c-switch-status-primary-color)` | `color` |
+| `--c-switch-status-primary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-switch-status-secondary-color` | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | `background`, `border-color`, `color` |
+| `--c-switch-status-secondary-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-secondary-handle-color` | `var(--c-switch-status-secondary-color)` | `color` |
+| `--c-switch-status-secondary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-switch-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `border-color`, `color` |
+| `--c-switch-status-success-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-success-handle-color` | `var(--c-switch-status-success-color)` | `color` |
+| `--c-switch-status-success-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-switch-status-tertiary-color` | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | `background`, `border-color`, `color` |
+| `--c-switch-status-tertiary-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-tertiary-handle-color` | `var(--c-switch-status-tertiary-color)`<br>`var(--c-sys-color-content-secondary)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-switch-status-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-switch-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `border-color`, `color` |
+| `--c-switch-status-warning-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-warning-handle-color` | `var(--c-switch-status-warning-color)` | `color` |
+| `--c-switch-status-warning-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-switch-text-color` | `var(--c-sys-color-surface-default)` | `color` |
-| `--c-switch-tonal-border-color` | `var(--c-sys-color-content-secondary)` | `background`, `border` |
-| `--c-switch-tonal-border-width` | `2px` | `border` |
 | `--c-switch-tonal-handle-color` | `var(--c-sys-color-surface-default)` | `color` |
-| `--c-switch-tonal-handle-size` | `24px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
-| `--c-switch-tonal-height` | `32px` | `height` |
 | `--c-switch-tonal-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-switch-tonal-track-background` | `var(--c-sys-color-surface-muted)` | `background` |
-| `--c-switch-tonal-width` | `52px` | `min-width` |
-| `--c-switch-track-active-background` | `var(--c-sys-color-action-primary)` | `background` |
+| `--c-switch-tonal-unchecked-handle-background` | `var(--c-sys-color-content-secondary)` | `background` |
+| `--c-switch-track-active-background` | `var(--c-sys-color-action-primary)` | `background`, `border-color` |
 | `--c-switch-track-background` | `var(--c-sys-color-content-secondary)` | `background` |
 | `--c-switch-track-error-background` | `var(--c-sys-color-content-danger)` | `background`, `border-color` |
 | `--c-switch-width` | `40px` | `min-width` |
@@ -213,7 +244,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 
 ```css
 .component-theme {
-  --c-switch-checked-text-color: var(--c-switch-text-color);
+  --c-switch-border-radius: var(--c-sys-radius-pill);
 }
 ```
 

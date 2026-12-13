@@ -20,26 +20,26 @@
       "type": "'hex' | 'rgb'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "hex",
-        "rgb"
-      ],
+      "options": ["hex", "rgb"],
       "initial": "hex"
     },
     {
       "name": "size",
-      "description": "尺寸",
+      "description": "尺寸；未设置时继承 FormItem / Form",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-      "defaultValue": "'md'",
+      "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
-      "initial": "md"
+      "options": ["xs", "sm", "md", "lg", "xl"],
+      "initial": "xs"
+    },
+    {
+      "name": "variant",
+      "description": "触发器外观变体；未设置时继承 InputGroup",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["filled", "outline", "standard"],
+      "initial": "filled"
     },
     {
       "name": "show-text",
@@ -67,6 +67,22 @@
       "description": "禁用",
       "type": "boolean",
       "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
+      "initial": "default"
+    },
+    {
+      "name": "error",
+      "description": "是否为错误状态；未设置时继承 FormItem",
+      "type": "boolean",
+      "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
@@ -104,23 +120,17 @@
       "type": "Partial<TriggerProps>",
       "defaultValue": "undefined",
       "description": "@zh 接受所有 [Trigger](/vue/component/trigger) 组件的Props\n@en Can accept Props of all [Trigger](/vue/component/trigger) components",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     }
   ],
-  "events": [
-    "update:modelValue"
-  ],
+  "events": ["update:modelValue"],
   "scenarios": [
     {
       "name": "trigger-props",
       "kind": "prop",
-      "demos": [
-        "trigger.vue"
-      ]
+      "demos": ["trigger.vue"]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

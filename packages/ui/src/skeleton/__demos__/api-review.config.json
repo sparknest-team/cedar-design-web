@@ -47,26 +47,25 @@
       "description": "每行宽度",
       "type": "Array<number | string>",
       "defaultValue": "[]",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "title-width",
-      "description": "50%",
+      "description": "标题占位宽度；省略时使用主题变量，默认 50%",
       "type": "number | string",
       "defaultValue": "-",
       "kind": "scalar"
     },
     {
       "name": "avatar-size",
-      "description": "34px",
+      "description": "头像占位尺寸；省略时使用主题变量，默认 34px",
       "type": "number | string",
       "defaultValue": "-",
       "kind": "scalar"
     },
     {
       "name": "card-height",
-      "description": "160px",
+      "description": "卡片占位高度；省略时使用主题变量，默认 160px",
       "type": "number | string",
       "defaultValue": "-",
       "kind": "scalar"
@@ -91,9 +90,7 @@
     {
       "name": "rows-width",
       "kind": "prop",
-      "demos": [
-        "content-comparison.vue"
-      ]
+      "demos": ["content-comparison.en-US.vue", "content-comparison.vue"]
     },
     {
       "name": "default",
@@ -105,18 +102,20 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "animation.en-US.vue",
         "animation.vue",
+        "basic.en-US.vue",
+        "content-comparison.en-US.vue",
         "content-comparison.vue",
+        "custom-template.en-US.vue",
         "custom-template.vue",
+        "fullscreen.en-US.vue",
         "fullscreen.vue"
       ]
     }
   ],
-  "slotNames": [
-    "template"
-  ],
+  "slotNames": ["template"],
   "slotDefaults": {
     "template": false
-  },
-  "methodNames": []
+  }
 }

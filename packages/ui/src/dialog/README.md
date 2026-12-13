@@ -30,7 +30,7 @@ permalink: /components/dialog/
 
 ### 消息提示
 
-设置 `type` 为 `info` / `success` / `warning` / `error` 显示对应图标。
+设置 `status` 为 `info` / `success` / `warning` / `danger` 显示对应图标；函数式调用使用 `Dialog.info()` / `.success()` / `.warning()` / `.error()`（`.error()` 对应 `status: 'danger'`）。
 
 <demo src="./__demos__/message.vue"></demo>
 
@@ -150,7 +150,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | `title`                   | 标题                                         | `string`                         | `-`          |
 | `message`                 | 内容（也可用 default 插槽）                  | `string`                         | `-`          |
 | `message-align`           | 内容对齐                                     | `'left' \| 'center' \| 'right'`  | `'left'`     |
-| `type`                    | 类型图标：`info` `success` `warning` `error` | `string`                         | `-`          |
+| `status`                  | 状态图标：`info` `success` `warning` `danger` | `DialogStatus`                   | `-`          |
 | `simple`                  | 简洁布局（紧凑 padding、footer 居中）        | `boolean`                        | `false`      |
 | `width`                   | 宽度                                         | `number \| string`               | `-`          |
 | `top`                     | 距顶部高度（`align-center` 时无效）          | `number \| string`               | `-`          |
@@ -246,12 +246,12 @@ import { Dialog, type DialogProps, type DialogInstance } from '@cedar-design/ui-
 | 方法                               | 描述                           | 返回值                                 |
 | ---------------------------------- | ------------------------------ | -------------------------------------- |
 | `Dialog.open(config)`              | 打开对话框                     | `Promise<DialogAction> & DialogReturn` |
-| `Dialog.confirm(config)`           | 确认框（默认 `type: warning`） | 同上                                   |
+| `Dialog.confirm(config)`           | 确认框（默认 `status: 'warning'`） | 同上                                   |
 | `Dialog.alert(config)`             | Alert（无取消按钮）            | 同上                                   |
 | `Dialog.info(config)`              | 信息提示                       | 同上                                   |
 | `Dialog.success(config)`           | 成功提示                       | 同上                                   |
 | `Dialog.warning(config)`           | 警告提示                       | 同上                                   |
-| `Dialog.error(config)`             | 错误提示                       | 同上                                   |
+| `Dialog.error(config)`             | 错误提示（对应 `status: 'danger'`） | 同上                                   |
 | `Dialog.close()`                   | 关闭最近打开的函数式对话框     | `void`                                 |
 | `Dialog.setDefaultOptions(config)` | 设置函数式默认配置             | `void`                                 |
 | `Dialog.resetDefaultOptions()`     | 重置函数式默认配置             | `void`                                 |
@@ -272,7 +272,7 @@ import type {
   DialogMethod,
   DialogReturn,
   DialogService,
-  DialogType,
+  DialogStatus,
 } from "@cedar-design/ui-vue";
 ```
 

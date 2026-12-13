@@ -5,24 +5,42 @@
       "description": "已选列完整状态（顺序、标题、冻结）",
       "type": "ColumnManagerItem[]",
       "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
       "description": "非受控初始已选状态",
       "type": "ColumnManagerItem[]",
       "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "columns",
       "description": "当前表格列，确认时拼回完整列定义",
       "type": "TableColumnData[]",
       "defaultValue": "[]",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
+    },
+    {
+      "name": "registry-columns",
+      "description": "隐藏默认列的完整注册表，恢复时保留渲染配置",
+      "type": "TableColumnData[]",
+      "defaultValue": "-",
+      "kind": "scenario"
+    },
+    {
+      "name": "column-defaults",
+      "description": "新增普通列的默认配置",
+      "type": "Partial<TableColumnData>",
+      "defaultValue": "-",
+      "kind": "scenario"
+    },
+    {
+      "name": "create-column",
+      "description": "根据候选定义构造新列",
+      "type": "(definition: ColumnCatalogItem) => TableColumnData",
+      "defaultValue": "-",
+      "kind": "scenario"
     },
     {
       "name": "options",
@@ -36,29 +54,28 @@
       "description": "异步加载列定义",
       "type": "() => Promise<ColumnDefinitions>",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "remote-search",
       "description": "远程搜索（有值时隐藏顶栏全选）",
       "type": "(keyword: string) => Promise<void>",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "fallback-item",
       "description": "值不在定义中时反显",
       "type": "(dataIndex: string) => ColumnDefinition | undefined",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "insert-at",
       "description": "插入上下文，影响新增列落点",
       "type": "{ dataIndex: string; side: 'left' | 'right' }",
       "defaultValue": "-",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "open",
@@ -96,12 +113,7 @@
       "kind": "string"
     }
   ],
-  "events": [
-    "update:modelValue",
-    "update:open",
-    "confirm",
-    "change"
-  ],
+  "events": ["update:modelValue", "update:open", "confirm", "change", "load-error"],
   "scenarios": [
     {
       "name": "model-value",
@@ -118,10 +130,44 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
+        "remote.en-US.vue",
         "remote.vue",
+        "with-table-header-menu.en-US.vue",
         "with-table-header-menu.vue",
+        "with-table-ungrouped.en-US.vue",
         "with-table-ungrouped.vue",
+        "with-table.en-US.vue",
         "with-table.vue"
+      ]
+    },
+    {
+      "name": "registry-columns",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "column-defaults",
+      "kind": "prop",
+      "demos": [
+        "remote.en-US.vue",
+        "remote.vue",
+        "with-table-header-menu.en-US.vue",
+        "with-table-header-menu.vue",
+        "with-table-ungrouped.en-US.vue",
+        "with-table-ungrouped.vue"
+      ]
+    },
+    {
+      "name": "create-column",
+      "kind": "prop",
+      "demos": [
+        "remote.en-US.vue",
+        "remote.vue",
+        "with-table-header-menu.en-US.vue",
+        "with-table-header-menu.vue",
+        "with-table-ungrouped.en-US.vue",
+        "with-table-ungrouped.vue"
       ]
     },
     {
@@ -129,6 +175,9 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
+        "with-table-header-menu.en-US.vue",
+        "with-table.en-US.vue",
         "with-table.vue"
       ]
     },
@@ -145,9 +194,7 @@
     {
       "name": "fallback-item",
       "kind": "prop",
-      "demos": [
-        "basic.vue"
-      ]
+      "demos": ["basic.vue", "basic.en-US.vue"]
     },
     {
       "name": "insert-at",
@@ -163,12 +210,13 @@
       "name": "load-catalog",
       "kind": "method",
       "demos": []
+    },
+    {
+      "name": "reset-initial-keys",
+      "kind": "method",
+      "demos": []
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "get-result",
-    "load-catalog"
-  ]
+  "slotDefaults": {}
 }

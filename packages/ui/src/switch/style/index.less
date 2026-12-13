@@ -14,7 +14,7 @@
   height: calc(var(--c-switch-local-height) * var(--c-switch-scale));
   padding: 0;
   border: 0;
-  border-radius: var(--c-switch-radius);
+  border-radius: var(--c-switch-border-radius);
   background: transparent;
   vertical-align: middle;
   cursor: pointer;
@@ -62,7 +62,7 @@
     justify-content: center;
     width: calc(var(--c-switch-local-handle) * var(--c-switch-scale));
     height: calc(var(--c-switch-local-handle) * var(--c-switch-scale));
-    border-radius: var(--c-switch-radius);
+    border-radius: inherit;
     background: var(--c-switch-handle-background);
     color: var(--c-switch-handle-color);
     transition:
@@ -85,6 +85,28 @@
     padding-inline: calc(2 * var(--c-switch-gap) * var(--c-switch-scale))
       calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale));
   }
+  .status(@status) {
+    &--status-@{status}.c-switch--checked:not(.c-switch--error) {
+      .c-switch__track {
+        background: var(--c-switch-current-track, var(~'--c-switch-status-@{status}-color'));
+      }
+      .c-switch__handle {
+        background: var(~'--c-switch-status-@{status}-handle-background');
+        color: var(~'--c-switch-status-@{status}-handle-color');
+      }
+      .c-switch__text {
+        color: var(~'--c-switch-status-@{status}-text-color');
+      }
+    }
+  }
+  .status(default);
+  .status(primary);
+  .status(secondary);
+  .status(tertiary);
+  .status(info);
+  .status(success);
+  .status(warning);
+  .status(danger);
   &__loading {
     width: 80%;
     height: 80%;
@@ -99,9 +121,11 @@
     opacity: 0;
     animation: c-switch-ripple var(--c-switch-ripple-duration) ease-out;
   }
-  &--variant-round,
-  &--variant-round &__handle {
-    border-radius: var(--c-switch-round-radius);
+  &--shape-rounded {
+    border-radius: min(8px, var(--c-sys-radius-md));
+  }
+  &--shape-pill {
+    border-radius: var(--c-sys-radius-pill);
   }
   &--variant-line {
     --c-switch-local-handle: var(--c-switch-line-handle-size);
@@ -112,25 +136,95 @@
     height: calc(var(--c-switch-line-height) * var(--c-switch-scale));
     transform: translateY(-50%);
   }
-  &--variant-tonal {
-    --c-switch-local-width: var(--c-switch-tonal-width);
-    --c-switch-local-height: var(--c-switch-tonal-height);
-    --c-switch-local-handle: var(--c-switch-tonal-handle-size);
-  }
   &--variant-tonal:not(.c-switch--checked) &__track {
     background: var(--c-switch-current-track, var(--c-switch-tonal-track-background));
-    border: var(--c-switch-tonal-border-width) solid var(--c-switch-tonal-border-color);
-    box-sizing: border-box;
   }
   &--variant-tonal:not(.c-switch--checked) &__handle {
-    background: var(--c-switch-tonal-border-color);
-  }
-  &--variant-tonal:not(.c-switch--checked) &__handle {
+    background: var(--c-switch-tonal-unchecked-handle-background);
     color: var(--c-switch-tonal-handle-color);
   }
   &--variant-tonal:not(.c-switch--checked) &__text {
     color: var(--c-switch-tonal-text-color);
   }
+  &--variant-tonal.c-switch--checked:not(.c-switch--error) {
+    .c-switch__track {
+      background: var(
+        --c-switch-current-track,
+        color-mix(in srgb, var(--c-switch-track-active-background) 18%, transparent)
+      );
+    }
+    .c-switch__handle {
+      background: var(--c-switch-track-active-background);
+      color: var(--c-switch-handle-background);
+    }
+    .c-switch__text {
+      color: var(--c-sys-color-content-brand);
+    }
+  }
+  &--variant-outline &__track {
+    background: transparent;
+    border: var(--c-switch-outline-border-width) solid
+      var(--c-switch-current-track, var(--c-switch-outline-border-color));
+    box-sizing: border-box;
+  }
+  &--variant-outline:not(.c-switch--checked) &__handle {
+    background: var(--c-switch-outline-border-color);
+    color: var(--c-switch-tonal-handle-color);
+  }
+  &--variant-outline:not(.c-switch--checked) &__text {
+    color: var(--c-switch-tonal-text-color);
+  }
+  &--variant-outline.c-switch--checked:not(.c-switch--error) {
+    .c-switch__track {
+      background: transparent;
+      border-color: var(--c-switch-current-track, var(--c-switch-track-active-background));
+    }
+    .c-switch__handle {
+      background: var(--c-switch-track-active-background);
+      color: var(--c-switch-handle-background);
+    }
+    .c-switch__text {
+      color: var(--c-sys-color-content-brand);
+    }
+  }
+  .variant-status(@status) {
+    &--variant-tonal&--status-@{status}.c-switch--checked:not(.c-switch--error) {
+      .c-switch__track {
+        background: var(
+          --c-switch-current-track,
+          color-mix(in srgb, var(~'--c-switch-status-@{status}-color') 18%, transparent)
+        );
+      }
+      .c-switch__handle {
+        background: var(~'--c-switch-status-@{status}-color');
+        color: var(~'--c-switch-status-@{status}-text-color');
+      }
+      .c-switch__text {
+        color: var(~'--c-switch-status-@{status}-color');
+      }
+    }
+    &--variant-outline&--status-@{status}.c-switch--checked:not(.c-switch--error) {
+      .c-switch__track {
+        background: transparent;
+        border-color: var(--c-switch-current-track, var(~'--c-switch-status-@{status}-color'));
+      }
+      .c-switch__handle {
+        background: var(~'--c-switch-status-@{status}-color');
+        color: var(~'--c-switch-status-@{status}-text-color');
+      }
+      .c-switch__text {
+        color: var(~'--c-switch-status-@{status}-color');
+      }
+    }
+  }
+  .variant-status(default);
+  .variant-status(primary);
+  .variant-status(secondary);
+  .variant-status(tertiary);
+  .variant-status(info);
+  .variant-status(success);
+  .variant-status(warning);
+  .variant-status(danger);
   &--error:not(.c-switch--disabled):not(.c-switch--loading) &__handle {
     background: var(--c-switch-handle-background);
     color: var(--c-switch-handle-color);

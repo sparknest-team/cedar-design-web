@@ -1,10 +1,12 @@
-import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
-import { componentSizes } from '../_utils/constant'
-import type { ComponentSize } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
-import { choiceIconSizeProp, choiceOrientationProp } from '../checkbox/choice-appearance-props'
+import {
+  choiceIconSizeProp,
+  choiceOrientationProp,
+  choiceSizeProp,
+  choiceStatusProp,
+} from '../checkbox/choice-appearance-props'
 import { choiceOptionsProps, radioGroupValueProps } from '../checkbox/choice-group-props'
 import { radioValueProps } from '../checkbox/choice-value-props'
 import { radioVariantProp } from './variant'
@@ -16,6 +18,10 @@ export const radioProps = {
   ...radioValueProps,
   /** 外观，分组设置优先。 */
   variant: radioVariantProp,
+  /** 尺寸，分组或表单优先。 */
+  size: choiceSizeProp,
+  /** 语义色彩状态；未设置时继承分组，省略保持默认外观。 */
+  status: choiceStatusProp,
   /** 状态缺省时继承分组/表单。 */
   disabled: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
@@ -41,11 +47,11 @@ export const radioGroupProps = {
   ariaLabel: { type: String, default: '' },
   name: String,
   variant: radioVariantProp,
-  size: {
-    type: String as PropType<ComponentSize>,
-    validator: (value: unknown) => componentSizes.includes(value as ComponentSize),
-  },
+  size: choiceSizeProp,
+  status: choiceStatusProp,
   orientation: choiceOrientationProp,
+  /** 是否撑满父容器宽度 */
+  block: { type: Boolean, default: false },
   disabled: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
   error: { type: Boolean, default: undefined },

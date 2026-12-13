@@ -1,37 +1,36 @@
-import type { SelectOptionTagProps } from './types'
-import {validSelectionCount,validSearchDelay} from '../_utils/selection-validation'
-import type {TagProps} from '../tag'
-import { fieldLoadingProps } from '../field-decorator/props'
-import { emptyValuesProp, emptyTextProp } from "../_utils/empty-value";
-import { openTriggerTargetProp } from "../_components/picker-field/open-trigger";
-import type { OptionsLoader } from "../_hooks/use-option-request";
-import type { SelectOption } from "./types";
-import type { ExtractPropTypes, PropType } from "vue";
+import type { ExtractPropTypes, PropType } from 'vue'
 import {
   beforeFieldCommitProp,
   fieldEditModeProp,
   readPrettyProp,
   type FieldEditMode,
-} from "../_components/field-presentation/context";
-import type { VirtualListProps } from "../_components/virtual-list-v2/interface";
-import { componentSizes } from "../_utils/constant";
-import type { ComponentSize } from "../_utils/constant";
-import { formControlVariants } from "../_utils/form-control";
-import type { FormControlVariant } from "../_utils/form-control";
-import type { OptionSearchField } from "../_utils/option-data";
-import { popupContainerProp } from "../_utils/popup-container";
-import { fieldDecoratorProps } from "../field-decorator/props";
-import type { ScrollbarProps } from "../scrollbar";
-import type { TriggerProps } from "../trigger";
+} from '../_components/field-presentation/context'
+import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
+import type { VirtualListProps } from '../_components/virtual-list-v2/interface'
+import type { OptionsLoader } from '../_hooks/use-option-request'
+import { componentSizes } from '../_utils/constant'
+import type { ComponentSize } from '../_utils/constant'
+import { emptyTextProp, emptyValuesProp } from '../_utils/empty-value'
+import { formControlVariants } from '../_utils/form-control'
+import type { FormControlVariant } from '../_utils/form-control'
+import type { OptionSearchField } from '../_utils/option-data'
+import { popupContainerProp } from '../_utils/popup-container'
+import { validSearchDelay, validSelectionCount } from '../_utils/selection-validation'
+import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
+import type { ScrollbarProps } from '../scrollbar'
+import type { TagProps } from '../tag'
+import type { TriggerProps } from '../trigger'
 import type {
   SelectEmptyValue,
   SelectFieldNames,
+  SelectOption,
   SelectOptionData,
   SelectOptionGroup,
+  SelectOptionTagProps,
   SelectOptionValue,
-} from "./types";
+} from './types'
 
-export type SelectEditMode = FieldEditMode;
+export type SelectEditMode = FieldEditMode
 export const selectProps = {
   ...fieldLoadingProps,
   /** 弹出编辑是否需要确认；未设置时单选即提交，多选保留确认。 */
@@ -43,13 +42,13 @@ export const selectProps = {
   /** 内置搜索字段；语义字段通过 fieldNames 映射。 */
   searchFields: {
     type: Array as PropType<readonly OptionSearchField[]>,
-    default: () => ["label"],
+    default: () => ['label'],
   },
   showTags: { type: Boolean, default: true },
-  separator: { type: String, default: "," },
+  separator: { type: String, default: ',' },
   /** 文字对齐；未设置时继承 FormItem.contentAlign，独立使用默认阅读起点 start。 */
   textAlign: {
-    type: String as PropType<"left" | "right" | "center">,
+    type: String as PropType<'left' | 'right' | 'center'>,
   },
   /** 编辑模式，未设置时继承 FormItem / Form。 */
   editMode: fieldEditModeProp,
@@ -61,10 +60,6 @@ export const selectProps = {
   beforeCommit: beforeFieldCommitProp,
   readonly: { type: Boolean, default: undefined },
   hint: fieldDecoratorProps.hint,
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
   /** 下拉菜单是否与触发框等宽；false 时按内容自适应。 */
   autoFitPopupWidth: { type: Boolean, default: true },
   /**
@@ -80,13 +75,9 @@ export const selectProps = {
    * @en Value
    */
   modelValue: {
-    type: [
-      String,
-      Number,
-      Boolean,
-      Object,
-      Array,
-    ] as PropType<SelectOptionValue | SelectOptionValue[] | null | undefined>,
+    type: [String, Number, Boolean, Object, Array] as PropType<
+      SelectOptionValue | SelectOptionValue[] | null | undefined
+    >,
     default: undefined,
   },
   /**
@@ -95,8 +86,10 @@ export const selectProps = {
    * @default-value '' \| []
    */
   defaultValue: {
-    type: [String, Number, Boolean, Object, Array] as PropType<SelectOptionValue | SelectOptionValue[] | null | undefined>,
-    default: (props: { multiple?: boolean }) => (props.multiple ? [] : ""),
+    type: [String, Number, Boolean, Object, Array] as PropType<
+      SelectOptionValue | SelectOptionValue[] | null | undefined
+    >,
+    default: (props: { multiple?: boolean }) => (props.multiple ? [] : ''),
   },
   /**
    * @zh 输入框的值
@@ -112,7 +105,7 @@ export const selectProps = {
    */
   defaultInputValue: {
     type: String,
-    default: "",
+    default: '',
   },
   /**
    * @zh 选择框的大小
@@ -122,9 +115,9 @@ export const selectProps = {
    */
   size: {
     type: String as PropType<ComponentSize>,
-    validator: (value: unknown): value is ComponentSize =>
-      componentSizes.includes(value as ComponentSize),
+    validator: (value: unknown): value is ComponentSize => componentSizes.includes(value as ComponentSize),
   },
+  status: fieldDecoratorProps.status,
   /**
    * @zh 选择框的变体
    * @en The variant of the select
@@ -162,14 +155,7 @@ export const selectProps = {
    * @en Single-select clear value; omitted preserves 1.x rules. A function may return undefined.
    */
   emptyValue: {
-    type: [
-      String,
-      Number,
-      Boolean,
-      Object,
-      Array,
-      Function,
-    ] as PropType<SelectEmptyValue>,
+    type: [String, Number, Boolean, Object, Array, Function] as PropType<SelectEmptyValue>,
     default: undefined,
   },
   /**
@@ -186,9 +172,7 @@ export const selectProps = {
    * @default-value false (single) \| true (multiple)
    */
   filterable: {
-    type: [Boolean, Object] as PropType<
-      boolean | { retainInputValue?: boolean }
-    >,
+    type: [Boolean, Object] as PropType<boolean | { retainInputValue?: boolean }>,
     default: (props: { multiple?: boolean }) => Boolean(props.multiple),
   },
   /**
@@ -251,9 +235,7 @@ export const selectProps = {
    * @en Whether to filter options
    */
   filterOption: {
-    type: [Boolean, Function] as PropType<
-      boolean | ((inputValue: string, option: SelectOptionData) => boolean)
-    >,
+    type: [Boolean, Function] as PropType<boolean | ((inputValue: string, option: SelectOptionData) => boolean)>,
     default: undefined,
   },
   /**
@@ -261,9 +243,7 @@ export const selectProps = {
    * @en Option data
    */
   options: {
-    type: [Array, Function] as PropType<
-      readonly SelectOption[] | OptionsLoader<SelectOption>
-    >,
+    type: [Array, Function] as PropType<readonly SelectOption[] | OptionsLoader<SelectOption>>,
     default: undefined,
   },
   /**
@@ -296,10 +276,7 @@ export const selectProps = {
    */
   fallbackOption: {
     type: [Boolean, Function] as PropType<
-      | boolean
-      | ((
-          value: string | number | boolean | Record<string, unknown>,
-        ) => SelectOptionData)
+      boolean | ((value: string | number | boolean | Record<string, unknown>) => SelectOptionData)
     >,
     default: true,
   },
@@ -368,43 +345,41 @@ export const selectProps = {
     type: Boolean,
     default: false,
   },
-};
+}
 
-export type SelectProps = import('../_utils/public-props').CompatiblePublicProps<
-  typeof selectProps
->;
+export type SelectProps = import('../_utils/public-props').CompatiblePublicProps<typeof selectProps>
 
 export const optionProps = {
-    /**
-     * @zh 选项值（如不填，会从内容中获取）
-     * @en Option value (if not filled, it will be obtained from the content)
-     */
-    value: {
-      type: [String, Number, Boolean, Object],
-      default: undefined,
-    },
-    /**
-     * @zh 选项标签（如不填，会从内容中获取）
-     * @en Option label (if not filled, it will be obtained from the content)
-     */
-    label: String,
-    /**
-     * @zh 是否禁用
-     * @en Whether to disable
-     */
-    disabled: Boolean,
-    /**
-     * @zh 展示的标签属性
-     * @en Displayed tag attributes
-     */
-    tagProps: {
-      type: Object as PropType<SelectOptionTagProps>,
-    },
-    /**
-     * @zh 用于手动指定选项的 index
-     * @en index for manually specifying option
-     */
-    index: {
-      type: Number,
-    },
-  }
+  /**
+   * @zh 选项值（如不填，会从内容中获取）
+   * @en Option value (if not filled, it will be obtained from the content)
+   */
+  value: {
+    type: [String, Number, Boolean, Object],
+    default: undefined,
+  },
+  /**
+   * @zh 选项标签（如不填，会从内容中获取）
+   * @en Option label (if not filled, it will be obtained from the content)
+   */
+  label: String,
+  /**
+   * @zh 是否禁用
+   * @en Whether to disable
+   */
+  disabled: Boolean,
+  /**
+   * @zh 展示的标签属性
+   * @en Displayed tag attributes
+   */
+  tagProps: {
+    type: Object as PropType<SelectOptionTagProps>,
+  },
+  /**
+   * @zh 用于手动指定选项的 index
+   * @en index for manually specifying option
+   */
+  index: {
+    type: Number,
+  },
+}

@@ -231,12 +231,12 @@ export default CedarVue
   const index = `export { default } from './cedar-vue'
 export { addI18nMessages, useLocale, getLocale } from './locale'
 export { useFormItem } from './_hooks/use-form-item'
-export { componentSizes, semanticStatuses } from './_utils/constant'
+export { componentSizes, controlShapes, semanticStatuses } from './_utils/constant'
 export type { PopupContainer } from './_utils/popup-container'
 export type {
   ComponentSize,
+  ControlShape,
   SemanticStatus,
-  MessageType,
   Orientation,
 } from './_utils/constant'
 ${indexExports.join('\n')}

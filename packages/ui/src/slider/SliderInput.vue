@@ -10,6 +10,7 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
+      :status="status"
       :aria-label="label(0)"
       :aria-labelledby="ariaLabelledby"
       :aria-describedby="ariaDescribedby"
@@ -28,6 +29,7 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
+      :status="status"
       :aria-label="label(1)"
       :aria-labelledby="ariaLabelledby"
       :aria-describedby="ariaDescribedby"
@@ -41,6 +43,7 @@
 </template>
 <script setup lang="ts">
 import type { HTMLAttributes, PropType } from 'vue'
+import type { SemanticStatus } from '../_utils/constant'
 import { createNamespace } from '../_utils/global-config'
 import InputNumber from '../input-number'
 import { useSliderInputForm } from './use-slider-input-form'
@@ -56,6 +59,7 @@ const props = defineProps({
   disabled: Boolean,
   readonly: Boolean,
   error: Boolean,
+  status: String as PropType<SemanticStatus>,
   ariaLabel: [String, Array] as PropType<string | [string, string]>,
   ariaLabelledby: String,
   ariaDescribedby: String,

@@ -1,16 +1,19 @@
 import type { PropType } from 'vue'
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
-import type { ComponentSize } from '../_utils/constant'
-import { componentSizes } from '../_utils/constant'
+import type { OptionsLoader } from '../_hooks/use-option-request'
+import type { ComponentSize, SemanticStatus } from '../_utils/constant'
+import { componentSizes, semanticStatuses } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldLoadingProps } from '../field-decorator/props'
 import type { InputTagFieldNames, InputTagOption, InputTagValue, TagData } from './types'
-import type { OptionsLoader } from '../_hooks/use-option-request'
 
 export const inputTagProps = {
   /** Candidate data or a remote search function; omit to create free-form tags. */
-  options: { type: [Array, Function] as PropType<readonly InputTagOption[] | OptionsLoader<InputTagOption>>, default: undefined },
+  options: {
+    type: [Array, Function] as PropType<readonly InputTagOption[] | OptionsLoader<InputTagOption>>,
+    default: undefined,
+  },
   minSearchLength: { type: Number, default: 1, validator: (value: number) => Number.isInteger(value) && value >= 0 },
   searchDelay: { type: Number, default: 250, validator: (value: number) => Number.isFinite(value) && value >= 0 },
   autoCommitSingle: { type: Boolean, default: false },
@@ -33,7 +36,7 @@ export const inputTagProps = {
    */
   defaultValue: {
     type: [Array, String, Number, Object] as PropType<InputTagValue>,
-    default: (props: { multiple?: boolean }) => props.multiple === false ? null : [],
+    default: (props: { multiple?: boolean }) => (props.multiple === false ? null : []),
   },
   /**
    * @zh 输入框的值
@@ -106,6 +109,10 @@ export const inputTagProps = {
     type: String as PropType<'filled' | 'outline' | 'standard'>,
     default: undefined,
     validator: (value: string) => ['filled', 'outline', 'standard'].includes(value),
+  },
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
   },
   /**
    * @zh 最多展示的标签个数，`0` 表示不限制

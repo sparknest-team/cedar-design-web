@@ -10,12 +10,14 @@ import {
   NotificationItem,
   NotificationMethod,
   NotificationPosition,
-  notificationTypes,
-  type NotificationType,
+  notificationStatuses,
+  type NotificationStatus,
 } from './types'
 
+const notificationMethodKeys = ['default', 'info', 'success', 'warning', 'error'] as const
+
 type _NotificationConfig = NotificationConfig & {
-  type: NotificationType
+  status: NotificationStatus
 }
 
 class NotificationManger {
@@ -118,7 +120,8 @@ const notificationInstance: {
   'bottom-right'?: NotificationManger
 } = {}
 
-const notification = notificationTypes.reduce((pre, value) => {
+const notification = notificationMethodKeys.reduce((pre, value) => {
+  const defaultStatus: NotificationStatus = value === 'error' ? 'danger' : value
   pre[value] = (config, appContext?: AppContext) => {
     if (typeof document === 'undefined' || !document.body) {
       return { close: () => {} }
@@ -127,7 +130,7 @@ const notification = notificationTypes.reduce((pre, value) => {
       config = { content: config }
     }
 
-    const _config: _NotificationConfig = { type: value, ...config }
+    const _config: _NotificationConfig = { status: defaultStatus, ...config }
     const { position = 'top-right' } = _config
     if (!notificationInstance[position]) {
       notificationInstance[position] = new NotificationManger(_config, appContext)
@@ -159,7 +162,7 @@ const Notification = {
       remove: notification.remove,
     } as NotificationMethod
 
-    for (const key of notificationTypes) {
+    for (const key of notificationMethodKeys) {
       _notification[key] = (config, appContext = app._context) => notification[key](config, appContext)
     }
 
@@ -170,7 +173,7 @@ const Notification = {
 
 export type {
   NotificationVariant,
-  NotificationType,
+  NotificationStatus,
   NotificationMethod,
   NotificationConfig,
   NotificationReturn,
@@ -178,7 +181,7 @@ export type {
 } from './types'
 export type { NotificationProps } from './props'
 export type NotificationInstance = InstanceType<typeof _Notification>
-export { notificationProps }
+export { notificationProps, notificationStatuses }
 export const _NotificationComponent: typeof _Notification = _Notification
 
 export { Notification }

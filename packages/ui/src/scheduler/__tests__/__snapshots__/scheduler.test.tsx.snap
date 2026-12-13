@@ -7,15 +7,15 @@ exports[`Scheduler > public registration, props and empty rendering 1`] = `
     <div class=\\"c-scheduler__navigation\\"><button aria-label=\\"上一页\\" class=\\"c-button c-button--size-md c-button--status-default c-button--variant-outline\\" type=\\"button\\">
         <!--v-if-->
         <!--v-if--><span class=\\"c-button__content\\"><span dir=\\"ltr\\" aria-hidden=\\"true\\">‹</span></span>
-        <div class=\\"c-hover-overlay\\"></div>
+        <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
       </button><button class=\\"c-button c-button--size-md c-button--status-default c-button--variant-outline\\" type=\\"button\\">
         <!--v-if-->
         <!--v-if--><span class=\\"c-button__content\\">今天</span>
-        <div class=\\"c-hover-overlay\\"></div>
+        <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
       </button><button aria-label=\\"下一页\\" class=\\"c-button c-button--size-md c-button--status-default c-button--variant-outline\\" type=\\"button\\">
         <!--v-if-->
         <!--v-if--><span class=\\"c-button__content\\"><span dir=\\"ltr\\" aria-hidden=\\"true\\">›</span></span>
-        <div class=\\"c-hover-overlay\\"></div>
+        <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
       </button><strong class=\\"c-scheduler__range-title\\">9月7日周一 – 9月13日周日</strong></div>
     <div class=\\"c-scheduler__navigation\\">
       <div class=\\"c-select c-scheduler__mode-select\\">
@@ -32,7 +32,7 @@ exports[`Scheduler > public registration, props and empty rendering 1`] = `
       <!--v-if--><button class=\\"c-button c-button--size-md c-button--status-primary c-button--variant-outline\\" type=\\"button\\">
         <!--v-if-->
         <!--v-if--><span class=\\"c-button__content\\">新建日程</span>
-        <div class=\\"c-hover-overlay\\"></div>
+        <div class=\\"c-hover-overlay\\"></div><span class=\\"c-button__border\\" aria-hidden=\\"true\\"></span><span class=\\"c-button__border-state\\" aria-hidden=\\"true\\"></span>
       </button>
     </div>
   </header>

@@ -40,14 +40,12 @@ describe('Cedar temporal field presentation', () => {
   })
   it('passes appearance to the field decorator and honors outer labels', async () => {
     const wrapper = mount(Time, {
-      props: { hint: true, line: false, textColor: 'red', focusColor: 'blue', blurColor: 'gray', error: true },
+      props: { hint: true, variant: 'filled', status: 'primary', error: true },
     })
     expect(wrapper.findComponent(PickerField).props()).toMatchObject({
       hint: true,
-      line: false,
-      textColor: 'red',
-      focusColor: 'blue',
-      blurColor: 'gray',
+      variant: 'filled',
+      status: 'primary',
       error: true,
     })
     await wrapper.setProps({ hint: false, error: false })

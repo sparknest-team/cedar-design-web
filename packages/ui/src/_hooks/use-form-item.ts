@@ -1,11 +1,12 @@
 import { computed, inject, Ref, toRef, type ComputedRef } from 'vue'
-import { FormItemContext, formItemInjectionKey, formInjectionKey } from '../form/context'
-import { ComponentSize } from '../_utils/constant'
+import { ComponentSize, SemanticStatus } from '../_utils/constant'
 import { resolveFormControlState } from '../_utils/form-control-context'
+import { formInjectionKey, FormItemContext, formItemInjectionKey } from '../form/context'
 
 export interface FormItemResolvedState {
   formItemCtx: FormItemContext
   mergedSize: ComputedRef<ComponentSize | undefined>
+  mergedStatus: ComputedRef<SemanticStatus | undefined>
   mergedDisabled: ComputedRef<boolean>
   mergedReadonly: ComputedRef<boolean>
   mergedError: ComputedRef<boolean>
@@ -15,12 +16,14 @@ export interface FormItemResolvedState {
 
 export const useFormItem = ({
   size,
+  status,
   disabled,
   readonly,
   error,
   uninject,
 }: {
   size?: Ref<ComponentSize | undefined>
+  status?: Ref<SemanticStatus | undefined>
   disabled?: Ref<boolean | undefined>
   readonly?: Ref<boolean | undefined>
   error?: Ref<boolean | undefined>
@@ -33,9 +36,15 @@ export const useFormItem = ({
 
   const mergedSize = computed(() => resolveFormControlState(size?.value, formItemCtx.size, form?.size, undefined))
 
-  const mergedDisabled = computed(() => resolveFormControlState(disabled?.value, formItemCtx.disabled, form?.disabled, false))
+  const mergedStatus = computed(() => resolveFormControlState(status?.value, formItemCtx.status, undefined, undefined))
 
-  const mergedReadonly = computed(() => resolveFormControlState(readonly?.value, formItemCtx.readonly, form?.readonly, false))
+  const mergedDisabled = computed(() =>
+    resolveFormControlState(disabled?.value, formItemCtx.disabled, form?.disabled, false),
+  )
+
+  const mergedReadonly = computed(() =>
+    resolveFormControlState(readonly?.value, formItemCtx.readonly, form?.readonly, false),
+  )
 
   const mergedError = computed(() => resolveFormControlState(error?.value, formItemCtx.error, undefined, false))
 
@@ -45,6 +54,7 @@ export const useFormItem = ({
   return {
     formItemCtx,
     mergedSize,
+    mergedStatus,
     mergedDisabled,
     mergedReadonly,
     mergedError,

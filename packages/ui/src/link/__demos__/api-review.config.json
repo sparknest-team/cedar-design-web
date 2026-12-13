@@ -2,29 +2,23 @@
   "fields": [
     {
       "name": "size",
-      "description": "文字、图标和加载图标尺寸",
+      "description": "文字、图标与加载图标的五档尺寸",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-      "defaultValue": "'md'",
+      "defaultValue": "\"md\"",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
       "name": "href",
-      "description": "链接地址",
+      "description": "原生链接地址",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "target",
-      "description": "原生链接打开目标",
+      "description": "原生打开目标",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
@@ -38,88 +32,66 @@
     },
     {
       "name": "status",
-      "description": "链接的状态",
+      "description": "链接语义状态",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
-      "defaultValue": "'default'",
+      "defaultValue": "\"default\"",
       "kind": "enum",
-      "options": [
-        "default",
-        "primary",
-        "secondary",
-        "tertiary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
       "initial": "default"
     },
     {
       "name": "underline",
-      "description": "下划线显示策略",
+      "description": "下划线策略",
       "type": "\"always\" | \"hover\" | \"none\"",
-      "defaultValue": "'none'",
+      "defaultValue": "\"none\"",
       "kind": "enum",
-      "options": [
-        "always",
-        "hover",
-        "none"
-      ],
+      "options": ["always", "hover", "none"],
       "initial": "none"
     },
     {
       "name": "hoverable",
-      "description": "鼠标悬浮时存在底色",
+      "description": "显示带内边距的悬浮/按下底色",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "icon",
-      "description": "图标",
+      "description": "显示默认前置图标；icon 插槽优先",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "loading",
-      "description": "链接是否为加载中状态",
+      "description": "显示加载图标并阻止导航与点击",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "disabled",
-      "description": "链接是否禁用",
+      "description": "禁用链接",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     }
   ],
-  "events": [
-    "click"
-  ],
+  "events": ["click"],
   "scenarios": [
     {
       "name": "default",
       "kind": "slot",
-      "demos": [
-        "appearance-comparison.vue"
-      ]
+      "demos": ["appearance-comparison.en-US.vue", "appearance-comparison.vue"]
     },
     {
       "name": "icon",
       "kind": "slot",
-      "demos": [
-        "link-icon.vue"
-      ]
+      "demos": ["appearance-comparison.en-US.vue", "appearance-comparison.vue", "link-icon.en-US.vue", "link-icon.vue"]
     }
   ],
-  "slotNames": [
-    "icon"
-  ],
+  "slotNames": ["icon"],
   "slotDefaults": {
     "icon": false
-  },
-  "methodNames": []
+  }
 }

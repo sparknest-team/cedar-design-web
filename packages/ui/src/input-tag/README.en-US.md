@@ -17,6 +17,12 @@ Tags wrap automatically and scroll inside the input after three rows. Candidates
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ### Tag input size and state
 
 Compare sizes and disabled, read-only or error appearance while keeping the empty-value protocol separate.
@@ -118,6 +124,7 @@ Set `empty-value` to `null` to submit null when cleared. In popup editing, confi
 | placeholder               | Placeholder                                                                                                                                                                    | `string`                                                                                                                                                                                 |      `-`      |
 | disabled                  | Whether disabled                                                                                                                                                               | `boolean`                                                                                                                                                                                |      `-`      |
 | error                     | Whether it is an error state                                                                                                                                                   | `boolean`                                                                                                                                                                                |      `-`      |
+| status                    | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                  | `SemanticStatus`                                                                                                                                                                         |   undefined   |
 | readonly                  | Whether it is read-only mode                                                                                                                                                   | `boolean`                                                                                                                                                                                |      `-`      |
 | clearable                 | Enables the clear action                                                                                                                                                       | `boolean`                                                                                                                                                                                |    `false`    |
 | size                      | The size of the input                                                                                                                                                          | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                                                                                                   |    `'md'`     |

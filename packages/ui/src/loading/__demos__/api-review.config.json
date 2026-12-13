@@ -6,13 +6,7 @@
       "type": "\"circle\" | \"wave\" | \"cube\" | \"rect\" | \"disappear\"",
       "defaultValue": "\"circle\"",
       "kind": "enum",
-      "options": [
-        "circle",
-        "wave",
-        "cube",
-        "rect",
-        "disappear"
-      ],
+      "options": ["circle", "wave", "cube", "rect", "disappear"],
       "initial": "circle"
     },
     {
@@ -64,9 +58,7 @@
     {
       "name": "size",
       "kind": "prop",
-      "demos": [
-        "appearance-comparison.vue"
-      ]
+      "demos": ["appearance-comparison.en-US.vue", "appearance-comparison.vue"]
     },
     {
       "name": "default",
@@ -76,10 +68,7 @@
     {
       "name": "tip",
       "kind": "slot",
-      "demos": [
-        "directive.vue",
-        "wrap.vue"
-      ]
+      "demos": ["basic.vue", "basic.en-US.vue", "directive.en-US.vue", "directive.vue", "wrap.en-US.vue", "wrap.vue"]
     },
     {
       "name": "icon",
@@ -87,13 +76,9 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "tip",
-    "icon"
-  ],
+  "slotNames": ["tip", "icon"],
   "slotDefaults": {
     "tip": false,
     "icon": false
-  },
-  "methodNames": []
+  }
 }

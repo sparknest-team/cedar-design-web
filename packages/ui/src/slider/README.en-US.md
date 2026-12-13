@@ -15,6 +15,14 @@ A horizontal slider follows the reading direction of its assigned slot in an ope
 
 <demo src="./__demos__/basic.vue"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+<demo src="./__demos__/appearance-lab.en-US.vue"></demo>
+
 ## Layout and arrangement
 
 ### Vertical
@@ -82,6 +90,7 @@ Every accepted pointer `start` has one `end`, including cancellation by disablin
 | disabled         | boolean                                              | undefined    | Disable interaction; inherited from the form when omitted.                                                                                                                                                                                                                                                                                                     |
 | readonly         | boolean                                              | undefined    | Readonly retains focus and tooltips while blocking value changes.                                                                                                                                                                                                                                                                                              |
 | error            | boolean                                              | undefined    | Error appearance, inherited from the form when omitted.                                                                                                                                                                                                                                                                                                        |
+| status           | `SemanticStatus`                                     | undefined    | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance                                                                                                                                                                                                                                                                  |
 | marks            | Record<number, string>                               | undefined    | Text marks at positions within the range.                                                                                                                                                                                                                                                                                                                      |
 | show-ticks       | boolean                                              | false        | Display step ticks, capped at 1000.                                                                                                                                                                                                                                                                                                                            |
 | show-input       | boolean                                              | false        | Show an accompanying InputNumber, or two in range mode. The slider’s aria-describedby also applies to the number inputs and is combined with form error descriptions. An explicit aria-description is forwarded to both the slider and number inputs. Browsers prioritize a resolvable aria-describedby, so the two descriptions are not necessarily combined. |
@@ -150,25 +159,33 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                         | Default / condition                    | Affected styles                                                         |
-| -------------------------------- | -------------------------------------- | ----------------------------------------------------------------------- |
-| `--c-slider-active-color`        | `var(--c-sys-color-action-primary)`    | `background`, `outline`                                                 |
-| `--c-slider-control-height`      | `var(--c-sys-control-height-md)`       | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
-| `--c-slider-disabled-color`      | `var(--c-sys-color-content-disabled)`  | `background`, `border-color`                                            |
-| `--c-slider-error-color`         | `var(--c-sys-color-content-danger)`    | `background`, `border-color`                                            |
-| `--c-slider-font-size`           | `var(--c-sys-font-size-sm)`            | `font-size`                                                             |
-| `--c-slider-gap`                 | `var(--c-sys-space-4)`                 | `bottom`, `gap`, `left`, `padding`                                      |
-| `--c-slider-input-width`         | `80px`                                 | `width`                                                                 |
-| `--c-slider-radius`              | `var(--c-sys-radius-md)`               | `border-radius`                                                         |
-| `--c-slider-text-color`          | `var(--c-sys-color-content-secondary)` | `color`                                                                 |
-| `--c-slider-thumb-border-color`  | `var(--c-sys-color-action-primary)`    | `border`                                                                |
-| `--c-slider-thumb-color`         | `var(--c-sys-color-surface-default)`   | `background`                                                            |
-| `--c-slider-thumb-size`          | `16px`                                 | `height`, `width`                                                       |
-| `--c-slider-tooltip-background`  | `var(--c-sys-color-surface-tooltip)`   | `background`                                                            |
-| `--c-slider-tooltip-color`       | `var(--c-sys-color-content-on-dark)`   | `color`                                                                 |
-| `--c-slider-track-color`         | `var(--c-sys-color-state-hover)`       | `background`                                                            |
-| `--c-slider-track-height`        | `4px`                                  | `height`, `width`                                                       |
-| `--c-slider-transition-duration` | `var(--c-sys-motion-duration-fast)`    | `transition`                                                            |
+| Variable                            | Default / condition                    | Affected styles                                                         |
+| ----------------------------------- | -------------------------------------- | ----------------------------------------------------------------------- |
+| `--c-slider-active-color`           | `var(--c-sys-color-action-primary)`    | `background`                                                            |
+| `--c-slider-control-height`         | `var(--c-sys-control-height-md)`       | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
+| `--c-slider-disabled-color`         | `var(--c-sys-color-content-disabled)`  | `background`, `border-color`                                            |
+| `--c-slider-error-color`            | `var(--c-sys-color-content-danger)`    | `background`, `border-color`                                            |
+| `--c-slider-font-size`              | `var(--c-sys-font-size-sm)`            | `font-size`                                                             |
+| `--c-slider-gap`                    | `var(--c-sys-space-4)`                 | `bottom`, `gap`, `left`, `padding`                                      |
+| `--c-slider-input-width`            | `80px`                                 | `width`                                                                 |
+| `--c-slider-radius`                 | `var(--c-sys-radius-md)`               | `border-radius`                                                         |
+| `--c-slider-status-danger-color`    | `var(--c-sys-color-status-danger)`     | `background`, `border-color`                                            |
+| `--c-slider-status-default-color`   | `var(--c-sys-color-content-primary)`   | `background`, `border-color`                                            |
+| `--c-slider-status-info-color`      | `var(--c-sys-color-status-info)`       | `background`, `border-color`                                            |
+| `--c-slider-status-primary-color`   | `var(--c-sys-color-action-primary)`    | `background`, `border-color`                                            |
+| `--c-slider-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background`, `border-color`                                            |
+| `--c-slider-status-success-color`   | `var(--c-sys-color-status-success)`    | `background`, `border-color`                                            |
+| `--c-slider-status-tertiary-color`  | `var(--c-sys-color-content-tertiary)`  | `background`, `border-color`                                            |
+| `--c-slider-status-warning-color`   | `var(--c-sys-color-status-warning)`    | `background`, `border-color`                                            |
+| `--c-slider-text-color`             | `var(--c-sys-color-content-secondary)` | `color`                                                                 |
+| `--c-slider-thumb-border-color`     | `var(--c-sys-color-action-primary)`    | `border`                                                                |
+| `--c-slider-thumb-color`            | `var(--c-sys-color-surface-default)`   | `background`                                                            |
+| `--c-slider-thumb-size`             | `16px`                                 | `height`, `width`                                                       |
+| `--c-slider-tooltip-background`     | `var(--c-sys-color-surface-tooltip)`   | `background`                                                            |
+| `--c-slider-tooltip-color`          | `var(--c-sys-color-content-on-dark)`   | `color`                                                                 |
+| `--c-slider-track-color`            | `var(--c-sys-color-state-hover)`       | `background`                                                            |
+| `--c-slider-track-height`           | `4px`                                  | `height`, `width`                                                       |
+| `--c-slider-transition-duration`    | `var(--c-sys-motion-duration-fast)`    | `transition`                                                            |
 
 </div>
 

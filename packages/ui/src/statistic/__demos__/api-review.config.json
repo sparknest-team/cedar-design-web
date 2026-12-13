@@ -121,9 +121,12 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "animation.en-US.vue",
         "animation.vue",
+        "extra.en-US.vue",
         "extra.vue",
         "prefix-suffix.vue",
+        "tabular-nums.en-US.vue",
         "tabular-nums.vue"
       ]
     },
@@ -137,52 +140,44 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "animation.en-US.vue",
         "animation.vue",
         "count-to.vue",
+        "extra.en-US.vue",
         "extra.vue",
         "prefix-suffix.vue",
+        "tabular-nums.en-US.vue",
         "tabular-nums.vue"
       ]
     },
     {
       "name": "prefix",
       "kind": "slot",
-      "demos": [
-        "animation.vue",
-        "extra.vue",
-        "prefix-suffix.vue"
-      ]
+      "demos": ["animation.en-US.vue", "animation.vue", "extra.en-US.vue", "extra.vue", "prefix-suffix.vue"]
     },
     {
       "name": "suffix",
       "kind": "slot",
       "demos": [
+        "animation.en-US.vue",
         "animation.vue",
         "count-to.vue",
         "prefix-suffix.vue",
+        "tabular-nums.en-US.vue",
         "tabular-nums.vue"
       ]
     },
     {
       "name": "extra",
       "kind": "slot",
-      "demos": [
-        "basic.vue",
-        "extra.vue"
-      ]
+      "demos": ["basic.vue", "extra.en-US.vue", "extra.vue"]
     }
   ],
-  "slotNames": [
-    "title",
-    "prefix",
-    "suffix",
-    "extra"
-  ],
+  "slotNames": ["title", "prefix", "suffix", "extra"],
   "slotDefaults": {
     "title": false,
     "prefix": false,
     "suffix": false,
     "extra": false
-  },
-  "methodNames": []
+  }
 }

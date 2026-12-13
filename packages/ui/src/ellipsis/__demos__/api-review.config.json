@@ -20,9 +20,7 @@
       "type": "'click'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "click"
-      ],
+      "options": ["click"],
       "initial": "click"
     },
     {
@@ -37,23 +35,36 @@
       "description": "Tooltip 配置，false 禁用",
       "type": "boolean | TooltipProps",
       "defaultValue": "true",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     }
   ],
-  "events": [],
+  "events": ["update:expand"],
   "scenarios": [
     {
       "name": "tooltip",
       "kind": "prop",
       "demos": [
+        "controlled.en-US.vue",
         "controlled.vue",
+        "custom-tooltip.en-US.vue",
         "custom-tooltip.vue",
+        "expand.en-US.vue",
         "expand.vue"
       ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "tooltip-content",
+      "kind": "slot",
+      "demos": []
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": ["tooltip-content"],
+  "slotDefaults": {
+    "tooltip-content": false
+  }
 }

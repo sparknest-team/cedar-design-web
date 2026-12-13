@@ -16,6 +16,14 @@ permalink: /components/radio/
 
 <demo src="./__demos__/basic.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+<demo src="./__demos__/appearance-lab.vue"></demo>
+
 ## 分组与布局
 
 ### 单选组声明方式
@@ -45,9 +53,9 @@ permalink: /components/radio/
 
 <demo src="./__demos__/group-direction.vue"></demo>
 
-### 按钮类型的单选框组
+### 分段类型的单选框组
 
-通过指定`variant="button"`，可以显示按钮类型的单选框组。
+通过指定 `variant="enclosed"`（矩形围合分段）、`variant="capsule"`（胶囊圆角分段）或 `variant="outline"`（紧贴线框按钮），可以显示分段或按钮式单选框组。
 
 <demo src="./__demos__/button-type.vue"></demo>
 
@@ -65,9 +73,9 @@ Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `f
 
 <demo src="./__demos__/group-state.vue"></demo>
 
-### 按钮尺寸
+### 分段尺寸
 
-两端均支持 `variant="button"`。RadioGroup 的 `size` 支持 `xs / sm / md / lg / xl`，只调整按钮高度；普通圆形 Radio 不随 size 缩放。未设置时继承表单/全局尺寸，最终默认为 md。Group 的 variant 优先于子项。
+两端均支持 `variant="capsule"`、`variant="enclosed"` 与 `variant="outline"`。RadioGroup 的 `size` 支持 `xs / sm / md / lg / xl`，联动调整分段高度、字号、内边距与最小宽度比例；普通圆形 Radio 不随 size 缩放。未设置时继承表单/全局尺寸，最终默认为 md。Group 的 variant 优先于子项。
 
 <demo src="./__demos__/button-sizes.vue"></demo>
 
@@ -171,7 +179,9 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 | model-value (v-model) | 受控值 | string \| number \| boolean \| null | undefined |
 | default-value         | 非受控初始值                    | string \| number \| boolean \| null       | null      |
 | value                 | 选项的`value`                   | `string\|number\|boolean` | `true`    |
-| variant               | 单选的类型                      | `'radio'\|'button'`       | `'radio'` |
+| variant               | 单选外观变体                  | `'default'\|'capsule'\|'enclosed'\|'outline'` | `'default'` |
+| size | 分段控件尺寸；未设置时继承分组或表单 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled              | 是否禁用；未设置时继承表单/分组 | boolean                   | undefined |
 | readonly              | 是否只读；未设置时继承表单/分组 | boolean                   | undefined |
 | error                 | 错误态；未设置时继承表单/分组   | boolean                   | undefined |
@@ -242,10 +252,12 @@ checked-icon、unchecked-icon 在两端都可用。default 接收 { checked, dis
 | --------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------- |
 | model-value (v-model) | 受控值 | string \| number \| boolean \| null | undefined |
 | default-value         | 非受控初始值                                                | string \| number \| boolean \| null                                                                                              | null           |
-| variant               | 单选框组的类型                                              | `'radio'\|'button'`                                                                                     | `'radio'`      |
+| variant               | 单选框组的外观变体                                          | `'default'\|'capsule'\|'enclosed'\|'outline'`                                                                      | `'default'`    |
 | size                  | 单选框组的尺寸                                              | `'xs'\|'sm'\|'md'\|'lg'\|'xl'`                                                                          | `-`            |
+| status | 组内选中项的语义色彩状态；省略保持默认外观 | `SemanticStatus` | undefined |
 | options               | 选项；传入时替代默认插槽                                    | Array<string \| number \| boolean \| RadioOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined`    |
 | orientation           | 单选组内选项的横纵排列，默认 horizontal；不表示文字阅读方向 | `'horizontal'\|'vertical'`                                                                              | `'horizontal'` |
+| block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                 | undefined      |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                 | undefined      |
 | error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                 | undefined      |
@@ -338,6 +350,30 @@ import type { RadioProps, RadioGroupProps, RadioEmits, RadioGroupEmits, RadioSlo
 | `--c-radio-label-gap` | `var(--c-spacing-4)` | `margin-inline-start` |
 | `--c-radio-label-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-radio-label-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
+| `--c-radio-status-danger-bg-color` | `var(--c-radio-status-danger-color)` | `background` |
+| `--c-radio-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `color` |
+| `--c-radio-status-danger-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-radio-status-default-bg-color` | `var(--c-radio-status-default-color)` | `background` |
+| `--c-radio-status-default-color` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background`, `color` |
+| `--c-radio-status-default-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-radio-status-info-bg-color` | `var(--c-radio-status-info-color)` | `background` |
+| `--c-radio-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `color` |
+| `--c-radio-status-info-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-radio-status-primary-bg-color` | `var(--c-radio-status-primary-color)` | `background` |
+| `--c-radio-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `color` |
+| `--c-radio-status-primary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-radio-status-secondary-bg-color` | `var(--c-radio-status-secondary-color)` | `background` |
+| `--c-radio-status-secondary-color` | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | `background`, `color` |
+| `--c-radio-status-secondary-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-radio-status-success-bg-color` | `var(--c-radio-status-success-color)` | `background` |
+| `--c-radio-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `color` |
+| `--c-radio-status-success-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-radio-status-tertiary-bg-color` | `var(--c-radio-status-tertiary-color)` | `background` |
+| `--c-radio-status-tertiary-color` | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | `background`, `color` |
+| `--c-radio-status-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-radio-status-warning-bg-color` | `var(--c-radio-status-warning-color)` | `background` |
+| `--c-radio-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `color` |
+| `--c-radio-status-warning-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 
 </div>
 

@@ -1,7 +1,10 @@
-import { componentSizes, semanticStatuses } from '../_utils/constant'
 import { type PropType } from 'vue'
-import type { ComponentSize, SemanticStatus } from '../_utils/constant'
+import { componentSizes, controlShapes, semanticStatuses } from '../_utils/constant'
+import type { ComponentSize, ControlShape, SemanticStatus } from '../_utils/constant'
 import { buttonVariants, type ButtonVariant } from './variant'
+
+export const buttonGroupShapes = controlShapes
+export type ButtonGroupShape = ControlShape
 
 export const buttonGroupProps = {
   /**
@@ -27,6 +30,14 @@ export const buttonGroupProps = {
     type: String as PropType<ButtonVariant>,
     default: 'outline',
     validator: (value: ButtonVariant) => buttonVariants.includes(value),
+  },
+  /**
+   * 按钮组几何形状
+   */
+  shape: {
+    type: String as PropType<ButtonGroupShape>,
+    default: 'default',
+    validator: (value: ButtonGroupShape) => buttonGroupShapes.includes(value),
   },
   /**
    * 自定义背景色

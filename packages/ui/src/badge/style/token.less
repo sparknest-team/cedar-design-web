@@ -1,4 +1,4 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
 :root {
   --c-badge-font-weight: var(--c-sys-font-weight-medium);
 
@@ -61,8 +61,8 @@
   // status
   --c-badge-bg-color: rgb(var(--c-danger-7));
   --c-badge-text-color: var(--c-sys-color-content-on-dark);
-  --c-badge-status-default-bg-color: #e0e0e0;
-  --c-badge-status-default-text-color: var(--c-sys-color-content-on-bright);
+  --c-badge-status-default-bg-color: var(--c-color-black);
+  --c-badge-status-default-text-color: var(--c-sys-color-content-on-dark);
   --c-badge-status-info-bg-color: var(--c-sys-color-status-info);
   --c-badge-status-info-text-color: var(--c-sys-color-content-on-dark);
   --c-badge-status-success-bg-color: var(--c-sys-color-status-success);
@@ -73,9 +73,9 @@
   --c-badge-status-danger-text-color: var(--c-sys-color-content-on-dark);
   --c-badge-status-primary-bg-color: var(--c-sys-color-action-primary);
   --c-badge-status-primary-text-color: var(--c-sys-color-content-on-dark);
-  --c-badge-status-secondary-bg-color: rgb(var(--c-gray-6));
+  --c-badge-status-secondary-bg-color: rgb(var(--c-gray-7));
   --c-badge-status-secondary-text-color: var(--c-sys-color-content-on-dark);
-  --c-badge-status-tertiary-bg-color: rgb(var(--c-gray-7));
+  --c-badge-status-tertiary-bg-color: rgb(var(--c-gray-6));
   --c-badge-status-tertiary-text-color: var(--c-sys-color-content-on-dark);
 
   // variant=outline
@@ -88,14 +88,102 @@
   --c-badge-variant-outline-status-primary-text-color: var(--c-sys-color-content-brand);
   --c-badge-variant-outline-status-default-text-color: var(--c-sys-color-content-primary);
   --c-badge-variant-outline-status-secondary-text-color: var(--c-sys-color-content-secondary);
-  --c-badge-variant-outline-status-tertiary-text-color: var(--c-sys-color-content-secondary);
+  --c-badge-variant-outline-status-tertiary-text-color: var(--c-sys-color-content-tertiary);
+
+  // variant=tonal
+  --c-badge-variant-tonal-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent);
+  --c-badge-variant-tonal-text-color: var(--c-sys-color-content-danger);
+  --c-badge-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent);
+  --c-badge-variant-tonal-status-info-text-color: var(--c-sys-color-content-info);
+  --c-badge-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-success) 12%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-success-text-color: var(--c-sys-color-content-success);
+  --c-badge-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-warning) 12%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-warning-text-color: var(--c-sys-color-content-warning);
+  --c-badge-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-danger) 12%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-danger-text-color: var(--c-sys-color-content-danger);
+  --c-badge-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-brand) 12%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-primary-text-color: var(--c-sys-color-content-brand);
+  --c-badge-variant-tonal-status-default-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-primary) 8%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-default-text-color: var(--c-sys-color-content-primary);
+  --c-badge-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-secondary) 7%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-secondary-text-color: var(--c-sys-color-content-secondary);
+  --c-badge-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-tertiary) 5%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-tertiary-text-color: var(--c-sys-color-content-tertiary);
   --c-badge-border-color: var(--c-sys-color-surface-default);
   --c-badge-offset: 2px;
   --c-badge-ring-width: 2px;
 }
 
-:root[cedar-theme="dark"] {
-  --c-badge-bg-color: rgb(var(--c-danger-4));
-  --c-badge-status-danger-bg-color: rgb(var(--c-danger-4));
-  --c-badge-status-tertiary-text-color: var(--c-sys-color-content-on-bright);
+:root[cedar-theme='dark'] {
+  --c-badge-status-default-bg-color: rgb(var(--c-gray-9));
+  --c-badge-status-default-text-color: var(--c-sys-color-content-on-bright);
+  --c-badge-status-secondary-bg-color: rgb(var(--c-gray-4));
+  --c-badge-status-tertiary-bg-color: rgb(var(--c-gray-2));
+  --c-badge-status-tertiary-text-color: var(--c-sys-color-content-primary);
+  --c-badge-status-danger-bg-color: var(--c-sys-color-status-danger);
+  --c-badge-variant-tonal-bg-color: color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent);
+  --c-badge-variant-tonal-status-default-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 12%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-brand) 18%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 8%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 4%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent);
+  --c-badge-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-success) 18%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-warning) 18%,
+    transparent
+  );
+  --c-badge-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-danger) 18%,
+    transparent
+  );
 }

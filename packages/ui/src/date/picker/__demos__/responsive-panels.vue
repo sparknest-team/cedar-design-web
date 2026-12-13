@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { ref } from "vue";
-const selected = ref("2026-10-20 09:30:00");
-const selectedRange = ref(["2026-10-20 09:30:00", "2026-10-22 18:00:00"]);
-const position = ref<"left" | "right" | "bottom">("left");
-const positions = ["left", "right", "bottom"].map((value) => ({
+import { ref } from 'vue'
+
+const selected = ref('2026-10-20 09:30:00')
+const selectedRange = ref(['2026-10-20 09:30:00', '2026-10-22 18:00:00'])
+const position = ref<'left' | 'right' | 'bottom'>('left')
+const positions = ['left', 'right', 'bottom'].map((value) => ({
   label: value,
   value,
-}));
-const types = ["date", "month", "year"] as const;
-const shortcuts = [{ label: "本月工作日范围", value: "2026-10-20 09:30:00" }];
+}))
+const types = ['date', 'month', 'year'] as const
+const shortcuts = [{ label: '本月工作日范围', value: '2026-10-20 09:30:00' }]
 const rangeShortcuts = [
   {
-    label: "本月工作日范围",
-    value: ["2026-10-20 09:30:00", "2026-10-22 18:00:00"],
+    label: '本月工作日范围',
+    value: ['2026-10-20 09:30:00', '2026-10-22 18:00:00'],
   },
-];
+]
 </script>
 <template>
   <div>
@@ -23,16 +24,12 @@ const rangeShortcuts = [
         v-model="position"
         aria-label="独立面板快捷位置"
         :options="positions"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </c-form-item>
 
-    <section
-      v-for="type in types"
-      :key="type"
-      :aria-label="'独立 ' + type + ' 面板'"
-    >
+    <section v-for="type in types" :key="type" :aria-label="'独立 ' + type + ' 面板'">
       <h4>{{ type }} · DatePicker / DateRangePicker</h4>
       <c-date-picker :type="type" :disable-confirm="false" />
       <c-date-range-picker :type="type" :disable-confirm="false" />

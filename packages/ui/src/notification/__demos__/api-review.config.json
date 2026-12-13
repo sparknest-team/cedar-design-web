@@ -19,7 +19,7 @@
       "description": "图标",
       "type": "RenderFunction",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "id",
@@ -41,22 +41,34 @@
       "description": "样式类名",
       "type": "ClassName",
       "defaultValue": "-",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "position",
-      "description": "位置",
+      "description": "通知自身在可视区域中的物理角落，默认 top-right；四角使用上下在前的 kebab-case 拼写",
       "type": "'top-left'|'top-right'|'bottom-left'|'bottom-right'",
-      "defaultValue": "-",
+      "defaultValue": "top-right",
       "kind": "enum",
-      "options": [
-        "top-left",
-        "top-right",
-        "bottom-left",
-        "bottom-right"
-      ],
-      "initial": "top-left"
+      "options": ["top-left", "top-right", "bottom-left", "bottom-right"],
+      "initial": "top-right"
+    },
+    {
+      "name": "status",
+      "description": "语义状态（.error() 快捷方法默认映射为 'danger'）",
+      "type": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": ["default", "info", "success", "warning", "danger"],
+      "initial": "default"
+    },
+    {
+      "name": "variant",
+      "description": "视觉变体",
+      "type": "\"default\" | \"standard\" | \"text\" | \"outline\" | \"tonal\"",
+      "defaultValue": "'standard'",
+      "kind": "enum",
+      "options": ["default", "standard", "text", "outline", "tonal"],
+      "initial": "standard"
     },
     {
       "name": "show-icon",
@@ -73,13 +85,6 @@
       "kind": "boolean"
     },
     {
-      "name": "closeButtonAriaLabel",
-      "description": "关闭按钮的无障碍名称",
-      "type": "string",
-      "defaultValue": "Close notification",
-      "kind": "string"
-    },
-    {
       "name": "duration",
       "description": "显示的持续时间，单位为 ms",
       "type": "number",
@@ -91,42 +96,35 @@
       "description": "底部内容",
       "type": "RenderFunction",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "close-icon",
       "description": "关闭按钮图标",
       "type": "RenderFunction",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "close-icon-element",
       "description": "关闭按钮元素",
       "type": "RenderFunction",
       "defaultValue": "-",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "close-button-aria-label",
+      "description": "关闭按钮的无障碍名称",
+      "type": "string",
+      "defaultValue": "'Close notification'",
+      "kind": "string"
     },
     {
       "name": "on-close",
       "description": "关闭时的回调函数",
       "type": "(id: number | string) => void",
       "defaultValue": "-",
-      "kind": "callback"
-    },
-    {
-      "name": "type",
-      "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
-      "defaultValue": "'info'",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "enum",
-      "options": [
-        "info",
-        "success",
-        "warning",
-        "error"
-      ],
-      "initial": "info"
+      "kind": "scenario"
     },
     {
       "name": "reset-on-update",
@@ -134,13 +132,6 @@
       "defaultValue": "false",
       "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
-    },
-    {
-      "name": "close-button-aria-label",
-      "type": "string",
-      "defaultValue": "'Close notification'",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
     }
   ],
   "events": [],
@@ -176,26 +167,29 @@
       "demos": []
     },
     {
+      "name": "default",
+      "kind": "method",
+      "demos": ["variants.en-US.vue", "variants.vue"]
+    },
+    {
       "name": "info",
       "kind": "method",
-      "demos": [
-        "basic.vue"
-      ]
+      "demos": ["basic.vue", "variants.en-US.vue", "variants.vue"]
     },
     {
       "name": "success",
       "kind": "method",
-      "demos": []
+      "demos": ["variants.en-US.vue", "variants.vue"]
     },
     {
       "name": "warning",
       "kind": "method",
-      "demos": []
+      "demos": ["variants.en-US.vue", "variants.vue"]
     },
     {
       "name": "error",
       "kind": "method",
-      "demos": []
+      "demos": ["variants.en-US.vue", "variants.vue"]
     },
     {
       "name": "remove",
@@ -209,6 +203,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

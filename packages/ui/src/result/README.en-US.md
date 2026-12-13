@@ -79,34 +79,34 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                           | Default / condition                  | Affected styles             |
-| ---------------------------------- | ------------------------------------ | --------------------------- |
-| `--c-result-background`            | `var(--c-color-bg-white)`            | `background-color`          |
-| `--c-result-border-radius`         | `var(--c-border-radius-md)`          | `border-radius`             |
-| `--c-result-content-margin`        | `var(--c-spacing-8) 0 0`             | `margin`                    |
-| `--c-result-danger-border-color`   | `var(--c-color-danger-light-3)`      | `border-color`              |
-| `--c-result-danger-color`          | `var(--c-sys-color-content-danger)`  | `fill`                      |
-| `--c-result-empty-border-color`    | `rgb(var(--c-gray-2))`               | `border-color`              |
-| `--c-result-empty-color`           | `rgb(var(--c-gray-5))`               | `fill`                      |
-| `--c-result-extra-margin`          | `var(--c-spacing-8) 0 0`             | `margin`                    |
-| `--c-result-image-size`            | `80px`                               | `border`, `height`, `width` |
-| `--c-result-info-border-color`     | `var(--c-color-primary-light-3)`     | `border-color`              |
-| `--c-result-info-color`            | `var(--c-color-info)`                | `fill`                      |
-| `--c-result-padding`               | `var(--c-spacing-10)`                | `padding`                   |
-| `--c-result-question-border-color` | `rgb(var(--c-gray-2))`               | `border-color`              |
-| `--c-result-question-color`        | `rgb(var(--c-gray-6))`               | `fill`                      |
-| `--c-result-subtitle-color`        | `var(--c-color-text-2)`              | `color`                     |
-| `--c-result-subtitle-font-size`    | `var(--c-font-size-body-3)`          | `font-size`                 |
-| `--c-result-subtitle-line-height`  | `1.5715`                             | `line-height`               |
-| `--c-result-subtitle-margin`       | `var(--c-spacing-4) 0 0`             | `margin`                    |
-| `--c-result-success-border-color`  | `var(--c-color-success-light-3)`     | `border-color`              |
-| `--c-result-success-color`         | `var(--c-sys-color-content-success)` | `fill`                      |
-| `--c-result-title-color`           | `var(--c-color-text-1)`              | `color`                     |
-| `--c-result-title-font-size`       | `var(--c-font-size-title-1)`         | `font-size`                 |
-| `--c-result-title-font-weight`     | `var(--c-font-weight-500)`           | `font-weight`               |
-| `--c-result-title-margin`          | `var(--c-spacing-7) 0 0`             | `margin`                    |
-| `--c-result-warning-border-color`  | `var(--c-color-warning-light-3)`     | `border-color`              |
-| `--c-result-warning-color`         | `var(--c-sys-color-content-warning)` | `fill`                      |
+| Variable                           | Default / condition                                                         | Affected styles             |
+| ---------------------------------- | --------------------------------------------------------------------------- | --------------------------- |
+| `--c-result-background`            | `var(--c-sys-color-surface-default)`                                        | `background-color`          |
+| `--c-result-border-radius`         | `var(--c-border-radius-md)`                                                 | `border-radius`             |
+| `--c-result-content-margin`        | `var(--c-spacing-8) 0 0`                                                    | `margin`                    |
+| `--c-result-danger-border-color`   | `color-mix(in srgb, var(--c-sys-color-status-danger) 30%, transparent)`     | `border-color`              |
+| `--c-result-danger-color`          | `var(--c-sys-color-content-danger)`                                         | `fill`                      |
+| `--c-result-empty-border-color`    | `color-mix(in srgb, var(--c-sys-color-content-tertiary) 24%, transparent)`  | `border-color`              |
+| `--c-result-empty-color`           | `var(--c-sys-color-content-tertiary)`                                       | `fill`                      |
+| `--c-result-extra-margin`          | `var(--c-spacing-8) 0 0`                                                    | `margin`                    |
+| `--c-result-image-size`            | `80px`                                                                      | `border`, `height`, `width` |
+| `--c-result-info-border-color`     | `color-mix(in srgb, var(--c-sys-color-status-info) 30%, transparent)`       | `border-color`              |
+| `--c-result-info-color`            | `var(--c-sys-color-content-info)`                                           | `fill`                      |
+| `--c-result-padding`               | `var(--c-spacing-10)`                                                       | `padding`                   |
+| `--c-result-question-border-color` | `color-mix(in srgb, var(--c-sys-color-content-secondary) 24%, transparent)` | `border-color`              |
+| `--c-result-question-color`        | `var(--c-sys-color-content-secondary)`                                      | `fill`                      |
+| `--c-result-subtitle-color`        | `var(--c-sys-color-content-secondary)`                                      | `color`                     |
+| `--c-result-subtitle-font-size`    | `var(--c-font-size-body-3)`                                                 | `font-size`                 |
+| `--c-result-subtitle-line-height`  | `1.5715`                                                                    | `line-height`               |
+| `--c-result-subtitle-margin`       | `var(--c-spacing-4) 0 0`                                                    | `margin`                    |
+| `--c-result-success-border-color`  | `color-mix(in srgb, var(--c-sys-color-status-success) 30%, transparent)`    | `border-color`              |
+| `--c-result-success-color`         | `var(--c-sys-color-content-success)`                                        | `fill`                      |
+| `--c-result-title-color`           | `var(--c-sys-color-content-primary)`                                        | `color`                     |
+| `--c-result-title-font-size`       | `var(--c-font-size-title-1)`                                                | `font-size`                 |
+| `--c-result-title-font-weight`     | `var(--c-font-weight-500)`                                                  | `font-weight`               |
+| `--c-result-title-margin`          | `var(--c-spacing-7) 0 0`                                                    | `margin`                    |
+| `--c-result-warning-border-color`  | `color-mix(in srgb, var(--c-sys-color-status-warning) 30%, transparent)`    | `border-color`              |
+| `--c-result-warning-color`         | `var(--c-sys-color-content-warning)`                                        | `fill`                      |
 
 </div>
 
@@ -114,7 +114,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-result-background: var(--c-color-bg-white);
+  --c-result-background: var(--c-sys-color-surface-default);
 }
 ```
 

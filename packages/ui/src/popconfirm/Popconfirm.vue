@@ -34,10 +34,10 @@
         >
           <span :class="`${prefixCls}-icon`">
             <slot name="icon">
-              <icon-info-circle-fill v-if="type === 'info'" />
-              <icon-check-circle-fill v-else-if="type === 'success'" />
-              <icon-exclamation-circle-fill v-else-if="type === 'warning'" />
-              <icon-close-circle-fill v-else-if="type === 'error'" />
+              <icon-info-circle-fill v-if="status === 'info'" />
+              <icon-check-circle-fill v-else-if="status === 'success'" />
+              <icon-exclamation-circle-fill v-else-if="status === 'warning'" />
+              <icon-close-circle-fill v-else-if="status === 'danger'" />
             </slot>
           </span>
           <span :id="contentId" :class="`${prefixCls}-content`">

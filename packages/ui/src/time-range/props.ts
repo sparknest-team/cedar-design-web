@@ -32,11 +32,6 @@ export const timeRangeProps = {
   separator: { type: String, default: ' ~ ' },
   /** 浮动提示；有 Form 外置标签时不启用。 */
   hint: fieldDecoratorProps.hint,
-  /** 是否显示边框或底线。 */
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
   /** 最早可选时间，HH:mm 或 HH:mm:ss，包含端点。 */
   min: String,
   /** 最晚可选时间，HH:mm 或 HH:mm:ss，包含端点。 */
@@ -65,6 +60,7 @@ export const timeRangeProps = {
     type: String as PropType<ComponentSize>,
     validator: (value: ComponentSize) => componentSizes.includes(value),
   },
+  status: fieldDecoratorProps.status,
   /**
    * @zh 输入框变体
    * @en Input variant
@@ -73,7 +69,7 @@ export const timeRangeProps = {
    */
   variant: {
     type: String as PropType<FormControlVariant>,
-    default: 'outline',
+    default: undefined,
     validator: (value: FormControlVariant) => formControlVariants.includes(value),
   },
   placeholder: {

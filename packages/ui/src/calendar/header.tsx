@@ -1,15 +1,14 @@
-import { defineComponent, computed, PropType } from 'vue'
-import type { Dayjs } from 'dayjs'
-import Select from '../select'
-import Button from '../button'
-import Radio from '../radio'
+import { computed, defineComponent, PropType } from 'vue'
 import { IconLeft } from '@cedar-design/icons-vue/icon-left'
 import { IconRight } from '@cedar-design/icons-vue/icon-right'
+import type { Dayjs } from 'dayjs'
 import { getNow } from '../_utils/date'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isArray } from '../_utils/is'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
+import Button from '../button'
 import { useI18n } from '../locale'
-
+import Radio from '../radio'
+import Select from '../select'
 
 const { name } = createNamespace('header')
 
@@ -79,12 +78,14 @@ export default defineComponent({
     // const getKeyboardEvents = useKeyboardEvent();
     const prefixCls = getPrefixCls('calendar')
     const { t } = useI18n()
-    const modesOptions = computed(() => isArray(props.modes)
-      ? props.modes.map((m) => ({
-          label: t(`datePicker.view.${m}`),
-          value: m,
-        }))
-      : [])
+    const modesOptions = computed(() =>
+      isArray(props.modes)
+        ? props.modes.map((m) => ({
+            label: t(`datePicker.view.${m}`),
+            value: m,
+          }))
+        : [],
+    )
 
     const isSelectHeaderType = props.headerType === 'select'
 
@@ -161,7 +162,7 @@ export default defineComponent({
         <div class={`${prefixCls}-header-right`}>
           <Radio.Group
             size="sm"
-            variant="button"
+            variant="enclosed"
             options={modesOptions.value}
             onChange={props.onModeChange}
             modelValue={props.mode}

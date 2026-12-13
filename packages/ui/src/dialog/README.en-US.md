@@ -156,7 +156,7 @@ Dividers follow Card and are disabled by default. Enable them separately with `t
 | `title`                   | Title                                                                                                         | `string`                           | `-`          |
 | `message`                 | Message content; the default slot is also supported                                                           | `string`                           | `-`          |
 | `message-align`           | Message alignment                                                                                             | `'left' \| 'center' \| 'right'`    | `'left'`     |
-| `type`                    | Status icon: `info`, `success`, `warning` or `error`                                                          | `string`                           | `-`          |
+| `status`                  | Status icon: `info`, `success`, `warning` or `danger`                                                         | `DialogStatus`                     | `-`          |
 | `simple`                  | Compact layout with a centered footer                                                                         | `boolean`                          | `false`      |
 | `width`                   | Width                                                                                                         | `number \| string`                 | `-`          |
 | `top`                     | Top offset; ignored when `align-center` is enabled                                                            | `number \| string`                 | `-`          |
@@ -249,18 +249,18 @@ Accepts the component props in camelCase, plus:
 
 ### DialogMethod
 
-| Method                             | Description                                      | Returns                                |
-| ---------------------------------- | ------------------------------------------------ | -------------------------------------- |
-| `Dialog.open(config)`              | Open a dialog                                    | `Promise<DialogAction> & DialogReturn` |
-| `Dialog.confirm(config)`           | Confirmation dialog; defaults to `type: warning` | As above                               |
-| `Dialog.alert(config)`             | Alert dialog without a cancel button             | As above                               |
-| `Dialog.info(config)`              | Information dialog                               | As above                               |
-| `Dialog.success(config)`           | Success dialog                                   | As above                               |
-| `Dialog.warning(config)`           | Warning dialog                                   | As above                               |
-| `Dialog.error(config)`             | Error dialog                                     | As above                               |
-| `Dialog.close()`                   | Close the latest functional dialog               | `void`                                 |
-| `Dialog.setDefaultOptions(config)` | Set default programmatic options                 | `void`                                 |
-| `Dialog.resetDefaultOptions()`     | Reset default programmatic options               | `void`                                 |
+| Method                             | Description                                          | Returns                                |
+| ---------------------------------- | ---------------------------------------------------- | -------------------------------------- |
+| `Dialog.open(config)`              | Open a dialog                                        | `Promise<DialogAction> & DialogReturn` |
+| `Dialog.confirm(config)`           | Confirmation dialog; defaults to `status: 'warning'` | As above                               |
+| `Dialog.alert(config)`             | Alert dialog without a cancel button                 | As above                               |
+| `Dialog.info(config)`              | Information dialog                                   | As above                               |
+| `Dialog.success(config)`           | Success dialog                                       | As above                               |
+| `Dialog.warning(config)`           | Warning dialog                                       | As above                               |
+| `Dialog.error(config)`             | Error dialog (maps to `status: 'danger'`)            | As above                               |
+| `Dialog.close()`                   | Close the latest functional dialog                   | `void`                                 |
+| `Dialog.setDefaultOptions(config)` | Set default programmatic options                     | `void`                                 |
+| `Dialog.resetDefaultOptions()`     | Reset default programmatic options                   | `void`                                 |
 
 ### DialogReturn
 
@@ -278,7 +278,7 @@ import type {
   DialogMethod,
   DialogReturn,
   DialogService,
-  DialogType,
+  DialogStatus,
 } from '@cedar-design/ui-vue'
 ```
 

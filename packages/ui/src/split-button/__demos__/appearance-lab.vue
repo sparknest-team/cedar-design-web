@@ -1,45 +1,33 @@
 <script setup lang="ts">
-import { reactive } from "vue";
-import type { ComponentSize, SemanticStatus } from "../../_utils/constant";
-import { Message } from "@cedar-design/ui-vue";
-const publish = () => {
-  Message.info("发布成功");
-};
-const handleSelect = (_value: unknown, option: { label?: unknown }) => {
-  Message.info(String(option.label));
-};
-const __demoAppearance = reactive<{
-  status: SemanticStatus;
-  size: ComponentSize;
-}>({
-  status: "default",
-  size: "md",
-});
+import { computed as demoComputed, ref as demoRef, reactive } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+import type { ComponentSize, SemanticStatus } from '../../_utils/constant'
 
-import { computed as demoComputed, ref as demoRef } from "vue";
+const publish = () => {
+  Message.info('发布成功')
+}
+const handleSelect = (_value: unknown, option: { label?: unknown }) => {
+  Message.info(String(option.label))
+}
+const __demoAppearance = reactive<{
+  status: SemanticStatus
+  size: ComponentSize
+}>({
+  status: 'default',
+  size: 'md',
+})
 
 const demoCompareFields = [
   {
-    name: "status",
-    values: [
-      "default",
-      "primary",
-      "secondary",
-      "tertiary",
-      "info",
-      "success",
-      "warning",
-      "danger",
-    ],
+    name: 'status',
+    values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'],
   },
-  { name: "size", values: ["xs", "sm", "md", "lg", "xl"] },
-];
-const demoCompareAxis = demoRef("status");
+  { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+]
+const demoCompareAxis = demoRef('status')
 const demoComparedOptions = demoComputed(
-  () =>
-    demoCompareFields.find((field) => field.name === demoCompareAxis.value)
-      ?.values ?? [],
-);
+  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
+)
 </script>
 <template>
   <c-space direction="column" align="flex-start" :size="16">
@@ -72,12 +60,14 @@ const demoComparedOptions = demoComputed(
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </c-form-item>
     </c-form>
-    <p class="demo-config-comparison-hint">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</p>
+    <p class="demo-config-comparison-hint">
+      选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
+    </p>
     <c-radio-group
       v-model="demoCompareAxis"
       aria-label="对比配置"

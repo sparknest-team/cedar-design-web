@@ -58,9 +58,7 @@
       "kind": "boolean"
     }
   ],
-  "events": [
-    "click"
-  ],
+  "events": ["click"],
   "scenarios": [
     {
       "name": "default",
@@ -69,6 +67,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

@@ -122,13 +122,20 @@ permalink: /guide/design-token-reference/
 | `--c-alert-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
 | `--c-alert-close-duration` | 公开 | `var(--c-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 | `--c-alert-close-margin-left` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`margin-inline-start` |
+| `--c-alert-default-danger-bg` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-default-default-bg` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-alert-default-default-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-alert-default-info-bg` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-default-solid-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-alert-default-success-bg` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
+| `--c-alert-default-warning-bg` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
 | `--c-alert-font-size-content` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
-| `--c-alert-font-size-title` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size`、`min-height` |
+| `--c-alert-font-size-title` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size`, `min-height` |
 | `--c-alert-font-weight-title` | 公开 | `var(--c-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
 | `--c-alert-icon-margin-right` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`margin-inline-end` |
 | `--c-alert-icon-size` | 公开 | `16px` | 本组件 CSS<br>`font-size` |
 | `--c-alert-line-height` | 公开 | `1.5715` | 本组件 CSS<br>`line-height` |
-| `--c-alert-line-height-title` | 公开 | `1.5` | 本组件 CSS<br>`line-height`、`min-height` |
+| `--c-alert-line-height-title` | 公开 | `1.5` | 本组件 CSS<br>`line-height`, `min-height` |
 | `--c-alert-outline-danger-border` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-color` |
 | `--c-alert-outline-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-outline-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
@@ -158,13 +165,13 @@ permalink: /guide/design-token-reference/
 | `--c-alert-standard-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-default-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-gray-2)) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--c-alert-standard-default-border` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--c-alert-standard-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-standard-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
-| `--c-alert-standard-info-border` | 公开 | `rgb(var(--c-blue-3))` | 本组件 CSS<br>`border-color` |
+| `--c-alert-standard-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-info-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-standard-info-border` | 公开 | `rgb(var(--c-info-3))` | 本组件 CSS<br>`border-color` |
 | `--c-alert-standard-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -179,23 +186,23 @@ permalink: /guide/design-token-reference/
 | `--c-alert-standard-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
 | `--c-alert-standard-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-alert-title-margin-bottom` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`margin-top` |
-| `--c-alert-tonal-danger-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-danger-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-danger-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-danger-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-danger-icon` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-danger-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-default-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-default-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-default-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-blue-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-info-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-info-icon` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-info-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-success-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-success-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-success-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-success-icon` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-success-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-alert-tonal-warning-bg` | 公开 | `color-mix(in srgb, rgb(var(--c-warning-1)) 45%, var(--c-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--c-alert-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-alert-tonal-warning-content` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-warning-icon` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
 | `--c-alert-tonal-warning-title` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -313,9 +320,9 @@ permalink: /guide/design-token-reference/
 | `--c-back-top-bottom` | 公开 | `40px` | 本组件 CSS<br>`bottom` |
 | `--c-back-top-button-border-radius` | 公开 | `50%` | 本组件 CSS<br>`border-radius` |
 | `--c-back-top-button-size` | 公开 | `var(--c-sys-control-touch-target)` | 本组件 CSS<br>`height`, `width` |
-| `--c-back-top-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
-| `--c-back-top-focus-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-back-top-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-back-top-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--c-back-top-focus-offset` | 公开 | `2px` | 待审查，不应依赖 |
+| `--c-back-top-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-back-top-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--c-back-top-hover-background` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
 | `--c-back-top-icon-size` | 公开 | `20px` | 本组件 CSS<br>`height`, `width` |
@@ -333,7 +340,7 @@ permalink: /guide/design-token-reference/
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--c-badge-bg-color` | 公开 | `rgb(var(--c-danger-7))`<br>`rgb(var(--c-danger-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-bg-color` | 公开 | `rgb(var(--c-danger-7))` | 本组件 CSS<br>`background-color` |
 | `--c-badge-border-color` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background-color`, `box-shadow` |
 | `--c-badge-description-size-lg-font-size` | 公开 | `var(--c-sys-font-size-lg)` | 本组件 CSS<br>`font-size` |
 | `--c-badge-description-size-md-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
@@ -384,20 +391,20 @@ permalink: /guide/design-token-reference/
 | `--c-badge-size-xs-padding` | 公开 | `0 var(--c-sys-space-3)` | 本组件 CSS<br>`padding` |
 | `--c-badge-size-xs-scale` | 公开 | `0.6667` | 本组件 CSS<br>`transform` |
 | `--c-badge-size-xs-space` | 公开 | `0px` | 本组件 CSS<br>`margin-inline` |
-| `--c-badge-status-danger-bg-color` | 公开 | `rgb(var(--c-danger-7))`<br>`rgb(var(--c-danger-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-status-danger-bg-color` | 公开 | `rgb(var(--c-danger-7))`<br>`var(--c-sys-color-status-danger)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-badge-status-danger-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-badge-status-default-bg-color` | 公开 | `#e0e0e0` | 本组件 CSS<br>`background-color` |
-| `--c-badge-status-default-text-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
+| `--c-badge-status-default-bg-color` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-status-default-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
 | `--c-badge-status-info-bg-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
 | `--c-badge-status-info-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 | `--c-badge-status-primary-bg-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background-color` |
 | `--c-badge-status-primary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-badge-status-secondary-bg-color` | 公开 | `rgb(var(--c-gray-6))` | 本组件 CSS<br>`background-color` |
+| `--c-badge-status-secondary-bg-color` | 公开 | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-badge-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 | `--c-badge-status-success-bg-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
 | `--c-badge-status-success-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-badge-status-tertiary-bg-color` | 公开 | `rgb(var(--c-gray-7))` | 本组件 CSS<br>`background-color` |
-| `--c-badge-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-badge-status-tertiary-bg-color` | 公开 | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
 | `--c-badge-status-warning-bg-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
 | `--c-badge-status-warning-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 | `--c-badge-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
@@ -408,9 +415,27 @@ permalink: /guide/design-token-reference/
 | `--c-badge-variant-outline-status-primary-text-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`border`, `color` |
 | `--c-badge-variant-outline-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`border`, `color` |
 | `--c-badge-variant-outline-status-success-text-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`border`, `color` |
-| `--c-badge-variant-outline-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`border`, `color` |
+| `--c-badge-variant-outline-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`border`, `color` |
 | `--c-badge-variant-outline-status-warning-text-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`border`, `color` |
 | `--c-badge-variant-outline-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`border`, `color` |
+| `--c-badge-variant-tonal-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-danger-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-danger-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-default-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-default-text-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-info-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-info-text-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-primary-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-brand) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-primary-text-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-secondary-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-success-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-success-text-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-tertiary-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-status-warning-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-badge-variant-tonal-status-warning-text-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-badge-variant-tonal-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 
 </div>
 
@@ -431,7 +456,7 @@ permalink: /guide/design-token-reference/
 | `--c-breadcrumb-link-text-color-hover` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--c-breadcrumb-margin-dropdown-icon-left` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`margin-inline-start` |
 | `--c-breadcrumb-margin-separator-horizontal` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`margin` |
-| `--c-breadcrumb-padding-text-horizontal` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`margin`, `padding` |
+| `--c-breadcrumb-padding-text-horizontal` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`margin`, `margin-inline-end`, `padding` |
 | `--c-breadcrumb-separator-color` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
 | `--c-breadcrumb-separator-font-size` | 公开 | `inherit` | 本组件 CSS<br>`font-size` |
 | `--c-breadcrumb-separator-margin` | 公开 | `0 var(--c-breadcrumb-margin-separator-horizontal)` | 本组件 CSS<br>`margin` |
@@ -457,19 +482,27 @@ permalink: /guide/design-token-reference/
 | `--c-button-content-gap` | 公开 | `var(--c-sys-space-3)` | 本组件 CSS<br>`gap` |
 | `--c-button-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background-color`, `color` |
 | `--c-button-danger-disabled-color` | 公开 | `rgb(var(--c-danger-3))`<br>`rgba(var(--c-danger-6), 0.5)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-danger-foreground-color` | 公开 | `var(--c-button-danger-color)` | 本组件 CSS<br>`color` |
-| `--c-button-danger-tonal-color` | 公开 | `rgb(var(--c-danger-1))` | 本组件 CSS<br>`background-color` |
-| `--c-button-default-color` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
+| `--c-button-danger-foreground-color` | 公开 | `var(--c-button-danger-color)`<br>`var(--c-sys-color-status-danger)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-danger-standard-text-color` | 公开 | `var(--c-button-danger-foreground-color)` | 本组件 CSS<br>`color` |
+| `--c-button-danger-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-danger-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-button-default-color` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-button-default-foreground-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-default-tonal-color` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
+| `--c-button-default-standard-text-color` | 公开 | `var(--c-button-default-foreground-color)` | 本组件 CSS<br>`color` |
+| `--c-button-default-state-layer-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-button-default-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-button-default-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-button-disabled-color` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-button-disabled-solid-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
 | `--c-button-disabled-text-color` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--c-button-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
+| `--c-button-focus-ring-color` | 公开 | `color-mix(in srgb, var(--c-button-focus-color) 45%, transparent)` | 本组件 CSS<br>`outline` |
+| `--c-button-focus-ring-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
+| `--c-button-focus-ring-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
 | `--c-button-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-info-disabled-color` | 公开 | `rgb(var(--c-blue-3))`<br>`rgba(var(--c-blue-6), 0.5)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-info-foreground-color` | 公开 | `var(--c-button-info-color)` | 本组件 CSS<br>`color` |
-| `--c-button-info-tonal-color` | 公开 | `rgb(var(--c-blue-1))` | 本组件 CSS<br>`background-color` |
+| `--c-button-info-disabled-color` | 公开 | `rgb(var(--c-info-3))`<br>`rgba(var(--c-info-6), 0.5)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-info-foreground-color` | 公开 | `var(--c-button-info-color)`<br>`var(--c-sys-color-status-info)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-info-standard-text-color` | 公开 | `var(--c-button-info-foreground-color)` | 本组件 CSS<br>`color` |
+| `--c-button-info-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-info-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-button-lg-height` | 公开 | `36px` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--c-button-lg-padding` | 公开 | `0 var(--c-sys-space-7)` | 本组件 CSS<br>`padding` |
 | `--c-button-loading-duration` | 公开 | `1s` | 本组件 CSS<br>`animation` |
@@ -480,12 +513,14 @@ permalink: /guide/design-token-reference/
 | `--c-button-plain-state-opacity-hover` | 公开 | `0.5` | 本组件 CSS<br>`opacity` |
 | `--c-button-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background-color`, `color` |
 | `--c-button-primary-disabled-color` | 公开 | `rgb(var(--c-primary-3))`<br>`rgba(var(--c-primary-6), 0.5)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-primary-foreground-color` | 公开 | `var(--c-button-primary-color)` | 本组件 CSS<br>`color` |
+| `--c-button-primary-foreground-color` | 公开 | `var(--c-button-primary-color)`<br>`var(--c-sys-color-action-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-primary-standard-text-color` | 公开 | `var(--c-button-primary-foreground-color)` | 本组件 CSS<br>`color` |
 | `--c-button-primary-state-layer-color` | 公开 | `var(--c-button-solid-state-layer-color)` | 本组件 CSS<br>`background-color` |
-| `--c-button-primary-tonal-color` | 公开 | `rgb(var(--c-primary-1))` | 本组件 CSS<br>`background-color` |
-| `--c-button-secondary-color` | 公开 | `rgb(var(--c-gray-6))` | 本组件 CSS<br>`background-color` |
-| `--c-button-secondary-foreground-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-button-secondary-tonal-color` | 公开 | `rgb(var(--c-gray-2))` | 本组件 CSS<br>`background-color` |
+| `--c-button-primary-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-primary-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-button-secondary-color` | 公开 | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-button-secondary-foreground-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-secondary-standard-text-color` | 公开 | `var(--c-button-secondary-foreground-color)` | 本组件 CSS<br>`color` |
+| `--c-button-secondary-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-button-sm-height` | 公开 | `28px` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--c-button-sm-padding` | 公开 | `0 var(--c-sys-space-5)` | 本组件 CSS<br>`padding` |
 | `--c-button-solid-state-layer-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color` |
@@ -496,17 +531,20 @@ permalink: /guide/design-token-reference/
 | `--c-button-state-opacity-hover` | 公开 | `0.08` | 本组件 CSS<br>`opacity` |
 | `--c-button-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color`, `color` |
 | `--c-button-success-disabled-color` | 公开 | `rgb(var(--c-success-3))`<br>`rgba(var(--c-success-6), 0.5)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-success-foreground-color` | 公开 | `var(--c-button-success-color)` | 本组件 CSS<br>`color` |
-| `--c-button-success-tonal-color` | 公开 | `rgb(var(--c-success-1))` | 本组件 CSS<br>`background-color` |
-| `--c-button-tertiary-color` | 公开 | `rgb(var(--c-gray-7))` | 本组件 CSS<br>`background-color` |
-| `--c-button-tertiary-foreground-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-button-success-foreground-color` | 公开 | `var(--c-button-success-color)`<br>`var(--c-sys-color-status-success)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-success-standard-text-color` | 公开 | `var(--c-button-success-foreground-color)` | 本组件 CSS<br>`color` |
+| `--c-button-success-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-success-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-button-tertiary-color` | 公开 | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-button-tertiary-foreground-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-tertiary-standard-text-color` | 公开 | `var(--c-button-tertiary-foreground-color)` | 本组件 CSS<br>`color` |
 | `--c-button-tertiary-state-layer-color` | 公开 | `var(--c-sys-color-content-on-bright)`<br>`var(--c-sys-color-content-on-dark)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
-| `--c-button-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
-| `--c-button-tertiary-tonal-color` | 公开 | `rgb(var(--c-gray-1))` | 本组件 CSS<br>`background-color` |
+| `--c-button-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-button-tertiary-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-button-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color`, `color` |
 | `--c-button-warning-disabled-color` | 公开 | `rgb(var(--c-warning-3))`<br>`rgba(var(--c-warning-6), 0.5)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
-| `--c-button-warning-foreground-color` | 公开 | `var(--c-button-warning-color)` | 本组件 CSS<br>`color` |
-| `--c-button-warning-tonal-color` | 公开 | `rgb(var(--c-warning-1))` | 本组件 CSS<br>`background-color` |
+| `--c-button-warning-foreground-color` | 公开 | `var(--c-button-warning-color)`<br>`var(--c-sys-color-status-warning)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-button-warning-standard-text-color` | 公开 | `var(--c-button-warning-foreground-color)` | 本组件 CSS<br>`color` |
+| `--c-button-warning-tonal-color` | 公开 | `color-mix(in srgb, var(--c-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-warning-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-button-xl-height` | 公开 | `44px` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--c-button-xl-padding` | 公开 | `0 var(--c-sys-space-8)` | 本组件 CSS<br>`padding` |
 | `--c-button-xs-height` | 公开 | `24px` | 本组件 CSS<br>`height`, `min-width`, `width` |
@@ -531,7 +569,7 @@ permalink: /guide/design-token-reference/
 | `--c-calendar-bg-switch-icon` | 公开 | `var(--c-color-bg-5)` | 本组件 CSS<br>`background-color` |
 | `--c-calendar-bg-switch-icon-hover` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-calendar-border-color` | 公开 | `var(--c-color-neutral-3)` | 本组件 CSS<br>`border`, `border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--c-calendar-box-shadow` | 公开 | `var(--c-color-primary-light-3)` | 本组件 CSS<br>`box-shadow` |
+| `--c-calendar-box-shadow` | 公开 | `var(--c-color-primary-light-3)` | 待审查，不应依赖 |
 | `--c-calendar-cell-text-in-view` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
 | `--c-calendar-cell-text-not-in-view` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
 | `--c-calendar-cell-text-selected` | 公开 | `var(--c-color-white)` | 本组件 CSS<br>`color` |
@@ -544,7 +582,7 @@ permalink: /guide/design-token-reference/
 | `--c-calendar-date-value-font-weight` | 公开 | `var(--c-font-weight-500)` | 本组件 CSS<br>`font-weight` |
 | `--c-calendar-header-height` | 公开 | `var(--c-size-7)` | 本组件 CSS<br>`height`, `line-height` |
 | `--c-calendar-header-icon-border-radius` | 公开 | `var(--c-border-radius-circle)` | 本组件 CSS<br>`border-radius` |
-| `--c-calendar-header-icon-box-shadow` | 公开 | `0 0 0 var(--c-spacing-1) var(--c-calendar-box-shadow)` | 本组件 CSS<br>`box-shadow` |
+| `--c-calendar-header-icon-box-shadow` | 公开 | `0 0 0 var(--c-spacing-1) var(--c-calendar-box-shadow)` | 待审查，不应依赖 |
 | `--c-calendar-header-icon-font-size` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
 | `--c-calendar-header-icon-margin` | 公开 | `var(--c-spacing-6)` | 本组件 CSS<br>`margin`, `margin-left`, `margin-right` |
 | `--c-calendar-header-icon-size` | 公开 | `var(--c-size-7)` | 本组件 CSS<br>`height`, `line-height`, `width` |
@@ -697,9 +735,9 @@ permalink: /guide/design-token-reference/
 | `--c-carousel-card-opacity` | 公开 | `0.6` | 本组件 CSS<br>`opacity` |
 | `--c-carousel-card-scale` | 公开 | `0.85` | 本组件 CSS<br>`transform` |
 | `--c-carousel-fade-duration` | 公开 | `var(--c-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
-| `--c-carousel-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
-| `--c-carousel-focus-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-carousel-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-carousel-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--c-carousel-focus-offset` | 公开 | `2px` | 待审查，不应依赖 |
+| `--c-carousel-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-carousel-indicator-color-active` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background` |
 | `--c-carousel-indicator-color-default` | 公开 | `rgb(255 255 255 / 35%)` | 本组件 CSS<br>`background` |
 | `--c-carousel-indicator-dot-size` | 公开 | `8px` | 本组件 CSS<br>`height`, `width` |
@@ -769,7 +807,7 @@ permalink: /guide/design-token-reference/
 | `--c-checkbox-control-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`color` |
 | `--c-checkbox-control-color-checked` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color` |
 | `--c-checkbox-control-color-disabled` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
-| `--c-checkbox-control-color-error` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-checkbox-control-color-error` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`box-shadow`, `color` |
 | `--c-checkbox-control-size` | 公开 | `14px` | 本组件 CSS<br>`height`, `width` |
 | `--c-checkbox-group-gap` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`gap` |
 | `--c-checkbox-label-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
@@ -777,17 +815,44 @@ permalink: /guide/design-token-reference/
 | `--c-checkbox-label-text-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-checkbox-label-text-color-disabled` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--c-checkbox-mark-color` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-danger-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-default-color` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-default-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-info-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-primary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-secondary-color` | 公开 | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-success-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-tertiary-color` | 公开 | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color`, `color` |
+| `--c-checkbox-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background`, `color` |
+| `--c-checkbox-status-warning-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
 | `--c-internal-checkbox-action-radius` | 内部 | `50%` | 本组件 CSS<br>`border-radius` |
 | `--c-internal-checkbox-background` | 内部 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
 | `--c-internal-checkbox-background-disabled` | 内部 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
 | `--c-internal-checkbox-border-radius` | 内部 | `var(--c-checkbox-control-border-radius)` | 本组件 CSS<br>`border-radius` |
 | `--c-internal-checkbox-border-width` | 内部 | `1px` | 本组件 CSS<br>`border` |
 | `--c-internal-checkbox-focus-width` | 内部 | `2px` | 本组件 CSS<br>`box-shadow` |
-| `--c-internal-checkbox-hover-background` | 内部 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
+| `--c-internal-checkbox-hover-background` | 内部 | `var(--c-sys-color-surface-muted)` | 待审查，不应依赖 |
 | `--c-internal-checkbox-mark-color` | 内部 | `var(--c-checkbox-mark-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--c-internal-checkbox-mark-height` | 内部 | `2px` | 本组件 CSS<br>`height` |
 | `--c-internal-checkbox-mark-radius` | 内部 | `1px` | 本组件 CSS<br>`border-radius` |
 | `--c-internal-checkbox-mark-size` | 内部 | `75%` | 本组件 CSS<br>`height`, `width` |
+| `--c-internal-checkbox-segment-active-weight` | 内部 | `var(--c-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
+| `--c-internal-checkbox-segment-bg` | 内部 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
+| `--c-internal-checkbox-segment-capsule-radius` | 内部 | `var(--c-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
+| `--c-internal-checkbox-segment-font-size` | 内部 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
+| `--c-internal-checkbox-segment-gap` | 内部 | `3px` | 本组件 CSS<br>`border-radius`, `gap`, `min-height`, `min-width`, `padding` |
+| `--c-internal-checkbox-segment-group-bg` | 内部 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
+| `--c-internal-checkbox-segment-height` | 内部 | `var(--c-sys-control-height-md)` | 本组件 CSS<br>`min-height`, `min-width` |
+| `--c-internal-checkbox-segment-hover` | 内部 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
+| `--c-internal-checkbox-segment-min-width-ratio` | 内部 | `1.5` | 本组件 CSS<br>`min-width` |
+| `--c-internal-checkbox-segment-padding` | 内部 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding-inline` |
+| `--c-internal-checkbox-segment-radius` | 内部 | `min(12px, var(--c-sys-radius-md))` | 本组件 CSS<br>`border-radius` |
 
 </div>
 
@@ -814,9 +879,9 @@ permalink: /guide/design-token-reference/
 | `--c-collapse-expand-icon-size` | 公开 | `14px` | 本组件 CSS<br>`font-size` |
 | `--c-collapse-expand-icon-spacing-text` | 公开 | `5px` | 本组件 CSS<br>`gap` |
 | `--c-collapse-expand-icon-transform` | 公开 | `rotate(0deg)` | 本组件 CSS<br>`transform` |
-| `--c-collapse-focus-color` | 公开 | `currentColor` | 本组件 CSS<br>`outline` |
-| `--c-collapse-focus-offset` | 公开 | `-2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-collapse-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-collapse-focus-color` | 公开 | `currentColor` | 待审查，不应依赖 |
+| `--c-collapse-focus-offset` | 公开 | `-2px` | 待审查，不应依赖 |
+| `--c-collapse-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-collapse-item-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-bottom` |
 | `--c-collapse-item-border-width` | 公开 | `var(--c-border-width-1)` | 本组件 CSS<br>`border-bottom` |
 | `--c-collapse-item-margin-top` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`margin-top` |
@@ -850,6 +915,7 @@ permalink: /guide/design-token-reference/
 | `--c-color-picker-control-bar-handle-size` | 公开 | `var(--c-size-4)` | 本组件 CSS<br>`height`, `width` |
 | `--c-color-picker-control-bar-height` | 公开 | `14px` | 本组件 CSS<br>`height` |
 | `--c-color-picker-control-bar-width` | 公开 | `182px` | 本组件 CSS<br>`width` |
+| `--c-color-picker-error-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`box-shadow` |
 | `--c-color-picker-input-bg-color` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-color-picker-input-border-radius` | 公开 | `var(--c-border-radius-sm)` | 本组件 CSS<br>`border-radius` |
 | `--c-color-picker-input-size-lg-padding` | 公开 | `calc((var(--c-field-size-lg-height) - var(--c-color-picker-preview-size-lg)) / 2) var(--c-spacing-3)` | 本组件 CSS<br>`padding` |
@@ -890,6 +956,13 @@ permalink: /guide/design-token-reference/
 | `--c-color-picker-preview-size-md` | 公开 | `var(--c-size-6)` | 本组件 CSS<br>`height`, `padding`, `width` |
 | `--c-color-picker-preview-size-sm` | 公开 | `22px` | 本组件 CSS<br>`height`, `padding`, `width` |
 | `--c-color-picker-preview-size-xs` | 公开 | `var(--c-size-4)` | 本组件 CSS<br>`height`, `padding`, `width` |
+| `--c-color-picker-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background-color`, `box-shadow` |
+| `--c-color-picker-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color`, `box-shadow` |
+| `--c-color-picker-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background-color`, `box-shadow` |
+| `--c-color-picker-status-secondary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`background-color`, `box-shadow` |
+| `--c-color-picker-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color`, `box-shadow` |
+| `--c-color-picker-status-tertiary-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`background-color`, `box-shadow` |
+| `--c-color-picker-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color`, `box-shadow` |
 | `--c-color-picker-value-font-color` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
 | `--c-color-picker-value-font-color-disabled` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
 | `--c-color-picker-value-font-size` | 公开 | `var(--c-field-size-md-font-size)` | 本组件 CSS<br>`font-size` |
@@ -963,8 +1036,8 @@ permalink: /guide/design-token-reference/
 | `--c-date-picker-header-title-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
 | `--c-date-picker-header-title-line-height` | 公开 | `var(--c-size-6)` | 本组件 CSS<br>`line-height` |
 | `--c-date-picker-panel-background` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background` |
-| `--c-date-picker-panel-border` | 公开 | `var(--c-color-border-2)` | 本组件 CSS<br>`border` |
-| `--c-date-picker-panel-border-color` | 公开 | `var(--c-color-neutral-3)` | 本组件 CSS<br>`border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-left`, `border-right`, `border-top` |
+| `--c-date-picker-panel-border` | 公开 | `var(--c-color-border-2)` | 本组件 CSS<br>`border`, `border-block-start` |
+| `--c-date-picker-panel-border-color` | 公开 | `var(--c-color-neutral-3)` | 本组件 CSS<br>`border`, `border-bottom`, `border-image`, `border-inline-start`, `border-left`, `border-right`, `border-top` |
 | `--c-date-picker-panel-cell-bg-hover` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-date-picker-panel-cell-bg-selected` | 公开 | `rgb(var(--c-primary-6))` | 本组件 CSS<br>`background-color` |
 | `--c-date-picker-panel-cell-border-radius` | 公开 | `var(--c-date-picker-panel-cell-circle-height)` | 本组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
@@ -975,7 +1048,7 @@ permalink: /guide/design-token-reference/
 | `--c-date-picker-panel-cell-text-color-hover` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
 | `--c-date-picker-panel-cell-text-color-selected` | 公开 | `var(--c-color-white)` | 本组件 CSS<br>`color` |
 | `--c-date-picker-panel-current-time-dot-color` | 公开 | `rgb(var(--c-primary-6))` | 本组件 CSS<br>`background-color` |
-| `--c-date-picker-panel-date-width` | 公开 | `265px` | 本组件 CSS<br>`flex`, `min-width`, `width` |
+| `--c-date-picker-panel-date-width` | 公开 | `265px` | 本组件 CSS<br>`flex`, `width` |
 | `--c-date-picker-panel-label-bg-hover` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-date-picker-panel-month-width` | 公开 | `265px` | 本组件 CSS<br>`width` |
 | `--c-date-picker-panel-preferred-width` | 公开 | `var(--c-date-picker-popover-width)` | 本组件 CSS<br>`flex`, `width` |
@@ -991,6 +1064,7 @@ permalink: /guide/design-token-reference/
 | `--c-date-picker-popover-max-height` | 公开 | `calc(100dvh - var(--c-date-picker-popover-gap))` | 本组件 CSS<br>`max-height` |
 | `--c-date-picker-popover-width` | 公开 | `calc(var(--c-date-picker-panel-date-width) + 2px)` | 本组件 CSS<br>`flex`, `width` |
 | `--c-date-picker-preview-outline` | 公开 | `1px dashed var(--c-color-primary)` | 本组件 CSS<br>`outline` |
+| `--c-date-picker-quick-time-width` | 公开 | `76px` | 本组件 CSS<br>`flex`, `grid-template-columns`, `width` |
 | `--c-date-picker-range-panel-min-width` | 公开 | `224px` | 本组件 CSS<br>`min-width` |
 | `--c-date-picker-range-popover-width` | 公开 | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | 本组件 CSS<br>`flex`, `width` |
 | `--c-date-picker-row-padding-vertical` | 公开 | `var(--c-spacing-1)` | 本组件 CSS<br>`padding` |
@@ -1021,11 +1095,6 @@ permalink: /guide/design-token-reference/
 | `--c-date-picker-today-dot-size` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`height`, `width` |
 | `--c-date-picker-transition-duration-1` | 公开 | `var(--c-transition-duration-1)` | 本组件 CSS<br>`transition` |
 | `--c-date-picker-transition-timing-function-linear` | 公开 | `var(--c-transition-timing-function-linear)` | 本组件 CSS<br>`transition` |
-| `--c-date-picker-view-tab-pane-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
-| `--c-date-picker-view-tab-pane-text-color-active` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
-| `--c-date-picker-view-tab-pane-text-color-inactive` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
-| `--c-date-picker-view-tab-pane-text-icon-spacing` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`margin-inline-start` |
-| `--c-date-picker-view-tabs-height` | 公开 | `50px` | 本组件 CSS<br>`height`, `line-height` |
 | `--c-date-picker-week-list-item-color` | 公开 | `var(--c-color-text-3)` | 本组件 CSS<br>`color` |
 | `--c-date-picker-week-list-item-height` | 公开 | `var(--c-size-8)` | 本组件 CSS<br>`height`, `line-height` |
 | `--c-date-picker-week-popover-width` | 公开 | `calc(var(--c-date-picker-panel-week-width) + 2px)` | 本组件 CSS<br>`flex`, `width` |
@@ -1209,9 +1278,9 @@ permalink: /guide/design-token-reference/
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--c-ellipsis-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
-| `--c-ellipsis-focus-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-ellipsis-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-ellipsis-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--c-ellipsis-focus-offset` | 公开 | `2px` | 待审查，不应依赖 |
+| `--c-ellipsis-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 
 </div>
 
@@ -1248,7 +1317,7 @@ permalink: /guide/design-token-reference/
 | --- | --- | --- | --- |
 | `--c-field-blur-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`border-bottom`, `color` |
 | `--c-field-border-radius` | 公开 | `var(--c-border-radius-md)` | 本组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-field-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start` |
+| `--c-field-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `padding-inline-start` |
 | `--c-field-caret-color` | 公开 | `currentColor` | 跨组件 CSS<br>`caret-color` |
 | `--c-field-clear-icon-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-field-clear-icon-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
@@ -1282,12 +1351,28 @@ permalink: /guide/design-token-reference/
 | `--c-field-size-xl-height` | 公开 | `44px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--c-field-size-xs-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
 | `--c-field-size-xs-height` | 公开 | `24px` | 本组件 CSS<br>`flex`, `height`, `min-height`, `padding` |
+| `--c-field-status-danger-background` | 公开 | `var(--c-field-variant-filled-background-error)` | 本组件 CSS<br>`background` |
+| `--c-field-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-info-background` | 公开 | `color-mix(in srgb, var(--c-field-status-info-color) 12%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
+| `--c-field-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-primary-background` | 公开 | `color-mix(in srgb, var(--c-field-status-primary-color) 12%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
+| `--c-field-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-secondary-background` | 公开 | `color-mix(in srgb, var(--c-field-status-secondary-color) 10%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
+| `--c-field-status-secondary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-success-background` | 公开 | `color-mix(in srgb, var(--c-field-status-success-color) 12%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
+| `--c-field-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-tertiary-background` | 公开 | `color-mix(in srgb, var(--c-field-status-tertiary-color) 10%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
+| `--c-field-status-tertiary-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--c-field-status-warning-background` | 公开 | `color-mix(in srgb, var(--c-field-status-warning-color) 12%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
+| `--c-field-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
 | `--c-field-suffix-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-field-variant-filled-background` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-disabled` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-error` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-focus` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-hover` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
+| `--c-field-variant-filled-line-color` | 公开 | `transparent` | 本组件 CSS<br>`border-bottom` |
+| `--c-field-variant-filled-line-size` | 公开 | `1px` | 本组件 CSS<br>`border-bottom` |
 | `--c-field-variant-outline-background` | 公开 | `transparent` | 本组件 CSS<br>`background` |
 | `--c-field-variant-outline-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border`, `border-color` |
 | `--c-field-variant-outline-border-color-disabled` | 公开 | `var(--c-sys-color-border-subtle)` | 本组件 CSS<br>`border-color` |
@@ -1360,40 +1445,40 @@ permalink: /guide/design-token-reference/
 | `--c-form-size-xs-label-font-size` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
 | `--c-form-status-error-bg` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-error-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-error-focus-bg` | 公开 | `var(--c-color-bg-2)` | 本组件 CSS<br>`background-color` |
-| `--c-form-status-error-focus-border-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-error-focus-shadow-color` | 公开 | `var(--c-color-danger-light-2)` | 本组件 CSS<br>`box-shadow` |
-| `--c-form-status-error-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 本组件 CSS<br>`box-shadow` |
+| `--c-form-status-error-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
+| `--c-form-status-error-focus-border-color` | 公开 | `var(--c-sys-color-content-danger)` | 待审查，不应依赖 |
+| `--c-form-status-error-focus-shadow-color` | 公开 | `var(--c-color-danger-light-2)` | 待审查，不应依赖 |
+| `--c-form-status-error-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 待审查，不应依赖 |
 | `--c-form-status-error-hover-bg` | 公开 | `var(--c-color-danger-light-2)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-error-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-form-status-error-tip-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--c-form-status-error-tip-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--c-form-status-success-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-success-focus-bg` | 公开 | `var(--c-color-bg-2)` | 本组件 CSS<br>`background-color` |
-| `--c-form-status-success-focus-border-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-success-focus-shadow-color` | 公开 | `var(--c-color-success-light-2)` | 本组件 CSS<br>`box-shadow` |
-| `--c-form-status-success-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 本组件 CSS<br>`box-shadow` |
+| `--c-form-status-success-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
+| `--c-form-status-success-focus-border-color` | 公开 | `var(--c-sys-color-content-success)` | 待审查，不应依赖 |
+| `--c-form-status-success-focus-shadow-color` | 公开 | `var(--c-color-success-light-2)` | 待审查，不应依赖 |
+| `--c-form-status-success-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 待审查，不应依赖 |
 | `--c-form-status-success-hover-bg` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-success-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-form-status-success-tip-icon-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
 | `--c-form-status-success-tip-text-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
 | `--c-form-status-validating-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-validating-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-validating-focus-bg` | 公开 | `var(--c-color-bg-2)` | 本组件 CSS<br>`background-color` |
-| `--c-form-status-validating-focus-border-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-validating-focus-shadow-color` | 公开 | `var(--c-color-primary-light-2)` | 本组件 CSS<br>`box-shadow` |
-| `--c-form-status-validating-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 本组件 CSS<br>`box-shadow` |
+| `--c-form-status-validating-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
+| `--c-form-status-validating-focus-border-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--c-form-status-validating-focus-shadow-color` | 公开 | `var(--c-color-primary-light-2)` | 待审查，不应依赖 |
+| `--c-form-status-validating-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 待审查，不应依赖 |
 | `--c-form-status-validating-hover-bg` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-validating-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-form-status-validating-tip-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--c-form-status-validating-tip-text-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--c-form-status-warning-bg` | 公开 | `var(--c-color-warning-light-1)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-warning-focus-bg` | 公开 | `var(--c-color-bg-2)` | 本组件 CSS<br>`background-color` |
-| `--c-form-status-warning-focus-border-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-warning-focus-shadow-color` | 公开 | `var(--c-color-warning-light-2)` | 本组件 CSS<br>`box-shadow` |
-| `--c-form-status-warning-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 本组件 CSS<br>`box-shadow` |
+| `--c-form-status-warning-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
+| `--c-form-status-warning-focus-border-color` | 公开 | `var(--c-sys-color-content-warning)` | 待审查，不应依赖 |
+| `--c-form-status-warning-focus-shadow-color` | 公开 | `var(--c-color-warning-light-2)` | 待审查，不应依赖 |
+| `--c-form-status-warning-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 待审查，不应依赖 |
 | `--c-form-status-warning-hover-bg` | 公开 | `var(--c-color-warning-light-2)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-warning-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-form-status-warning-tip-icon-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
@@ -1561,7 +1646,7 @@ permalink: /guide/design-token-reference/
 | `--c-input-number-addon-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border` |
 | `--c-input-number-addon-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-input-number-border-radius` | 公开 | `var(--c-field-border-radius)` | 本组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-input-number-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-inline-end`, `border-inline-start`, `border-top`, `outline`, `outline-offset` |
+| `--c-input-number-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-inline-end`, `border-inline-start`, `border-top` |
 | `--c-input-number-caret-color` | 公开 | `var(--c-field-caret-color)` | 本组件 CSS<br>`caret-color` |
 | `--c-input-number-size-lg-step-button-width` | 公开 | `var(--c-sys-control-height-lg)` | 本组件 CSS<br>`width` |
 | `--c-input-number-size-md-step-button-width` | 公开 | `var(--c-sys-control-height-md)` | 本组件 CSS<br>`width` |
@@ -1608,10 +1693,10 @@ permalink: /guide/design-token-reference/
 | `--c-input-tag-size-xs-tag-height` | 公开 | `20px` | 本组件 CSS<br>`line-height`, `max-height`, `min-height` |
 | `--c-input-tag-tag-color-bg` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
 | `--c-input-tag-tag-color-bg-disabled` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background-color` |
-| `--c-input-tag-tag-color-bg-focus` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background-color` |
+| `--c-input-tag-tag-color-bg-focus` | 公开 | `var(--c-sys-color-state-hover)` | 待审查，不应依赖 |
 | `--c-input-tag-tag-color-border` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`border-color` |
 | `--c-input-tag-tag-color-border-disabled` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`border-color` |
-| `--c-input-tag-tag-color-border-focus` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`border-color` |
+| `--c-input-tag-tag-color-border-focus` | 公开 | `var(--c-sys-color-state-hover)` | 待审查，不应依赖 |
 | `--c-input-tag-tag-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
 | `--c-input-tag-tag-margin-right` | 公开 | `4px` | 本组件 CSS<br>`margin-inline-end` |
 | `--c-input-tag-tag-margin-y` | 公开 | `2px` | 本组件 CSS<br>`margin-bottom`, `margin-top`, `max-height` |
@@ -1627,7 +1712,7 @@ permalink: /guide/design-token-reference/
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--c-layout-border-color` | 公开 | `var(--c-color-border-2)` | 本组件 CSS<br>`border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--c-layout-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
+| `--c-layout-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
 | `--c-layout-font-color` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
 | `--c-layout-sider-background-light` | 公开 | `var(--c-color-bg-2)` | 本组件 CSS<br>`background` |
 | `--c-layout-sider-light-box-shadow` | 公开 | `0 2px 5px 0 rgba(0, 0, 0, 0.08)` | 本组件 CSS<br>`box-shadow` |
@@ -1647,10 +1732,10 @@ permalink: /guide/design-token-reference/
 | `--c-link-bg-active` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-link-bg-hover` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-link-border-radius` | 公开 | `var(--c-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
-| `--c-link-focus-color` | 公开 | `currentColor` | 本组件 CSS<br>`outline` |
-| `--c-link-focus-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-link-focus-opacity` | 公开 | `0.8` | 本组件 CSS<br>`opacity` |
-| `--c-link-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-link-focus-color` | 公开 | `currentColor` | 待审查，不应依赖 |
+| `--c-link-focus-offset` | 公开 | `2px` | 待审查，不应依赖 |
+| `--c-link-focus-opacity` | 公开 | `0.8` | 待审查，不应依赖 |
+| `--c-link-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-link-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--c-link-line-height` | 公开 | `var(--c-line-height)` | 本组件 CSS<br>`line-height` |
 | `--c-link-margin-icon-right` | 公开 | `var(--c-spacing-3)` | 本组件 CSS<br>`margin-inline-end` |
@@ -1868,99 +1953,99 @@ permalink: /guide/design-token-reference/
 | `--c-message-close-icon-hover-opacity` | 公开 | `0.08` | 本组件 CSS<br>`opacity` |
 | `--c-message-close-icon-hover-size` | 公开 | `20px` | 本组件 CSS<br>`height`, `width` |
 | `--c-message-content-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
+| `--c-message-default-danger-bg` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
+| `--c-message-default-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-default-danger-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-danger-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-danger-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-default-bg` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-message-default-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-default-default-close-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-message-default-default-content-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-message-default-default-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-message-default-info-bg` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
+| `--c-message-default-info-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-default-info-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-info-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-info-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-primary-bg` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background-color` |
+| `--c-message-default-primary-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-default-primary-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-primary-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-primary-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-success-bg` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
+| `--c-message-default-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-default-success-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-success-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-success-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-warning-bg` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
+| `--c-message-default-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-default-warning-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-warning-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-message-default-warning-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 | `--c-message-icon-font-size` | 公开 | `20px` | 本组件 CSS<br>`font-size` |
 | `--c-message-icon-margin-right` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`margin-inline-end`, `margin-inline-start` |
 | `--c-message-margin-bottom` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`margin-bottom` |
-| `--c-message-neutral-danger-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--c-message-neutral-danger-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
-| `--c-message-neutral-danger-close-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-danger-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-danger-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-default-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--c-message-neutral-default-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
-| `--c-message-neutral-default-close-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-default-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-default-icon-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-info-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--c-message-neutral-info-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
-| `--c-message-neutral-info-close-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-info-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-info-icon-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-loading-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--c-message-neutral-loading-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
-| `--c-message-neutral-loading-close-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-loading-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-loading-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-success-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--c-message-neutral-success-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
-| `--c-message-neutral-success-close-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-success-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-success-icon-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-warning-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--c-message-neutral-warning-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
-| `--c-message-neutral-warning-close-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-warning-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-neutral-warning-icon-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
 | `--c-message-padding-bottom` | 公开 | `var(--c-spacing-5)` | 本组件 CSS<br>`padding` |
 | `--c-message-padding-left` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`padding` |
 | `--c-message-padding-right` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`padding` |
 | `--c-message-padding-top` | 公开 | `var(--c-spacing-5)` | 本组件 CSS<br>`padding` |
-| `--c-message-solid-danger-bg` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
-| `--c-message-solid-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-solid-danger-close-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-danger-content-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-danger-icon-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-default-bg` | 公开 | `#333` | 本组件 CSS<br>`background-color` |
-| `--c-message-solid-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-solid-default-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-default-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-default-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-info-bg` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
-| `--c-message-solid-info-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-solid-info-close-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-info-content-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-info-icon-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-loading-bg` | 公开 | `#333` | 本组件 CSS<br>`background-color` |
-| `--c-message-solid-loading-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-solid-loading-close-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-loading-content-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-loading-icon-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-success-bg` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
-| `--c-message-solid-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-solid-success-close-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-success-content-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-success-icon-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-warning-bg` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
-| `--c-message-solid-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-solid-warning-close-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-warning-content-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-solid-warning-icon-color` | 公开 | `var(--c-sys-color-content-on-bright)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-danger-bg` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-danger-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-text-danger-close-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-message-text-danger-content-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-message-text-danger-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-message-text-default-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-text-default-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-message-text-default-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-message-text-default-icon-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-message-text-info-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-info-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-text-info-close-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
+| `--c-message-text-info-content-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
+| `--c-message-text-info-icon-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
+| `--c-message-text-primary-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-primary-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-text-primary-close-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--c-message-text-primary-content-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--c-message-text-primary-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--c-message-text-success-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-text-success-close-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
+| `--c-message-text-success-content-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
+| `--c-message-text-success-icon-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
+| `--c-message-text-warning-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
+| `--c-message-text-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-text-warning-close-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-message-text-warning-content-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-message-text-warning-icon-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--c-message-tonal-danger-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-message-tonal-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-message-tonal-danger-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-danger-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-danger-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-default-bg` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
+| `--c-message-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-message-tonal-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-message-tonal-default-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-default-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-default-icon-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-info-bg` | 公开 | `rgba(var(--c-blue-6), 0.12)` | 本组件 CSS<br>`background-color` |
+| `--c-message-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-message-tonal-info-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-message-tonal-info-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-info-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-info-icon-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-loading-bg` | 公开 | `var(--c-color-primary-light-1)` | 本组件 CSS<br>`background-color` |
-| `--c-message-tonal-loading-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-message-tonal-loading-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-loading-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-loading-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-success-bg` | 公开 | `var(--c-color-success-light-1)` | 本组件 CSS<br>`background-color` |
+| `--c-message-tonal-primary-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-action-primary) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-action-primary) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-message-tonal-primary-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-message-tonal-primary-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-message-tonal-primary-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-message-tonal-primary-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--c-message-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-message-tonal-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-message-tonal-success-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-success-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-success-icon-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-message-tonal-warning-bg` | 公开 | `var(--c-color-warning-light-1)` | 本组件 CSS<br>`background-color` |
+| `--c-message-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-message-tonal-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-message-tonal-warning-close-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-message-tonal-warning-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -1991,7 +2076,7 @@ permalink: /guide/design-token-reference/
 | `--c-nav-menu-divider-color` | 公开 | `var(--c-color-border-2)` | 本组件 CSS<br>`background`, `border` |
 | `--c-nav-menu-divider-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `height`, `width` |
 | `--c-nav-menu-focus-offset` | 公开 | `-2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-nav-menu-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-nav-menu-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-nav-menu-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
 | `--c-nav-menu-icon-size` | 公开 | `20px` | 本组件 CSS<br>`font-size` |
 | `--c-nav-menu-light-bg` | 公开 | `var(--c-color-bg-2)` | 本组件 CSS<br>`background` |
@@ -1999,7 +2084,7 @@ permalink: /guide/design-token-reference/
 | `--c-nav-menu-light-item-bg-selected` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background` |
 | `--c-nav-menu-light-item-text-color` | 公开 | `var(--c-color-text-2)` | 本组件 CSS<br>`color` |
 | `--c-nav-menu-light-item-text-color-disabled` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
-| `--c-nav-menu-light-item-text-color-selected` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color`, `outline` |
+| `--c-nav-menu-light-item-text-color-selected` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color` |
 | `--c-nav-menu-motion-duration` | 公开 | `150ms` | 本组件 CSS<br>`transition` |
 | `--c-nav-menu-panel-width` | 公开 | `min(400px, 100vw)` | 运行时引用（不代表可见性证明）<br>`nav-menu/item.tsx` |
 | `--c-nav-menu-popup-max-height` | 公开 | `320px` | 本组件 CSS<br>`max-height` |
@@ -2031,6 +2116,12 @@ permalink: /guide/design-token-reference/
 | `--c-notification-close-icon-right` | 公开 | `var(--c-spacing-6)` | 本组件 CSS<br>`inset-inline-end` |
 | `--c-notification-close-icon-top` | 公开 | `var(--c-spacing-6)` | 本组件 CSS<br>`top` |
 | `--c-notification-content-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
+| `--c-notification-default-default-bg` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-notification-default-default-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-notification-default-error-bg` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
+| `--c-notification-default-info-bg` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
+| `--c-notification-default-success-bg` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
+| `--c-notification-default-warning-bg` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
 | `--c-notification-error-bg` | 公开 | `var(--c-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
 | `--c-notification-error-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--c-notification-error-content-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -2062,6 +2153,11 @@ permalink: /guide/design-token-reference/
 | `--c-notification-title-font-size` | 公开 | `var(--c-font-size-title-1)` | 本组件 CSS<br>`font-size` |
 | `--c-notification-title-font-weight` | 公开 | `var(--c-font-weight-500)` | 本组件 CSS<br>`font-weight` |
 | `--c-notification-title-margin-bottom` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`margin-top` |
+| `--c-notification-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-notification-tonal-error-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-notification-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-notification-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-notification-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-notification-transition-duration` | 公开 | `var(--c-transition-duration-2)` | 本组件 CSS<br>`transition` |
 | `--c-notification-transition-duration-enter` | 公开 | `var(--c-transition-duration-4)` | 本组件 CSS<br>`transition` |
 | `--c-notification-transition-duration-leave` | 公开 | `var(--c-transition-duration-3)` | 本组件 CSS<br>`transition` |
@@ -2132,10 +2228,10 @@ permalink: /guide/design-token-reference/
 | `--c-pagination-active-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color` |
 | `--c-pagination-disabled-background` | 公开 | `var(--c-color-fill-1)` | 本组件 CSS<br>`background` |
 | `--c-pagination-disabled-color` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
-| `--c-pagination-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
-| `--c-pagination-focus-offset` | 公开 | `1px` | 本组件 CSS<br>`outline-offset` |
-| `--c-pagination-focus-space` | 公开 | `3px` | 本组件 CSS<br>`padding` |
-| `--c-pagination-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-pagination-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--c-pagination-focus-offset` | 公开 | `1px` | 待审查，不应依赖 |
+| `--c-pagination-focus-space` | 公开 | `4px` | 本组件 CSS<br>`padding` |
+| `--c-pagination-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-pagination-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--c-pagination-gap` | 公开 | `var(--c-sys-space-5)` | 本组件 CSS<br>`gap` |
 | `--c-pagination-hover-background` | 公开 | `var(--c-color-fill-1)` | 本组件 CSS<br>`background` |
@@ -2207,7 +2303,7 @@ permalink: /guide/design-token-reference/
 | `--c-popconfirm-padding-horizontal` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`padding` |
 | `--c-popconfirm-padding-vertical` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`padding` |
 | `--c-popconfirm-status-danger-title-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-popconfirm-status-info-title-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--c-popconfirm-status-info-title-icon-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
 | `--c-popconfirm-status-success-title-icon-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
 | `--c-popconfirm-title-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size`, `height` |
 | `--c-popconfirm-title-icon-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
@@ -2315,15 +2411,19 @@ permalink: /guide/design-token-reference/
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--c-internal-radio-focus-width` | 内部 | `2px` | 本组件 CSS<br>`box-shadow`, `text-decoration-thickness` |
+| `--c-internal-radio-focus-width` | 内部 | `2px` | 本组件 CSS<br>`box-shadow` |
 | `--c-internal-radio-mask-height` | 内部 | `var(--c-size-6)` | 本组件 CSS<br>`padding` |
+| `--c-internal-radio-segment-active-weight` | 内部 | `var(--c-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
 | `--c-internal-radio-segment-bg` | 内部 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
-| `--c-internal-radio-segment-gap` | 内部 | `3px` | 本组件 CSS<br>`gap`, `padding` |
+| `--c-internal-radio-segment-capsule-radius` | 内部 | `var(--c-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
+| `--c-internal-radio-segment-font-size` | 内部 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
+| `--c-internal-radio-segment-gap` | 内部 | `3px` | 本组件 CSS<br>`border-radius`, `gap`, `min-height`, `min-width`, `padding` |
 | `--c-internal-radio-segment-group-bg` | 内部 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
-| `--c-internal-radio-segment-height` | 内部 | `var(--c-sys-control-height-md)` | 本组件 CSS<br>`line-height`, `min-height` |
+| `--c-internal-radio-segment-height` | 内部 | `var(--c-sys-control-height-md)` | 本组件 CSS<br>`min-height`, `min-width` |
 | `--c-internal-radio-segment-hover` | 内部 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
-| `--c-internal-radio-segment-padding` | 内部 | `12px` | 本组件 CSS<br>`padding-inline` |
-| `--c-internal-radio-segment-radius` | 内部 | `var(--c-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
+| `--c-internal-radio-segment-min-width-ratio` | 内部 | `1.5` | 本组件 CSS<br>`min-width` |
+| `--c-internal-radio-segment-padding` | 内部 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding-inline` |
+| `--c-internal-radio-segment-radius` | 内部 | `min(12px, var(--c-sys-radius-md))` | 本组件 CSS<br>`border-radius` |
 | `--c-radio-action-padding` | 公开 | `calc((var(--c-internal-radio-mask-height) / 2) - (var(--c-radio-control-size) / 2))` | 本组件 CSS<br>`padding` |
 | `--c-radio-animation-duration` | 公开 | `var(--c-transition-duration-3)` | 本组件 CSS<br>`transition` |
 | `--c-radio-control-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`color` |
@@ -2336,6 +2436,30 @@ permalink: /guide/design-token-reference/
 | `--c-radio-label-gap` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`margin-inline-start` |
 | `--c-radio-label-text-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-radio-label-text-color-disabled` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
+| `--c-radio-status-danger-bg-color` | 公开 | `var(--c-radio-status-danger-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-danger-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-radio-status-default-bg-color` | 公开 | `var(--c-radio-status-default-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-default-color` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-default-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-radio-status-info-bg-color` | 公开 | `var(--c-radio-status-info-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-info-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-radio-status-primary-bg-color` | 公开 | `var(--c-radio-status-primary-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-primary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-radio-status-secondary-bg-color` | 公开 | `var(--c-radio-status-secondary-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-secondary-color` | 公开 | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-radio-status-success-bg-color` | 公开 | `var(--c-radio-status-success-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-success-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-radio-status-tertiary-bg-color` | 公开 | `var(--c-radio-status-tertiary-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-tertiary-color` | 公开 | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-radio-status-warning-bg-color` | 公开 | `var(--c-radio-status-warning-color)` | 本组件 CSS<br>`background` |
+| `--c-radio-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background`, `color` |
+| `--c-radio-status-warning-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 
 </div>
 
@@ -2353,13 +2477,21 @@ permalink: /guide/design-token-reference/
 | `--c-rate-disabled-color` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--c-rate-empty-color` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`color` |
 | `--c-rate-error-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-rate-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
-| `--c-rate-focus-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
-| `--c-rate-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-rate-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--c-rate-focus-offset` | 公开 | `2px` | 待审查，不应依赖 |
+| `--c-rate-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-rate-gap` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`margin-inline-end` |
 | `--c-rate-min-height` | 公开 | `var(--c-size-md)` | 本组件 CSS<br>`min-height` |
 | `--c-rate-scale-duration` | 公开 | `var(--c-transition-duration-4)` | 本组件 CSS<br>`animation` |
 | `--c-rate-size` | 公开 | `var(--c-font-size-title-3)` | 本组件 CSS<br>`font-size` |
+| `--c-rate-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-default-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-secondary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-tertiary-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
+| `--c-rate-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`color` |
 | `--c-rate-transition-duration` | 公开 | `var(--c-transition-duration-2)` | 本组件 CSS<br>`transition` |
 | `--c-rate-transition-timing-function` | 公开 | `var(--c-transition-timing-function-standard)` | 本组件 CSS<br>`animation`, `transition` |
 
@@ -2387,31 +2519,31 @@ permalink: /guide/design-token-reference/
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--c-result-background` | 公开 | `var(--c-color-bg-white)` | 本组件 CSS<br>`background-color` |
+| `--c-result-background` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
 | `--c-result-border-radius` | 公开 | `var(--c-border-radius-md)` | 本组件 CSS<br>`border-radius` |
 | `--c-result-content-margin` | 公开 | `var(--c-spacing-8) 0 0` | 本组件 CSS<br>`margin` |
-| `--c-result-danger-border-color` | 公开 | `var(--c-color-danger-light-3)` | 本组件 CSS<br>`border-color` |
+| `--c-result-danger-border-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-danger) 30%, transparent)` | 本组件 CSS<br>`border-color` |
 | `--c-result-danger-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`fill` |
-| `--c-result-empty-border-color` | 公开 | `rgb(var(--c-gray-2))` | 本组件 CSS<br>`border-color` |
-| `--c-result-empty-color` | 公开 | `rgb(var(--c-gray-5))` | 本组件 CSS<br>`fill` |
+| `--c-result-empty-border-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-tertiary) 24%, transparent)` | 本组件 CSS<br>`border-color` |
+| `--c-result-empty-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`fill` |
 | `--c-result-extra-margin` | 公开 | `var(--c-spacing-8) 0 0` | 本组件 CSS<br>`margin` |
 | `--c-result-image-size` | 公开 | `80px` | 本组件 CSS<br>`border`, `height`, `width` |
-| `--c-result-info-border-color` | 公开 | `var(--c-color-primary-light-3)` | 本组件 CSS<br>`border-color` |
-| `--c-result-info-color` | 公开 | `var(--c-color-info)` | 本组件 CSS<br>`fill` |
+| `--c-result-info-border-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-info) 30%, transparent)` | 本组件 CSS<br>`border-color` |
+| `--c-result-info-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`fill` |
 | `--c-result-padding` | 公开 | `var(--c-spacing-10)` | 本组件 CSS<br>`padding` |
-| `--c-result-question-border-color` | 公开 | `rgb(var(--c-gray-2))` | 本组件 CSS<br>`border-color` |
-| `--c-result-question-color` | 公开 | `rgb(var(--c-gray-6))` | 本组件 CSS<br>`fill` |
-| `--c-result-subtitle-color` | 公开 | `var(--c-color-text-2)` | 本组件 CSS<br>`color` |
+| `--c-result-question-border-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-secondary) 24%, transparent)` | 本组件 CSS<br>`border-color` |
+| `--c-result-question-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`fill` |
+| `--c-result-subtitle-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-result-subtitle-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
 | `--c-result-subtitle-line-height` | 公开 | `1.5715` | 本组件 CSS<br>`line-height` |
 | `--c-result-subtitle-margin` | 公开 | `var(--c-spacing-4) 0 0` | 本组件 CSS<br>`margin` |
-| `--c-result-success-border-color` | 公开 | `var(--c-color-success-light-3)` | 本组件 CSS<br>`border-color` |
+| `--c-result-success-border-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-success) 30%, transparent)` | 本组件 CSS<br>`border-color` |
 | `--c-result-success-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`fill` |
-| `--c-result-title-color` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
+| `--c-result-title-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-result-title-font-size` | 公开 | `var(--c-font-size-title-1)` | 本组件 CSS<br>`font-size` |
 | `--c-result-title-font-weight` | 公开 | `var(--c-font-weight-500)` | 本组件 CSS<br>`font-weight` |
 | `--c-result-title-margin` | 公开 | `var(--c-spacing-7) 0 0` | 本组件 CSS<br>`margin` |
-| `--c-result-warning-border-color` | 公开 | `var(--c-color-warning-light-3)` | 本组件 CSS<br>`border-color` |
+| `--c-result-warning-border-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-status-warning) 30%, transparent)` | 本组件 CSS<br>`border-color` |
 | `--c-result-warning-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`fill` |
 
 </div>
@@ -2511,8 +2643,8 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--c-scrollbar-thumb-bar-bg-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`background-color` |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | 公开 | `var(--c-sys-color-border-strong)` | 本组件 CSS<br>`background-color` |
+| `--c-scrollbar-thumb-bar-bg-color` | 公开 | `var(--c-sys-color-border-subtle)` | 本组件 CSS<br>`background-color` |
+| `--c-scrollbar-thumb-bar-bg-color-hover` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`background-color` |
 | `--c-scrollbar-thumb-bar-border-radius` | 公开 | `6px` | 本组件 CSS<br>`border-radius` |
 | `--c-scrollbar-thumb-bar-size` | 公开 | `9px` | 本组件 CSS<br>`height`, `margin`, `width` |
 | `--c-scrollbar-track-bg-color` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
@@ -2536,8 +2668,8 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-search-color-bg` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
 | `--c-search-color-icon` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-search-field-color-bg` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
-| `--c-search-field-radius` | 公开 | `4px` | 本组件 CSS<br>`border-radius` |
-| `--c-search-field-size-min-height` | 公开 | `32px` | 本组件 CSS<br>`border-radius`, `min-height` |
+| `--c-search-field-radius` | 公开 | `var(--c-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
+| `--c-search-field-size-min-height` | 公开 | `32px` | 本组件 CSS<br>`min-height` |
 | `--c-search-field-spacing-padding` | 公开 | `0` | 本组件 CSS<br>`padding` |
 | `--c-search-history-item-color-border` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border-bottom` |
 | `--c-search-history-item-color-text` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -2611,46 +2743,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-section-title-line-height` | 公开 | `24px` | 本组件 CSS<br>`line-height` |
 | `--c-section-title-size` | 公开 | `16px` | 本组件 CSS<br>`font-size` |
 | `--c-section-title-weight` | 公开 | `600` | 本组件 CSS<br>`font-weight` |
-| `--c-section-tonal-background` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
-
-</div>
-
-## segmented
-
-声明来源: `src/segmented/style/token.less`
-
-<div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
-
-| 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
-| --- | --- | --- | --- |
-| `--c-segmented-bg` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
-| `--c-segmented-border-radius` | 公开 | `var(--c-border-radius-md)` | 本组件 CSS<br>`border-radius` |
-| `--c-segmented-font-size-lg` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
-| `--c-segmented-font-size-md` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
-| `--c-segmented-font-size-sm` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
-| `--c-segmented-font-size-xl` | 公开 | `var(--c-font-size-title-1)` | 本组件 CSS<br>`font-size` |
-| `--c-segmented-font-size-xs` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
-| `--c-segmented-height-lg` | 公开 | `var(--c-size-9)` | 本组件 CSS<br>`min-height` |
-| `--c-segmented-height-md` | 公开 | `var(--c-size-8)` | 本组件 CSS<br>`min-height` |
-| `--c-segmented-height-sm` | 公开 | `var(--c-size-7)` | 本组件 CSS<br>`min-height` |
-| `--c-segmented-height-xl` | 公开 | `var(--c-size-10)` | 本组件 CSS<br>`min-height` |
-| `--c-segmented-height-xs` | 公开 | `var(--c-size-6)` | 本组件 CSS<br>`min-height` |
-| `--c-segmented-item-bg-hover` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
-| `--c-segmented-item-bg-selected` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
-| `--c-segmented-item-border-radius` | 公开 | `calc(var(--c-segmented-border-radius) - 1px)` | 本组件 CSS<br>`border-radius` |
-| `--c-segmented-item-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-segmented-item-color-hover` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-segmented-item-color-selected` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-segmented-item-disabled-color` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
-| `--c-segmented-item-font-weight-selected` | 公开 | `500` | 本组件 CSS<br>`font-weight` |
-| `--c-segmented-item-padding-lg` | 公开 | `0 14px` | 本组件 CSS<br>`padding` |
-| `--c-segmented-item-padding-md` | 公开 | `0 var(--c-spacing-6)` | 本组件 CSS<br>`padding` |
-| `--c-segmented-item-padding-sm` | 公开 | `0 var(--c-spacing-5)` | 本组件 CSS<br>`padding` |
-| `--c-segmented-item-padding-xl` | 公开 | `0 var(--c-spacing-7)` | 本组件 CSS<br>`padding` |
-| `--c-segmented-item-padding-xs` | 公开 | `0 var(--c-spacing-4)` | 本组件 CSS<br>`padding` |
-| `--c-segmented-label-gap` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`gap` |
-| `--c-segmented-padding` | 公开 | `var(--c-border-width-3)` | 本组件 CSS<br>`padding` |
-| `--c-segmented-shadow-selected` | 公开 | `0 1px 2px rgba(0, 0, 0, 0.06)` | 本组件 CSS<br>`box-shadow` |
+| `--c-section-tonal-background` | 公开 | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-section-card-background))` | 本组件 CSS<br>`background-color` |
 
 </div>
 
@@ -2691,7 +2784,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-select-popup-option-text-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-select-popup-option-text-color-disabled` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--c-select-popup-option-text-color-hover` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--c-select-popup-option-text-color-selected` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color`, `outline`, `outline-color` |
+| `--c-select-popup-option-text-color-selected` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color` |
 | `--c-select-popup-padding-horizontal` | 公开 | `0` | 本组件 CSS<br>`padding-inline`, `padding-inline-end`, `padding-inline-start` |
 | `--c-select-popup-padding-vertical` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`padding`, `padding-block`, `padding-block-end`, `padding-block-start` |
 
@@ -2738,10 +2831,10 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--c-internal-slider-border-width` | 内部 | `2px` | 本组件 CSS<br>`border`, `outline` |
-| `--c-internal-slider-focus-offset` | 内部 | `3px` | 本组件 CSS<br>`outline-offset` |
+| `--c-internal-slider-border-width` | 内部 | `2px` | 本组件 CSS<br>`border` |
+| `--c-internal-slider-focus-offset` | 内部 | `3px` | 待审查，不应依赖 |
 | `--c-internal-slider-mark-offset` | 内部 | `8px` | 本组件 CSS<br>`left`, `top` |
-| `--c-slider-active-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `outline` |
+| `--c-slider-active-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background` |
 | `--c-slider-control-height` | 公开 | `var(--c-sys-control-height-md)` | 本组件 CSS<br>`height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--c-slider-disabled-color` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`background`, `border-color` |
 | `--c-slider-error-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`background`, `border-color` |
@@ -2749,6 +2842,14 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-slider-gap` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`bottom`, `gap`, `left`, `padding` |
 | `--c-slider-input-width` | 公开 | `80px` | 本组件 CSS<br>`width` |
 | `--c-slider-radius` | 公开 | `var(--c-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
+| `--c-slider-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-default-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-secondary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-tertiary-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-slider-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-color` |
 | `--c-slider-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-slider-thumb-border-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`border` |
 | `--c-slider-thumb-color` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
@@ -2961,7 +3062,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-switch-checked-text-color` | 公开 | `var(--c-switch-text-color)` | 本组件 CSS<br>`color` |
 | `--c-switch-disabled-opacity` | 公开 | `0.5` | 本组件 CSS<br>`opacity` |
 | `--c-switch-duration` | 公开 | `var(--c-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
-| `--c-switch-focus-width` | 公开 | `2px` | 本组件 CSS<br>`box-shadow` |
+| `--c-switch-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-switch-font-size` | 公开 | `var(--c-sys-font-size-xs)` | 本组件 CSS<br>`font-size` |
 | `--c-switch-gap` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`inset-inline-start`, `padding-inline` |
 | `--c-switch-handle-background` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
@@ -2979,6 +3080,38 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-switch-shadow-color` | 公开 | `#0003` | 运行时引用（不代表可见性证明）<br>`switch/Switch.vue` |
 | `--c-switch-size-lg-scale` | 公开 | `1.2` | 本组件 CSS<br>`font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--c-switch-size-sm-scale` | 公开 | `0.8` | 本组件 CSS<br>`font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
+| `--c-switch-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-danger-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-danger-handle-color` | 公开 | `var(--c-switch-status-danger-color)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-danger-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-default-color` | 公开 | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-default-handle-background` | 公开 | `var(--c-switch-handle-background)`<br>`var(--c-sys-color-surface-default)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background` |
+| `--c-switch-status-default-handle-color` | 公开 | `var(--c-switch-status-default-color)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-switch-status-default-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-switch-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-info-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-info-handle-color` | 公开 | `var(--c-switch-status-info-color)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-info-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-primary-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-primary-handle-color` | 公开 | `var(--c-switch-status-primary-color)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-primary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-secondary-color` | 公开 | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-secondary-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-secondary-handle-color` | 公开 | `var(--c-switch-status-secondary-color)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-success-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-success-handle-color` | 公开 | `var(--c-switch-status-success-color)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-success-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-tertiary-color` | 公开 | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-tertiary-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-tertiary-handle-color` | 公开 | `var(--c-switch-status-tertiary-color)`<br>`var(--c-sys-color-content-secondary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-switch-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`color` |
+| `--c-switch-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background`, `color` |
+| `--c-switch-status-warning-handle-background` | 公开 | `var(--c-switch-handle-background)` | 本组件 CSS<br>`background` |
+| `--c-switch-status-warning-handle-color` | 公开 | `var(--c-switch-status-warning-color)` | 本组件 CSS<br>`color` |
+| `--c-switch-status-warning-text-color` | 公开 | `var(--c-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 | `--c-switch-text-color` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`color` |
 | `--c-switch-tonal-border-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`background`, `border` |
 | `--c-switch-tonal-border-width` | 公开 | `2px` | 本组件 CSS<br>`border` |
@@ -3163,8 +3296,8 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tabs-capsule-radius` | 公开 | `var(--c-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
 | `--c-tabs-content-padding` | 公开 | `var(--c-sys-space-6)` | 本组件 CSS<br>`padding-block`, `padding-inline-start` |
 | `--c-tabs-control-height` | 公开 | `var(--c-sys-control-height-xs)` | 本组件 CSS<br>`min-height`, `min-width` |
-| `--c-tabs-focus-offset` | 公开 | `-3px` | 本组件 CSS<br>`outline-offset` |
-| `--c-tabs-focus-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-tabs-focus-offset` | 公开 | `-3px` | 待审查，不应依赖 |
+| `--c-tabs-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-tabs-group-padding` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`padding` |
 | `--c-tabs-header-padding` | 公开 | `var(--c-sys-space-5)` | 本组件 CSS<br>`padding-inline` |
 | `--c-tabs-hover-background` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
@@ -3191,7 +3324,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tabs-size-xs-tab-padding` | 公开 | `var(--c-sys-space-2) var(--c-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--c-tabs-tab-gap` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`gap` |
 | `--c-tabs-title-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-tabs-title-text-color-active` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color`, `outline` |
+| `--c-tabs-title-text-color-active` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
 | `--c-tabs-title-text-color-disabled` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--c-tabs-touch-target` | 公开 | `var(--c-sys-control-touch-target)` | 本组件 CSS<br>`min-height`, `min-width` |
 
@@ -3230,7 +3363,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tag-cyan-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-tag-cyan-icon-color` | 公开 | `rgb(var(--c-cyan-6))` | 本组件 CSS<br>`color` |
 | `--c-tag-cyan-text-color` | 公开 | `rgb(var(--c-cyan-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--c-tag-default-bg` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background-color` |
+| `--c-tag-default-bg` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-default-bg-hover` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--c-tag-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-tag-default-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
@@ -3300,7 +3433,6 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tag-red-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-tag-red-icon-color` | 公开 | `rgb(var(--c-red-6))` | 本组件 CSS<br>`color` |
 | `--c-tag-red-text-color` | 公开 | `rgb(var(--c-red-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--c-tag-round-radius` | 公开 | `100px` | 本组件 CSS<br>`border-radius` |
 | `--c-tag-size-lg` | 公开 | `var(--c-size-7)` | 本组件 CSS<br>`height`, `line-height` |
 | `--c-tag-size-lg-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--c-tag-size-md` | 公开 | `var(--c-size-6)` | 本组件 CSS<br>`height`, `line-height` |
@@ -3311,19 +3443,19 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tag-size-xl-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--c-tag-size-xs` | 公开 | `var(--c-size-4)` | 本组件 CSS<br>`height`, `line-height` |
 | `--c-tag-size-xs-font-size` | 公开 | `var(--c-sys-font-size-xs)` | 本组件 CSS<br>`font-size` |
-| `--c-tag-status-danger-bg-color` | 公开 | `rgb(var(--c-danger-1))` | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-danger-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-status-danger-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-tag-status-info-bg-color` | 公开 | `rgb(var(--c-blue-1))` | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-info-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-status-info-text-color` | 公开 | `var(--c-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--c-tag-status-primary-bg-color` | 公开 | `rgb(var(--c-primary-1))` | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-primary-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-brand) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-status-primary-text-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
-| `--c-tag-status-secondary-bg-color` | 公开 | `rgb(var(--c-gray-2))` | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-secondary-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-status-secondary-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-tag-status-success-bg-color` | 公开 | `rgb(var(--c-success-1))` | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-success-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-status-success-text-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--c-tag-status-tertiary-bg-color` | 公开 | `rgb(var(--c-gray-1))` | 本组件 CSS<br>`background-color` |
-| `--c-tag-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--c-tag-status-warning-bg-color` | 公开 | `rgb(var(--c-warning-1))` | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-tertiary-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
+| `--c-tag-status-tertiary-text-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
+| `--c-tag-status-warning-bg-color` | 公开 | `color-mix(in srgb, var(--c-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | 本组件 CSS<br>`background-color` |
 | `--c-tag-status-warning-text-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |
 | `--c-tag-text-font-weight` | 公开 | `var(--c-font-weight-500)` | 本组件 CSS<br>`font-weight` |
 | `--c-tag-variant-outline-default-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border` |
@@ -3333,7 +3465,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tag-variant-outline-status-primary-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`border`, `color` |
 | `--c-tag-variant-outline-status-secondary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`border`, `color` |
 | `--c-tag-variant-outline-status-success-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`border`, `color` |
-| `--c-tag-variant-outline-status-tertiary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`border`, `color` |
+| `--c-tag-variant-outline-status-tertiary-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`border`, `color` |
 | `--c-tag-variant-outline-status-warning-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`border`, `color` |
 
 </div>
@@ -3376,21 +3508,21 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-time-picker-cell-font-size` | 公开 | `var(--c-font-size-body-3)` | 本组件 CSS<br>`font-size` |
 | `--c-time-picker-cell-font-weight` | 公开 | `var(--c-font-weight-500)` | 本组件 CSS<br>`font-weight` |
 | `--c-time-picker-cell-font-weight-active` | 公开 | `var(--c-font-weight-500)` | 本组件 CSS<br>`font-weight` |
-| `--c-time-picker-cell-height` | 公开 | `var(--c-size-6)` | 本组件 CSS<br>`height`, `line-height` |
+| `--c-time-picker-cell-height` | 公开 | `var(--c-size-6)` | 本组件 CSS<br>`height`, `line-height`, `padding-block` |
 | `--c-time-picker-cell-padding-left` | 公开 | `var(--c-spacing-9)` | 本组件 CSS<br>`padding-inline-start` |
-| `--c-time-picker-cell-spacing` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`height`, `padding` |
+| `--c-time-picker-cell-spacing` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`height`, `padding`, `padding-block` |
 | `--c-time-picker-cell-text-color` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
 | `--c-time-picker-cell-text-color-disabled` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
-| `--c-time-picker-column-height` | 公开 | `224px` | 本组件 CSS<br>`height` |
+| `--c-time-picker-column-height` | 公开 | `224px` | 本组件 CSS<br>`block-size`, `height`, `padding-block` |
 | `--c-time-picker-column-width` | 公开 | `var(--c-size-16)` | 本组件 CSS<br>`width` |
 | `--c-time-picker-footer-extra-font-size` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
 | `--c-time-picker-footer-padding` | 公开 | `var(--c-spacing-4)` | 本组件 CSS<br>`padding` |
-| `--c-time-picker-popover-body-reserve` | 公开 | `128px` | 本组件 CSS<br>`height` |
-| `--c-time-picker-popover-column-max-height` | 公开 | `224px` | 本组件 CSS<br>`height` |
-| `--c-time-picker-popover-gap` | 公开 | `32px` | 本组件 CSS<br>`max-width` |
+| `--c-time-picker-popover-body-reserve` | 公开 | `128px` | 本组件 CSS<br>`block-size`, `height`, `padding-block` |
+| `--c-time-picker-popover-column-max-height` | 公开 | `224px` | 本组件 CSS<br>`block-size`, `height`, `padding-block` |
+| `--c-time-picker-popover-gap` | 公开 | `32px` | 本组件 CSS<br>`max-width`, `min-inline-size` |
 | `--c-time-picker-range-gap` | 公开 | `var(--c-spacing-6)` | 本组件 CSS<br>`gap` |
 | `--c-time-picker-range-next-day-font-size` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
-| `--c-time-picker-range-panel-title-gap` | 公开 | `var(--c-spacing-3)` | 本组件 CSS<br>`gap` |
+| `--c-time-picker-range-panel-title-gap` | 公开 | `var(--c-spacing-3)` | 待审查，不应依赖 |
 | `--c-time-picker-range-panel-title-line-height` | 公开 | `22px` | 本组件 CSS<br>`line-height` |
 | `--c-time-picker-range-panel-title-padding-horizontal` | 公开 | `var(--c-spacing-6)` | 本组件 CSS<br>`padding` |
 | `--c-time-picker-range-panel-title-padding-vertical` | 公开 | `var(--c-spacing-3)` | 本组件 CSS<br>`padding` |
@@ -3551,7 +3683,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tree-drag-icon-spacing-text` | 公开 | `var(--c-spacing-22)` | 本组件 CSS<br>`margin-inline-start` |
 | `--c-tree-draggable-gap-bg` | 公开 | `rgb(var(--c-primary-6))` | 本组件 CSS<br>`background-color` |
 | `--c-tree-draggable-gap-height` | 公开 | `2px` | 本组件 CSS<br>`border-radius`, `bottom`, `height`, `margin-top`, `top` |
-| `--c-tree-focus-outline-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
+| `--c-tree-focus-outline-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--c-tree-loading-icon-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--c-tree-node-border-radius` | 公开 | `var(--c-border-radius-sm)` | 本组件 CSS<br>`border-radius` |
 | `--c-tree-showline-line-bg` | 公开 | `var(--c-color-neutral-3)` | 本组件 CSS<br>`border-left` |
@@ -3591,7 +3723,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-tree-title-bg-hover` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-tree-title-padding-horizontal` | 公开 | `var(--c-spacing-2)` | 本组件 CSS<br>`margin-inline-start`, `padding-inline-end`, `padding-inline-start` |
 | `--c-tree-title-text-color` | 公开 | `var(--c-color-text-1)` | 本组件 CSS<br>`color` |
-| `--c-tree-title-text-color-active` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color`, `outline`, `outline-color` |
+| `--c-tree-title-text-color-active` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`color` |
 | `--c-tree-title-text-color-active-disabled` | 公开 | `var(--c-color-primary-light-3)` | 本组件 CSS<br>`color` |
 | `--c-tree-title-text-color-disabled` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
 | `--c-tree-title-text-color-dragging` | 公开 | `var(--c-color-text-4)` | 本组件 CSS<br>`color` |
@@ -3706,7 +3838,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | --- | --- | --- | --- |
 | `--c-internal-upload-caption-background` | 内部 | `rgba(0, 0, 0, 0.72)` | 本组件 CSS<br>`background` |
 | `--c-upload-action-size` | 公开 | `var(--c-sys-control-touch-target)` | 本组件 CSS<br>`height`, `width` |
-| `--c-upload-active-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`accent-color`, `border-color`, `outline` |
+| `--c-upload-active-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`accent-color`, `border-color` |
 | `--c-upload-background` | 公开 | `var(--c-sys-color-surface-default)` | 本组件 CSS<br>`background` |
 | `--c-upload-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border` |
 | `--c-upload-border-radius` | 公开 | `var(--c-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
@@ -3717,7 +3849,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-upload-duration-font-size` | 公开 | `var(--c-sys-font-size-sm)` | 本组件 CSS<br>`font-size` |
 | `--c-upload-duration-padding` | 公开 | `var(--c-sys-space-1) var(--c-sys-space-2)` | 本组件 CSS<br>`padding` |
 | `--c-upload-duration-radius` | 公开 | `var(--c-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
-| `--c-upload-error-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-upload-error-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`border-color`, `color` |
 | `--c-upload-font-size` | 公开 | `var(--c-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--c-upload-gap` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`gap` |
 | `--c-upload-hover-background` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
@@ -3725,6 +3857,13 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--c-upload-item-padding` | 公开 | `var(--c-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--c-upload-progress-height` | 公开 | `var(--c-sys-space-2)` | 本组件 CSS<br>`height` |
 | `--c-upload-secondary-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--c-upload-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-upload-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-upload-status-primary-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-upload-status-secondary-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-upload-status-success-color` | 公开 | `var(--c-sys-color-status-success)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-upload-status-tertiary-color` | 公开 | `var(--c-sys-color-content-tertiary)` | 本组件 CSS<br>`background`, `border-color` |
+| `--c-upload-status-warning-color` | 公开 | `var(--c-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-color` |
 | `--c-upload-text-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-upload-thumb-size` | 公开 | `var(--c-sys-control-height-lg)` | 本组件 CSS<br>`height`, `width` |
 | `--c-upload-trigger-draggable-min-height` | 公开 | `calc(var(--c-sys-control-height-md) * 2)` | 本组件 CSS<br>`min-height` |
