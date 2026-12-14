@@ -11,8 +11,9 @@ import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import { ThemeProvider } from '../../src/theme-provider'
 import { docsTheme } from './theme-config'
-import CedarThemeMenu from './components/CedarThemeMenu.vue'
 import { zhNavBar } from './configs/navbar/zh'
+
+const CedarThemeMenu = defineAsyncComponent(() => import('./components/CedarThemeMenu.vue'))
 import { translateNavigation } from './i18n/navigation'
 import { enSideBar, zhSideBar } from './configs/sidebar'
 
