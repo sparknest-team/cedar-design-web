@@ -35,6 +35,7 @@ async function loadLocalPlaygroundModules() {
     import('vue'),
     import('../../src/index'),
     import('@cedar-design/icons-vue'),
+    import('./playground-styles'),
   ])
   return {
     vue,
@@ -119,6 +120,7 @@ watch(
       title="Cedar Design Web"
       :logo="logoUrl"
       :home-path="`/${lang}/`"
+      repository="https://github.com/sparknest-team/cedar-design-web"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
       :search-index-url="searchIndexUrl"
