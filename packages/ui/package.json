@@ -104,7 +104,7 @@
     "preview": "vite preview --config docs/site/preview.config.ts",
     "test": "vitest run && vitest run --config docs/site/vitest.config.mts",
     "test:watch": "vitest",
-    "typecheck": "tsc --runExternalCode -p tsconfig.release-check.json",
+    "typecheck": "tsc --runExternalCode -p tsconfig.release-check.json && tsc --runExternalCode --noEmit -p tsconfig.docs.json",
     "typecheck:contracts": "tsc --runExternalCode -p tsconfig.contracts.json && tsc --runExternalCode -p tsconfig.p1-published-api.json && tsc --runExternalCode -p tsconfig.f08-table-published-vue.json",
     "ui:gen": "tsx scripts/generate/component.ts",
     "watch": "vite build --watch"

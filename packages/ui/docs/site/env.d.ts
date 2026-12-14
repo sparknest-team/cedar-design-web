@@ -10,3 +10,8 @@ declare module 'virtual:docs-iframes' {
   import type { Component } from 'vue'
   export const iframeLoaders: Record<string, () => Promise<{ default: Component }>>
 }
+
+declare module '@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js' {
+  const compilerSfc: Record<string, unknown>
+  export default compilerSfc
+}
