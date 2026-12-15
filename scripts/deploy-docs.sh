@@ -33,4 +33,5 @@ fi
 
 pnpm build:doc
 docs_source="${DOCS_SOURCE:-packages/ui/dist}"
+node ./scripts/precompress-docs.mjs "$docs_source"
 rsync "${rsync_args[@]}" -- "${docs_source%/}/" "$DOCS_HOST:${DOCS_TARGET%/}/"
