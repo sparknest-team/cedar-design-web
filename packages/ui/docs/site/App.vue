@@ -11,8 +11,9 @@ import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import { ThemeProvider } from '../../src/theme-provider'
 import { docsTheme } from './theme-config'
-import CedarThemeMenu from './components/CedarThemeMenu.vue'
 import { zhNavBar } from './configs/navbar/zh'
+
+const CedarThemeMenu = defineAsyncComponent(() => import('./components/CedarThemeMenu.vue'))
 import { translateNavigation } from './i18n/navigation'
 import { enSideBar, zhSideBar } from './configs/sidebar'
 
@@ -35,6 +36,7 @@ async function loadLocalPlaygroundModules() {
     import('vue'),
     import('../../src/index'),
     import('@cedar-design/icons-vue'),
+    import('./playground-styles'),
   ])
   return {
     vue,
@@ -119,6 +121,7 @@ watch(
       title="Cedar Design Web"
       :logo="logoUrl"
       :home-path="`/${lang}/`"
+      repository="https://github.com/sparknest-team/cedar-design-web"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
       :search-index-url="searchIndexUrl"

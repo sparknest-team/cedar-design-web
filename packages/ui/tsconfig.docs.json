@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noCheck": false,
+    "noEmit": true,
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "rootDir": "../../.."
+  },
+  "include": [
+    "./src/**/*.d.ts",
+    "docs/site/**/*.d.ts",
+    "docs/site/**/*.vue",
+    "docs/site/main.ts",
+    "docs/site/theme-config.ts",
+    "docs/site/playground-styles.ts",
+    "docs/site/configs/**/*.ts",
+    "docs/site/i18n/navigation.ts",
+    "docs/site/i18n/routes.ts",
+    "docs/site/auto-imports.d.ts"
+  ],
+  "exclude": ["docs/site/**/*.spec.ts", "docs/site/**/*.test.ts"]
+}
