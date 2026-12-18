@@ -16,7 +16,8 @@
       "@cedar-design/resolver-vue",
       "@cedar-design/shared-vue",
       "@cedar-design/ui-vue",
-      "@cedar-design/use-vue"
+      "@cedar-design/use-vue",
+      "@cedar-design/vite-plugins-vue"
     ]
   ],
   "linked": [],
