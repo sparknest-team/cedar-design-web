@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, test } from 'vitest'
-import { resolveCedarDocPage } from '../i18n/routes'
+import { normalizeCedarDocLink, resolveCedarDocPage } from '../i18n/routes'
 import { buildLocalizedFallbackPages } from '../i18n/pages'
 import { translateNavigation } from '../i18n/navigation'
 import { zhNavBar } from '../configs/navbar/zh'
@@ -20,14 +20,48 @@ test('English fallbacks preserve canonical Chinese routes cleanly', () => {
   expect(fallbacks.every((p) => p.frontmatter?.localizedFrom?.startsWith('/zh-CN/'))).toBe(true)
 })
 
+test('resolveCedarDocPage normalizes parsed frontmatter actions and redirects', () => {
+  const docsRoot = '/repo/packages/ui/docs'
+  const zhHome = resolveCedarDocPage(
+    docsRoot,
+    '/repo/packages/ui/README.md',
+    '---\npermalink: /\nhome: true\nactions:\n  - text: 快速上手\n    link: /guide/quickstart/\n---\n',
+    { frontmatter: { permalink: '/', home: true, actions: [{ text: '快速上手', link: '/guide/quickstart/' }] } },
+  )
+  const enHome = resolveCedarDocPage(
+    docsRoot,
+    '/repo/packages/ui/docs/en/README.md',
+    '---\npermalink: /en/\nhome: true\nactions:\n  - text: Get Started\n    link: /en/guide/quickstart/\n---\n',
+    { frontmatter: { permalink: '/en/', home: true, actions: [{ text: 'Get Started', link: '/en/guide/quickstart/' }] } },
+  )
+  const themeRedirect = resolveCedarDocPage(
+    docsRoot,
+    '/repo/packages/ui/docs/guide/theme.en-US.md',
+    '---\npermalink: /en/guide/theme/\nredirectTo: /en/themes/\n---\n',
+    { frontmatter: { permalink: '/en/guide/theme/', redirectTo: '/en/themes/' } },
+  )
+
+  expect(zhHome.frontmatter?.actions).toEqual([{ text: '快速上手', link: '/zh-CN/guide/quickstart/' }])
+  expect(enHome.frontmatter?.actions).toEqual([{ text: 'Get Started', link: '/en-US/guide/quickstart/' }])
+  expect(themeRedirect.frontmatter?.redirectTo).toBe('/en-US/themes/')
+})
+
+test('normalizeCedarDocLink applies base prefix without double-prefixing or touching external links', () => {
+  expect(normalizeCedarDocLink('/guide/quickstart/', '/vue/')).toBe('/vue/zh-CN/guide/quickstart/')
+  expect(normalizeCedarDocLink('/vue/zh-CN/guide/quickstart/', '/vue/')).toBe('/vue/zh-CN/guide/quickstart/')
+  expect(normalizeCedarDocLink('https://maple.show/', '/vue/')).toBe('https://maple.show/')
+})
+
 test('canonical navigation and translated prefixes remain stable across repeated use', () => {
   expect(zhNavBar).toContainEqual(expect.objectContaining({ text: '组件', link: '/zh-CN/components/button/' }))
   const input = [
     { text: '特色与场景', link: '/showcase/', children: ['/showcase/forms/', '/en-US/showcase/themes/', '//example.com'] },
+    { text: '组件 CSS 变量参考', link: '/zh-CN/guide/design-token-reference/' },
   ]
   const translated = translateNavigation(input)
   expect(translated[0].link).toBe('/en-US/showcase/')
   expect(translated[0].children).toEqual(['/en-US/showcase/forms/', '/en-US/showcase/themes/', '//example.com'])
+  expect(translated[1].text).toBe('Component CSS Variable Reference')
   expect(translateNavigation(translated)).toEqual(translated)
   expect(input[0].link).toBe('/showcase/')
 })

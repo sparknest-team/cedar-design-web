@@ -91,6 +91,7 @@ provideDocsContext({
 
 const activeNavbar = computed(() => (lang.value === 'en-US' ? translateNavigation(zhNavBar) : zhNavBar))
 const activeSidebar = computed(() => {
+  if (frontmatter.value?.home === true || frontmatter.value?.sidebar === false) return []
   const table = lang.value === 'en-US' ? enSideBar : zhSideBar
   const matchedKey = Object.keys(table)
     .filter((prefix) => route.path.startsWith(prefix))
