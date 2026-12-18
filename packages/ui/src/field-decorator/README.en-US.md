@@ -182,6 +182,6 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 <!-- component-css-variables:end -->
 
-### Status and disabled borders
+### Custom styling
 
 Prefix these suffixes with `--c-field-` / `--mp-field-`: `status-danger-color` and `status-danger-background` control danger (including validation failure) borders, underlines, filled backgrounds and icon/text colors; `variant-standard-line-color-disabled` controls standard disabled underlines and defaults to system border-subtle. Disabled overrides status colors, hover and focus, and all entries support local overrides.

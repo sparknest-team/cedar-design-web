@@ -192,8 +192,6 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 
 <!-- component-css-variables:end -->
 
-
-
-### 状态与禁用边框
+### 样式定制
 
 以下后缀分别加上 `--c-field-` / `--mp-field-`：`status-danger-color` 与 `status-danger-background` 控制 danger（含校验失败）状态下的边框、底线、填充与图标文本颜色；`variant-standard-line-color-disabled` 控制 standard 禁用底线，默认引用 system border-subtle。禁用优先于状态色、hover 和 focus，均支持局部覆盖。
