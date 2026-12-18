@@ -90,10 +90,10 @@
     {
       "name": "validate-status",
       "description": "校验状态",
-      "type": "'success' | 'warning' | 'error' | 'validating'",
+      "type": "'success' | 'warning' | 'danger' | 'validating'",
       "defaultValue": "-",
       "kind": "enum",
-      "options": ["success", "warning", "error", "validating"],
+      "options": ["success", "warning", "danger", "validating"],
       "initial": "success"
     },
     {

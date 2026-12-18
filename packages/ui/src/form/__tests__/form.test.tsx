@@ -1,11 +1,10 @@
 import { defineComponent, h, inject, nextTick } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, test, expect, vi } from 'vitest'
-import { Form } from '../index'
-import { FormItem } from '../index'
+import scrollIntoView from 'scroll-into-view-if-needed'
+import { describe, expect, test, vi } from 'vitest'
 import Input from '../../input'
 import { formInjectionKey } from '../context'
-import scrollIntoView from 'scroll-into-view-if-needed'
+import { Form, FormItem } from '../index'
 
 vi.mock('scroll-into-view-if-needed', () => ({ default: vi.fn() }))
 
@@ -15,9 +14,13 @@ const Fields = defineComponent({
     // Registration order and numeric key order both differ from rendered order.
     for (const field of ['2', '10']) {
       form.addField({
-        field, disabled: false, error: true,
+        field,
+        disabled: false,
+        status: 'danger',
         validate: async () => ({ field, message: 'required' }),
-        clearValidate() {}, resetField() {}, setField() {},
+        clearValidate() {},
+        resetField() {},
+        setField() {},
       })
     }
     return () => h('div', [h('input', { id: '10' }), h('input', { id: '2' })])
@@ -33,7 +36,7 @@ describe('Form', () => {
     })
 
     await wrapper.get('input').setValue('edited')
-    expect(wrapper.find('.c-form-item-error').exists()).toBe(false)
+    expect(wrapper.find('.c-form-item-status-danger').exists()).toBe(false)
     await wrapper.get('.c-field-decorator__clear-btn').trigger('click')
     await flushPromises()
     expect(wrapper.vm.model.keyword).toBe('')
@@ -47,12 +50,16 @@ describe('Form', () => {
     })
     vi.mocked(scrollIntoView).mockClear()
     await wrapper.vm.validate()
-    expect(scrollIntoView).toHaveBeenLastCalledWith(wrapper.get('[id="10"]').element,
-      expect.objectContaining({ block: 'nearest' }))
+    expect(scrollIntoView).toHaveBeenLastCalledWith(
+      wrapper.get('[id="10"]').element,
+      expect.objectContaining({ block: 'nearest' }),
+    )
     await wrapper.setProps({ scrollToError: 'end' })
     await wrapper.vm.validate()
-    expect(scrollIntoView).toHaveBeenLastCalledWith(wrapper.get('[id="2"]').element,
-      expect.objectContaining({ block: 'nearest' }))
+    expect(scrollIntoView).toHaveBeenLastCalledWith(
+      wrapper.get('[id="2"]').element,
+      expect.objectContaining({ block: 'nearest' }),
+    )
     await wrapper.setProps({ scrollToError: undefined })
     vi.mocked(scrollIntoView).mockClear()
     await wrapper.vm.validate()
@@ -66,7 +73,10 @@ describe('Form', () => {
     wrapper.unmount()
   })
   test('scrollToErrorOffsetY offsets every scroll action', async () => {
-    const wrapper = mount(Form, { props: { model: {}, scrollToError: 'start', scrollToErrorOffsetY: '24px' }, slots: { default: () => h(Fields) } })
+    const wrapper = mount(Form, {
+      props: { model: {}, scrollToError: 'start', scrollToErrorOffsetY: '24px' },
+      slots: { default: () => h(Fields) },
+    })
     try {
       vi.mocked(scrollIntoView).mockClear()
       await wrapper.vm.validate()
@@ -75,6 +85,8 @@ describe('Form', () => {
       options.behavior([{ el: { scrollTo }, top: 100, left: 10 }])
       expect(options.block).toBe('start')
       expect(scrollTo).toHaveBeenCalledWith({ top: 76, left: 10, behavior: 'smooth' })
-    } finally { wrapper.unmount() }
+    } finally {
+      wrapper.unmount()
+    }
   })
 })

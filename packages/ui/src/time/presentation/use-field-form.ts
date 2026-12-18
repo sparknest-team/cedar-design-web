@@ -11,12 +11,10 @@ export function useTimeFieldForm(options: () => TimeFieldProps) {
     status: computed(() => options().status ?? group?.status.value),
     disabled: computed(() => options().disabled ?? group?.disabled.value),
     readonly: computed(() => options().readonly ?? group?.readonly.value),
-    error: computed(() => options().error),
   })
   return {
     disabled: form.mergedDisabled,
     readonly: form.mergedReadonly,
-    error: form.mergedError,
     size: useSize(form.mergedSize).mergedSize,
     status: form.mergedStatus,
     variant: computed(() => options().variant ?? group?.variant.value ?? 'outline'),

@@ -52,7 +52,7 @@
       padding-inline-end: var(~'--c-form-label-margin-right');
     }
 
-    &&-error,
+    &&-status-danger:has([data-form-errors]),
     &&-has-help {
       margin-bottom: 0;
     }
@@ -158,7 +158,7 @@
     min-width: 0;
     overflow-wrap: anywhere;
     min-height: var(--c-internal-form-item-margin-bottom);
-    color: var(~'--c-form-status-error-tip-text-color');
+    color: var(~'--c-form-status-danger-tip-text-color');
     font-size: var(~'--c-form-error-text-font-size');
     line-height: var(--c-internal-form-item-margin-bottom);
 

@@ -36,13 +36,13 @@ describe('Search form interaction', () => {
     expect(wrapper.emitted('change').map((args) => args[0])).toEqual([''])
     expect(onChange).toHaveBeenCalledTimes(1)
   })
-  test('native attributes and error reach the keyword input', async () => {
+  test('native attributes and danger status reach the keyword input', async () => {
     const wrapper = mount(Search, {
       attachTo: document.body,
       props: {
         editMode: 'direct',
         recentSearches: ['x'],
-        error: true,
+        status: 'danger',
         name: 'query',
         autocomplete: 'off',
         'aria-describedby': 'query-help',

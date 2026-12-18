@@ -83,7 +83,6 @@ export interface QuarterPickerProps {
 export interface BasePickerProps {
   clearable: boolean
   readonly: boolean
-  error: boolean
   size: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   shortcuts: ShortcutType[]
   shortcutsPosition: 'left' | 'bottom' | 'right'

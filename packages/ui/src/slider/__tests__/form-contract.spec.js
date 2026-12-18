@@ -6,16 +6,29 @@ import { formItemInjectionKey } from '../../form/context'
 
 describe('Slider Form integration', () => {
   function create(props = {}) {
-    const state = reactive({ disabled: false, readonly: false, error: false })
+    const state = reactive({ disabled: false, readonly: false, status: undefined })
     const handlers = { onChange: vi.fn(), onFocus: vi.fn(), onBlur: vi.fn() }
     const context = reactive({
-      get disabled() { return state.disabled }, get readonly() { return state.readonly }, get error() { return state.error },
-      size: 'md', feedback: undefined, eventHandlers: computed(() => handlers), updateValidateState: vi.fn(),
+      get disabled() {
+        return state.disabled
+      },
+      get readonly() {
+        return state.readonly
+      },
+      get status() {
+        return state.status
+      },
+      size: 'md',
+      feedback: undefined,
+      eventHandlers: computed(() => handlers),
+      updateValidateState: vi.fn(),
     })
-    const wrapper = mount({ setup() {
-      provide(formItemInjectionKey, context)
-      return () => h(Slider, { defaultValue: 20, ...props })
-    } })
+    const wrapper = mount({
+      setup() {
+        provide(formItemInjectionKey, context)
+        return () => h(Slider, { defaultValue: 20, ...props })
+      },
+    })
     return { wrapper, state, handlers }
   }
   test('inherits and reacts to readonly disabled and error', async () => {
@@ -26,7 +39,9 @@ describe('Slider Form integration', () => {
     await thumb.trigger('keydown', { key: 'ArrowRight' })
     expect(handlers.onChange).not.toHaveBeenCalled()
     expect(thumb.attributes('aria-readonly')).toBe('true')
-    state.readonly = false; state.disabled = true; state.error = true
+    state.readonly = false
+    state.disabled = true
+    state.status = 'danger'
     await wrapper.vm.$nextTick()
     expect(thumb.attributes('tabindex')).toBeUndefined()
     expect(thumb.attributes('aria-invalid')).toBe('true')
@@ -48,7 +63,7 @@ describe('Slider Form integration', () => {
     await input.trigger('blur')
     expect(handlers.onBlur).toHaveBeenCalledTimes(1)
     state.disabled = true
-    state.error = true
+    state.status = 'danger'
     await wrapper.vm.$nextTick()
     expect(input.element.disabled).toBe(true)
     expect(input.attributes('aria-invalid')).toBe('true')

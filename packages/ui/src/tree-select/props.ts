@@ -39,14 +39,6 @@ export const treeSelectProps = {
     default: undefined,
   },
   /**
-   * @zh 是否为错误状态
-   * @en Whether it is an error state
-   * */
-  error: {
-    type: Boolean,
-    default: undefined,
-  },
-  /**
    * @zh 选择框的大小
    * @en The size of the selection box.
    * @values 'xs','sm','md','lg','xl'

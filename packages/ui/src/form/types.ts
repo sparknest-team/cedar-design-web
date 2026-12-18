@@ -1,13 +1,13 @@
 import type { VNodeChild } from 'vue'
-import type { FormFieldError, FormValidateErrors as ControllerErrors } from './form-controller'
 import { ComponentSize } from '../_utils/constant'
+import type { FormValidateErrors as ControllerErrors, FormFieldError } from './form-controller'
+import type { ValidateTrigger } from './validate-trigger'
 
-export const VALIDATE_STATUSES = ['success', 'warning', 'error', 'validating'] as const
+export const VALIDATE_STATUSES = ['success', 'warning', 'danger', 'validating'] as const
 export type ValidateStatus = (typeof VALIDATE_STATUSES)[number]
 
 export { VALIDATE_TRIGGERS } from './validate-trigger'
 export type { ValidateTrigger } from './validate-trigger'
-import type { ValidateTrigger } from './validate-trigger'
 
 export interface FieldRule<FieldValue = any> {
   /**
@@ -116,7 +116,11 @@ export interface FieldRule<FieldValue = any> {
    * @param value
    * @param callback
    */
-  validator?: (value: FieldValue | undefined, callback: (error?: string) => void, context?: { model: Readonly<Record<string, unknown>>; field: string }) => void | Promise<void>
+  validator?: (
+    value: FieldValue | undefined,
+    callback: (error?: string) => void,
+    context?: { model: Readonly<Record<string, unknown>>; field: string },
+  ) => void | Promise<void>
 }
 
 export interface FieldData {
@@ -129,7 +133,7 @@ export interface FieldData {
    * @zh 字段的状态
    * @en Field status
    */
-  status?: ValidateStatus
+  status?: ValidateStatus | ''
   /**
    * @zh 字段的错误信息
    * @en Field error message
@@ -207,7 +211,9 @@ export interface FormEmits {
   'submit-failed': [data: { values: Record<string, unknown>; errors: Record<string, FormSubmitError> }, event: Event]
   reset: [event: Event]
 }
-export interface FormSlots { default?: () => VNodeChild }
+export interface FormSlots {
+  default?: () => VNodeChild
+}
 export interface FormItemSlots {
   default?: () => VNodeChild
   label?: () => VNodeChild

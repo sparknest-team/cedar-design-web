@@ -20,7 +20,6 @@ export function useSwitchPlatform(props: Readonly<SwitchProps>) {
     status: item.mergedStatus,
     disabled: computed(() => resolveFormControlState(props.disabled, item.formItemCtx.disabled, form?.disabled, false)),
     readonly: computed(() => resolveFormControlState(props.readonly, item.formItemCtx.readonly, form?.readonly, false)),
-    error: computed(() => !!item.mergedError.value),
     notify: (type: 'onChange' | 'onFocus' | 'onBlur', event: Event) => item.eventHandlers.value?.[type]?.(event),
   }
 }

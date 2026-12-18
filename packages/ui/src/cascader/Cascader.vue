@@ -14,7 +14,6 @@
         :input-value="computedInputValue"
         :disabled="mergedDisabled"
         :readonly="mergedReadonly"
-        :error="mergedError"
         :multiple="multiple"
         :clearable="clearable && !loading"
         :searchable="filterable"
@@ -46,7 +45,9 @@
           <slot name="prefix" />
         </template>
         <template v-if="$slots.selected" #selected><slot name="selected" /></template>
-        <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
+        <template v-if="$slots.suffix || feedback" #suffix
+          ><slot name="suffix" /><InputFeedback :status="feedback"
+        /></template>
         <template v-if="$slots['clear-icon']" #clear-icon="scope"><slot name="clear-icon" v-bind="scope" /></template>
         <template v-if="$slots['arrow-icon']" #arrow-icon="scope">
           <slot name="arrow-icon" v-bind="scope" />
@@ -92,6 +93,7 @@ import SelectionField from '../_components/selection-field/SelectionField.vue'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isShadowRoot } from '../_utils/is-shadow-root'
 import { useId } from '../_utils/vue-compat'
+import InputFeedback from '../input/InputFeedback.vue'
 import CascaderMenu from './CascaderMenu.vue'
 import { watchDetachedRoots } from './detached-root-monitor'
 import { cascaderEmits } from './emits'
@@ -109,11 +111,11 @@ const {
   computedInputValue,
   mergedDisabled,
   mergedReadonly,
-  mergedError,
   mergedSize,
   mergedStatus,
   mergedVariant,
   mergedHint,
+  feedback,
   computedOpen,
   showSearchPanel,
   filteredLeafOptions,

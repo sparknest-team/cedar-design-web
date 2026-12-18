@@ -62,13 +62,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "是否为错误状态，可继承 FormItem",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "placeholder",
       "description": "提示文字",
       "type": "string",

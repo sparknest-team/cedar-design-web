@@ -54,8 +54,6 @@ export const inputNumberProps = {
   },
   /** 未设置时继承 Group / FormItem / Form。 */
   disabled: inputProps.disabled,
-  /** 未设置时继承 FormItem。 */
-  error: inputProps.error,
   /** 最大值。 */
   max: {
     type: Number,

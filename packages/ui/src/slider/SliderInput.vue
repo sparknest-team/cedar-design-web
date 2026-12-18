@@ -9,7 +9,6 @@
       :step="step"
       :disabled="disabled"
       :readonly="readonly"
-      :error="error"
       :status="status"
       :aria-label="label(0)"
       :aria-labelledby="ariaLabelledby"
@@ -28,7 +27,6 @@
       :step="step"
       :disabled="disabled"
       :readonly="readonly"
-      :error="error"
       :status="status"
       :aria-label="label(1)"
       :aria-labelledby="ariaLabelledby"
@@ -58,7 +56,6 @@ const props = defineProps({
   range: Boolean,
   disabled: Boolean,
   readonly: Boolean,
-  error: Boolean,
   status: String as PropType<SemanticStatus>,
   ariaLabel: [String, Array] as PropType<string | [string, string]>,
   ariaLabelledby: String,

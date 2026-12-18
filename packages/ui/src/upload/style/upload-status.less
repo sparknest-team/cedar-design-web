@@ -1,11 +1,6 @@
 .c-upload {
-  &--error &__trigger:not([aria-disabled='true']) {
-    border-color: var(--c-upload-error-color);
-    color: var(--c-upload-error-color);
-  }
-
   .upload-status(@status) {
-    &--status-@{status}:not(&--error) .c-upload__trigger:not([aria-disabled='true']) {
+    &--status-@{status} .c-upload__trigger:not([aria-disabled='true']) {
       border-color: var(~'--c-upload-status-@{status}-color');
       background: color-mix(in srgb, var(~'--c-upload-status-@{status}-color') 8%, var(--c-upload-background));
     }

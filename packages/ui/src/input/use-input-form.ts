@@ -1,4 +1,4 @@
-import { computed, inject, provide, toRef } from 'vue'
+import { computed, inject, provide } from 'vue'
 import { fieldControlFormEvents, fieldEditorBoundary } from '../_components/field-presentation/context'
 import { useFormItem } from '../_hooks/use-form-item'
 import { useSize } from '../_hooks/use-size'
@@ -7,7 +7,7 @@ import type { InputProps } from './props'
 
 /** Connect field controls to Cedar's existing Form / ConfigProvider system. */
 export function useInputForm(
-  props: Readonly<Pick<InputProps, 'size' | 'status' | 'disabled' | 'readonly' | 'error'>>,
+  props: Readonly<Pick<InputProps, 'size' | 'status' | 'disabled' | 'readonly'>>,
   options: { uninject?: boolean } = {},
 ) {
   const boundary = inject(fieldEditorBoundary, false)
@@ -23,7 +23,6 @@ export function useInputForm(
     status: computed(() => props.status ?? group?.status.value),
     disabled: computed(() => props.disabled ?? group?.disabled.value),
     readonly: computed(() => props.readonly ?? group?.readonly.value),
-    error: toRef(props, 'error'),
     uninject: options.uninject,
   })
   return {

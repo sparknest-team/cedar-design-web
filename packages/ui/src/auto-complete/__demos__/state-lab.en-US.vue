@@ -6,7 +6,6 @@ const options = [{ value: 'Engineering' }, { value: 'Engineering platform' }, { 
 const __demoState = __demoReactive({
   disabled: false,
   readonly: false,
-  error: false,
 })
 </script>
 <template>
@@ -14,7 +13,6 @@ const __demoState = __demoReactive({
     <c-space wrap>
       <c-checkbox v-model="__demoState['disabled']">disabled</c-checkbox>
       <c-checkbox v-model="__demoState['readonly']">readonly</c-checkbox>
-      <c-checkbox v-model="__demoState['error']">error</c-checkbox>
     </c-space>
     <c-auto-complete v-model="value" :options="options" clearable v-bind="__demoState"></c-auto-complete>
   </c-space>

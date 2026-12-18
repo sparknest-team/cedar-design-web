@@ -92,8 +92,7 @@ for (const type of ['input', 'textarea'] as const)
         editMode: 'direct',
         variant: 'standard',
         size: 'lg',
-        status: 'warning',
-        error: true,
+        status: 'danger',
         placeholder: 'Mention someone',
       },
     })
@@ -101,7 +100,6 @@ for (const type of ['input', 'textarea'] as const)
     const decorator = owner.get('.c-field-decorator')
     expect(decorator.classes()).toContain('c-field-decorator--variant-standard')
     expect(decorator.classes()).toContain('c-field-decorator--size-lg')
-    expect(decorator.classes()).toContain('c-field-decorator--status-warning')
-    expect(decorator.classes()).toContain('c-field-decorator--error')
+    expect(decorator.classes()).toContain('c-field-decorator--status-danger')
     expect(owner.get(type).attributes('placeholder')).toBe('Mention someone')
   })

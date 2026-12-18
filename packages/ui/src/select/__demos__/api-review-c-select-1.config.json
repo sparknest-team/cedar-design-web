@@ -13,13 +13,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -28,11 +22,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -69,11 +59,7 @@
       "type": "'left' | 'right' | 'center'",
       "defaultValue": "'left'",
       "kind": "enum",
-      "options": [
-        "left",
-        "right",
-        "center"
-      ],
+      "options": ["left", "right", "center"],
       "initial": "left"
     },
     {
@@ -229,11 +215,7 @@
       "type": "'direct' | 'click' | 'dblclick'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -333,13 +315,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否为错误状态\n@en Whether it is an error state\n/",
-      "kind": "boolean"
-    },
-    {
       "name": "open",
       "type": "boolean",
       "defaultValue": "undefined",
@@ -383,10 +358,7 @@
       "initial": "[\"label\"]"
     }
   ],
-  "methodNames": [
-    "focus",
-    "blur"
-  ],
+  "methodNames": ["focus", "blur"],
   "events": [
     "update:modelValue",
     "change",

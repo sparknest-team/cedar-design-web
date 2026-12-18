@@ -94,7 +94,7 @@ function clear() {
 function serverError() {
   run++
   formRef.value?.setFields({
-    name: { status: 'error', message: '模拟服务端拒绝' },
+    name: { status: 'danger', message: '模拟服务端拒绝' },
   })
   result.value = '服务端错误'
 }

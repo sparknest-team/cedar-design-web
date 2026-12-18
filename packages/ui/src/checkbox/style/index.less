@@ -83,8 +83,8 @@
     color: var(--c-internal-checkbox-instance-checked-color, var(--c-checkbox-control-color-checked));
   }
   .status(@status) {
-    &--status-@{status}.c-checkbox--checked:not(.c-checkbox--error):not(.c-checkbox--disabled),
-    &--status-@{status}.c-checkbox--indeterminate:not(.c-checkbox--error):not(.c-checkbox--disabled) {
+    &--status-@{status}.c-checkbox--checked:not(.c-checkbox--disabled),
+    &--status-@{status}.c-checkbox--indeterminate:not(.c-checkbox--disabled) {
       color: var(--c-internal-checkbox-instance-checked-color, var(~'--c-checkbox-status-@{status}-color'));
       --c-internal-checkbox-mark-color: var(~'--c-checkbox-status-@{status}-text-color');
     }
@@ -101,8 +101,8 @@
   &--indeterminate &__icon {
     background-color: currentColor;
   }
-  &--error {
-    color: var(--c-checkbox-control-color-error);
+  &--status-danger:not(&--disabled):not(&--checked):not(&--indeterminate) {
+    color: var(--c-checkbox-status-danger-color);
   }
   &--disabled {
     color: var(--c-checkbox-control-color-disabled);

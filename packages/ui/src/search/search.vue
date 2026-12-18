@@ -56,7 +56,6 @@
           ref="inputRef"
           :model-value="computedValue"
           :model-modifiers="modelModifiers"
-          :error="error"
           :type="type"
           :ariaLabel="getLabel()"
           :max-length="maxLength"

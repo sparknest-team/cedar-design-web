@@ -93,7 +93,7 @@ function clear() {
 function serverError() {
   run++
   formRef.value?.setFields({
-    name: { status: 'error', message: 'Simulated server rejection' },
+    name: { status: 'danger', message: 'Simulated server rejection' },
   })
   result.value = 'Server error'
 }

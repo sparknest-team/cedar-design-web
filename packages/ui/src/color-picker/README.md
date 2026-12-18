@@ -84,7 +84,6 @@ RGB / RGBA 使用带括号的函数形式，通道可用逗号或空格分隔；
 | show-preset | 显示预设颜色 | `boolean` | `false` |
 | disabled | 禁用 | `boolean` | `false` |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
-| error | 是否为错误状态；未设置时继承 FormItem | `boolean` | `false` |
 | disabled-alpha | 禁用透明通道 | `boolean` | `false` |
 | hide-trigger | 无触发器，仅面板 | `boolean` | `true` |
 | history-colors | 历史颜色 | `string[]` | `-` |

@@ -1,5 +1,4 @@
 import {
-  ComponentPublicInstance,
   computed,
   defineComponent,
   inject,
@@ -11,9 +10,9 @@ import {
   PropType,
   reactive,
   ref,
-  toRef,
   toRefs,
   watch,
+  type ComponentPublicInstance,
 } from 'vue'
 import ResizeObserver from '../_components/resize-observer'
 import { useFormItem } from '../_hooks/use-form-item'
@@ -84,14 +83,12 @@ export default defineComponent({
       mergedStatus,
       mergedDisabled,
       mergedReadonly,
-      mergedError,
       eventHandlers,
     } = useFormItem({
       size: computed(() => props.size ?? group?.size.value),
       status: computed(() => props.status ?? group?.status.value),
       disabled: computed(() => props.disabled ?? group?.disabled.value),
       readonly: computed(() => props.readonly ?? group?.readonly.value),
-      error: toRef(props, 'error'),
     })
     const { mergedSize } = useSize(formSize)
     const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
@@ -1042,7 +1039,6 @@ export default defineComponent({
                 size={mergedSize.value}
                 variant={mergedVariant.value}
                 status={mergedStatus.value}
-                error={mergedError.value}
                 disabled={mergedDisabled.value}
                 readonly={mergedReadonly.value}
                 onInput={handleInput}
@@ -1105,7 +1101,6 @@ export default defineComponent({
             size={mergedSize.value}
             variant={mergedVariant.value}
             status={mergedStatus.value}
-            error={mergedError.value}
             disabled={mergedDisabled.value}
             readonly={mergedReadonly.value}
             onInput={handleInput}

@@ -48,7 +48,6 @@ permalink: /components/color/
 | `show-preset`        | 显示预设颜色       | `boolean`                    | `false` |
 | `disabled`           | 禁用，未设置时继承表单 | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
-| `error` | 是否为错误状态；未设置时继承 FormItem | `boolean` | `false` |
 | `readonly` | 只读，未设置时继承表单 | `boolean` | `undefined` |
 | `disabled-alpha`     | 禁用透明通道       | `boolean`                    | `false` |
 | `history-colors` | 历史颜色 | `string[]` | `undefined` |

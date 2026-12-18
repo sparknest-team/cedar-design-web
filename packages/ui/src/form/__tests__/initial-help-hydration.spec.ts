@@ -8,13 +8,16 @@ import FormItem from '../FormItem.vue'
 test('SSR help hydrates before validation feedback takes ownership', async () => {
   const form = ref<any>()
   const Fixture = defineComponent({
-    setup: () => () => h('main', [
-      h('span', { id: 'external-help' }, 'External help'),
-      h(Form, { ref: form, editMode: 'direct', model: { name: '' } }, () =>
-        h(FormItem, { field: 'name', label: 'Name', help: 'Initial help' }, () =>
-          h(Input, { 'aria-describedby': 'external-help' }))),
-      h('button', { id: 'sibling' }, 'Sibling'),
-    ]),
+    setup: () => () =>
+      h('main', [
+        h('span', { id: 'external-help' }, 'External help'),
+        h(Form, { ref: form, editMode: 'direct', model: { name: '' } }, () =>
+          h(FormItem, { field: 'name', label: 'Name', help: 'Initial help' }, () =>
+            h(Input, { 'aria-describedby': 'external-help' }),
+          ),
+        ),
+        h('button', { id: 'sibling' }, 'Sibling'),
+      ]),
   })
   const html = await renderToString(createSSRApp(Fixture))
   expect(html).toContain('Initial help')
@@ -53,17 +56,19 @@ test('SSR help hydrates before validation feedback takes ownership', async () =>
   }
 })
 
-
 test('SSR explicit error status associates the initial help through hydration and later validation', async () => {
   const form = ref<any>()
   const Fixture = defineComponent({
-    setup: () => () => h('main', [
-      h('span', { id: 'external-help' }, 'External help'),
-      h(Form, { ref: form, editMode: 'direct', model: { name: '' } }, () =>
-        h(FormItem, { field: 'name', label: 'Name', validateStatus: 'error', help: 'Initial error help' }, () =>
-          h(Input, { 'aria-describedby': 'external-help' }))),
-      h('button', { id: 'sibling' }, 'Sibling'),
-    ]),
+    setup: () => () =>
+      h('main', [
+        h('span', { id: 'external-help' }, 'External help'),
+        h(Form, { ref: form, editMode: 'direct', model: { name: '' } }, () =>
+          h(FormItem, { field: 'name', label: 'Name', validateStatus: 'danger', help: 'Initial error help' }, () =>
+            h(Input, { 'aria-describedby': 'external-help' }),
+          ),
+        ),
+        h('button', { id: 'sibling' }, 'Sibling'),
+      ]),
   })
   const html = await renderToString(createSSRApp(Fixture))
   expect(html).toContain('Initial error help')
@@ -73,8 +78,8 @@ test('SSR explicit error status associates the initial help through hydration an
   document.body.append(container)
   const input = container.querySelector('input')!
   const sibling = container.querySelector('#sibling')!
-  const describedText = () => (input.getAttribute('aria-describedby') || '').split(/\s+/)
-    .map((id) => document.getElementById(id)?.textContent)
+  const describedText = () =>
+    (input.getAttribute('aria-describedby') || '').split(/\s+/).map((id) => document.getElementById(id)?.textContent)
   expect(describedText()).toContain('Initial error help')
   expect(describedText()).toContain('External help')
   const warnings: string[] = []
