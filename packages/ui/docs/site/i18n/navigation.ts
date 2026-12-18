@@ -55,6 +55,7 @@ const labels: Record<string, string> = {
   常用写法: "Common patterns",
   "Utility 规范": "Utility guidelines",
   "Design Token 与 CSS 变量分层": "Design tokens and CSS variable layers",
+  "组件 CSS 变量参考": "Component CSS Variable Reference",
   开发指南: "Guide",
   快速上手: "Quick start",
   快速开始: "Quick start",
