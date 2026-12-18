@@ -94,9 +94,9 @@ export default defineConfig({
       ignorePatterns: ['site/**'],
       base,
       siteTitle: 'Cedar Design Web',
-      resolvePage: (filePath, rawContent) => resolveCedarDocPage(docsRoot, filePath, rawContent),
+      resolvePage: (filePath, rawContent, parsed) => resolveCedarDocPage(docsRoot, filePath, rawContent, parsed),
       extraPages: buildLocalizedFallbackPages,
-      normalizeLink: normalizeCedarDocLink,
+      normalizeLink: (href) => normalizeCedarDocLink(href, base),
       components: {
         ShowcaseOverview: resolve(projRoot, 'docs/site/components/ShowcaseOverview.vue'),
         PlatformComparison: resolve(projRoot, 'docs/site/components/PlatformComparison.vue'),
