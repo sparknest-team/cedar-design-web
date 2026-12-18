@@ -6,9 +6,10 @@
     box-sizing: border-box;
     padding: var(~'--c-tree-select-popup-padding-vertical') 0;
     background-color: var(~'--c-color-bg-popup');
-    border: 1px solid var(~'--c-select-popup-border-color');
+    border: var(--c-select-popup-border-width) solid var(~'--c-select-popup-border-color');
     border-radius: var(~'--c-select-popup-border-radius');
     box-shadow: var(~'--c-select-popup-box-shadow');
+    backdrop-filter: var(--c-select-popup-backdrop-filter);
 
     .c-tree-select-tree-wrapper {
       height: 100%;
@@ -42,7 +43,8 @@
       min-width: 0;
     }
 
-    .c-tree-node:hover .c-tree-select-option:not(.c-tree-select-option-selected):not(.c-tree-select-option-disabled)::before {
+    .c-tree-node:hover
+      .c-tree-select-option:not(.c-tree-select-option-selected):not(.c-tree-select-option-disabled)::before {
       background: var(--c-tree-select-option-active-background);
     }
 

@@ -89,7 +89,7 @@ import __apiReviewRawConfig from './api-review-c-radio-1.config.json'
 .custom-radio-card-checked,
 .custom-radio-card:hover .custom-radio-card-mask,
 .custom-radio-card-checked .custom-radio-card-mask {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--primary-6);
 }
 
 .custom-radio-card-checked {
@@ -98,10 +98,10 @@ import __apiReviewRawConfig from './api-review-c-radio-1.config.json'
 
 .custom-radio-card:hover .custom-radio-card-title,
 .custom-radio-card-checked .custom-radio-card-title {
-  color: rgb(var(--primary-6));
+  color: var(--primary-6);
 }
 
 .custom-radio-card-checked .custom-radio-card-mask-dot {
-  background-color: rgb(var(--primary-6));
+  background-color: var(--primary-6);
 }
 </style>

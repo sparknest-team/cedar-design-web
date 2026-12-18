@@ -117,13 +117,13 @@ import { Result, type ResultProps, type ResultInstance } from '@cedar-design/ui-
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-result-background` | `var(--c-sys-color-surface-default)` | `background-color` |
-| `--c-result-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-result-content-margin` | `var(--c-spacing-8) 0 0` | `margin` |
+| `--c-result-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-result-content-margin` | `var(--c-sys-space-7) 0 0` | `margin` |
 | `--c-result-danger-border-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) 30%, transparent)` | `border-color` |
 | `--c-result-danger-color` | `var(--c-sys-color-content-danger)` | `fill` |
 | `--c-result-empty-border-color` | `color-mix(in srgb, var(--c-sys-color-content-tertiary) 24%, transparent)` | `border-color` |
 | `--c-result-empty-color` | `var(--c-sys-color-content-tertiary)` | `fill` |
-| `--c-result-extra-margin` | `var(--c-spacing-8) 0 0` | `margin` |
+| `--c-result-extra-margin` | `var(--c-sys-space-7) 0 0` | `margin` |
 | `--c-result-image-size` | `80px` | `border`, `height`, `width` |
 | `--c-result-info-border-color` | `color-mix(in srgb, var(--c-sys-color-status-info) 30%, transparent)` | `border-color` |
 | `--c-result-info-color` | `var(--c-sys-color-content-info)` | `fill` |
@@ -131,15 +131,15 @@ import { Result, type ResultProps, type ResultInstance } from '@cedar-design/ui-
 | `--c-result-question-border-color` | `color-mix(in srgb, var(--c-sys-color-content-secondary) 24%, transparent)` | `border-color` |
 | `--c-result-question-color` | `var(--c-sys-color-content-secondary)` | `fill` |
 | `--c-result-subtitle-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-result-subtitle-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-result-subtitle-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-result-subtitle-line-height` | `1.5715` | `line-height` |
-| `--c-result-subtitle-margin` | `var(--c-spacing-4) 0 0` | `margin` |
+| `--c-result-subtitle-margin` | `var(--c-sys-space-4) 0 0` | `margin` |
 | `--c-result-success-border-color` | `color-mix(in srgb, var(--c-sys-color-status-success) 30%, transparent)` | `border-color` |
 | `--c-result-success-color` | `var(--c-sys-color-content-success)` | `fill` |
 | `--c-result-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-result-title-font-size` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-result-title-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-result-title-margin` | `var(--c-spacing-7) 0 0` | `margin` |
+| `--c-result-title-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
+| `--c-result-title-margin` | `var(--c-sys-space-6) 0 0` | `margin` |
 | `--c-result-warning-border-color` | `color-mix(in srgb, var(--c-sys-color-status-warning) 30%, transparent)` | `border-color` |
 | `--c-result-warning-color` | `var(--c-sys-color-content-warning)` | `fill` |
 

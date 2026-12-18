@@ -248,48 +248,48 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                             | Default / condition                         | Affected styles                         |
-| ------------------------------------ | ------------------------------------------- | --------------------------------------- |
-| `--c-tabs-active-font-weight`        | `var(--c-sys-font-weight-semibold)`         | `font-weight`                           |
-| `--c-tabs-active-shadow`             | `0 1px 3px rgba(0, 0, 0, 0.12)`             | `box-shadow`                            |
-| `--c-tabs-animation-duration`        | `var(--c-sys-motion-duration-standard)`     | `animation`                             |
-| `--c-tabs-background`                | `var(--c-sys-color-surface-default)`        | `background`                            |
-| `--c-tabs-border-color`              | `var(--c-sys-color-border-default)`         | `background`, `border-color`            |
-| `--c-tabs-border-width`              | `1px`                                       | `border`, `bottom`, `height`            |
-| `--c-tabs-capsule-radius`            | `var(--c-sys-radius-pill)`                  | `border-radius`                         |
-| `--c-tabs-content-padding`           | `var(--c-sys-space-6)`                      | `padding-block`, `padding-inline-start` |
-| `--c-tabs-control-height`            | `var(--c-sys-control-height-xs)`            | `min-height`, `min-width`               |
-| `--c-tabs-focus-offset`              | `-3px`                                      | `outline-offset`                        |
-| `--c-tabs-focus-width`               | `2px`                                       | `outline`                               |
-| `--c-tabs-group-padding`             | `var(--c-sys-space-2)`                      | `padding`                               |
-| `--c-tabs-header-padding`            | `var(--c-sys-space-5)`                      | `padding-inline`                        |
-| `--c-tabs-hover-background`          | `var(--c-sys-color-state-hover)`            | `background`                            |
-| `--c-tabs-icon-gap`                  | `var(--c-sys-space-3)`                      | `gap`                                   |
-| `--c-tabs-indicator-radius`          | `1px`                                       | `border-radius`                         |
-| `--c-tabs-indicator-size`            | `2px`                                       | `height`, `width`                       |
-| `--c-tabs-muted-background`          | `var(--c-sys-color-surface-muted)`          | `background`                            |
-| `--c-tabs-nav-gap`                   | `var(--c-sys-space-2)`                      | `gap`                                   |
-| `--c-tabs-radius`                    | `var(--c-sys-radius-md)`                    | `border-radius`                         |
-| `--c-tabs-size-lg-tab-font-size`     | `var(--c-sys-font-size-lg)`                 | `font-size`                             |
-| `--c-tabs-size-lg-tab-height`        | `var(--c-sys-control-height-lg)`            | `min-height`                            |
-| `--c-tabs-size-lg-tab-padding`       | `10px var(--c-sys-space-7)`                 | `padding`                               |
-| `--c-tabs-size-md-tab-font-size`     | `var(--c-sys-font-size-md)`                 | `font-size`                             |
-| `--c-tabs-size-md-tab-height`        | `var(--c-sys-control-height-md)`            | `min-height`                            |
-| `--c-tabs-size-md-tab-padding`       | `var(--c-sys-space-4) var(--c-sys-space-6)` | `padding`                               |
-| `--c-tabs-size-sm-tab-font-size`     | `var(--c-sys-font-size-sm)`                 | `font-size`                             |
-| `--c-tabs-size-sm-tab-height`        | `var(--c-sys-control-height-sm)`            | `min-height`                            |
-| `--c-tabs-size-sm-tab-padding`       | `var(--c-sys-space-3) var(--c-sys-space-5)` | `padding`                               |
-| `--c-tabs-size-xl-tab-font-size`     | `var(--c-sys-font-size-xl)`                 | `font-size`                             |
-| `--c-tabs-size-xl-tab-height`        | `var(--c-sys-control-height-xl)`            | `min-height`                            |
-| `--c-tabs-size-xl-tab-padding`       | `var(--c-sys-space-5) var(--c-sys-space-8)` | `padding`                               |
-| `--c-tabs-size-xs-tab-font-size`     | `var(--c-sys-font-size-xs)`                 | `font-size`                             |
-| `--c-tabs-size-xs-tab-height`        | `var(--c-sys-control-height-xs)`            | `min-height`                            |
-| `--c-tabs-size-xs-tab-padding`       | `var(--c-sys-space-2) var(--c-sys-space-4)` | `padding`                               |
-| `--c-tabs-tab-gap`                   | `var(--c-sys-space-2)`                      | `gap`                                   |
-| `--c-tabs-title-text-color`          | `var(--c-sys-color-content-secondary)`      | `color`                                 |
-| `--c-tabs-title-text-color-active`   | `var(--c-sys-color-action-primary)`         | `background`, `color`, `outline`        |
-| `--c-tabs-title-text-color-disabled` | `var(--c-sys-color-content-disabled)`       | `color`                                 |
-| `--c-tabs-touch-target`              | `var(--c-sys-control-touch-target)`         | `min-height`, `min-width`               |
+| Variable                             | Default / condition                         | Affected styles                                     |
+| ------------------------------------ | ------------------------------------------- | --------------------------------------------------- |
+| `--c-tabs-active-font-weight`        | `var(--c-sys-font-weight-semibold)`         | `font-weight`                                       |
+| `--c-tabs-active-shadow`             | `0 1px 3px rgba(0, 0, 0, 0.12)`             | `box-shadow`                                        |
+| `--c-tabs-animation-duration`        | `var(--c-sys-motion-duration-standard)`     | `animation`                                         |
+| `--c-tabs-background`                | `var(--c-sys-color-surface-default)`        | `background`                                        |
+| `--c-tabs-border-color`              | `var(--c-sys-color-border-default)`         | `background`, `border-color`                        |
+| `--c-tabs-border-width`              | `var(--c-sys-border-width)`                 | `border`, `bottom`, `height`, `margin-inline-start` |
+| `--c-tabs-capsule-radius`            | `var(--c-sys-radius-pill)`                  | `border-radius`                                     |
+| `--c-tabs-content-padding`           | `var(--c-sys-space-6)`                      | `padding-block`, `padding-inline-start`             |
+| `--c-tabs-control-height`            | `var(--c-sys-control-height-xs)`            | `min-height`, `min-width`                           |
+| `--c-tabs-focus-offset`              | `-3px`                                      | Component styling                                   |
+| `--c-tabs-focus-width`               | `2px`                                       | Component styling                                   |
+| `--c-tabs-group-padding`             | `var(--c-sys-space-2)`                      | `padding`                                           |
+| `--c-tabs-header-padding`            | `var(--c-sys-space-5)`                      | `padding-inline`                                    |
+| `--c-tabs-hover-background`          | `var(--c-sys-color-state-hover)`            | `background`                                        |
+| `--c-tabs-icon-gap`                  | `var(--c-sys-space-3)`                      | `gap`                                               |
+| `--c-tabs-indicator-radius`          | `1px`                                       | `border-radius`                                     |
+| `--c-tabs-indicator-size`            | `2px`                                       | `height`, `width`                                   |
+| `--c-tabs-muted-background`          | `var(--c-sys-color-surface-muted)`          | `background`                                        |
+| `--c-tabs-nav-gap`                   | `var(--c-sys-space-2)`                      | `gap`                                               |
+| `--c-tabs-radius`                    | `var(--c-sys-radius-md)`                    | `border-radius`                                     |
+| `--c-tabs-size-lg-tab-font-size`     | `var(--c-sys-font-size-lg)`                 | `font-size`                                         |
+| `--c-tabs-size-lg-tab-height`        | `var(--c-sys-control-height-lg)`            | `min-height`                                        |
+| `--c-tabs-size-lg-tab-padding`       | `10px var(--c-sys-space-7)`                 | `padding`                                           |
+| `--c-tabs-size-md-tab-font-size`     | `var(--c-sys-font-size-md)`                 | `font-size`                                         |
+| `--c-tabs-size-md-tab-height`        | `var(--c-sys-control-height-md)`            | `min-height`                                        |
+| `--c-tabs-size-md-tab-padding`       | `var(--c-sys-space-4) var(--c-sys-space-6)` | `padding`                                           |
+| `--c-tabs-size-sm-tab-font-size`     | `var(--c-sys-font-size-sm)`                 | `font-size`                                         |
+| `--c-tabs-size-sm-tab-height`        | `var(--c-sys-control-height-sm)`            | `min-height`                                        |
+| `--c-tabs-size-sm-tab-padding`       | `var(--c-sys-space-3) var(--c-sys-space-5)` | `padding`                                           |
+| `--c-tabs-size-xl-tab-font-size`     | `var(--c-sys-font-size-xl)`                 | `font-size`                                         |
+| `--c-tabs-size-xl-tab-height`        | `var(--c-sys-control-height-xl)`            | `min-height`                                        |
+| `--c-tabs-size-xl-tab-padding`       | `var(--c-sys-space-5) var(--c-sys-space-8)` | `padding`                                           |
+| `--c-tabs-size-xs-tab-font-size`     | `var(--c-sys-font-size-xs)`                 | `font-size`                                         |
+| `--c-tabs-size-xs-tab-height`        | `var(--c-sys-control-height-xs)`            | `min-height`                                        |
+| `--c-tabs-size-xs-tab-padding`       | `var(--c-sys-space-2) var(--c-sys-space-4)` | `padding`                                           |
+| `--c-tabs-tab-gap`                   | `var(--c-sys-space-2)`                      | `gap`, `margin-inline-start`                        |
+| `--c-tabs-title-text-color`          | `var(--c-sys-color-content-secondary)`      | `color`                                             |
+| `--c-tabs-title-text-color-active`   | `var(--c-sys-color-content-accent)`         | `background`, `color`                               |
+| `--c-tabs-title-text-color-disabled` | `var(--c-sys-color-content-disabled)`       | `color`                                             |
+| `--c-tabs-touch-target`              | `var(--c-sys-control-touch-target)`         | `min-height`, `min-width`                           |
 
 </div>
 

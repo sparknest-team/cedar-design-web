@@ -319,32 +319,32 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-tree-checkbox-margin-right`            | `var(--c-spacing-5)`                | `margin-inline-end`                                                            |
 | `--c-tree-custom-icon-margin-right`         | `var(--c-spacing-5)`                | `margin-inline-end`                                                            |
 | `--c-tree-drag-icon-color`                  | `var(--c-sys-color-content-brand)`  | `color`                                                                        |
-| `--c-tree-drag-icon-spacing-right`          | `var(--c-spacing-6)`                | `inset-inline-end`                                                             |
+| `--c-tree-drag-icon-spacing-right`          | `var(--c-sys-space-5)`              | `inset-inline-end`                                                             |
 | `--c-tree-drag-icon-spacing-text`           | `var(--c-spacing-22)`               | `margin-inline-start`                                                          |
-| `--c-tree-draggable-gap-bg`                 | `rgb(var(--c-primary-6))`           | `background-color`                                                             |
+| `--c-tree-draggable-gap-bg`                 | `var(--c-primary-6)`                | `background-color`                                                             |
 | `--c-tree-draggable-gap-height`             | `2px`                               | `border-radius`, `bottom`, `height`, `margin-top`, `top`                       |
-| `--c-tree-focus-outline-width`              | `2px`                               | `outline`                                                                      |
+| `--c-tree-focus-outline-width`              | `2px`                               | Component styling                                                              |
 | `--c-tree-loading-icon-color`               | `var(--c-sys-color-content-brand)`  | `color`                                                                        |
-| `--c-tree-node-border-radius`               | `var(--c-border-radius-sm)`         | `border-radius`                                                                |
+| `--c-tree-node-border-radius`               | `var(--c-sys-radius-sm)`            | `border-radius`                                                                |
 | `--c-tree-showline-line-bg`                 | `var(--c-color-neutral-3)`          | `border-left`                                                                  |
-| `--c-tree-showline-line-spacing-vertical`   | `var(--c-spacing-2)`                | `bottom`, `top`                                                                |
+| `--c-tree-showline-line-spacing-vertical`   | `var(--c-sys-space-2)`              | `bottom`, `top`                                                                |
 | `--c-tree-showline-line-style`              | `solid`                             | `border-left`                                                                  |
-| `--c-tree-showline-line-width`              | `var(--c-border-width-1)`           | `border-left`, `width`                                                         |
+| `--c-tree-showline-line-width`              | `var(--c-sys-border-width)`         | `border-left`, `width`                                                         |
 | `--c-tree-showline-plus-icon-bg`            | `var(--c-color-fill-2)`             | `background`                                                                   |
-| `--c-tree-showline-plus-icon-border-radius` | `var(--c-border-radius-sm)`         | `border-radius`                                                                |
+| `--c-tree-showline-plus-icon-border-radius` | `var(--c-sys-radius-sm)`            | `border-radius`                                                                |
 | `--c-tree-showline-plus-icon-stroke`        | `2px`                               | `height`, `margin-left`, `margin-top`, `width`                                 |
 | `--c-tree-showline-plus-icon-width`         | `6px`                               | `height`, `margin-left`, `margin-top`, `width`                                 |
 | `--c-tree-showline-switcher-icon-size`      | `14px`                              | `bottom`, `height`, `inset-inline-end`, `padding-inline-start`, `top`, `width` |
 | `--c-tree-size-expand-icon-bg-hover`        | `var(--c-size-4)`                   | `height`, `padding-inline-start`, `width`                                      |
-| `--c-tree-size-lg-font-size`                | `var(--c-font-size-body-3)`         | `font-size`                                                                    |
+| `--c-tree-size-lg-font-size`                | `var(--c-sys-font-size-md)`         | `font-size`                                                                    |
 | `--c-tree-size-lg-icon-size`                | `var(--c-size-3)`                   | `font-size`, `padding-inline-start`, `width`                                   |
 | `--c-tree-size-lg-line-height`              | `var(--c-size-lg)`                  | `bottom`, `height`, `line-height`, `top`                                       |
 | `--c-tree-size-lg-title-padding-vertical`   | `10px`                              | `padding-bottom`, `padding-top`                                                |
-| `--c-tree-size-md-font-size`                | `var(--c-font-size-body-3)`         | `font-size`                                                                    |
+| `--c-tree-size-md-font-size`                | `var(--c-sys-font-size-md)`         | `font-size`                                                                    |
 | `--c-tree-size-md-icon-size`                | `var(--c-size-3)`                   | `font-size`, `padding-inline-start`, `width`                                   |
 | `--c-tree-size-md-line-height`              | `var(--c-size-md)`                  | `bottom`, `height`, `line-height`, `top`                                       |
 | `--c-tree-size-md-title-padding-vertical`   | `8px`                               | `padding`                                                                      |
-| `--c-tree-size-sm-font-size`                | `var(--c-font-size-body-3)`         | `font-size`                                                                    |
+| `--c-tree-size-sm-font-size`                | `var(--c-sys-font-size-md)`         | `font-size`                                                                    |
 | `--c-tree-size-sm-icon-size`                | `var(--c-size-3)`                   | `font-size`, `padding-inline-start`, `width`                                   |
 | `--c-tree-size-sm-line-height`              | `var(--c-size-sm)`                  | `bottom`, `height`, `line-height`, `top`                                       |
 | `--c-tree-size-sm-title-padding-vertical`   | `6px`                               | `padding-bottom`, `padding-top`                                                |
@@ -352,18 +352,18 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-tree-size-xl-icon-size`                | `var(--c-size-4)`                   | `font-size`, `padding-inline-start`, `width`                                   |
 | `--c-tree-size-xl-line-height`              | `var(--c-size-xl)`                  | `bottom`, `height`, `line-height`, `top`                                       |
 | `--c-tree-size-xl-title-padding-vertical`   | `12px`                              | `padding-bottom`, `padding-top`                                                |
-| `--c-tree-size-xs-font-size`                | `var(--c-font-size-body-1)`         | `font-size`                                                                    |
+| `--c-tree-size-xs-font-size`                | `var(--c-sys-font-size-xs)`         | `font-size`                                                                    |
 | `--c-tree-size-xs-icon-size`                | `var(--c-size-3)`                   | `font-size`, `padding-inline-start`, `width`                                   |
 | `--c-tree-size-xs-line-height`              | `var(--c-size-xs)`                  | `bottom`, `height`, `line-height`, `top`                                       |
 | `--c-tree-size-xs-title-padding-vertical`   | `2px`                               | `padding-bottom`, `padding-top`                                                |
 | `--c-tree-switcher-icon-color`              | `var(--c-color-text-2)`             | `background-color`, `color`                                                    |
 | `--c-tree-switcher-icon-margin-right`       | `var(--c-spacing-5)`                | `margin-inline-end`                                                            |
 | `--c-tree-title-bg-dragging`                | `var(--c-color-fill-1)`             | `background-color`                                                             |
-| `--c-tree-title-bg-highlight`               | `var(--c-color-primary-light-1)`    | `background-color`                                                             |
+| `--c-tree-title-bg-highlight`               | `var(--c-sys-color-state-selected)` | `background-color`                                                             |
 | `--c-tree-title-bg-hover`                   | `var(--c-color-fill-2)`             | `background-color`                                                             |
-| `--c-tree-title-padding-horizontal`         | `var(--c-spacing-2)`                | `margin-inline-start`, `padding-inline-end`, `padding-inline-start`            |
+| `--c-tree-title-padding-horizontal`         | `var(--c-sys-space-2)`              | `margin-inline-start`, `padding-inline-end`, `padding-inline-start`            |
 | `--c-tree-title-text-color`                 | `var(--c-color-text-1)`             | `color`                                                                        |
-| `--c-tree-title-text-color-active`          | `var(--c-sys-color-action-primary)` | `color`, `outline`, `outline-color`                                            |
+| `--c-tree-title-text-color-active`          | `var(--c-sys-color-action-primary)` | `color`                                                                        |
 | `--c-tree-title-text-color-active-disabled` | `var(--c-color-primary-light-3)`    | `color`                                                                        |
 | `--c-tree-title-text-color-disabled`        | `var(--c-color-text-4)`             | `color`                                                                        |
 | `--c-tree-title-text-color-dragging`        | `var(--c-color-text-4)`             | `color`                                                                        |

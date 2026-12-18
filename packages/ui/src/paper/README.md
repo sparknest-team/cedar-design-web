@@ -91,9 +91,10 @@ const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefau
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-paper-background` | `var(--c-sys-color-surface-default)` | `background` |
-| `--c-paper-border-color` | `var(--c-sys-color-border-default)` | `border` |
-| `--c-paper-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-paper-border-width` | `1px` | `border` |
+| `--c-paper-border-color` | `var(--c-sys-surface-card-border-color)` | `border` |
+| `--c-paper-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
+| `--c-paper-border-width` | `var(--c-sys-surface-card-border-width)` | `border` |
+| `--c-paper-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-paper-transition-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 
 </div>

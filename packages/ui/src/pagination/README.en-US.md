@@ -164,21 +164,23 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                             | Default / condition                 | Affected styles                     |
 | ------------------------------------ | ----------------------------------- | ----------------------------------- |
-| `--c-pagination-active-background`   | `var(--c-color-primary-light-1)`    | `background`                        |
-| `--c-pagination-active-color`        | `var(--c-sys-color-action-primary)` | `color`                             |
+| `--c-pagination-active-background`   | `var(--c-sys-color-state-selected)` | `background`                        |
+| `--c-pagination-active-color`        | `var(--c-sys-color-content-accent)` | `color`                             |
 | `--c-pagination-disabled-background` | `var(--c-color-fill-1)`             | `background`                        |
 | `--c-pagination-disabled-color`      | `var(--c-color-text-4)`             | `color`                             |
-| `--c-pagination-focus-color`         | `var(--c-sys-color-action-primary)` | `outline`                           |
-| `--c-pagination-focus-offset`        | `1px`                               | `outline-offset`                    |
+| `--c-pagination-focus-color`         | `var(--c-sys-color-accent)`         | Component styling                   |
+| `--c-pagination-focus-offset`        | `1px`                               | Component styling                   |
 | `--c-pagination-focus-space`         | `4px`                               | `padding`                           |
-| `--c-pagination-focus-width`         | `2px`                               | `outline`                           |
+| `--c-pagination-focus-width`         | `2px`                               | Component styling                   |
 | `--c-pagination-font-size`           | `var(--c-sys-font-size-md)`         | `font-size`                         |
 | `--c-pagination-gap`                 | `var(--c-sys-space-5)`              | `gap`                               |
 | `--c-pagination-hover-background`    | `var(--c-color-fill-1)`             | `background`                        |
 | `--c-pagination-icon-size`           | `16px`                              | `height`, `width`                   |
 | `--c-pagination-input-width`         | `32px`                              | `width`                             |
 | `--c-pagination-item-background`     | `transparent`                       | `background`                        |
-| `--c-pagination-item-border-radius`  | `var(--c-sys-radius-md)`            | `border-radius`                     |
+| `--c-pagination-item-border-color`   | `transparent`                       | `border`                            |
+| `--c-pagination-item-border-radius`  | `var(--c-sys-control-radius)`       | `border-radius`                     |
+| `--c-pagination-item-border-width`   | `var(--c-sys-control-border-width)` | `border`                            |
 | `--c-pagination-item-gap`            | `var(--c-sys-space-2)`              | `gap`, `padding-inline-start`       |
 | `--c-pagination-item-padding`        | `var(--c-sys-space-4)`              | `padding`                           |
 | `--c-pagination-select-width`        | `max-content`                       | `width`                             |
@@ -196,7 +198,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-pagination-active-background: var(--c-color-primary-light-1);
+  --c-pagination-active-background: var(--c-sys-color-state-selected);
 }
 ```
 

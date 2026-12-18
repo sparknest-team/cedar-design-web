@@ -22,7 +22,12 @@
       <template v-for="item in 2" :key="item">
         <c-checkbox :value="item">
           <template #checkbox="{ checked }">
-            <c-space wrap align="flex-start" class="custom-checkbox-card" :class="{ 'custom-checkbox-card-checked': checked }">
+            <c-space
+              wrap
+              align="flex-start"
+              class="custom-checkbox-card"
+              :class="{ 'custom-checkbox-card-checked': checked }"
+            >
               <div class="custom-checkbox-card-mask">
                 <div class="custom-checkbox-card-mask-dot" />
               </div>
@@ -39,8 +44,8 @@
 </template>
 <script lang="ts">
 import { defineComponent } from 'vue'
-export default defineComponent({
-  })
+
+export default defineComponent({})
 </script>
 
 <style scoped>
@@ -80,7 +85,7 @@ export default defineComponent({
 .custom-checkbox-card-checked,
 .custom-checkbox-card:hover .custom-checkbox-card-mask,
 .custom-checkbox-card-checked .custom-checkbox-card-mask {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--primary-6);
 }
 
 .custom-checkbox-card-checked {
@@ -89,10 +94,10 @@ export default defineComponent({
 
 .custom-checkbox-card:hover .custom-checkbox-card-title,
 .custom-checkbox-card-checked .custom-checkbox-card-title {
-  color: rgb(var(--primary-6));
+  color: var(--primary-6);
 }
 
 .custom-checkbox-card-checked .custom-checkbox-card-mask-dot {
-  background-color: rgb(var(--primary-6));
+  background-color: var(--primary-6);
 }
 </style>

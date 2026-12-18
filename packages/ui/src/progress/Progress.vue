@@ -3,8 +3,11 @@
     :class="
       classes(
         n(),
+        n(`--mode-${mode}`),
         n(`--${mode}`),
+        n(`--size-${dimensions.preset}`),
         n(`--${dimensions.preset}`),
+        n(`--status-${resolvedStatus}`),
         n(`--${resolvedStatus}`),
         [stepCount > 0, n('--steps')],
         [indeterminate, n('--indeterminate')],
@@ -108,8 +111,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useId } from '../_utils/vue-compat'
 import { createNamespace } from '../_utils/global-config'
+import { useId } from '../_utils/vue-compat'
 import { normalizePercent } from './percent'
 import { progressProps } from './props'
 import type { ProgressColor } from './props'

@@ -85,6 +85,7 @@
     --c-card-footer-padding: var(--c-card-size-xl-section-padding);
   }
   border-radius: var(--c-card-border-radius);
+  box-shadow: var(--c-card-box-shadow);
   overflow: hidden;
   width: 100%;
 
@@ -281,7 +282,7 @@
   }
 
   &--variant-outline {
-    border: thin solid var(--c-card-outline-color);
+    border: var(--c-card-border-width) solid var(--c-card-outline-color);
   }
 
   &--variant-tonal &__floater {

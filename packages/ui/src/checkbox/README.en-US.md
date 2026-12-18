@@ -313,38 +313,40 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                   | Default / condition                                                                                          | Affected styles             |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | --------------------------- |
-| `--c-checkbox-action-padding`              | `5px`                                                                                                        | `padding`                   |
-| `--c-checkbox-animation-duration`          | `var(--c-transition-duration-3)`                                                                             | `transition`                |
-| `--c-checkbox-control-border-radius`       | `2px`                                                                                                        | `border-radius`             |
-| `--c-checkbox-control-color`               | `var(--c-sys-color-border-default)`                                                                          | `color`                     |
-| `--c-checkbox-control-color-checked`       | `var(--c-sys-color-action-primary)`                                                                          | `color`                     |
-| `--c-checkbox-control-color-disabled`      | `var(--c-sys-color-content-disabled)`                                                                        | `color`                     |
-| `--c-checkbox-control-color-error`         | `var(--c-sys-color-content-danger)`                                                                          | `box-shadow`, `color`       |
-| `--c-checkbox-control-size`                | `14px`                                                                                                       | `height`, `width`           |
-| `--c-checkbox-group-gap`                   | `var(--c-spacing-7)`                                                                                         | `gap`                       |
-| `--c-checkbox-label-font-size`             | `var(--c-font-size-body-3)`                                                                                  | `font-size`                 |
-| `--c-checkbox-label-gap`                   | `var(--c-spacing-4)`                                                                                         | `margin-inline-start`       |
-| `--c-checkbox-label-text-color`            | `var(--c-sys-color-content-primary)`                                                                         | `color`                     |
-| `--c-checkbox-label-text-color-disabled`   | `var(--c-sys-color-content-disabled)`                                                                        | `color`                     |
-| `--c-checkbox-mark-color`                  | `var(--c-sys-color-surface-default)`                                                                         | `background-color`, `color` |
-| `--c-checkbox-status-danger-color`         | `var(--c-sys-color-status-danger)`                                                                           | `background`, `color`       |
-| `--c-checkbox-status-danger-text-color`    | `var(--c-sys-color-content-on-dark)`                                                                         | `background-color`, `color` |
-| `--c-checkbox-status-default-color`        | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`)                               | `background`, `color`       |
-| `--c-checkbox-status-default-text-color`   | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-checkbox-status-info-color`           | `var(--c-sys-color-status-info)`                                                                             | `background`, `color`       |
-| `--c-checkbox-status-info-text-color`      | `var(--c-sys-color-content-on-dark)`                                                                         | `background-color`, `color` |
-| `--c-checkbox-status-primary-color`        | `var(--c-sys-color-action-primary)`                                                                          | `background`, `color`       |
-| `--c-checkbox-status-primary-text-color`   | `var(--c-sys-color-content-on-dark)`                                                                         | `background-color`, `color` |
-| `--c-checkbox-status-secondary-color`      | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`)                               | `background`, `color`       |
-| `--c-checkbox-status-secondary-text-color` | `var(--c-sys-color-content-on-dark)`                                                                         | `background-color`, `color` |
-| `--c-checkbox-status-success-color`        | `var(--c-sys-color-status-success)`                                                                          | `background`, `color`       |
-| `--c-checkbox-status-success-text-color`   | `var(--c-sys-color-content-on-dark)`                                                                         | `background-color`, `color` |
-| `--c-checkbox-status-tertiary-color`       | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`)                               | `background`, `color`       |
-| `--c-checkbox-status-tertiary-text-color`  | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`)   | `background-color`, `color` |
-| `--c-checkbox-status-warning-color`        | `var(--c-sys-color-status-warning)`                                                                          | `background`, `color`       |
-| `--c-checkbox-status-warning-text-color`   | `var(--c-sys-color-content-on-dark)`                                                                         | `background-color`, `color` |
+| Variable                                   | Default / condition                       | Affected styles                                     |
+| ------------------------------------------ | ----------------------------------------- | --------------------------------------------------- |
+| `--c-checkbox-action-padding`              | `5px`                                     | `padding`                                           |
+| `--c-checkbox-animation-duration`          | `var(--c-sys-motion-duration-slow)`       | `transition`                                        |
+| `--c-checkbox-control-background`          | `var(--c-sys-color-surface-default)`      | `background-color`                                  |
+| `--c-checkbox-control-border-radius`       | `var(--c-sys-radius-sm)`                  | `border-radius`                                     |
+| `--c-checkbox-control-border-width`        | `var(--c-sys-border-width)`               | `border`                                            |
+| `--c-checkbox-control-color`               | `var(--c-sys-color-border-default)`       | `border-color`, `color`                             |
+| `--c-checkbox-control-color-checked`       | `var(--c-sys-color-accent)`               | `background`, `border-color`, `color`               |
+| `--c-checkbox-control-color-disabled`      | `var(--c-sys-color-content-disabled)`     | `color`                                             |
+| `--c-checkbox-control-color-error`         | `var(--c-sys-color-content-danger)`       | Component styling                                   |
+| `--c-checkbox-control-size`                | `14px`                                    | `height`, `width`                                   |
+| `--c-checkbox-group-gap`                   | `var(--c-sys-space-6)`                    | `gap`                                               |
+| `--c-checkbox-label-font-size`             | `var(--c-sys-font-size-md)`               | `font-size`                                         |
+| `--c-checkbox-label-gap`                   | `var(--c-sys-space-4)`                    | `margin-inline-start`                               |
+| `--c-checkbox-label-text-color`            | `var(--c-sys-color-content-primary)`      | `color`                                             |
+| `--c-checkbox-label-text-color-disabled`   | `var(--c-sys-color-content-disabled)`     | `color`                                             |
+| `--c-checkbox-mark-color`                  | `var(--c-sys-color-surface-default)`      | `background-color`, `color`                         |
+| `--c-checkbox-status-danger-color`         | `var(--c-sys-color-status-danger)`        | `background`, `border-color`, `box-shadow`, `color` |
+| `--c-checkbox-status-danger-text-color`    | `var(--c-sys-color-content-on-danger)`    | `background-color`, `color`                         |
+| `--c-checkbox-status-default-color`        | `var(--c-sys-color-status-default)`       | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-default-text-color`   | `var(--c-sys-color-content-on-default)`   | `background-color`, `color`                         |
+| `--c-checkbox-status-info-color`           | `var(--c-sys-color-status-info)`          | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-info-text-color`      | `var(--c-sys-color-content-on-info)`      | `background-color`, `color`                         |
+| `--c-checkbox-status-primary-color`        | `var(--c-sys-color-action-primary)`       | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-primary-text-color`   | `var(--c-sys-color-content-on-action)`    | `background-color`, `color`                         |
+| `--c-checkbox-status-secondary-color`      | `var(--c-sys-color-status-secondary)`     | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-secondary-text-color` | `var(--c-sys-color-content-on-secondary)` | `background-color`, `color`                         |
+| `--c-checkbox-status-success-color`        | `var(--c-sys-color-status-success)`       | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-success-text-color`   | `var(--c-sys-color-content-on-success)`   | `background-color`, `color`                         |
+| `--c-checkbox-status-tertiary-color`       | `var(--c-sys-color-status-tertiary)`      | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-tertiary-text-color`  | `var(--c-sys-color-content-on-tertiary)`  | `background-color`, `color`                         |
+| `--c-checkbox-status-warning-color`        | `var(--c-sys-color-status-warning)`       | `background`, `border-color`, `color`               |
+| `--c-checkbox-status-warning-text-color`   | `var(--c-sys-color-content-on-warning)`   | `background-color`, `color`                         |
 
 </div>
 

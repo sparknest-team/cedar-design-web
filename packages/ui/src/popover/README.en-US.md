@@ -86,11 +86,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | -------------------------------- | --------------------------------------- | ------------------ |
 | `--c-popover-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition`       |
 | `--c-popover-arrow-z-index`      | `1`                                     | `z-index`          |
+| `--c-popover-backdrop-filter`    | `var(--c-sys-backdrop-filter-popup)`    | `backdrop-filter`  |
 | `--c-popover-background`         | `var(--c-sys-color-surface-overlay)`    | `background-color` |
-| `--c-popover-border-color`       | `var(--c-sys-color-border-default)`     | `border`           |
-| `--c-popover-border-radius`      | `var(--c-sys-radius-md)`                | `border-radius`    |
-| `--c-popover-border-width`       | `1px`                                   | `border`           |
-| `--c-popover-box-shadow`         | `var(--c-shadow2-down)`                 | `box-shadow`       |
+| `--c-popover-border-color`       | `var(--c-sys-popup-border-color)`       | `border`           |
+| `--c-popover-border-radius`      | `var(--c-sys-popup-radius)`             | `border-radius`    |
+| `--c-popover-border-width`       | `var(--c-sys-popup-border-width)`       | `border`           |
+| `--c-popover-box-shadow`         | `var(--c-sys-popup-shadow)`             | `box-shadow`       |
 | `--c-popover-font-size`          | `var(--c-sys-font-size-md)`             | `font-size`        |
 | `--c-popover-line-height`        | `var(--c-line-height)`                  | `line-height`      |
 | `--c-popover-padding-horizontal` | `var(--c-sys-space-7)`                  | `padding`          |

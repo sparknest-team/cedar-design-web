@@ -94,48 +94,48 @@
     align-items: center;
   }
 
-  // variant=outline
-  &.c-badge--variant-outline > &__wrapper > &__content-wrapper > &__content,
-  &.c-badge--variant-outline > &__wrapper > &__content-wrapper > &__dot-content {
-    color: var(--c-badge-variant-outline-text-color);
+  // ===== Orthogonal Axis 1: Status ONLY writes internal color registers =====
+  --c-internal-badge-solid-bg: var(--c-badge-bg-color);
+  --c-internal-badge-solid-fg: var(--c-badge-text-color);
+  --c-internal-badge-tonal-bg: var(--c-badge-variant-tonal-bg-color);
+  --c-internal-badge-tonal-fg: var(--c-badge-variant-tonal-text-color);
+  --c-internal-badge-outline-fg: var(--c-badge-variant-outline-text-color);
+
+  .status-register(@status) {
+    &--status-@{status} {
+      --c-internal-badge-solid-bg: var(~'--c-badge-status-@{status}-bg-color');
+      --c-internal-badge-solid-fg: var(~'--c-badge-status-@{status}-text-color');
+      --c-internal-badge-tonal-bg: var(~'--c-badge-variant-tonal-status-@{status}-bg-color');
+      --c-internal-badge-tonal-fg: var(~'--c-badge-variant-tonal-status-@{status}-text-color');
+      --c-internal-badge-outline-fg: var(~'--c-badge-variant-outline-status-@{status}-text-color');
+    }
+  }
+  .status-register(default);
+  .status-register(primary);
+  .status-register(secondary);
+  .status-register(tertiary);
+  .status-register(info);
+  .status-register(success);
+  .status-register(warning);
+  .status-register(danger);
+
+  // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
+  &--variant-default > &__wrapper > &__content-wrapper > &__content,
+  &--variant-default > &__wrapper > &__content-wrapper > &__dot-content {
+    background-color: var(--c-internal-badge-solid-bg);
+    color: var(--c-internal-badge-solid-fg);
+  }
+  &--variant-tonal > &__wrapper > &__content-wrapper > &__content,
+  &--variant-tonal > &__wrapper > &__content-wrapper > &__dot-content {
+    color: var(--c-internal-badge-tonal-fg);
+    background-color: var(--c-internal-badge-tonal-bg);
+  }
+  &--variant-outline > &__wrapper > &__content-wrapper > &__content,
+  &--variant-outline > &__wrapper > &__content-wrapper > &__dot-content {
+    color: var(--c-internal-badge-outline-fg);
     background-color: var(--c-badge-variant-outline-bg-color);
-    border: thin solid var(--c-badge-variant-outline-text-color);
+    border: thin solid var(--c-internal-badge-outline-fg);
   }
-
-  // variant=tonal
-  &.c-badge--variant-tonal > &__wrapper > &__content-wrapper > &__content,
-  &.c-badge--variant-tonal > &__wrapper > &__content-wrapper > &__dot-content {
-    color: var(--c-badge-variant-tonal-text-color);
-    background-color: var(--c-badge-variant-tonal-bg-color);
-  }
-
-  // status mixins
-  .status(@status) {
-    &--status-@{status} > &__wrapper > &__content-wrapper > &__content,
-    &--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
-      background-color: var(~'--c-badge-status-@{status}-bg-color');
-      color: var(~'--c-badge-status-@{status}-text-color');
-    }
-    &.c-badge--variant-outline.c-badge--status-@{status} > &__wrapper > &__content-wrapper > &__content,
-    &.c-badge--variant-outline.c-badge--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
-      color: var(~'--c-badge-variant-outline-status-@{status}-text-color');
-      background-color: var(--c-badge-variant-outline-bg-color);
-      border: thin solid var(~'--c-badge-variant-outline-status-@{status}-text-color');
-    }
-    &.c-badge--variant-tonal.c-badge--status-@{status} > &__wrapper > &__content-wrapper > &__content,
-    &.c-badge--variant-tonal.c-badge--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
-      color: var(~'--c-badge-variant-tonal-status-@{status}-text-color');
-      background-color: var(~'--c-badge-variant-tonal-status-@{status}-bg-color');
-    }
-  }
-  .status(default);
-  .status(info);
-  .status(success);
-  .status(warning);
-  .status(danger);
-  .status(primary);
-  .status(secondary);
-  .status(tertiary);
 
   // description
   &--mode-inline > &__wrapper > &__description-wrapper {

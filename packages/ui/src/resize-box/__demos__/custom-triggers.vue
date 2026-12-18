@@ -9,7 +9,7 @@
       </div>
     </template>
     <c-typography-paragraph>We are building the future of content discovery and creation.</c-typography-paragraph>
-    <c-divider  />
+    <c-divider />
     <c-typography-paragraph>
       ByteDance's content platforms enable people to enjoy content powered by AI technology. We inform, entertain, and
       inspire people across language, culture and geography.
@@ -19,8 +19,7 @@
   </c-resize-box>
 </template>
 
-<script lang="ts" setup>
-</script>
+<script lang="ts" setup></script>
 
 <style scoped>
 .resizebox-demo {
@@ -37,13 +36,13 @@
 .resizebox-demo::after {
   width: 6px;
   height: 6px;
-  border: 1px solid rgb(var(--brand-6));
+  border: 1px solid var(--brand-6);
   content: '';
 }
 
 .resizebox-demo-line {
   flex: 1;
-  background-color: rgb(var(--brand-6));
+  background-color: var(--brand-6);
 }
 
 .resizebox-demo-vertical {

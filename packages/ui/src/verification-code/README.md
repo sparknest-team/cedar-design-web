@@ -147,10 +147,15 @@ import { VerificationCode, type VerificationCodeProps, type VerificationCodeInst
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--c-verification-code-cell-background` | `var(--c-field-variant-outline-background)` | `background`, `background-color` |
+| `--c-verification-code-cell-border-color` | `var(--c-field-variant-outline-border-color)` | `border`, `border-color` |
+| `--c-verification-code-cell-border-radius` | `var(--c-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--c-verification-code-cell-border-width` | `var(--c-field-border-width)` | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `outline`, `padding-inline-start` |
 | `--c-verification-code-cell-height` | `initial` | `height` |
 | `--c-verification-code-cell-max-width` | `initial` | `flex` |
 | `--c-verification-code-gutter` | `var(--c-sys-space-2)` | `gap` |
 | `--c-verification-code-input-font-size` | `initial` | `font-size` |
+| `--c-verification-code-input-text-color` | `var(--c-field-control-text-color)` | `color` |
 
 </div>
 
@@ -158,7 +163,7 @@ import { VerificationCode, type VerificationCodeProps, type VerificationCodeInst
 
 ```css
 .component-theme {
-  --c-verification-code-input-font-size: initial;
+  --c-verification-code-cell-background: var(--c-field-variant-outline-background);
 }
 ```
 

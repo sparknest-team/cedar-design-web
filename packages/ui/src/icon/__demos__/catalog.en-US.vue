@@ -122,8 +122,8 @@ async function copyIcon(name: string) {
 }
 
 .icon-card:hover {
-  color: rgb(var(--c-primary-6));
-  border-color: rgb(var(--c-primary-6));
+  color: var(--c-primary-6);
+  border-color: var(--c-primary-6);
 }
 .icon-card-content {
   display: flex;

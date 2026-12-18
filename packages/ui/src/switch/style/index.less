@@ -5,6 +5,12 @@
   --c-switch-local-width: var(--c-switch-width);
   --c-switch-local-height: var(--c-switch-height);
   --c-switch-local-handle: var(--c-switch-handle-size);
+  --c-internal-switch-active-color: var(--c-switch-track-active-background);
+  --c-internal-switch-solid-handle-bg: var(--c-switch-handle-background);
+  --c-internal-switch-solid-handle-fg: var(--c-switch-handle-color);
+  --c-internal-switch-solid-text-color: var(--c-switch-checked-text-color);
+  --c-internal-switch-accent-handle-fg: var(--c-switch-handle-background);
+  --c-internal-switch-accent-text-color: var(--c-sys-color-content-brand);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -50,7 +56,7 @@
     pointer-events: none;
   }
   &--checked &__track {
-    background: var(--c-switch-current-track, var(--c-switch-track-active-background));
+    background: var(--c-switch-current-track, var(--c-internal-switch-active-color));
   }
   &__handle {
     position: absolute;
@@ -72,6 +78,8 @@
   }
   &--checked &__handle {
     inset-inline-start: calc(100% - (var(--c-switch-local-handle) + var(--c-switch-gap)) * var(--c-switch-scale));
+    background: var(--c-internal-switch-solid-handle-bg);
+    color: var(--c-internal-switch-solid-handle-fg);
   }
   &__text {
     position: relative;
@@ -81,22 +89,18 @@
       calc(2 * var(--c-switch-gap) * var(--c-switch-scale));
   }
   &--checked &__text {
-    color: var(--c-switch-checked-text-color);
+    color: var(--c-internal-switch-solid-text-color);
     padding-inline: calc(2 * var(--c-switch-gap) * var(--c-switch-scale))
       calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale));
   }
   .status(@status) {
-    &--status-@{status}.c-switch--checked {
-      .c-switch__track {
-        background: var(--c-switch-current-track, var(~'--c-switch-status-@{status}-color'));
-      }
-      .c-switch__handle {
-        background: var(~'--c-switch-status-@{status}-handle-background');
-        color: var(~'--c-switch-status-@{status}-handle-color');
-      }
-      .c-switch__text {
-        color: var(~'--c-switch-status-@{status}-text-color');
-      }
+    &--status-@{status} {
+      --c-internal-switch-active-color: var(~'--c-switch-status-@{status}-color');
+      --c-internal-switch-solid-handle-bg: var(~'--c-switch-status-@{status}-handle-background');
+      --c-internal-switch-solid-handle-fg: var(~'--c-switch-status-@{status}-handle-color');
+      --c-internal-switch-solid-text-color: var(~'--c-switch-status-@{status}-text-color');
+      --c-internal-switch-accent-handle-fg: var(~'--c-switch-status-@{status}-text-color');
+      --c-internal-switch-accent-text-color: var(~'--c-switch-status-@{status}-color');
     }
   }
   .status(default);
@@ -150,15 +154,15 @@
     .c-switch__track {
       background: var(
         --c-switch-current-track,
-        color-mix(in srgb, var(--c-switch-track-active-background) 18%, transparent)
+        color-mix(in srgb, var(--c-internal-switch-active-color) 18%, transparent)
       );
     }
     .c-switch__handle {
-      background: var(--c-switch-track-active-background);
-      color: var(--c-switch-handle-background);
+      background: var(--c-internal-switch-active-color);
+      color: var(--c-internal-switch-accent-handle-fg);
     }
     .c-switch__text {
-      color: var(--c-sys-color-content-brand);
+      color: var(--c-internal-switch-accent-text-color);
     }
   }
   &--variant-outline &__track {
@@ -177,54 +181,16 @@
   &--variant-outline.c-switch--checked {
     .c-switch__track {
       background: transparent;
-      border-color: var(--c-switch-current-track, var(--c-switch-track-active-background));
+      border-color: var(--c-switch-current-track, var(--c-internal-switch-active-color));
     }
     .c-switch__handle {
-      background: var(--c-switch-track-active-background);
-      color: var(--c-switch-handle-background);
+      background: var(--c-internal-switch-active-color);
+      color: var(--c-internal-switch-accent-handle-fg);
     }
     .c-switch__text {
-      color: var(--c-sys-color-content-brand);
+      color: var(--c-internal-switch-accent-text-color);
     }
   }
-  .variant-status(@status) {
-    &--variant-tonal&--status-@{status}.c-switch--checked {
-      .c-switch__track {
-        background: var(
-          --c-switch-current-track,
-          color-mix(in srgb, var(~'--c-switch-status-@{status}-color') 18%, transparent)
-        );
-      }
-      .c-switch__handle {
-        background: var(~'--c-switch-status-@{status}-color');
-        color: var(~'--c-switch-status-@{status}-text-color');
-      }
-      .c-switch__text {
-        color: var(~'--c-switch-status-@{status}-color');
-      }
-    }
-    &--variant-outline&--status-@{status}.c-switch--checked {
-      .c-switch__track {
-        background: transparent;
-        border-color: var(--c-switch-current-track, var(~'--c-switch-status-@{status}-color'));
-      }
-      .c-switch__handle {
-        background: var(~'--c-switch-status-@{status}-color');
-        color: var(~'--c-switch-status-@{status}-text-color');
-      }
-      .c-switch__text {
-        color: var(~'--c-switch-status-@{status}-color');
-      }
-    }
-  }
-  .variant-status(default);
-  .variant-status(primary);
-  .variant-status(secondary);
-  .variant-status(tertiary);
-  .variant-status(info);
-  .variant-status(success);
-  .variant-status(warning);
-  .variant-status(danger);
   &--status-danger:not(.c-switch--disabled):not(.c-switch--loading) &__handle {
     background: var(--c-switch-handle-background);
     color: var(--c-switch-handle-color);

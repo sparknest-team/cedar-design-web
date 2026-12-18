@@ -53,16 +53,16 @@ Providing `expand` makes the component request updates from its parent rather th
 
 ### Ellipsis Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
+| Event           | Description                                                                   | Arguments         |
+| --------------- | ----------------------------------------------------------------------------- | ----------------- |
 | `update:expand` | the new state requested by user interaction; external updates do not emit it. | `expand: boolean` |
 
 ### Ellipsis Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | body text. | — |
-| `tooltip-content` | tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice. | — |
+| Slot              | Description                                                                                                       | Arguments |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- | --------- |
+| `default`         | body text.                                                                                                        | —         |
+| `tooltip-content` | tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice. | —         |
 
 expandable text supports Enter / Space; tooltip-enabled text is focusable with Tab. No public instance methods.
 
@@ -93,11 +93,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                    | Default / condition                 | Affected styles  |
-| --------------------------- | ----------------------------------- | ---------------- |
-| `--c-ellipsis-focus-color`  | `var(--c-sys-color-action-primary)` | `outline`        |
-| `--c-ellipsis-focus-offset` | `2px`                               | `outline-offset` |
-| `--c-ellipsis-focus-width`  | `2px`                               | `outline`        |
+| Variable                    | Default / condition                 | Affected styles   |
+| --------------------------- | ----------------------------------- | ----------------- |
+| `--c-ellipsis-focus-color`  | `var(--c-sys-color-action-primary)` | Component styling |
+| `--c-ellipsis-focus-offset` | `2px`                               | Component styling |
+| `--c-ellipsis-focus-width`  | `2px`                               | Component styling |
 
 </div>
 

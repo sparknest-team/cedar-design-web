@@ -1,7 +1,17 @@
 <template>
   <section
     :id="sectionId"
-    :class="classes(n(), n(`--${variant}`), n(`--size-${size}`), [!!status, n(`--${status}`)], [!!form, n('--form')])"
+    :class="
+      classes(
+        n(),
+        n(`--variant-${variant}`),
+        n(`--${variant}`),
+        n(`--size-${size}`),
+        [!!status, n(`--status-${status}`)],
+        [!!status, n(`--${status}`)],
+        [!!form, n('--form')],
+      )
+    "
     :aria-labelledby="title || $slots.title ? titleId : undefined"
     :aria-describedby="description || $slots.description ? descriptionId : undefined"
   >

@@ -9,6 +9,7 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
+
 const expandable = {
   title: 'Expand',
   width: 80,
@@ -27,7 +28,7 @@ const columns = reactive([
     summaryCellStyle: (record) => {
       if (record.salary > 100000) {
         return {
-          backgroundColor: 'rgb(var(--brand-6))',
+          backgroundColor: 'var(--brand-6)',
           color: '#fff',
         }
       }

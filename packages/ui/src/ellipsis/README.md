@@ -93,9 +93,9 @@ const options: EllipsisProps = { 'onUpdate:expand': (expanded: boolean) => Strin
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-ellipsis-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
-| `--c-ellipsis-focus-offset` | `2px` | `outline-offset` |
-| `--c-ellipsis-focus-width` | `2px` | `outline` |
+| `--c-ellipsis-focus-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
+| `--c-ellipsis-focus-offset` | `2px` | 组件样式 |
+| `--c-ellipsis-focus-width` | `2px` | 组件样式 |
 
 </div>
 

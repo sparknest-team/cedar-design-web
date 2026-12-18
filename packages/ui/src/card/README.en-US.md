@@ -180,66 +180,69 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                              | Default / condition                                                                                                                                   | Affected styles                          |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `--c-card-animation-duration`         | `var(--c-sys-motion-duration-slow)`                                                                                                                   | `transition`                             |
-| `--c-card-animation-easing`           | `var(--c-sys-motion-easing-standard)`                                                                                                                 | `transition-timing-function`             |
-| `--c-card-background`                 | `var(--c-sys-color-surface-default)`                                                                                                                  | `background`                             |
-| `--c-card-border-radius`              | `4px`                                                                                                                                                 | `border-radius`                          |
-| `--c-card-close-button-background`    | `#212121`                                                                                                                                             | `background-color`                       |
-| `--c-card-close-button-border-radius` | `50%`                                                                                                                                                 | `border-radius`                          |
-| `--c-card-close-button-icon-size`     | `24px`                                                                                                                                                | `font-size`                              |
-| `--c-card-close-button-size`          | `56px`                                                                                                                                                | `height`, `width`                        |
-| `--c-card-close-button-text-color`    | `var(--c-sys-color-content-on-dark)`                                                                                                                  | `color`                                  |
-| `--c-card-content-color`              | `var(--c-sys-color-content-tertiary)`                                                                                                                 | `color`                                  |
-| `--c-card-content-font-size`          | `15px`                                                                                                                                                | `font-size`                              |
-| `--c-card-content-margin`             | `16px 0 0 0`                                                                                                                                          | `margin`                                 |
-| `--c-card-content-padding`            | `0 16px`                                                                                                                                              | `padding`                                |
-| `--c-card-content-row-margin`         | `16px 0 0 0`                                                                                                                                          | `margin`                                 |
-| `--c-card-description-color`          | `var(--c-sys-color-content-secondary)`                                                                                                                | `color`                                  |
-| `--c-card-description-font-size`      | `15px`                                                                                                                                                | `font-size`                              |
-| `--c-card-description-margin`         | `6px 0 0 0`                                                                                                                                           | `margin`                                 |
-| `--c-card-description-padding`        | `0 16px`                                                                                                                                              | `padding`                                |
-| `--c-card-filled-background`          | `var(--c-sys-color-surface-muted)`                                                                                                                    | `background-color`                       |
-| `--c-card-floating-buttons-bottom`    | `16px`                                                                                                                                                | `bottom`                                 |
-| `--c-card-floating-buttons-color`     | `var(--c-sys-color-content-primary)`                                                                                                                  | `color`                                  |
-| `--c-card-floating-buttons-right`     | `16px`                                                                                                                                                | `inset-inline-end`                       |
-| `--c-card-footer-bottom`              | `9px`                                                                                                                                                 | `bottom`                                 |
-| `--c-card-footer-margin`              | `16px 0 0 0`                                                                                                                                          | `margin`                                 |
-| `--c-card-footer-padding`             | `0 16px`                                                                                                                                              | `padding`                                |
-| `--c-card-footer-right`               | `13px`                                                                                                                                                | `inset-inline-end`, `inset-inline-start` |
-| `--c-card-heading-size-step`          | `1px`                                                                                                                                                 | `font-size`                              |
-| `--c-card-hover-shadow`               | `0 2px 1px -1px var(--c-shadow-key-umbra-opacity), 0 1px 1px 0 var(--c-shadow-key-penumbra-opacity), 0 1px 3px 0 var(--c-shadow-key-ambient-opacity)` | `box-shadow`                             |
-| `--c-card-image-height`               | `200px`                                                                                                                                               | `height`                                 |
-| `--c-card-image-width`                | `100%`                                                                                                                                                | `width`                                  |
-| `--c-card-line-height`                | `22px`                                                                                                                                                | `line-height`                            |
-| `--c-card-outline-color`              | `var(--c-sys-color-border-default)`                                                                                                                   | `border`                                 |
-| `--c-card-padding`                    | `0 0 15px 0`                                                                                                                                          | `padding`                                |
-| `--c-card-row-height`                 | `140px`                                                                                                                                               | `min-height`                             |
-| `--c-card-row-image-width`            | `140px`                                                                                                                                               | `width`                                  |
-| `--c-card-row-line-height`            | `1.5`                                                                                                                                                 | `line-height`                            |
-| `--c-card-size-lg-section-margin`     | `20px 0 0`                                                                                                                                            | `margin`                                 |
-| `--c-card-size-lg-section-padding`    | `0 20px`                                                                                                                                              | `padding`                                |
-| `--c-card-size-lg-title-font-size`    | `20px`                                                                                                                                                | `font-size`                              |
-| `--c-card-size-sm-section-margin`     | `12px 0 0`                                                                                                                                            | `margin`                                 |
-| `--c-card-size-sm-section-padding`    | `0 12px`                                                                                                                                              | `padding`                                |
-| `--c-card-size-sm-title-font-size`    | `20px`                                                                                                                                                | `font-size`                              |
-| `--c-card-size-xl-section-margin`     | `24px 0 0`                                                                                                                                            | `margin`                                 |
-| `--c-card-size-xl-section-padding`    | `0 24px`                                                                                                                                              | `padding`                                |
-| `--c-card-size-xl-title-font-size`    | `20px`                                                                                                                                                | `font-size`                              |
-| `--c-card-size-xs-section-margin`     | `8px 0 0`                                                                                                                                             | `margin`                                 |
-| `--c-card-size-xs-section-padding`    | `0 8px`                                                                                                                                               | `padding`                                |
-| `--c-card-size-xs-title-font-size`    | `20px`                                                                                                                                                | `font-size`                              |
-| `--c-card-subtitle-color`             | `var(--c-sys-color-content-secondary)`                                                                                                                | `color`                                  |
-| `--c-card-subtitle-font-size`         | `15px`                                                                                                                                                | `font-size`                              |
-| `--c-card-subtitle-margin`            | `10px 0 0 0`                                                                                                                                          | `margin`                                 |
-| `--c-card-subtitle-padding`           | `0 16px`                                                                                                                                              | `padding`                                |
-| `--c-card-subtitle-row-margin`        | `-8px 0 0 0`                                                                                                                                          | `margin`                                 |
-| `--c-card-title-color`                | `var(--c-sys-color-content-primary)`                                                                                                                  | `color`                                  |
-| `--c-card-title-font-size`            | `20px`                                                                                                                                                | `font-size`                              |
-| `--c-card-title-margin`               | `16px 0 0 0`                                                                                                                                          | `margin`                                 |
-| `--c-card-title-padding`              | `0 16px`                                                                                                                                              | `padding`                                |
-| `--c-card-title-row-margin`           | `16px 0 12px`                                                                                                                                         | `margin`                                 |
+| Variable                              | Default / condition                      | Affected styles                          |
+| ------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| `--c-card-animation-duration`         | `var(--c-sys-motion-duration-slow)`      | `transition`                             |
+| `--c-card-animation-easing`           | `var(--c-sys-motion-easing-standard)`    | `transition-timing-function`             |
+| `--c-card-background`                 | `var(--c-sys-color-surface-default)`     | `background`                             |
+| `--c-card-border-color`               | `var(--c-sys-surface-card-border-color)` | `border`                                 |
+| `--c-card-border-radius`              | `var(--c-sys-surface-card-radius)`       | `border-radius`                          |
+| `--c-card-border-width`               | `var(--c-sys-surface-card-border-width)` | `border`                                 |
+| `--c-card-box-shadow`                 | `var(--c-sys-surface-card-shadow)`       | `box-shadow`                             |
+| `--c-card-close-button-background`    | `#212121`                                | `background-color`                       |
+| `--c-card-close-button-border-radius` | `50%`                                    | `border-radius`                          |
+| `--c-card-close-button-icon-size`     | `24px`                                   | `font-size`                              |
+| `--c-card-close-button-size`          | `56px`                                   | `height`, `width`                        |
+| `--c-card-close-button-text-color`    | `var(--c-sys-color-content-on-dark)`     | `color`                                  |
+| `--c-card-content-color`              | `var(--c-sys-color-content-tertiary)`    | `color`                                  |
+| `--c-card-content-font-size`          | `15px`                                   | `font-size`                              |
+| `--c-card-content-margin`             | `16px 0 0 0`                             | `margin`                                 |
+| `--c-card-content-padding`            | `0 16px`                                 | `padding`                                |
+| `--c-card-content-row-margin`         | `16px 0 0 0`                             | `margin`                                 |
+| `--c-card-description-color`          | `var(--c-sys-color-content-secondary)`   | `color`                                  |
+| `--c-card-description-font-size`      | `15px`                                   | `font-size`                              |
+| `--c-card-description-margin`         | `6px 0 0 0`                              | `margin`                                 |
+| `--c-card-description-padding`        | `0 16px`                                 | `padding`                                |
+| `--c-card-filled-background`          | `var(--c-sys-color-surface-muted)`       | `background-color`                       |
+| `--c-card-floating-buttons-bottom`    | `16px`                                   | `bottom`                                 |
+| `--c-card-floating-buttons-color`     | `var(--c-sys-color-content-primary)`     | `color`                                  |
+| `--c-card-floating-buttons-right`     | `16px`                                   | `inset-inline-end`                       |
+| `--c-card-footer-bottom`              | `9px`                                    | `bottom`                                 |
+| `--c-card-footer-margin`              | `16px 0 0 0`                             | `margin`                                 |
+| `--c-card-footer-padding`             | `0 16px`                                 | `padding`                                |
+| `--c-card-footer-right`               | `13px`                                   | `inset-inline-end`, `inset-inline-start` |
+| `--c-card-heading-size-step`          | `1px`                                    | `font-size`                              |
+| `--c-card-hover-shadow`               | `var(--c-sys-shadow-sm)`                 | `box-shadow`                             |
+| `--c-card-image-height`               | `200px`                                  | `height`                                 |
+| `--c-card-image-width`                | `100%`                                   | `width`                                  |
+| `--c-card-line-height`                | `22px`                                   | `line-height`                            |
+| `--c-card-outline-color`              | `var(--c-card-border-color)`             | `border`                                 |
+| `--c-card-padding`                    | `0 0 15px 0`                             | `padding`                                |
+| `--c-card-row-height`                 | `140px`                                  | `min-height`                             |
+| `--c-card-row-image-width`            | `140px`                                  | `width`                                  |
+| `--c-card-row-line-height`            | `1.5`                                    | `line-height`                            |
+| `--c-card-size-lg-section-margin`     | `20px 0 0`                               | `margin`                                 |
+| `--c-card-size-lg-section-padding`    | `0 20px`                                 | `padding`                                |
+| `--c-card-size-lg-title-font-size`    | `20px`                                   | `font-size`                              |
+| `--c-card-size-sm-section-margin`     | `12px 0 0`                               | `margin`                                 |
+| `--c-card-size-sm-section-padding`    | `0 12px`                                 | `padding`                                |
+| `--c-card-size-sm-title-font-size`    | `20px`                                   | `font-size`                              |
+| `--c-card-size-xl-section-margin`     | `24px 0 0`                               | `margin`                                 |
+| `--c-card-size-xl-section-padding`    | `0 24px`                                 | `padding`                                |
+| `--c-card-size-xl-title-font-size`    | `20px`                                   | `font-size`                              |
+| `--c-card-size-xs-section-margin`     | `8px 0 0`                                | `margin`                                 |
+| `--c-card-size-xs-section-padding`    | `0 8px`                                  | `padding`                                |
+| `--c-card-size-xs-title-font-size`    | `20px`                                   | `font-size`                              |
+| `--c-card-subtitle-color`             | `var(--c-sys-color-content-secondary)`   | `color`                                  |
+| `--c-card-subtitle-font-size`         | `15px`                                   | `font-size`                              |
+| `--c-card-subtitle-margin`            | `10px 0 0 0`                             | `margin`                                 |
+| `--c-card-subtitle-padding`           | `0 16px`                                 | `padding`                                |
+| `--c-card-subtitle-row-margin`        | `-8px 0 0 0`                             | `margin`                                 |
+| `--c-card-title-color`                | `var(--c-sys-color-content-primary)`     | `color`                                  |
+| `--c-card-title-font-size`            | `20px`                                   | `font-size`                              |
+| `--c-card-title-margin`               | `16px 0 0 0`                             | `margin`                                 |
+| `--c-card-title-padding`              | `0 16px`                                 | `padding`                                |
+| `--c-card-title-row-margin`           | `16px 0 12px`                            | `margin`                                 |
 
 </div>
 

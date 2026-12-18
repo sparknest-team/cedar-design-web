@@ -9,10 +9,11 @@
   box-sizing: border-box;
   padding: var(~'--c-select-popup-padding-vertical') 0;
   background-color: var(~'--c-select-popup-bg');
-  border: 1px solid var(~'--c-select-popup-border-color');
+  border: var(--c-select-popup-border-width) solid var(~'--c-select-popup-border-color');
   border-radius: var(~'--c-select-popup-border-radius');
   overflow: hidden;
   box-shadow: var(~'--c-select-popup-box-shadow');
+  backdrop-filter: var(--c-select-popup-backdrop-filter);
 
   & &-loading {
     display: flex;

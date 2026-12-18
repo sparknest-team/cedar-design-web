@@ -99,33 +99,33 @@ List handles display and an optional virtual viewport. Compose InfiniteScroll st
 
 ### List Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
+| Event    | Description                             | Arguments      |
+| -------- | --------------------------------------- | -------------- |
 | `scroll` | one notification per real scroll event. | `event: Event` |
 
 ### List Methods
 
-| Method | Description | Arguments |
-| --- | --- | --- |
+| Method           | Description                                                                                                                                                                                                          | Arguments                  |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
 | `scrollIntoView` | virtual-list positioning. index overrides key; align is top/bottom/auto. auto does nothing for a fully visible item, otherwise scrolls the minimum distance required. Invalid targets or nonvirtual mode do nothing. | `{ index?, key?, align? }` |
 
 ### List Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | List content, taking precedence over data. | — |
-| `item` | Render a data item. | `{ item, index }` |
-| `header` | List header. | — |
-| `footer` | List footer. | — |
-| `empty` | Shown without default content or data while idle. | — |
+| Slot      | Description                                       | Arguments         |
+| --------- | ------------------------------------------------- | ----------------- |
+| `default` | List content, taking precedence over data.        | —                 |
+| `item`    | Render a data item.                               | `{ item, index }` |
+| `header`  | List header.                                      | —                 |
+| `footer`  | List footer.                                      | —                 |
+| `empty`   | Shown without default content or data while idle. | —                 |
 
 ### ListItem Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `prefix` | Item prefix. | — |
-| `default` | Item content. | — |
-| `suffix` | Item suffix. | — |
+| Slot      | Description   | Arguments |
+| --------- | ------------- | --------- |
+| `prefix`  | Item prefix.  | —         |
+| `default` | Item content. | —         |
+| `suffix`  | Item suffix.  | —         |
 
 ## Types
 
@@ -144,36 +144,37 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                     | Default / condition                             | Affected styles                         |
 | -------------------------------------------- | ----------------------------------------------- | --------------------------------------- |
 | `--c-list-background`                        | `transparent`                                   | `background`                            |
-| `--c-list-border-color`                      | `var(--c-color-neutral-3)`                      | `border`, `border-bottom`, `border-top` |
-| `--c-list-border-radius`                     | `var(--c-border-radius-md)`                     | `border-radius`                         |
-| `--c-list-border-width`                      | `1px`                                           | `border`, `border-bottom`, `border-top` |
+| `--c-list-border-color`                      | `var(--c-sys-surface-card-border-color)`        | `border`, `border-bottom`, `border-top` |
+| `--c-list-border-radius`                     | `var(--c-sys-surface-card-radius)`              | `border-radius`                         |
+| `--c-list-border-width`                      | `var(--c-sys-surface-card-border-width)`        | `border`, `border-bottom`, `border-top` |
+| `--c-list-box-shadow`                        | `var(--c-sys-surface-card-shadow)`              | `box-shadow`                            |
 | `--c-list-empty-color`                       | `var(--c-list-text-color)`                      | `color`                                 |
 | `--c-list-empty-padding`                     | `16px`                                          | `padding`                               |
-| `--c-list-font-size`                         | `var(--c-font-size-body-3)`                     | `font-size`                             |
+| `--c-list-font-size`                         | `var(--c-sys-font-size-md)`                     | `font-size`                             |
 | `--c-list-font-size-header`                  | `var(--c-font-size-title-1)`                    | `font-size`                             |
-| `--c-list-font-weight-header`                | `var(--c-font-weight-500)`                      | `font-weight`                           |
-| `--c-list-item-prefix-margin-right`          | `var(--c-spacing-8)`                            | `margin-inline-end`                     |
-| `--c-list-item-suffix-margin-left`           | `var(--c-spacing-8)`                            | `margin-inline-start`                   |
+| `--c-list-font-weight-header`                | `var(--c-sys-font-weight-medium)`               | `font-weight`                           |
+| `--c-list-item-prefix-margin-right`          | `var(--c-sys-space-7)`                          | `margin-inline-end`                     |
+| `--c-list-item-suffix-margin-left`           | `var(--c-sys-space-7)`                          | `margin-inline-start`                   |
 | `--c-list-line-height`                       | `var(--c-line-height)`                          | `line-height`                           |
 | `--c-list-line-height-header`                | `1.5`                                           | `line-height`                           |
 | `--c-list-loading-padding`                   | `0px`                                           | `padding`                               |
 | `--c-list-size-lg-padding-horizontal-footer` | `var(--c-list-size-lg-padding-horizontal-item)` | `padding`                               |
-| `--c-list-size-lg-padding-horizontal-header` | `var(--c-spacing-8)`                            | `padding`                               |
-| `--c-list-size-lg-padding-horizontal-item`   | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-lg-padding-horizontal-header` | `var(--c-sys-space-7)`                          | `padding`                               |
+| `--c-list-size-lg-padding-horizontal-item`   | `var(--c-sys-space-7)`                          | `padding`                               |
 | `--c-list-size-lg-padding-vertical-footer`   | `var(--c-list-size-lg-padding-vertical-item)`   | `padding`                               |
-| `--c-list-size-lg-padding-vertical-header`   | `var(--c-spacing-7)`                            | `padding`                               |
+| `--c-list-size-lg-padding-vertical-header`   | `var(--c-sys-space-6)`                          | `padding`                               |
 | `--c-list-size-lg-padding-vertical-item`     | `17px`                                          | `padding`                               |
 | `--c-list-size-md-padding-horizontal-footer` | `var(--c-list-size-md-padding-horizontal-item)` | `padding`                               |
-| `--c-list-size-md-padding-horizontal-header` | `var(--c-spacing-8)`                            | `padding`                               |
-| `--c-list-size-md-padding-horizontal-item`   | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-md-padding-horizontal-header` | `var(--c-sys-space-7)`                          | `padding`                               |
+| `--c-list-size-md-padding-horizontal-item`   | `var(--c-sys-space-7)`                          | `padding`                               |
 | `--c-list-size-md-padding-vertical-footer`   | `var(--c-list-size-md-padding-vertical-item)`   | `padding`                               |
-| `--c-list-size-md-padding-vertical-header`   | `var(--c-spacing-6)`                            | `padding`                               |
+| `--c-list-size-md-padding-vertical-header`   | `var(--c-sys-space-5)`                          | `padding`                               |
 | `--c-list-size-md-padding-vertical-item`     | `13px`                                          | `padding`                               |
 | `--c-list-size-sm-padding-horizontal-footer` | `var(--c-list-size-sm-padding-horizontal-item)` | `padding`                               |
-| `--c-list-size-sm-padding-horizontal-header` | `var(--c-spacing-8)`                            | `padding`                               |
-| `--c-list-size-sm-padding-horizontal-item`   | `var(--c-spacing-8)`                            | `padding`                               |
+| `--c-list-size-sm-padding-horizontal-header` | `var(--c-sys-space-7)`                          | `padding`                               |
+| `--c-list-size-sm-padding-horizontal-item`   | `var(--c-sys-space-7)`                          | `padding`                               |
 | `--c-list-size-sm-padding-vertical-footer`   | `var(--c-list-size-sm-padding-vertical-item)`   | `padding`                               |
-| `--c-list-size-sm-padding-vertical-header`   | `var(--c-spacing-4)`                            | `padding`                               |
+| `--c-list-size-sm-padding-vertical-header`   | `var(--c-sys-space-4)`                          | `padding`                               |
 | `--c-list-size-sm-padding-vertical-item`     | `9px`                                           | `padding`                               |
 | `--c-list-text-color`                        | `var(--c-color-text-1)`                         | `color`                                 |
 | `--c-list-text-color-header`                 | `var(--c-color-text-1)`                         | `color`                                 |

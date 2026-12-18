@@ -173,7 +173,7 @@ export default defineComponent({})
 .custom-checkbox-card-checked,
 .custom-checkbox-card:hover .custom-checkbox-card-mask,
 .custom-checkbox-card-checked .custom-checkbox-card-mask {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--primary-6);
 }
 
 .custom-checkbox-card-checked {
@@ -182,10 +182,10 @@ export default defineComponent({})
 
 .custom-checkbox-card:hover .custom-checkbox-card-title,
 .custom-checkbox-card-checked .custom-checkbox-card-title {
-  color: rgb(var(--primary-6));
+  color: var(--primary-6);
 }
 
 .custom-checkbox-card-checked .custom-checkbox-card-mask-dot {
-  background-color: rgb(var(--primary-6));
+  background-color: var(--primary-6);
 }
 </style>

@@ -60,6 +60,7 @@
     --c-internal-section-fill: var(--c-section-tonal-background);
     --c-internal-section-outline: var(--c-section-outline-color);
   }
+  &--status-default > &__surface,
   &--default > &__surface {
     --c-internal-section-accent: var(--c-color-border-3);
   }
@@ -70,20 +71,26 @@
     danger: danger;
   };
   each(@status-palettes, {
+    &--status-@{key} > &__surface,
     &--@{key} > &__surface {
       --c-internal-section-accent: var(~'--c-sys-color-status-@{key}');
-      --c-internal-section-fill: color-mix(in srgb, rgb(var(~'--c-@{value}-1')) 45%, var(--c-section-card-background));
+      --c-internal-section-fill: color-mix(in srgb, var(--c-internal-section-accent) var(--c-sys-recipe-standard-bg-mix), var(--c-section-card-background));
       --c-internal-section-outline: var(--c-internal-section-accent);
     }
   });
+  &--variant-tonal > &__surface,
   &--tonal > &__surface,
+  &--variant-outline > &__surface,
   &--outline > &__surface {
     padding: var(--c-internal-section-card-padding);
     border-radius: var(--c-section-card-radius);
+    box-shadow: var(--c-section-card-box-shadow);
   }
+  &--variant-tonal > &__surface,
   &--tonal > &__surface {
     background-color: var(--c-internal-section-fill);
   }
+  &--variant-outline > &__surface,
   &--outline > &__surface {
     border: var(--c-section-divider-width) solid var(--c-internal-section-outline);
   }
@@ -104,7 +111,9 @@
   &__surface--marked::before {
     inset-block: 0;
   }
+  &--variant-tonal > &__surface--marked::before,
   &--tonal > &__surface--marked::before,
+  &--variant-outline > &__surface--marked::before,
   &--outline > &__surface--marked::before {
     inset-inline: 0;
     width: auto;
@@ -112,6 +121,7 @@
     border-inline-start: var(--c-section-marker-width) solid var(--c-internal-section-accent);
     background: none;
   }
+  &--variant-outline > &__surface--marked::before,
   &--outline > &__surface--marked::before {
     border-radius: max(0px, calc(var(--c-section-card-radius) - var(--c-section-divider-width)));
   }
@@ -121,10 +131,13 @@
     transform: translateY(-50%);
   }
   &__label--marked,
+  &--variant-plain > &__surface--marked,
   &--plain > &__surface--marked,
+  &--variant-heading-line > &__surface--marked,
   &--heading-line > &__surface--marked {
     padding-inline-start: calc(var(--c-section-marker-width) + var(--c-section-marker-gap));
   }
+  &--variant-plain > &__surface,
   &--plain > &__surface {
     padding-inline-end: var(--c-section-marker-gap);
   }

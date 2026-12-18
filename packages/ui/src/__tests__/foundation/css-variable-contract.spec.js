@@ -46,7 +46,7 @@ describe('CSS variable migration contract', () => {
 
     expect(fieldTokens).toContain('--c-field-variant-filled-background: var(--c-sys-color-surface-muted);')
     expect(fieldTokens).toContain('--c-field-variant-filled-background-hover: var(--c-sys-color-state-hover);')
-    expect(fieldTokens).toContain("--c-field-variant-filled-background-focus: var(~'--c-color-fill-3');")
+    expect(fieldTokens).toContain('--c-field-variant-filled-background-focus: var(--c-color-fill-3);')
     expect(fieldStyles).toContain('&--variant-filled:where(:hover):not(&--disabled)')
   })
 
@@ -54,9 +54,9 @@ describe('CSS variable migration contract', () => {
     const fieldTokens = readFileSync(resolve(sourceRoot, 'field-decorator/style/token.less'), 'utf8')
 
     expect(fieldTokens).toContain('--c-field-control-text-color: var(--c-sys-color-content-primary);')
-    expect(fieldTokens).toContain('--c-field-focus-color: var(--c-sys-color-action-primary);')
+    expect(fieldTokens).toContain('--c-field-focus-color: var(--c-sys-color-accent);')
     expect(fieldTokens).toContain('--c-field-status-danger-color: var(--c-sys-color-status-danger);')
     expect(fieldTokens).toContain('--c-field-variant-outline-border-color: var(--c-sys-color-border-default);')
-    expect(fieldTokens).toContain('--c-field-variant-outline-border-color-focus: var(--c-sys-color-action-primary);')
+    expect(fieldTokens).toContain('--c-field-variant-outline-border-color-focus: var(--c-sys-color-accent);')
   })
 })

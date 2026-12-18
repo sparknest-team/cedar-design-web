@@ -26,7 +26,7 @@ const submitted = ref(false)
 <style scoped>
 .form-demo__success {
   margin-left: 12px;
-  color: rgb(var(--green-6));
+  color: var(--green-6);
   font-size: 13px;
 }
 </style>

@@ -149,12 +149,12 @@ Vertical Up/Down and horizontal Left/Right move focus; Home/End reach first/last
 
 ### NavMenuOption Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | Independent NavMenuItem children. | — |
-| `label` | Option label. | `{ option, active, expanded, level }` |
-| `icon` | Option icon. | `{ option, active, expanded, level }` |
-| `extra` | Additional option content. | `{ option, active, expanded, level }` |
+| Slot      | Description                       | Arguments                             |
+| --------- | --------------------------------- | ------------------------------------- |
+| `default` | Independent NavMenuItem children. | —                                     |
+| `label`   | Option label.                     | `{ option, active, expanded, level }` |
+| `icon`    | Option icon.                      | `{ option, active, expanded, level }` |
+| `extra`   | Additional option content.        | `{ option, active, expanded, level }` |
 
 The default slot contains independent `CNavMenuItem` entries. When present, horizontal menus scroll rather than using `responsive` overflow collection.
 
@@ -259,21 +259,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                      | Default / condition                 | Affected styles             |
 | --------------------------------------------- | ----------------------------------- | --------------------------- |
 | `--c-nav-menu-arrow-size`                     | `12px`                              | `width`                     |
-| `--c-nav-menu-border-radius`                  | `var(--c-border-radius-sm)`         | `border-radius`             |
+| `--c-nav-menu-border-radius`                  | `var(--c-sys-radius-sm)`            | `border-radius`             |
 | `--c-nav-menu-content-gap`                    | `8px`                               | `gap`, `margin`, `padding`  |
 | `--c-nav-menu-content-padding`                | `12px`                              | `padding`                   |
 | `--c-nav-menu-divider-color`                  | `var(--c-color-border-2)`           | `background`, `border`      |
 | `--c-nav-menu-divider-width`                  | `1px`                               | `border`, `height`, `width` |
 | `--c-nav-menu-focus-offset`                   | `-2px`                              | `outline-offset`            |
-| `--c-nav-menu-focus-width`                    | `2px`                               | `outline`                   |
-| `--c-nav-menu-font-size`                      | `var(--c-font-size-body-3)`         | `font-size`                 |
+| `--c-nav-menu-focus-width`                    | `2px`                               | Component styling           |
+| `--c-nav-menu-font-size`                      | `var(--c-sys-font-size-md)`         | `font-size`                 |
 | `--c-nav-menu-icon-size`                      | `20px`                              | `font-size`                 |
 | `--c-nav-menu-light-bg`                       | `var(--c-color-bg-2)`               | `background`                |
 | `--c-nav-menu-light-item-bg-hover`            | `var(--c-color-fill-2)`             | `background`                |
 | `--c-nav-menu-light-item-bg-selected`         | `var(--c-color-fill-2)`             | `background`                |
 | `--c-nav-menu-light-item-text-color`          | `var(--c-color-text-2)`             | `color`                     |
 | `--c-nav-menu-light-item-text-color-disabled` | `var(--c-color-text-4)`             | `color`                     |
-| `--c-nav-menu-light-item-text-color-selected` | `var(--c-sys-color-action-primary)` | `color`, `outline`          |
+| `--c-nav-menu-light-item-text-color-selected` | `var(--c-sys-color-action-primary)` | `color`                     |
 | `--c-nav-menu-motion-duration`                | `150ms`                             | `transition`                |
 | `--c-nav-menu-panel-width`                    | `min(400px, 100vw)`                 | Component styling           |
 | `--c-nav-menu-popup-max-height`               | `320px`                             | `max-height`                |

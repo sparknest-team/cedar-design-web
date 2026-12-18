@@ -195,42 +195,43 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                          | Default / condition                            | Affected styles                  |
-| ------------------------------------------------- | ---------------------------------------------- | -------------------------------- |
-| `--c-collapse-border-color`                       | `var(--c-sys-color-border-default)`            | `border`                         |
-| `--c-collapse-border-radius`                      | `var(--c-border-radius-md)`                    | `border-radius`                  |
-| `--c-collapse-border-width`                       | `var(--c-border-width-1)`                      | `border`                         |
-| `--c-collapse-content-bg`                         | `var(--c-sys-color-surface-muted)`             | `background-color`               |
-| `--c-collapse-content-font-size`                  | `var(--c-font-size-body-3)`                    | `font-size`                      |
-| `--c-collapse-content-padding-vertical`           | `var(--c-spacing-4)`                           | `padding`                        |
-| `--c-collapse-content-text-color`                 | `var(--c-sys-color-content-primary)`           | `color`                          |
-| `--c-collapse-content-text-color-disabled`        | `var(--c-sys-color-content-disabled)`          | `color`                          |
-| `--c-collapse-expand-icon`                        | `var(--c-sys-color-content-secondary)`         | `color`                          |
-| `--c-collapse-expand-icon-active-transform`       | `rotate(90deg)`                                | `transform`                      |
-| `--c-collapse-expand-icon-right-active-transform` | `rotate(-90deg)`                               | `transform`                      |
-| `--c-collapse-expand-icon-right-transform`        | `rotate(0deg)`                                 | `transform`                      |
-| `--c-collapse-expand-icon-size`                   | `14px`                                         | `font-size`                      |
-| `--c-collapse-expand-icon-spacing-text`           | `5px`                                          | `gap`                            |
-| `--c-collapse-expand-icon-transform`              | `rotate(0deg)`                                 | `transform`                      |
-| `--c-collapse-focus-color`                        | `currentColor`                                 | `outline`                        |
-| `--c-collapse-focus-offset`                       | `-2px`                                         | `outline-offset`                 |
-| `--c-collapse-focus-width`                        | `2px`                                          | `outline`                        |
-| `--c-collapse-item-border-color`                  | `var(--c-sys-color-border-default)`            | `border-bottom`                  |
-| `--c-collapse-item-border-width`                  | `var(--c-border-width-1)`                      | `border-bottom`                  |
-| `--c-collapse-item-margin-top`                    | `var(--c-spacing-4)`                           | `margin-top`                     |
-| `--c-collapse-line-height`                        | `1.5715`                                       | `line-height`                    |
-| `--c-collapse-motion-duration`                    | `var(--c-transition-duration-2)`               | `transition`                     |
-| `--c-collapse-motion-easing`                      | `var(--c-transition-timing-function-standard)` | `transition`                     |
-| `--c-collapse-title-bg`                           | `var(--c-sys-color-surface-default)`           | `background`, `background-color` |
-| `--c-collapse-title-bg-active`                    | `var(--c-sys-color-surface-default)`           | `background-color`               |
-| `--c-collapse-title-bg-disabled`                  | `var(--c-sys-color-surface-default)`           | `background-color`               |
-| `--c-collapse-title-font-size`                    | `var(--c-font-size-body-3)`                    | `font-size`                      |
-| `--c-collapse-title-font-weight-active`           | `var(--c-font-weight-500)`                     | `font-weight`                    |
-| `--c-collapse-title-line-height`                  | `24px`                                         | `line-height`                    |
-| `--c-collapse-title-padding-horizontal`           | `13px`                                         | `padding`                        |
-| `--c-collapse-title-padding-vertical`             | `var(--c-spacing-4)`                           | `padding`                        |
-| `--c-collapse-title-text-color`                   | `var(--c-sys-color-content-primary)`           | `color`                          |
-| `--c-collapse-title-text-color-disabled`          | `var(--c-sys-color-content-disabled)`          | `color`                          |
+| Variable                                          | Default / condition                            | Affected styles                                                                                                                 |
+| ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--c-collapse-border-color`                       | `var(--c-sys-surface-card-border-color)`       | `border`                                                                                                                        |
+| `--c-collapse-border-radius`                      | `var(--c-sys-surface-card-radius)`             | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--c-collapse-border-width`                       | `var(--c-sys-surface-card-border-width)`       | `border`, `margin-top`                                                                                                          |
+| `--c-collapse-box-shadow`                         | `var(--c-sys-surface-card-shadow)`             | `box-shadow`                                                                                                                    |
+| `--c-collapse-content-bg`                         | `var(--c-sys-color-surface-muted)`             | `background-color`                                                                                                              |
+| `--c-collapse-content-font-size`                  | `var(--c-sys-font-size-md)`                    | `font-size`                                                                                                                     |
+| `--c-collapse-content-padding-vertical`           | `var(--c-sys-space-4)`                         | `padding`                                                                                                                       |
+| `--c-collapse-content-text-color`                 | `var(--c-sys-color-content-primary)`           | `color`                                                                                                                         |
+| `--c-collapse-content-text-color-disabled`        | `var(--c-sys-color-content-disabled)`          | `color`                                                                                                                         |
+| `--c-collapse-expand-icon`                        | `var(--c-sys-color-content-secondary)`         | `color`                                                                                                                         |
+| `--c-collapse-expand-icon-active-transform`       | `rotate(90deg)`                                | `transform`                                                                                                                     |
+| `--c-collapse-expand-icon-right-active-transform` | `rotate(-90deg)`                               | `transform`                                                                                                                     |
+| `--c-collapse-expand-icon-right-transform`        | `rotate(0deg)`                                 | `transform`                                                                                                                     |
+| `--c-collapse-expand-icon-size`                   | `14px`                                         | `font-size`                                                                                                                     |
+| `--c-collapse-expand-icon-spacing-text`           | `5px`                                          | `gap`                                                                                                                           |
+| `--c-collapse-expand-icon-transform`              | `rotate(0deg)`                                 | `transform`                                                                                                                     |
+| `--c-collapse-focus-color`                        | `currentColor`                                 | Component styling                                                                                                               |
+| `--c-collapse-focus-offset`                       | `-2px`                                         | Component styling                                                                                                               |
+| `--c-collapse-focus-width`                        | `2px`                                          | Component styling                                                                                                               |
+| `--c-collapse-item-border-color`                  | `var(--c-sys-color-border-default)`            | `border-bottom`                                                                                                                 |
+| `--c-collapse-item-border-width`                  | `var(--c-sys-border-width)`                    | `border-bottom`                                                                                                                 |
+| `--c-collapse-item-margin-top`                    | `var(--c-sys-space-4)`                         | `margin-top`                                                                                                                    |
+| `--c-collapse-line-height`                        | `1.5715`                                       | `line-height`                                                                                                                   |
+| `--c-collapse-motion-duration`                    | `var(--c-sys-motion-duration-standard)`        | `transition`                                                                                                                    |
+| `--c-collapse-motion-easing`                      | `var(--c-transition-timing-function-standard)` | `transition`                                                                                                                    |
+| `--c-collapse-title-bg`                           | `var(--c-sys-color-surface-default)`           | `background`, `background-color`                                                                                                |
+| `--c-collapse-title-bg-active`                    | `var(--c-sys-color-surface-default)`           | `background-color`                                                                                                              |
+| `--c-collapse-title-bg-disabled`                  | `var(--c-sys-color-surface-default)`           | `background-color`                                                                                                              |
+| `--c-collapse-title-font-size`                    | `var(--c-sys-font-size-md)`                    | `font-size`                                                                                                                     |
+| `--c-collapse-title-font-weight-active`           | `var(--c-sys-font-weight-medium)`              | `font-weight`                                                                                                                   |
+| `--c-collapse-title-line-height`                  | `24px`                                         | `line-height`                                                                                                                   |
+| `--c-collapse-title-padding-horizontal`           | `13px`                                         | `padding`                                                                                                                       |
+| `--c-collapse-title-padding-vertical`             | `var(--c-sys-space-4)`                         | `padding`                                                                                                                       |
+| `--c-collapse-title-text-color`                   | `var(--c-sys-color-content-primary)`           | `color`                                                                                                                         |
+| `--c-collapse-title-text-color-disabled`          | `var(--c-sys-color-content-disabled)`          | `color`                                                                                                                         |
 
 </div>
 
@@ -238,7 +239,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-collapse-border-color: var(--c-sys-color-border-default);
+  --c-collapse-border-color: var(--c-sys-surface-card-border-color);
 }
 ```
 
