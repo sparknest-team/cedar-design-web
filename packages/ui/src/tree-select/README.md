@@ -216,7 +216,7 @@ import { TreeSelect, type TreeSelectProps, type TreeSelectInstance } from '@ceda
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-tree-select-highlight-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-tree-select-highlight-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-tree-select-option-active-background` | `var(--c-color-fill-2)` | `background` |
 | `--c-tree-select-option-radius` | `var(--c-select-popup-option-border-radius)` | `border-radius` |
 | `--c-tree-select-popup-padding-left` | `var(--c-select-popup-padding-horizontal)` | `padding-inline-start` |

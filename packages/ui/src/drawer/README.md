@@ -184,23 +184,26 @@ overlay-style 可设置实例遮罩变量，drawer-style 可设置面板内变�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--c-drawer-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--c-drawer-bg` | `var(--c-sys-color-surface-raised)` | `background-color` |
 | `--c-drawer-border-color` | `var(--c-sys-color-border-default)` | `border-bottom`, `border-top` |
-| `--c-drawer-border-width` | `var(--c-border-width-1)` | `border-bottom`, `border-top` |
-| `--c-drawer-close-btn-margin-left` | `var(--c-spacing-4)` | `margin-inline-start` |
+| `--c-drawer-border-radius` | `0px` | `border-radius` |
+| `--c-drawer-border-width` | `var(--c-sys-popup-border-width)` | `border-bottom`, `border-top` |
+| `--c-drawer-box-shadow` | `var(--c-sys-shadow-lg)` | `box-shadow` |
+| `--c-drawer-close-btn-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
 | `--c-drawer-close-icon-font-size` | `var(--c-size-3)` | `font-size` |
-| `--c-drawer-content-padding-vertical` | `var(--c-spacing-6)` | `padding` |
+| `--c-drawer-content-padding-vertical` | `var(--c-sys-space-5)` | `padding` |
 | `--c-drawer-content-text-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-drawer-footer-button-margin-left` | `var(--c-spacing-6)` | `margin-inline-start` |
-| `--c-drawer-footer-padding-vertical` | `var(--c-spacing-7)` | `padding` |
+| `--c-drawer-footer-button-margin-left` | `var(--c-sys-space-5)` | `margin-inline-start` |
+| `--c-drawer-footer-padding-vertical` | `var(--c-sys-space-6)` | `padding` |
 | `--c-drawer-header-font-size` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-drawer-header-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-drawer-header-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-drawer-header-height` | `var(--c-size-12)` | `height` |
 | `--c-drawer-header-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-drawer-line-height` | `var(--c-line-height)` | `line-height` |
 | `--c-drawer-overlay-bg` | `var(--c-sys-color-scrim)` | `background-color` |
-| `--c-drawer-padding-horizontal` | `var(--c-spacing-7)` | `padding` |
-| `--c-drawer-transition-duration` | `var(--c-transition-duration-3)` | `transition` |
+| `--c-drawer-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
+| `--c-drawer-transition-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-drawer-transition-timing-function` | `var(--c-transition-timing-function-standard)` | `transition` |
 | `--c-drawer-z-index` | `var(--c-z-index-drawer)` | `z-index` |
 

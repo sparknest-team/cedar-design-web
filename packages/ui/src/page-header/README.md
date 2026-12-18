@@ -99,12 +99,12 @@ import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@ceda
 | `--c-page-header-back-color` | `var(--c-color-text-2)` | `color` |
 | `--c-page-header-back-hover-bg` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-page-header-back-hover-size` | `30px` | `height`, `width` |
-| `--c-page-header-back-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-page-header-content-margin-top` | `var(--c-spacing-8)` | `margin-top` |
-| `--c-page-header-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-page-header-footer-margin-top` | `var(--c-spacing-8)` | `margin-top` |
-| `--c-page-header-item-gap` | `var(--c-spacing-6)` | `margin-inline-start` |
-| `--c-page-header-row-gap` | `var(--c-spacing-6)` | `margin-bottom` |
+| `--c-page-header-back-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-page-header-content-margin-top` | `var(--c-sys-space-7)` | `margin-top` |
+| `--c-page-header-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-page-header-footer-margin-top` | `var(--c-sys-space-7)` | `margin-top` |
+| `--c-page-header-item-gap` | `var(--c-sys-space-5)` | `margin-inline-start` |
+| `--c-page-header-row-gap` | `var(--c-sys-space-5)` | `margin-bottom` |
 | `--c-page-header-subtitle-color` | `var(--c-color-text-3)` | `color` |
 | `--c-page-header-title-color` | `var(--c-color-text-1)` | `color` |
 | `--c-page-header-title-font-size` | `var(--c-font-size-title-2)` | `font-size` |

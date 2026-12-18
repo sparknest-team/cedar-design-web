@@ -291,9 +291,6 @@ import {
 
 ## CSS Variables
 
-| CSS 变量                | 默认值         | 说明                             |
-| ----------------------- | -------------- | -------------------------------- |
-| `--c-input-caret-color` | `currentColor` | 输入光标颜色，可独立于文字色覆盖 |
 
 统一光标色通过 `--c-field-caret-color` 设置（默认 `currentColor`）；本组件可用 `--c-input-caret-color` 单独覆盖，默认 `var(--c-field-caret-color)`。
 
@@ -312,8 +309,8 @@ import {
 | `--c-input-control-padding-horizontal` | `0` | `padding` |
 | `--c-input-counter-color` | `var(--c-field-suffix-text-color)` | `color` |
 | `--c-input-counter-font-size` | `12px` | `font-size` |
-| `--c-input-feedback-duration` | `1s` | `animation` |
 | `--c-input-feedback-danger-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-input-feedback-duration` | `1s` | `animation` |
 | `--c-input-feedback-success-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-input-feedback-validating-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-input-feedback-warning-color` | `var(--c-sys-color-content-warning)` | `color` |

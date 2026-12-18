@@ -103,11 +103,11 @@ import { Empty, type EmptyProps, type EmptyInstance } from '@cedar-design/ui-vue
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-empty-description-color` | `var(--c-sys-color-content-tertiary)` | `color` |
-| `--c-empty-description-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-empty-description-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-empty-description-line-height` | `var(--c-line-height)` | `line-height` |
 | `--c-empty-extra-margin-top` | `var(--c-spacing-5)` | `margin-top` |
 | `--c-empty-icon-color` | `var(--c-sys-color-content-decorative)` | `color` |
-| `--c-empty-image-margin-bottom` | `var(--c-spacing-2)` | `margin-bottom` |
+| `--c-empty-image-margin-bottom` | `var(--c-sys-space-2)` | `margin-bottom` |
 | `--c-empty-padding` | `var(--c-spacing-5) 0` | `padding` |
 | `--c-empty-size-lg` | `var(--c-size-35)` | `font-size`, `height`, `width` |
 | `--c-empty-size-md` | `var(--c-size-25)` | `font-size`, `height`, `width` |

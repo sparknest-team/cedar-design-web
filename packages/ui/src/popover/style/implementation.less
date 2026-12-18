@@ -9,6 +9,7 @@
     border: var(--c-popover-border-width) solid var(--c-popover-border-color);
     border-radius: var(--c-popover-border-radius);
     box-shadow: var(--c-popover-box-shadow);
+    backdrop-filter: var(--c-popover-backdrop-filter);
   }
 
   &__title {
@@ -22,7 +23,9 @@
     overflow-wrap: anywhere;
   }
 
-  &__title + &__body { margin-top: var(--c-popover-title-content-gap); }
+  &__title + &__body {
+    margin-top: var(--c-popover-title-content-gap);
+  }
 
   // Wrapper appearance must win even when Trigger CSS is loaded last.
   &__arrow&__arrow {
@@ -32,13 +35,22 @@
   }
 
   &-enter-from,
-  &-leave-to { opacity: 0; transform: scale(0.92); }
+  &-leave-to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
 
   &-enter-active,
-  &-leave-active { transition: opacity var(--c-popover-animation-duration), transform var(--c-popover-animation-duration); }
+  &-leave-active {
+    transition:
+      opacity var(--c-popover-animation-duration),
+      transform var(--c-popover-animation-duration);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .c-popover-enter-active,
-  .c-popover-leave-active { transition-duration: 0ms; }
+  .c-popover-leave-active {
+    transition-duration: 0ms;
+  }
 }

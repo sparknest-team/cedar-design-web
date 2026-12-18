@@ -27,6 +27,7 @@
         :class="[
           prefixCls,
           `${prefixCls}--variant-${variant}`,
+          `${prefixCls}--status-${status}`,
           `${prefixCls}-${status}`,
           {
             [`${prefixCls}-closable`]: closable,

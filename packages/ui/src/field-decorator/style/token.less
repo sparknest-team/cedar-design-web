@@ -1,116 +1,116 @@
 @import '../../style/theme/local-scope.less';
-/******** Field / Input CSS Variables *******/
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  --c-field-loading-line-size: 2px;
-  --c-field-loading-duration: 1s;
-  --c-field-loading-color: var(--c-field-focus-color);
-
-  --c-field-caret-color: currentColor;
-  // Shared text / icon
-  --c-field-control-text-color: var(--c-sys-color-content-primary);
-  --c-field-placeholder-text-color: var(--c-sys-color-content-tertiary);
-  --c-field-control-text-color-disabled: var(--c-sys-color-content-disabled);
-  --c-field-prefix-text-color: var(--c-sys-color-content-secondary);
-  --c-field-suffix-text-color: var(--c-sys-color-content-secondary);
-  --c-field-clear-icon-color: var(--c-sys-color-content-secondary);
-  --c-field-focus-color: var(--c-sys-color-action-primary);
   --c-field-blur-color: var(--c-sys-color-content-tertiary);
-
-  // Shared geometry
-  --c-field-border-radius: var(~'--c-border-radius-md');
-  --c-field-border-width: 1px;
-  --c-field-padding-horizontal: 12px;
+  --c-field-border-radius: var(--c-sys-control-radius);
+  --c-field-border-width: var(--c-sys-control-border-width);
+  --c-field-caret-color: currentColor;
+  --c-field-clear-icon-color: var(--c-sys-color-content-secondary);
   --c-field-clear-icon-size: 12px;
-  --c-field-icon-size: 14px;
-  --c-field-hint-scale: 0.75;
-  --c-field-hint-space: 4px;
-  --c-field-hint-duration: 0.2s;
-  --c-field-line-height: 1.5;
-  --c-field-content-gap: 8px;
-  --c-field-content-padding-vertical: 5px;
   --c-field-clear-padding: 2px;
   --c-field-clear-radius: 50%;
   --c-field-clear-visibility: hidden;
-  --c-field-size-xs-font-size: 12px;
-  --c-field-size-sm-font-size: 14px;
-  --c-field-size-md-font-size: 14px;
+  --c-field-content-gap: 8px;
+  --c-field-content-padding-vertical: 5px;
+  --c-field-control-text-color: var(--c-sys-color-content-primary);
+  --c-field-control-text-color-disabled: var(--c-sys-color-content-disabled);
+  --c-field-error-color: var(--c-sys-color-status-danger);
+  --c-field-focus-color: var(--c-sys-color-accent);
+  --c-field-hint-duration: 0.2s;
+  --c-field-hint-scale: 0.75;
+  --c-field-hint-space: 4px;
+  --c-field-icon-size: 14px;
+  --c-field-line-height: 1.5;
+  --c-field-loading-color: var(--c-field-focus-color);
+  --c-field-loading-duration: 1s;
+  --c-field-loading-line-size: 2px;
+  --c-field-padding-horizontal: 12px;
+  --c-field-placeholder-text-color: var(--c-sys-color-content-tertiary);
+  --c-field-prefix-text-color: var(--c-sys-color-content-secondary);
   --c-field-size-lg-font-size: 14px;
+  --c-field-size-lg-height: var(--c-sys-control-height-md);
+  --c-field-size-md-font-size: 14px;
+  --c-field-size-md-height: var(--c-sys-control-height-sm);
+  --c-field-size-sm-font-size: 14px;
+  --c-field-size-sm-height: var(--c-sys-control-height-xs);
   --c-field-size-xl-font-size: 16px;
-
-  // Size axis: xs | sm | md | lg | xl
-  --c-field-size-xs-height: 24px;
-  --c-field-size-sm-height: 28px;
-  --c-field-size-md-height: 32px;
-  --c-field-size-lg-height: 36px;
-  --c-field-size-xl-height: 44px;
-
-  // variant: filled
-  --c-field-variant-filled-background: var(--c-sys-color-surface-muted);
-  --c-field-variant-filled-background-hover: var(--c-sys-color-state-hover);
-  --c-field-variant-filled-background-focus: var(~'--c-color-fill-3');
-  --c-field-variant-filled-background-disabled: var(~'--c-color-fill-2');
-  --c-field-variant-filled-line-color: transparent;
-  --c-field-variant-filled-line-size: 1px;
-
-  // variant: outline
-  --c-field-variant-outline-background: transparent;
-  --c-field-variant-outline-border-color: var(--c-sys-color-border-default);
-  --c-field-variant-outline-border-color-hover: color-mix(
+  --c-field-size-xl-height: var(--c-sys-control-height-xl);
+  --c-field-size-xs-font-size: 12px;
+  --c-field-size-xs-height: calc(var(--c-sys-control-height-xs) - 4px);
+  --c-field-status-danger-background: color-mix(
     in srgb,
-    var(--c-field-variant-outline-border-color) 80%,
-    var(--c-sys-color-border-strong)
+    var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix),
+    var(--c-sys-color-surface-default)
   );
-  --c-field-variant-outline-border-color-focus: var(--c-sys-color-action-primary);
-  --c-field-variant-outline-border-color-disabled: var(--c-sys-color-border-subtle);
-
-  // variant: standard (underline)
-  --c-field-variant-standard-line-color: var(~'--c-field-blur-color');
-  --c-field-variant-standard-line-color-focus: var(~'--c-field-focus-color');
-  --c-field-variant-standard-line-color-disabled: var(--c-sys-color-border-subtle);
-  --c-field-variant-standard-line-size: 1px;
-  --c-field-variant-standard-line-size-focus: 2px;
-
-  // search
-  --c-search-color-icon: var(~'--c-color-text-2');
-  --c-search-size-icon: 14px;
-
-  // semantic status
-  --c-field-status-primary-color: var(--c-sys-color-action-primary);
-  --c-field-status-primary-background: color-mix(
-    in srgb,
-    var(--c-field-status-primary-color) 12%,
-    var(--c-field-variant-filled-background)
-  );
-  --c-field-status-secondary-color: var(--c-sys-color-content-secondary);
-  --c-field-status-secondary-background: color-mix(
-    in srgb,
-    var(--c-field-status-secondary-color) 10%,
-    var(--c-field-variant-filled-background)
-  );
-  --c-field-status-tertiary-color: var(--c-sys-color-content-tertiary);
-  --c-field-status-tertiary-background: color-mix(
-    in srgb,
-    var(--c-field-status-tertiary-color) 10%,
-    var(--c-field-variant-filled-background)
-  );
-  --c-field-status-info-color: var(--c-sys-color-status-info);
+  --c-field-status-danger-color: var(--c-sys-color-status-danger);
   --c-field-status-info-background: color-mix(
     in srgb,
     var(--c-field-status-info-color) 12%,
     var(--c-field-variant-filled-background)
   );
-  --c-field-status-success-color: var(--c-sys-color-status-success);
+  --c-field-status-info-color: var(--c-sys-color-status-info);
+  --c-field-status-primary-background: color-mix(
+    in srgb,
+    var(--c-field-status-primary-color) 12%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-primary-color: var(--c-sys-color-action-primary);
+  --c-field-status-secondary-background: color-mix(
+    in srgb,
+    var(--c-field-status-secondary-color) 10%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-secondary-color: var(--c-sys-color-content-secondary);
   --c-field-status-success-background: color-mix(
     in srgb,
     var(--c-field-status-success-color) 12%,
     var(--c-field-variant-filled-background)
   );
-  --c-field-status-warning-color: var(--c-sys-color-status-warning);
+  --c-field-status-success-color: var(--c-sys-color-status-success);
+  --c-field-status-tertiary-background: color-mix(
+    in srgb,
+    var(--c-field-status-tertiary-color) 10%,
+    var(--c-field-variant-filled-background)
+  );
+  --c-field-status-tertiary-color: var(--c-sys-color-content-tertiary);
   --c-field-status-warning-background: color-mix(
     in srgb,
     var(--c-field-status-warning-color) 12%,
     var(--c-field-variant-filled-background)
   );
-  --c-field-status-danger-color: var(--c-sys-color-status-danger);
-  --c-field-status-danger-background: var(~'--c-color-danger-light-1');
+  --c-field-status-warning-color: var(--c-sys-color-status-warning);
+  --c-field-suffix-text-color: var(--c-sys-color-content-secondary);
+  --c-field-variant-filled-background: var(--c-sys-color-surface-muted);
+  --c-field-variant-filled-background-disabled: var(--c-color-fill-2);
+  --c-field-variant-filled-background-error: color-mix(
+    in srgb,
+    var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix),
+    var(--c-sys-color-surface-default)
+  );
+  --c-field-variant-filled-background-focus: var(--c-color-fill-3);
+  --c-field-variant-filled-background-hover: var(--c-sys-color-state-hover);
+  --c-field-variant-filled-line-color: transparent;
+  --c-field-variant-filled-line-size: 1px;
+  --c-field-variant-outline-background: transparent;
+  --c-field-variant-outline-border-color: var(--c-sys-color-border-default);
+  --c-field-variant-outline-border-color-disabled: var(--c-sys-color-border-subtle);
+  --c-field-variant-outline-border-color-error: var(--c-sys-color-status-danger);
+  --c-field-variant-outline-border-color-focus: var(--c-sys-color-accent);
+  --c-field-variant-outline-border-color-hover: color-mix(
+    in srgb,
+    var(--c-field-variant-outline-border-color) 80%,
+    var(--c-sys-color-border-strong)
+  );
+  --c-field-variant-standard-line-color: var(--c-field-blur-color);
+  --c-field-variant-standard-line-color-disabled: var(--c-sys-color-border-subtle);
+  --c-field-variant-standard-line-color-error: var(--c-field-error-color);
+  --c-field-variant-standard-line-color-focus: var(--c-field-focus-color);
+  --c-field-variant-standard-line-size: 1px;
+  --c-field-variant-standard-line-size-focus: 2px;
+  --c-field-box-shadow: none;
+}
+
+:root {
+  --c-search-color-icon: var(--c-sys-color-content-secondary);
+  --c-search-size-icon: 14px;
 }

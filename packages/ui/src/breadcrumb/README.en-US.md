@@ -152,20 +152,20 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-breadcrumb-bg`                          | `transparent`                                       | `background-color`                       |
 | `--c-breadcrumb-bg-hover`                    | `var(--c-color-fill-2)`                             | `background-color`                       |
 | `--c-breadcrumb-dropdown-icon`               | `var(--c-color-text-2)`                             | `color`                                  |
-| `--c-breadcrumb-font-weight-active`          | `var(--c-font-weight-400)`                          | `font-weight`                            |
+| `--c-breadcrumb-font-weight-active`          | `var(--c-sys-font-weight-regular)`                  | `font-weight`                            |
 | `--c-breadcrumb-icon-color`                  | `var(--c-color-text-3)`                             | `color`                                  |
 | `--c-breadcrumb-link-text-color`             | `var(--c-sys-color-content-brand)`                  | `color`                                  |
 | `--c-breadcrumb-link-text-color-hover`       | `var(--c-sys-color-content-brand)`                  | `color`                                  |
-| `--c-breadcrumb-margin-dropdown-icon-left`   | `var(--c-spacing-2)`                                | `margin-inline-start`                    |
-| `--c-breadcrumb-margin-separator-horizontal` | `var(--c-spacing-2)`                                | `margin`                                 |
-| `--c-breadcrumb-padding-text-horizontal`     | `var(--c-spacing-4)`                                | `margin`, `margin-inline-end`, `padding` |
+| `--c-breadcrumb-margin-dropdown-icon-left`   | `var(--c-sys-space-2)`                              | `margin-inline-start`                    |
+| `--c-breadcrumb-margin-separator-horizontal` | `var(--c-sys-space-2)`                              | `margin`                                 |
+| `--c-breadcrumb-padding-text-horizontal`     | `var(--c-sys-space-4)`                              | `margin`, `margin-inline-end`, `padding` |
 | `--c-breadcrumb-separator-color`             | `var(--c-color-text-4)`                             | `color`                                  |
 | `--c-breadcrumb-separator-font-size`         | `inherit`                                           | `font-size`                              |
 | `--c-breadcrumb-separator-margin`            | `0 var(--c-breadcrumb-margin-separator-horizontal)` | `margin`                                 |
 | `--c-breadcrumb-size-dropdown-icon`          | `var(--c-size-3)`                                   | `font-size`                              |
-| `--c-breadcrumb-size-font-size`              | `var(--c-font-size-body-3)`                         | `font-size`                              |
+| `--c-breadcrumb-size-font-size`              | `var(--c-sys-font-size-md)`                         | `font-size`                              |
 | `--c-breadcrumb-size-text-height`            | `var(--c-size-6)`                                   | `line-height`                            |
-| `--c-breadcrumb-text-border-radius-hover`    | `var(--c-border-radius-sm)`                         | `border-radius`                          |
+| `--c-breadcrumb-text-border-radius-hover`    | `var(--c-sys-radius-sm)`                            | `border-radius`                          |
 | `--c-breadcrumb-text-color`                  | `var(--c-color-text-2)`                             | `color`                                  |
 | `--c-breadcrumb-text-color-active`           | `var(--c-color-text-1)`                             | `color`                                  |
 | `--c-breadcrumb-touch-target-size`           | `44px`                                              | `min-height`, `min-width`                |

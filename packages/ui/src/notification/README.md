@@ -121,61 +121,62 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-notification-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
+| `--c-notification-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
+| `--c-notification-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-notification-border-style` | `solid` | `border` |
-| `--c-notification-border-width` | `1px` | `border` |
-| `--c-notification-box-shadow` | `0 4px 12px rgba(0, 0, 0, 0.15)` | `box-shadow` |
+| `--c-notification-border-width` | `var(--c-sys-popup-border-width)` | `border` |
+| `--c-notification-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
 | `--c-notification-close-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-notification-close-icon-font-size` | `12px` | `font-size` |
 | `--c-notification-close-icon-hover-size` | `20px` | `height`, `width` |
-| `--c-notification-close-icon-right` | `var(--c-spacing-6)` | `inset-inline-end` |
-| `--c-notification-close-icon-top` | `var(--c-spacing-6)` | `top` |
-| `--c-notification-content-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-notification-close-icon-right` | `var(--c-sys-space-5)` | `inset-inline-end` |
+| `--c-notification-close-icon-top` | `var(--c-sys-space-5)` | `top` |
+| `--c-notification-content-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-notification-danger-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-notification-danger-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-notification-danger-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-danger-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-notification-danger-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-default-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
-| `--c-notification-default-default-bg` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-notification-default-default-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-notification-default-default-bg` | `var(--c-color-black)`<br>`var(--c-gray-9)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-notification-default-default-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme='dark']`) | `color` |
 | `--c-notification-default-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
 | `--c-notification-default-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
 | `--c-notification-default-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
-| `--c-notification-footer-margin-top` | `var(--c-spacing-7)` | `margin-top` |
+| `--c-notification-footer-margin-top` | `var(--c-sys-space-6)` | `margin-top` |
 | `--c-notification-icon-font-size` | `24px` | `font-size` |
-| `--c-notification-icon-margin-right` | `var(--c-spacing-7)` | `padding-inline-end` |
+| `--c-notification-icon-margin-right` | `var(--c-sys-space-6)` | `padding-inline-end` |
 | `--c-notification-info-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-notification-info-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-notification-info-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
 | `--c-notification-info-title-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-notification-margin-bottom` | `var(--c-spacing-8)` | `margin-bottom` |
+| `--c-notification-margin-bottom` | `var(--c-sys-space-7)` | `margin-bottom` |
 | `--c-notification-normal-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-notification-normal-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-notification-normal-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-normal-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-normal-title-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-notification-padding-bottom` | `var(--c-spacing-8)` | `padding` |
-| `--c-notification-padding-left` | `var(--c-spacing-8)` | `padding`, `width` |
-| `--c-notification-padding-right` | `var(--c-spacing-8)` | `padding`, `width` |
-| `--c-notification-padding-top` | `var(--c-spacing-8)` | `padding` |
+| `--c-notification-padding-bottom` | `var(--c-sys-space-7)` | `padding` |
+| `--c-notification-padding-left` | `var(--c-sys-space-7)` | `padding`, `width` |
+| `--c-notification-padding-right` | `var(--c-sys-space-7)` | `padding`, `width` |
+| `--c-notification-padding-top` | `var(--c-sys-space-7)` | `padding` |
 | `--c-notification-success-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-notification-success-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-notification-success-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-success-icon-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-notification-success-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-title-font-size` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-notification-title-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-notification-title-margin-bottom` | `var(--c-spacing-2)` | `margin-top` |
-| `--c-notification-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-notification-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-notification-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-notification-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-notification-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-notification-transition-duration` | `var(--c-transition-duration-2)` | `transition` |
+| `--c-notification-title-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
+| `--c-notification-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-top` |
+| `--c-notification-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-notification-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-notification-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-notification-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-notification-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-notification-transition-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
 | `--c-notification-transition-duration-enter` | `var(--c-transition-duration-4)` | `transition` |
-| `--c-notification-transition-duration-leave` | `var(--c-transition-duration-3)` | `transition` |
+| `--c-notification-transition-duration-leave` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-notification-transition-timing-function` | `var(--c-transition-timing-function-linear)` | `transition` |
 | `--c-notification-transition-timing-function-enter` | `var(--c-transition-timing-function-overshoot)` | `transition` |
 | `--c-notification-transition-timing-function-leave` | `var(--c-transition-timing-function-standard)` | `transition` |
@@ -185,10 +186,10 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 | `--c-notification-warning-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-notification-warning-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-notification-width` | `300px` | `width` |
-| `--c-notification-wrapper-margin-bottom` | `var(--c-spacing-8)` | `bottom` |
-| `--c-notification-wrapper-margin-left` | `var(--c-spacing-8)` | `left` |
-| `--c-notification-wrapper-margin-right` | `var(--c-spacing-8)` | `right` |
-| `--c-notification-wrapper-margin-top` | `var(--c-spacing-8)` | `top` |
+| `--c-notification-wrapper-margin-bottom` | `var(--c-sys-space-7)` | `bottom` |
+| `--c-notification-wrapper-margin-left` | `var(--c-sys-space-7)` | `left` |
+| `--c-notification-wrapper-margin-right` | `var(--c-sys-space-7)` | `right` |
+| `--c-notification-wrapper-margin-top` | `var(--c-sys-space-7)` | `top` |
 | `--c-notification-z-index` | `var(--c-z-index-notification)` | `z-index` |
 
 </div>
@@ -197,7 +198,7 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 
 ```css
 .component-theme {
-  --c-notification-border-radius: var(--c-border-radius-md);
+  --c-notification-border-radius: var(--c-sys-popup-radius);
 }
 ```
 

@@ -244,10 +244,6 @@ Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `Inp
 
 ## CSS Variables
 
-| CSS variable            | Default        | Description                                            |
-| ----------------------- | -------------- | ------------------------------------------------------ |
-| `--c-input-caret-color` | `currentColor` | Caret color, independently overridable from text color |
-
 `--c-field-caret-color` sets the shared caret color, defaulting to `currentColor`. `--c-input-caret-color` overrides this component and defaults to `var(--c-field-caret-color)`.
 
 <!-- component-css-variables:start -->
@@ -265,8 +261,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-input-control-padding-horizontal` | `0`                                  | `padding`       |
 | `--c-input-counter-color`              | `var(--c-field-suffix-text-color)`   | `color`         |
 | `--c-input-counter-font-size`          | `12px`                               | `font-size`     |
-| `--c-input-feedback-duration`          | `1s`                                 | `animation`     |
 | `--c-input-feedback-danger-color`      | `var(--c-sys-color-content-danger)`  | `color`         |
+| `--c-input-feedback-duration`          | `1s`                                 | `animation`     |
 | `--c-input-feedback-success-color`     | `var(--c-sys-color-content-success)` | `color`         |
 | `--c-input-feedback-validating-color`  | `var(--c-sys-color-content-brand)`   | `color`         |
 | `--c-input-feedback-warning-color`     | `var(--c-sys-color-content-warning)` | `color`         |

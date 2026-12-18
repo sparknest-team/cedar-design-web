@@ -1,9 +1,6 @@
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="size"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="size">
       <h4>size</h4>
       <c-space wrap align="center" :size="24">
         <c-icon size="20"><c-icon-check-circle /></c-icon>
@@ -12,18 +9,11 @@
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="color"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="color">
       <h4>color</h4>
       <c-space wrap :size="24">
-        <c-icon size="28" color="rgb(var(--c-primary-6))"
-          ><c-icon-check-circle
-        /></c-icon>
-        <c-icon size="28" color="rgb(var(--c-success-6))"
-          ><c-icon-check-circle
-        /></c-icon>
+        <c-icon size="28" color="var(--c-primary-6)"><c-icon-check-circle /></c-icon>
+        <c-icon size="28" color="var(--c-success-6)"><c-icon-check-circle /></c-icon>
       </c-space>
     </section>
   </div>

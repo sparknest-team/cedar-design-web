@@ -12,11 +12,12 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+
 export default defineComponent({
   setup() {
     const highlightDates = [6, 14, 22]
     const highlightStyle = {
-      border: '1px solid rgb(var(--brand-6))',
+      border: '1px solid var(--brand-6)',
     }
     return {
       getCellStyle(date: any) {

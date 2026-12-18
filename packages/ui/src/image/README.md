@@ -415,18 +415,18 @@ import { imagePreview } from "@cedar-design/ui-vue";
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-image-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
+| `--c-image-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-image-description-footer-inner-text-color` | `var(--c-color-white)` | `color` |
 | `--c-image-description-footer-outer-text-color` | `var(--c-color-neutral-6)` | `color` |
 | `--c-image-error-bg` | `var(--c-color-neutral-1)` | `background-color` |
 | `--c-image-error-text-color` | `var(--c-color-neutral-4)` | `color` |
-| `--c-image-font-size-description` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-image-font-size-description` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-image-font-size-error-icon` | `60px` | `height`, `width` |
-| `--c-image-font-size-error-text` | `var(--c-font-size-body-1)` | `font-size` |
+| `--c-image-font-size-error-text` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-image-font-size-loader-spin` | `32px` | `font-size` |
 | `--c-image-font-size-loader-spin-text` | `var(--c-font-size-title-1)` | `font-size` |
 | `--c-image-font-size-title` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-image-font-weight-title` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-image-font-weight-title` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-image-footer-inner-bg` | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background` |
 | `--c-image-footer-inner-text-color` | `var(--c-color-white)` | `color` |
 | `--c-image-footer-outer-text-color` | `var(--c-color-neutral-8)` | `color` |
@@ -442,11 +442,11 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-preview-arrow-font-size` | `var(--c-size-4)` | `font-size` |
 | `--c-image-preview-arrow-icon-color` | `var(--c-color-white)` | `color` |
 | `--c-image-preview-arrow-icon-color-disabled` | `rgba(255, 255, 255, 0.3)` | `color` |
-| `--c-image-preview-arrow-position` | `var(--c-spacing-8)` | `inset-inline-end`, `inset-inline-start` |
+| `--c-image-preview-arrow-position` | `var(--c-sys-space-7)` | `inset-inline-end`, `inset-inline-start` |
 | `--c-image-preview-arrow-size` | `var(--c-size-8)` | `height`, `width` |
-| `--c-image-preview-border-radius-action` | `var(--c-border-radius-sm)` | `border-radius` |
-| `--c-image-preview-border-radius-loading` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-image-preview-border-radius-toolbar` | `var(--c-border-radius-md)` | `border-radius` |
+| `--c-image-preview-border-radius-action` | `var(--c-sys-radius-sm)` | `border-radius` |
+| `--c-image-preview-border-radius-loading` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-image-preview-border-radius-toolbar` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-image-preview-color-action-bg` | `transparent` | `background-color` |
 | `--c-image-preview-color-action-disabled-bg` | `transparent` | `background-color` |
 | `--c-image-preview-color-action-disabled-text` | `var(--c-color-text-4)` | `color` |
@@ -472,11 +472,11 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-preview-size-loading-height` | `48px` | `height` |
 | `--c-image-preview-size-loading-width` | `48px` | `width` |
 | `--c-image-preview-spacing-loading-padding` | `var(--c-spacing-5)` | `padding` |
-| `--c-image-preview-spacing-toolbar-horizontal` | `var(--c-spacing-7)` | `padding` |
-| `--c-image-preview-spacing-toolbar-vertical` | `var(--c-spacing-2)` | `padding` |
-| `--c-image-spacing-actions-left` | `var(--c-spacing-6)` | `padding-inline-start` |
-| `--c-image-spacing-error-padding` | `var(--c-spacing-7)` | `padding` |
-| `--c-image-spacing-footer-top` | `var(--c-spacing-2)` | `margin-top` |
+| `--c-image-preview-spacing-toolbar-horizontal` | `var(--c-sys-space-6)` | `padding` |
+| `--c-image-preview-spacing-toolbar-vertical` | `var(--c-sys-space-2)` | `padding` |
+| `--c-image-spacing-actions-left` | `var(--c-sys-space-5)` | `padding-inline-start` |
+| `--c-image-spacing-error-padding` | `var(--c-sys-space-6)` | `padding` |
+| `--c-image-spacing-footer-top` | `var(--c-sys-space-2)` | `margin-top` |
 | `--c-image-title-text-color-footer-inner` | `var(--c-color-white)` | `color` |
 | `--c-image-title-text-color-footer-outer` | `var(--c-color-text-1)` | `color` |
 
@@ -486,7 +486,7 @@ import { imagePreview } from "@cedar-design/ui-vue";
 
 ```css
 .component-theme {
-  --c-image-border-radius: var(--c-border-radius-sm);
+  --c-image-border-radius: var(--c-sys-radius-sm);
 }
 ```
 

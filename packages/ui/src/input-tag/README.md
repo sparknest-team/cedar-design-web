@@ -270,10 +270,10 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | `--c-input-tag-size-xs-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-tag-color-bg` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-input-tag-tag-color-bg-disabled` | `var(--c-sys-color-state-hover)` | `background-color` |
-| `--c-input-tag-tag-color-bg-focus` | `var(--c-sys-color-state-hover)` | `background-color` |
+| `--c-input-tag-tag-color-bg-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
 | `--c-input-tag-tag-color-border` | `var(--c-color-fill-3)` | `border-color` |
 | `--c-input-tag-tag-color-border-disabled` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-color-border-focus` | `var(--c-sys-color-state-hover)` | `border-color` |
+| `--c-input-tag-tag-color-border-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
 | `--c-input-tag-tag-font-size` | `12px` | `font-size` |
 | `--c-input-tag-tag-margin-right` | `4px` | `margin-inline-end` |
 | `--c-input-tag-tag-margin-y` | `2px` | `margin-bottom`, `margin-top`, `max-height` |

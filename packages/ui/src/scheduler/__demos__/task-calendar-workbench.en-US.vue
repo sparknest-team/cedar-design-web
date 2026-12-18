@@ -1597,6 +1597,6 @@ watch(query, () => {
 }
 .nearest {
   background: var(--c-color-primary-light-1);
-  outline: 1px solid rgb(var(--c-primary-6));
+  outline: 1px solid var(--c-primary-6);
 }
 </style>

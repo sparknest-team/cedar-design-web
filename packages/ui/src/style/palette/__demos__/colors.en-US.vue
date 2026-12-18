@@ -10,7 +10,7 @@
             :key="`${hue.name}-${step}`"
             class="swatch"
             :style="{
-              background: `rgb(var(--c-${hue.name}-${step}))`,
+              background: `var(--c-${hue.name}-${step})`,
               color: step > 5 ? '#fff' : '#000',
             }"
             :title="`--c-${hue.name}-${step}`"
@@ -31,7 +31,7 @@
             :key="`${hue.name}-${step}`"
             class="swatch"
             :style="{
-              background: `rgb(var(--c-${hue.name}-${step}))`,
+              background: `var(--c-${hue.name}-${step})`,
               color: step > 5 ? '#fff' : '#000',
             }"
             :title="`--c-${hue.name}-${step}`"

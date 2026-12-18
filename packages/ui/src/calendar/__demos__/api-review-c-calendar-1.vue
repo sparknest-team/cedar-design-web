@@ -39,11 +39,11 @@ const relativeKey = (offset: number) => {
 }
 const items: Record<string, Array<{ label: string; color: string }>> = {
   [relativeKey(0)]: [
-    { label: '产品评审', color: 'rgb(var(--c-primary-6))' },
-    { label: '版本发布', color: 'rgb(var(--c-success-6))' },
+    { label: '产品评审', color: 'var(--c-primary-6)' },
+    { label: '版本发布', color: 'var(--c-success-6)' },
   ],
-  [relativeKey(2)]: [{ label: '客户回访', color: 'rgb(var(--c-warning-6))' }],
-  [relativeKey(5)]: [{ label: '团队周会', color: 'rgb(var(--c-purple-6))' }],
+  [relativeKey(2)]: [{ label: '客户回访', color: 'var(--c-warning-6)' }],
+  [relativeKey(5)]: [{ label: '团队周会', color: 'var(--c-purple-6)' }],
 }
 </script>
 

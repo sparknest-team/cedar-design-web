@@ -11,8 +11,7 @@
   </div>
 </template>
 
-<script lang="ts" setup>
-</script>
+<script lang="ts" setup></script>
 
 <style scoped>
 .layout-demo :deep(.c-layout-header),
@@ -43,6 +42,6 @@
 }
 
 .layout-demo :deep(.c-layout-content) {
-  background-color: rgb(var(--brand-6));
+  background-color: var(--brand-6);
 }
 </style>

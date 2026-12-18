@@ -292,7 +292,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | `--c-upload-duration-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
 | `--c-upload-duration-padding` | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding` |
 | `--c-upload-duration-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-upload-error-color` | `var(--c-sys-color-content-danger)` | `border-color`, `color` |
+| `--c-upload-error-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-upload-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-upload-gap` | `var(--c-sys-space-4)` | `gap` |
 | `--c-upload-hover-background` | `var(--c-sys-color-state-hover)` | `background` |

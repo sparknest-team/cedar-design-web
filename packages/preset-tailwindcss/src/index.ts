@@ -27,6 +27,13 @@ export interface PresetCedarColors {
   danger?: string
   success?: string
   disabled?: string
+  accent?: string
+  surface?: string
+  'surface-raised'?: string
+  'surface-muted'?: string
+  content?: string
+  'content-secondary'?: string
+  border?: string
 }
 
 function getSpacing() {
@@ -94,6 +101,13 @@ function getColors(options: PresetCedarOptions = {}) {
     warning: 'var(--c-color-warning)',
     danger: 'var(--c-color-danger)',
     success: 'var(--c-color-success)',
+    accent: 'var(--c-sys-color-accent)',
+    surface: 'var(--c-sys-color-surface-default)',
+    'surface-raised': 'var(--c-sys-color-surface-raised)',
+    'surface-muted': 'var(--c-sys-color-surface-muted)',
+    content: 'var(--c-sys-color-content-primary)',
+    'content-secondary': 'var(--c-sys-color-content-secondary)',
+    border: 'var(--c-sys-color-border-default)',
   }
 
   if (colors === true) {
@@ -130,6 +144,15 @@ export function presetCedar(options: PresetCedarOptions = {}) {
         screens: getScreens(options),
         fontSize: getFontSize(options),
         spacing: getSpacing(),
+        borderRadius: {
+          sm: 'var(--c-sys-radius-sm)',
+          md: 'var(--c-sys-radius-md)',
+          lg: 'var(--c-sys-radius-lg)',
+          pill: 'var(--c-sys-radius-pill)',
+          control: 'var(--c-sys-control-radius)',
+          popup: 'var(--c-sys-popup-radius)',
+          card: 'var(--c-sys-surface-card-radius)',
+        },
       },
     },
   }

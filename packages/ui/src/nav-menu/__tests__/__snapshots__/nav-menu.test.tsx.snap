@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`NavMenu options API > render 1`] = `
-"<nav class=\\"c-nav-menu c-nav-menu--vertical c-nav-menu--md\\" style=\\"--c-nav-menu-icon-size: 20px;\\">
+"<nav class=\\"c-nav-menu c-nav-menu--mode-vertical c-nav-menu--vertical c-nav-menu--size-md c-nav-menu--md\\" style=\\"--c-nav-menu-icon-size: 20px;\\">
   <ul role=\\"menu\\" class=\\"c-nav-menu__list\\">
     <!---->
   </ul>

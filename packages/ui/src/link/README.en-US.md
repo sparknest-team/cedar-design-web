@@ -116,14 +116,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-link-bg-active`                   | `var(--c-color-fill-3)`                | `background-color`  |
 | `--c-link-bg-hover`                    | `var(--c-color-fill-2)`                | `background-color`  |
 | `--c-link-border-radius`               | `var(--c-sys-radius-sm)`               | `border-radius`     |
-| `--c-link-focus-color`                 | `currentColor`                         | `outline`           |
-| `--c-link-focus-offset`                | `2px`                                  | `outline-offset`    |
-| `--c-link-focus-opacity`               | `0.8`                                  | `opacity`           |
-| `--c-link-focus-width`                 | `2px`                                  | `outline`           |
+| `--c-link-focus-color`                 | `currentColor`                         | Component styling   |
+| `--c-link-focus-offset`                | `2px`                                  | Component styling   |
+| `--c-link-focus-opacity`               | `0.8`                                  | Component styling   |
+| `--c-link-focus-width`                 | `2px`                                  | Component styling   |
 | `--c-link-font-size`                   | `var(--c-sys-font-size-md)`            | `font-size`         |
 | `--c-link-line-height`                 | `var(--c-line-height)`                 | `line-height`       |
-| `--c-link-margin-icon-right`           | `var(--c-spacing-3)`                   | `margin-inline-end` |
-| `--c-link-padding-horizontal`          | `var(--c-spacing-2)`                   | `padding`           |
+| `--c-link-margin-icon-right`           | `var(--c-sys-space-3)`                 | `margin-inline-end` |
+| `--c-link-padding-horizontal`          | `var(--c-sys-space-2)`                 | `padding`           |
 | `--c-link-padding-vertical`            | `1px`                                  | `padding`           |
 | `--c-link-size-icon`                   | `1em`                                  | `font-size`         |
 | `--c-link-size-lg-font-size`           | `var(--c-sys-font-size-lg)`            | `font-size`         |

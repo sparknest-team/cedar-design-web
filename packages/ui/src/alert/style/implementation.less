@@ -10,6 +10,7 @@
   text-align: start;
   border-radius: var(~'--c-alert-border-radius');
   border: var(~'--c-alert-border-width') solid transparent;
+  box-shadow: var(--c-alert-box-shadow);
 
   &--with-title {
     align-items: flex-start;
@@ -70,125 +71,96 @@
     cursor: pointer;
   }
 
-  // ===== type × variant 颜色组合 =====
+  // ===== Orthogonal Axis 1: Status ONLY writes internal color registers =====
+  .alert-status-register(@type, @solid-bg, @solid-fg, @text-fg) {
+    &--status-@{type},
+    &--@{type} {
+      --c-internal-alert-solid-bg: @solid-bg;
+      --c-internal-alert-solid-fg: @solid-fg;
+      --c-internal-alert-text-fg: @text-fg;
+      --c-internal-alert-standard-bg: var(~'--c-alert-standard-@{type}-bg');
+      --c-internal-alert-standard-border: var(~'--c-alert-standard-@{type}-border');
+      --c-internal-alert-standard-icon: var(~'--c-alert-standard-@{type}-icon');
+      --c-internal-alert-standard-title: var(~'--c-alert-standard-@{type}-title');
+      --c-internal-alert-standard-content: var(~'--c-alert-standard-@{type}-content');
+      --c-internal-alert-tonal-bg: var(~'--c-alert-tonal-@{type}-bg');
+      --c-internal-alert-tonal-icon: var(~'--c-alert-tonal-@{type}-icon');
+      --c-internal-alert-tonal-title: var(~'--c-alert-tonal-@{type}-title');
+      --c-internal-alert-tonal-content: var(~'--c-alert-tonal-@{type}-content');
+      --c-internal-alert-outline-border: var(~'--c-alert-outline-@{type}-border');
+      --c-internal-alert-outline-icon: var(~'--c-alert-outline-@{type}-icon');
+      --c-internal-alert-outline-title: var(~'--c-alert-outline-@{type}-title');
+      --c-internal-alert-outline-content: var(~'--c-alert-outline-@{type}-content');
+    }
+  }
 
-  .alert-emphasis(@type, @accent) {
-    &--variant-default&--@{type} {
-      background-color: var(~'--c-alert-default-@{type}-bg');
-      color: var(--c-alert-default-solid-color);
-    }
-    &--variant-text&--@{type} {
-      background-color: transparent;
-      color: @accent;
-    }
+  .alert-status-register(
+    default,
+    var(--c-alert-default-default-bg),
+    var(--c-alert-default-default-color),
+    var(--c-sys-color-content-primary)
+  );
+  .alert-status-register(info, var(--c-alert-default-info-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-info));
+  .alert-status-register(success, var(--c-alert-default-success-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-success));
+  .alert-status-register(warning, var(--c-alert-default-warning-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-warning));
+  .alert-status-register(danger, var(--c-alert-default-danger-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-danger));
+
+  // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
+  &--variant-default {
+    color: var(--c-internal-alert-solid-fg);
+    background-color: var(--c-internal-alert-solid-bg);
   }
-  .alert-emphasis(info, var(--c-sys-color-status-info));
-  .alert-emphasis(success, var(--c-sys-color-status-success));
-  .alert-emphasis(warning, var(--c-sys-color-status-warning));
-  .alert-emphasis(danger, var(--c-sys-color-status-danger));
-  &--variant-default&--default {
-    color: var(--c-alert-default-default-color);
-    background-color: var(--c-alert-default-default-bg);
-  }
-  &--variant-text&--default {
-    color: var(--c-sys-color-content-primary);
+  &--variant-text {
+    color: var(--c-internal-alert-text-fg);
     background-color: transparent;
   }
-
-  .alert-standard(@type) {
-    color: var(~'--c-alert-standard-@{type}-content');
-    background-color: var(~'--c-alert-standard-@{type}-bg');
-    border-color: var(~'--c-alert-standard-@{type}-border');
+  &--variant-standard,
+  &--standard {
+    color: var(--c-internal-alert-standard-content);
+    background-color: var(--c-internal-alert-standard-bg);
+    border-color: var(--c-internal-alert-standard-border);
 
     .c-alert__icon {
-      color: var(~'--c-alert-standard-@{type}-icon');
+      color: var(--c-internal-alert-standard-icon);
     }
     .c-alert__title {
-      color: var(~'--c-alert-standard-@{type}-title');
+      color: var(--c-internal-alert-standard-title);
     }
     .c-alert__content {
-      color: var(~'--c-alert-standard-@{type}-content');
+      color: var(--c-internal-alert-standard-content);
     }
   }
-
-  .alert-tonal(@type) {
-    color: var(~'--c-alert-tonal-@{type}-content');
-    background-color: var(~'--c-alert-tonal-@{type}-bg');
+  &--variant-tonal,
+  &--tonal {
+    color: var(--c-internal-alert-tonal-content);
+    background-color: var(--c-internal-alert-tonal-bg);
     border-color: transparent;
 
     .c-alert__icon {
-      color: var(~'--c-alert-tonal-@{type}-icon');
+      color: var(--c-internal-alert-tonal-icon);
     }
     .c-alert__title {
-      color: var(~'--c-alert-tonal-@{type}-title');
+      color: var(--c-internal-alert-tonal-title);
     }
     .c-alert__content {
-      color: var(~'--c-alert-tonal-@{type}-content');
+      color: var(--c-internal-alert-tonal-content);
     }
   }
-
-  .alert-outline(@type) {
-    color: var(~'--c-alert-outline-@{type}-content');
+  &--variant-outline,
+  &--outline {
+    color: var(--c-internal-alert-outline-content);
     background-color: transparent;
-    border-color: var(~'--c-alert-outline-@{type}-border');
+    border-color: var(--c-internal-alert-outline-border);
 
     .c-alert__icon {
-      color: var(~'--c-alert-outline-@{type}-icon');
+      color: var(--c-internal-alert-outline-icon);
     }
     .c-alert__title {
-      color: var(~'--c-alert-outline-@{type}-title');
+      color: var(--c-internal-alert-outline-title);
     }
     .c-alert__content {
-      color: var(~'--c-alert-outline-@{type}-content');
+      color: var(--c-internal-alert-outline-content);
     }
-  }
-
-  &--standard&--info {
-    .alert-standard(info);
-  }
-  &--standard&--success {
-    .alert-standard(success);
-  }
-  &--standard&--warning {
-    .alert-standard(warning);
-  }
-  &--standard&--danger {
-    .alert-standard(danger);
-  }
-  &--standard&--default {
-    .alert-standard(default);
-  }
-
-  &--tonal&--info {
-    .alert-tonal(info);
-  }
-  &--tonal&--success {
-    .alert-tonal(success);
-  }
-  &--tonal&--warning {
-    .alert-tonal(warning);
-  }
-  &--tonal&--danger {
-    .alert-tonal(danger);
-  }
-  &--tonal&--default {
-    .alert-tonal(default);
-  }
-
-  &--outline&--info {
-    .alert-outline(info);
-  }
-  &--outline&--success {
-    .alert-outline(success);
-  }
-  &--outline&--warning {
-    .alert-outline(warning);
-  }
-  &--outline&--danger {
-    .alert-outline(danger);
-  }
-  &--outline&--default {
-    .alert-outline(default);
   }
 }
 

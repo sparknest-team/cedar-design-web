@@ -863,17 +863,17 @@ Table 继承最近的原生 `dir`；直接传入 `dir` 时，服务端首屏即�
 | --- | --- | --- |
 | `--c-table-body-bg` | `var(--c-color-bg-2)` | `background`, `background-color` |
 | `--c-table-body-cell-bg` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-table-body-cell-text-color` | `rgb(var(--c-gray-10))` | `color` |
+| `--c-table-body-cell-text-color` | `var(--c-gray-10)` | `color` |
 | `--c-table-body-min-height` | `40px` | `min-height` |
 | `--c-table-body-row-active-bg` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-table-body-row-active-dark-bg` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-table-body-row-hover-bg` | `var(--c-color-fill-1)` | `background`, `background-color` |
 | `--c-table-body-sorted-cell-bg` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-table-body-stripe-row-bg` | `var(--c-color-fill-1)` | `background`, `background-color` |
-| `--c-table-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top`, `box-shadow` |
-| `--c-table-border-radius` | `var(--c-border-radius-md)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
-| `--c-table-border-style` | `solid` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--c-table-border-width` | `var(--c-border-width-1)` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top`, `bottom`, `box-shadow`, `margin` |
+| `--c-table-border-color` | `var(--c-sys-color-border-default)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-left`, `border-right`, `border-top`, `box-shadow` |
+| `--c-table-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--c-table-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--c-table-border-width` | `var(--c-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `bottom`, `box-shadow`, `margin` |
 | `--c-table-column-handle-right` | `-4px` | `inset-inline-end` |
 | `--c-table-column-handle-width` | `8px` | `width` |
 | `--c-table-column-insert-empty-font-size` | `14px` | `font-size` |
@@ -893,13 +893,13 @@ Table 继承最近的原生 `dir`；直接传入 `dir` 时，服务端首屏即�
 | `--c-table-empty-image-size` | `48px` | `font-size`, `height`, `width` |
 | `--c-table-expand-button-border-radius` | `2px` | `border-radius` |
 | `--c-table-expand-button-font-size` | `12px` | `font-size` |
-| `--c-table-expand-button-margin-right` | `var(--c-spacing-2)` | `margin-inline-end` |
+| `--c-table-expand-button-margin-right` | `var(--c-sys-space-2)` | `margin-inline-end` |
 | `--c-table-expand-button-size` | `14px` | `height`, `line-height`, `width` |
 | `--c-table-expand-content-bg` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-table-expand-content-hover-bg` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-table-expand-icon-bg` | `var(--c-color-neutral-3)` | `background-color` |
 | `--c-table-expand-icon-border-color` | `transparent` | `border` |
-| `--c-table-expand-icon-border-width` | `var(--c-border-width-1)` | `border` |
+| `--c-table-expand-icon-border-width` | `var(--c-sys-border-width)` | `border` |
 | `--c-table-expand-icon-col-width` | `40px` | `max-width`, `min-width`, `width` |
 | `--c-table-expand-icon-color` | `var(--c-color-text-2)` | `color` |
 | `--c-table-expand-icon-hover-bg` | `var(--c-color-neutral-4)` | `background-color` |
@@ -921,7 +921,7 @@ Table 继承最近的原生 `dir`；直接传入 `dir` 时，服务端首屏即�
 | `--c-table-filters-list-padding` | `4px 0` | `padding` |
 | `--c-table-filters-popup-bg` | `var(--c-color-bg-5)` | `background` |
 | `--c-table-filters-popup-border-color` | `var(--c-color-neutral-3)` | `border` |
-| `--c-table-filters-popup-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
+| `--c-table-filters-popup-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-table-filters-popup-box-shadow` | `var(--c-shadow1-down)` | `box-shadow` |
 | `--c-table-filters-popup-max-height` | `200px` | `max-height` |
 | `--c-table-filters-popup-min-width` | `100px` | `min-width` |
@@ -934,61 +934,61 @@ Table 继承最近的原生 `dir`；直接传入 `dir` 时，服务端首屏即�
 | `--c-table-header-cell-action-hover-color` | `var(--c-color-text-1)` | `color` |
 | `--c-table-header-cell-action-margin-left` | `2px` | `margin-inline-start` |
 | `--c-table-header-cell-bg` | `var(--c-color-neutral-2)` | `background`, `background-color` |
-| `--c-table-header-cell-text-color` | `rgb(var(--c-gray-10))` | `color` |
+| `--c-table-header-cell-text-color` | `var(--c-gray-10)` | `color` |
 | `--c-table-header-filters-icon-active-color` | `var(--c-sys-color-action-primary)` | `color` |
 | `--c-table-header-filters-icon-color` | `var(--c-color-text-2)` | `color` |
 | `--c-table-header-filters-icon-hover-bg` | `var(--c-color-neutral-4)` | `background-color` |
 | `--c-table-header-sorted-cell-bg` | `var(--c-color-neutral-3)` | `background-color` |
-| `--c-table-header-sorted-cell-hover-bg` | `rgba(var(--c-gray-4), 0.5)` | `background-color` |
+| `--c-table-header-sorted-cell-hover-bg` | `color-mix(in srgb, var(--c-gray-4) 50%, transparent)` | `background-color` |
 | `--c-table-header-sorter-icon-active-color` | `var(--c-sys-color-action-primary)` | `color` |
 | `--c-table-header-sorter-icon-color` | `var(--c-color-neutral-5)` | `color` |
 | `--c-table-header-sorter-icon-down-top` | `-3px` | `top` |
 | `--c-table-header-sorter-icon-font-size` | `12px` | `font-size` |
 | `--c-table-header-sorter-icon-height` | `8px` | `height`, `line-height` |
 | `--c-table-header-sorter-icon-left` | `1px` | `left` |
-| `--c-table-header-sorter-icon-margin-left` | `var(--c-spacing-4)` | `margin-inline-start` |
+| `--c-table-header-sorter-icon-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
 | `--c-table-header-sorter-icon-next-color` | `var(--c-color-neutral-6)` | `color` |
 | `--c-table-header-sorter-icon-up-top` | `-2px` | `top` |
 | `--c-table-header-sorter-icon-width` | `14px` | `width` |
-| `--c-table-header-text-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-table-header-text-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-table-line-height` | `var(--c-line-height)` | `line-height` |
-| `--c-table-pagination-margin` | `var(--c-spacing-6)` | `margin-bottom`, `margin-top` |
+| `--c-table-pagination-margin` | `var(--c-sys-space-5)` | `margin-bottom`, `margin-top` |
 | `--c-table-pagination-sticky-bg` | `var(--c-color-bg-1)` | `background`, `background-color` |
 | `--c-table-pagination-sticky-padding` | `12px 0` | `padding` |
-| `--c-table-resizing-border-color` | `var(--c-sys-color-action-primary)` | `border-right-color` |
+| `--c-table-resizing-border-color` | `var(--c-sys-color-action-primary)` | `border-inline-end-color` |
 | `--c-table-selection-col-width` | `40px` | `max-width`, `min-width`, `width` |
 | `--c-table-shadow-left` | `inset 6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
 | `--c-table-shadow-right` | `inset -6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
 | `--c-table-shadow-wrapper-width` | `10px` | `width` |
 | `--c-table-size-lg-extra-icon-font-size` | `16px` | `font-size` |
-| `--c-table-size-lg-extra-padding-horizontal` | `var(--c-spacing-2)` | `padding` |
+| `--c-table-size-lg-extra-padding-horizontal` | `var(--c-sys-space-2)` | `padding` |
 | `--c-table-size-lg-font-size` | `var(--c-table-size-md-font-size)` | `font-size` |
 | `--c-table-size-lg-header-font-size` | `var(--c-table-size-md-header-font-size)` | `font-size` |
 | `--c-table-size-lg-padding-horizontal` | `var(--c-table-size-md-padding-horizontal)` | `margin`, `padding` |
 | `--c-table-size-lg-padding-vertical` | `var(--c-table-size-md-padding-vertical)` | `margin`, `padding`, `padding-block` |
 | `--c-table-size-md-extra-icon-font-size` | `16px` | `font-size` |
-| `--c-table-size-md-extra-padding-horizontal` | `var(--c-spacing-2)` | `padding` |
-| `--c-table-size-md-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-table-size-md-header-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-table-size-md-padding-horizontal` | `var(--c-spacing-7)` | `margin`, `padding` |
+| `--c-table-size-md-extra-padding-horizontal` | `var(--c-sys-space-2)` | `padding` |
+| `--c-table-size-md-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-table-size-md-header-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-table-size-md-padding-horizontal` | `var(--c-sys-space-6)` | `margin`, `padding` |
 | `--c-table-size-md-padding-vertical` | `9px` | `margin`, `padding`, `padding-block` |
 | `--c-table-size-sm-extra-icon-font-size` | `14px` | `font-size` |
-| `--c-table-size-sm-extra-padding-horizontal` | `var(--c-spacing-1)` | `padding` |
-| `--c-table-size-sm-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-table-size-sm-header-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-table-size-sm-padding-horizontal` | `var(--c-spacing-7)` | `margin`, `padding` |
+| `--c-table-size-sm-extra-padding-horizontal` | `var(--c-sys-space-1)` | `padding` |
+| `--c-table-size-sm-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-table-size-sm-header-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-table-size-sm-padding-horizontal` | `var(--c-sys-space-6)` | `margin`, `padding` |
 | `--c-table-size-sm-padding-vertical` | `5px` | `margin`, `padding`, `padding-block` |
 | `--c-table-size-xs-extra-icon-font-size` | `14px` | `font-size` |
-| `--c-table-size-xs-extra-padding-horizontal` | `var(--c-spacing-1)` | `padding` |
-| `--c-table-size-xs-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-table-size-xs-header-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-table-size-xs-padding-horizontal` | `var(--c-spacing-7)` | `margin`, `padding` |
+| `--c-table-size-xs-extra-padding-horizontal` | `var(--c-sys-space-1)` | `padding` |
+| `--c-table-size-xs-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-table-size-xs-header-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-table-size-xs-padding-horizontal` | `var(--c-sys-space-6)` | `margin`, `padding` |
 | `--c-table-size-xs-padding-vertical` | `2px` | `margin`, `padding`, `padding-block` |
 | `--c-table-sticky-scrollbar-height` | `16px` | `height` |
 | `--c-table-sticky-scrollbar-opacity` | `0.8` | `opacity` |
 | `--c-table-tfoot-bg` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-table-th-actions-margin-left` | `8px` | `margin-inline-start` |
-| `--c-table-transition-duration` | `var(--c-transition-duration-1)` | `transition` |
+| `--c-table-transition-duration` | `var(--c-sys-motion-duration-fast)` | `transition` |
 | `--c-table-transition-timing-function` | `var(--c-transition-timing-function-linear)` | `transition` |
 
 </div>
@@ -997,7 +997,7 @@ Table 继承最近的原生 `dir`；直接传入 `dir` 时，服务端首屏即�
 
 ```css
 .component-theme {
-  --c-table-body-cell-text-color: rgb(var(--c-gray-10));
+  --c-table-body-cell-text-color: var(--c-gray-10);
 }
 ```
 

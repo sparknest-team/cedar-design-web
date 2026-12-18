@@ -227,76 +227,79 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-button-border-radius` | `var(--c-sys-radius-md)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--c-button-border-radius` | `var(--c-sys-control-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--c-button-border-width` | `var(--c-sys-control-border-width)` | `border-left`, `border-right`, `border-top`, `border-width`, `margin-left`, `margin-right`, `margin-top` |
+| `--c-button-box-shadow` | `none` | `box-shadow` |
 | `--c-button-content-gap` | `var(--c-sys-space-3)` | `gap` |
-| `--c-button-danger-color` | `var(--c-sys-color-status-danger)` | `background-color`, `color` |
-| `--c-button-danger-disabled-color` | `rgb(var(--c-danger-3))`<br>`rgba(var(--c-danger-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-danger-foreground-color` | `var(--c-button-danger-color)`<br>`var(--c-sys-color-status-danger)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-danger-color` | `var(--c-sys-color-status-danger)` | `background-color`, `border-color`, `color` |
+| `--c-button-danger-disabled-color` | `color-mix(in srgb, var(--c-button-danger-color) 42%, var(--c-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--c-button-danger-foreground-color` | `var(--c-button-danger-color)` | `background-color`, `color` |
 | `--c-button-danger-standard-text-color` | `var(--c-button-danger-foreground-color)` | `color` |
-| `--c-button-danger-tonal-color` | `color-mix(in srgb, var(--c-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-danger-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-default-color` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-danger-tonal-color` | `color-mix(in srgb, var(--c-button-danger-foreground-color) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-button-default-color` | `var(--c-sys-color-status-default)` | `background-color` |
 | `--c-button-default-foreground-color` | `var(--c-sys-color-content-primary)` | `background-color`, `color` |
 | `--c-button-default-standard-text-color` | `var(--c-button-default-foreground-color)` | `color` |
-| `--c-button-default-state-layer-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-default-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
-| `--c-button-default-tonal-color` | `color-mix(in srgb, var(--c-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-default-state-layer-color` | `var(--c-sys-color-content-on-default)` | `background-color` |
+| `--c-button-default-text-color` | `var(--c-sys-color-content-on-default)` | `color` |
+| `--c-button-default-tonal-color` | `color-mix(in srgb, var(--c-button-default-foreground-color) var(--c-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--c-button-disabled-color` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-button-disabled-solid-text-color` | `var(--c-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-button-disabled-solid-text-color` | `var(--c-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[cedar-theme='dark']`) | `color` |
 | `--c-button-disabled-text-color` | `var(--c-sys-color-content-disabled)` | `color` |
-| `--c-button-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
-| `--c-button-focus-ring-color` | `color-mix(in srgb, var(--c-button-focus-color) 45%, transparent)` | `outline` |
-| `--c-button-focus-ring-offset` | `2px` | `outline-offset` |
-| `--c-button-focus-ring-width` | `2px` | `outline` |
-| `--c-button-info-color` | `var(--c-sys-color-status-info)` | `background-color`, `color` |
-| `--c-button-info-disabled-color` | `rgb(var(--c-info-3))`<br>`rgba(var(--c-info-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-info-foreground-color` | `var(--c-button-info-color)`<br>`var(--c-sys-color-status-info)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-focus-color` | `var(--c-sys-color-accent)` | 组件样式 |
+| `--c-button-focus-ring-color` | `var(--c-sys-focus-ring-color)` | `outline` |
+| `--c-button-focus-ring-offset` | `var(--c-sys-focus-ring-offset)` | `outline-offset` |
+| `--c-button-focus-ring-width` | `var(--c-sys-focus-ring-width)` | `outline` |
+| `--c-button-info-color` | `var(--c-sys-color-status-info)` | `background-color`, `border-color`, `color` |
+| `--c-button-info-disabled-color` | `color-mix(in srgb, var(--c-button-info-color) 42%, var(--c-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--c-button-info-foreground-color` | `var(--c-button-info-color)` | `background-color`, `color` |
 | `--c-button-info-standard-text-color` | `var(--c-button-info-foreground-color)` | `color` |
-| `--c-button-info-tonal-color` | `color-mix(in srgb, var(--c-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-info-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-lg-height` | `36px` | `height`, `min-width`, `width` |
+| `--c-button-info-tonal-color` | `color-mix(in srgb, var(--c-button-info-foreground-color) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-button-lg-height` | `var(--c-sys-control-height-md)` | `height`, `min-width`, `width` |
 | `--c-button-lg-padding` | `0 var(--c-sys-space-7)` | `padding` |
 | `--c-button-loading-duration` | `1s` | `animation` |
 | `--c-button-loading-line-height` | `3px` | `height` |
-| `--c-button-md-height` | `32px` | `height`, `min-width`, `width` |
+| `--c-button-md-height` | `var(--c-sys-control-height-sm)` | `height`, `min-height`, `min-width`, `width` |
 | `--c-button-md-padding` | `0 var(--c-sys-space-6)` | `padding` |
-| `--c-button-plain-state-opacity-active` | `1` | `opacity` |
-| `--c-button-plain-state-opacity-hover` | `0.5` | `opacity` |
-| `--c-button-primary-color` | `var(--c-sys-color-action-primary)` | `background-color`, `color` |
-| `--c-button-primary-disabled-color` | `rgb(var(--c-primary-3))`<br>`rgba(var(--c-primary-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-primary-foreground-color` | `var(--c-button-primary-color)`<br>`var(--c-sys-color-action-primary)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-outline-border-color` | `var(--c-sys-color-border-default)` | `border-color` |
+| `--c-button-plain-state-opacity-active` | `var(--c-sys-state-plain-opacity-active)` | `opacity` |
+| `--c-button-plain-state-opacity-hover` | `var(--c-sys-state-plain-opacity-hover)` | `opacity` |
+| `--c-button-primary-color` | `var(--c-sys-color-action-primary)` | `background-color`, `border-color`, `color` |
+| `--c-button-primary-disabled-color` | `color-mix(in srgb, var(--c-button-primary-color) 42%, var(--c-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--c-button-primary-foreground-color` | `var(--c-button-primary-color)` | `background-color`, `color` |
 | `--c-button-primary-standard-text-color` | `var(--c-button-primary-foreground-color)` | `color` |
 | `--c-button-primary-state-layer-color` | `var(--c-button-solid-state-layer-color)` | `background-color` |
-| `--c-button-primary-tonal-color` | `color-mix(in srgb, var(--c-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-primary-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-secondary-color` | `rgb(var(--c-gray-7))`<br>`rgb(var(--c-gray-4))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-primary-tonal-color` | `color-mix(in srgb, var(--c-button-primary-foreground-color) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-button-secondary-color` | `var(--c-sys-color-status-secondary)` | `background-color` |
 | `--c-button-secondary-foreground-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `color` |
 | `--c-button-secondary-standard-text-color` | `var(--c-button-secondary-foreground-color)` | `color` |
-| `--c-button-secondary-tonal-color` | `color-mix(in srgb, var(--c-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 8%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-sm-height` | `28px` | `height`, `min-width`, `width` |
+| `--c-button-secondary-tonal-color` | `color-mix(in srgb, var(--c-button-secondary-foreground-color) var(--c-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
+| `--c-button-sm-height` | `var(--c-sys-control-height-xs)` | `height`, `min-width`, `width` |
 | `--c-button-sm-padding` | `0 var(--c-sys-space-5)` | `padding` |
 | `--c-button-solid-state-layer-color` | `var(--c-sys-color-content-on-dark)` | `background-color` |
-| `--c-button-solid-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-button-solid-text-color` | `var(--c-sys-color-content-on-action)` | `color` |
 | `--c-button-stacked-gap` | `var(--c-sys-space-2)` | `gap`, `min-height`, `min-width` |
 | `--c-button-state-layer-color` | `var(--c-sys-color-surface-page)` | `background-color` |
-| `--c-button-state-opacity-active` | `0.12` | `opacity` |
-| `--c-button-state-opacity-hover` | `0.08` | `opacity` |
-| `--c-button-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `color` |
-| `--c-button-success-disabled-color` | `rgb(var(--c-success-3))`<br>`rgba(var(--c-success-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-success-foreground-color` | `var(--c-button-success-color)`<br>`var(--c-sys-color-status-success)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-state-opacity-active` | `var(--c-sys-state-opacity-active)` | `opacity` |
+| `--c-button-state-opacity-hover` | `var(--c-sys-state-opacity-hover)` | `opacity` |
+| `--c-button-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `border-color`, `color` |
+| `--c-button-success-disabled-color` | `color-mix(in srgb, var(--c-button-success-color) 42%, var(--c-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--c-button-success-foreground-color` | `var(--c-button-success-color)` | `background-color`, `color` |
 | `--c-button-success-standard-text-color` | `var(--c-button-success-foreground-color)` | `color` |
-| `--c-button-success-tonal-color` | `color-mix(in srgb, var(--c-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-success-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-tertiary-color` | `rgb(var(--c-gray-6))`<br>`rgb(var(--c-gray-2))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-button-success-tonal-color` | `color-mix(in srgb, var(--c-button-success-foreground-color) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-button-tertiary-color` | `var(--c-sys-color-status-tertiary)` | `background-color` |
 | `--c-button-tertiary-foreground-color` | `var(--c-sys-color-content-tertiary)` | `background-color`, `color` |
 | `--c-button-tertiary-standard-text-color` | `var(--c-button-tertiary-foreground-color)` | `color` |
-| `--c-button-tertiary-state-layer-color` | `var(--c-sys-color-content-on-bright)`<br>`var(--c-sys-color-content-on-dark)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-tertiary-text-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme="dark"]`) | `color` |
-| `--c-button-tertiary-tonal-color` | `color-mix(in srgb, var(--c-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 4%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `color` |
-| `--c-button-warning-disabled-color` | `rgb(var(--c-warning-3))`<br>`rgba(var(--c-warning-6), 0.5)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
-| `--c-button-warning-foreground-color` | `var(--c-button-warning-color)`<br>`var(--c-sys-color-status-warning)` (`:root[cedar-theme="dark"]`) | `background-color`, `color` |
+| `--c-button-tertiary-state-layer-color` | `var(--c-sys-color-content-on-bright)`<br>`var(--c-sys-color-content-on-dark)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-button-tertiary-text-color` | `var(--c-sys-color-content-on-tertiary)` | `color` |
+| `--c-button-tertiary-tonal-color` | `color-mix(in srgb, var(--c-button-tertiary-foreground-color) var(--c-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
+| `--c-button-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `border-color`, `color` |
+| `--c-button-warning-disabled-color` | `color-mix(in srgb, var(--c-button-warning-color) 42%, var(--c-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--c-button-warning-foreground-color` | `var(--c-button-warning-color)` | `background-color`, `color` |
 | `--c-button-warning-standard-text-color` | `var(--c-button-warning-foreground-color)` | `color` |
-| `--c-button-warning-tonal-color` | `color-mix(in srgb, var(--c-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--c-button-warning-foreground-color) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
-| `--c-button-xl-height` | `44px` | `height`, `min-width`, `width` |
+| `--c-button-warning-tonal-color` | `color-mix(in srgb, var(--c-button-warning-foreground-color) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-button-xl-height` | `var(--c-sys-control-height-xl)` | `height`, `min-width`, `width` |
 | `--c-button-xl-padding` | `0 var(--c-sys-space-8)` | `padding` |
-| `--c-button-xs-height` | `24px` | `height`, `min-width`, `width` |
+| `--c-button-xs-height` | `calc(var(--c-sys-control-height-xs) - 4px)` | `height`, `min-width`, `width` |
 | `--c-button-xs-padding` | `0 var(--c-sys-space-4)` | `padding` |
 
 </div>
@@ -305,7 +308,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 
 ```css
 .component-theme {
-  --c-button-border-radius: var(--c-sys-radius-md);
+  --c-button-border-radius: var(--c-sys-control-radius);
 }
 ```
 
