@@ -68,7 +68,6 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 | `composing` | `boolean` | 输入法组合期间保持标签浮起 |
 | `disabled` | `boolean` | 消费者合并 Form / Group 后传入的禁用状态 |
 | `readonly` | `boolean` | 消费者合并 Form / Group 后传入的只读状态 |
-| `error` | `boolean` | 消费者合并 Form / Group 后传入的错误状态 |
 | `status` | `SemanticStatus` | `undefined`。语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `clearable` | `boolean` | `false`，是否允许清除 |
 | `cursor` | `string` | 自定义光标 |
@@ -123,7 +122,6 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-content-padding-vertical` | `5px` | `top` |
 | `--c-field-control-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-field-control-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `-webkit-text-fill-color`, `color` |
-| `--c-field-error-color` | `var(--c-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
 | `--c-field-focus-color` | `var(--c-sys-color-action-primary)` | `border-bottom-color`, `color`, `outline` |
 | `--c-field-hint-duration` | `0.2s` | `transition` |
 | `--c-field-hint-scale` | `0.75` | `font-size`, `top`, `transform` |
@@ -146,7 +144,7 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-size-xl-height` | `44px` | `flex`, `height`, `min-height` |
 | `--c-field-size-xs-font-size` | `12px` | `font-size` |
 | `--c-field-size-xs-height` | `24px` | `flex`, `height`, `min-height`, `padding` |
-| `--c-field-status-danger-background` | `var(--c-field-variant-filled-background-error)` | `background` |
+| `--c-field-status-danger-background` | `var(--c-color-danger-light-1)` | `background` |
 | `--c-field-status-danger-color` | `var(--c-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
 | `--c-field-status-info-background` | `color-mix(in srgb, var(--c-field-status-info-color) 12%, var(--c-field-variant-filled-background))` | `background` |
 | `--c-field-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-bottom-color`, `border-color`, `color` |
@@ -163,7 +161,6 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-suffix-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-field-variant-filled-background` | `var(--c-sys-color-surface-muted)` | `background` |
 | `--c-field-variant-filled-background-disabled` | `var(--c-color-fill-2)` | `background` |
-| `--c-field-variant-filled-background-error` | `var(--c-color-danger-light-1)` | `background` |
 | `--c-field-variant-filled-background-focus` | `var(--c-color-fill-3)` | `background` |
 | `--c-field-variant-filled-background-hover` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-field-variant-filled-line-color` | `transparent` | `border-bottom` |
@@ -171,12 +168,10 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-variant-outline-background` | `transparent` | `background` |
 | `--c-field-variant-outline-border-color` | `var(--c-sys-color-border-default)` | `border`, `border-color` |
 | `--c-field-variant-outline-border-color-disabled` | `var(--c-sys-color-border-subtle)` | `border-color` |
-| `--c-field-variant-outline-border-color-error` | `var(--c-sys-color-status-danger)` | `border-color` |
 | `--c-field-variant-outline-border-color-focus` | `var(--c-sys-color-action-primary)` | `border-color` |
 | `--c-field-variant-outline-border-color-hover` | `color-mix(in srgb, var(--c-field-variant-outline-border-color) 80%, var(--c-sys-color-border-strong))` | `border-color` |
 | `--c-field-variant-standard-line-color` | `var(--c-field-blur-color)` | `border-bottom` |
 | `--c-field-variant-standard-line-color-disabled` | `var(--c-sys-color-border-subtle)` | `border-bottom-color` |
-| `--c-field-variant-standard-line-color-error` | `var(--c-field-error-color)` | `border-bottom-color` |
 | `--c-field-variant-standard-line-color-focus` | `var(--c-field-focus-color)` | `border-bottom-color` |
 | `--c-field-variant-standard-line-size` | `1px` | `border-bottom` |
 | `--c-field-variant-standard-line-size-focus` | `2px` | `border-bottom-width` |
@@ -199,6 +194,6 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 
 
 
-### 错误与禁用边框
+### 状态与禁用边框
 
-以下后缀分别加上 `--c-field-` / `--mp-field-`：`variant-outline-border-color-error` 控制 outline 错误边框；`variant-standard-line-color-error` 控制 standard 错误底线；`variant-standard-line-color-disabled` 控制 standard 禁用底线，默认引用 system border-subtle。禁用优先于错误、hover 和 focus。三个入口均支持局部覆盖；错误提示文字仍由 `field-error-color` 管理。
+以下后缀分别加上 `--c-field-` / `--mp-field-`：`status-danger-color` 与 `status-danger-background` 控制 danger（含校验失败）状态下的边框、底线、填充与图标文本颜色；`variant-standard-line-color-disabled` 控制 standard 禁用底线，默认引用 system border-subtle。禁用优先于状态色、hover 和 focus，均支持局部覆盖。

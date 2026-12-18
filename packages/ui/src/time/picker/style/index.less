@@ -200,6 +200,26 @@
 }
 
 .c-time-field-popover .c-timepicker-container {
+  box-sizing: border-box;
   max-width: calc(100vw - var(--c-time-picker-popover-gap));
+  max-height: min(100dvh, var(--c-trigger-available-height, 100dvh));
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
   --c-time-picker-column-height: ~'min(var(--c-time-picker-popover-column-max-height), calc(50dvh - var(--c-time-picker-popover-body-reserve)))';
+
+  .c-timepicker-footer-btn-wrapper {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    background-color: var(--c-color-bg-popup);
+  }
+
+  .c-timepicker-range-panel {
+    flex: 1;
+    min-width: 0;
+  }
+  .c-timepicker-range-panel-body > .c-timepicker {
+    width: 100%;
+    min-width: 0;
+  }
 }

@@ -4,100 +4,7 @@ permalink: /components/form/
 
 # Form
 
-
-横向表单项默认不使用 Row 的栅格 gutter，字段之间保留默认 16px 间距；通过 `row-props.gutter` 显式配置时以业务设置为准。表单输入和选择字段默认使用 `outline`，仍可显式指定 `filled` 或 `standard`。
-
-## 字段名称
-
-客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
-
-显式 `validate-status="error"` 且没有自动校验错误时，字段会通过 `aria-describedby` 关联可见的 `help` 文案或插槽；业务已有的描述会保留。自动错误出现时优先关联自动错误。
-
-在 Vue 3.2.47 的 SSR 场景中，如果多个异步表单项在服务端和客户端的完成顺序相反，后续单独更新某一项时，自动错误描述可能重复 ID 或指向其他字段。仅为 Input 设置稳定 `id` 不能避免此问题；Vue 3.5.45 的同场景对照正常。
-
-在 Shadow DOM 中使用延迟编辑 Slider 时，即使将弹层传送到 `body`，滑块和数字输入也能关联当前表单校验错误，或显式错误状态下的纯文本 `help`。若使用 `#help` 插槽或原 ShadowRoot 内的业务提示，可设置 `:popup-container="false"`，或将同一根内的元素传给 `popup-container`。
-
-嵌套的 `no-style` 字段进入 `read-pretty` 展示后，该字段的校验反馈会隐藏。此时用 `setFields` 更新它的错误，父项的错误描述只保留其他可编辑字段仍需展示的错误。
-
-用 `KeepAlive` 缓存嵌套的 `no-style` 字段时，字段停用期间父项会撤下它的错误说明。重新激活后，父项会展示该字段当前的错误，包括停用期间通过 `setFields` 更新的消息。
-
-FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态下关联触发按钮，打开后关联原生输入框。加入第二个输入框时，请分别提供字段名称，FormItem 标签用于命名整组。
-
-直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；组件提供本地化的起止名称。若 `for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
-
-单独使用的 Transfer 和 ColorPicker 可沿用 FormItem 标签。客户端识别到同一项中的多个字段时，标签用于整组。混合使用时可将它们分别放入单独的 FormItem，或为每个控件提供明确名称，并为其他字段分别关联标签。
-
-具有数据收集、校验和提交功能的表单，包含复选框、单选框、输入框、下拉选择框等元素。
-
-标签一律由 `FormItem` 的 `label`（或 label 插槽）负责渲染；控件本身只提供 `placeholder` 等占位文案，不承担字段标签。
-
-### 动态切换无样式
-
-`no-style` 在组件生命周期内保持不变时，字段可以正常编辑和校验。当前动态切换某个 FormItem 的 `no-style` 会重新挂载其后代字段，可能丢失焦点、未提交的内部草稿和校验状态，并改变后代字段的重置基准。需要保留这些状态时，请保持该属性稳定，在字段外部调整布局；切换前也可以先提交或保存草稿。
-
-单字段只需保留重置初值时，可将 `field` 与 `:no-style` 放在同一个 FormItem 上。这样切换布局后，`resetFields()` 仍使用该字段挂载时的值。
-
-用 `v-model` 将输入绑定到表单模型，可以在节点重建后显示已经写入模型的值。切换时浏览器仍可能触发 `change` 和失焦事件，字段的校验规则会按配置执行。需要保留输入焦点和选区时，使用下方的稳定布局写法。
-
-在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 FormItem 的 `layout` 与 `hide-label`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
-
-```vue
-<script setup>
-import { reactive, ref } from 'vue'
-import { Form as CForm, FormItem as CFormItem, Input as CInput } from '@cedar-design/ui-vue'
-import '@cedar-design/ui-vue/style'
-
-const compact = ref(false)
-const model = reactive({ account: '' })
-</script>
-
-<template>
-  <label><input v-model="compact" type="checkbox" /> 紧凑布局</label>
-  <CForm :model="model" edit-mode="direct">
-    <CFormItem
-      label="账户"
-      :layout="compact ? 'vertical' : 'horizontal'"
-      :hide-label="compact"
-    >
-      <CFormItem field="account" no-style>
-        <CInput v-model="model.account" aria-label="账户" />
-      </CFormItem>
-    </CFormItem>
-  </CForm>
-</template>
-```
-
-### 同一标签下的多个控件
-
-混合使用多个控件时，为可见标签设置唯一 ID，并用它显式命名分组；每个控件也需要自己的名称。每个 FormItem 实例应使用不同的 ID。
-
-```vue
-<script setup>
-import { useId } from 'vue'
-
-const contactLabelId = useId()
-</script>
-
-<template>
-  <c-form-item label-component="span">
-    <template #label><span :id="contactLabelId">联系方式</span></template>
-    <div role="group" :aria-labelledby="contactLabelId">
-      <c-input aria-label="邮箱" />
-      <input aria-label="电话" />
-    </div>
-  </c-form-item>
-</template>
-```
-
-## 阅读方向
-
-Form 与 FormItem 的 content-align 支持 start、center、end，label-align 支持 start、end；默认内容 start、标签 end。默认 LTR 位置保持不变，RTL 按阅读方向排列。字段覆盖优先于 Form，逐实例标签列样式保持最高优先级。切换方向不重置业务值、校验结果或只读/禁用状态。
-
-组件导出以下类型定义
-
-```ts
-import type { FormProps } from "@cedar-design/ui-vue";
-```
+具有数据收集、校验和提交功能的表单，搭配 `FormItem` 使用。标签由 `FormItem` 的 `label`（或 `#label` 插槽）负责渲染，控件本身只提供占位文案；输入与选择字段默认使用 `outline` 外观。
 
 ## 基础示例
 
@@ -117,7 +24,9 @@ import type { FormProps } from "@cedar-design/ui-vue";
 
 `edit-mode` 表示编辑模式：`direct` 始终显示控件；`click` / `dblclick` 保留当前在字段附近展开编辑浮层的行为。`readPretty` 是独立布尔属性。FormItem 和字段未设置时继承上层。
 
-表单支持三种布局方式： horizontal - 水平排列（默认，标签在左、控件在右）， vertical - 垂直排列（标签在上、控件在下）， inline - 行内排列。
+表单支持三种布局方式： horizontal - 水平排列（默认，标签在左、控件在右）， vertical - 垂直排列（标签在上、控件在下）， inline - 行内排列。横向表单项默认不使用 Row 的栅格 gutter，保留默认 16px 字段间距，可通过 `row-props.gutter` 显式覆盖。
+
+阅读方向与对齐：`content-align` 支持 `start`、`center`、`end`（默认 `start`），`label-align` 支持 `start`、`end`（默认 `end`）；LTR 下保持默认布局，RTL 按阅读方向排列，字段覆盖与逐实例标签列样式优先，切换方向不重置业务值、校验结果或只读/禁用状态。
 
 组合切换 `layout`、`content-align` 与 `direct / click / dblclick` 编辑方式及独立的 `readPretty` 阅读开关，观察标签、字段值和长文字换行的对齐效果。备注项可单独覆盖布局，已有输入数据在切换时保留。`click` 单击进入弹层，`dblclick` 双击进入弹层，`readPretty` 只展示已保存的文字。
 
@@ -130,7 +39,7 @@ import type { FormProps } from "@cedar-design/ui-vue";
 ### 额外信息和帮助信息
 
 可以使用 extra 添加额外信息。
-如果需要在外部自定义校验信息，可以使用`help`属性或插槽。error 状态下校验信息优先；无错误展示时显示 help。
+如果需要在外部自定义校验信息，可以使用`help`属性或插槽。danger 状态下校验信息优先；无错误展示时显示 help。
 
 <demo src="./__demos__/extra.vue"></demo>
 
@@ -289,7 +198,7 @@ Form、FormItem、Input 和 Select 支持 edit-mode 继承，优先级为字段 
 
 ### 校验展示状态
 
-显式 validate-status 优先于自动状态；error 才显示错误信息，其他状态显示 help。它只控制展示，不改变 validate 的真实结果。自动校验经历 validating → success/error；clearValidate 恢复未校验状态。setFields 仅传 message 会设为 error；显式 status='' 和 message='' 可清空。
+显式 validate-status 优先于自动状态；danger 才显示错误信息，其他状态显示 help。它只控制展示，不改变 validate 的真实结果。自动校验经历 validating → success/danger（其中自动校验成功仅展示成功反馈图标，不改变字段边框色；显式 `validate-status="success"` 或 `setFields({ field: { status: 'success' } })` 会展示成功边框）；clearValidate 恢复未校验状态。setFields 仅传 message 会设为 danger；显式 status='' 和 message='' 可清空。
 
 <demo src="./__demos__/presentation-status.vue"></demo>
 
@@ -417,6 +326,76 @@ Form 支持 `direct / click / dblclick`；未设置时保留字段各自的默�
 
 <demo src="./__demos__/task-workflow.vue"></demo>
 
+## 无障碍与进阶说明
+
+<details>
+<summary>展开查看无障碍标签、动态布局与特殊环境说明</summary>
+
+**标签与无障碍关联**
+
+- 单控件默认关联：客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框，点击标签即可聚焦；只读展示会清除该目标。
+- 显式 `for` 与 `id`：在 SSR 首屏、流式渲染（在父组件确定稳定 ID 并传给实际输入元素，列表行使用各自 ID）或复合字段指定目标时，显式设置 `for` 与控件 `id`；显式 `aria-label` 或 `aria-labelledby` 按原生规则优先，选择/日期/时间控件不会用 `placeholder` 覆盖已关联标签。
+- 错误与帮助描述：显式 `validate-status="danger"` 且无自动校验错误时，通过 `aria-describedby` 关联可见 `help` 文案或插槽并保留已有描述；自动错误出现时优先关联自动错误。
+- 多控件与分组命名：同一 `FormItem` 内存在多个独立控件（含范围字段与独立输入并列、或混合使用 Transfer/ColorPicker）时，可见标签作为整组名称，请为各控件分别提供独立名称，或拆分为单独的 `FormItem`。日期/时间范围字段会自动将表单标签关联到范围分组并提供本地化起止名称；单值/范围 Slider 在 `for` 匹配组件 `id` 时分别关联滑块或整个分组（范围 Slider 请使用 `aria-label` 数组命名两端），`tooltip` 按钮可单独聚焦且不并入字段标签。单个延迟编辑 Input 关闭时标签关联触发按钮，打开后关联原生输入框。
+
+```vue
+<script setup>
+import { useId } from 'vue'
+
+const contactLabelId = useId()
+</script>
+
+<template>
+  <c-form-item label-component="span">
+    <template #label><span :id="contactLabelId">联系方式</span></template>
+    <div role="group" :aria-labelledby="contactLabelId">
+      <c-input aria-label="邮箱" />
+      <input aria-label="电话" />
+    </div>
+  </c-form-item>
+</template>
+```
+
+**动态切换 `no-style`**
+
+- `no-style` 在组件生命周期内保持稳定时可正常编辑与校验；动态切换会重新挂载后代字段，可能丢失焦点、未提交草稿与校验状态并改变重置基准。
+- 单字段只需保留重置初值时，可将 `field` 与 `:no-style` 放在同一 `FormItem` 上；使用 `v-model` 可在重挂载后保留已写入模型的值（切换仍可能触发 `change`/`blur`）。
+- 若需保留焦点和选区，请保持内层 `no-style` 字段稳定挂载，在外部 `FormItem` 上切换 `layout` 与 `hide-label`（隐藏外层标签时需为输入框提供可访问名称）：
+
+```vue
+<script setup>
+import { reactive, ref } from 'vue'
+import { Form as CForm, FormItem as CFormItem, Input as CInput } from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const compact = ref(false)
+const model = reactive({ account: '' })
+</script>
+
+<template>
+  <label><input v-model="compact" type="checkbox" /> 紧凑布局</label>
+  <CForm :model="model" edit-mode="direct">
+    <CFormItem
+      label="账户"
+      :layout="compact ? 'vertical' : 'horizontal'"
+      :hide-label="compact"
+    >
+      <CFormItem field="account" no-style>
+        <CInput v-model="model.account" aria-label="账户" />
+      </CFormItem>
+    </CFormItem>
+  </CForm>
+</template>
+```
+
+**特殊环境与状态同步**
+
+- **SSR 异步顺序（Vue 3.2.47 vs 3.5.45）**：在 Vue 3.2.47 的 SSR 场景中，若多个异步表单项在服务端与客户端完成顺序相反，后续单独更新某项时自动错误描述可能重复 ID 或指向其他字段（仅设稳定 Input `id` 不能避免）；Vue 3.5.45 同场景对照正常。
+- **Shadow DOM 延迟编辑 Slider**：即使弹层传送到 `body`，滑块和数字输入也能关联当前表单校验错误或显式错误状态下的纯文本 `help`；若使用 `#help` 插槽或原 ShadowRoot 内的提示，可设置 `:popup-container="false"` 或传入同一根内的容器元素。
+- **嵌套 `no-style` 与 `read-pretty` / `KeepAlive`**：嵌套 `no-style` 字段进入 `read-pretty` 后会隐藏校验反馈，用 `setFields` 更新其错误时父项仅保留其他可编辑字段的错误；被 `KeepAlive` 停用期间父项会撤下其错误说明，重新激活后恢复当前错误（含停用期间通过 `setFields` 更新的消息）。
+
+</details>
+
 ## API
 
 通过 edit-mode 设置编辑方式，通过 read-pretty 设置阅读状态。内部描述符名称 fieldEditModeProp 不是 Form 或 FormItem 的公开属性。
@@ -522,7 +501,7 @@ import type {
 | required          | 是否必须填写                                                                                            | `boolean`                                             |     `false`      |
 | asterisk-position | 必填星号在字段标签中的逻辑 start/end 位置，默认 start；不是表单或浮层位置                               | `'start' \| 'end'`                                    |    `'start'`     |
 | rules             | 表单项校验规则（优先级高于 form 的 rules）                                                              | `FieldRule \| FieldRule[]`                            |       `-`        |
-| validate-status   | 校验状态                                                                                                | `'success' \| 'warning' \| 'error' \| 'validating'`   |       `-`        |
+| validate-status   | 校验状态                                                                                                | `'success' \| 'warning' \| 'danger' \| 'validating'`  |       `-`        |
 | validate-trigger  | 触发校验的事件；`clear` 仅由控件清空动作触发，不等同于 `change`                                         | `'change' \| 'input' \| 'focus' \| 'blur' \| 'clear'` |    `'change'`    |
 | size              | 控件尺寸，未传继承 Form；标签外观仍由 Form 布局控制                                                     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                |       `-`        |
 | layout            | 表单项布局；未传继承 Form                                                                               | `'horizontal' \| 'vertical' \| 'inline'`              |       `-`        |
@@ -599,7 +578,7 @@ import {
 | 参数名  | 描述           | 类型             | 默认值 |
 | ------- | -------------- | ---------------- | :----: |
 | value   | 字段的值       | `any`            |  `-`   |
-| status  | 字段的状态     | `ValidateStatus`<br>`'error' \| 'success' \| 'warning' \| 'validating'` |  `-`   |
+| status  | 字段的状态     | `ValidateStatus`<br>`'danger' \| 'success' \| 'warning' \| 'validating'` |  `-`   |
 | message | 字段的错误信息 | `string`         |  `-`   |
 
 ### ValidatedError
@@ -628,13 +607,15 @@ import {
 const useFormItem = (data: {
   size?: Ref<Size | undefined>;
   disabled?: Ref<boolean>;
-  error?: Ref<boolean>;
+  readonly?: Ref<boolean>;
+  status?: Ref<SemanticStatus | undefined>;
 }) => {
   mergedSize: Ref<Size>;
   mergedDisabled: Ref<boolean>;
-  mergedError: Ref<boolean>;
-  feedback: Ref<string>;
-  eventHandlers: Ref<FormItemEventHandler>;
+  mergedReadonly: Ref<boolean>;
+  mergedStatus: Ref<SemanticStatus | undefined>;
+  feedback: Ref<string | undefined>;
+  eventHandlers: Ref<FormItemEventHandler | undefined>;
 };
 ```
 
@@ -679,16 +660,16 @@ const useFormItem = (data: {
 | `--c-form-size-xs-height` | `var(--c-size-xs)` | `line-height`, `min-height` |
 | `--c-form-size-xs-item-margin-bottom` | `var(--c-spacing-7)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
 | `--c-form-size-xs-label-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-form-status-error-bg` | `var(--c-color-danger-light-1)` | `background-color` |
-| `--c-form-status-error-border-color` | `transparent` | `border-color` |
-| `--c-form-status-error-focus-bg` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-form-status-error-focus-border-color` | `var(--c-sys-color-content-danger)` | `border-color` |
-| `--c-form-status-error-focus-shadow-color` | `var(--c-color-danger-light-2)` | `box-shadow` |
-| `--c-form-status-error-focus-shadow-size` | `var(--c-shadow-distance-none)` | `box-shadow` |
-| `--c-form-status-error-hover-bg` | `var(--c-color-danger-light-2)` | `background-color` |
-| `--c-form-status-error-hover-border-color` | `transparent` | `border-color` |
-| `--c-form-status-error-tip-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-form-status-error-tip-text-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-form-status-danger-bg` | `var(--c-color-danger-light-1)` | `background-color` |
+| `--c-form-status-danger-border-color` | `transparent` | `border-color` |
+| `--c-form-status-danger-focus-bg` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-form-status-danger-focus-border-color` | `var(--c-sys-color-content-danger)` | `border-color` |
+| `--c-form-status-danger-focus-shadow-color` | `var(--c-color-danger-light-2)` | `box-shadow` |
+| `--c-form-status-danger-focus-shadow-size` | `var(--c-shadow-distance-none)` | `box-shadow` |
+| `--c-form-status-danger-hover-bg` | `var(--c-color-danger-light-2)` | `background-color` |
+| `--c-form-status-danger-hover-border-color` | `transparent` | `border-color` |
+| `--c-form-status-danger-tip-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-form-status-danger-tip-text-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-form-status-success-bg` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-form-status-success-border-color` | `transparent` | `border-color` |
 | `--c-form-status-success-focus-bg` | `var(--c-color-bg-2)` | `background-color` |

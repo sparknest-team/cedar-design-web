@@ -7,7 +7,6 @@
     :size="mergedSize"
     :variant="mergedVariant"
     :status="mergedStatus"
-    :error="mergedError"
     :show-text="showText"
     :show-history="showHistory"
     :show-preset="showPreset"
@@ -26,7 +25,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, inject, toRefs } from 'vue'
+import { computed, defineComponent, inject } from 'vue'
 import { useFormItem } from '../_hooks/use-form-item'
 import { useSize } from '../_hooks/use-size'
 import { createNamespace } from '../_utils/global-config'
@@ -54,13 +53,11 @@ export default defineComponent({
   setup(props, { emit }) {
     const pickerProps = computed(() => props.colorPickerProps || {})
     const group = inject(inputGroupKey, undefined)
-    const { error } = toRefs(props)
     const form = useFormItem({
       disabled: computed(() => props.disabled ?? group?.disabled.value),
       readonly: computed(() => props.readonly ?? group?.readonly.value),
       size: computed(() => props.size ?? group?.size.value),
       status: computed(() => props.status ?? group?.status.value),
-      error,
     })
     const { mergedSize } = useSize(form.mergedSize)
     const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
@@ -72,7 +69,6 @@ export default defineComponent({
       mergedSize,
       mergedVariant,
       mergedStatus: form.mergedStatus,
-      mergedError: form.mergedError,
       onUpdateModelValue: (value: string | undefined) => {
         if (!blocked.value) emit('update:modelValue', value)
       },

@@ -32,7 +32,6 @@
         :disabled="mergedDisabled"
         :readonly="mergedReadonly"
         :open="panelVisible"
-        :error="mergedError"
         :variant="mergedVariant"
         :placeholder="placeholder"
         :multiple="isMultiple"
@@ -47,7 +46,9 @@
         @blur="onBlur"
       >
         <template v-if="$slots.selected" #selected><slot name="selected" /></template>
-        <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
+        <template v-if="$slots.suffix || feedback" #suffix
+          ><slot name="suffix" /><InputFeedback :status="feedback"
+        /></template>
         <template v-if="$slots['clear-icon']" #clear-icon="scope"><slot name="clear-icon" v-bind="scope" /></template>
         <template v-if="$slots['arrow-icon']" #arrow-icon="scope"><slot name="arrow-icon" v-bind="scope" /></template>
         <template v-if="$slots['loading-icon']" #loading-icon><slot name="loading-icon" /></template>
@@ -172,6 +173,7 @@ import { Data } from '../_utils/types'
 import Empty from '../empty'
 import Input from '../input'
 import { inputGroupKey } from '../input/context'
+import InputFeedback from '../input/InputFeedback.vue'
 import Loading from '../loading/Loading.vue'
 import { ScrollbarProps } from '../scrollbar'
 import useTreeData from '../tree/hooks/use-tree-data'
@@ -189,6 +191,7 @@ export default defineComponent({
   name: createNamespace('tree-select').name,
   components: {
     Input,
+    InputFeedback,
     SelectedOptions,
     Trigger,
     SelectionField,
@@ -283,14 +286,13 @@ export default defineComponent({
     const {
       mergedDisabled,
       mergedReadonly,
-      mergedError,
       mergedSize: formSize,
       mergedStatus,
+      feedback,
       eventHandlers,
     } = useFormItem({
       disabled: computed(() => disabled.value ?? group?.disabled.value),
       readonly: computed(() => props.readonly ?? group?.readonly.value),
-      error: computed(() => props.error),
       size: computed(() => props.size ?? group?.size.value),
       status: computed(() => props.status ?? group?.status.value),
     })
@@ -545,10 +547,10 @@ export default defineComponent({
       selectedValues,
       mergedDisabled,
       mergedReadonly,
-      mergedError,
       mergedSize,
       mergedStatus,
       mergedVariant,
+      feedback,
       searchValue: computedInputValue,
       panelVisible,
       isEmpty,

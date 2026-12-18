@@ -64,13 +64,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "错误态；未设置时继承表单/分组",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "field-names",
       "description": "选项字段映射",
       "type": "ChoiceFieldNames",

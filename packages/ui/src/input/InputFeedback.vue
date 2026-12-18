@@ -3,7 +3,12 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import { IconCheckCircleFill, IconCloseCircleFill, IconExclamationCircleFill, IconLoading } from '@cedar-design/icons-vue'
+import {
+  IconCheckCircleFill,
+  IconCloseCircleFill,
+  IconExclamationCircleFill,
+  IconLoading,
+} from '@cedar-design/icons-vue'
 import { createNamespace } from '../_utils/global-config'
 
 defineOptions({ name: createNamespace('input-feedback').name })
@@ -13,7 +18,7 @@ const icons = {
   validating: IconLoading,
   success: IconCheckCircleFill,
   warning: IconExclamationCircleFill,
-  error: IconCloseCircleFill,
+  danger: IconCloseCircleFill,
 }
 const icon = computed(() => icons[props.status as keyof typeof icons])
 </script>

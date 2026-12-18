@@ -79,13 +79,6 @@
       "initial": "default"
     },
     {
-      "name": "error",
-      "description": "是否为错误状态；未设置时继承 FormItem",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "disabled-alpha",
       "description": "禁用透明通道",
       "type": "boolean",

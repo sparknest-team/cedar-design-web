@@ -61,7 +61,7 @@
     color: var(--c-internal-radio-instance-checked, var(--c-radio-control-color-checked));
   }
   .status(@status) {
-    &--status-@{status}.c-radio--checked:not(.c-radio--error):not(.c-radio--disabled) &__control {
+    &--status-@{status}.c-radio--checked:not(.c-radio--disabled) &__control {
       color: var(--c-internal-radio-instance-checked, var(~'--c-radio-status-@{status}-color'));
     }
   }
@@ -76,8 +76,8 @@
   &--checked &__icon::after {
     transform: scale(1);
   }
-  &--error:not(.c-radio--disabled) &__control {
-    color: var(--c-radio-control-color-error);
+  &--status-danger:not(&--disabled):not(&--checked) &__control {
+    color: var(--c-radio-status-danger-color);
   }
   &--disabled &__control {
     color: var(--c-radio-control-color-disabled);

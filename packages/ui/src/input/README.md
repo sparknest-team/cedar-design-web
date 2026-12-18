@@ -179,7 +179,6 @@ permalink: /components/input/
 | empty-value               | 清空输出；省略时清空返回空字符串，不影响手动删除           | `string \| null \| (() => string \| null)`          | `undefined` |
 | disabled                  | 是否禁用，可继承 Form                                      | `boolean`                                           |     `-`     |
 | readonly                  | 是否只读，可继承 Form                                      | `boolean`                                           |     `-`     |
-| error                     | 是否为错误状态，可继承 FormItem                            | `boolean`                                           |     `-`     |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | placeholder               | 提示文字                                                   | `string`                                            |     `-`     |
 | hint                      | 提示文字是否浮起                                           | `boolean`                                           | 未设置时继承；独立默认 `false` |
@@ -314,7 +313,7 @@ import {
 | `--c-input-counter-color` | `var(--c-field-suffix-text-color)` | `color` |
 | `--c-input-counter-font-size` | `12px` | `font-size` |
 | `--c-input-feedback-duration` | `1s` | `animation` |
-| `--c-input-feedback-error-color` | `var(--c-sys-color-content-danger)` | `color` |
+| `--c-input-feedback-danger-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-input-feedback-success-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-input-feedback-validating-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-input-feedback-warning-color` | `var(--c-sys-color-content-warning)` | `color` |

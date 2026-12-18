@@ -53,14 +53,6 @@ export const colorPickerProps = {
     validator: (value: SemanticStatus) => semanticStatuses.includes(value),
   },
   /**
-   * @zh 是否为错误状态
-   * @en Whether it is an error state
-   */
-  error: {
-    type: Boolean,
-    default: undefined,
-  },
-  /**
    * @zh 显示颜色值
    * @en Show color value
    */

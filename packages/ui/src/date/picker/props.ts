@@ -30,13 +30,6 @@ export const pickerProps = {
     type: Boolean,
   },
   /**
-   * @zh 是否为错误状态
-   * @en Whether it is an error state
-   */
-  error: {
-    type: Boolean,
-  },
-  /**
    * @zh 日期选择器的尺寸
    * @en The size of the date picker
    * @values 'xs','sm','md','lg','xl'
@@ -358,9 +351,6 @@ export const dateRangePickerProps = {
     default: true,
   },
   readonly: {
-    type: Boolean,
-  },
-  error: {
     type: Boolean,
   },
   size: {

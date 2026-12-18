@@ -13,7 +13,7 @@ export function isolateEditorForm() {
       new Proxy(parent, {
         get(target, key) {
           if (key === 'eventHandlers') return {}
-          if (key === 'hasOuterLabel' || key === 'error') return false
+          if (key === 'hasOuterLabel') return false
           if (key === 'feedback' || key === 'status') return undefined
           return Reflect.get(target, key)
         },

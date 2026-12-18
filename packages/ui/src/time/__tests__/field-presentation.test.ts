@@ -40,17 +40,16 @@ describe('Cedar temporal field presentation', () => {
   })
   it('passes appearance to the field decorator and honors outer labels', async () => {
     const wrapper = mount(Time, {
-      props: { hint: true, variant: 'filled', status: 'primary', error: true },
+      props: { hint: true, variant: 'filled', status: 'danger' },
     })
     expect(wrapper.findComponent(PickerField).props()).toMatchObject({
       hint: true,
       variant: 'filled',
-      status: 'primary',
-      error: true,
+      status: 'danger',
     })
-    await wrapper.setProps({ hint: false, error: false })
+    await wrapper.setProps({ hint: false, status: 'default' })
     expect(wrapper.findComponent(PickerField).props('hint')).toBe(false)
-    expect(wrapper.findComponent(PickerField).props('error')).toBe(false)
+    expect(wrapper.findComponent(PickerField).props('status')).toBe('default')
     wrapper.unmount()
     const labelled = mount(Time, {
       props: { hint: true },

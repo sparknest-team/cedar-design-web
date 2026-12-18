@@ -114,13 +114,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
       "name": "status",
       "description": "",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",

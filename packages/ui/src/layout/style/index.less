@@ -89,8 +89,17 @@
   }
 }
 
+// The document bundler may lower :dir() to a language selector. An explicit
+// HTML direction still has priority, including overrides in nested layouts.
+:where([dir='ltr']) {
+  --c-layout-row-direction: row;
+}
+:where([dir='rtl']) {
+  --c-layout-row-direction: row-reverse;
+}
+
 .c-layout-has-sider {
-  flex-direction: row;
+  flex-direction: var(--c-layout-row-direction, row);
 
   > .c-layout,
   > .c-layout-content {
@@ -149,5 +158,5 @@
 
 // Sider placement=left/right is a physical side, independent of reading order.
 .c-layout-has-sider:dir(rtl) {
-  flex-direction: row-reverse;
+  flex-direction: var(--c-layout-row-direction, row-reverse);
 }

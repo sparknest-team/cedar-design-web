@@ -79,13 +79,6 @@
       "initial": "default"
     },
     {
-      "name": "error",
-      "description": "是否为错误状态；未设置时继承 FormItem",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "readonly",
       "description": "只读，未设置时继承表单",
       "type": "boolean",

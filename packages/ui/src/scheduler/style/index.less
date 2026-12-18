@@ -553,3 +553,25 @@
     width: max(var(--c-scheduler-resize-height), 14px);
   }
 }
+
+.c-scheduler__editor-form {
+  display: grid;
+  gap: var(--c-scheduler-content-gap, 12px);
+  label,
+  fieldset {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  label:has(> input[type='checkbox']) {
+    display: flex;
+    align-items: center;
+  }
+  input,
+  textarea,
+  select {
+    max-width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+  }
+}

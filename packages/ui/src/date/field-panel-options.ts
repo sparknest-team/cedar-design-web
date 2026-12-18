@@ -11,7 +11,6 @@ const fieldOnly = new Set([
   'separator',
   'clearable',
   'emptyValue',
-  'error',
   'popupProps',
   'popupContainer',
   'open',

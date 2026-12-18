@@ -27,11 +27,7 @@
       "type": "'digit' | 'text' | 'alphanumeric'",
       "defaultValue": "'digit'",
       "kind": "enum",
-      "options": [
-        "digit",
-        "text",
-        "alphanumeric"
-      ],
+      "options": ["digit", "text", "alphanumeric"],
       "initial": "digit"
     },
     {
@@ -40,13 +36,7 @@
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "xs"
     },
     {
@@ -55,11 +45,7 @@
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
+      "options": ["filled", "outline", "standard"],
       "initial": "filled"
     },
     {
@@ -96,11 +82,7 @@
       "type": "'start' | 'center' | 'end'",
       "defaultValue": "'center'",
       "kind": "enum",
-      "options": [
-        "start",
-        "center",
-        "end"
-      ],
+      "options": ["start", "center", "end"],
       "initial": "center"
     },
     {
@@ -144,11 +126,7 @@
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -202,13 +180,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "错误，继承表单",
-      "kind": "boolean"
-    },
-    {
       "name": "text-color",
       "type": "string",
       "defaultValue": "undefined",
@@ -234,19 +205,8 @@
     }
   ],
   "methodNames": [],
-  "events": [
-    "input",
-    "update:modelValue",
-    "change",
-    "finish",
-    "paste",
-    "focus",
-    "blur",
-    "click"
-  ],
-  "slotNames": [
-    "separator"
-  ],
+  "events": ["input", "update:modelValue", "change", "finish", "paste", "focus", "blur", "click"],
+  "slotNames": ["separator"],
   "slotDefaults": {
     "separator": false
   },

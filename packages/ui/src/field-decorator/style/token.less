@@ -15,7 +15,6 @@
   --c-field-clear-icon-color: var(--c-sys-color-content-secondary);
   --c-field-focus-color: var(--c-sys-color-action-primary);
   --c-field-blur-color: var(--c-sys-color-content-tertiary);
-  --c-field-error-color: var(--c-sys-color-status-danger);
 
   // Shared geometry
   --c-field-border-radius: var(~'--c-border-radius-md');
@@ -50,7 +49,6 @@
   --c-field-variant-filled-background-hover: var(--c-sys-color-state-hover);
   --c-field-variant-filled-background-focus: var(~'--c-color-fill-3');
   --c-field-variant-filled-background-disabled: var(~'--c-color-fill-2');
-  --c-field-variant-filled-background-error: var(~'--c-color-danger-light-1');
   --c-field-variant-filled-line-color: transparent;
   --c-field-variant-filled-line-size: 1px;
 
@@ -64,12 +62,10 @@
   );
   --c-field-variant-outline-border-color-focus: var(--c-sys-color-action-primary);
   --c-field-variant-outline-border-color-disabled: var(--c-sys-color-border-subtle);
-  --c-field-variant-outline-border-color-error: var(--c-sys-color-status-danger);
 
   // variant: standard (underline)
   --c-field-variant-standard-line-color: var(~'--c-field-blur-color');
   --c-field-variant-standard-line-color-focus: var(~'--c-field-focus-color');
-  --c-field-variant-standard-line-color-error: var(~'--c-field-error-color');
   --c-field-variant-standard-line-color-disabled: var(--c-sys-color-border-subtle);
   --c-field-variant-standard-line-size: 1px;
   --c-field-variant-standard-line-size-focus: 2px;
@@ -116,5 +112,5 @@
     var(--c-field-variant-filled-background)
   );
   --c-field-status-danger-color: var(--c-sys-color-status-danger);
-  --c-field-status-danger-background: var(--c-field-variant-filled-background-error);
+  --c-field-status-danger-background: var(~'--c-color-danger-light-1');
 }

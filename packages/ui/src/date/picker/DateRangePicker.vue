@@ -152,7 +152,6 @@ export default defineComponent({
       defaultPickerValue,
       valueFormat,
       size,
-      error,
       dayStartOfWeek,
       exchangeTime,
       previewShortcut,
@@ -161,7 +160,6 @@ export default defineComponent({
 
     const mergedSize = size
     const formDisabled = computed(() => false)
-    const mergedError = error
 
     const datePickerT = useProvideDatePickerTransform()
 
@@ -739,7 +737,6 @@ export default defineComponent({
       focusedIndex,
       triggerDisabled,
       mergedSize,
-      mergedError,
       onPanelVisibleChange,
       rangePanelProps,
     }

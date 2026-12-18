@@ -1,4 +1,4 @@
-import { computed, defineComponent, inject, nextTick, watch, type SlotsType } from 'vue'
+import { computed, defineComponent, inject, nextTick, watch, type HTMLAttributes, type SlotsType } from 'vue'
 import { useFormItem } from '../_hooks/use-form-item'
 import { useSize } from '../_hooks/use-size'
 import useState from '../_hooks/use-state'
@@ -45,12 +45,10 @@ export default defineComponent({
       mergedSize: formSize,
       mergedStatus,
       mergedDisabled: formDisabled,
-      mergedError,
     } = useFormItem({
       size: computed(() => props.size ?? group?.size.value),
       status: computed(() => props.status ?? group?.status.value),
       disabled: computed(() => props.disabled ?? group?.disabled.value),
-      error: computed(() => props.error),
     })
     const { mergedSize } = useSize(formSize)
     const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
@@ -169,12 +167,14 @@ export default defineComponent({
           aria-label={(attrs['aria-label'] as string) || t('colorPicker.trigger')}
           aria-labelledby={(attrs['aria-labelledby'] as string | undefined) ?? autoLabelledBy.value}
           aria-describedby={describeError(attrs['aria-describedby'])}
+          aria-invalid={
+            mergedStatus.value === 'danger' ? true : (attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])
+          }
           class={{
             [prefixCls]: true,
             [`${prefixCls}-size-${mergedSize.value}`]: Boolean(mergedSize.value),
             [`${prefixCls}--variant-${mergedVariant.value}`]: Boolean(mergedVariant.value),
             [`${prefixCls}--status-${mergedStatus.value}`]: Boolean(mergedStatus.value),
-            [`${prefixCls}--error`]: mergedError.value,
             [`${prefixCls}-disabled`]: mergedDisabled.value,
           }}
         >
@@ -197,11 +197,9 @@ export default defineComponent({
           {...(props.hideTrigger
             ? {
                 ...attrs,
-                class: [
-                  attrs.class,
-                  mergedStatus.value && `${prefixCls}-panel--status-${mergedStatus.value}`,
-                  mergedError.value && `${prefixCls}-panel--error`,
-                ],
+                class: [attrs.class, mergedStatus.value && `${prefixCls}-panel--status-${mergedStatus.value}`],
+                'aria-invalid':
+                  mergedStatus.value === 'danger' ? true : (attrs['aria-invalid'] as HTMLAttributes['aria-invalid']),
                 'data-form-composite': formLabel ? '' : undefined,
                 role:
                   typeof attrs.role === 'string'

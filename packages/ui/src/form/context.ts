@@ -34,12 +34,11 @@ export interface FormItemContext {
   status?: SemanticStatus
   disabled: boolean
   readonly: boolean
-  error: boolean
   feedback: string | undefined
   hasOuterLabel?: boolean
   updateValidateState: (
     field: string,
-    { status, message }: { status: ValidateStatus | ''; message: string },
+    { status, message, explicitSuccess }: { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean },
     owner?: symbol,
   ) => void
 }
@@ -47,7 +46,6 @@ export interface FormItemContext {
 export interface FormItemInfo {
   field: string
   disabled: boolean
-  error: boolean
   labelWidth?: number
   validate: () => Promise<any>
   clearValidate: () => void

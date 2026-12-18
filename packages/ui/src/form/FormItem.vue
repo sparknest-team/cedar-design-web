@@ -48,8 +48,8 @@
         </div>
       </div>
       <FormItemMessage
-        v-if="isError || $slots.help || help"
-        :error="!presentationState.readPretty.value && isError ? finalMessage : []"
+        v-if="isDanger || $slots.help || help"
+        :error="!presentationState.readPretty.value && isDanger ? finalMessage : []"
         :help="help"
       >
         <template v-if="$slots.help" #help>
@@ -182,7 +182,13 @@ export default defineComponent({
 
     const validateStatus = reactive<Record<string, ValidateStatus | ''>>({})
     const validateMessage = reactive<Record<string, string>>({})
+    const validateExplicitSuccess = reactive<Record<string, boolean>>({})
     const finalStatus = computed(() => getFinalValidateStatus(validateStatus))
+    const finalExplicitSuccess = computed(
+      () =>
+        finalStatus.value === 'success' &&
+        Object.keys(validateStatus).some((key) => validateStatus[key] === 'success' && validateExplicitSuccess[key]),
+    )
     const finalMessage = computed(() => getFinalValidateMessage(validateMessage))
     // 用于重置表单时，不触发校验
     const validateDisabled = ref(false)
@@ -202,13 +208,23 @@ export default defineComponent({
     const computedDisabled = computed(() => Boolean(props.disabled ?? formCtx?.disabled))
     const computedReadonly = computed(() => Boolean(props.readonly ?? formCtx?.readonly))
     const computedValidateStatus = computed(() => resolveFormItemStatus(props.validateStatus, finalStatus.value))
-    const isError = computed(() => computedValidateStatus.value === 'error')
+    const isDanger = computed(() => computedValidateStatus.value === 'danger')
+    const isExplicitSuccess = computed(
+      () => props.validateStatus === 'success' || (!props.validateStatus && finalExplicitSuccess.value),
+    )
+    const propagatedStatus = computed(() =>
+      computedValidateStatus.value
+        ? mapValidateStatusToSemanticStatus(computedValidateStatus.value, {
+            explicitSuccess: isExplicitSuccess.value,
+          })
+        : formItemCtx?.status,
+    )
     const { labelId } = provideFormErrorDescription(
-      () => !presentationState.readPretty.value && isError.value && finalMessage.value.length > 0,
+      () => !presentationState.readPretty.value && isDanger.value && finalMessage.value.length > 0,
       () => props.noStyle,
       () =>
         !presentationState.readPretty.value &&
-        isError.value &&
+        isDanger.value &&
         finalMessage.value.length === 0 &&
         Boolean(props.help || hasHelpSlot.value),
       (kind) => ({
@@ -262,11 +278,14 @@ export default defineComponent({
     )
     let active = true
     const feedbackOwner = Symbol('form-item-feedback')
-    const feedbackSources = new Map<string, Map<symbol, { status: ValidateStatus | ''; message: string }>>()
+    const feedbackSources = new Map<
+      string,
+      Map<symbol, { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean }>
+    >()
 
     const updateValidateState = (
       field: string,
-      { status, message }: { status: ValidateStatus | ''; message: string },
+      { status, message, explicitSuccess }: { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean },
       owner = feedbackOwner,
     ) => {
       // Descendants detach after this item has withdrawn its feedback from the parent.
@@ -278,17 +297,30 @@ export default defineComponent({
       }
       if (status || message) {
         sources.delete(owner)
-        sources.set(owner, { status, message })
+        sources.set(owner, { status, message, explicitSuccess })
       } else sources.delete(owner)
-      let effective: { status: ValidateStatus | ''; message: string } = { status: '', message: '' }
+      let effective: { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean } = {
+        status: '',
+        message: '',
+        explicitSuccess: false,
+      }
       for (const candidate of sources.values()) {
         const rank = candidate.status ? VALIDATE_STATUSES.indexOf(candidate.status) : -1
         const currentRank = effective.status ? VALIDATE_STATUSES.indexOf(effective.status) : -1
-        if (rank >= currentRank) effective = candidate
+        if (rank > currentRank) {
+          effective = { ...candidate }
+        } else if (rank === currentRank && rank >= 0) {
+          effective = {
+            status: candidate.status,
+            message: candidate.message || effective.message,
+            explicitSuccess: Boolean(effective.explicitSuccess || candidate.explicitSuccess),
+          }
+        }
       }
       if (!sources.size) feedbackSources.delete(field)
       validateStatus[field] = effective.status
       validateMessage[field] = effective.message
+      validateExplicitSuccess[field] = Boolean(effective.explicitSuccess)
 
       if (delegatesFeedback.value) {
         formItemCtx?.updateValidateState(field, effective, feedbackOwner)
@@ -305,7 +337,11 @@ export default defineComponent({
           formItemCtx.updateValidateState(
             name,
             delegate
-              ? { status: validateStatus[name], message: validateMessage[name] ?? '' }
+              ? {
+                  status: validateStatus[name],
+                  message: validateMessage[name] ?? '',
+                  explicitSuccess: validateExplicitSuccess[name],
+                }
               : { status: '', message: '' },
             feedbackOwner,
           )
@@ -366,7 +402,7 @@ export default defineComponent({
           failed = true
           if (isCurrent())
             updateValidateState(_field, {
-              status: previousMessage ? 'error' : '',
+              status: previousMessage ? 'danger' : '',
               message: previousMessage,
             })
           reject(error)
@@ -403,8 +439,9 @@ export default defineComponent({
             const isError = Boolean(err?.[_field])
             if (isCurrent())
               updateValidateState(_field, {
-                status: isError ? 'error' : 'success',
+                status: isError ? 'danger' : 'success',
                 message: err?.[_field].message ?? '',
+                explicitSuccess: false,
               })
             resolve(
               isError
@@ -450,10 +487,9 @@ export default defineComponent({
       reactive({
         eventHandlers,
         size: computed(() => props.size ?? formCtx.size),
-        status: computed(() => mapValidateStatusToSemanticStatus(computedValidateStatus.value) ?? formItemCtx?.status),
+        status: propagatedStatus,
         disabled: computedDisabled,
         readonly: computedReadonly,
-        error: isError,
         feedback: computedFeedback,
         hasOuterLabel: computed(() =>
           props.noStyle ? Boolean(formItemCtx?.hasOuterLabel) : !props.hideLabel && Boolean(props.label || slots.label),
@@ -481,9 +517,11 @@ export default defineComponent({
         }
 
         if ('status' in data || 'message' in data) {
+          const nextStatus = data.status ?? (data.message ? 'danger' : '')
           updateValidateState(field.value, {
-            status: data.status ?? (data.message ? 'error' : ''),
+            status: nextStatus,
             message: data.message ?? '',
+            explicitSuccess: nextStatus === 'success',
           })
         }
 
@@ -509,7 +547,6 @@ export default defineComponent({
     const formItemInfo: FormItemInfo = reactive({
       field,
       disabled: computedDisabled,
-      error: isError,
       validate: validateField,
       clearValidate,
       resetField,
@@ -578,7 +615,6 @@ export default defineComponent({
       `${prefixCls}-layout-${layout.value}`,
       {
         [`${prefixCls}-divided`]: formCtx.itemDivider,
-        [`${prefixCls}-error`]: isError.value,
         [`${prefixCls}-status-${computedValidateStatus.value}`]: Boolean(computedValidateStatus.value),
       },
       props.rowClass,
@@ -615,7 +651,7 @@ export default defineComponent({
           : undefined,
       cls,
       isRequired,
-      isError,
+      isDanger,
       finalMessage,
       mergedLabelCol,
       mergedWrapperCol,
