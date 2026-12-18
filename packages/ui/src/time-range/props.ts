@@ -94,7 +94,6 @@ export const timeRangeProps = {
     type: Function as PropType<(selectedHour?: number, selectedMinute?: number) => number[]>,
   },
   disableConfirm: Boolean,
-  error: { type: Boolean, default: undefined },
   showNextDay: Boolean,
   timeRangePickerProps: {
     type: Object as PropType<

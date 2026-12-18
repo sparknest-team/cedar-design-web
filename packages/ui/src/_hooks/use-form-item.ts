@@ -9,7 +9,6 @@ export interface FormItemResolvedState {
   mergedStatus: ComputedRef<SemanticStatus | undefined>
   mergedDisabled: ComputedRef<boolean>
   mergedReadonly: ComputedRef<boolean>
-  mergedError: ComputedRef<boolean>
   feedback: Ref<FormItemContext['feedback']>
   eventHandlers: Ref<FormItemContext['eventHandlers']>
 }
@@ -19,14 +18,12 @@ export const useFormItem = ({
   status,
   disabled,
   readonly,
-  error,
   uninject,
 }: {
   size?: Ref<ComponentSize | undefined>
   status?: Ref<SemanticStatus | undefined>
   disabled?: Ref<boolean | undefined>
   readonly?: Ref<boolean | undefined>
-  error?: Ref<boolean | undefined>
   // private
   uninject?: boolean
 } = {}): FormItemResolvedState => {
@@ -46,8 +43,6 @@ export const useFormItem = ({
     resolveFormControlState(readonly?.value, formItemCtx.readonly, form?.readonly, false),
   )
 
-  const mergedError = computed(() => resolveFormControlState(error?.value, formItemCtx.error, undefined, false))
-
   const feedback: Ref<FormItemContext['feedback']> = toRef(formItemCtx, 'feedback')
   const eventHandlers: Ref<FormItemContext['eventHandlers']> = toRef(formItemCtx, 'eventHandlers')
 
@@ -57,7 +52,6 @@ export const useFormItem = ({
     mergedStatus,
     mergedDisabled,
     mergedReadonly,
-    mergedError,
     feedback,
     eventHandlers,
   }

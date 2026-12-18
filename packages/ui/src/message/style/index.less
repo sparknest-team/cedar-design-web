@@ -477,3 +477,9 @@
 .message-bordered(success, success, var(--c-sys-color-status-success));
 .message-bordered(warning, warning, var(--c-sys-color-status-warning));
 .message-bordered(danger, danger, var(--c-sys-color-status-danger));
+
+@media (prefers-reduced-motion: reduce) {
+  .c-message-spinner {
+    animation: none;
+  }
+}

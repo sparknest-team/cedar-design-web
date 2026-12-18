@@ -70,7 +70,7 @@ export default defineComponent({
     const count = computed(() => (props.grading ? 5 : normalizeRateCount(props.count)))
     const value = computed(() => normalize((props.modelValue !== undefined ? props.modelValue : innerValue.value) ?? 0))
     const displayValue = computed(() => normalize(hoverValue.value || value.value))
-    const { mergedDisabled, mergedReadonly, mergedError, mergedStatus, eventHandlers } = useRateForm(props)
+    const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useRateForm(props)
     const interactionDisabled = computed(() => mergedDisabled.value || mergedReadonly.value)
 
     watch(interactionDisabled, (disabled) => {
@@ -228,7 +228,6 @@ export default defineComponent({
               [mergedStatus.value, n(`--status-${mergedStatus.value}`)],
               [mergedReadonly.value, n('--readonly')],
               [mergedDisabled.value, n('--disabled')],
-              [mergedError.value, n('--error')],
             ),
             style: { fontSize: positiveLength(props.size, '') },
             role: 'slider',
@@ -251,7 +250,7 @@ export default defineComponent({
           {
             'aria-labelledby': labelledBy.value,
             'aria-describedby': describeError(attrs['aria-describedby']),
-            'aria-invalid': mergedError.value ? true : attrs['aria-invalid'],
+            'aria-invalid': mergedStatus.value === 'danger' ? true : attrs['aria-invalid'],
           },
         ),
         Array.from({ length: props.grading ? 5 : count.value }, (_, offset) => {

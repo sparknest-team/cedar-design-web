@@ -54,11 +54,16 @@ const decoration: FormItemProps = {
 }
 // @ts-expect-error Asterisk position is a closed enum.
 const badAsterisk: FormItemProps = { asteriskPosition: 'left' }
+const dangerStatus: FormItemProps = { validateStatus: 'danger' }
 // @ts-expect-error Validation status is not a theme status.
 const badStatus: FormItemProps = { validateStatus: 'primary' }
+// @ts-expect-error Legacy validateStatus="error" has been unified onto "danger".
+const legacyErrorStatus: FormItemProps = { validateStatus: 'error' }
+// @ts-expect-error Boolean error prop has been removed from form controls.
+const removedControlErrorProp: import('@cedar-design/ui-vue').InputProps = { error: true }
 // @ts-expect-error Content flex is boolean.
 const badContent: FormItemProps = { contentFlex: 'false' }
-void [decoration, badAsterisk, badStatus, badContent]
+void [decoration, dangerStatus, badAsterisk, badStatus, legacyErrorStatus, removedControlErrorProp, badContent]
 
 const contentAlignment: FormProps = { contentAlign: 'end' }
 const itemContentAlignment: FormItemProps = { contentAlign: 'center' }

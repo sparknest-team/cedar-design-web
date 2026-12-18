@@ -1,13 +1,13 @@
-import { createSSRApp, nextTick, h, reactive } from 'vue'
-import { renderToString } from 'vue/server-renderer'
+import { createSSRApp, h, nextTick, reactive } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
+import { renderToString } from 'vue/server-renderer'
 import Rate from '..'
 import { formHost } from '../../input-number/__tests__/form-host'
 
 describe('Rate interaction contract', () => {
   test('inherits form state and notifies form exactly once', async () => {
-    const state = reactive({ disabled: true, readonly: false, error: true })
+    const state = reactive({ disabled: true, readonly: false, status: 'danger' })
     const calls = []
     const w = mount(
       formHost(state, { onChange: () => calls.push('form') }, () => h(Rate, { editMode: 'direct' })),

@@ -49,8 +49,8 @@
   &--warning {
     color: var(--c-input-feedback-warning-color);
   }
-  &--error {
-    color: var(--c-input-feedback-error-color);
+  &--danger {
+    color: var(--c-input-feedback-danger-color);
   }
   &--validating {
     color: var(--c-input-feedback-validating-color);
@@ -84,6 +84,9 @@
     &:disabled {
       color: var(--c-field-control-text-color-disabled);
       cursor: not-allowed;
+    }
+    &:focus-visible {
+      outline: var(--c-field-border-width) solid var(--c-field-focus-color);
     }
   }
 }

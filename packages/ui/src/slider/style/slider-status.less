@@ -1,6 +1,6 @@
 .c-slider {
   .slider-status(@status) {
-    &--status-@{status}:not(&--disabled):not(&--error) {
+    &--status-@{status}:not(&--disabled) {
       .c-slider__fill,
       .c-slider__tick--active {
         background: var(~'--c-slider-status-@{status}-color');

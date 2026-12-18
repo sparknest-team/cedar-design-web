@@ -5,91 +5,7 @@ permalink: /en/components/form/
 
 # Form
 
-Horizontal form items use zero Row gutter by default, preserving the standard 16px item spacing. Explicit `row-props.gutter` overrides remain available. Input and selection fields default to `outline`; `filled` and `standard` remain explicit options.
-
-## Field names
-
-After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `for` and the matching control `id`. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
-
-When `validate-status="error"` has no automatic validation error, the field associates visible `help` text or slot content through `aria-describedby`, preserving any supplied description. An automatic error takes precedence.
-
-In SSR with Vue 3.2.47, if multiple asynchronous form items resolve in opposite orders on the server and client, updating one item can duplicate generated description IDs or associate it with another field’s error. Giving the Input a stable `id` alone does not prevent this; the same scenario passed with Vue 3.5.45.
-
-For a deferred Slider inside Shadow DOM, the editor associates its slider and number input with the current form validation error or plain `help` text in an explicit error state, even when the popup is teleported to `body`. To reference a `#help` slot or application hints inside the shadow root, set `:popup-container="false"` or pass a container in that same root.
-
-A nested `no-style` field in `read-pretty` mode hides its validation feedback. Calling `setFields` for that field keeps the message out of the parent’s error description. Editable siblings continue to report their own errors.
-
-When `KeepAlive` deactivates a nested `no-style` field, the parent removes that field’s error from its description. Reactivating the field restores its current error, including updates made with `setFields` while it was inactive.
-
-For a single deferred Input, the visible FormItem label targets the trigger while closed and the native input while editing. When adding a second input, give each field its own accessible name. The FormItem label names their group.
-
-In direct edit mode, for a visible label on a single field, match FormItem `for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; the component supplies localized endpoint names. If `for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
-
-A standalone Transfer or ColorPicker can use its FormItem label. When the client identifies multiple fields in that item, the label names the whole group. For mixed fields, place each in a separate FormItem, or give each control an explicit name and associate labels with the other fields separately.
-
-### Switching no-style dynamically
-
-Fields can be edited and validated when `no-style` stays unchanged for the lifetime of a FormItem. Currently, changing it dynamically remounts descendant fields, which can lose focus, uncommitted internal drafts and validation state, and can change their reset baseline. To preserve these states, keep the property stable and adjust the layout outside the field; you can also commit or save drafts before switching.
-
-For a single field, place `field` and `:no-style` on the same FormItem to preserve its reset baseline. After the switch, `resetFields()` restores the value captured when that FormItem mounted.
-
-Bind the input to the form model with `v-model` to display its last published value after the input is remounted. Switching can trigger native change and blur events, so the field’s configured validation triggers still apply. Use the stable layout below when focus and the selection must survive the switch.
-
-Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
-
-```vue
-<script setup>
-import { reactive, ref } from 'vue'
-import { Form as CForm, FormItem as CFormItem, Input as CInput } from '@cedar-design/ui-vue'
-import '@cedar-design/ui-vue/style'
-
-const compact = ref(false)
-const model = reactive({ account: '' })
-</script>
-
-<template>
-  <label><input v-model="compact" type="checkbox" /> Compact layout</label>
-  <CForm :model="model" edit-mode="direct">
-    <CFormItem label="Account" :layout="compact ? 'vertical' : 'horizontal'" :hide-label="compact">
-      <CFormItem field="account" no-style>
-        <CInput v-model="model.account" aria-label="Account" />
-      </CFormItem>
-    </CFormItem>
-  </CForm>
-</template>
-```
-
-### Multiple controls under one label
-
-For mixed controls, give the visible label a unique ID and explicitly name a group with it. Give each control its own name as well. Use a unique ID for each FormItem instance.
-
-```vue
-<script setup>
-import { useId } from 'vue'
-
-const contactLabelId = useId()
-</script>
-
-<template>
-  <c-form-item label-component="span">
-    <template #label><span :id="contactLabelId">Contact</span></template>
-    <div role="group" :aria-labelledby="contactLabelId">
-      <c-input aria-label="Email" />
-      <input aria-label="Phone" />
-    </div>
-  </c-form-item>
-</template>
-```
-
-## Reading direction
-
-Form and FormItem accept start/center/end for content-align and start/end for label-align. Content defaults to start and labels to end: default LTR placement stays the same while RTL follows reading order. Item overrides and explicit label-column styles retain precedence. Direction changes preserve values, validation and disabled/readonly state.
-
-The component exports the following types
-
-```ts
-import type { FormProps } from '@cedar-design/ui-vue'
-```
+Collects, validates, and submits field data together with `FormItem`. Labels are rendered by `FormItem`'s `label` prop (or `#label` slot), while controls provide placeholder text only. Input and selection fields default to the `outline` variant.
 
 ## Basic examples
 
@@ -109,7 +25,9 @@ import type { FormProps } from '@cedar-design/ui-vue'
 
 ### Layout
 
-`edit-mode` describes editing behavior: `direct` always shows the control; `click` and `dblclick` activate the existing editor overlay near the field. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted.
+`edit-mode` describes editing behavior: `direct` always shows the control; `click` and `dblclick` activate the existing editor overlay near the field. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted. Horizontal items use zero Row gutter by default, preserving 16px item spacing (explicit `row-props.gutter` overrides remain available).
+
+Reading direction and alignment: `content-align` accepts `start`, `center`, and `end` (default `start`), and `label-align` accepts `start` and `end` (default `end`). Default LTR placement stays unchanged while RTL follows reading order; item overrides and explicit label-column styles retain precedence, and direction changes preserve values, validation, and disabled/readonly state.
 
 Combine `layout`, `content-align` with `direct / click / dblclick` editing and the independent `readPretty` boolean to compare label, value and wrapped-text alignment. Notes can override the form layout, and values survive every switch. Click or double-click a value to edit in a popover; readPretty displays saved text.
 
@@ -373,6 +291,72 @@ Form supports `direct / click / dblclick`. When unset, each field retains its ow
 
 <demo src="./__demos__/task-workflow.en-US.vue"></demo>
 
+## Accessibility and advanced notes
+
+<details>
+<summary>Expand accessibility labels, dynamic layout, and environment notes</summary>
+
+**Label association and accessibility**
+
+- Default single-control association: After mounting, the default label focuses the only text input, textarea, or select in the field content; read-only display clears that target.
+- Explicit `for` and `id`: Set `for` and the matching control `id` for server-rendered HTML, streamed HTML (allocate a stable ID in the parent and forward it to the native input, using distinct IDs for repeated rows), or targeting a specific control in a composite field. Explicit `aria-label` or `aria-labelledby` retains native precedence, and selection/date/time controls do not let `placeholder` override an associated label.
+- Error and help descriptions: When `validate-status="danger"` has no automatic validation error, visible `help` text or slot content is associated via `aria-describedby` while preserving supplied descriptions; automatic errors take precedence.
+- Multiple controls and groups: When a `FormItem` contains multiple independent controls (including a range field alongside an independent input, or mixed Transfer/ColorPicker controls), the visible label names the whole group—give each control its own accessible name or place them in separate `FormItem`s. Date and time range fields associate the label with their range group and provide localized endpoint names. Single-value and range Sliders match `for` to `id` to label the thumb/numeric input or the group (use an `aria-label` array for range endpoints); the `tooltip` button is independently focusable and not merged into the field label. A single deferred Input targets the trigger while closed and the native input while editing.
+
+```vue
+<script setup>
+import { useId } from 'vue'
+
+const contactLabelId = useId()
+</script>
+
+<template>
+  <c-form-item label-component="span">
+    <template #label><span :id="contactLabelId">Contact</span></template>
+    <div role="group" :aria-labelledby="contactLabelId">
+      <c-input aria-label="Email" />
+      <input aria-label="Phone" />
+    </div>
+  </c-form-item>
+</template>
+```
+
+**Switching `no-style` dynamically**
+
+- Fields can be edited and validated normally when `no-style` stays unchanged for the lifetime of a `FormItem`. Changing it dynamically remounts descendant fields, which can lose focus, uncommitted drafts, and validation state and change their reset baseline.
+- For a single field, place `field` and `:no-style` on the same `FormItem` to preserve its `resetFields()` baseline; binding with `v-model` shows the last published model value after remounting (switching can still trigger native `change` and `blur` events).
+- When focus and selection must survive the switch, keep the inner `no-style` field mounted and switch `layout` and `hide-label` on the outer `FormItem` (providing an accessible name on the input for when the label is hidden):
+
+```vue
+<script setup>
+import { reactive, ref } from 'vue'
+import { Form as CForm, FormItem as CFormItem, Input as CInput } from '@cedar-design/ui-vue'
+import '@cedar-design/ui-vue/style'
+
+const compact = ref(false)
+const model = reactive({ account: '' })
+</script>
+
+<template>
+  <label><input v-model="compact" type="checkbox" /> Compact layout</label>
+  <CForm :model="model" edit-mode="direct">
+    <CFormItem label="Account" :layout="compact ? 'vertical' : 'horizontal'" :hide-label="compact">
+      <CFormItem field="account" no-style>
+        <CInput v-model="model.account" aria-label="Account" />
+      </CFormItem>
+    </CFormItem>
+  </CForm>
+</template>
+```
+
+**Special environments and state sync**
+
+- **SSR async resolution order (Vue 3.2.47 vs 3.5.45)**: In SSR with Vue 3.2.47, if multiple asynchronous form items resolve in opposite orders on the server and client, updating one item can duplicate generated description IDs or associate it with another field's error (setting a stable Input `id` alone does not prevent this); the same scenario passes in Vue 3.5.45.
+- **Deferred Slider inside Shadow DOM**: Its slider and number input associate with the current form validation error or plain `help` text in an explicit error state even when the popup is teleported to `body`. To reference a `#help` slot or hints inside the shadow root, set `:popup-container="false"` or pass a container in that same root.
+- **Nested `no-style` with `read-pretty` and `KeepAlive`**: A nested `no-style` field in `read-pretty` mode hides its validation feedback, and `setFields` keeps its message out of the parent's error description so only editable siblings report errors. When `KeepAlive` deactivates a nested `no-style` field, the parent removes its error description and restores current errors (including updates via `setFields` while inactive) on reactivation.
+
+</details>
+
 ## API
 
 Use edit-mode for editing presentation and read-pretty for reading state. The internal descriptor fieldEditModeProp is not a public Form or FormItem prop.
@@ -487,7 +471,7 @@ Layout, label/content columns, styles, alignment and flex inherit from Form when
 | required          | Whether a value is required                                                                                                                                       | `boolean`                                             |       `false`       |
 | asterisk-position | Logical start/end position of the required asterisk within the field label, default start; not the form or popup position                                         | `'start' \| 'end'`                                    |      `'start'`      |
 | rules             | Field validation rules; take precedence over Form rules                                                                                                           | `FieldRule \| FieldRule[]`                            |         `-`         |
-| validate-status   | Validation state                                                                                                                                                  | `'success' \| 'warning' \| 'error' \| 'validating'`   |         `-`         |
+| validate-status   | Validation state                                                                                                                                                  | `'success' \| 'warning' \| 'danger' \| 'validating'`  |         `-`         |
 | validate-trigger  | Events that trigger validation; `clear` is emitted only by a control `clear` action and is distinct from `change`                                                 | `'change' \| 'input' \| 'focus' \| 'blur' \| 'clear'` |     `'change'`      |
 | size              | Control size; inherits from Form when omitted. Form layout still controls label appearance                                                                        | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                |         `-`         |
 | layout            | Form-item layout; inherits from Form when omitted                                                                                                                 | `'horizontal' \| 'vertical' \| 'inline'`              |         `-`         |
@@ -561,11 +545,11 @@ import {
 
 ### FieldData
 
-| Parameter | Description         | Type                                                                    | Default |
-| --------- | ------------------- | ----------------------------------------------------------------------- | :-----: |
-| value     | Field value         | `any`                                                                   |   `-`   |
-| status    | Field state         | `ValidateStatus`<br>`'error' \| 'success' \| 'warning' \| 'validating'` |   `-`   |
-| message   | Field error message | `string`                                                                |   `-`   |
+| Parameter | Description         | Type                                                                     | Default |
+| --------- | ------------------- | ------------------------------------------------------------------------ | :-----: |
+| value     | Field value         | `any`                                                                    |   `-`   |
+| status    | Field state         | `ValidateStatus`<br>`'danger' \| 'success' \| 'warning' \| 'validating'` |   `-`   |
+| message   | Field error message | `string`                                                                 |   `-`   |
 
 ### ValidatedError
 
@@ -590,12 +574,18 @@ import {
 ### useFormItem
 
 ```ts
-const useFormItem = (data: { size?: Ref<Size | undefined>; disabled?: Ref<boolean>; error?: Ref<boolean> }) => {
+const useFormItem = (data: {
+  size?: Ref<Size | undefined>
+  disabled?: Ref<boolean>
+  readonly?: Ref<boolean>
+  status?: Ref<SemanticStatus | undefined>
+}) => {
   mergedSize: Ref<Size>
   mergedDisabled: Ref<boolean>
-  mergedError: Ref<boolean>
-  feedback: Ref<string>
-  eventHandlers: Ref<FormItemEventHandler>
+  mergedReadonly: Ref<boolean>
+  mergedStatus: Ref<SemanticStatus | undefined>
+  feedback: Ref<string | undefined>
+  eventHandlers: Ref<FormItemEventHandler | undefined>
 }
 ```
 
@@ -640,16 +630,16 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-form-size-xs-height`                       | `var(--c-size-xs)`                           | `line-height`, `min-height`                                         |
 | `--c-form-size-xs-item-margin-bottom`           | `var(--c-spacing-7)`                         | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
 | `--c-form-size-xs-label-font-size`              | `var(--c-font-size-body-1)`                  | `font-size`                                                         |
-| `--c-form-status-error-bg`                      | `var(--c-color-danger-light-1)`              | `background-color`                                                  |
-| `--c-form-status-error-border-color`            | `transparent`                                | `border-color`                                                      |
-| `--c-form-status-error-focus-bg`                | `var(--c-color-bg-2)`                        | `background-color`                                                  |
-| `--c-form-status-error-focus-border-color`      | `var(--c-sys-color-content-danger)`          | `border-color`                                                      |
-| `--c-form-status-error-focus-shadow-color`      | `var(--c-color-danger-light-2)`              | `box-shadow`                                                        |
-| `--c-form-status-error-focus-shadow-size`       | `var(--c-shadow-distance-none)`              | `box-shadow`                                                        |
-| `--c-form-status-error-hover-bg`                | `var(--c-color-danger-light-2)`              | `background-color`                                                  |
-| `--c-form-status-error-hover-border-color`      | `transparent`                                | `border-color`                                                      |
-| `--c-form-status-error-tip-icon-color`          | `var(--c-sys-color-content-danger)`          | `color`                                                             |
-| `--c-form-status-error-tip-text-color`          | `var(--c-sys-color-content-danger)`          | `color`                                                             |
+| `--c-form-status-danger-bg`                     | `var(--c-color-danger-light-1)`              | `background-color`                                                  |
+| `--c-form-status-danger-border-color`           | `transparent`                                | `border-color`                                                      |
+| `--c-form-status-danger-focus-bg`               | `var(--c-color-bg-2)`                        | `background-color`                                                  |
+| `--c-form-status-danger-focus-border-color`     | `var(--c-sys-color-content-danger)`          | `border-color`                                                      |
+| `--c-form-status-danger-focus-shadow-color`     | `var(--c-color-danger-light-2)`              | `box-shadow`                                                        |
+| `--c-form-status-danger-focus-shadow-size`      | `var(--c-shadow-distance-none)`              | `box-shadow`                                                        |
+| `--c-form-status-danger-hover-bg`               | `var(--c-color-danger-light-2)`              | `background-color`                                                  |
+| `--c-form-status-danger-hover-border-color`     | `transparent`                                | `border-color`                                                      |
+| `--c-form-status-danger-tip-icon-color`         | `var(--c-sys-color-content-danger)`          | `color`                                                             |
+| `--c-form-status-danger-tip-text-color`         | `var(--c-sys-color-content-danger)`          | `color`                                                             |
 | `--c-form-status-success-bg`                    | `var(--c-color-fill-2)`                      | `background-color`                                                  |
 | `--c-form-status-success-border-color`          | `transparent`                                | `border-color`                                                      |
 | `--c-form-status-success-focus-bg`              | `var(--c-color-bg-2)`                        | `background-color`                                                  |

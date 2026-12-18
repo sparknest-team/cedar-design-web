@@ -93,7 +93,6 @@ When disabled, the palette and sliders leave the Tab order, and the inputs and f
 | show-preset               | Show preset colors                                                                            | `boolean`                              | `false`     |
 | disabled                  | Disable interaction                                                                           | `boolean`                              | `false`     |
 | status                    | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus`                       | undefined   |
-| error                     | Whether the field is in an error state; inherits FormItem when omitted                        | `boolean`                              | `false`     |
 | disabled-alpha            | Disable alpha                                                                                 | `boolean`                              | `false`     |
 | hide-trigger              | Panel only, without a trigger                                                                 | `boolean`                              | `true`      |
 | history-colors            | History colors                                                                                | `string[]`                             | `-`         |

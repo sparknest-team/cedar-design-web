@@ -1,6 +1,6 @@
 .c-field-decorator {
   .field-status(@status) {
-    &--status-@{status}:not(&--disabled):not(&--error) {
+    &--status-@{status}:not(&--disabled) {
       .c-field-decorator__placeholder {
         color: var(~'--c-field-status-@{status}-color');
       }

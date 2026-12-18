@@ -89,7 +89,6 @@ export const timeProps = {
     type: Function as PropType<(selectedHour?: number, selectedMinute?: number) => number[]>,
   },
   disableConfirm: Boolean,
-  error: { type: Boolean, default: undefined },
   timePickerProps: {
     type: Object as PropType<TimePanelPresentationProps<TimePickerProps & { class?: unknown; style?: StyleValue }>>,
     default: () => ({}),

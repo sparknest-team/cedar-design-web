@@ -1,4 +1,4 @@
-import { h, reactive } from 'vue'
+import { h, nextTick, reactive, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
 import { semanticStatuses } from '../../_utils/constant'
@@ -94,7 +94,7 @@ test('status precedence follows Control > Group > FormItem(validateStatus) and u
     props: { model, editMode: 'direct' },
     slots: {
       default: () => [
-        h(FormItem, { field: 'username', label: 'Username', required: true }, () => h(Input)),
+        h(FormItem, { field: 'username', label: 'Username', required: true, feedback: true }, () => h(Input)),
         h(FormItem, { label: 'ValidationWarning', validateStatus: 'warning' }, () => [
           h(Input),
           h(Input, { status: 'info' }),
@@ -104,7 +104,7 @@ test('status precedence follows Control > Group > FormItem(validateStatus) and u
           h(InputGroup, { status: 'tertiary' }, () => [h(Input), h(Input, { status: 'danger' })]),
         ),
         h(FormItem, { label: 'ValidationSuccess', validateStatus: 'success' }, () => h(Input)),
-        h(FormItem, { label: 'ValidationError', validateStatus: 'error' }, () => [
+        h(FormItem, { label: 'ValidationError', validateStatus: 'danger' }, () => [
           h(Input),
           h(Radio, { value: 'a' }, () => 'A'),
           h(Checkbox, { value: 'a' }, () => 'A'),
@@ -125,11 +125,17 @@ test('status precedence follows Control > Group > FormItem(validateStatus) and u
     model.username = 'Lin'
     await wrapper.vm.validate()
     await flushPromises()
+    expect(inputs[0].find('.c-field-decorator--status-success').exists()).toBe(false)
+    expect(inputs[0].find('.c-input-feedback--success').exists()).toBe(true)
+
+    wrapper.vm.setFields({ username: { status: 'success' } })
+    await flushPromises()
     expect(inputs[0].find('.c-field-decorator--status-success').exists()).toBe(true)
 
     wrapper.vm.clearValidate('username')
     await flushPromises()
     expect(inputs[0].find('.c-field-decorator--status-success').exists()).toBe(false)
+    expect(inputs[0].find('.c-input-feedback').exists()).toBe(false)
 
     expect(inputs[1].find('.c-field-decorator--status-warning').exists()).toBe(true)
     expect(inputs[1].get('input').attributes('aria-invalid')).toBeUndefined()
@@ -156,5 +162,137 @@ test('FieldDecorator omits status modifier when unset and applies all SemanticSt
     const decorated = mount(FieldDecorator, { props: { status } })
     expect(decorated.classes()).toContain(`c-field-decorator--status-${status}`)
     decorated.unmount()
+  }
+})
+
+test('validateStatus="validating" and async validation clear danger/warning border, omit control loading, and show validating feedback', async () => {
+  let resolveRule!: () => void
+  const explicitStatus = ref<'danger' | 'validating' | undefined>('danger')
+  const model = reactive({ asyncField: '', selectField: undefined, cascaderField: undefined })
+  const wrapper = mount(Form, {
+    props: { model, editMode: 'direct' },
+    slots: {
+      default: () => [
+        h(
+          FormItem,
+          {
+            field: 'asyncField',
+            label: 'Async',
+            feedback: true,
+            rules: [
+              {
+                validator: () =>
+                  new Promise<void>((resolve) => {
+                    resolveRule = resolve
+                  }),
+              },
+            ],
+          },
+          () => h(Input),
+        ),
+        h(
+          FormItem,
+          { field: 'selectField', label: 'Select', feedback: true, validateStatus: explicitStatus.value },
+          () => h(Select, { options: [{ label: 'A', value: 'a' }] }),
+        ),
+        h(
+          FormItem,
+          { field: 'cascaderField', label: 'Cascader', feedback: true, validateStatus: explicitStatus.value },
+          () => h(Cascader, { options: [{ label: 'A', value: 'a' }] }),
+        ),
+      ],
+    },
+  })
+  try {
+    const items = wrapper.findAllComponents(FormItem)
+    const [inputItem, selectItem, cascaderItem] = items
+
+    expect(selectItem.find('.c-field-decorator--status-danger').exists()).toBe(true)
+    expect(cascaderItem.find('.c-field-decorator--status-danger').exists()).toBe(true)
+
+    explicitStatus.value = 'validating'
+    await nextTick()
+    expect(selectItem.find('.c-field-decorator--status-danger').exists()).toBe(false)
+    expect(cascaderItem.find('.c-field-decorator--status-danger').exists()).toBe(false)
+    expect(selectItem.find('.c-input-feedback--validating').exists()).toBe(true)
+    expect(cascaderItem.find('.c-input-feedback--validating').exists()).toBe(true)
+    expect(selectItem.getComponent(Select).props('loading')).toBe(false)
+    expect(cascaderItem.getComponent(Cascader).props('loading')).toBe(false)
+
+    ;(wrapper.vm as any).setFields({ asyncField: { status: 'danger', message: 'Prior error' } })
+    await flushPromises()
+    expect(inputItem.find('.c-field-decorator--status-danger').exists()).toBe(true)
+    expect(inputItem.text()).toContain('Prior error')
+
+    const pending = (wrapper.vm as any).validateField('asyncField')
+    await nextTick()
+    expect(inputItem.find('.c-field-decorator--status-danger').exists()).toBe(false)
+    expect(inputItem.text()).not.toContain('Prior error')
+    expect(inputItem.find('.c-input-feedback--validating').exists()).toBe(true)
+
+    resolveRule()
+    await pending
+    await flushPromises()
+    expect(inputItem.find('.c-field-decorator--status-success').exists()).toBe(false)
+    expect(inputItem.find('.c-input-feedback--success').exists()).toBe(true)
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+test('validateStatus="danger" propagates danger and aria-invalid="true" while control status="default" overrides it', async () => {
+  const wrapper = mount(Form, {
+    props: { model: { a: '', b: '' }, editMode: 'direct' },
+    slots: {
+      default: () => [
+        h(FormItem, { field: 'a', label: 'Inherited', validateStatus: 'danger' }, () => h(Input)),
+        h(FormItem, { field: 'b', label: 'Overridden', validateStatus: 'danger' }, () =>
+          h(Input, { status: 'default' }),
+        ),
+      ],
+    },
+  })
+  try {
+    await flushPromises()
+    const inputs = wrapper.findAllComponents(Input)
+    expect(inputs[0].find('.c-field-decorator--status-danger').exists()).toBe(true)
+    expect(inputs[0].get('input').attributes('aria-invalid')).toBe('true')
+    expect(inputs[1].find('.c-field-decorator--status-danger').exists()).toBe(false)
+    expect(inputs[1].find('.c-field-decorator--status-default').exists()).toBe(true)
+    expect(inputs[1].get('input').attributes('aria-invalid')).toBeUndefined()
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+test('InputFeedback renders across all field controls when feedback=true', async () => {
+  const controls = [
+    ['Input', () => h(Input)],
+    ['Textarea', () => h(Textarea)],
+    ['InputNumber', () => h(InputNumber)],
+    ['InputTag', () => h(InputTag)],
+    ['Select', () => h(Select, { options: [{ label: 'A', value: 'a' }] })],
+    ['Cascader', () => h(Cascader, { options: [{ label: 'A', value: 'a' }] })],
+    ['TreeSelect', () => h(TreeSelect, { data: [{ key: 'a', title: 'A' }] })],
+    ['Date', () => h(DateField)],
+    ['Time', () => h(Time)],
+  ] as const
+
+  const wrapper = mount(Form, {
+    props: { model: {}, editMode: 'direct' },
+    slots: {
+      default: () =>
+        controls.map(([label, render]) => h(FormItem, { label, feedback: true, validateStatus: 'danger' }, render)),
+    },
+  })
+  try {
+    await flushPromises()
+    const items = wrapper.findAllComponents(FormItem)
+    expect(items).toHaveLength(controls.length)
+    items.forEach((item, index) => {
+      expect(item.find('.c-input-feedback--danger').exists(), controls[index][0]).toBe(true)
+    })
+  } finally {
+    wrapper.unmount()
   }
 })

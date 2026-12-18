@@ -69,13 +69,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "是否显示错误状态",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "rows",
       "description": "原生可见行数，仍受 min-height Token 约束",
       "type": "string | number",

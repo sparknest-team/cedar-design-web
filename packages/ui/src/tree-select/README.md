@@ -115,7 +115,6 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | max-tag-count | number | undefined | 已选标签展示数量上限；省略或 0 不限制。 |
 | disabled | boolean | undefined | 禁用编辑，省略时继承表单。 |
 | readonly | boolean | undefined | 只读，省略时继承表单；不等同于纯阅读。 |
-| error | boolean | undefined | 错误状态，省略时继承表单。 |
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | loading | boolean | false | 字段和候选等待反馈；暂停选择、清空、移除和确认，保留搜索及关闭。 |
 | loading-mode | 'default' / 'line' | 'default' | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 |

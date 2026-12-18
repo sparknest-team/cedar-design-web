@@ -27,11 +27,19 @@
 
 .c-grouped-date-current {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   gap: var(--c-spacing-4);
-  > button {
+  > .c-button {
     flex-shrink: 0;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-height: var(--c-button-md-height);
+    height: auto;
+    padding-block: var(--c-spacing-2);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   padding: var(--c-spacing-4) var(--c-spacing-6);
   border-top: 1px solid;

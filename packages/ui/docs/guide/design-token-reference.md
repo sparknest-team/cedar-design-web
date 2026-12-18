@@ -1328,7 +1328,6 @@ permalink: /guide/design-token-reference/
 | `--c-field-content-padding-vertical` | 公开 | `5px` | 本组件 CSS<br>`top` |
 | `--c-field-control-text-color` | 公开 | `var(--c-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--c-field-control-text-color-disabled` | 公开 | `var(--c-sys-color-content-disabled)` | 本组件 CSS<br>`-webkit-text-fill-color`, `color` |
-| `--c-field-error-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-bottom-color`, `border-color`, `color` |
 | `--c-field-focus-color` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`border-bottom-color`, `color`, `outline` |
 | `--c-field-hint-duration` | 公开 | `0.2s` | 本组件 CSS<br>`transition` |
 | `--c-field-hint-scale` | 公开 | `0.75` | 本组件 CSS<br>`font-size`, `top`, `transform` |
@@ -1351,7 +1350,7 @@ permalink: /guide/design-token-reference/
 | `--c-field-size-xl-height` | 公开 | `44px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--c-field-size-xs-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
 | `--c-field-size-xs-height` | 公开 | `24px` | 本组件 CSS<br>`flex`, `height`, `min-height`, `padding` |
-| `--c-field-status-danger-background` | 公开 | `var(--c-field-variant-filled-background-error)` | 本组件 CSS<br>`background` |
+| `--c-field-status-danger-background` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background` |
 | `--c-field-status-danger-color` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-bottom-color`, `border-color`, `color` |
 | `--c-field-status-info-background` | 公开 | `color-mix(in srgb, var(--c-field-status-info-color) 12%, var(--c-field-variant-filled-background))` | 本组件 CSS<br>`background` |
 | `--c-field-status-info-color` | 公开 | `var(--c-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
@@ -1368,7 +1367,6 @@ permalink: /guide/design-token-reference/
 | `--c-field-suffix-text-color` | 公开 | `var(--c-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--c-field-variant-filled-background` | 公开 | `var(--c-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-disabled` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background` |
-| `--c-field-variant-filled-background-error` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-focus` | 公开 | `var(--c-color-fill-3)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-background-hover` | 公开 | `var(--c-sys-color-state-hover)` | 本组件 CSS<br>`background` |
 | `--c-field-variant-filled-line-color` | 公开 | `transparent` | 本组件 CSS<br>`border-bottom` |
@@ -1376,12 +1374,10 @@ permalink: /guide/design-token-reference/
 | `--c-field-variant-outline-background` | 公开 | `transparent` | 本组件 CSS<br>`background` |
 | `--c-field-variant-outline-border-color` | 公开 | `var(--c-sys-color-border-default)` | 本组件 CSS<br>`border`, `border-color` |
 | `--c-field-variant-outline-border-color-disabled` | 公开 | `var(--c-sys-color-border-subtle)` | 本组件 CSS<br>`border-color` |
-| `--c-field-variant-outline-border-color-error` | 公开 | `var(--c-sys-color-status-danger)` | 本组件 CSS<br>`border-color` |
 | `--c-field-variant-outline-border-color-focus` | 公开 | `var(--c-sys-color-action-primary)` | 本组件 CSS<br>`border-color` |
 | `--c-field-variant-outline-border-color-hover` | 公开 | `color-mix(in srgb, var(--c-field-variant-outline-border-color) 80%, var(--c-sys-color-border-strong))` | 本组件 CSS<br>`border-color` |
 | `--c-field-variant-standard-line-color` | 公开 | `var(--c-field-blur-color)` | 本组件 CSS<br>`border-bottom` |
 | `--c-field-variant-standard-line-color-disabled` | 公开 | `var(--c-sys-color-border-subtle)` | 本组件 CSS<br>`border-bottom-color` |
-| `--c-field-variant-standard-line-color-error` | 公开 | `var(--c-field-error-color)` | 本组件 CSS<br>`border-bottom-color` |
 | `--c-field-variant-standard-line-color-focus` | 公开 | `var(--c-field-focus-color)` | 本组件 CSS<br>`border-bottom-color` |
 | `--c-field-variant-standard-line-size` | 公开 | `1px` | 本组件 CSS<br>`border-bottom` |
 | `--c-field-variant-standard-line-size-focus` | 公开 | `2px` | 本组件 CSS<br>`border-bottom-width` |
@@ -1443,16 +1439,16 @@ permalink: /guide/design-token-reference/
 | `--c-form-size-xs-height` | 公开 | `var(--c-size-xs)` | 本组件 CSS<br>`line-height`, `min-height` |
 | `--c-form-size-xs-item-margin-bottom` | 公开 | `var(--c-spacing-7)` | 本组件 CSS<br>`line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
 | `--c-form-size-xs-label-font-size` | 公开 | `var(--c-font-size-body-1)` | 本组件 CSS<br>`font-size` |
-| `--c-form-status-error-bg` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background-color` |
-| `--c-form-status-error-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-error-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
-| `--c-form-status-error-focus-border-color` | 公开 | `var(--c-sys-color-content-danger)` | 待审查，不应依赖 |
-| `--c-form-status-error-focus-shadow-color` | 公开 | `var(--c-color-danger-light-2)` | 待审查，不应依赖 |
-| `--c-form-status-error-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 待审查，不应依赖 |
-| `--c-form-status-error-hover-bg` | 公开 | `var(--c-color-danger-light-2)` | 本组件 CSS<br>`background-color` |
-| `--c-form-status-error-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--c-form-status-error-tip-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--c-form-status-error-tip-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-form-status-danger-bg` | 公开 | `var(--c-color-danger-light-1)` | 本组件 CSS<br>`background-color` |
+| `--c-form-status-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-form-status-danger-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
+| `--c-form-status-danger-focus-border-color` | 公开 | `var(--c-sys-color-content-danger)` | 待审查，不应依赖 |
+| `--c-form-status-danger-focus-shadow-color` | 公开 | `var(--c-color-danger-light-2)` | 待审查，不应依赖 |
+| `--c-form-status-danger-focus-shadow-size` | 公开 | `var(--c-shadow-distance-none)` | 待审查，不应依赖 |
+| `--c-form-status-danger-hover-bg` | 公开 | `var(--c-color-danger-light-2)` | 本组件 CSS<br>`background-color` |
+| `--c-form-status-danger-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
+| `--c-form-status-danger-tip-icon-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-form-status-danger-tip-text-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--c-form-status-success-bg` | 公开 | `var(--c-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--c-form-status-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--c-form-status-success-focus-bg` | 公开 | `var(--c-color-bg-2)` | 待审查，不应依赖 |
@@ -1627,7 +1623,7 @@ permalink: /guide/design-token-reference/
 | `--c-input-counter-color` | 公开 | `var(--c-field-suffix-text-color)` | 本组件 CSS<br>`color` |
 | `--c-input-counter-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
 | `--c-input-feedback-duration` | 公开 | `1s` | 本组件 CSS<br>`animation` |
-| `--c-input-feedback-error-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--c-input-feedback-danger-color` | 公开 | `var(--c-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--c-input-feedback-success-color` | 公开 | `var(--c-sys-color-content-success)` | 本组件 CSS<br>`color` |
 | `--c-input-feedback-validating-color` | 公开 | `var(--c-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--c-input-feedback-warning-color` | 公开 | `var(--c-sys-color-content-warning)` | 本组件 CSS<br>`color` |

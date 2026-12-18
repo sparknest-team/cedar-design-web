@@ -87,7 +87,7 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 
 `rows` 使用原生可见行数，仍受 min-height Token 约束语义。Cedar 默认允许纵向拖动；开启 `auto-size` 后关闭手动调整，并可使用 `minRows`、`maxRows` 约束高度。
 
-在 Form/FormItem 内未显式设置时，`size`、`disabled`、`readonly` 和 `error` 会继承表单状态；组件本地传入的值（包括 `false`）优先。
+在 Form/FormItem 内未显式设置时，`size`、`disabled`、`readonly` 和 `status` 会继承表单状态；组件本地传入的值优先。
 
 自动高度按实际盒模型换算，padding 和上下边框只计入一次。显式 `minRows / maxRows` 优先于主题默认最小高度，达到行数上限后内部滚动；关闭自动高度后恢复原生高度和平台默认 resize。示例并列比较两种盒模型，可填入六行并切换上限。
 
@@ -140,7 +140,6 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | readonly | 是否只读，可继承 Form | `boolean` | `-` |
 | variant | 输入框变体 | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | size | 输入框大小 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
-| error | 是否为错误状态，可继承 FormItem | `boolean` | `-` |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max-length | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `number \| { length: number; errorOnly?: boolean }` | `0` |
 | show-word-limit | 是否显示字数统计 | `boolean` | `false` |

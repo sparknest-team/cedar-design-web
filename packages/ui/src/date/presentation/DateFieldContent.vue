@@ -27,7 +27,7 @@
           ><slot name="suffix-icon" v-bind="scope"><IconCalendar /></slot
         ></template>
         <template #suffix
-          ><FeedbackIcon v-if="state.feedback.value" :type="state.feedback.value" /><slot name="suffix"
+          ><InputFeedback v-if="state.feedback.value" :status="state.feedback.value" /><slot name="suffix"
         /></template>
       </PickerField>
     </slot>
@@ -63,13 +63,13 @@
 <script setup lang="ts">
 import { computed, inject, ref, useSlots } from 'vue'
 import { IconCalendar } from '@cedar-design/icons-vue'
-import FeedbackIcon from '../../_components/FeedbackIcon.vue'
 import { fieldEditorPanel } from '../../_components/field-presentation/context'
 import { isFieldOpenClick } from '../../_components/picker-field/open-trigger'
 import PickerField from '../../_components/picker-field/PickerField.vue'
 import TemporalTrigger from '../../_components/picker-field/presentation/TemporalTrigger.vue'
 import { createNamespace } from '../../_utils/global-config'
 import { useId } from '../../_utils/vue-compat'
+import InputFeedback from '../../input/InputFeedback.vue'
 import DatePanel from '../DatePanel.vue'
 import { dateFieldPanelOptions } from '../field-panel-options'
 import type { DateFieldContentProps } from '../field-state'

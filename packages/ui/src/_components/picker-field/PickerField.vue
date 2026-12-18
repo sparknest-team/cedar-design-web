@@ -30,7 +30,7 @@
             :disabled="disabled || disabledParts[index]"
             :readonly="readonly || !editable"
             :aria-expanded="open"
-            :aria-invalid="error ? true : inputAttributes(index)['aria-invalid']"
+            :aria-invalid="status === 'danger' ? true : inputAttributes(index)['aria-invalid']"
             :aria-describedby="describeError(inputAttributes(index)['aria-describedby'])"
             :aria-haspopup="popupRole"
             role="combobox"

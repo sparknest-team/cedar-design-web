@@ -14,7 +14,7 @@ describe('ColorPicker', () => {
     expect(wrapper.find('button[aria-label^="Select color"]').exists()).toBe(true)
   })
 
-  test('supports trigger variant, error, size xl, and InputGroup variant inheritance', () => {
+  test('supports trigger variant, status, size xl, and InputGroup variant inheritance', () => {
     const defaultTrigger = mount(ColorPicker, { props: { hideTrigger: false } })
     expect(defaultTrigger.get('button.c-color-picker').classes()).toContain('c-color-picker--variant-outline')
     expect(defaultTrigger.find('.c-color-picker__border').exists()).toBe(true)
@@ -22,12 +22,12 @@ describe('ColorPicker', () => {
     defaultTrigger.unmount()
 
     const customTrigger = mount(ColorPicker, {
-      props: { hideTrigger: false, variant: 'filled', size: 'xl', error: true },
+      props: { hideTrigger: false, variant: 'filled', size: 'xl', status: 'danger' },
     })
     const btn = customTrigger.get('button.c-color-picker')
     expect(btn.classes()).toContain('c-color-picker--variant-filled')
     expect(btn.classes()).toContain('c-color-picker-size-xl')
-    expect(btn.classes()).toContain('c-color-picker--error')
+    expect(btn.classes()).toContain('c-color-picker--status-danger')
     customTrigger.unmount()
 
     const grouped = mount(() =>

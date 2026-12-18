@@ -43,10 +43,6 @@ export const colorProps = {
     type: String as PropType<SemanticStatus>,
     validator: (value: SemanticStatus) => semanticStatuses.includes(value),
   },
-  error: {
-    type: Boolean,
-    default: undefined,
-  },
   /**
    * @zh 显示颜色值
    * @en Show color value

@@ -34,10 +34,7 @@
       "type": "\"horizontal\" | \"vertical\"",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
+      "options": ["horizontal", "vertical"],
       "initial": "horizontal"
     },
     {
@@ -89,11 +86,7 @@
       "defaultValue": "undefined",
       "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
-      "options": [
-        "direct",
-        "click",
-        "dblclick"
-      ],
+      "options": ["direct", "click", "dblclick"],
       "initial": "direct"
     },
     {
@@ -161,13 +154,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "未传时继承表单错误状态",
-      "kind": "boolean"
-    },
-    {
       "name": "active-color",
       "type": "string",
       "defaultValue": "undefined",
@@ -223,12 +209,7 @@
     }
   ],
   "methodNames": [],
-  "events": [
-    "update:modelValue",
-    "change",
-    "start",
-    "end"
-  ],
+  "events": ["update:modelValue", "change", "start", "end"],
   "slotNames": [],
   "slotDefaults": {},
   "scenarios": []

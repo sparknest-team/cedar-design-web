@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { FormItemValidateStatus } from '@cedar-design/ui-vue'
+
 const status = ref<FormItemValidateStatus>('warning')
-const statuses: FormItemValidateStatus[] = ['success', 'warning', 'error', 'validating']
+const statuses: FormItemValidateStatus[] = ['success', 'warning', 'danger', 'validating']
 </script>
 
 <template>
@@ -19,5 +20,9 @@ const statuses: FormItemValidateStatus[] = ['success', 'warning', 'error', 'vali
 </template>
 
 <style scoped>
-.status-demo { display: flex; flex-direction: column; gap: 16px; }
+.status-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 </style>

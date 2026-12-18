@@ -6,7 +6,8 @@
   white-space: normal;
   overflow-wrap: anywhere;
 
-  &--break-word {
+  &--break-word,
+  &-title--break-word {
     word-break: break-all;
   }
 
@@ -118,12 +119,14 @@
     border-radius: var(~'--c-typography-code-border-radius');
   }
 
-  & blockquote {
+  & blockquote,
+  blockquote& {
     margin: 0;
     margin-bottom: 1em;
     padding-inline-start: var(~'--c-typography-blockquote-padding-left');
     background-color: var(~'--c-typography-blockquote-bg');
-    border-inline-start: var(~'--c-typography-blockquote-border-width') solid var(~'--c-typography-blockquote-border-left-color');
+    border-inline-start: var(~'--c-typography-blockquote-border-width') solid
+      var(~'--c-typography-blockquote-border-left-color');
   }
 
   & ol,
@@ -221,7 +224,9 @@
   }
 }
 
-.c-typography :is(pre, code), pre.c-typography, code.c-typography {
+.c-typography :is(pre, code),
+pre.c-typography,
+code.c-typography {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: start;

@@ -1,38 +1,6 @@
 @import './token.less';
 
-// for input & textarea
-.input-status(@status) {
-  .c-input-wrapper:not(.c-input-disabled),
-  .c-textarea-wrapper:not(.c-textarea-disabled) {
-    background-color: var(~'--c-form-status-@{status}-bg');
-    border-color: var(~'--c-form-status-@{status}-border-color');
-
-    &:hover {
-      background-color: var(~'--c-form-status-@{status}-hover-bg');
-      border-color: var(~'--c-form-status-@{status}-hover-border-color');
-    }
-  }
-}
-
-// datepicker
-.picker(@status) {
-  .c-picker:not(.c-picker-disabled) {
-    border-color: var(~'--c-form-status-@{status}-border-color');
-    background-color: var(~'--c-form-status-@{status}-bg');
-
-    &:hover {
-      border-color: var(~'--c-form-status-@{status}-hover-border-color');
-      background-color: var(~'--c-form-status-@{status}-hover-bg');
-    }
-  }
-}
-
 .validate-status (@status) {
-  .c-form-item-status-@{status} {
-    .input-status(@status);
-    .picker(@status);
-  }
-
   .c-form-item-status-@{status} {
     .c-form-item-message-help {
       color: var(~'--c-form-status-@{status}-tip-text-color');
@@ -50,7 +18,7 @@
 
 .validate-status(warning);
 
-.validate-status(error);
+.validate-status(danger);
 
 .c-form-item-control-children {
   position: relative;

@@ -86,7 +86,7 @@
       calc((var(--c-switch-local-handle) + 2 * var(--c-switch-gap)) * var(--c-switch-scale));
   }
   .status(@status) {
-    &--status-@{status}.c-switch--checked:not(.c-switch--error) {
+    &--status-@{status}.c-switch--checked {
       .c-switch__track {
         background: var(--c-switch-current-track, var(~'--c-switch-status-@{status}-color'));
       }
@@ -146,7 +146,7 @@
   &--variant-tonal:not(.c-switch--checked) &__text {
     color: var(--c-switch-tonal-text-color);
   }
-  &--variant-tonal.c-switch--checked:not(.c-switch--error) {
+  &--variant-tonal.c-switch--checked {
     .c-switch__track {
       background: var(
         --c-switch-current-track,
@@ -174,7 +174,7 @@
   &--variant-outline:not(.c-switch--checked) &__text {
     color: var(--c-switch-tonal-text-color);
   }
-  &--variant-outline.c-switch--checked:not(.c-switch--error) {
+  &--variant-outline.c-switch--checked {
     .c-switch__track {
       background: transparent;
       border-color: var(--c-switch-current-track, var(--c-switch-track-active-background));
@@ -188,7 +188,7 @@
     }
   }
   .variant-status(@status) {
-    &--variant-tonal&--status-@{status}.c-switch--checked:not(.c-switch--error) {
+    &--variant-tonal&--status-@{status}.c-switch--checked {
       .c-switch__track {
         background: var(
           --c-switch-current-track,
@@ -203,7 +203,7 @@
         color: var(~'--c-switch-status-@{status}-color');
       }
     }
-    &--variant-outline&--status-@{status}.c-switch--checked:not(.c-switch--error) {
+    &--variant-outline&--status-@{status}.c-switch--checked {
       .c-switch__track {
         background: transparent;
         border-color: var(--c-switch-current-track, var(~'--c-switch-status-@{status}-color'));
@@ -225,15 +225,15 @@
   .variant-status(success);
   .variant-status(warning);
   .variant-status(danger);
-  &--error:not(.c-switch--disabled):not(.c-switch--loading) &__handle {
+  &--status-danger:not(.c-switch--disabled):not(.c-switch--loading) &__handle {
     background: var(--c-switch-handle-background);
     color: var(--c-switch-handle-color);
   }
-  &--error:not(.c-switch--disabled):not(.c-switch--loading) &__text {
+  &--status-danger:not(.c-switch--disabled):not(.c-switch--loading) &__text {
     color: var(--c-switch-text-color);
   }
-  // Unavailable states suppress validation; error wins over variant defaults.
-  &--error:not(.c-switch--disabled):not(.c-switch--loading) &__track {
+  // Unavailable states suppress validation; danger wins over variant defaults.
+  &--status-danger:not(.c-switch--disabled):not(.c-switch--loading) &__track {
     background: var(--c-switch-track-error-background);
     border-color: var(--c-switch-track-error-background);
   }
