@@ -94,10 +94,12 @@
     margin: var(--c-nav-menu-content-gap) 0;
     background: var(--c-nav-menu-divider-color);
   }
+  &--mode-horizontal > &__list,
   &--horizontal > &__list {
     display: flex;
     align-items: stretch;
   }
+  &--mode-horizontal > &__list > &__node,
   &--horizontal > &__list > &__node {
     flex: none;
   }
@@ -121,15 +123,19 @@
   &__item.c-nav-menu--icon-only > &__icon:empty::before {
     content: '•';
   }
+  &--size-xs,
   &--xs {
     --c-nav-menu-row-height: var(--c-nav-menu-row-height-xs);
   }
+  &--size-sm,
   &--sm {
     --c-nav-menu-row-height: var(--c-nav-menu-row-height-sm);
   }
+  &--size-lg,
   &--lg {
     --c-nav-menu-row-height: var(--c-nav-menu-row-height-lg);
   }
+  &--size-xl,
   &--xl {
     --c-nav-menu-row-height: var(--c-nav-menu-row-height-xl);
   }

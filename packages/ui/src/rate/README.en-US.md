@@ -166,15 +166,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                              | Default / condition                            | Affected styles           |
 | ------------------------------------- | ---------------------------------------------- | ------------------------- |
 | `--c-rate-action-padding`             | `0px`                                          | `padding`                 |
-| `--c-rate-active-color`               | `rgb(var(--c-gold-6))`                         | `color`                   |
+| `--c-rate-active-color`               | `var(--c-gold-6)`                              | `color`                   |
 | `--c-rate-active-scale`               | `1.2`                                          | `transform`               |
 | `--c-rate-disabled-color`             | `var(--c-sys-color-content-disabled)`          | `color`                   |
 | `--c-rate-empty-color`                | `var(--c-color-fill-3)`                        | `color`                   |
 | `--c-rate-error-color`                | `var(--c-sys-color-content-danger)`            | `color`                   |
-| `--c-rate-focus-color`                | `var(--c-sys-color-action-primary)`            | `outline`                 |
-| `--c-rate-focus-offset`               | `2px`                                          | `outline-offset`          |
-| `--c-rate-focus-width`                | `2px`                                          | `outline`                 |
-| `--c-rate-gap`                        | `var(--c-spacing-4)`                           | `margin-inline-end`       |
+| `--c-rate-focus-color`                | `var(--c-sys-color-action-primary)`            | Component styling         |
+| `--c-rate-focus-offset`               | `2px`                                          | Component styling         |
+| `--c-rate-focus-width`                | `2px`                                          | Component styling         |
+| `--c-rate-gap`                        | `var(--c-sys-space-4)`                         | `margin-inline-end`       |
 | `--c-rate-min-height`                 | `var(--c-size-md)`                             | `min-height`              |
 | `--c-rate-scale-duration`             | `var(--c-transition-duration-4)`               | `animation`               |
 | `--c-rate-size`                       | `var(--c-font-size-title-3)`                   | `font-size`               |
@@ -186,7 +186,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-rate-status-success-color`       | `var(--c-sys-color-status-success)`            | `color`                   |
 | `--c-rate-status-tertiary-color`      | `var(--c-sys-color-content-tertiary)`          | `color`                   |
 | `--c-rate-status-warning-color`       | `var(--c-sys-color-status-warning)`            | `color`                   |
-| `--c-rate-transition-duration`        | `var(--c-transition-duration-2)`               | `transition`              |
+| `--c-rate-transition-duration`        | `var(--c-sys-motion-duration-standard)`        | `transition`              |
 | `--c-rate-transition-timing-function` | `var(--c-transition-timing-function-standard)` | `animation`, `transition` |
 
 </div>

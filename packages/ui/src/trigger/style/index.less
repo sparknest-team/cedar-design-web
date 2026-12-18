@@ -1,5 +1,7 @@
 @import './token.less';
 
+@trigger-arrow-tip-radius: ~'min(var(--c-trigger-arrow-radius), calc(var(--c-trigger-arrow-size) * 0.25))';
+
 .c-trigger {
   &__arrow {
     z-index: var(--c-sys-layer-behind);
@@ -8,11 +10,46 @@
     width: var(--c-trigger-arrow-size);
     height: var(--c-trigger-arrow-size);
     background-color: var(--c-trigger-arrow-background);
-    border-radius: var(--c-trigger-arrow-radius);
+    border-radius: @trigger-arrow-tip-radius;
     pointer-events: none;
   }
-}
 
+  &__popup[trigger-placement^='top'] &__arrow,
+  &__popup&--placement-top &__arrow,
+  &__popup&--placement-top-start &__arrow,
+  &__popup&--placement-top-end &__arrow {
+    border-top: none;
+    border-left: none;
+    border-radius: 0 0 @trigger-arrow-tip-radius 0;
+  }
+
+  &__popup[trigger-placement^='bottom'] &__arrow,
+  &__popup&--placement-bottom &__arrow,
+  &__popup&--placement-bottom-start &__arrow,
+  &__popup&--placement-bottom-end &__arrow {
+    border-right: none;
+    border-bottom: none;
+    border-radius: @trigger-arrow-tip-radius 0 0 0;
+  }
+
+  &__popup[trigger-placement^='left'] &__arrow,
+  &__popup&--placement-left &__arrow,
+  &__popup&--placement-left-start &__arrow,
+  &__popup&--placement-left-end &__arrow {
+    border-bottom: none;
+    border-left: none;
+    border-radius: 0 @trigger-arrow-tip-radius 0 0;
+  }
+
+  &__popup[trigger-placement^='right'] &__arrow,
+  &__popup&--placement-right &__arrow,
+  &__popup&--placement-right-start &__arrow,
+  &__popup&--placement-right-end &__arrow {
+    border-top: none;
+    border-right: none;
+    border-radius: 0 0 0 @trigger-arrow-tip-radius;
+  }
+}
 
 .trigger-fade-enter-active,
 .trigger-fade-leave-active,
@@ -27,5 +64,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trigger-fade-enter-active, .trigger-fade-leave-active, .trigger-fade-appear-active { transition: none; }
+  .trigger-fade-enter-active,
+  .trigger-fade-leave-active,
+  .trigger-fade-appear-active {
+    transition: none;
+  }
 }

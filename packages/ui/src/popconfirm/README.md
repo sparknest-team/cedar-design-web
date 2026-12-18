@@ -124,25 +124,26 @@ import { Popconfirm, type PopconfirmProps, type PopconfirmInstance } from '@ceda
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--c-popconfirm-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--c-popconfirm-border-color` | `var(--c-color-neutral-3)` | `border` |
-| `--c-popconfirm-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
-| `--c-popconfirm-border-width` | `var(--c-border-width-1)` | `border` |
-| `--c-popconfirm-box-shadow` | `var(--c-shadow2-down)` | `box-shadow` |
-| `--c-popconfirm-button-margin-left` | `var(--c-spacing-4)` | `margin-inline-start` |
-| `--c-popconfirm-content-bg` | `var(--c-color-bg-popup)` | `background-color` |
+| `--c-popconfirm-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-popconfirm-border-width` | `var(--c-sys-popup-border-width)` | `border` |
+| `--c-popconfirm-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
+| `--c-popconfirm-button-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
+| `--c-popconfirm-content-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-popconfirm-content-text-color` | `var(--c-color-text-2)` | `color` |
-| `--c-popconfirm-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-popconfirm-icon-margin-right` | `var(--c-spacing-4)` | `margin-inline-end` |
+| `--c-popconfirm-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-popconfirm-icon-margin-right` | `var(--c-sys-space-4)` | `margin-inline-end` |
 | `--c-popconfirm-line-height` | `var(--c-line-height)` | `height`, `line-height` |
-| `--c-popconfirm-padding-horizontal` | `var(--c-spacing-7)` | `padding` |
-| `--c-popconfirm-padding-vertical` | `var(--c-spacing-7)` | `padding` |
+| `--c-popconfirm-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
+| `--c-popconfirm-padding-vertical` | `var(--c-sys-space-6)` | `padding` |
 | `--c-popconfirm-status-danger-title-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-popconfirm-status-info-title-icon-color` | `var(--c-sys-color-content-info)` | `color` |
 | `--c-popconfirm-status-success-title-icon-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-popconfirm-title-font-size` | `var(--c-font-size-body-3)` | `font-size`, `height` |
+| `--c-popconfirm-title-font-size` | `var(--c-sys-font-size-md)` | `font-size`, `height` |
 | `--c-popconfirm-title-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-popconfirm-title-icon-size` | `18px` | `font-size` |
-| `--c-popconfirm-title-margin-bottom` | `var(--c-spacing-7)` | `margin-bottom` |
+| `--c-popconfirm-title-margin-bottom` | `var(--c-sys-space-6)` | `margin-bottom` |
 | `--c-popconfirm-title-text-color` | `var(--c-color-text-1)` | `color` |
 
 </div>

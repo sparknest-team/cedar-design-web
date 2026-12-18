@@ -149,12 +149,12 @@ Dividers follow Card and are disabled by default. Enable them separately with `t
 
 ### Drawer Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | Drawer content. | — |
-| `header` | Replace the header. | — |
-| `title` | Customize the title. | — |
-| `footer` | Customize footer actions. | `{ confirm, cancel, close }` |
+| Slot      | Description               | Arguments                    |
+| --------- | ------------------------- | ---------------------------- |
+| `default` | Drawer content.           | —                            |
+| `header`  | Replace the header.       | —                            |
+| `title`   | Customize the title.      | —                            |
+| `footer`  | Customize footer actions. | `{ confirm, cancel, close }` |
 
 Footer confirm/cancel/close, built-in controls, overlay and Escape are beforeClose requests; instance confirm()/cancel() are guarded too. Instance close(), Drawer.open() handle close() and parent open=false are direct commands for completion or explicit exit, bypassing the guard without extra confirm/cancel. Controlled close() still only requests update:open(false); a rejecting parent remains authoritative. Direct closing aborts pending guards and invalidates late results. close() returns void and does not await leave; use closed/onClosed for completion.
 
@@ -190,23 +190,26 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                | Default / condition                            | Affected styles               |
 | --------------------------------------- | ---------------------------------------------- | ----------------------------- |
+| `--c-drawer-backdrop-filter`            | `var(--c-sys-backdrop-filter-popup)`           | `backdrop-filter`             |
 | `--c-drawer-bg`                         | `var(--c-sys-color-surface-raised)`            | `background-color`            |
 | `--c-drawer-border-color`               | `var(--c-sys-color-border-default)`            | `border-bottom`, `border-top` |
-| `--c-drawer-border-width`               | `var(--c-border-width-1)`                      | `border-bottom`, `border-top` |
-| `--c-drawer-close-btn-margin-left`      | `var(--c-spacing-4)`                           | `margin-inline-start`         |
+| `--c-drawer-border-radius`              | `0px`                                          | `border-radius`               |
+| `--c-drawer-border-width`               | `var(--c-sys-popup-border-width)`              | `border-bottom`, `border-top` |
+| `--c-drawer-box-shadow`                 | `var(--c-sys-shadow-lg)`                       | `box-shadow`                  |
+| `--c-drawer-close-btn-margin-left`      | `var(--c-sys-space-4)`                         | `margin-inline-start`         |
 | `--c-drawer-close-icon-font-size`       | `var(--c-size-3)`                              | `font-size`                   |
-| `--c-drawer-content-padding-vertical`   | `var(--c-spacing-6)`                           | `padding`                     |
+| `--c-drawer-content-padding-vertical`   | `var(--c-sys-space-5)`                         | `padding`                     |
 | `--c-drawer-content-text-color`         | `var(--c-sys-color-content-primary)`           | `color`                       |
-| `--c-drawer-footer-button-margin-left`  | `var(--c-spacing-6)`                           | `margin-inline-start`         |
-| `--c-drawer-footer-padding-vertical`    | `var(--c-spacing-7)`                           | `padding`                     |
+| `--c-drawer-footer-button-margin-left`  | `var(--c-sys-space-5)`                         | `margin-inline-start`         |
+| `--c-drawer-footer-padding-vertical`    | `var(--c-sys-space-6)`                         | `padding`                     |
 | `--c-drawer-header-font-size`           | `var(--c-font-size-title-1)`                   | `font-size`                   |
-| `--c-drawer-header-font-weight`         | `var(--c-font-weight-500)`                     | `font-weight`                 |
+| `--c-drawer-header-font-weight`         | `var(--c-sys-font-weight-medium)`              | `font-weight`                 |
 | `--c-drawer-header-height`              | `var(--c-size-12)`                             | `height`                      |
 | `--c-drawer-header-text-color`          | `var(--c-sys-color-content-primary)`           | `color`                       |
 | `--c-drawer-line-height`                | `var(--c-line-height)`                         | `line-height`                 |
 | `--c-drawer-overlay-bg`                 | `var(--c-sys-color-scrim)`                     | `background-color`            |
-| `--c-drawer-padding-horizontal`         | `var(--c-spacing-7)`                           | `padding`                     |
-| `--c-drawer-transition-duration`        | `var(--c-transition-duration-3)`               | `transition`                  |
+| `--c-drawer-padding-horizontal`         | `var(--c-sys-space-6)`                         | `padding`                     |
+| `--c-drawer-transition-duration`        | `var(--c-sys-motion-duration-slow)`            | `transition`                  |
 | `--c-drawer-transition-timing-function` | `var(--c-transition-timing-function-standard)` | `transition`                  |
 | `--c-drawer-z-index`                    | `var(--c-z-index-drawer)`                      | `z-index`                     |
 

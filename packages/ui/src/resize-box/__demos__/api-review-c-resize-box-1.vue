@@ -50,13 +50,13 @@ import __apiReviewRawConfig from './api-review-c-resize-box-1.config.json'
 .resizebox-demo::after {
   width: 6px;
   height: 6px;
-  border: 1px solid rgb(var(--brand-6));
+  border: 1px solid var(--brand-6);
   content: '';
 }
 
 .resizebox-demo-line {
   flex: 1;
-  background-color: rgb(var(--brand-6));
+  background-color: var(--brand-6);
 }
 
 .resizebox-demo-vertical {

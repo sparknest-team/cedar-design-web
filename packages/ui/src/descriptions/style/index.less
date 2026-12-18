@@ -33,7 +33,10 @@
   }
 
   &-size-@{size}&-border&-layout-inline-vertical &-item {
-    padding: calc(var(~'--c-descriptions-border-item-size-@{size}-padding-vertical') + var(~'--c-descriptions-inline-vertical-padding-extra'))
+    padding: calc(
+        var(~'--c-descriptions-border-item-size-@{size}-padding-vertical') +
+          var(~'--c-descriptions-inline-vertical-padding-extra')
+      )
       var(~'--c-descriptions-border-item-size-@{size}-padding-horizontal');
   }
 }
@@ -167,18 +170,24 @@
   }
 
   &-border&-layout-inline-vertical &-item {
-    padding: calc(var(~'--c-descriptions-border-item-size-md-padding-vertical') + var(~'--c-descriptions-inline-vertical-padding-extra'))
+    padding: calc(
+        var(~'--c-descriptions-border-item-size-md-padding-vertical') +
+          var(~'--c-descriptions-inline-vertical-padding-extra')
+      )
       var(~'--c-descriptions-border-item-size-md-padding-horizontal');
   }
 
   &-border &-body {
     overflow: hidden;
-    border: var(~'--c-descriptions-border-width') var(~'--c-descriptions-border-style') var(~'--c-descriptions-border-color');
+    border: var(~'--c-descriptions-border-width') var(~'--c-descriptions-border-style')
+      var(~'--c-descriptions-border-color');
     border-radius: var(~'--c-descriptions-border-radius');
+    box-shadow: var(--c-descriptions-box-shadow);
   }
 
   &-border &-row:not(:last-child) {
-    border-bottom: var(~'--c-descriptions-border-width') var(~'--c-descriptions-border-style') var(~'--c-descriptions-border-color');
+    border-bottom: var(~'--c-descriptions-border-width') var(~'--c-descriptions-border-style')
+      var(~'--c-descriptions-border-color');
   }
 
   &-border &-table &-item,
@@ -186,7 +195,8 @@
   &-border &-table &-item-value-block {
     padding: var(~'--c-descriptions-border-item-size-md-padding-vertical')
       var(~'--c-descriptions-border-item-size-md-padding-horizontal');
-    border-inline-end: var(~'--c-descriptions-border-width') var(~'--c-descriptions-border-style') var(~'--c-descriptions-border-color');
+    border-inline-end: var(~'--c-descriptions-border-width') var(~'--c-descriptions-border-style')
+      var(~'--c-descriptions-border-color');
   }
 
   &-border &-table &-item-label-block {

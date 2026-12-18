@@ -22,7 +22,12 @@
       <template v-for="item in 2" :key="item">
         <c-radio :value="item">
           <template #radio="{ checked }">
-            <c-space wrap align="flex-start" class="custom-radio-card" :class="{ 'custom-radio-card-checked': checked }">
+            <c-space
+              wrap
+              align="flex-start"
+              class="custom-radio-card"
+              :class="{ 'custom-radio-card-checked': checked }"
+            >
               <div class="custom-radio-card-mask">
                 <div class="custom-radio-card-mask-dot" />
               </div>
@@ -38,8 +43,7 @@
   </div>
 </template>
 
-<script lang="ts">
-</script>
+<script lang="ts"></script>
 <style scoped>
 .custom-radio-card {
   padding: 10px 16px;
@@ -77,7 +81,7 @@
 .custom-radio-card-checked,
 .custom-radio-card:hover .custom-radio-card-mask,
 .custom-radio-card-checked .custom-radio-card-mask {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--primary-6);
 }
 
 .custom-radio-card-checked {
@@ -86,10 +90,10 @@
 
 .custom-radio-card:hover .custom-radio-card-title,
 .custom-radio-card-checked .custom-radio-card-title {
-  color: rgb(var(--primary-6));
+  color: var(--primary-6);
 }
 
 .custom-radio-card-checked .custom-radio-card-mask-dot {
-  background-color: rgb(var(--primary-6));
+  background-color: var(--primary-6);
 }
 </style>

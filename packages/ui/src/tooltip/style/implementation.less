@@ -9,7 +9,10 @@
     text-align: start;
     overflow-wrap: anywhere;
     background-color: var(--c-tooltip-background);
+    border: var(--c-tooltip-border-width) solid var(--c-tooltip-border-color);
     border-radius: var(--c-tooltip-border-radius);
+    box-shadow: var(--c-tooltip-box-shadow);
+    backdrop-filter: var(--c-tooltip-backdrop-filter);
     opacity: var(--c-tooltip-opacity);
   }
 
@@ -20,15 +23,30 @@
   }
 
   &__content&--status-primary,
-  &__arrow&--status-primary { color: var(--c-tooltip-status-primary-text-color); background-color: var(--c-tooltip-status-primary-background); }
+  &__arrow&--status-primary {
+    color: var(--c-tooltip-status-primary-text-color);
+    background-color: var(--c-tooltip-status-primary-background);
+  }
   &__content&--status-info,
-  &__arrow&--status-info { color: var(--c-tooltip-status-info-text-color); background-color: var(--c-tooltip-status-info-background); }
+  &__arrow&--status-info {
+    color: var(--c-tooltip-status-info-text-color);
+    background-color: var(--c-tooltip-status-info-background);
+  }
   &__content&--status-success,
-  &__arrow&--status-success { color: var(--c-tooltip-status-success-text-color); background-color: var(--c-tooltip-status-success-background); }
+  &__arrow&--status-success {
+    color: var(--c-tooltip-status-success-text-color);
+    background-color: var(--c-tooltip-status-success-background);
+  }
   &__content&--status-warning,
-  &__arrow&--status-warning { color: var(--c-tooltip-status-warning-text-color); background-color: var(--c-tooltip-status-warning-background); }
+  &__arrow&--status-warning {
+    color: var(--c-tooltip-status-warning-text-color);
+    background-color: var(--c-tooltip-status-warning-background);
+  }
   &__content&--status-danger,
-  &__arrow&--status-danger { color: var(--c-tooltip-status-danger-text-color); background-color: var(--c-tooltip-status-danger-background); }
+  &__arrow&--status-danger {
+    color: var(--c-tooltip-status-danger-text-color);
+    background-color: var(--c-tooltip-status-danger-background);
+  }
 
   &--size-xs {
     padding: var(--c-tooltip-size-xs-padding-vertical) var(--c-tooltip-size-xs-padding-horizontal);
@@ -43,7 +61,9 @@
 
   &-enter-active,
   &-leave-active {
-    transition: opacity var(--c-tooltip-animation-duration), transform var(--c-tooltip-animation-duration);
+    transition:
+      opacity var(--c-tooltip-animation-duration),
+      transform var(--c-tooltip-animation-duration);
   }
 }
 
@@ -53,4 +73,3 @@
     transition-duration: 0ms;
   }
 }
-

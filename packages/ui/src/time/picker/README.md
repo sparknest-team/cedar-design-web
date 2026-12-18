@@ -155,21 +155,21 @@ import { TimePicker, type TimePickerInstance, type TimePickerProps } from '@ceda
 | `--c-time-picker-cell-font-size`                       | `var(--c-font-size-body-3)` | `font-size`                                                  |
 | `--c-time-picker-cell-font-weight`                     | `var(--c-font-weight-500)`  | `font-weight`                                                |
 | `--c-time-picker-cell-font-weight-active`              | `var(--c-font-weight-500)`  | `font-weight`                                                |
-| `--c-time-picker-cell-height`                          | `var(--c-size-6)`           | `height`, `line-height`                                      |
+| `--c-time-picker-cell-height`                          | `var(--c-size-6)`           | `height`, `line-height`, `padding-block`                     |
 | `--c-time-picker-cell-padding-left`                    | `var(--c-spacing-9)`        | `padding-inline-start`                                       |
-| `--c-time-picker-cell-spacing`                         | `var(--c-spacing-2)`        | `height`, `padding`                                          |
+| `--c-time-picker-cell-spacing`                         | `var(--c-spacing-2)`        | `height`, `padding`, `padding-block`                         |
 | `--c-time-picker-cell-text-color`                      | `var(--c-color-text-1)`     | `color`                                                      |
 | `--c-time-picker-cell-text-color-disabled`             | `var(--c-color-text-4)`     | `color`                                                      |
-| `--c-time-picker-column-height`                        | `224px`                     | `height`                                                     |
+| `--c-time-picker-column-height`                        | `224px`                     | `block-size`, `height`, `padding-block`                      |
 | `--c-time-picker-column-width`                         | `var(--c-size-16)`          | `width`                                                      |
 | `--c-time-picker-footer-extra-font-size`               | `var(--c-font-size-body-1)` | `font-size`                                                  |
 | `--c-time-picker-footer-padding`                       | `var(--c-spacing-4)`        | `padding`                                                    |
-| `--c-time-picker-popover-body-reserve`                 | `128px`                     | `height`                                                     |
-| `--c-time-picker-popover-column-max-height`            | `224px`                     | `height`                                                     |
-| `--c-time-picker-popover-gap`                          | `32px`                      | `max-width`                                                  |
+| `--c-time-picker-popover-body-reserve`                 | `128px`                     | `block-size`, `height`, `padding-block`                      |
+| `--c-time-picker-popover-column-max-height`            | `224px`                     | `block-size`, `height`, `padding-block`                      |
+| `--c-time-picker-popover-gap`                          | `32px`                      | `max-width`, `min-inline-size`                               |
 | `--c-time-picker-range-gap`                            | `var(--c-spacing-6)`        | `gap`                                                        |
 | `--c-time-picker-range-next-day-font-size`             | `var(--c-font-size-body-1)` | `font-size`                                                  |
-| `--c-time-picker-range-panel-title-gap`                | `var(--c-spacing-3)`        | `gap`                                                        |
+| `--c-time-picker-range-panel-title-gap`                | `var(--c-spacing-3)`        | 组件样式                                                     |
 | `--c-time-picker-range-panel-title-line-height`        | `22px`                      | `line-height`                                                |
 | `--c-time-picker-range-panel-title-padding-horizontal` | `var(--c-spacing-6)`        | `padding`                                                    |
 | `--c-time-picker-range-panel-title-padding-vertical`   | `var(--c-spacing-3)`        | `padding`                                                    |

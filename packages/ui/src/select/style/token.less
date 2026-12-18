@@ -1,49 +1,38 @@
-@import "../../style/theme/local-scope.less";
+@import '../../style/theme/local-scope.less';
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  /**********************************************
-   * Popup Box
-   **********************************************/
-  --c-select-popup-max-height: 200px;
-  --c-select-popup-border-radius: var(--c-sys-radius-lg);
-  --c-select-popup-padding-vertical: var(--c-sys-space-2);
-  --c-select-popup-font-size: var(~'--c-sys-font-size-md');
-  --c-select-popup-bg: var(~'--c-sys-color-surface-overlay');
-  --c-select-popup-border-color: var(--c-sys-color-border-subtle);
-  --c-select-popup-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-
-  /**********************************************
-   * Popup Options
-   * status: default / disabled / selected / hover
-   **********************************************/
-  --c-select-popup-option-height: 36px;
-  --c-select-popup-option-font-weight-selected: var(~'--c-sys-font-weight-medium');
-  --c-select-popup-option-padding-horizontal: var(--c-sys-space-4);
-  --c-select-popup-padding-horizontal: 0;
-  --c-select-popup-option-border-radius: 0;
-
-  --c-select-popup-option-bg: transparent;
-  --c-select-popup-option-bg-hover: var(~'--c-sys-color-state-hover');
-  --c-select-popup-option-bg-selected: transparent;
-  --c-select-popup-option-bg-selected-hover: var(--c-select-popup-option-bg-hover);
-  --c-select-popup-option-bg-disabled: transparent;
-
-  --c-select-popup-option-text-color: var(~'--c-sys-color-content-primary');
-  --c-select-popup-option-text-color-hover: var(~'--c-sys-color-content-primary');
-  --c-select-popup-option-text-color-selected: var(--c-sys-color-action-primary);
-  --c-select-popup-option-text-color-disabled: var(~'--c-sys-color-content-disabled');
-
-  --c-select-popup-option-check-color: var(--c-sys-color-action-primary);
-  --c-select-popup-option-check-size: var(--c-sys-font-size-md);
-  --c-select-popup-option-check-gap: var(--c-sys-space-4);
-
-  // option group title
+  --c-select-popup-bg: var(--c-sys-color-surface-overlay);
+  --c-select-popup-border-color: var(--c-sys-popup-border-color);
+  --c-select-popup-border-radius: var(--c-sys-popup-radius);
+  --c-select-popup-box-shadow: var(--c-sys-popup-shadow);
+  --c-select-popup-font-size: var(--c-sys-font-size-md);
+  --c-select-popup-group-title-font-size: var(--c-sys-font-size-xs);
   --c-select-popup-group-title-height: 20px;
   --c-select-popup-group-title-padding-horizontal: var(--c-select-popup-option-padding-horizontal);
   --c-select-popup-group-title-padding-top: var(--c-sys-space-4);
-  --c-select-popup-group-title-font-size: var(~'--c-sys-font-size-xs');
-  --c-select-popup-group-title-text-color: var(~'--c-sys-color-content-secondary');
-
-  --c-select-popup-option-suffix-icon-margin-left: var(--c-sys-space-5);
+  --c-select-popup-group-title-text-color: var(--c-sys-color-content-secondary);
   --c-select-popup-loading-min-height: 50px;
+  --c-select-popup-max-height: 200px;
+  --c-select-popup-option-bg: transparent;
+  --c-select-popup-option-bg-disabled: transparent;
+  --c-select-popup-option-bg-hover: var(--c-sys-option-background-hover);
+  --c-select-popup-option-bg-selected: var(--c-sys-option-background-selected);
+  --c-select-popup-option-bg-selected-hover: var(--c-sys-option-background-selected);
+  --c-select-popup-option-border-radius: var(--c-sys-option-radius);
+  --c-select-popup-option-check-color: var(--c-sys-color-content-accent);
+  --c-select-popup-option-check-gap: var(--c-sys-space-4);
+  --c-select-popup-option-check-size: var(--c-sys-font-size-md);
+  --c-select-popup-option-font-weight-selected: var(--c-sys-font-weight-medium);
+  --c-select-popup-option-height: 36px;
   --c-select-popup-option-icon-margin-right: var(--c-sys-space-4);
+  --c-select-popup-option-padding-horizontal: var(--c-sys-space-4);
+  --c-select-popup-option-suffix-icon-margin-left: var(--c-sys-space-5);
+  --c-select-popup-option-text-color: var(--c-sys-color-content-primary);
+  --c-select-popup-option-text-color-disabled: var(--c-sys-color-content-disabled);
+  --c-select-popup-option-text-color-hover: var(--c-sys-color-content-primary);
+  --c-select-popup-option-text-color-selected: var(--c-sys-color-action-primary);
+  --c-select-popup-padding-horizontal: 0;
+  --c-select-popup-padding-vertical: var(--c-sys-space-2);
+  --c-select-popup-border-width: var(--c-sys-popup-border-width);
+  --c-select-popup-backdrop-filter: var(--c-sys-backdrop-filter-popup);
 }

@@ -14,13 +14,13 @@ Cedar 色阶以 CSS 变量提供，前缀一律 `--c-*`（与 Maple 的 `--mp-*`
 通道值为 `R, G, B`，使用时包一层 `rgb()` / `rgba()`：
 
 ```css
-color: rgb(var(--c-primary-6));
-background: rgba(var(--c-primary-6), 0.12);
+color: var(--c-primary-6);
+background: color-mix(in srgb, var(--c-primary-6) 12%, transparent);
 ```
 
 ```html
-<div style="background: rgb(var(--c-primary-6)); color: #fff">primary-6</div>
-<div style="background: rgb(var(--c-success-6)); color: #fff">success-6</div>
+<div style="background: var(--c-primary-6); color: #fff">primary-6</div>
+<div style="background: var(--c-success-6); color: #fff">success-6</div>
 ```
 
 定制主色示例：

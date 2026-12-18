@@ -115,8 +115,8 @@ const options: ScrollbarProps = {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-scrollbar-thumb-bar-bg-color` | `var(--c-sys-color-border-default)` | `background-color` |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | `var(--c-sys-color-border-strong)` | `background-color` |
+| `--c-scrollbar-thumb-bar-bg-color` | `var(--c-sys-color-border-subtle)` | `background-color` |
+| `--c-scrollbar-thumb-bar-bg-color-hover` | `var(--c-sys-color-border-default)` | `background-color` |
 | `--c-scrollbar-thumb-bar-border-radius` | `6px` | `border-radius` |
 | `--c-scrollbar-thumb-bar-size` | `9px` | `height`, `margin`, `width` |
 | `--c-scrollbar-track-bg-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
@@ -130,7 +130,7 @@ const options: ScrollbarProps = {
 
 ```css
 .component-theme {
-  --c-scrollbar-thumb-bar-bg-color: var(--c-sys-color-border-default);
+  --c-scrollbar-thumb-bar-bg-color: var(--c-sys-color-border-subtle);
 }
 ```
 

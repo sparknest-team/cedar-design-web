@@ -115,20 +115,20 @@ import { Statistic, type StatisticProps, type StatisticInstance } from '@cedar-d
 | --- | --- | --- |
 | `--c-statistic-decimal-font-size` | `inherit` | `font-size` |
 | `--c-statistic-extra-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-statistic-extra-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-statistic-extra-margin-top` | `var(--c-spacing-4)` | `margin-top` |
+| `--c-statistic-extra-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-statistic-extra-margin-top` | `var(--c-sys-space-4)` | `margin-top` |
 | `--c-statistic-prefix-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-statistic-prefix-font-size` | `14px` | `font-size` |
-| `--c-statistic-prefix-spacing` | `var(--c-spacing-1)` | `margin-inline-end` |
+| `--c-statistic-prefix-spacing` | `var(--c-sys-space-1)` | `margin-inline-end` |
 | `--c-statistic-suffix-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-statistic-suffix-font-size` | `14px` | `font-size` |
-| `--c-statistic-suffix-spacing` | `var(--c-spacing-1)` | `margin-inline-start` |
+| `--c-statistic-suffix-spacing` | `var(--c-sys-space-1)` | `margin-inline-start` |
 | `--c-statistic-title-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-statistic-title-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-statistic-title-margin-bottom` | `var(--c-spacing-4)` | `margin-bottom` |
+| `--c-statistic-title-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-statistic-title-margin-bottom` | `var(--c-sys-space-4)` | `margin-bottom` |
 | `--c-statistic-value-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-statistic-value-font-size` | `26px` | `font-size` |
-| `--c-statistic-value-font-weight` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-statistic-value-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 
 </div>
 

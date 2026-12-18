@@ -213,7 +213,7 @@ import { InputNumber, type InputNumberProps, type InputNumberInstance } from '@c
 | `--c-input-number-addon-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-input-number-addon-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-input-number-border-radius` | `var(--c-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-input-number-border-width` | `1px` | `border`, `border-inline-end`, `border-inline-start`, `border-top`, `outline`, `outline-offset` |
+| `--c-input-number-border-width` | `1px` | `border`, `border-bottom`, `border-end-end-radius`, `border-end-start-radius`, `border-inline-end`, `border-inline-start`, `border-start-end-radius`, `border-start-start-radius`, `border-top`, `margin-inline-start` |
 | `--c-input-number-caret-color` | `var(--c-field-caret-color)` | `caret-color` |
 | `--c-input-number-size-lg-step-button-width` | `var(--c-sys-control-height-lg)` | `width` |
 | `--c-input-number-size-md-step-button-width` | `var(--c-sys-control-height-md)` | `width` |

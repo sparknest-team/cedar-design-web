@@ -160,10 +160,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                            | Default / condition                    | Affected styles                                                         |
 | ----------------------------------- | -------------------------------------- | ----------------------------------------------------------------------- |
-| `--c-slider-active-color`           | `var(--c-sys-color-action-primary)`    | `background`                                                            |
+| `--c-slider-active-color`           | `var(--c-sys-color-accent)`            | `background`                                                            |
 | `--c-slider-control-height`         | `var(--c-sys-control-height-md)`       | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--c-slider-disabled-color`         | `var(--c-sys-color-content-disabled)`  | `background`, `border-color`                                            |
-| `--c-slider-error-color`            | `var(--c-sys-color-content-danger)`    | `background`, `border-color`                                            |
+| `--c-slider-error-color`            | `var(--c-sys-color-content-danger)`    | Component styling                                                       |
 | `--c-slider-font-size`              | `var(--c-sys-font-size-sm)`            | `font-size`                                                             |
 | `--c-slider-gap`                    | `var(--c-sys-space-4)`                 | `bottom`, `gap`, `left`, `padding`                                      |
 | `--c-slider-input-width`            | `80px`                                 | `width`                                                                 |
@@ -177,7 +177,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-slider-status-tertiary-color`  | `var(--c-sys-color-content-tertiary)`  | `background`, `border-color`                                            |
 | `--c-slider-status-warning-color`   | `var(--c-sys-color-status-warning)`    | `background`, `border-color`                                            |
 | `--c-slider-text-color`             | `var(--c-sys-color-content-secondary)` | `color`                                                                 |
-| `--c-slider-thumb-border-color`     | `var(--c-sys-color-action-primary)`    | `border`                                                                |
+| `--c-slider-thumb-border-color`     | `var(--c-sys-color-accent)`            | `border`                                                                |
+| `--c-slider-thumb-border-width`     | `2px`                                  | `border`                                                                |
 | `--c-slider-thumb-color`            | `var(--c-sys-color-surface-default)`   | `background`                                                            |
 | `--c-slider-thumb-size`             | `16px`                                 | `height`, `width`                                                       |
 | `--c-slider-tooltip-background`     | `var(--c-sys-color-surface-tooltip)`   | `background`                                                            |
@@ -192,7 +193,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-slider-active-color: var(--c-sys-color-action-primary);
+  --c-slider-active-color: var(--c-sys-color-accent);
 }
 ```
 

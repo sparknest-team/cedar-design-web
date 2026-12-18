@@ -97,8 +97,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                 | Default / condition                 | Affected styles                                                                 |
 | ---------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------- |
-| `--c-scrollbar-thumb-bar-bg-color`       | `var(--c-sys-color-border-default)` | `background-color`                                                              |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | `var(--c-sys-color-border-strong)`  | `background-color`                                                              |
+| `--c-scrollbar-thumb-bar-bg-color`       | `var(--c-sys-color-border-subtle)`  | `background-color`                                                              |
+| `--c-scrollbar-thumb-bar-bg-color-hover` | `var(--c-sys-color-border-default)` | `background-color`                                                              |
 | `--c-scrollbar-thumb-bar-border-radius`  | `6px`                               | `border-radius`                                                                 |
 | `--c-scrollbar-thumb-bar-size`           | `9px`                               | `height`, `margin`, `width`                                                     |
 | `--c-scrollbar-track-bg-color`           | `var(--c-sys-color-surface-muted)`  | `background-color`                                                              |
@@ -112,7 +112,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-scrollbar-thumb-bar-bg-color: var(--c-sys-color-border-default);
+  --c-scrollbar-thumb-bar-bg-color: var(--c-sys-color-border-subtle);
 }
 ```
 

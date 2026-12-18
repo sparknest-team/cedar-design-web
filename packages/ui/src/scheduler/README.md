@@ -1078,9 +1078,9 @@ import {
 | `--c-scheduler-editor-width` | `440px` | 组件样式 |
 | `--c-scheduler-event-accent-color` | `var(--c-scheduler-event-color)` | `border-inline-start` |
 | `--c-scheduler-event-accent-width` | `3px` | `border-inline-start` |
-| `--c-scheduler-event-background` | `var(--c-color-primary-light-1)` | `background`, `background-color`, `background-image` |
+| `--c-scheduler-event-background` | `var(--c-sys-color-state-selected)` | `background`, `background-color`, `background-image` |
 | `--c-scheduler-event-background-image` | `linear-gradient(var(--c-scheduler-event-background), var(--c-scheduler-event-background))` | `background-image` |
-| `--c-scheduler-event-color` | `rgb(var(--c-primary-6))` | `background-image`, `border-inline-start`, `color` |
+| `--c-scheduler-event-color` | `var(--c-primary-6)` | `background-image`, `border-inline-start`, `color` |
 | `--c-scheduler-event-font-size` | `12px` | `font-size` |
 | `--c-scheduler-event-gap` | `2px` | `gap`, `height`, `margin-bottom`, `padding`, `top` |
 | `--c-scheduler-event-min-height` | `20px` | `min-height`, `min-width` |
@@ -1115,13 +1115,13 @@ import {
 | `--c-scheduler-resize-height` | `6px` | `height`, `width` |
 | `--c-scheduler-resource-width` | `150px` | `grid-template-columns`, `min-width`, `width` |
 | `--c-scheduler-resource-z-index` | `2` | `z-index` |
-| `--c-scheduler-selected-background` | `var(--c-color-primary-light-1)` | `background` |
+| `--c-scheduler-selected-background` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-scheduler-sidebar-width` | `220px` | `width` |
 | `--c-scheduler-slot-height` | `36px` | `height` |
 | `--c-scheduler-stack-focus-step` | `1` | `z-index` |
 | `--c-scheduler-subtle-background` | `var(--c-color-fill-1)` | `background` |
 | `--c-scheduler-timeline-min-width` | `1000px` | `min-width` |
-| `--c-scheduler-today-background` | `var(--c-color-primary-light-1)` | `background` |
+| `--c-scheduler-today-background` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-scheduler-today-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-scheduler-unavailable-background` | `var(--c-color-fill-2)` | `background` |
 | `--c-scheduler-virtual-height` | `480px` | 组件样式 |

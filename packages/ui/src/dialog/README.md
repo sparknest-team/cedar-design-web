@@ -298,10 +298,12 @@ Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background` 表示浮
 | `--c-dialog-actions-padding` | `var(--c-sys-space-7) var(--c-sys-space-8)` | `padding` |
 | `--c-dialog-animation-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-dialog-animation-easing` | `var(--c-sys-motion-easing-standard)` | `transition` |
+| `--c-dialog-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--c-dialog-background` | `var(--c-sys-color-surface-raised)` | `background-color` |
-| `--c-dialog-border-color` | `var(--c-sys-color-border-default)` | `border-bottom`, `border-top` |
-| `--c-dialog-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-dialog-border-width` | `1px` | `border-bottom`, `border-top` |
+| `--c-dialog-border-color` | `var(--c-sys-popup-border-color)` | `border-bottom`, `border-top` |
+| `--c-dialog-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-dialog-border-width` | `var(--c-sys-popup-border-width)` | `border-bottom`, `border-top` |
+| `--c-dialog-box-shadow` | `var(--c-sys-shadow-lg)` | `box-shadow` |
 | `--c-dialog-close-button-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-dialog-close-button-font-size` | `var(--c-sys-font-size-lg)` | `font-size` |
 | `--c-dialog-close-button-inset-inline-end` | `var(--c-sys-space-7)` | `inset-inline-end` |
@@ -316,7 +318,7 @@ Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background` 表示浮
 | `--c-dialog-max-height` | `90vh`<br>`90dvh` | `max-height` |
 | `--c-dialog-overlay-background` | `var(--c-sys-color-scrim)` | `background-color` |
 | `--c-dialog-simple-actions-gap` | `32px` | `margin-top` |
-| `--c-dialog-simple-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-dialog-simple-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-dialog-simple-content-gap` | `28px` | `margin-bottom` |
 | `--c-dialog-simple-padding` | `28px 32px 32px` | `padding` |
 | `--c-dialog-simple-width` | `400px` | `width` |

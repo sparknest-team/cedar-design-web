@@ -112,66 +112,66 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-color-picker-control-bar-alpha-margin-top` | `var(--c-spacing-9)` | `margin-top` |
+| `--c-color-picker-control-bar-alpha-margin-top` | `var(--c-sys-space-8)` | `margin-top` |
 | `--c-color-picker-control-bar-border-radius` | `10px` | `border-radius` |
-| `--c-color-picker-control-bar-handle-inner-offset` | `var(--c-spacing-4)` | `height`, `width` |
+| `--c-color-picker-control-bar-handle-inner-offset` | `var(--c-sys-space-4)` | `height`, `width` |
 | `--c-color-picker-control-bar-handle-size` | `var(--c-size-4)` | `height`, `width` |
 | `--c-color-picker-control-bar-height` | `14px` | `height` |
 | `--c-color-picker-control-bar-width` | `182px` | `width` |
-| `--c-color-picker-error-color` | `var(--c-sys-color-status-danger)` | `box-shadow` |
+| `--c-color-picker-error-color` | `var(--c-sys-color-status-danger)` | 组件样式 |
 | `--c-color-picker-input-bg-color` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-color-picker-input-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
-| `--c-color-picker-input-size-lg-padding` | `calc((var(--c-field-size-lg-height) - var(--c-color-picker-preview-size-lg)) / 2) var(--c-spacing-3)` | `padding` |
-| `--c-color-picker-input-size-md-padding` | `calc((var(--c-field-size-md-height) - var(--c-color-picker-preview-size-md)) / 2) var(--c-spacing-2)` | `padding` |
-| `--c-color-picker-input-size-sm-padding` | `calc((var(--c-field-size-sm-height) - var(--c-color-picker-preview-size-sm)) / 2) var(--c-spacing-2)` | `padding` |
-| `--c-color-picker-input-size-xl-padding` | `calc((var(--c-field-size-xl-height) - var(--c-color-picker-preview-size-xl)) / 2) var(--c-spacing-3)` | `padding` |
-| `--c-color-picker-input-size-xs-padding` | `calc((var(--c-field-size-xs-height) - var(--c-color-picker-preview-size-xs)) / 2) var(--c-spacing-2)` | `padding` |
+| `--c-color-picker-input-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
+| `--c-color-picker-input-size-lg-padding` | `calc((var(--c-field-size-lg-height) - var(--c-color-picker-preview-size-lg)) / 2) var(--c-sys-space-3)` | `padding` |
+| `--c-color-picker-input-size-md-padding` | `calc((var(--c-field-size-md-height) - var(--c-color-picker-preview-size-md)) / 2) var(--c-sys-space-2)` | `padding` |
+| `--c-color-picker-input-size-sm-padding` | `calc((var(--c-field-size-sm-height) - var(--c-color-picker-preview-size-sm)) / 2) var(--c-sys-space-2)` | `padding` |
+| `--c-color-picker-input-size-xl-padding` | `calc((var(--c-field-size-xl-height) - var(--c-color-picker-preview-size-xl)) / 2) var(--c-sys-space-3)` | `padding` |
+| `--c-color-picker-input-size-xs-padding` | `calc((var(--c-field-size-xs-height) - var(--c-color-picker-preview-size-xs)) / 2) var(--c-sys-space-2)` | `padding` |
 | `--c-color-picker-palette-handle-border-size` | `var(--c-border-width-2)` | `border` |
 | `--c-color-picker-palette-handle-size` | `var(--c-size-4)` | `height`, `width` |
 | `--c-color-picker-palette-height` | `178px` | `height` |
-| `--c-color-picker-panel-affix-font-size` | `var(--c-font-size-body-1)` | `font-size` |
+| `--c-color-picker-panel-affix-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-color-picker-panel-alpha-input-width` | `52px` | `width` |
 | `--c-color-picker-panel-bg-color` | `var(--c-color-bg-1)` | `background-color` |
-| `--c-color-picker-panel-block-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
-| `--c-color-picker-panel-block-margin` | `var(--c-spacing-6)` | `margin` |
+| `--c-color-picker-panel-block-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
+| `--c-color-picker-panel-block-margin` | `var(--c-sys-space-5)` | `margin` |
 | `--c-color-picker-panel-block-size` | `var(--c-size-4)` | `height`, `width` |
 | `--c-color-picker-panel-border-color` | `var(--c-color-border-2)` | `border`, `border-inline-end`, `border-inline-start`, `border-top` |
-| `--c-color-picker-panel-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
-| `--c-color-picker-panel-box-shadow` | `var(--c-shadow2-down)` | `box-shadow` |
-| `--c-color-picker-panel-checker-size` | `var(--c-spacing-4)` | `background-size` |
-| `--c-color-picker-panel-colors-empty-margin-y` | `var(--c-spacing-9)` | `margin` |
-| `--c-color-picker-panel-colors-list-margin` | `calc(-1 * var(--c-spacing-4)) calc(-1 * var(--c-spacing-2)) 0` | `margin` |
-| `--c-color-picker-panel-colors-section-margin-top` | `var(--c-spacing-9)` | `margin-top` |
-| `--c-color-picker-panel-colors-wrapper-margin-top` | `var(--c-spacing-7)` | `margin-top` |
-| `--c-color-picker-panel-empty-font-size` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-color-picker-panel-format-padding-left` | `var(--c-spacing-4)` | `padding-inline-start` |
+| `--c-color-picker-panel-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
+| `--c-color-picker-panel-box-shadow` | `var(--c-sys-shadow-md)` | `box-shadow` |
+| `--c-color-picker-panel-checker-size` | `var(--c-sys-space-4)` | `background-size` |
+| `--c-color-picker-panel-colors-empty-margin-y` | `var(--c-sys-space-8)` | `margin` |
+| `--c-color-picker-panel-colors-list-margin` | `calc(-1 * var(--c-sys-space-4)) calc(-1 * var(--c-sys-space-2)) 0` | `margin` |
+| `--c-color-picker-panel-colors-section-margin-top` | `var(--c-sys-space-8)` | `margin-top` |
+| `--c-color-picker-panel-colors-wrapper-margin-top` | `var(--c-sys-space-6)` | `margin-top` |
+| `--c-color-picker-panel-empty-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-color-picker-panel-format-padding-left` | `var(--c-sys-space-4)` | `padding-inline-start` |
 | `--c-color-picker-panel-format-select-width` | `58px` | `width` |
-| `--c-color-picker-panel-input-group-margin-left` | `var(--c-spacing-9)` | `margin-inline-start` |
-| `--c-color-picker-panel-input-margin-top` | `var(--c-spacing-9)` | `margin-top` |
-| `--c-color-picker-panel-input-padding-x` | `var(--c-spacing-6)` | `padding` |
-| `--c-color-picker-panel-padding` | `var(--c-spacing-9)` | `padding` |
+| `--c-color-picker-panel-input-group-margin-left` | `var(--c-sys-space-8)` | `margin-inline-start` |
+| `--c-color-picker-panel-input-margin-top` | `var(--c-sys-space-8)` | `margin-top` |
+| `--c-color-picker-panel-input-padding-x` | `var(--c-sys-space-5)` | `padding` |
+| `--c-color-picker-panel-padding` | `var(--c-sys-space-8)` | `padding` |
 | `--c-color-picker-panel-preview-size` | `var(--c-size-10)` | `font-size`, `height`, `width` |
-| `--c-color-picker-panel-section-title-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-color-picker-panel-section-title-font-weight` | `var(--c-font-weight-400)` | `font-weight` |
+| `--c-color-picker-panel-section-title-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-color-picker-panel-section-title-font-weight` | `var(--c-sys-font-weight-regular)` | `font-weight` |
 | `--c-color-picker-panel-width` | `260px` | `width` |
 | `--c-color-picker-preview-border-color` | `var(--c-color-border-2)` | `border` |
-| `--c-color-picker-preview-border-size` | `var(--c-border-width-1)` | `border` |
+| `--c-color-picker-preview-border-size` | `var(--c-sys-border-width)` | `border` |
 | `--c-color-picker-preview-size-lg` | `26px` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-md` | `var(--c-size-6)` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-sm` | `22px` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-xl` | `32px` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-xs` | `var(--c-size-4)` | `height`, `padding`, `width` |
-| `--c-color-picker-status-danger-color` | `var(--c-sys-color-status-danger)` | `background-color`, `box-shadow` |
-| `--c-color-picker-status-info-color` | `var(--c-sys-color-status-info)` | `background-color`, `box-shadow` |
-| `--c-color-picker-status-primary-color` | `var(--c-sys-color-action-primary)` | `background-color`, `box-shadow` |
-| `--c-color-picker-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `box-shadow` |
-| `--c-color-picker-status-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `box-shadow` |
-| `--c-color-picker-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background-color`, `box-shadow` |
-| `--c-color-picker-status-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `box-shadow` |
+| `--c-color-picker-status-danger-color` | `var(--c-sys-color-status-danger)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
+| `--c-color-picker-status-info-color` | `var(--c-sys-color-status-info)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
+| `--c-color-picker-status-primary-color` | `var(--c-sys-color-action-primary)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
+| `--c-color-picker-status-secondary-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
+| `--c-color-picker-status-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
+| `--c-color-picker-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
+| `--c-color-picker-status-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
 | `--c-color-picker-value-font-color` | `var(--c-color-text-1)` | `color` |
 | `--c-color-picker-value-font-color-disabled` | `var(--c-color-text-4)` | `color` |
 | `--c-color-picker-value-font-size` | `var(--c-field-size-md-font-size)` | `font-size` |
-| `--c-color-picker-value-margin-left` | `var(--c-spacing-2)` | `margin-inline-start` |
+| `--c-color-picker-value-margin-left` | `var(--c-sys-space-2)` | `margin-inline-start` |
 
 </div>
 
@@ -179,7 +179,7 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 
 ```css
 .component-theme {
-  --c-color-picker-control-bar-alpha-margin-top: var(--c-spacing-9);
+  --c-color-picker-control-bar-alpha-margin-top: var(--c-sys-space-8);
 }
 ```
 

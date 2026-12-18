@@ -15,25 +15,24 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
+import { ref } from 'vue'
 
-const value = ref(new Date());
-const today = new Date();
-const key = (year: number, month: number, date: number) =>
-  `${year}-${month}-${date}`;
+const value = ref(new Date())
+const today = new Date()
+const key = (year: number, month: number, date: number) => `${year}-${month}-${date}`
 const relativeKey = (offset: number) => {
-  const date = new Date(today);
-  date.setDate(date.getDate() + offset);
-  return key(date.getFullYear(), date.getMonth() + 1, date.getDate());
-};
+  const date = new Date(today)
+  date.setDate(date.getDate() + offset)
+  return key(date.getFullYear(), date.getMonth() + 1, date.getDate())
+}
 const items: Record<string, Array<{ label: string; color: string }>> = {
   [relativeKey(0)]: [
-    { label: "产品评审", color: "rgb(var(--c-primary-6))" },
-    { label: "版本发布", color: "rgb(var(--c-success-6))" },
+    { label: '产品评审', color: 'var(--c-primary-6)' },
+    { label: '版本发布', color: 'var(--c-success-6)' },
   ],
-  [relativeKey(2)]: [{ label: "客户回访", color: "rgb(var(--c-warning-6))" }],
-  [relativeKey(5)]: [{ label: "团队周会", color: "rgb(var(--c-purple-6))" }],
-};
+  [relativeKey(2)]: [{ label: '客户回访', color: 'var(--c-warning-6)' }],
+  [relativeKey(5)]: [{ label: '团队周会', color: 'var(--c-purple-6)' }],
+}
 </script>
 
 <style scoped>
@@ -58,6 +57,6 @@ const items: Record<string, Array<{ label: string; color: string }>> = {
   margin-right: 6px;
   background: var(--item-color);
   border-radius: 50%;
-  content: "";
+  content: '';
 }
 </style>

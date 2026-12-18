@@ -191,7 +191,10 @@ import { Card, type CardProps, type CardInstance } from '@cedar-design/ui-vue'
 | `--c-card-animation-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-card-animation-easing` | `var(--c-sys-motion-easing-standard)` | `transition-timing-function` |
 | `--c-card-background` | `var(--c-sys-color-surface-default)` | `background` |
-| `--c-card-border-radius` | `4px` | `border-radius` |
+| `--c-card-border-color` | `var(--c-sys-surface-card-border-color)` | `border` |
+| `--c-card-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
+| `--c-card-border-width` | `var(--c-sys-surface-card-border-width)` | `border` |
+| `--c-card-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-card-close-button-background` | `#212121` | `background-color` |
 | `--c-card-close-button-border-radius` | `50%` | `border-radius` |
 | `--c-card-close-button-icon-size` | `24px` | `font-size` |
@@ -215,11 +218,11 @@ import { Card, type CardProps, type CardInstance } from '@cedar-design/ui-vue'
 | `--c-card-footer-padding` | `0 16px` | `padding` |
 | `--c-card-footer-right` | `13px` | `inset-inline-end`, `inset-inline-start` |
 | `--c-card-heading-size-step` | `1px` | `font-size` |
-| `--c-card-hover-shadow` | `0 2px 1px -1px var(--c-shadow-key-umbra-opacity), 0 1px 1px 0 var(--c-shadow-key-penumbra-opacity), 0 1px 3px 0 var(--c-shadow-key-ambient-opacity)` | `box-shadow` |
+| `--c-card-hover-shadow` | `var(--c-sys-shadow-sm)` | `box-shadow` |
 | `--c-card-image-height` | `200px` | `height` |
 | `--c-card-image-width` | `100%` | `width` |
 | `--c-card-line-height` | `22px` | `line-height` |
-| `--c-card-outline-color` | `var(--c-sys-color-border-default)` | `border` |
+| `--c-card-outline-color` | `var(--c-card-border-color)` | `border` |
 | `--c-card-padding` | `0 0 15px 0` | `padding` |
 | `--c-card-row-height` | `140px` | `min-height` |
 | `--c-card-row-image-width` | `140px` | `width` |

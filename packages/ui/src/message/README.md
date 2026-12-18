@@ -199,51 +199,52 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-message-border-radius` | `var(--c-border-radius-sm)` | `border-radius` |
+| `--c-message-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
+| `--c-message-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-message-border-style` | `solid` | `border` |
-| `--c-message-border-width` | `1px` | `border` |
-| `--c-message-box-shadow` | `var(--c-shadow2-down)` | `box-shadow` |
-| `--c-message-close-btn-margin-left` | `var(--c-spacing-4)` | `margin-inline-start` |
+| `--c-message-border-width` | `var(--c-sys-popup-border-width)` | `border` |
+| `--c-message-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
+| `--c-message-close-btn-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
 | `--c-message-close-icon-font-size` | `12px` | `font-size` |
 | `--c-message-close-icon-hover-opacity` | `0.08` | `opacity` |
 | `--c-message-close-icon-hover-size` | `20px` | `height`, `width` |
-| `--c-message-content-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-message-content-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-message-default-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
 | `--c-message-default-danger-border-color` | `transparent` | `border-color` |
-| `--c-message-default-danger-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-danger-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-danger-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-default-bg` | `var(--c-color-black)`<br>`rgb(var(--c-gray-9))` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-default-danger-close-color` | `var(--c-sys-color-content-on-danger)` | `color` |
+| `--c-message-default-danger-content-color` | `var(--c-sys-color-content-on-danger)` | `color` |
+| `--c-message-default-danger-icon-color` | `var(--c-sys-color-content-on-danger)` | `color` |
+| `--c-message-default-default-bg` | `var(--c-sys-color-status-default)` | `background-color` |
 | `--c-message-default-default-border-color` | `transparent` | `border-color` |
-| `--c-message-default-default-close-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
-| `--c-message-default-default-content-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
-| `--c-message-default-default-icon-color` | `var(--c-sys-color-content-on-dark)`<br>`var(--c-sys-color-content-on-bright)` (`:root[cedar-theme="dark"]`) | `color` |
+| `--c-message-default-default-close-color` | `var(--c-sys-color-content-on-default)` | `color` |
+| `--c-message-default-default-content-color` | `var(--c-sys-color-content-on-default)` | `color` |
+| `--c-message-default-default-icon-color` | `var(--c-sys-color-content-on-default)` | `color` |
 | `--c-message-default-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
 | `--c-message-default-info-border-color` | `transparent` | `border-color` |
-| `--c-message-default-info-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-info-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-info-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-info-close-color` | `var(--c-sys-color-content-on-info)` | `color` |
+| `--c-message-default-info-content-color` | `var(--c-sys-color-content-on-info)` | `color` |
+| `--c-message-default-info-icon-color` | `var(--c-sys-color-content-on-info)` | `color` |
 | `--c-message-default-primary-bg` | `var(--c-sys-color-action-primary)` | `background-color` |
 | `--c-message-default-primary-border-color` | `transparent` | `border-color` |
-| `--c-message-default-primary-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-primary-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-primary-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-primary-close-color` | `var(--c-sys-color-content-on-action)` | `color` |
+| `--c-message-default-primary-content-color` | `var(--c-sys-color-content-on-action)` | `color` |
+| `--c-message-default-primary-icon-color` | `var(--c-sys-color-content-on-action)` | `color` |
 | `--c-message-default-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
 | `--c-message-default-success-border-color` | `transparent` | `border-color` |
-| `--c-message-default-success-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-success-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-success-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-success-close-color` | `var(--c-sys-color-content-on-success)` | `color` |
+| `--c-message-default-success-content-color` | `var(--c-sys-color-content-on-success)` | `color` |
+| `--c-message-default-success-icon-color` | `var(--c-sys-color-content-on-success)` | `color` |
 | `--c-message-default-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
 | `--c-message-default-warning-border-color` | `transparent` | `border-color` |
-| `--c-message-default-warning-close-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-warning-content-color` | `var(--c-sys-color-content-on-dark)` | `color` |
-| `--c-message-default-warning-icon-color` | `var(--c-sys-color-content-on-dark)` | `color` |
+| `--c-message-default-warning-close-color` | `var(--c-sys-color-content-on-warning)` | `color` |
+| `--c-message-default-warning-content-color` | `var(--c-sys-color-content-on-warning)` | `color` |
+| `--c-message-default-warning-icon-color` | `var(--c-sys-color-content-on-warning)` | `color` |
 | `--c-message-icon-font-size` | `20px` | `font-size` |
-| `--c-message-icon-margin-right` | `var(--c-spacing-4)` | `margin-inline-end`, `margin-inline-start` |
-| `--c-message-margin-bottom` | `var(--c-spacing-7)` | `margin-bottom` |
+| `--c-message-icon-margin-right` | `var(--c-sys-space-4)` | `margin-inline-end`, `margin-inline-start` |
+| `--c-message-margin-bottom` | `var(--c-sys-space-6)` | `margin-bottom` |
 | `--c-message-padding-bottom` | `var(--c-spacing-5)` | `padding` |
-| `--c-message-padding-left` | `var(--c-spacing-7)` | `padding` |
-| `--c-message-padding-right` | `var(--c-spacing-7)` | `padding` |
+| `--c-message-padding-left` | `var(--c-sys-space-6)` | `padding` |
+| `--c-message-padding-right` | `var(--c-sys-space-6)` | `padding` |
 | `--c-message-padding-top` | `var(--c-spacing-5)` | `padding` |
 | `--c-message-text-danger-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-message-text-danger-border-color` | `transparent` | `border-color` |
@@ -275,37 +276,37 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 | `--c-message-text-warning-close-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-message-text-warning-content-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-message-text-warning-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-message-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-danger-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-danger-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-danger-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-message-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) var(--c-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--c-message-tonal-default-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-default-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-default-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-default-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-message-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-message-tonal-info-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-info-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-info-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-info-icon-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-message-tonal-primary-bg` | `color-mix(in srgb, var(--c-sys-color-action-primary) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-action-primary) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-primary-bg` | `color-mix(in srgb, var(--c-sys-color-action-primary) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-primary-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-primary-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-primary-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-message-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-success-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-success-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-success-icon-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-message-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent)` (`:root[cedar-theme="dark"]`) | `background-color` |
+| `--c-message-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-message-tonal-warning-border-color` | `transparent` | `border-color` |
 | `--c-message-tonal-warning-close-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-warning-content-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-message-tonal-warning-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
-| `--c-message-transition-duration` | `var(--c-transition-duration-1)` | `animation`, `transition` |
+| `--c-message-transition-duration` | `var(--c-sys-motion-duration-fast)` | `animation`, `transition` |
 | `--c-message-transition-duration-icon` | `var(--c-transition-duration-4)` | `animation` |
 | `--c-message-transition-timing-function` | `var(--c-transition-timing-function-linear)` | `animation`, `transition` |
 | `--c-message-transition-timing-function-icon` | `var(--c-transition-timing-function-overshoot)` | `animation` |
@@ -320,7 +321,7 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 
 ```css
 .component-theme {
-  --c-message-border-radius: var(--c-border-radius-sm);
+  --c-message-border-radius: var(--c-sys-popup-radius);
 }
 ```
 

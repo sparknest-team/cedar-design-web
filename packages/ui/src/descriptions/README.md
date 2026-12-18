@@ -130,42 +130,43 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 | --- | --- | --- |
 | `--c-descriptions-border-bg-label` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-descriptions-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end` |
-| `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
+| `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-vertical` | `9px` | `padding` |
-| `--c-descriptions-border-item-size-md-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
+| `--c-descriptions-border-item-size-md-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-md-padding-vertical` | `5px` | `padding` |
-| `--c-descriptions-border-item-size-sm-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
+| `--c-descriptions-border-item-size-sm-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-sm-padding-vertical` | `3px` | `padding` |
-| `--c-descriptions-border-item-size-xl-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
-| `--c-descriptions-border-item-size-xl-padding-vertical` | `var(--c-spacing-6)` | `padding` |
-| `--c-descriptions-border-item-size-xs-padding-horizontal` | `var(--c-spacing-8)` | `padding`, `padding-inline-end` |
+| `--c-descriptions-border-item-size-xl-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
+| `--c-descriptions-border-item-size-xl-padding-vertical` | `var(--c-sys-space-5)` | `padding` |
+| `--c-descriptions-border-item-size-xs-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-xs-padding-vertical` | `3px` | `padding` |
-| `--c-descriptions-border-radius` | `var(--c-border-radius-md)` | `border-radius` |
+| `--c-descriptions-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
 | `--c-descriptions-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end` |
-| `--c-descriptions-border-width` | `1px` | `border`, `border-bottom`, `border-inline-end` |
+| `--c-descriptions-border-width` | `var(--c-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-inline-end` |
+| `--c-descriptions-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-descriptions-font-size-title` | `var(--c-font-size-title-1)` | `font-size` |
-| `--c-descriptions-font-weight-text-label` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-descriptions-font-weight-text-value` | `var(--c-font-weight-400)` | `font-weight` |
-| `--c-descriptions-font-weight-title` | `var(--c-font-weight-500)` | `font-weight` |
+| `--c-descriptions-font-weight-text-label` | `var(--c-sys-font-weight-medium)` | `font-weight` |
+| `--c-descriptions-font-weight-text-value` | `var(--c-sys-font-weight-regular)` | `font-weight` |
+| `--c-descriptions-font-weight-title` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-descriptions-inline-vertical-padding-extra` | `5px` | `padding` |
-| `--c-descriptions-item-label-inline-margin-bottom` | `var(--c-spacing-1)` | `margin-bottom` |
-| `--c-descriptions-item-label-inline-margin-right` | `var(--c-spacing-2)` | `margin-inline-end` |
-| `--c-descriptions-item-label-padding-x` | `var(--c-spacing-2)` | `padding` |
-| `--c-descriptions-item-size-lg-spacing-bottom` | `var(--c-spacing-6)` | `padding-bottom` |
-| `--c-descriptions-item-size-md-spacing-bottom` | `var(--c-spacing-4)` | `padding`, `padding-bottom` |
-| `--c-descriptions-item-size-sm-spacing-bottom` | `var(--c-spacing-2)` | `padding-bottom` |
-| `--c-descriptions-item-size-xl-spacing-bottom` | `var(--c-spacing-7)` | `padding-bottom` |
-| `--c-descriptions-item-size-xs-spacing-bottom` | `var(--c-spacing-1)` | `padding-bottom` |
-| `--c-descriptions-size-lg-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-lg-title-margin-bottom` | `var(--c-spacing-8)` | `margin-bottom` |
-| `--c-descriptions-size-md-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-md-title-margin-bottom` | `var(--c-spacing-7)` | `margin-bottom` |
-| `--c-descriptions-size-sm-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-sm-title-margin-bottom` | `var(--c-spacing-4)` | `margin-bottom` |
-| `--c-descriptions-size-xl-font-size-text` | `var(--c-font-size-body-3)` | `font-size` |
-| `--c-descriptions-size-xl-title-margin-bottom` | `var(--c-spacing-8)` | `margin-bottom` |
-| `--c-descriptions-size-xs-font-size-text` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-descriptions-size-xs-title-margin-bottom` | `var(--c-spacing-3)` | `margin-bottom` |
+| `--c-descriptions-item-label-inline-margin-bottom` | `var(--c-sys-space-1)` | `margin-bottom` |
+| `--c-descriptions-item-label-inline-margin-right` | `var(--c-sys-space-2)` | `margin-inline-end` |
+| `--c-descriptions-item-label-padding-x` | `var(--c-sys-space-2)` | `padding` |
+| `--c-descriptions-item-size-lg-spacing-bottom` | `var(--c-sys-space-5)` | `padding-bottom` |
+| `--c-descriptions-item-size-md-spacing-bottom` | `var(--c-sys-space-4)` | `padding`, `padding-bottom` |
+| `--c-descriptions-item-size-sm-spacing-bottom` | `var(--c-sys-space-2)` | `padding-bottom` |
+| `--c-descriptions-item-size-xl-spacing-bottom` | `var(--c-sys-space-6)` | `padding-bottom` |
+| `--c-descriptions-item-size-xs-spacing-bottom` | `var(--c-sys-space-1)` | `padding-bottom` |
+| `--c-descriptions-size-lg-font-size-text` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-descriptions-size-lg-title-margin-bottom` | `var(--c-sys-space-7)` | `margin-bottom` |
+| `--c-descriptions-size-md-font-size-text` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-descriptions-size-md-title-margin-bottom` | `var(--c-sys-space-6)` | `margin-bottom` |
+| `--c-descriptions-size-sm-font-size-text` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-descriptions-size-sm-title-margin-bottom` | `var(--c-sys-space-4)` | `margin-bottom` |
+| `--c-descriptions-size-xl-font-size-text` | `var(--c-sys-font-size-md)` | `font-size` |
+| `--c-descriptions-size-xl-title-margin-bottom` | `var(--c-sys-space-7)` | `margin-bottom` |
+| `--c-descriptions-size-xs-font-size-text` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-descriptions-size-xs-title-margin-bottom` | `var(--c-sys-space-3)` | `margin-bottom` |
 | `--c-descriptions-text-color-label` | `var(--c-color-text-3)` | `color` |
 | `--c-descriptions-text-color-value` | `var(--c-color-text-1)` | `color` |
 | `--c-descriptions-title-color` | `var(--c-color-text-1)` | `color` |

@@ -91,19 +91,20 @@ import { Section, type SectionProps, type SectionInstance } from '@cedar-design/
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-section-accent-color` | `var(--c-sys-color-action-primary)` | `background`, `border`, `border-inline-start` |
+| `--c-section-accent-color` | `var(--c-sys-color-action-primary)` | `background`, `background-color`, `border`, `border-inline-start` |
 | `--c-section-after-gap` | `24px` | `margin-block`, `padding-block-start` |
 | `--c-section-before-gap` | `32px` | `padding-block-start` |
 | `--c-section-card-background` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-section-card-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-section-card-padding` | `16px` | `padding` |
-| `--c-section-card-radius` | `6px` | `border-radius` |
+| `--c-section-card-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
 | `--c-section-content-size` | `14px` | `font-size` |
 | `--c-section-description-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-section-description-gap` | `4px` | `margin-block-start` |
 | `--c-section-description-line-height` | `20px` | `line-height` |
 | `--c-section-description-size` | `13px` | `font-size` |
 | `--c-section-divider-color` | `var(--c-sys-color-border-default)` | `border-block-start` |
-| `--c-section-divider-width` | `1px` | `border`, `border-block-start`, `border-radius` |
+| `--c-section-divider-width` | `var(--c-sys-surface-card-border-width)` | `border`, `border-block-start`, `border-radius` |
 | `--c-section-header-gap` | `16px` | `margin-block-start` |
 | `--c-section-heading-gap` | `16px` | `margin-inline-start` |
 | `--c-section-heading-size-step` | `1px` | `font-size`, `line-height` |

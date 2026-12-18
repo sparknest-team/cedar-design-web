@@ -1,7 +1,17 @@
 <template>
   <div
     ref="groupEl"
-    :class="classes(n(), n(`--${mode}`), n(`--${mode === 'line' ? orientation : 'horizontal'}`), n(`--${size}`))"
+    :class="
+      classes(
+        n(),
+        n(`--mode-${mode}`),
+        n(`--${mode}`),
+        n(`--orientation-${mode === 'line' ? orientation : 'horizontal'}`),
+        n(`--${mode === 'line' ? orientation : 'horizontal'}`),
+        n(`--size-${size}`),
+        n(`--${size}`),
+      )
+    "
     role="group"
     :aria-label="ariaLabel"
     :data-orientation="mode === 'line' ? orientation : undefined"
@@ -153,9 +163,9 @@
 
 <script setup lang="ts">
 import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, useSlots, watch } from 'vue'
+import { createNamespace } from '../_utils/global-config'
 import { useId } from '../_utils/vue-compat'
 import { positiveLength } from '../progress/size'
-import { createNamespace } from '../_utils/global-config'
 import { progressGroupProps } from './props'
 
 defineOptions({ name: createNamespace('progress-group').name })

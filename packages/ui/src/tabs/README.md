@@ -252,12 +252,12 @@ import {
 | `--c-tabs-animation-duration` | `var(--c-sys-motion-duration-standard)` | `animation` |
 | `--c-tabs-background` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-tabs-border-color` | `var(--c-sys-color-border-default)` | `background`, `border-color` |
-| `--c-tabs-border-width` | `1px` | `border`, `bottom`, `height` |
+| `--c-tabs-border-width` | `var(--c-sys-border-width)` | `border`, `bottom`, `height`, `margin-inline-start` |
 | `--c-tabs-capsule-radius` | `var(--c-sys-radius-pill)` | `border-radius` |
 | `--c-tabs-content-padding` | `var(--c-sys-space-6)` | `padding-block`, `padding-inline-start` |
 | `--c-tabs-control-height` | `var(--c-sys-control-height-xs)` | `min-height`, `min-width` |
-| `--c-tabs-focus-offset` | `-3px` | `outline-offset` |
-| `--c-tabs-focus-width` | `2px` | `outline` |
+| `--c-tabs-focus-offset` | `-3px` | 组件样式 |
+| `--c-tabs-focus-width` | `2px` | 组件样式 |
 | `--c-tabs-group-padding` | `var(--c-sys-space-2)` | `padding` |
 | `--c-tabs-header-padding` | `var(--c-sys-space-5)` | `padding-inline` |
 | `--c-tabs-hover-background` | `var(--c-sys-color-state-hover)` | `background` |
@@ -282,9 +282,9 @@ import {
 | `--c-tabs-size-xs-tab-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-tabs-size-xs-tab-height` | `var(--c-sys-control-height-xs)` | `min-height` |
 | `--c-tabs-size-xs-tab-padding` | `var(--c-sys-space-2) var(--c-sys-space-4)` | `padding` |
-| `--c-tabs-tab-gap` | `var(--c-sys-space-2)` | `gap` |
+| `--c-tabs-tab-gap` | `var(--c-sys-space-2)` | `gap`, `margin-inline-start` |
 | `--c-tabs-title-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-tabs-title-text-color-active` | `var(--c-sys-color-action-primary)` | `background`, `color`, `outline` |
+| `--c-tabs-title-text-color-active` | `var(--c-sys-color-content-accent)` | `background`, `color` |
 | `--c-tabs-title-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
 | `--c-tabs-touch-target` | `var(--c-sys-control-touch-target)` | `min-height`, `min-width` |
 

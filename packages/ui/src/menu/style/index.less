@@ -5,8 +5,9 @@
   box-sizing: border-box;
   padding: var(~'--c-menu-padding-vertical') 0;
   background-color: var(~'--c-menu-bg');
-  border: 1px solid var(~'--c-menu-border-color');
+  border: var(--c-menu-border-width) solid var(~'--c-menu-border-color');
   border-radius: var(~'--c-menu-border-radius');
+  backdrop-filter: var(--c-menu-backdrop-filter);
   &:not(&-no-elevation):not(&-custom-elevation) {
     box-shadow: var(~'--c-menu-box-shadow');
   }

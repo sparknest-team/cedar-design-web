@@ -331,7 +331,7 @@ import {
 | `--c-date-picker-cell-font-weight-in-view` | `var(--c-font-weight-500)` | `font-weight` |
 | `--c-date-picker-cell-hover-range-boundary-bg` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-date-picker-cell-hover-range-boundary-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-cell-range-boundary-bg` | `rgb(var(--c-primary-6))` | `background-color` |
+| `--c-date-picker-cell-range-boundary-bg` | `var(--c-primary-6)` | `background-color` |
 | `--c-date-picker-cell-range-boundary-text-color` | `var(--c-color-white)` | `color` |
 | `--c-date-picker-cell-text-color-in-view` | `var(--c-color-text-1)` | `color` |
 | `--c-date-picker-cell-text-color-not-in-view` | `var(--c-color-text-4)` | `color` |
@@ -351,10 +351,10 @@ import {
 | `--c-date-picker-header-title-font-size` | `var(--c-font-size-body-3)` | `font-size` |
 | `--c-date-picker-header-title-line-height` | `var(--c-size-6)` | `line-height` |
 | `--c-date-picker-panel-background` | `var(--c-sys-color-surface-overlay)` | `background` |
-| `--c-date-picker-panel-border` | `var(--c-color-border-2)` | `border` |
-| `--c-date-picker-panel-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-left`, `border-right`, `border-top` |
+| `--c-date-picker-panel-border` | `var(--c-color-border-2)` | `border`, `border-block-start` |
+| `--c-date-picker-panel-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-image`, `border-inline-start`, `border-left`, `border-right`, `border-top` |
 | `--c-date-picker-panel-cell-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-date-picker-panel-cell-bg-selected` | `rgb(var(--c-primary-6))` | `background-color` |
+| `--c-date-picker-panel-cell-bg-selected` | `var(--c-primary-6)` | `background-color` |
 | `--c-date-picker-panel-cell-border-radius` | `var(--c-date-picker-panel-cell-circle-height)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--c-date-picker-panel-cell-boundary-border-radius` | `var(--c-date-picker-panel-cell-circle-height)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--c-date-picker-panel-cell-circle-height` | `var(--c-size-6)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `height`, `line-height`, `min-width`, `width` |
@@ -362,8 +362,8 @@ import {
 | `--c-date-picker-panel-cell-selected-border-radius` | `var(--c-border-radius-circle)` | `border-radius` |
 | `--c-date-picker-panel-cell-text-color-hover` | `var(--c-color-text-1)` | `color` |
 | `--c-date-picker-panel-cell-text-color-selected` | `var(--c-color-white)` | `color` |
-| `--c-date-picker-panel-current-time-dot-color` | `rgb(var(--c-primary-6))` | `background-color` |
-| `--c-date-picker-panel-date-width` | `265px` | `flex`, `min-width`, `width` |
+| `--c-date-picker-panel-current-time-dot-color` | `var(--c-primary-6)` | `background-color` |
+| `--c-date-picker-panel-date-width` | `265px` | `flex`, `width` |
 | `--c-date-picker-panel-label-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-date-picker-panel-month-width` | `265px` | `width` |
 | `--c-date-picker-panel-preferred-width` | `var(--c-date-picker-popover-width)` | `flex`, `width` |
@@ -379,6 +379,7 @@ import {
 | `--c-date-picker-popover-max-height` | `calc(100dvh - var(--c-date-picker-popover-gap))` | `max-height` |
 | `--c-date-picker-popover-width` | `calc(var(--c-date-picker-panel-date-width) + 2px)` | `flex`, `width` |
 | `--c-date-picker-preview-outline` | `1px dashed var(--c-color-primary)` | `outline` |
+| `--c-date-picker-quick-time-width` | `76px` | `flex`, `grid-template-columns`, `width` |
 | `--c-date-picker-range-panel-min-width` | `224px` | `min-width` |
 | `--c-date-picker-range-popover-width` | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width` |
 | `--c-date-picker-row-padding-vertical` | `var(--c-spacing-1)` | `padding` |

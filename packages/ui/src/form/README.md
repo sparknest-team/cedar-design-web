@@ -629,83 +629,83 @@ const useFormItem = (data: {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-form-error-text-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-form-extra-margin-bottom` | `var(--c-spacing-2)` | `margin-bottom` |
-| `--c-form-extra-margin-top` | `var(--c-spacing-2)` | `margin-top` |
+| `--c-form-error-text-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-form-extra-margin-bottom` | `var(--c-sys-space-2)` | `margin-bottom` |
+| `--c-form-extra-margin-top` | `var(--c-sys-space-2)` | `margin-top` |
 | `--c-form-extra-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-form-extra-text-font-size` | `var(--c-font-size-body-1)` | `font-size` |
+| `--c-form-extra-text-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-form-feedback-icon-font-size` | `14px` | `font-size` |
 | `--c-form-feedback-icon-right` | `9px` | `inset-inline-end` |
 | `--c-form-feedback-loading-font-size` | `12px` | `font-size` |
 | `--c-form-has-feedback-control-padding-right` | `28px` | `padding-inline-end` |
-| `--c-form-inline-item-margin-bottom` | `var(--c-spacing-4)` | `margin-bottom` |
-| `--c-form-inline-item-margin-right` | `var(--c-spacing-9)` | `margin-inline-end` |
-| `--c-form-label-margin-right` | `var(--c-spacing-7)` | `padding-inline-end` |
+| `--c-form-inline-item-margin-bottom` | `var(--c-sys-space-4)` | `margin-bottom` |
+| `--c-form-inline-item-margin-right` | `var(--c-sys-space-8)` | `margin-inline-end` |
+| `--c-form-label-margin-right` | `var(--c-sys-space-6)` | `padding-inline-end` |
 | `--c-form-label-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-form-line-height` | `var(--c-line-height)` | `line-height`, `padding-top` |
 | `--c-form-required-symbol-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-form-required-symbol-font-size` | `var(--c-font-size-body-1)` | `font-size` |
+| `--c-form-required-symbol-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-form-size-lg-height` | `var(--c-size-lg)` | `line-height`, `min-height` |
-| `--c-form-size-lg-item-margin-bottom` | `var(--c-spacing-7)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-lg-label-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-form-size-lg-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-lg-label-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-form-size-md-height` | `var(--c-size-md)` | `line-height`, `min-height` |
-| `--c-form-size-md-item-margin-bottom` | `var(--c-spacing-7)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-md-label-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-form-size-md-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-md-label-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-form-size-sm-height` | `var(--c-size-sm)` | `line-height`, `min-height` |
-| `--c-form-size-sm-item-margin-bottom` | `var(--c-spacing-7)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-sm-label-font-size` | `var(--c-font-size-body-3)` | `font-size` |
+| `--c-form-size-sm-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-sm-label-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-form-size-xl-height` | `var(--c-size-xl)` | `line-height`, `min-height` |
-| `--c-form-size-xl-item-margin-bottom` | `var(--c-spacing-7)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-xl-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
 | `--c-form-size-xl-label-font-size` | `var(--c-sys-font-size-lg)` | `font-size` |
 | `--c-form-size-xs-height` | `var(--c-size-xs)` | `line-height`, `min-height` |
-| `--c-form-size-xs-item-margin-bottom` | `var(--c-spacing-7)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-xs-label-font-size` | `var(--c-font-size-body-1)` | `font-size` |
-| `--c-form-status-danger-bg` | `var(--c-color-danger-light-1)` | `background-color` |
-| `--c-form-status-danger-border-color` | `transparent` | `border-color` |
-| `--c-form-status-danger-focus-bg` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-form-status-danger-focus-border-color` | `var(--c-sys-color-content-danger)` | `border-color` |
-| `--c-form-status-danger-focus-shadow-color` | `var(--c-color-danger-light-2)` | `box-shadow` |
-| `--c-form-status-danger-focus-shadow-size` | `var(--c-shadow-distance-none)` | `box-shadow` |
-| `--c-form-status-danger-hover-bg` | `var(--c-color-danger-light-2)` | `background-color` |
-| `--c-form-status-danger-hover-border-color` | `transparent` | `border-color` |
+| `--c-form-size-xs-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-xs-label-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-form-status-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | 组件样式 |
+| `--c-form-status-danger-border-color` | `transparent` | 组件样式 |
+| `--c-form-status-danger-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-danger-focus-border-color` | `var(--c-sys-color-content-danger)` | 组件样式 |
+| `--c-form-status-danger-focus-shadow-color` | `var(--c-color-danger-light-2)` | 组件样式 |
+| `--c-form-status-danger-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
+| `--c-form-status-danger-hover-bg` | `var(--c-color-danger-light-2)` | 组件样式 |
+| `--c-form-status-danger-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-danger-tip-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-form-status-danger-tip-text-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-form-status-success-bg` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-form-status-success-border-color` | `transparent` | `border-color` |
-| `--c-form-status-success-focus-bg` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-form-status-success-focus-border-color` | `var(--c-sys-color-content-success)` | `border-color` |
-| `--c-form-status-success-focus-shadow-color` | `var(--c-color-success-light-2)` | `box-shadow` |
-| `--c-form-status-success-focus-shadow-size` | `var(--c-shadow-distance-none)` | `box-shadow` |
-| `--c-form-status-success-hover-bg` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-form-status-success-hover-border-color` | `transparent` | `border-color` |
+| `--c-form-status-success-bg` | `var(--c-color-fill-2)` | 组件样式 |
+| `--c-form-status-success-border-color` | `transparent` | 组件样式 |
+| `--c-form-status-success-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-success-focus-border-color` | `var(--c-sys-color-content-success)` | 组件样式 |
+| `--c-form-status-success-focus-shadow-color` | `var(--c-color-success-light-2)` | 组件样式 |
+| `--c-form-status-success-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
+| `--c-form-status-success-hover-bg` | `var(--c-color-fill-3)` | 组件样式 |
+| `--c-form-status-success-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-success-tip-icon-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-form-status-success-tip-text-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-form-status-validating-bg` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-form-status-validating-border-color` | `transparent` | `border-color` |
-| `--c-form-status-validating-focus-bg` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-form-status-validating-focus-border-color` | `var(--c-sys-color-action-primary)` | `border-color` |
-| `--c-form-status-validating-focus-shadow-color` | `var(--c-color-primary-light-2)` | `box-shadow` |
-| `--c-form-status-validating-focus-shadow-size` | `var(--c-shadow-distance-none)` | `box-shadow` |
-| `--c-form-status-validating-hover-bg` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-form-status-validating-hover-border-color` | `transparent` | `border-color` |
+| `--c-form-status-validating-bg` | `var(--c-color-fill-2)` | 组件样式 |
+| `--c-form-status-validating-border-color` | `transparent` | 组件样式 |
+| `--c-form-status-validating-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-validating-focus-border-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
+| `--c-form-status-validating-focus-shadow-color` | `var(--c-color-primary-light-2)` | 组件样式 |
+| `--c-form-status-validating-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
+| `--c-form-status-validating-hover-bg` | `var(--c-color-fill-3)` | 组件样式 |
+| `--c-form-status-validating-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-validating-tip-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-form-status-validating-tip-text-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-form-status-warning-bg` | `var(--c-color-warning-light-1)` | `background-color` |
-| `--c-form-status-warning-border-color` | `transparent` | `border-color` |
-| `--c-form-status-warning-focus-bg` | `var(--c-color-bg-2)` | `background-color` |
-| `--c-form-status-warning-focus-border-color` | `var(--c-sys-color-content-warning)` | `border-color` |
-| `--c-form-status-warning-focus-shadow-color` | `var(--c-color-warning-light-2)` | `box-shadow` |
-| `--c-form-status-warning-focus-shadow-size` | `var(--c-shadow-distance-none)` | `box-shadow` |
-| `--c-form-status-warning-hover-bg` | `var(--c-color-warning-light-2)` | `background-color` |
-| `--c-form-status-warning-hover-border-color` | `transparent` | `border-color` |
+| `--c-form-status-warning-bg` | `var(--c-color-warning-light-1)` | 组件样式 |
+| `--c-form-status-warning-border-color` | `transparent` | 组件样式 |
+| `--c-form-status-warning-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-warning-focus-border-color` | `var(--c-sys-color-content-warning)` | 组件样式 |
+| `--c-form-status-warning-focus-shadow-color` | `var(--c-color-warning-light-2)` | 组件样式 |
+| `--c-form-status-warning-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
+| `--c-form-status-warning-hover-bg` | `var(--c-color-warning-light-2)` | 组件样式 |
+| `--c-form-status-warning-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-warning-tip-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-form-status-warning-tip-text-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-form-tooltip-margin-left` | `var(--c-sys-space-2)` | `padding-inline-start` |
 | `--c-form-tooltip-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-form-transition-duration-3` | `var(--c-transition-duration-3)` | `transition` |
+| `--c-form-transition-duration-3` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-form-transition-duration-5` | `var(--c-transition-duration-5)` | `animation` |
 | `--c-form-transition-timing-function-linear` | `var(--c-transition-timing-function-linear)` | `animation`, `transition` |
-| `--c-form-vertical-label-margin-bottom` | `var(--c-spacing-4)` | `margin-bottom`, `padding-top` |
+| `--c-form-vertical-label-margin-bottom` | `var(--c-sys-space-4)` | `margin-bottom`, `padding-top` |
 
 </div>
 
@@ -713,7 +713,7 @@ const useFormItem = (data: {
 
 ```css
 .component-theme {
-  --c-form-error-text-font-size: var(--c-font-size-body-1);
+  --c-form-error-text-font-size: var(--c-sys-font-size-xs);
 }
 ```
 

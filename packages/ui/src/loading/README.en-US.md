@@ -128,14 +128,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                         | Default / condition                                            | Affected styles             |
 | -------------------------------- | -------------------------------------------------------------- | --------------------------- |
-| `--c-loading-color`              | `rgb(var(--c-primary-6))`                                      | `background-color`, `color` |
+| `--c-loading-color`              | `var(--c-primary-6)`                                           | `background-color`, `color` |
 | `--c-loading-directive-z-index`  | `2000`                                                         | `z-index`                   |
 | `--c-loading-indicator-size`     | `20px`                                                         | `font-size`                 |
 | `--c-loading-opacity`            | `0.38`                                                         | `opacity`                   |
 | `--c-loading-overlay-background` | `color-mix(in srgb, var(--c-color-bg-white) 62%, transparent)` | `background`                |
 | `--c-loading-tip-color`          | `var(--c-sys-color-content-brand)`                             | `color`                     |
-| `--c-loading-tip-font-weight`    | `var(--c-font-weight-500)`                                     | `font-weight`               |
-| `--c-loading-tip-margin`         | `var(--c-spacing-3) 0 0`                                       | `margin`                    |
+| `--c-loading-tip-font-weight`    | `var(--c-sys-font-weight-medium)`                              | `font-weight`               |
+| `--c-loading-tip-margin`         | `var(--c-sys-space-3) 0 0`                                     | `margin`                    |
 
 </div>
 
@@ -143,7 +143,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-loading-color: rgb(var(--c-primary-6));
+  --c-loading-color: var(--c-primary-6);
 }
 ```
 

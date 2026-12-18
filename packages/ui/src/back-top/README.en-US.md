@@ -61,21 +61,21 @@ When `popup-container=false`, the button is positioned absolutely; give its cont
 
 ### BackTop Events
 
-| Event | Description | Arguments |
-| --- | --- | --- |
+| Event   | Description                  | Arguments           |
+| ------- | ---------------------------- | ------------------- |
 | `click` | emitted once per activation. | `event: MouseEvent` |
 
 ### BackTop Slots
 
-| Slot | Description | Arguments |
-| --- | --- | --- |
-| `default` | noninteractive text or icons. The root is already a native button; do not nest another Button or link. | — |
+| Slot      | Description                                                                                            | Arguments |
+| --------- | ------------------------------------------------------------------------------------------------------ | --------- |
+| `default` | noninteractive text or icons. The root is already a native button; do not nest another Button or link. | —         |
 
 ### BackTop Methods
 
-| Method | Description | Arguments |
-| --- | --- | --- |
-| `scrollToTop` | scrolls the current target without emitting an additional click. | — |
+| Method        | Description                                                      | Arguments |
+| ------------- | ---------------------------------------------------------------- | --------- |
+| `scrollToTop` | scrolls the current target without emitting an additional click. | —         |
 
 Tab focuses the visible button; Enter / Space activates it. Hidden buttons are not focusable.
 
@@ -112,9 +112,9 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-back-top-bottom`               | `40px`                              | `bottom`          |
 | `--c-back-top-button-border-radius` | `50%`                               | `border-radius`   |
 | `--c-back-top-button-size`          | `var(--c-sys-control-touch-target)` | `height`, `width` |
-| `--c-back-top-focus-color`          | `var(--c-sys-color-action-primary)` | `outline`         |
-| `--c-back-top-focus-offset`         | `2px`                               | `outline-offset`  |
-| `--c-back-top-focus-width`          | `2px`                               | `outline`         |
+| `--c-back-top-focus-color`          | `var(--c-sys-color-action-primary)` | Component styling |
+| `--c-back-top-focus-offset`         | `2px`                               | Component styling |
+| `--c-back-top-focus-width`          | `2px`                               | Component styling |
 | `--c-back-top-font-size`            | `var(--c-sys-font-size-md)`         | `font-size`       |
 | `--c-back-top-hover-background`     | `var(--c-sys-color-state-hover)`    | `background`      |
 | `--c-back-top-icon-size`            | `20px`                              | `height`, `width` |
