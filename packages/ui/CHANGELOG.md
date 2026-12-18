@@ -1,5 +1,19 @@
 # @cedar-design/ui-vue
 
+## 1.9.0
+
+### Minor Changes
+
+- [#103](https://github.com/sparknest-team/cedar-design-web/pull/103) [`cc30149`](https://github.com/sparknest-team/cedar-design-web/commit/cc301492368c141d132db4dbeea95a5de37d9efd) Thanks [@sparknest-team](https://github.com/sparknest-team)! - **Breaking Change:** Remove legacy boolean `error` prop and `'error'` validation status across form and field components in favor of semantic `status="danger"`, remove deprecated `FeedbackIcon`, and align component styles.
+
+### Patch Changes
+
+- [#105](https://github.com/sparknest-team/cedar-design-web/pull/105) [`201c890`](https://github.com/sparknest-team/cedar-design-web/commit/201c890f7ec530989d7732b560d87670dce88e2f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Fix docs homepage quickstart/redirect links, `/vue/` base prefix for markdown links, English sidebar translation, and homepage sidebar visibility.
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.9.0
+  - @cedar-design/shared-vue@1.9.0
+  - @cedar-design/use-vue@1.9.0
+
 ## 1.8.0
 
 ### Minor Changes
