@@ -15,7 +15,7 @@ const EXPLICIT_INDEX_EXPORTS = new Map([
     'color-picker',
     [
       "export { default as ColorPicker, colorPickerProps, _ColorPickerComponent } from './color-picker'",
-      "export type { ColorPickerInstance, ColorPickerProps, ColorPickerSlots, ColorPickerTriggerSlotProps, RGB, HSV } from './color-picker'",
+      "export type { ColorPickerInstance, ColorPickerProps, ColorPickerSlots, ColorPickerTriggerSlotProps, ColorPickerRGB, ColorPickerHSV } from './color-picker'",
     ],
   ],
 ])
