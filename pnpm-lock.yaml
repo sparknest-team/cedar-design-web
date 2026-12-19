@@ -44,6 +44,9 @@ importers:
       '@configurajs/prettier':
         specifier: ^0.1.5
         version: 0.1.5(@vue/compiler-sfc@3.5.46)(prettier@3.10.1)
+      '@sparknest/design-tokens-vue':
+        specifier: ^1.17.0
+        version: 1.17.0
       '@sparknest/theme-contract-vue':
         specifier: ^1.17.0
         version: 1.17.0
@@ -2049,6 +2052,11 @@ packages:
   '@sindresorhus/merge-streams@4.0.0':
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
+
+  '@sparknest/design-tokens-vue@1.17.0':
+    resolution: {integrity: sha512-Dru/JfeKHTudWOSZpAFvV83xlP3nAS2DsSPsuiagPiUHU3LM3dUtL1lfnbaIBuvZjv+/WmFaqeT4YzB35XJqog==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@sparknest/theme-contract-vue@1.17.0':
     resolution: {integrity: sha512-ktQF/3V1jvFf8tc26Fh+pD0vAF5rBe4kX5S67z6/OhHzJyF5O/538X8HvF6K1evm7BX4meAIx24f+s0rN1KkBA==}
@@ -5391,8 +5399,8 @@ snapshots:
 
   '@babel/generator@7.29.7':
     dependencies:
-      '@babel/parser': 7.29.14
-      '@babel/types': 7.29.14
+      '@babel/parser': 7.29.19
+      '@babel/types': 7.29.18
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
       jsesc: 3.1.0
@@ -5434,7 +5442,7 @@ snapshots:
   '@babel/helper-module-imports@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.18
     transitivePeerDependencies:
       - supports-color
 
@@ -5482,7 +5490,7 @@ snapshots:
   '@babel/helpers@7.29.7':
     dependencies:
       '@babel/template': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.18
 
   '@babel/parser@7.29.14':
     dependencies:
@@ -5520,17 +5528,17 @@ snapshots:
   '@babel/template@7.29.7':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/parser': 7.29.14
-      '@babel/types': 7.29.14
+      '@babel/parser': 7.29.19
+      '@babel/types': 7.29.18
 
   '@babel/traverse@7.29.7':
     dependencies:
       '@babel/code-frame': 7.29.7
       '@babel/generator': 7.29.7
       '@babel/helper-globals': 7.29.7
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.19
       '@babel/template': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.18
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
@@ -6720,6 +6728,8 @@ snapshots:
   '@simple-libs/stream-utils@2.0.0': {}
 
   '@sindresorhus/merge-streams@4.0.0': {}
+
+  '@sparknest/design-tokens-vue@1.17.0': {}
 
   '@sparknest/theme-contract-vue@1.17.0': {}
 
