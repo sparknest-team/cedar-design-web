@@ -1,5 +1,12 @@
 # @cedar-design/resolver-vue
 
+## 1.10.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/shared-vue@1.10.0
+
 ## 1.9.0
 
 ### Patch Changes
