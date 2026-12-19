@@ -9,7 +9,7 @@ Select a start and an end date. Values are stored in that order. Lock either end
 
 ## Basic examples
 
-### Basic
+### Date Range
 
 Use the arrow keys to navigate dates and Escape to close a popup.
 
@@ -17,9 +17,33 @@ Preview configuration: `aria-label="独立面板快捷位置"`, `:options="posit
 
 <demo src="./__demos__/basic.vue"></demo>
 
-### Quarter range
+### Date Time Range
+
+<demo src="./__demos__/show-time.en-US.vue"></demo>
+
+### Formatted Value
+
+Include the year in `value-format` when the input shows only month and day but the saved dates can span years.
+
+<demo src="./__demos__/en-US/string-values.vue"></demo>
+
+### Month Range
+
+<demo src="./__demos__/month-range.vue"></demo>
+
+### Year Range
+
+<demo src="./__demos__/year-range.vue"></demo>
+
+### Quarter Range
 
 <demo src="./__demos__/quarter-range.en-US.vue"></demo>
+
+### Week Range
+
+<demo src="./__demos__/week-range.vue"></demo>
+
+## Range grouping and rules
 
 ### Range grouping
 
@@ -27,13 +51,19 @@ Edit by endpoint to change one side at a time. When choosing in reverse on the d
 
 <demo src="./__demos__/range-grouping.en-US.vue"></demo>
 
+### Boundaries
+
+Disabled-date rules apply to the endpoints. A range between two selectable endpoints may include disabled dates.
+
+<demo src="./__demos__/boundaries.en-US.vue"></demo>
+
 ## Appearance and date presentation
 
 ### Appearance configuration comparison
 
 <demo src="./__demos__/appearance-lab.en-US.vue"></demo>
 
-### Mode
+### Mode Overview
 
 <demo src="./__demos__/mode.vue"></demo>
 
@@ -41,25 +71,7 @@ Edit by endpoint to change one side at a time. When choosing in reverse on the d
 
 <demo src="./__demos__/separator.en-US.vue"></demo>
 
-## Time and range rules
-
-### Show Time
-
-<demo src="./__demos__/show-time.en-US.vue"></demo>
-
-### Boundaries
-
-Disabled-date rules apply to the endpoints. A range between two selectable endpoints may include disabled dates.
-
-<demo src="./__demos__/boundaries.en-US.vue"></demo>
-
 ## Value model and text input
-
-### String Values
-
-Include the year in `value-format` when the input shows only month and day but the saved dates can span years.
-
-<demo src="./__demos__/en-US/string-values.vue"></demo>
 
 ### Text Entry
 
