@@ -1,5 +1,11 @@
 # @cedar-design/preset-tailwindcss-vue
 
+## 1.10.0
+
+### Minor Changes
+
+- [#108](https://github.com/sparknest-team/cedar-design-web/pull/108) [`154b357`](https://github.com/sparknest-team/cedar-design-web/commit/154b357352bac33bfbf422d290461172debb20c6) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade CSS tokens to W3C DTCG 2025.10 with OKLCH `Themes.fromSeed()`, retire bare RGB channel tokens, and refactor multi-axis components (`Button`, `Alert`, `Tag`, `Badge`, `Message`, `Switch`, `Section`, `Progress`, `ProgressGroup`, `NavMenu`, `InputFeedback`) to explicit prefixed BEM modifiers and orthogonal internal custom property registers.
+
 ## 1.9.0
 
 No changes in this release.

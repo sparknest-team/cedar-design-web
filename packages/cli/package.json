@@ -1,6 +1,6 @@
 {
   "name": "@cedar-design/cli-vue",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Cedar build and development CLI",
   "repository": {
     "type": "git",

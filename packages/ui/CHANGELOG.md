@@ -1,5 +1,20 @@
 # @cedar-design/ui-vue
 
+## 1.10.0
+
+### Minor Changes
+
+- [#108](https://github.com/sparknest-team/cedar-design-web/pull/108) [`154b357`](https://github.com/sparknest-team/cedar-design-web/commit/154b357352bac33bfbf422d290461172debb20c6) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade CSS tokens to W3C DTCG 2025.10 with OKLCH `Themes.fromSeed()`, retire bare RGB channel tokens, and refactor multi-axis components (`Button`, `Alert`, `Tag`, `Badge`, `Message`, `Switch`, `Section`, `Progress`, `ProgressGroup`, `NavMenu`, `InputFeedback`) to explicit prefixed BEM modifiers and orthogonal internal custom property registers.
+
+- [#110](https://github.com/sparknest-team/cedar-design-web/pull/110) [`dcde89f`](https://github.com/sparknest-team/cedar-design-web/commit/dcde89fcf9c2e90cfe28a0e5c3e5c12d57d8b38d) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Enforce strict zero-abbreviation CSS variable naming across all component tokens and internal registers (`-background-color`, `-border-radius`, `-padding-horizontal`/`-padding-vertical`, property-suffix ordering, full-word internal registers) and bump `@sparknest/*` tooling dependencies to `^1.17.0`.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.10.0
+  - @cedar-design/shared-vue@1.10.0
+  - @cedar-design/use-vue@1.10.0
+
 ## 1.9.0
 
 ### Minor Changes
