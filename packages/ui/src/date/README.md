@@ -10,13 +10,39 @@ permalink: /components/date/
 
 ## 基础示例
 
-### 基本用法
+### 日期
 
 用方向键浏览日期，按 Escape 关闭弹层。
 
 展开时，原生 combobox 通过 `aria-controls` 关联当前实例的命名弹层；关闭后同步更新状态并移除关联。`aria-label`、`aria-describedby` 可传递给原生控件。自定义 selected/触发插槽需自行保留可访问名称、键盘操作和状态关联。
 
 <demo src="./__demos__/basic.vue"></demo>
+
+### 日期时间
+
+<demo src="./__demos__/show-time.vue"></demo>
+
+### 使用格式化的值
+
+同一个日期可以保存为字符串、Date 对象或时间戳。切换格式后查看绑定值。
+
+<demo src="./__demos__/value-formats.vue"></demo>
+
+### 月份
+
+<demo src="./__demos__/month.vue"></demo>
+
+### 年份
+
+<demo src="./__demos__/year.vue"></demo>
+
+### 季度
+
+<demo src="./__demos__/quarter.vue"></demo>
+
+### 周
+
+<demo src="./__demos__/week.vue"></demo>
 
 ## 外观与日期展示
 
@@ -30,7 +56,7 @@ permalink: /components/date/
 
 <demo src="../field-decorator/__demos__/control-sizes.vue"></demo>
 
-### 选择类型
+### 选择类型总览
 
 <demo src="./__demos__/type.vue"></demo>
 
@@ -40,19 +66,7 @@ permalink: /components/date/
 
 <demo src="./picker/__demos__/locale-isolation.vue"></demo>
 
-## 时间与选择规则
-
-### 带时间
-
-<demo src="./__demos__/show-time.vue"></demo>
-
 ## 值模型与输入
-
-### 模型格式与显示格式
-
-同一个日期可以保存为字符串、Date 对象或时间戳。切换格式后查看绑定值。
-
-<demo src="./__demos__/value-formats.vue"></demo>
 
 ### 字符串模型：年月日、年月与月日范围
 
