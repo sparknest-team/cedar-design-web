@@ -1,8 +1,8 @@
 import type {
-  CheckedStrategy,
+  TreeCheckedStrategy as CheckedStrategy,
   DateRangeProps,
-  FilterTreeNode,
-  LoadMore,
+  TreeFilterNode as FilterTreeNode,
+  TreeLoadMore as LoadMore,
   NotificationConfig,
   NotificationMethod,
   PaginationProps,
@@ -32,7 +32,7 @@ import type { PopoverInstance as PopoverSubInstance } from '@cedar-design/ui-vue
 import type { ResultProps as ResultSubProps, ResultStatus as ResultSubStatus } from '@cedar-design/ui-vue/result'
 import type { TableColumnManagerInstance } from '@cedar-design/ui-vue/table-column-manager'
 import type { TooltipOptions as TooltipSubOptions } from '@cedar-design/ui-vue/tooltip'
-import type { FilterTreeNode as SubTreeFilter, CheckedStrategy as SubTreeStrategy } from '@cedar-design/ui-vue/tree'
+import type { TreeFilterNode as SubTreeFilter, TreeCheckedStrategy as SubTreeStrategy } from '@cedar-design/ui-vue/tree'
 
 const notificationOptions: NotificationConfig = { content: 'Notice', closable: true, closeButtonAriaLabel: 'Dismiss' }
 const notificationSubOptions: NotificationSubConfig = notificationOptions
