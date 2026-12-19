@@ -141,12 +141,12 @@ import {
 ;['longitude', 'latitude', 'address', 'name', 'adcode', 'city', 'country', 'countryCode']
 ```
 
-### ModelValueType
+### MapModelValue
 
-ModelValueType keys depend on valueKeyAlias
+MapModelValue keys depend on valueKeyAlias
 
 ```ts
-interface ModelValueType {
+interface MapModelValue {
   adcode?: string
   city?: string
   country?: string

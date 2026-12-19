@@ -5,7 +5,7 @@ import { countdownProps } from './props'
 const Countdown: import('../_utils/global-config').ComponentWithInstall<typeof _Countdown> = withInstall(_Countdown)
 
 export type CountdownInstance = InstanceType<typeof _Countdown>
-export type { CountdownProps, TimeData, CountdownSlots, CountdownEvents, CountdownExpose } from './props'
+export type { CountdownProps, CountdownTimeData, CountdownSlots, CountdownEmits, CountdownExpose } from './props'
 
 export { countdownProps }
 export { Countdown }

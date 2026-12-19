@@ -184,7 +184,7 @@ import {
 The component exports the following types. `Collapse.Item` and `CollapseItem` refer to the same component.
 
 ```ts
-import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } from '@cedar-design/ui-vue'
+import type { CollapseExpandIconPosition, CollapseInstance, CollapseToggleAllOptions } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

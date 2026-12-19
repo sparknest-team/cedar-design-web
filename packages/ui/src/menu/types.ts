@@ -3,7 +3,7 @@ import type { TriggerProps } from '../trigger'
 
 export type { MenuFieldNames } from './selection'
 
-export type { TriggerPlacement as MenuPlacement, Reference as MenuReference } from '../trigger'
+export type { TriggerPlacement as MenuPlacement, TriggerReference as MenuReference } from '../trigger'
 export type MenuSubmenuTrigger = 'click' | 'hover'
 export type MenuStrategy = NonNullable<TriggerProps['strategy']>
 export type { MenuProps } from './props'
@@ -32,7 +32,7 @@ export interface MenuOptionData {
 }
 
 export interface MenuSlots {
-  reference?: (scope: import('../trigger/types').TriggerReferenceScope) => VNodeChild
+  reference?: (scope: import('../trigger/types').TriggerReferenceSlotProps) => VNodeChild
   default?: () => VNodeChild
   content?: () => VNodeChild
   footer?: () => VNodeChild

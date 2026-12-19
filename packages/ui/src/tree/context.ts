@@ -1,5 +1,5 @@
 import { InjectionKey, Slot } from 'vue'
-import type { Node, DropPosition, TreeNodeValue, TreeProps, Key2TreeNode, FilterTreeNode } from './types'
+import type { Key2TreeNode, Node, TreeDropPosition, TreeFilterNode, TreeNodeValue, TreeProps } from './types'
 
 export const TreeInjectionKey: InjectionKey<TreeContext> = Symbol('TreeInjectionKey')
 
@@ -20,7 +20,7 @@ export type TreeContext = Readonly<{
   flattenTreeData: Node[]
   key2TreeNode: Key2TreeNode
   checkedValues: TreeNodeValue[]
-  filterTreeNode?: FilterTreeNode
+  filterTreeNode?: TreeFilterNode
   indeterminateKeys: TreeNodeValue[]
   selectedValues: TreeNodeValue[]
   expandedValues: TreeNodeValue[]
@@ -35,8 +35,8 @@ export type TreeContext = Readonly<{
   onDragEnd?: (key: TreeNodeValue, e: DragEvent) => void
   onDragOver?: (key: TreeNodeValue, e: DragEvent) => void
   onDragLeave?: (key: TreeNodeValue, e: DragEvent) => void
-  onDrop?: (key: TreeNodeValue, dropPosition: DropPosition, e: DragEvent) => void
-  allowDrop?: (key: TreeNodeValue, dropPosition: DropPosition) => boolean
+  onDrop?: (key: TreeNodeValue, dropPosition: TreeDropPosition, e: DragEvent) => void
+  allowDrop?: (key: TreeNodeValue, dropPosition: TreeDropPosition) => boolean
 }>
 
 /** Embedded owners (for example a combobox) keep DOM focus and supply their own treeitem semantics. */

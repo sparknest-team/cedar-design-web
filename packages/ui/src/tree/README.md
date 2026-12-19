@@ -283,7 +283,7 @@ import { Tree, type TreeProps, type TreeInstance } from '@cedar-design/ui-vue'
 组件导出以下类型定义
 
 ```ts
-import type { TreeInstance, TreeProps, TreeNodeData, TreeFieldNames, TreeNodeValue, FilterTreeNode, CheckedStrategy, CheckableType, SelectableType, LoadMore, DropPosition } from '@cedar-design/ui-vue'
+import type { TreeInstance, TreeProps, TreeNodeData, TreeFieldNames, TreeNodeValue, TreeFilterNode, TreeCheckedStrategy, TreeCheckableType, TreeSelectableType, TreeLoadMore, TreeDropPosition } from '@cedar-design/ui-vue'
 ```
 
 ## 阅读方向与键盘交互

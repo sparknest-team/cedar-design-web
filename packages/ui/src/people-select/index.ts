@@ -1,26 +1,26 @@
-import { withInstall } from "../_utils/global-config";
-import _PeopleSelect from "./PeopleSelect";
-import { peopleSelectProps } from "./props";
+import { withInstall } from '../_utils/global-config'
+import _PeopleSelect from './PeopleSelect'
+import { peopleSelectProps } from './props'
 
 const PeopleSelect: import('../_utils/global-config').ComponentWithInstall<typeof _PeopleSelect> = withInstall(
   _PeopleSelect,
   Object.assign(_PeopleSelect, {}),
   { components: [_PeopleSelect] },
-);
+)
 
-export type PeopleSelectInstance = InstanceType<typeof _PeopleSelect> & import('./types').PeopleSelectExpose;
-export type { PeopleSelectProps } from "./props";
+export type PeopleSelectInstance = InstanceType<typeof _PeopleSelect> & import('./types').PeopleSelectExpose
+export type { PeopleSelectProps } from './props'
 
-export { peopleSelectProps };
-export { PeopleSelect };
+export { peopleSelectProps }
+export { PeopleSelect }
 
-export const _PeopleSelectComponent: typeof PeopleSelect = PeopleSelect;
+export const _PeopleSelectComponent: typeof PeopleSelect = PeopleSelect
 
-export default PeopleSelect;
+export default PeopleSelect
 
 export type {
   PeopleSelectValue,
-  PeopleSelectReadScope,
+  PeopleSelectReadSlotProps,
   PeopleSelectSlots,
   PeopleSelectEmits,
   PeopleSelectExpose,
@@ -29,5 +29,5 @@ export type {
   PeopleSelectAction,
   PeopleSelectFallbackOption,
   PeopleSelectRenderActions,
-  PeopleSelectActionScope,
-} from "./types";
+  PeopleSelectActionSlotProps,
+} from './types'

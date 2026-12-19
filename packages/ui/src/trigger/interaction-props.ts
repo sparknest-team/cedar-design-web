@@ -1,10 +1,9 @@
 import type { PropType } from 'vue'
 import type { TriggerEvent } from './contract'
-
-import type { Reference } from './reference'
+import type { TriggerReference } from './reference'
 
 export const triggerInteractionProps = {
-  reference: [String, Object] as PropType<Reference>,
+  reference: [String, Object] as PropType<TriggerReference>,
   /** Controlled visibility; omitted means internal state. */
   open: { type: Boolean, default: undefined },
   /** Initial uncontrolled visibility. */

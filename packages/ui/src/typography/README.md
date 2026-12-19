@@ -82,7 +82,7 @@ permalink: /components/typography/
 | copyable | 开启复制功能 | `boolean` | `false` |
 | copy-text | 复制的文字 | `string` | `-` |
 | copy-delay | 复制成功反馈的显示时长（毫秒）；期间仍可再次复制 | `number` | `3000` |
-| ellipsis | 自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig) | `boolean \| EllipsisConfig` | `false` |
+| ellipsis | 自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig) | `boolean \| TypographyEllipsisConfig` | `false` |
 | edit-tooltip-props | 编辑按钮 Tooltip 配置 | `object` | `-` |
 | copy-tooltip-props | 拷贝按钮 Tooltip 配置 | `object` | `-` |
 
@@ -126,7 +126,7 @@ permalink: /components/typography/
 | copyable | 开启复制功能 | `boolean` | `false` |
 | copy-text | 复制的文字 | `string` | `-` |
 | copy-delay | 复制成功反馈的显示时长（毫秒）；期间仍可再次复制 | `number` | `3000` |
-| ellipsis | 自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig) | `boolean \| EllipsisConfig` | `false` |
+| ellipsis | 自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig) | `boolean \| TypographyEllipsisConfig` | `false` |
 | edit-tooltip-props | 编辑按钮 Tooltip 配置 | `object` | `-` |
 | copy-tooltip-props | 拷贝按钮 Tooltip 配置 | `object` | `-` |
 | heading | 标题级别，相当于 `h1` `h2` `h3` `h4` `h5` `h6` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` |
@@ -171,7 +171,7 @@ permalink: /components/typography/
 | copyable | 开启复制功能 | `boolean` | `false` |
 | copy-text | 复制的文字 | `string` | `-` |
 | copy-delay | 复制成功反馈的显示时长（毫秒）；期间仍可再次复制 | `number` | `3000` |
-| ellipsis | 自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig) | `boolean \| EllipsisConfig` | `false` |
+| ellipsis | 自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig) | `boolean \| TypographyEllipsisConfig` | `false` |
 | edit-tooltip-props | 编辑按钮 Tooltip 配置 | `object` | `-` |
 | copy-tooltip-props | 拷贝按钮 Tooltip 配置 | `object` | `-` |
 | blockquote | 长引用 | `boolean` | `false` |
@@ -218,7 +218,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-### EllipsisConfig
+### TypographyEllipsisConfig
 
 | 属性名 | 描述 | 类型 | 默认值 |
 | --- | --- | --- | :---: |

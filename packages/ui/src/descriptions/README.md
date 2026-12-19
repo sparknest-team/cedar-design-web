@@ -50,7 +50,7 @@ permalink: /components/descriptions/
 
 | 属性         | 说明                                                               |                                           类型                                            | 默认值         |
 | ------------ | ------------------------------------------------------------------ | :---------------------------------------------------------------------------------------: | :------------- |
-| data         | 描述列表的数据                                                     |                                       `DescData[]`                                        | `[]`           |
+| data         | 描述列表的数据                                                     |                                       `DescriptionsData[]`                                        | `[]`           |
 | column       | 每行放置的数据个数。2.20.0 版本支持响应式配置，配置可参考 Grid     |                                `number \| ResponsiveValue`                                | `3`            |
 | title        | 描述列表的标题                                                     |                                         `string`                                          | `-`            |
 | layout       | 描述列表的排列方式                                                 | `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'` | `'horizontal'` |
@@ -71,8 +71,8 @@ permalink: /components/descriptions/
 | 插槽名 |   说明   | 参数                                                   |
 | ------ | :------: | ------------------------------------------------------ |
 | default | 条目列表，优先于 data | - |
-| value  | 数据内容 | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| label  | 数据标签 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
+| value  | 数据内容 | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
+| label  | 数据标签 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
 | title  |   标题   | -                                                      |
 
 ### DescriptionsItem Props
@@ -102,9 +102,9 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-公开类型包括 `DescData`、`DescLayout`、`DescriptionsSlotScope`、`DescriptionsSlots` 和 `DescriptionsItemSlots`。
+公开类型包括 `DescriptionsData`、`DescriptionsLayout`、`DescriptionsSlotProps`、`DescriptionsSlots` 和 `DescriptionsItemSlots`。
 
-### DescData
+### DescriptionsData
 
 | 参数名 | 描述     | 类型                       | 默认值 |
 | ------ | -------- | -------------------------- | :----: |

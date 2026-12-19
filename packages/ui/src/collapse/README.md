@@ -197,7 +197,7 @@ import {
 组件导出以下类型定义。`Collapse.Item` 与 `CollapseItem` 为同一组件。
 
 ```ts
-import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } from '@cedar-design/ui-vue'
+import type { CollapseInstance, CollapseToggleAllOptions, CollapseExpandIconPosition } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

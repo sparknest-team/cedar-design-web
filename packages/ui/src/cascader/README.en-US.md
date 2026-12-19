@@ -255,7 +255,7 @@ Deferred editor clearing and confirmation are unavailable while loading; cancell
 
 option({ data }) receives normalized CascaderOptionInfo; data.raw is the original option and data.path is the normalized root-to-current path. label({ data }) receives the field display item key/value/label/closable/tagProps. arrow-icon({ focus, menuOpen }) receives the real field focus and open state. read({ value, text }) retains null/undefined and the original model shape.
 
-Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadScope, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
+Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadSlotProps, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
 
 ### Cascader Events
 

@@ -61,8 +61,8 @@ export type {
   ImagePreviewGroupProps,
   ImagePreviewGroupInstance,
   ImagePreviewOptions,
-  ImagePreviewHandle,
-  UserImagePreviewOptions,
+  ImagePreviewExpose,
+  ImagePreviewUserOptions,
 } from './api'
 
 export { imageProps, imagePreviewProps, imagePreviewGroupProps }

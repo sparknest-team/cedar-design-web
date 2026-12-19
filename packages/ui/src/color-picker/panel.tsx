@@ -1,15 +1,14 @@
-import { PropType, computed, defineComponent, ref } from 'vue'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import { formatInputToRgb, rgbToHsv } from '../_utils/color'
-import { Color, HSV } from './types'
-import { useI18n } from '../locale'
+import { computed, defineComponent, PropType, ref } from 'vue'
 import useState from '../_hooks/use-state'
-import ControlBar from './control-bar'
-import Palette from './palette'
+import { formatInputToRgb, rgbToHsv } from '../_utils/color'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { useI18n } from '../locale'
 import Select from '../select'
-import InputRgb from './input-rgb'
+import ControlBar from './control-bar'
 import InputHex from './input-hex'
-
+import InputRgb from './input-rgb'
+import Palette from './palette'
+import { ColorPickerColor, ColorPickerHSV } from './types'
 
 const { name } = createNamespace('panel')
 
@@ -17,7 +16,7 @@ export default defineComponent({
   name,
   props: {
     color: {
-      type: Object as PropType<Color>,
+      type: Object as PropType<ColorPickerColor>,
       required: true,
     },
     alpha: {
@@ -33,11 +32,10 @@ export default defineComponent({
     historyColors: Array as PropType<string[]>,
     presetColors: Array as PropType<string[]>,
     onAlphaChange: Function as PropType<(alpha: number) => void>,
-    onHsvChange: Function as PropType<(hsv: HSV) => void>,
-    onColorChange: Function as PropType<(hsv: HSV, alpha: number) => void>,
+    onHsvChange: Function as PropType<(hsv: ColorPickerHSV) => void>,
+    onColorChange: Function as PropType<(hsv: ColorPickerHSV, alpha: number) => void>,
   },
   setup(props) {
-
     const { t } = useI18n()
     const prefixCls = getPrefixCls('color-picker')
     const hsv = computed(() => props.color.hsv)
@@ -120,7 +118,11 @@ export default defineComponent({
           [`${prefixCls}-panel-disabled`]: props.disabled,
         }}
       >
-        <Palette disabled={props.disabled} color={props.color} onChange={(s, v) => props.onHsvChange?.({ h: hsv.value.h, s, v })} />
+        <Palette
+          disabled={props.disabled}
+          color={props.color}
+          onChange={(s, v) => props.onHsvChange?.({ h: hsv.value.h, s, v })}
+        />
         <div class={`${prefixCls}-panel-control`}>
           <div class={`${prefixCls}-control-wrapper`}>
             <div>
@@ -168,8 +170,7 @@ export default defineComponent({
           </div>
         </div>
         {renderColorSec()}
-
-</div>
+      </div>
     )
   },
 })

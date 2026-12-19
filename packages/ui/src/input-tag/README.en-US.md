@@ -130,10 +130,10 @@ Set `empty-value` to `null` to submit null when cleared. In popup editing, confi
 | variant                   | The variant of the input                                                                                                                                                       | `'filled' \| 'outline' \| 'standard'`                                                                                                                                                    |  `'outline'`  |
 | max-tag-count             | Finite nonnegative integer; 0 is unlimited, invalid values diagnose and fall back to unlimited display                                                                         | `number`                                                                                                                                                                                 |      `0`      |
 | retain-input-value        | Whether to keep the content of the input box                                                                                                                                   | `boolean \| { create?: boolean; blur?: boolean }`                                                                                                                                        |    `false`    |
-| format-label              | Format tag content                                                                                                                                                             | `(data: TagData) => string`                                                                                                                                                              |      `-`      |
-| fallback-option           | Synchronously resolve display data for primitive values; show the value when unresolved                                                                                        | `(value: string \| number) => TagData \| null \| undefined`                                                                                                                              |      `-`      |
+| format-label              | Format tag content                                                                                                                                                             | `(data: InputTagData) => string`                                                                                                                                                         |      `-`      |
+| fallback-option           | Synchronously resolve display data for primitive values; show the value when unresolved                                                                                        | `(value: string \| number) => InputTagData \| null \| undefined`                                                                                                                         |      `-`      |
 | unique-value              | Whether to create only unique values                                                                                                                                           | `boolean`                                                                                                                                                                                |    `false`    |
-| field-names               | Customize fields in `TagData`                                                                                                                                                  | `InputTagFieldNames`                                                                                                                                                                     |      `-`      |
+| field-names               | Customize fields in `InputTagData`                                                                                                                                             | `InputTagFieldNames`                                                                                                                                                                     |      `-`      |
 | tag-nowrap                | Tag content does not wrap                                                                                                                                                      | `boolean`                                                                                                                                                                                |    `false`    |
 | loading                   | Business-controlled loading state; does not block input                                                                                                                        | `boolean`                                                                                                                                                                                |    `false`    |
 | loading-mode              | Shared field feedback appearance, independent of Loading animation types                                                                                                       | `'default' \| 'line'`                                                                                                                                                                    |  `'default'`  |
@@ -179,7 +179,7 @@ Public methods remain callable from initial component mount. Stored methods reso
 
 | Slot       |                      Description                       | Prop                                     |
 | ---------- | :----------------------------------------------------: | ---------------------------------------- |
-| label      |           Display content for selected tags            | data: `TagData`                          |
+| label      |           Display content for selected tags            | data: `InputTagData`                     |
 | prefix     |                     Prefix content                     | -                                        |
 | suffix     |                     Suffix content                     | -                                        |
 | clear-icon |                  Custom clear control                  | clear: `(event?: Event) => void`         |
@@ -191,7 +191,7 @@ Public methods remain callable from initial component mount. Stored methods reso
 import { InputTag, type InputTagInstance, type InputTagProps } from '@cedar-design/ui-vue'
 ```
 
-### TagData
+### InputTagData
 
 | Parameter | Description      | Type               | Default |
 | --------- | ---------------- | ------------------ | :-----: |
@@ -204,6 +204,7 @@ The component exports the following types
 
 ```ts
 import type {
+  InputTagData,
   InputTagEmits,
   InputTagExpose,
   InputTagFieldNames,
@@ -211,7 +212,6 @@ import type {
   InputTagProps,
   InputTagSlots,
   InputTagValue,
-  TagData,
 } from '@cedar-design/ui-vue'
 ```
 

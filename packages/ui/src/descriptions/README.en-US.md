@@ -54,7 +54,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 | Prop         | Description                                                                 |                                                 Type                                                  | Default        |
 | ------------ | --------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------: | :------------- |
-| data         | Description-list data                                                       |                                             `DescData[]`                                              | `[]`           |
+| data         | Description-list data                                                       |                                         `DescriptionsData[]`                                          | `[]`           |
 | column       | Items per row. Responsive configuration is supported since 2.20.0; see Grid |                                      `number \| ResponsiveValue`                                      | `3`            |
 | title        | Description-list title                                                      |                                               `string`                                                | `-`            |
 | layout       | Description-list arrangement                                                |       `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'`       | `'horizontal'` |
@@ -72,12 +72,12 @@ Columns and each span must be finite positive integers, including responsive val
 
 ### Descriptions Slots
 
-| Slot    |              Description              | Prop                                                                     |
-| ------- | :-----------------------------------: | ------------------------------------------------------------------------ |
-| default | Item list; takes precedence over data | -                                                                        |
-| value   |                Content                | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| label   |                 Label                 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| title   |                 Title                 | -                                                                        |
+| Slot    |              Description              | Prop                                                                             |
+| ------- | :-----------------------------------: | -------------------------------------------------------------------------------- |
+| default | Item list; takes precedence over data | -                                                                                |
+| value   |                Content                | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
+| label   |                 Label                 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
+| title   |                 Title                 | -                                                                                |
 
 ### DescriptionsItem Props
 
@@ -106,9 +106,9 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-Public types include `DescData`, `DescLayout`, `DescriptionsSlotScope`, `DescriptionsSlots`, and `DescriptionsItemSlots`.
+Public types include `DescriptionsData`, `DescriptionsLayout`, `DescriptionsSlotProps`, `DescriptionsSlots`, and `DescriptionsItemSlots`.
 
-### DescData
+### DescriptionsData
 
 | Parameter | Description | Type                       | Default |
 | --------- | ----------- | -------------------------- | :-----: |

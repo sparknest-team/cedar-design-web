@@ -5,12 +5,12 @@ export type TriggerStrategy = 'absolute' | 'fixed'
 export type TriggerPopupTranslate =
   readonly [number, number] | Partial<Record<TriggerPlacement, readonly [number, number]>>
 
-export interface TriggerReferenceScope {
+export interface TriggerReferenceSlotProps {
   bindReference: (attributes?: Record<string, unknown>) => Record<string, unknown>
 }
 
 export interface TriggerSlots {
   default?: () => VNode[]
-  reference?: (scope: TriggerReferenceScope) => VNode[]
+  reference?: (scope: TriggerReferenceSlotProps) => VNode[]
   content?: () => VNode[]
 }

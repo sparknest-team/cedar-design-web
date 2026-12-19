@@ -50,7 +50,7 @@ export interface LoadingOptions {
 
 type LoadingRenderOptions = Omit<LoadingOptions, 'loading'>
 
-export interface ElementLoading extends HTMLElement {
+export interface LoadingElement extends HTMLElement {
   [INSTANCE_KEY]?: {
     container: HTMLElement
     options: LoadingRenderOptions
@@ -82,7 +82,7 @@ const LoadingComponent = defineComponent({
   },
 })
 
-const createInstance = (el: ElementLoading, binding: DirectiveBinding<boolean | LoadingOptions>) => {
+const createInstance = (el: LoadingElement, binding: DirectiveBinding<boolean | LoadingOptions>) => {
   const options = reactive<LoadingRenderOptions>(getOptions(binding.value))
   const document = el.ownerDocument
   const container = document.createElement('div')
@@ -139,7 +139,7 @@ const getOptions = (value: boolean | LoadingOptions): LoadingRenderOptions => {
   return options
 }
 
-const updateOptions = (el: ElementLoading, newOptions: LoadingRenderOptions) => {
+const updateOptions = (el: LoadingElement, newOptions: LoadingRenderOptions) => {
   const instance = el[INSTANCE_KEY]
   if (instance) {
     for (const key of Object.keys(instance.options)) delete instance.options[key as keyof LoadingRenderOptions]
@@ -147,7 +147,7 @@ const updateOptions = (el: ElementLoading, newOptions: LoadingRenderOptions) => 
   }
 }
 
-const removeInstance = (el: ElementLoading) => {
+const removeInstance = (el: LoadingElement) => {
   const instance = el[INSTANCE_KEY]
   if (!instance) return
 
@@ -162,7 +162,7 @@ const removeInstance = (el: ElementLoading) => {
   el[INSTANCE_KEY] = undefined
 }
 
-export const vLoading: Directive<ElementLoading, boolean | LoadingOptions> = {
+export const vLoading: Directive<LoadingElement, boolean | LoadingOptions> = {
   mounted(el, binding) {
     if (isLoading(binding.value)) {
       createInstance(el, binding)

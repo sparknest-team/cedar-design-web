@@ -154,10 +154,10 @@ When resize-directions is provided, Sider owns the current width: expanded mode 
 Development uses Vue prop validation for enums, non-finite/negative widths and duplicate/unknown resize edges. Runtime filters/deduplicates edges, defaults invalid width/collapsed-width to 200/48 and placement to left, and does not subscribe to invalid breakpoints. Default trigger names use locale.layout.expandSider/collapseSider through global useLocale or ConfigProvider.locale. Public Props derive from actual components with typed event listeners; resizeDirections uses ResizeBoxDirection[].
 
 ```ts
-import type { LayoutProps, SiderProps } from '@cedar-design/ui-vue'
+import type { LayoutProps, LayoutSiderProps } from '@cedar-design/ui-vue'
 
 const layout: LayoutProps = { onScroll: (event) => event.preventDefault() }
-const sider: SiderProps = {
+const sider: LayoutSiderProps = {
   resizeDirections: ['right'],
   onCollapse: (collapsed, reason) => console.log(collapsed, reason),
 }

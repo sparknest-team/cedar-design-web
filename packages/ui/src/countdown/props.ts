@@ -1,6 +1,6 @@
 import type { ExtractPropTypes } from 'vue'
 
-export type TimeData = {
+export type CountdownTimeData = {
   days: number
   hours: number
   minutes: number
@@ -35,9 +35,9 @@ export const countdownProps = {
 export type CountdownProps = import('../_utils/public-props').CompatiblePublicProps<typeof countdownProps>
 
 export interface CountdownSlots {
-  default?: (scope: TimeData) => import('vue').VNodeChild
+  default?: (scope: CountdownTimeData) => import('vue').VNodeChild
 }
-export type CountdownEvents = { change: [time: TimeData]; end: [] }
+export type CountdownEmits = { change: [time: CountdownTimeData]; end: [] }
 export interface CountdownExpose {
   start: () => void
   pause: () => void

@@ -102,8 +102,8 @@
     },
     {
       "name": "ellipsis",
-      "description": "自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig)",
-      "type": "boolean | EllipsisConfig",
+      "description": "自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig)",
+      "type": "boolean | TypographyEllipsisConfig",
       "defaultValue": "false",
       "kind": "scenario"
     },

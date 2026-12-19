@@ -34,7 +34,7 @@ import { isolateFormItemLabel } from './label-context'
 import { formProps } from './props'
 import type { FormScrollOptions } from './scroll-options'
 import type { FormSlots } from './types'
-import { FieldData, FieldRule, FormSubmitError, ValidatedError } from './types'
+import { FormFieldData, FormFieldRule, FormSubmitError, FormValidatedError } from './types'
 import { useFormLabelWidths } from './use-form-label-width'
 import { getFormElementId } from './utils'
 
@@ -49,13 +49,13 @@ export default defineComponent({
     /**
      * @zh 表单提交时触发
      * @en Triggered when the form is submitted
-     * @param {{values: Record<string, any>; errors: Record<string, ValidatedError> | undefined}} data
+     * @param {{values: Record<string, any>; errors: Record<string, FormValidatedError> | undefined}} data
      * @param {Event} ev
      */
     submit: (
       data: {
         values: Record<string, any>
-        errors: Record<string, ValidatedError> | undefined
+        errors: Record<string, FormValidatedError> | undefined
       },
       ev: Event,
     ) => true,
@@ -69,7 +69,7 @@ export default defineComponent({
     /**
      * @zh 验证失败时触发
      * @en Triggered when verification failed
-     * @param {{values: Record<string, any>; errors: Record<string, ValidatedError>}} data
+     * @param {{values: Record<string, any>; errors: Record<string, FormValidatedError>}} data
      * @param {Event} ev
      */
     'submit-failed': (
@@ -190,8 +190,8 @@ export default defineComponent({
     }
 
     const scrollToError = (
-      errors: Record<string, ValidatedError>,
-      items: FormFieldController<ValidatedError, FieldData>[],
+      errors: Record<string, FormValidatedError>,
+      items: FormFieldController<FormValidatedError, FormFieldData>[],
     ) => {
       const context = invalidScrollContext
       invalidScrollContext = undefined
@@ -218,7 +218,7 @@ export default defineComponent({
       }
     }
 
-    const controller = createFormController<ValidatedError, FieldData>({
+    const controller = createFormController<FormValidatedError, FormFieldData>({
       onInvalid: scrollToError,
     })
     const validateForScroll = controller.validate
@@ -255,13 +255,13 @@ export default defineComponent({
       invalidateScroll()
     }
     watch([() => props.model, () => props.rules], invalidateSubmitInputs, { deep: true, flush: 'sync' })
-    const validate = (callback?: (errors: FormValidateErrors<ValidatedError>) => void) => {
+    const validate = (callback?: (errors: FormValidateErrors<FormValidatedError>) => void) => {
       invalidateSubmit()
       return controller.validate(undefined, callback)
     }
     const validateField = (
       field: string | string[],
-      callback?: (errors: FormValidateErrors<ValidatedError>) => void,
+      callback?: (errors: FormValidateErrors<FormValidatedError>) => void,
     ) => {
       invalidateSubmit()
       return controller.validate(field, callback)
@@ -279,7 +279,7 @@ export default defineComponent({
       invalidateScroll()
       controller.clearValidate(field)
     }
-    const setFields = (data: Record<string, FieldData>) => {
+    const setFields = (data: Record<string, FormFieldData>) => {
       invalidateSubmit()
       invalidateScroll()
       controller.setFields(data)
@@ -388,12 +388,12 @@ export default defineComponent({
      * @zh 校验全部表单数据
      * @en Verify all form data
      * @public
-     * @param {(errors: undefined | Record<string, ValidatedError>) => void} callback
-     * @returns {Promise<undefined | Record<string, ValidatedError>>}
+     * @param {(errors: undefined | Record<string, FormValidatedError>) => void} callback
+     * @returns {Promise<undefined | Record<string, FormValidatedError>>}
      */
     validate(
-      callback?: (errors: undefined | Record<string, ValidatedError>) => void,
-    ): Promise<undefined | Record<string, ValidatedError>> {
+      callback?: (errors: undefined | Record<string, FormValidatedError>) => void,
+    ): Promise<undefined | Record<string, FormValidatedError>> {
       return this.innerValidate(callback)
     },
     /**
@@ -401,13 +401,13 @@ export default defineComponent({
      * @en Validate part of the form data
      * @public
      * @param {string | string[]} field
-     * @param {(errors: undefined | Record<string, ValidatedError>) => void} callback
-     * @returns {Promise<undefined | Record<string, ValidatedError>>}
+     * @param {(errors: undefined | Record<string, FormValidatedError>) => void} callback
+     * @returns {Promise<undefined | Record<string, FormValidatedError>>}
      */
     validateField(
       field: string | string[],
-      callback?: (errors: undefined | Record<string, ValidatedError>) => void,
-    ): Promise<undefined | Record<string, ValidatedError>> {
+      callback?: (errors: undefined | Record<string, FormValidatedError>) => void,
+    ): Promise<undefined | Record<string, FormValidatedError>> {
       return this.innerValidateField(field, callback)
     },
     /**
@@ -431,10 +431,10 @@ export default defineComponent({
     /**
      * @zh 设置表单项的值和状态
      * @en Set the value and status of the form item
-     * @param {Record<string, FieldData>} data
+     * @param {Record<string, FormFieldData>} data
      * @public
      */
-    setFields(data: Record<string, FieldData>) {
+    setFields(data: Record<string, FormFieldData>) {
       return this.innerSetFields(data)
     },
     /**

@@ -1,13 +1,13 @@
 import type { ComputedRef, Slots } from 'vue'
 import { useChildren, useParent } from '@cedar-design/use-vue'
-import type { BreadcrumbMoreIconSlotData } from './types'
+import type { BreadcrumbMoreIconSlotProps } from './types'
 
 export interface BreadcrumbProvider {
   length: ComputedRef<number>
   maxCount: ComputedRef<number>
   separator: ComputedRef<string | number | undefined>
   needHide: ComputedRef<boolean>
-  moreSlotData: ComputedRef<BreadcrumbMoreIconSlotData>
+  moreSlotData: ComputedRef<BreadcrumbMoreIconSlotProps>
   slots: Slots
 }
 
@@ -26,9 +26,7 @@ export function useBreadcrumbItems() {
 }
 
 export function useBreadcrumb() {
-  const { bindParent, parentProvider, index } = useParent<BreadcrumbProvider, null>(
-    BREADCRUMB_BIND_BREADCRUMB_ITEM_KEY,
-  )
+  const { bindParent, parentProvider, index } = useParent<BreadcrumbProvider, null>(BREADCRUMB_BIND_BREADCRUMB_ITEM_KEY)
 
   return {
     index,

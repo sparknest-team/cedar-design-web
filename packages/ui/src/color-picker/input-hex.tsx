@@ -5,7 +5,7 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import Input, { InputGroup } from '../input'
 import { useI18n } from '../locale'
 import InputAlpha from './input-alpha'
-import { Color, HSV } from './types'
+import { ColorPickerColor, ColorPickerHSV } from './types'
 
 const { name } = createNamespace('input-hex')
 
@@ -13,7 +13,7 @@ export default defineComponent({
   name,
   props: {
     color: {
-      type: Object as PropType<Color>,
+      type: Object as PropType<ColorPickerColor>,
       required: true,
     },
     alpha: {
@@ -22,7 +22,7 @@ export default defineComponent({
     },
     disabled: Boolean,
     disabledAlpha: Boolean,
-    onHsvChange: Function as PropType<(value: HSV) => void>,
+    onHsvChange: Function as PropType<(value: ColorPickerHSV) => void>,
     onAlphaChange: Function as PropType<(value: number) => void>,
   },
   setup(props) {

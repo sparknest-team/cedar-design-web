@@ -24,4 +24,4 @@ export default FieldDecorator
 export type { OpenTriggerTarget } from '../_components/picker-field/open-trigger'
 
 export { fieldLoadingProps, fieldLoadingModes } from './props'
-export type { FieldLoadingMode, FieldLoadingProps } from './props'
+export type { FieldDecoratorLoadingMode, FieldDecoratorLoadingProps } from './props'

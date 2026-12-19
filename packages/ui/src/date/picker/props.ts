@@ -6,7 +6,7 @@ import { formControlVariants } from '../../_utils/form-control'
 import { popupContainerProp } from '../../_utils/popup-container'
 import type { TimePickerProps } from '../../time/picker/types'
 import type { TriggerProps } from '../../trigger'
-import type { DisabledTimeProps, FormatFunc, Mode, ShortcutType, WeekStart } from './types'
+import type { DateShortcut, DisabledTimeProps, FormatFunc, Mode, WeekStart } from './types'
 
 export const pickerProps = {
   disableConfirm: Boolean,
@@ -55,7 +55,7 @@ export const pickerProps = {
    * @en Quick selection of preset time range
    */
   shortcuts: {
-    type: Array as PropType<ShortcutType[]>,
+    type: Array as PropType<DateShortcut[]>,
     default: () => [],
   },
   /**
@@ -369,7 +369,7 @@ export const dateRangePickerProps = {
     validator: (value: FormControlVariant) => formControlVariants.includes(value),
   },
   shortcuts: {
-    type: Array as PropType<ShortcutType[]>,
+    type: Array as PropType<DateShortcut[]>,
     default: () => [],
   },
   shortcutsPosition: {

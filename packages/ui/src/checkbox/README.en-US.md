@@ -301,7 +301,7 @@ import type { CheckboxProps } from '@cedar-design/ui-vue'
 
 Public types: `CheckboxOption`, `ChoiceFieldNames`, `CheckboxSlots` and `CheckboxGroupSlots`, consistently exported from root and subentries.
 
-Public method type：`CheckboxGroupMethods`；`CheckboxGroupInstance` includes these methods.
+Public method type：`CheckboxGroupExpose`；`CheckboxGroupInstance` includes these methods.
 
 ## CSS Variables
 

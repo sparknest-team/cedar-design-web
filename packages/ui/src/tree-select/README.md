@@ -152,7 +152,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | 插槽 | 参数 | 说明 |
 | --- | --- | --- |
 | trigger | — | 替换默认字段触发内容。 |
-| read | TreeSelectReadScope | 统一阅读 { value, text }；text 是格式化值，空值为空串，empty-text 只影响默认阅读。 |
+| read | TreeSelectReadSlotProps | 统一阅读 { value, text }；text 是格式化值，空值为空串，empty-text 只影响默认阅读。 |
 | label | { data: SelectionFieldItem } | 默认字段的已选项内容。 |
 | selected / prefix / suffix | — | 默认字段的选中区域、前缀和后缀，与 Select 一致。 |
 | clear-icon | { clear(event?) } | 自定义清空节点，调用 clear 执行标准清空。 |

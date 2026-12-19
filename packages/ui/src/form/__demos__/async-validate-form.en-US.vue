@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onDeactivated, reactive, ref, useId } from 'vue'
-import type { FieldRule, FormInstance } from '@cedar-design/ui-vue'
+import type { FormFieldRule, FormInstance } from '@cedar-design/ui-vue'
 
 const formRef = ref<FormInstance>()
 const demoId = useId()
@@ -37,7 +37,7 @@ const pendingCount = ref(0)
 const pending = new Map<ReturnType<typeof setTimeout>, () => void>()
 let generation = 0
 let submittedGeneration = -1
-const rules: FieldRule[] = [
+const rules: FormFieldRule[] = [
   {
     validator: (value, callback) =>
       new Promise<void>((resolve) => {

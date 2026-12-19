@@ -43,7 +43,7 @@ import { inputTagEmits } from './emits'
 import { inputTagProps } from './props'
 import { findInputTagOption, inputTagOptionsKey } from './selected-options'
 import { createTagKeyResolver } from './tag-keys'
-import type { InputTagFieldNames, InputTagSlots, InputTagValue, TagData, TagDataInfo } from './types'
+import type { InputTagData, InputTagFieldNames, InputTagSlots, InputTagValue, TagDataInfo } from './types'
 import { getValueData } from './utils'
 
 const DEFAULT_FIELD_NAMES = {
@@ -73,7 +73,7 @@ export default defineComponent({
    * @zh 输入框标签的显示内容
    * @en Display content of tag
    * @slot label
-   * @binding {TagData} data
+   * @binding {InputTagData} data
    */
   setup(props, { emit, slots, attrs }) {
     const { prefix, n, classes } = createNamespace(props.baseCls ?? 'input-tag')
@@ -140,7 +140,7 @@ export default defineComponent({
       return [value]
     })
     const computedInputValue = computed(() => props.inputValue ?? _inputValue.value)
-    const selectedOptions = inject(inputTagOptionsKey, reactive(new Map<string | number, TagData>()))
+    const selectedOptions = inject(inputTagOptionsKey, reactive(new Map<string | number, InputTagData>()))
     const source = useOptionRequest(
       () => props.options,
       () => blocked.value || Boolean(props.disabledInput),
@@ -295,7 +295,7 @@ export default defineComponent({
       emit('change', value, ev)
       eventHandlers.value?.onChange?.(ev)
     }
-    const updateValue = (value: (string | number | TagData)[], ev: Event) => {
+    const updateValue = (value: (string | number | InputTagData)[], ev: Event) => {
       updateRawValue(props.multiple ? value : (value[0] ?? null), ev)
     }
 

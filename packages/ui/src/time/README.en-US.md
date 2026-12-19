@@ -309,7 +309,7 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 Field update:modelValue/change use TimeModelValue (TimeRangeModelValue for ranges). Normal selections commit formatted strings; explicit clears retain configured null, timestamps, Date objects or range arrays accepted by the property. Auxiliary dates may be undefined; clearing a range to an empty array also yields an empty auxiliary array. Clear does not emit select. Select remains a formatted user draft, which may be incomplete for a range.
 
-Exports TimeEmits, TimeModelValue, TimeReadScope, TimeSuffixIconScope, TimeSlots, TimeActionsScope and TimeExpose, plus TimeRangeEmits, TimeRangeModelValue, TimeRangeReadScope, TimeRangeSlots, TimeRangeActionsScope and TimeRangeExpose. Import each from the root or its component entry. Instances include the public Expose contract.
+Exports TimeEmits, TimeModelValue, TimeReadSlotProps, TimeSuffixIconSlotProps, TimeSlots, TimeActionsSlotProps and TimeExpose, plus TimeRangeEmits, TimeRangeModelValue, TimeRangeReadSlotProps, TimeRangeSlots, TimeRangeActionsSlotProps and TimeRangeExpose. Import each from the root or its component entry. Instances include the public Expose contract.
 
 Field read receives { value, text } with a nullable model; suffix-icon receives { focus, popupOpen }; clear-icon receives a guarded clear(event?). Range fields also support separator. Cedar direct mode supports a default custom trigger, while Maple does not. Neither platform currently forwards field loading-icon, so types do not promise it. actions/extra operate on panel drafts: Cedar forwards them in direct mode; Maple forwards them during deferred editing, not direct mode. Inner confirm is not the outer final-save entry.
 

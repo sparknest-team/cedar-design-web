@@ -1,12 +1,23 @@
-import type { OptionSearchField } from '../../_utils/option-data'
 import type { ComponentPublicInstance, Ref } from 'vue'
-import { computed, inject, nextTick, onActivated, onBeforeUnmount, onDeactivated, provide, reactive, ref, watch } from 'vue'
+import {
+  computed,
+  inject,
+  nextTick,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  provide,
+  reactive,
+  ref,
+  watch,
+} from 'vue'
+import { fieldEditorEnterSubmits, fieldEditorPanel } from '../../_components/field-presentation/context'
 import { VirtualListRef } from '../../_components/virtual-list-v2/interface'
 import { getRelativeRect } from '../../_utils/dom'
 import { getKeyDownHandler, KEYBOARD_KEY } from '../../_utils/keyboard'
-import { fieldEditorEnterSubmits, fieldEditorPanel } from '../../_components/field-presentation/context'
+import type { OptionSearchField } from '../../_utils/option-data'
 import { selectInjectionKey } from '../context'
-import { FilterOption, SelectFieldNames, SelectOption, SelectOptionGroupInfo, SelectOptionInfo } from '../types'
+import { SelectFieldNames, SelectFilterOption, SelectOption, SelectOptionGroupInfo, SelectOptionInfo } from '../types'
 import { isGroupOptionInfo } from '../utils'
 import { useOptions } from './use-options'
 
@@ -45,7 +56,7 @@ export const useSelect = ({
   options?: Ref<SelectOption[]>
   extraOptions?: Ref<SelectOption[]>
   inputValue?: Ref<string>
-  filterOption?: Ref<FilterOption>
+  filterOption?: Ref<SelectFilterOption>
   caseSensitive?: Ref<boolean>
   searchFields?: Ref<readonly OptionSearchField[]>
   showExtraOptions?: Ref<boolean>
@@ -167,25 +178,35 @@ export const useSelect = ({
     const virtual = virtualListRef?.value
     const containsKey = (item: SelectOptionInfo | SelectOptionGroupInfo): boolean =>
       isGroupOptionInfo(item) ? item.options.some(containsKey) : item.key === key
-    const group = optionInfoMap.get(key)?.origin === 'slot'
-      ? undefined
-      : validOptions.value.find((item): item is SelectOptionGroupInfo => isGroupOptionInfo(item) && containsKey(item))
+    const group =
+      optionInfoMap.get(key)?.origin === 'slot'
+        ? undefined
+        : validOptions.value.find((item): item is SelectOptionGroupInfo => isGroupOptionInfo(item) && containsKey(item))
     if (virtual) {
       if (!group) {
         const list = virtual as VirtualListRef & { itemKey?: unknown; data?: Array<{ key?: unknown }> }
         const customKey = list.itemKey !== undefined && list.itemKey !== 'key'
-        const index = customKey ? list.data?.findIndex((item) => item.key === key) ?? -1 : -1
+        const index = customKey ? (list.data?.findIndex((item) => item.key === key) ?? -1) : -1
         virtual.scrollTo(index >= 0 ? { index } : { key })
       } else {
         pendingGroupCorrection = true
-        const isCurrentGroup = () => available() && open.value && request === scrollRequest && pendingGroupCorrection &&
-          virtualListRef?.value === virtual && activeKey.value === key && enabledOptionKeys.value.includes(key)
+        const isCurrentGroup = () =>
+          available() &&
+          open.value &&
+          request === scrollRequest &&
+          pendingGroupCorrection &&
+          virtualListRef?.value === virtual &&
+          activeKey.value === key &&
+          enabledOptionKeys.value.includes(key)
         // Slot registration can change the virtual data during this render.
         // Wait until the list receives the current order before using an index.
         nextTick(() => {
           if (!isCurrentGroup()) return
           const position = validOptions.value.findIndex((item) => isGroupOptionInfo(item) && containsKey(item))
-          if (position < 0) { pendingGroupCorrection = false; return }
+          if (position < 0) {
+            pendingGroupCorrection = false
+            return
+          }
           const slotCount = validOptionInfos.value.filter((option) => option.origin === 'slot').length
           virtual.scrollTo({ index: slotCount + position })
           nextTick(() => {
@@ -200,7 +221,8 @@ export const useSelect = ({
             if (!scale) return
             const top = viewportRect.top + viewport.clientTop * scale
             const bottom = top + viewport.clientHeight * scale
-            const delta = optionRect.top < top ? optionRect.top - top : optionRect.bottom > bottom ? optionRect.bottom - bottom : 0
+            const delta =
+              optionRect.top < top ? optionRect.top - top : optionRect.bottom > bottom ? optionRect.bottom - bottom : 0
             if (delta) virtual.scrollTo(viewport.scrollTop + delta / scale)
           })
         })
@@ -230,12 +252,17 @@ export const useSelect = ({
     const optionRect = getRelativeRect(optionEle, wrapperEle)
     const wrapperScrollTop = wrapperEle.scrollTop
     if (
-      !available() || !open.value || request !== scrollRequest ||
-      dropdownRef?.value !== dropdown || virtualListRef?.value !== virtual ||
+      !available() ||
+      !open.value ||
+      request !== scrollRequest ||
+      dropdownRef?.value !== dropdown ||
+      virtualListRef?.value !== virtual ||
       !enabledOptionKeys.value.includes(key) ||
-      (dropdownRef?.value as (ComponentPublicInstance & { wrapperRef?: HTMLElement }) | undefined)?.wrapperRef !== wrapperEle ||
+      (dropdownRef?.value as (ComponentPublicInstance & { wrapperRef?: HTMLElement }) | undefined)?.wrapperRef !==
+        wrapperEle ||
       (optionRefs?.value[key] ?? optionInfoMap.get(key)?.ref) !== optionEle
-    ) return
+    )
+      return
 
     if (optionRect.top < 0) {
       wrapperEle.scrollTo(0, wrapperScrollTop + optionRect.top)
@@ -256,9 +283,17 @@ export const useSelect = ({
     const dropdown = dropdownRef?.value
     const virtual = virtualListRef?.value
     nextTick(() => {
-      if (!available() || !open.value || request !== scrollRequest || pendingInitialKey !== key || activeKey.value !== previousActiveKey ||
+      if (
+        !available() ||
+        !open.value ||
+        request !== scrollRequest ||
+        pendingInitialKey !== key ||
+        activeKey.value !== previousActiveKey ||
         valueKeys.value[valueKeys.value.length - 1] !== key ||
-        (dropdown && dropdown !== dropdownRef?.value) || (virtual && virtual !== virtualListRef?.value)) return
+        (dropdown && dropdown !== dropdownRef?.value) ||
+        (virtual && virtual !== virtualListRef?.value)
+      )
+        return
       pendingInitialKey = undefined
       activeKey.value = key
       scrollIntoView(key)
@@ -274,7 +309,11 @@ export const useSelect = ({
       if (visible && available()) {
         // get last value key
         const current = valueKeys.value[valueKeys.value.length - 1]
-        if (current && (!enabledOptionKeys.value.includes(current) || optionInfoMap.get(current)?.origin === 'extraOptions')) pendingInitialKey = current
+        if (
+          current &&
+          (!enabledOptionKeys.value.includes(current) || optionInfoMap.get(current)?.origin === 'extraOptions')
+        )
+          pendingInitialKey = current
         let _activeKey = (defaultActiveFirstOption?.value ?? true) ? enabledOptionKeys.value[0] : undefined
         if (enabledOptionKeys.value.includes(current)) {
           _activeKey = current
@@ -366,7 +405,11 @@ export const useSelect = ({
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
       return
     }
-    if (insideFieldEditor && !open.value && (event.key === 'Escape' || (event.key === 'Enter' && editorEnterSubmits?.value))) {
+    if (
+      insideFieldEditor &&
+      !open.value &&
+      (event.key === 'Escape' || (event.key === 'Enter' && editorEnterSubmits?.value))
+    ) {
       return
     }
     if (available()) {

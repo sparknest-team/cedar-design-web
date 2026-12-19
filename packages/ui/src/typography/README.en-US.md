@@ -88,7 +88,7 @@ Preview configuration: `copyable`, `editable`, `v-model:edit-text="str"`.
 | copyable                | Enable copying                                                                       | `boolean`                                                                                                                 | `false` |
 | copy-text               | Text to copy                                                                         | `string`                                                                                                                  |   `-`   |
 | copy-delay              | Duration of successful copy feedback in ms; copying remains available                | `number`                                                                                                                  | `3000`  |
-| ellipsis                | Automatic truncation; see EllipsisConfig                                             | `boolean \| EllipsisConfig`                                                                                               | `false` |
+| ellipsis                | Automatic truncation; see TypographyEllipsisConfig                                   | `boolean \| TypographyEllipsisConfig`                                                                                     | `false` |
 | edit-tooltip-props      | Edit-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 | copy-tooltip-props      | Copy-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 
@@ -132,7 +132,7 @@ Preview configuration: `copyable`, `editable`, `v-model:edit-text="str"`.
 | copyable                | Enable copying                                                                       | `boolean`                                                                                                                 | `false` |
 | copy-text               | Text to copy                                                                         | `string`                                                                                                                  |   `-`   |
 | copy-delay              | Duration of successful copy feedback in ms; copying remains available                | `number`                                                                                                                  | `3000`  |
-| ellipsis                | Automatic truncation; see EllipsisConfig                                             | `boolean \| EllipsisConfig`                                                                                               | `false` |
+| ellipsis                | Automatic truncation; see TypographyEllipsisConfig                                   | `boolean \| TypographyEllipsisConfig`                                                                                     | `false` |
 | edit-tooltip-props      | Edit-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 | copy-tooltip-props      | Copy-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 | heading                 | Heading level, equivalent to `h1`/`h2`/`h3`/`h4`/`h5`/`h6`                           | `1 \| 2 \| 3 \| 4 \| 5 \| 6`                                                                                              |   `1`   |
@@ -177,7 +177,7 @@ Preview configuration: `copyable`, `editable`, `v-model:edit-text="str"`.
 | copyable                | Enable copying                                                                       | `boolean`                                                                                                                 |   `false`   |
 | copy-text               | Text to copy                                                                         | `string`                                                                                                                  |     `-`     |
 | copy-delay              | Duration of successful copy feedback in ms; copying remains available                | `number`                                                                                                                  |   `3000`    |
-| ellipsis                | Automatic truncation; see EllipsisConfig                                             | `boolean \| EllipsisConfig`                                                                                               |   `false`   |
+| ellipsis                | Automatic truncation; see TypographyEllipsisConfig                                   | `boolean \| TypographyEllipsisConfig`                                                                                     |   `false`   |
 | edit-tooltip-props      | Edit-button Tooltip options                                                          | `object`                                                                                                                  |     `-`     |
 | copy-tooltip-props      | Copy-button Tooltip options                                                          | `object`                                                                                                                  |     `-`     |
 | blockquote              | Block quotation                                                                      | `boolean`                                                                                                                 |   `false`   |
@@ -224,7 +224,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-### EllipsisConfig
+### TypographyEllipsisConfig
 
 | Prop        | Description                                                                         | Type                                                                      | Default |
 | ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | :-----: |

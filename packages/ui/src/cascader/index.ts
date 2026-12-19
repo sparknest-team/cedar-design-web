@@ -1,10 +1,12 @@
 import { withInstall } from '../_utils/global-config'
 import _CascaderPanel from './CascaderPanel.vue'
+import { cascaderPanelProps } from './panel-props'
 import _Cascader from './presentation'
 import { cascaderProps } from './props'
-import { cascaderPanelProps } from './panel-props'
 
-const Cascader: import('../_utils/global-config').ComponentWithInstall<typeof _Cascader & { CascaderPanel: typeof _CascaderPanel }> = withInstall(
+const Cascader: import('../_utils/global-config').ComponentWithInstall<
+  typeof _Cascader & { CascaderPanel: typeof _CascaderPanel }
+> = withInstall(
   _Cascader,
   Object.assign(_Cascader, {
     CascaderPanel: _CascaderPanel,
@@ -27,10 +29,19 @@ export { Cascader }
 export { cascaderProps }
 
 export default Cascader
-export type CascaderProps = import('../_utils/public-props').CompatiblePublicProps<typeof import('./props').cascaderProps>
+export type CascaderProps = import('../_utils/public-props').CompatiblePublicProps<
+  typeof import('./props').cascaderProps
+>
 
 export type { CascaderTriggerOptions } from './trigger-options'
 
 export type { CascaderEditMode } from './props'
 
-export type {CascaderBaseValue,CascaderOptionInfo,CascaderReadScope,CascaderEmits,CascaderSlots,CascaderExpose} from './types'
+export type {
+  CascaderBaseValue,
+  CascaderOptionInfo,
+  CascaderReadSlotProps,
+  CascaderEmits,
+  CascaderSlots,
+  CascaderExpose,
+} from './types'

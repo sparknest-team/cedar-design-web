@@ -186,7 +186,7 @@
     {
       "name": "filter-option",
       "description": "本地过滤策略；函数候选默认不重复过滤，数组默认过滤。",
-      "type": "FilterOption",
+      "type": "SelectFilterOption",
       "defaultValue": "undefined",
       "kind": "scenario"
     },

@@ -284,17 +284,17 @@ The component exports the following types
 
 ```ts
 import type {
-  CheckableType,
-  CheckedStrategy,
-  DropPosition,
-  FilterTreeNode,
-  LoadMore,
-  SelectableType,
+  TreeCheckableType,
+  TreeCheckedStrategy,
+  TreeDropPosition,
   TreeFieldNames,
+  TreeFilterNode,
   TreeInstance,
+  TreeLoadMore,
   TreeNodeData,
   TreeNodeValue,
   TreeProps,
+  TreeSelectableType,
 } from '@cedar-design/ui-vue'
 ```
 

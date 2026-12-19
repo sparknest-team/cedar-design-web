@@ -97,7 +97,7 @@ export function bindTriggerEvents(
 
 const semanticAttribute = /^(?:aria|data)-[a-z0-9_.:-]+$/
 
-export type Reference = string | TriggerElement
+export type TriggerReference = string | TriggerElement
 
 /** Keep semantic attributes on the actual reference, including external references. */
 export function useTriggerReferenceAttrs(
@@ -186,14 +186,14 @@ export function useTriggerReferenceAttrs(
 /** Resolve both slot roots and external references with one lifecycle contract. */
 export function useTriggerTarget(
   slotElement: Readonly<Ref<TriggerElement | undefined>>,
-  reference: () => Reference | undefined,
+  reference: () => TriggerReference | undefined,
 ): {
   element: CompatibleShallowRef<TriggerElement | undefined>
   getReference: () => TriggerElement | undefined
-  setReference: (target?: Reference) => void
+  setReference: (target?: TriggerReference) => void
 } {
   const element = shallowRef<TriggerElement>()
-  let override: Reference | undefined
+  let override: TriggerReference | undefined
   let active = false
   const resolve = () => {
     if (!active) return
@@ -220,7 +220,7 @@ export function useTriggerTarget(
   return {
     element,
     getReference: () => element.value,
-    setReference: (target?: Reference) => {
+    setReference: (target?: TriggerReference) => {
       override = target
       resolve()
     },

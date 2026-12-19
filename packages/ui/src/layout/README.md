@@ -155,9 +155,9 @@ import {
 开发环境使用 Vue 属性校验诊断枚举、非有限/负宽度及重复/未知伸缩边；运行时忽略无效方向并去重，无效 width/collapsed-width 回退 200/48，无效主题/位置回退 light/left，无效断点不订阅。默认触发器名称读取 locale.layout.expandSider/collapseSider，支持全局 useLocale 和 ConfigProvider.locale。公开 Props 从真实组件提取，包含严格的事件监听参数，resizeDirections 采用 ResizeBoxDirection[]。
 
 ```ts
-import type { LayoutProps, SiderProps } from '@cedar-design/ui-vue'
+import type { LayoutProps, LayoutSiderProps } from '@cedar-design/ui-vue'
 const layout: LayoutProps = { onScroll: (event) => event.preventDefault() }
-const sider: SiderProps = { resizeDirections: ['right'], onCollapse: (collapsed, reason) => console.log(collapsed, reason) }
+const sider: LayoutSiderProps = { resizeDirections: ['right'], onCollapse: (collapsed, reason) => console.log(collapsed, reason) }
 ```
 
 ## CSS Variables

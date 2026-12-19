@@ -280,7 +280,7 @@
 
 .notification-variants(@status, @palette, @accent) {
   .c-notification-@{status}.c-notification--variant-default {
-    background-color: var(~'--c-notification-default-@{status}-bg');
+    background-color: var(~'--c-notification-default-@{status}-background-color');
     color: var(--c-sys-color-content-on-dark);
     border-color: transparent;
   }
@@ -298,7 +298,7 @@
     border-color: @accent;
   }
   .c-notification-@{status}.c-notification--variant-tonal {
-    background-color: var(~'--c-notification-tonal-@{status}-bg');
+    background-color: var(~'--c-notification-tonal-@{status}-background-color');
     border-color: transparent;
   }
 }

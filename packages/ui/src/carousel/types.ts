@@ -29,16 +29,16 @@ export interface CarouselExpose {
   to: (slideNumber: number, options?: CarouselToOptions) => void
   resize: () => void
 }
-export interface CarouselSlotScope extends CarouselExpose {
+export interface CarouselSlotProps extends CarouselExpose {
   slideNumber: number
   length: number
   hovering: boolean
 }
 export interface CarouselSlots {
   default?: () => VNodeChild
-  prev?: (scope: CarouselSlotScope) => VNodeChild
-  next?: (scope: CarouselSlotScope) => VNodeChild
-  indicator?: (scope: CarouselSlotScope) => VNodeChild
+  prev?: (scope: CarouselSlotProps) => VNodeChild
+  next?: (scope: CarouselSlotProps) => VNodeChild
+  indicator?: (scope: CarouselSlotProps) => VNodeChild
 }
 export interface CarouselItemSlots {
   default?: () => VNodeChild

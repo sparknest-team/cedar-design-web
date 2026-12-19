@@ -1,9 +1,10 @@
 import type { NavMenuRenderContext } from '..'
-import type { NavMenuItemProps, NavMenuItemSlotContext } from '../item-props'
+import type { NavMenuItemProps, NavMenuItemSlotProps } from '../item-props'
+
 export const visual: NavMenuItemProps = { highlight: false }
 // @ts-expect-error visual active prop was removed
 export const oldVisual: NavMenuItemProps = { active: true }
-export function checkActive(context: NavMenuRenderContext, entry: NavMenuItemSlotContext) {
+export function checkActive(context: NavMenuRenderContext, entry: NavMenuItemSlotProps) {
   const active: boolean = context.active
   const entryActive: boolean = entry.active
   // @ts-expect-error selected was replaced by exact active

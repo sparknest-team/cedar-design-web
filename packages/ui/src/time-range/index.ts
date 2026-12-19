@@ -32,8 +32,8 @@ export default TimeRange
 export type {
   TimeRangeModelValue,
   TimeRangeEmits,
-  TimeRangeReadScope,
-  TimeRangeActionsScope,
+  TimeRangeReadSlotProps,
+  TimeRangeActionsSlotProps,
   TimeRangeExpose,
 } from '../time/public-types'
 export type { TimeRangeSlots } from './slots'

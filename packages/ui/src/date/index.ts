@@ -4,7 +4,6 @@ import { props as datePickerProps } from './picker-props'
 import _Date from './presentation'
 import { dateProps } from './props'
 
-export type { ShortcutType } from './picker/types'
 export type { DatePickerProps } from './picker-props'
 export type { DateProps } from './props'
 

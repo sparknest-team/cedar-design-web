@@ -260,7 +260,7 @@ refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿
 
 option({ data }) 接收规范化 CascaderOptionInfo，data.raw 是原始选项，data.path 是根到当前的规范化路径；label({ data }) 接收字段展示项 key/value/label/closable/tagProps。arrow-icon({ focus, menuOpen }) 接收真实字段的聚焦和展开状态。read({ value, text }) 的 value 保留 null/undefined 及原模型形状。
 
-公开类型包含 CascaderBaseValue、CascaderOptionInfo、CascaderReadScope、CascaderEmits、CascaderSlots、CascaderExpose，可从根入口及 cascader 子入口导入。纯 CascaderPanel 只接收选项数组，不接管根候选加载函数。
+公开类型包含 CascaderBaseValue、CascaderOptionInfo、CascaderReadSlotProps、CascaderEmits、CascaderSlots、CascaderExpose，可从根入口及 cascader 子入口导入。纯 CascaderPanel 只接收选项数组，不接管根候选加载函数。
 
 ### Cascader Events
 

@@ -3,7 +3,7 @@
     {
       "name": "data",
       "description": "描述列表的数据",
-      "type": "DescData[]",
+      "type": "DescriptionsData[]",
       "defaultValue": "() => []",
       "kind": "scenario"
     },

@@ -1,10 +1,10 @@
 import { isNumber, isObject } from '../_utils/is'
-import { InputTagFieldNames, TagData, TagDataInfo } from './types'
+import { InputTagData, InputTagFieldNames, TagDataInfo } from './types'
 
 export const getValueData = (
-  value: Array<string | number | TagData>,
+  value: Array<string | number | InputTagData>,
   fieldNames: Required<InputTagFieldNames>,
-  fallbackOption?: (value: string | number) => TagData | null | undefined,
+  fallbackOption?: (value: string | number) => InputTagData | null | undefined,
 ): TagDataInfo[] => {
   const result: TagDataInfo[] = []
   for (const item of value) {

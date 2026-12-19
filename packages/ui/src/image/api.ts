@@ -146,7 +146,12 @@ export interface ImageUrlRecord {
 }
 
 export interface PreviewGroupContext {
-  registerImageUrl: (id: number, url: string, canPreview: boolean, element?: () => HTMLElement | null | undefined) => () => void
+  registerImageUrl: (
+    id: number,
+    url: string,
+    canPreview: boolean,
+    element?: () => HTMLElement | null | undefined,
+  ) => () => void
   refreshOrder?: () => void
   canPreviewImage?: () => boolean
   preview: (imageId: number) => void
@@ -173,7 +178,7 @@ export interface ImagePreviewGroupInstance extends Omit<ImagePreviewInstance, 'o
   reset: () => void
 }
 
-export interface ImagePreviewHandle {
+export interface ImagePreviewExpose {
   open: (imageNumber?: number) => void
   close: () => void
   reset: () => void
@@ -196,4 +201,4 @@ export interface ImagePreviewOptions extends ImagePreviewProps {
   onChange?: (imageNumber: number, previousImageNumber: number) => void
   'onUpdate:modelValue'?: (imageNumber: number) => void
 }
-export type UserImagePreviewOptions = ImagePreviewOptions | string | string[]
+export type ImagePreviewUserOptions = ImagePreviewOptions | string | string[]

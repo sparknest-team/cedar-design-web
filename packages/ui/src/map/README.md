@@ -143,12 +143,12 @@ import {
 ;['longitude', 'latitude', 'address', 'name', 'adcode', 'city', 'country', 'countryCode']
 ```
 
-### ModelValueType
+### MapModelValue
 
-ModelValueType里面的key取决于valueKeyAlias
+MapModelValue里面的key取决于valueKeyAlias
 
 ```ts
-interface ModelValueType {
+interface MapModelValue {
   adcode?: string
   city?: string
   country?: string

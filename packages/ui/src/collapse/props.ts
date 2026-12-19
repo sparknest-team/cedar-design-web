@@ -3,7 +3,7 @@ import type { PropType, VNodeChild } from 'vue'
 export type CollapseName = string | number
 export type CollapseActiveNames = CollapseName[]
 export const expandIconPositions = ['left', 'right'] as const
-export type ExpandIconPosition = (typeof expandIconPositions)[number]
+export type CollapseExpandIconPosition = (typeof expandIconPositions)[number]
 
 export type CollapseToggleAllOptions = {
   expand: boolean | 'inverse'
@@ -25,9 +25,9 @@ export const collapseProps = {
   },
   /** 展开图标在标题区域的 left 或 right 位置，默认 left；不控制内容展开方向 */
   expandIconPosition: {
-    type: String as PropType<ExpandIconPosition>,
+    type: String as PropType<CollapseExpandIconPosition>,
     default: 'left',
-    validator: (value: ExpandIconPosition) => expandIconPositions.includes(value),
+    validator: (value: CollapseExpandIconPosition) => expandIconPositions.includes(value),
   },
   bordered: {
     type: Boolean,
@@ -66,12 +66,14 @@ export const collapseItemProps = {
 }
 
 export type CollapseProps = import('../_utils/public-props').CompatiblePublicProps<typeof collapseProps>
-export type CollapseItemProps = import('../_utils/public-props').CompatiblePublicProps<typeof collapseItemProps> & { name: CollapseName }
+export type CollapseItemProps = import('../_utils/public-props').CompatiblePublicProps<typeof collapseItemProps> & {
+  name: CollapseName
+}
 
 export interface CollapseExpandIconSlotProps {
   expanded: boolean
   disabled: boolean
-  position: ExpandIconPosition
+  position: CollapseExpandIconPosition
 }
 export interface CollapseSlots {
   default?: () => VNodeChild

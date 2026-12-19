@@ -15,14 +15,7 @@ const Button: import('../_utils/global-config').CedarComponentWithInstall<
 
 export type ButtonInstance = InstanceType<typeof _Button>
 export type ButtonGroupInstance = InstanceType<typeof _ButtonGroup>
-export type {
-  ButtonProps,
-  ButtonGroupProps,
-  ButtonShape,
-  ButtonGroupShape,
-  ButtonVariant,
-  ButtonLoadingMode,
-} from './props'
+export type { ButtonProps, ButtonGroupProps, ButtonShape, ButtonVariant, ButtonLoadingMode } from './props'
 
 export { buttonProps, buttonGroupProps, buttonShapes, buttonGroupShapes, buttonVariants }
 export { Button }

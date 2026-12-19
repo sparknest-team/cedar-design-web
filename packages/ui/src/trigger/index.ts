@@ -8,8 +8,8 @@ const Trigger: import('../_utils/global-config').ComponentWithInstall<typeof _Tr
   { components: [_Trigger] },
 )
 
-export interface TriggerExposed {
-  setReference(reference?: import('./reference').Reference): void
+export interface TriggerExpose {
+  setReference(reference?: import('./reference').TriggerReference): void
   isTopLayer(event?: Event): boolean
   open(): void
   close(): void
@@ -19,11 +19,11 @@ export interface TriggerExposed {
   resize: () => void
 }
 
-export type TriggerInstance = InstanceType<typeof _Trigger> & TriggerExposed
+export type TriggerInstance = InstanceType<typeof _Trigger> & TriggerExpose
 export type { TriggerEvent, TriggerPlacement } from './contract'
-export type { Reference } from './reference'
+export type { TriggerReference } from './reference'
 export type { TriggerProps } from './props'
-export type { TriggerPopupTranslate, TriggerStrategy, TriggerSlots, TriggerReferenceScope } from './types'
+export type { TriggerPopupTranslate, TriggerStrategy, TriggerSlots, TriggerReferenceSlotProps } from './types'
 export { Trigger }
 
 export const _TriggerComponent: typeof Trigger = Trigger

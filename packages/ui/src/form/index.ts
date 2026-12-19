@@ -4,17 +4,24 @@ import _FormItem from './FormItem.vue'
 import { formItemProps } from './item-props'
 import { formProps } from './props'
 
-const Form: import('../_utils/global-config').CedarComponentWithInstall<typeof _Form & { Item: typeof _FormItem }> = withInstall(
-  _Form,
-  Object.assign(_Form, {
-    Item: _FormItem,
-  }),
-  { components: [_Form, _FormItem] },
-)
+const Form: import('../_utils/global-config').CedarComponentWithInstall<typeof _Form & { Item: typeof _FormItem }> =
+  withInstall(
+    _Form,
+    Object.assign(_Form, {
+      Item: _FormItem,
+    }),
+    { components: [_Form, _FormItem] },
+  )
 
 export type FormInstance = InstanceType<typeof _Form>
 export type FormItemInstance = InstanceType<typeof _FormItem>
-export type { ValidateStatus, ValidateTrigger, ValidatedError, FieldRule, FormItemEventHandler } from './types'
+export type {
+  FormValidateStatus,
+  FormValidateTrigger,
+  FormValidatedError,
+  FormFieldRule,
+  FormItemEventHandler,
+} from './types'
 export type { FormValidateErrors } from './types'
 
 export { _FormItem as FormItem }
@@ -37,4 +44,4 @@ export type { FormItemAsteriskPosition, FormItemValidateStatus } from './item-de
 
 export type { FieldEditMode, BeforeFieldCommit } from '../_components/field-presentation/context'
 
-export type { FieldData, FormEmits, FormSlots, FormItemSlots, FormEditingError, FormSubmitError } from './types'
+export type { FormFieldData, FormEmits, FormSlots, FormItemSlots, FormEditingError, FormSubmitError } from './types'

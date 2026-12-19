@@ -1,5 +1,5 @@
 import { createApp, h, nextTick, reactive, ref, type App } from 'vue'
-import type { ImagePreviewHandle, ImagePreviewOptions, UserImagePreviewOptions } from './api'
+import type { ImagePreviewExpose, ImagePreviewOptions, ImagePreviewUserOptions } from './api'
 import ImagePreview from './Preview.vue'
 import ImagePreviewGroup from './PreviewGroup.vue'
 import { normalizePreviewOptions } from './utils/normalizePreviewOptions'
@@ -7,7 +7,7 @@ import { normalizePreviewOptions } from './utils/normalizePreviewOptions'
 let singletonApp: App | null = null
 let singletonHost: HTMLElement | null = null
 let singletonOptions: ImagePreviewOptions | null = null
-let singletonHandle: ImagePreviewHandle | null = null
+let singletonHandle: ImagePreviewExpose | null = null
 let singletonFinalize: (() => void) | null = null
 let previewGeneration = 0
 let defaultOptions: ImagePreviewOptions = {}
@@ -29,7 +29,7 @@ function unmountCurrent() {
   }
 }
 
-function previewImage(options: UserImagePreviewOptions): ImagePreviewHandle | undefined {
+function previewImage(options: ImagePreviewUserOptions): ImagePreviewExpose | undefined {
   if (typeof window === 'undefined') {
     return
   }
@@ -85,7 +85,7 @@ function previewImage(options: UserImagePreviewOptions): ImagePreviewHandle | un
   app.mount(host)
 
   const call = (method: string, ...args: unknown[]) => componentRef.value?.[method]?.(...args)
-  const handle: ImagePreviewHandle = {
+  const handle: ImagePreviewExpose = {
     open: (imageNumber) => call('open', imageNumber),
     close: () => call('close'),
     reset: () => call('reset'),
@@ -125,6 +125,6 @@ previewImage.resetDefaultOptions = () => {
 
 export { previewImage }
 export { previewImage as imagePreview }
-export type { ImagePreviewOptions, UserImagePreviewOptions }
+export type { ImagePreviewOptions, ImagePreviewUserOptions }
 export default previewImage
 export { previewImage as ImagePreviewFn }

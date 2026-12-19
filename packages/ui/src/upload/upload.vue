@@ -189,7 +189,7 @@ import PendingFeedback from '../_components/pending-feedback/PendingFeedback.vue
 import { createNamespace, formatElevation } from '../_utils/global-config'
 import { useFormErrorDescription } from '../form/error-description'
 // Keep preview types erased from runtime dependencies.
-import type { ImagePreviewHandle } from '../image/api'
+import type { ImagePreviewExpose } from '../image/api'
 // Internal controls depend on the preview service, not the installed Image family.
 import { previewImage } from '../image/preview-api'
 import Ripple from '../ripple'
@@ -213,7 +213,7 @@ const { n, classes } = createNamespace('upload')
 const text = useUploadLocale()
 const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useUploadForm(props)
 const video = ref<UploadFileItem>()
-let imageHandle: ImagePreviewHandle | undefined
+let imageHandle: ImagePreviewExpose | undefined
 const previewReleases = new Set<() => void>()
 let videoRelease: (() => void) | undefined
 const closedVideos: Array<() => void> = []

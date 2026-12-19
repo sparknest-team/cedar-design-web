@@ -1,5 +1,5 @@
 import type { Ref } from 'vue'
-import type { PoiKeys } from '../map/props'
+import type { MapPoiKeys } from '../map/props'
 
 /**
  * @description: 将数据转换根据scope过滤
@@ -22,7 +22,7 @@ import type { PoiKeys } from '../map/props'
  *  })
  *  test1 : {name:'4',address:'3'}
  * */
-export const dataToScope = <T extends { [key in PoiKeys]?: string }>({
+export const dataToScope = <T extends { [key in MapPoiKeys]?: string }>({
   origin,
   scope,
   alias,
@@ -48,7 +48,7 @@ export const dataToScope = <T extends { [key in PoiKeys]?: string }>({
  * @param {Array} exclude 排除的key
  * @return {Object} 目标对象
  * */
-export const setValueWithAlias = <T extends { [key in PoiKeys]?: string }>({
+export const setValueWithAlias = <T extends { [key in MapPoiKeys]?: string }>({
   origin,
   target,
   scope,
@@ -77,7 +77,10 @@ export const setValueWithAlias = <T extends { [key in PoiKeys]?: string }>({
  * @param {Object} aliasMap 别名
  * @return {Object} 转换后的数据
  * */
-export const realTransformAlias = (data: Record<string, any> | undefined, aliasMap: { [key in PoiKeys]?: string }) => {
+export const realTransformAlias = (
+  data: Record<string, any> | undefined,
+  aliasMap: { [key in MapPoiKeys]?: string },
+) => {
   if (typeof data === 'undefined') {
     return {}
   }
