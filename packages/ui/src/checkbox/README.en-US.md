@@ -301,7 +301,7 @@ import type { CheckboxProps } from '@cedar-design/ui-vue'
 
 Public types: `CheckboxOption`, `ChoiceFieldNames`, `CheckboxSlots` and `CheckboxGroupSlots`, consistently exported from root and subentries.
 
-Public method type：`CheckboxGroupMethods`；`CheckboxGroupInstance` includes these methods.
+Public method type：`CheckboxGroupExpose`；`CheckboxGroupInstance` includes these methods.
 
 ## CSS Variables
 
@@ -317,7 +317,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | ------------------------------------------ | ----------------------------------------- | --------------------------------------------------- |
 | `--c-checkbox-action-padding`              | `5px`                                     | `padding`                                           |
 | `--c-checkbox-animation-duration`          | `var(--c-sys-motion-duration-slow)`       | `transition`                                        |
-| `--c-checkbox-control-background`          | `var(--c-sys-color-surface-default)`      | `background-color`                                  |
+| `--c-checkbox-control-background-color`    | `var(--c-sys-color-surface-default)`      | `background-color`                                  |
 | `--c-checkbox-control-border-radius`       | `var(--c-sys-radius-sm)`                  | `border-radius`                                     |
 | `--c-checkbox-control-border-width`        | `var(--c-sys-border-width)`               | `border`                                            |
 | `--c-checkbox-control-color`               | `var(--c-sys-color-border-default)`       | `border-color`, `color`                             |

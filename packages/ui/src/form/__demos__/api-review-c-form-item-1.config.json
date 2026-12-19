@@ -82,7 +82,7 @@
     {
       "name": "rules",
       "description": "表单项校验规则（优先级高于 form 的 rules）",
-      "type": "FieldRule | FieldRule[]",
+      "type": "FormFieldRule | FormFieldRule[]",
       "defaultValue": "-",
       "kind": "json",
       "initial": "{}"
@@ -231,7 +231,7 @@
       "kind": "string"
     },
     {
-      "name": "FieldRule.type",
+      "name": "FormFieldRule.type",
       "description": "rules.0 · 校验的值的类型，默认为 'string'",
       "type": "'string'    | 'number'    | 'boolean'    | 'array'    | 'object'    | 'email'    | 'url'    | 'ip'",
       "defaultValue": "-",
@@ -241,7 +241,7 @@
       "path": ["rules", 0, "type"]
     },
     {
-      "name": "FieldRule.required",
+      "name": "FormFieldRule.required",
       "description": "rules.0 · 是否必填",
       "type": "boolean",
       "defaultValue": "false",
@@ -249,7 +249,7 @@
       "path": ["rules", 0, "required"]
     },
     {
-      "name": "FieldRule.message",
+      "name": "FormFieldRule.message",
       "description": "rules.0 · 校验失败时展示的信息",
       "type": "string",
       "defaultValue": "-",
@@ -257,7 +257,7 @@
       "path": ["rules", 0, "message"]
     },
     {
-      "name": "FieldRule.length",
+      "name": "FormFieldRule.length",
       "description": "rules.0 · 校验长度（string, array）",
       "type": "number",
       "defaultValue": "-",
@@ -265,7 +265,7 @@
       "path": ["rules", 0, "length"]
     },
     {
-      "name": "FieldRule.max-length",
+      "name": "FormFieldRule.max-length",
       "description": "rules.0 · 最大长度（string）",
       "type": "number",
       "defaultValue": "-",
@@ -273,7 +273,7 @@
       "path": ["rules", 0, "maxLength"]
     },
     {
-      "name": "FieldRule.min-length",
+      "name": "FormFieldRule.min-length",
       "description": "rules.0 · 最小长度（string）",
       "type": "number",
       "defaultValue": "-",
@@ -281,7 +281,7 @@
       "path": ["rules", 0, "minLength"]
     },
     {
-      "name": "FieldRule.match",
+      "name": "FormFieldRule.match",
       "description": "rules.0 · 匹配校验（string）",
       "type": "RegExp",
       "defaultValue": "-",
@@ -290,7 +290,7 @@
       "path": ["rules", 0, "match"]
     },
     {
-      "name": "FieldRule.uppercase",
+      "name": "FormFieldRule.uppercase",
       "description": "rules.0 · 大写（string）",
       "type": "boolean",
       "defaultValue": "false",
@@ -298,7 +298,7 @@
       "path": ["rules", 0, "uppercase"]
     },
     {
-      "name": "FieldRule.lowercase",
+      "name": "FormFieldRule.lowercase",
       "description": "rules.0 · 小写（string）",
       "type": "boolean",
       "defaultValue": "false",
@@ -306,7 +306,7 @@
       "path": ["rules", 0, "lowercase"]
     },
     {
-      "name": "FieldRule.min",
+      "name": "FormFieldRule.min",
       "description": "rules.0 · 最小值（number）",
       "type": "number",
       "defaultValue": "-",
@@ -314,7 +314,7 @@
       "path": ["rules", 0, "min"]
     },
     {
-      "name": "FieldRule.max",
+      "name": "FormFieldRule.max",
       "description": "rules.0 · 最大值（number）",
       "type": "number",
       "defaultValue": "-",
@@ -322,7 +322,7 @@
       "path": ["rules", 0, "max"]
     },
     {
-      "name": "FieldRule.equal",
+      "name": "FormFieldRule.equal",
       "description": "rules.0 · 校验数值（number）",
       "type": "number",
       "defaultValue": "-",
@@ -330,7 +330,7 @@
       "path": ["rules", 0, "equal"]
     },
     {
-      "name": "FieldRule.positive",
+      "name": "FormFieldRule.positive",
       "description": "rules.0 · 正数（number）",
       "type": "boolean",
       "defaultValue": "false",
@@ -338,7 +338,7 @@
       "path": ["rules", 0, "positive"]
     },
     {
-      "name": "FieldRule.negative",
+      "name": "FormFieldRule.negative",
       "description": "rules.0 · 负数（number）",
       "type": "boolean",
       "defaultValue": "false",
@@ -346,7 +346,7 @@
       "path": ["rules", 0, "negative"]
     },
     {
-      "name": "FieldRule.true",
+      "name": "FormFieldRule.true",
       "description": "rules.0 · 是否为 true（boolean）",
       "type": "boolean",
       "defaultValue": "false",
@@ -354,7 +354,7 @@
       "path": ["rules", 0, "true"]
     },
     {
-      "name": "FieldRule.false",
+      "name": "FormFieldRule.false",
       "description": "rules.0 · 是否为 false（boolean）",
       "type": "boolean",
       "defaultValue": "false",
@@ -362,7 +362,7 @@
       "path": ["rules", 0, "false"]
     },
     {
-      "name": "FieldRule.includes",
+      "name": "FormFieldRule.includes",
       "description": "rules.0 · 数组中是否包含给定值（array）",
       "type": "any[]",
       "defaultValue": "-",
@@ -371,7 +371,7 @@
       "path": ["rules", 0, "includes"]
     },
     {
-      "name": "FieldRule.deep-equal",
+      "name": "FormFieldRule.deep-equal",
       "description": "rules.0 · 数组元素是否相等（array）",
       "type": "any",
       "defaultValue": "-",
@@ -380,7 +380,7 @@
       "path": ["rules", 0, "deepEqual"]
     },
     {
-      "name": "FieldRule.empty",
+      "name": "FormFieldRule.empty",
       "description": "rules.0 · 是否为空（object）",
       "type": "boolean",
       "defaultValue": "false",
@@ -388,7 +388,7 @@
       "path": ["rules", 0, "empty"]
     },
     {
-      "name": "FieldRule.has-keys",
+      "name": "FormFieldRule.has-keys",
       "description": "rules.0 · 对象是否包含给定属性（object）",
       "type": "string[]",
       "defaultValue": "-",
@@ -397,7 +397,7 @@
       "path": ["rules", 0, "hasKeys"]
     },
     {
-      "name": "FieldRule.validator",
+      "name": "FormFieldRule.validator",
       "description": "rules.0 · 自定义校验规则",
       "type": "(    value: FieldValue | undefined,    callback: (error?: string) => void  ) => void",
       "defaultValue": "-",

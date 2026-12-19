@@ -1,5 +1,5 @@
 import type { ComputedRef, InjectionKey } from 'vue'
-import type { CollapseName, ExpandIconPosition, CollapseSlots } from './props'
+import type { CollapseExpandIconPosition, CollapseName, CollapseSlots } from './props'
 
 export interface CollapseItemContext {
   name: CollapseName
@@ -10,7 +10,7 @@ export interface CollapseContext {
   expandedNames: CollapseName[]
   slots: CollapseSlots
   showExpandIcon?: boolean
-  expandIconPosition: ExpandIconPosition
+  expandIconPosition: CollapseExpandIconPosition
   destroyOnHide: boolean
   divider: boolean
   offset: boolean

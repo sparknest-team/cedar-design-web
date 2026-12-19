@@ -163,9 +163,9 @@ import { Pagination, type PaginationProps, type PaginationInstance } from '@ceda
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-pagination-active-background` | `var(--c-sys-color-state-selected)` | `background` |
+| `--c-pagination-active-background-color` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-pagination-active-color` | `var(--c-sys-color-content-accent)` | `color` |
-| `--c-pagination-disabled-background` | `var(--c-color-fill-1)` | `background` |
+| `--c-pagination-disabled-background-color` | `var(--c-color-fill-1)` | `background` |
 | `--c-pagination-disabled-color` | `var(--c-color-text-4)` | `color` |
 | `--c-pagination-focus-color` | `var(--c-sys-color-accent)` | 组件样式 |
 | `--c-pagination-focus-offset` | `1px` | 组件样式 |
@@ -173,10 +173,10 @@ import { Pagination, type PaginationProps, type PaginationInstance } from '@ceda
 | `--c-pagination-focus-width` | `2px` | 组件样式 |
 | `--c-pagination-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-pagination-gap` | `var(--c-sys-space-5)` | `gap` |
-| `--c-pagination-hover-background` | `var(--c-color-fill-1)` | `background` |
+| `--c-pagination-hover-background-color` | `var(--c-color-fill-1)` | `background` |
 | `--c-pagination-icon-size` | `16px` | `height`, `width` |
 | `--c-pagination-input-width` | `32px` | `width` |
-| `--c-pagination-item-background` | `transparent` | `background` |
+| `--c-pagination-item-background-color` | `transparent` | `background` |
 | `--c-pagination-item-border-color` | `transparent` | `border` |
 | `--c-pagination-item-border-radius` | `var(--c-sys-control-radius)` | `border-radius` |
 | `--c-pagination-item-border-width` | `var(--c-sys-control-border-width)` | `border` |
@@ -197,7 +197,7 @@ import { Pagination, type PaginationProps, type PaginationInstance } from '@ceda
 
 ```css
 .component-theme {
-  --c-pagination-active-background: var(--c-sys-color-state-selected);
+  --c-pagination-active-background-color: var(--c-sys-color-state-selected);
 }
 ```
 

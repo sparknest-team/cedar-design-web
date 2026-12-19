@@ -115,11 +115,11 @@ const options: ScrollbarProps = {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-scrollbar-thumb-bar-bg-color` | `var(--c-sys-color-border-subtle)` | `background-color` |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | `var(--c-sys-color-border-default)` | `background-color` |
+| `--c-scrollbar-thumb-bar-background-color` | `var(--c-sys-color-border-subtle)` | `background-color` |
+| `--c-scrollbar-thumb-bar-background-color-hover` | `var(--c-sys-color-border-default)` | `background-color` |
 | `--c-scrollbar-thumb-bar-border-radius` | `6px` | `border-radius` |
 | `--c-scrollbar-thumb-bar-size` | `9px` | `height`, `margin`, `width` |
-| `--c-scrollbar-track-bg-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
+| `--c-scrollbar-track-background-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-scrollbar-track-border-color` | `var(--c-sys-color-border-subtle)` | `border-bottom`, `border-left`, `border-right`, `border-top` |
 | `--c-scrollbar-track-border-size` | `1px` | `border-bottom`, `border-left`, `border-right`, `border-top`, `margin`, `right` |
 | `--c-scrollbar-track-size` | `15px` | `height`, `margin`, `width` |
@@ -130,7 +130,7 @@ const options: ScrollbarProps = {
 
 ```css
 .component-theme {
-  --c-scrollbar-thumb-bar-bg-color: var(--c-sys-color-border-subtle);
+  --c-scrollbar-thumb-bar-background-color: var(--c-sys-color-border-subtle);
 }
 ```
 

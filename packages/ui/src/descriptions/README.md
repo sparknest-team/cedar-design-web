@@ -50,7 +50,7 @@ permalink: /components/descriptions/
 
 | 属性         | 说明                                                               |                                           类型                                            | 默认值         |
 | ------------ | ------------------------------------------------------------------ | :---------------------------------------------------------------------------------------: | :------------- |
-| data         | 描述列表的数据                                                     |                                       `DescData[]`                                        | `[]`           |
+| data         | 描述列表的数据                                                     |                                       `DescriptionsData[]`                                        | `[]`           |
 | column       | 每行放置的数据个数。2.20.0 版本支持响应式配置，配置可参考 Grid     |                                `number \| ResponsiveValue`                                | `3`            |
 | title        | 描述列表的标题                                                     |                                         `string`                                          | `-`            |
 | layout       | 描述列表的排列方式                                                 | `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'` | `'horizontal'` |
@@ -71,8 +71,8 @@ permalink: /components/descriptions/
 | 插槽名 |   说明   | 参数                                                   |
 | ------ | :------: | ------------------------------------------------------ |
 | default | 条目列表，优先于 data | - |
-| value  | 数据内容 | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| label  | 数据标签 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
+| value  | 数据内容 | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
+| label  | 数据标签 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
 | title  |   标题   | -                                                      |
 
 ### DescriptionsItem Props
@@ -102,9 +102,9 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-公开类型包括 `DescData`、`DescLayout`、`DescriptionsSlotScope`、`DescriptionsSlots` 和 `DescriptionsItemSlots`。
+公开类型包括 `DescriptionsData`、`DescriptionsLayout`、`DescriptionsSlotProps`、`DescriptionsSlots` 和 `DescriptionsItemSlots`。
 
-### DescData
+### DescriptionsData
 
 | 参数名 | 描述     | 类型                       | 默认值 |
 | ------ | -------- | -------------------------- | :----: |
@@ -128,7 +128,7 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-descriptions-border-bg-label` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-descriptions-border-background-color-label` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-descriptions-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-vertical` | `9px` | `padding` |
@@ -151,7 +151,7 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 | `--c-descriptions-inline-vertical-padding-extra` | `5px` | `padding` |
 | `--c-descriptions-item-label-inline-margin-bottom` | `var(--c-sys-space-1)` | `margin-bottom` |
 | `--c-descriptions-item-label-inline-margin-right` | `var(--c-sys-space-2)` | `margin-inline-end` |
-| `--c-descriptions-item-label-padding-x` | `var(--c-sys-space-2)` | `padding` |
+| `--c-descriptions-item-label-padding-horizontal` | `var(--c-sys-space-2)` | `padding` |
 | `--c-descriptions-item-size-lg-spacing-bottom` | `var(--c-sys-space-5)` | `padding-bottom` |
 | `--c-descriptions-item-size-md-spacing-bottom` | `var(--c-sys-space-4)` | `padding`, `padding-bottom` |
 | `--c-descriptions-item-size-sm-spacing-bottom` | `var(--c-sys-space-2)` | `padding-bottom` |

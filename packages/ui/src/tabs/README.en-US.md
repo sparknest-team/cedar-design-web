@@ -253,23 +253,23 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-tabs-active-font-weight`        | `var(--c-sys-font-weight-semibold)`         | `font-weight`                                       |
 | `--c-tabs-active-shadow`             | `0 1px 3px rgba(0, 0, 0, 0.12)`             | `box-shadow`                                        |
 | `--c-tabs-animation-duration`        | `var(--c-sys-motion-duration-standard)`     | `animation`                                         |
-| `--c-tabs-background`                | `var(--c-sys-color-surface-default)`        | `background`                                        |
+| `--c-tabs-background-color`          | `var(--c-sys-color-surface-default)`        | `background`                                        |
 | `--c-tabs-border-color`              | `var(--c-sys-color-border-default)`         | `background`, `border-color`                        |
 | `--c-tabs-border-width`              | `var(--c-sys-border-width)`                 | `border`, `bottom`, `height`, `margin-inline-start` |
-| `--c-tabs-capsule-radius`            | `var(--c-sys-radius-pill)`                  | `border-radius`                                     |
+| `--c-tabs-capsule-border-radius`     | `var(--c-sys-radius-pill)`                  | `border-radius`                                     |
 | `--c-tabs-content-padding`           | `var(--c-sys-space-6)`                      | `padding-block`, `padding-inline-start`             |
 | `--c-tabs-control-height`            | `var(--c-sys-control-height-xs)`            | `min-height`, `min-width`                           |
 | `--c-tabs-focus-offset`              | `-3px`                                      | Component styling                                   |
 | `--c-tabs-focus-width`               | `2px`                                       | Component styling                                   |
 | `--c-tabs-group-padding`             | `var(--c-sys-space-2)`                      | `padding`                                           |
 | `--c-tabs-header-padding`            | `var(--c-sys-space-5)`                      | `padding-inline`                                    |
-| `--c-tabs-hover-background`          | `var(--c-sys-color-state-hover)`            | `background`                                        |
+| `--c-tabs-hover-background-color`    | `var(--c-sys-color-state-hover)`            | `background`                                        |
 | `--c-tabs-icon-gap`                  | `var(--c-sys-space-3)`                      | `gap`                                               |
-| `--c-tabs-indicator-radius`          | `1px`                                       | `border-radius`                                     |
+| `--c-tabs-indicator-border-radius`   | `1px`                                       | `border-radius`                                     |
 | `--c-tabs-indicator-size`            | `2px`                                       | `height`, `width`                                   |
-| `--c-tabs-muted-background`          | `var(--c-sys-color-surface-muted)`          | `background`                                        |
+| `--c-tabs-muted-background-color`    | `var(--c-sys-color-surface-muted)`          | `background`                                        |
 | `--c-tabs-nav-gap`                   | `var(--c-sys-space-2)`                      | `gap`                                               |
-| `--c-tabs-radius`                    | `var(--c-sys-radius-md)`                    | `border-radius`                                     |
+| `--c-tabs-border-radius`             | `var(--c-sys-radius-md)`                    | `border-radius`                                     |
 | `--c-tabs-size-lg-tab-font-size`     | `var(--c-sys-font-size-lg)`                 | `font-size`                                         |
 | `--c-tabs-size-lg-tab-height`        | `var(--c-sys-control-height-lg)`            | `min-height`                                        |
 | `--c-tabs-size-lg-tab-padding`       | `10px var(--c-sys-space-7)`                 | `padding`                                           |
@@ -297,7 +297,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-tabs-background: var(--c-sys-color-surface-default);
+  --c-tabs-background-color: var(--c-sys-color-surface-default);
 }
 ```
 

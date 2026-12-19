@@ -28,9 +28,9 @@
     display: flex;
     overflow: hidden;
     isolation: isolate;
-    border-radius: var(~'--c-progress-group-radius');
+    border-radius: var(~'--c-progress-group-border-radius');
     background: var(~'--c-progress-group-track-color');
-    clip-path: inset(0 round var(~'--c-progress-group-radius'));
+    clip-path: inset(0 round var(~'--c-progress-group-border-radius'));
   }
   &--horizontal &__track {
     width: 100%;
@@ -51,7 +51,7 @@
     z-index: 1;
     display: block;
     pointer-events: none;
-    border-radius: var(~'--c-progress-group-radius');
+    border-radius: var(~'--c-progress-group-border-radius');
     transition:
       transform var(--c-progress-group-transition-duration) ease-out,
       opacity var(--c-progress-group-transition-duration) ease-out;
@@ -72,9 +72,9 @@
     width: max-content;
     max-width: var(--c-progress-group-tooltip-max-width);
     padding: var(--c-progress-group-tooltip-padding);
-    border-radius: var(--c-progress-group-tooltip-radius);
+    border-radius: var(--c-progress-group-tooltip-border-radius);
     color: var(~'--c-progress-group-tooltip-color');
-    background: var(~'--c-progress-group-tooltip-bg');
+    background: var(~'--c-progress-group-tooltip-background-color');
     font-size: var(--c-progress-group-tooltip-font-size);
     line-height: var(--c-progress-group-tooltip-line-height);
     pointer-events: auto;

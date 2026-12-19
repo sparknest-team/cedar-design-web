@@ -144,7 +144,7 @@
       font-size: var(~'--c-date-picker-switch-icon-font-size');
       line-height: 1;
       text-align: center;
-      background-color: var(~'--c-date-picker-switch-icon-bg');
+      background-color: var(~'--c-date-picker-switch-icon-background-color');
       border: none;
       border-radius: var(~'--c-date-picker-switch-icon-border-radius');
       outline: none;
@@ -159,7 +159,7 @@
       cursor: pointer;
 
       &:hover {
-        background-color: var(~'--c-date-picker-switch-icon-bg-hover');
+        background-color: var(~'--c-date-picker-switch-icon-background-color-hover');
       }
     }
 
@@ -178,7 +178,7 @@
       appearance: none;
 
       &:hover {
-        background-color: var(~'--c-date-picker-panel-label-bg-hover');
+        background-color: var(~'--c-date-picker-panel-label-background-color-hover');
       }
     }
   }
@@ -242,7 +242,7 @@
 
   &-cell-selected &-date-value {
     color: var(~'--c-date-picker-panel-cell-text-color-selected');
-    background-color: var(~'--c-date-picker-panel-cell-bg-selected');
+    background-color: var(~'--c-date-picker-panel-cell-background-color-selected');
     transition: background-color var(~'--c-date-picker-transition-duration-1')
       var(~'--c-date-picker-transition-timing-function-linear');
   }
@@ -252,7 +252,7 @@
     ):not(&-cell-disabled):not(&-cell-week)
     &-date-value:hover {
     color: var(~'--c-date-picker-panel-cell-text-color-hover');
-    background-color: var(~'--c-date-picker-panel-cell-bg-hover');
+    background-color: var(~'--c-date-picker-panel-cell-background-color-hover');
   }
 
   &-cell-today {
@@ -273,7 +273,7 @@
   }
 
   &-cell-in-range &-date {
-    background-color: var(~'--c-date-picker-cell-bg-in-range');
+    background-color: var(~'--c-date-picker-cell-background-color-in-range');
   }
 
   &-cell-range-start &-date {
@@ -293,12 +293,12 @@
   &-cell-range-start &-date-value,
   &-cell-range-end &-date-value {
     color: var(~'--c-date-picker-cell-range-boundary-text-color');
-    background-color: var(~'--c-date-picker-cell-range-boundary-bg');
+    background-color: var(~'--c-date-picker-cell-range-boundary-background-color');
     border-radius: var(~'--c-date-picker-panel-cell-selected-border-radius');
   }
 
   &-cell-hover-in-range &-date {
-    background-color: var(~'--c-date-picker-cell-bg-hover-in-range');
+    background-color: var(~'--c-date-picker-cell-background-color-hover-in-range');
   }
 
   &-cell-hover-range-start &-date {
@@ -318,12 +318,12 @@
     outline: var(~'--c-date-picker-preview-outline');
     outline-offset: -1px;
     color: var(~'--c-date-picker-cell-hover-range-boundary-text-color');
-    background-color: var(~'--c-date-picker-cell-hover-range-boundary-bg');
+    background-color: var(~'--c-date-picker-cell-hover-range-boundary-background-color');
     border-radius: var(~'--c-date-picker-panel-cell-selected-border-radius');
   }
 
   &-cell-disabled &-date {
-    background-color: var(~'--c-date-picker-cell-bg-disabled');
+    background-color: var(~'--c-date-picker-cell-background-color-disabled');
     cursor: not-allowed;
   }
 
@@ -461,9 +461,9 @@
 
 .c-date-panel__layout {
   box-sizing: border-box;
-  background: var(--c-date-picker-panel-background);
+  background: var(--c-date-picker-panel-background-color);
   border: 1px solid var(--c-date-picker-panel-border);
-  border-radius: var(--c-date-picker-panel-radius);
+  border-radius: var(--c-date-picker-panel-border-radius);
 }
 .c-date-panel__layout--embedded {
   border: 0;

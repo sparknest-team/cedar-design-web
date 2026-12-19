@@ -307,17 +307,17 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                               | Default / condition                                     | Affected styles    |
-| ------------------------------------------------------ | ------------------------------------------------------- | ------------------ |
-| `--c-date-picker-cell-bg-hover-in-range`               | `var(--c-color-fill-2)`                                 | `background-color` |
-| `--c-date-picker-cell-bg-in-range`                     | `var(--c-color-primary-light-1)`                        | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-bg`         | `var(--c-color-fill-2)`                                 | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-text-color` | `var(--c-color-text-1)`                                 | `color`            |
-| `--c-date-picker-cell-range-boundary-bg`               | `var(--c-primary-6)`                                    | `background-color` |
-| `--c-date-picker-cell-range-boundary-text-color`       | `var(--c-color-white)`                                  | `color`            |
-| `--c-date-picker-range-panel-min-width`                | `224px`                                                 | `min-width`        |
-| `--c-date-picker-range-popover-width`                  | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width`    |
-| `--c-date-picker-week-range-popover-width`             | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)` | `flex`, `width`    |
+| Variable                                                     | Default / condition                                     | Affected styles    |
+| ------------------------------------------------------------ | ------------------------------------------------------- | ------------------ |
+| `--c-date-picker-cell-background-color-hover-in-range`       | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-background-color-in-range`             | `var(--c-color-primary-light-1)`                        | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-background-color` | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-text-color`       | `var(--c-color-text-1)`                                 | `color`            |
+| `--c-date-picker-cell-range-boundary-background-color`       | `var(--c-primary-6)`                                    | `background-color` |
+| `--c-date-picker-cell-range-boundary-text-color`             | `var(--c-color-white)`                                  | `color`            |
+| `--c-date-picker-range-panel-min-width`                      | `224px`                                                 | `min-width`        |
+| `--c-date-picker-range-popover-width`                        | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width`    |
+| `--c-date-picker-week-range-popover-width`                   | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)` | `flex`, `width`    |
 
 </div>
 

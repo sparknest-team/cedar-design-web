@@ -1068,7 +1068,7 @@ import {
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-scheduler-axis-cell-width` | `96px` | `min-width` |
-| `--c-scheduler-background` | `var(--c-color-bg-2)` | `background` |
+| `--c-scheduler-background-color` | `var(--c-color-bg-2)` | `background` |
 | `--c-scheduler-border-color` | `var(--c-color-border)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
 | `--c-scheduler-border-width` | `1px` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `height`, `width` |
 | `--c-scheduler-color` | `var(--c-color-text-1)` | `color` |
@@ -1078,14 +1078,14 @@ import {
 | `--c-scheduler-editor-width` | `440px` | 组件样式 |
 | `--c-scheduler-event-accent-color` | `var(--c-scheduler-event-color)` | `border-inline-start` |
 | `--c-scheduler-event-accent-width` | `3px` | `border-inline-start` |
-| `--c-scheduler-event-background` | `var(--c-sys-color-state-selected)` | `background`, `background-color`, `background-image` |
-| `--c-scheduler-event-background-image` | `linear-gradient(var(--c-scheduler-event-background), var(--c-scheduler-event-background))` | `background-image` |
+| `--c-scheduler-event-background-color` | `var(--c-sys-color-state-selected)` | `background`, `background-color`, `background-image` |
+| `--c-scheduler-event-background-image` | `linear-gradient(var(--c-scheduler-event-background-color), var(--c-scheduler-event-background-color))` | `background-image` |
 | `--c-scheduler-event-color` | `var(--c-primary-6)` | `background-image`, `border-inline-start`, `color` |
 | `--c-scheduler-event-font-size` | `12px` | `font-size` |
 | `--c-scheduler-event-gap` | `2px` | `gap`, `height`, `margin-bottom`, `padding`, `top` |
 | `--c-scheduler-event-min-height` | `20px` | `min-height`, `min-width` |
 | `--c-scheduler-event-padding` | `4px` | `padding` |
-| `--c-scheduler-event-radius` | `4px` | `border-radius` |
+| `--c-scheduler-event-border-radius` | `4px` | `border-radius` |
 | `--c-scheduler-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
 | `--c-scheduler-focus-width` | `2px` | `outline`, `outline-offset` |
 | `--c-scheduler-font-size` | `14px` | `font-size` |
@@ -1111,19 +1111,19 @@ import {
 | `--c-scheduler-preview-opacity` | `0.65` | `opacity` |
 | `--c-scheduler-preview-shadow` | `0 4px 16px rgba(0, 0, 0, 0.15)` | `box-shadow` |
 | `--c-scheduler-preview-z-index` | `3` | `z-index` |
-| `--c-scheduler-radius` | `8px` | `border-radius` |
+| `--c-scheduler-border-radius` | `8px` | `border-radius` |
 | `--c-scheduler-resize-height` | `6px` | `height`, `width` |
 | `--c-scheduler-resource-width` | `150px` | `grid-template-columns`, `min-width`, `width` |
 | `--c-scheduler-resource-z-index` | `2` | `z-index` |
-| `--c-scheduler-selected-background` | `var(--c-sys-color-state-selected)` | `background` |
+| `--c-scheduler-selected-background-color` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-scheduler-sidebar-width` | `220px` | `width` |
 | `--c-scheduler-slot-height` | `36px` | `height` |
 | `--c-scheduler-stack-focus-step` | `1` | `z-index` |
-| `--c-scheduler-subtle-background` | `var(--c-color-fill-1)` | `background` |
+| `--c-scheduler-subtle-background-color` | `var(--c-color-fill-1)` | `background` |
 | `--c-scheduler-timeline-min-width` | `1000px` | `min-width` |
-| `--c-scheduler-today-background` | `var(--c-sys-color-state-selected)` | `background` |
+| `--c-scheduler-today-background-color` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-scheduler-today-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-scheduler-unavailable-background` | `var(--c-color-fill-2)` | `background` |
+| `--c-scheduler-unavailable-background-color` | `var(--c-color-fill-2)` | `background` |
 | `--c-scheduler-virtual-height` | `480px` | 组件样式 |
 | `--c-scheduler-weekday-count` | `7` | `grid-template-columns` |
 
@@ -1133,7 +1133,7 @@ import {
 
 ```css
 .component-theme {
-  --c-scheduler-background: var(--c-color-bg-2);
+  --c-scheduler-background-color: var(--c-color-bg-2);
 }
 ```
 

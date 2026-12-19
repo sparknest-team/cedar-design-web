@@ -109,14 +109,14 @@ import { Calendar, type CalendarProps, type CalendarInstance } from '@cedar-desi
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-calendar-bg-cell-disabled` | `var(--c-color-fill-1)` | `background-color` |
-| `--c-calendar-bg-cell-hover-in-range` | `var(--c-sys-color-state-selected)` | `background-color` |
-| `--c-calendar-bg-cell-hover-range-boundary` | `var(--c-color-primary-light-2)` | `background-color` |
-| `--c-calendar-bg-cell-in-range` | `var(--c-sys-color-state-selected)` | `background-color` |
-| `--c-calendar-bg-cell-range-boundary` | `var(--c-primary-6)` | `background-color` |
-| `--c-calendar-bg-circle-selected` | `var(--c-primary-6)` | `background-color`, `border` |
-| `--c-calendar-bg-switch-icon` | `var(--c-color-bg-5)` | `background-color` |
-| `--c-calendar-bg-switch-icon-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-calendar-background-color-cell-disabled` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-calendar-background-color-cell-hover-in-range` | `var(--c-sys-color-state-selected)` | `background-color` |
+| `--c-calendar-background-color-cell-hover-range-boundary` | `var(--c-color-primary-light-2)` | `background-color` |
+| `--c-calendar-background-color-cell-in-range` | `var(--c-sys-color-state-selected)` | `background-color` |
+| `--c-calendar-background-color-cell-range-boundary` | `var(--c-primary-6)` | `background-color` |
+| `--c-calendar-background-color-circle-selected` | `var(--c-primary-6)` | `background-color`, `border` |
+| `--c-calendar-background-color-switch-icon` | `var(--c-color-bg-5)` | `background-color` |
+| `--c-calendar-background-color-switch-icon-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-calendar-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top` |
 | `--c-calendar-box-shadow` | `var(--c-color-primary-light-3)` | 组件样式 |
 | `--c-calendar-cell-text-in-view` | `var(--c-color-text-1)` | `color` |
@@ -156,8 +156,8 @@ import { Calendar, type CalendarProps, type CalendarInstance } from '@cedar-desi
 | `--c-calendar-month-title-padding-horizontal` | `var(--c-sys-space-3)` | `padding` |
 | `--c-calendar-month-title-padding-vertical` | `var(--c-spacing-5)` | `padding` |
 | `--c-calendar-month-with-days-row-height` | `26px` | `height` |
-| `--c-calendar-panel-bg-cell-hover` | `var(--c-sys-color-state-selected)` | `background-color` |
-| `--c-calendar-panel-bg-cell-selected` | `var(--c-primary-6)` | `background-color` |
+| `--c-calendar-panel-background-color-cell-hover` | `var(--c-sys-color-state-selected)` | `background-color` |
+| `--c-calendar-panel-background-color-cell-selected` | `var(--c-primary-6)` | `background-color` |
 | `--c-calendar-panel-body-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
 | `--c-calendar-panel-body-padding-vertical` | `14px` | `padding` |
 | `--c-calendar-panel-cell-boundary-border-radius` | `calc((var(--c-calendar-panel-date-cell-circle-height) + var(--c-calendar-panel-date-cell-padding-vertical) * 2) / 2)` | `border-radius` |

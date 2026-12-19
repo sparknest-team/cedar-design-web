@@ -102,13 +102,13 @@ import { formItemProps } from './item-props'
 import { provideFormItemLabel } from './label-context'
 import type { FormItemSlots } from './types'
 import {
-  FieldData,
-  FieldRule,
+  FormFieldData,
+  FormFieldRule,
   FormItemEventHandler,
+  FormValidatedError,
+  FormValidateStatus,
+  FormValidateTrigger,
   VALIDATE_STATUSES,
-  ValidatedError,
-  ValidateStatus,
-  ValidateTrigger,
 } from './types'
 import { useFormItemLayout } from './use-form-item-layout'
 import { useNativeLabel } from './use-native-label'
@@ -180,7 +180,7 @@ export default defineComponent({
     let fieldMounted = false
     let fieldVersion = 0
 
-    const validateStatus = reactive<Record<string, ValidateStatus | ''>>({})
+    const validateStatus = reactive<Record<string, FormValidateStatus | ''>>({})
     const validateMessage = reactive<Record<string, string>>({})
     const validateExplicitSuccess = reactive<Record<string, boolean>>({})
     const finalStatus = computed(() => getFinalValidateStatus(validateStatus))
@@ -250,11 +250,11 @@ export default defineComponent({
     )
 
     const mergedRules = computed(() => {
-      const baseRules = ([] as FieldRule[]).concat(props.rules ?? formCtx?.rules?.[props.field] ?? [])
+      const baseRules = ([] as FormFieldRule[]).concat(props.rules ?? formCtx?.rules?.[props.field] ?? [])
       const hasRequiredRule = baseRules.some((item) => item.required)
 
       if (props.required && !hasRequiredRule) {
-        return ([{ required: true }] as FieldRule[]).concat(baseRules)
+        return ([{ required: true }] as FormFieldRule[]).concat(baseRules)
       }
       return baseRules
     })
@@ -280,12 +280,16 @@ export default defineComponent({
     const feedbackOwner = Symbol('form-item-feedback')
     const feedbackSources = new Map<
       string,
-      Map<symbol, { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean }>
+      Map<symbol, { status: FormValidateStatus | ''; message: string; explicitSuccess?: boolean }>
     >()
 
     const updateValidateState = (
       field: string,
-      { status, message, explicitSuccess }: { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean },
+      {
+        status,
+        message,
+        explicitSuccess,
+      }: { status: FormValidateStatus | ''; message: string; explicitSuccess?: boolean },
       owner = feedbackOwner,
     ) => {
       // Descendants detach after this item has withdrawn its feedback from the parent.
@@ -299,7 +303,7 @@ export default defineComponent({
         sources.delete(owner)
         sources.set(owner, { status, message, explicitSuccess })
       } else sources.delete(owner)
-      let effective: { status: ValidateStatus | ''; message: string; explicitSuccess?: boolean } = {
+      let effective: { status: FormValidateStatus | ''; message: string; explicitSuccess?: boolean } = {
         status: '',
         message: '',
         explicitSuccess: false,
@@ -355,7 +359,7 @@ export default defineComponent({
     )
 
     const validation = createRequestGuard()
-    const validateField = (candidate?: { value: unknown }): Promise<ValidatedError | undefined> => {
+    const validateField = (candidate?: { value: unknown }): Promise<FormValidatedError | undefined> => {
       const isCurrent = validation.begin()
       if (validateDisabled.value) {
         return Promise.resolve(undefined)
@@ -380,7 +384,7 @@ export default defineComponent({
       })
 
       // Only built-in required adopts the registered policy. Validators still receive raw values.
-      const schemaRules: FieldRule[] = rules.flatMap((rule) => {
+      const schemaRules: FormFieldRule[] = rules.flatMap((rule) => {
         if (!rule.required || !emptyPolicy.hasCustomEmptyValues.value) return [rule]
         const message =
           rule.message ??
@@ -395,7 +399,7 @@ export default defineComponent({
           { ...rule, required: false },
         ]
       })
-      return new Promise<ValidatedError | undefined>((resolve, reject) => {
+      return new Promise<FormValidatedError | undefined>((resolve, reject) => {
         let failed = false
         const rejectValidation = (error: unknown) => {
           if (failed) return
@@ -466,7 +470,7 @@ export default defineComponent({
       })
     }
 
-    const validateWithTrigger = (trigger: ValidateTrigger) => {
+    const validateWithTrigger = (trigger: FormValidateTrigger) => {
       if (!hasValidateTrigger(props.validateTrigger, trigger)) return
       const version = fieldVersion
       nextTick(() => {
@@ -508,7 +512,7 @@ export default defineComponent({
       }
     }
 
-    const setField = (data: FieldData) => {
+    const setField = (data: FormFieldData) => {
       validation.invalidate()
       if (field.value) {
         validateDisabled.value = true

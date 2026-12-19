@@ -1,4 +1,6 @@
-export interface EllipsisConfig {
+import type { Slot, VNode } from 'vue'
+
+export interface TypographyEllipsisConfig {
   /**
    * @zh 显示省略的行数
    * @en The number of omitted lines
@@ -35,12 +37,11 @@ export interface EllipsisConfig {
   css?: boolean
 }
 
-export interface EllipsisInternalConfig extends Required<EllipsisConfig> {
+export interface EllipsisInternalConfig extends Required<TypographyEllipsisConfig> {
   showTooltip: boolean
   TooltipComponent: any
   tooltipProps: { [key: string]: any }
 }
-import type { Slot, VNode } from 'vue'
 
 type ScopedSlot<T> = (props: T) => VNode[]
 
@@ -64,4 +65,3 @@ export interface TypographyEmits {
   ellipsis: [isEllipsis: boolean]
   expand: [expanded: boolean]
 }
-

@@ -107,10 +107,10 @@ import YearPanel from './panels/year/Index.vue'
 import type {
   CalendarValue,
   DateRangePickerProps,
+  DateShortcut,
   Mode,
   RangeDisabledDate,
   RangeDisabledTime,
-  ShortcutType,
   StartHeaderProps,
   WeekStart,
 } from './types'
@@ -159,7 +159,7 @@ export default defineComponent({
       required: true,
     },
     shortcuts: {
-      type: Array as PropType<ShortcutType[]>,
+      type: Array as PropType<DateShortcut[]>,
       default: () => [],
     },
     shortcutsPosition: {
@@ -270,20 +270,20 @@ export default defineComponent({
       }
     })
 
-    function getShortcutValue(shortcut: ShortcutType) {
+    function getShortcutValue(shortcut: DateShortcut) {
       return getDayjsValue(
         normalizeRangeValue(isFunction(shortcut.value) ? shortcut.value() : shortcut.value) as CalendarValue[],
         shortcut.format || format.value,
       )
     }
 
-    function onShortcutClick(shortcut: ShortcutType) {
+    function onShortcutClick(shortcut: DateShortcut) {
       emit('shortcut-click', getShortcutValue(shortcut), shortcut)
     }
-    function onShortcutMouseEnter(shortcut: ShortcutType) {
+    function onShortcutMouseEnter(shortcut: DateShortcut) {
       emit('shortcut-mouse-enter', getShortcutValue(shortcut))
     }
-    function onShortcutMouseLeave(shortcut: ShortcutType) {
+    function onShortcutMouseLeave(shortcut: DateShortcut) {
       emit('shortcut-mouse-leave', getShortcutValue(shortcut))
     }
 

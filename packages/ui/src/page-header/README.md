@@ -97,7 +97,7 @@ import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@ceda
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-page-header-back-color` | `var(--c-color-text-2)` | `color` |
-| `--c-page-header-back-hover-bg` | `var(--c-sys-color-state-hover)` | `background` |
+| `--c-page-header-back-hover-background-color` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-page-header-back-hover-size` | `30px` | `height`, `width` |
 | `--c-page-header-back-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-page-header-content-margin-top` | `var(--c-sys-space-7)` | `margin-top` |

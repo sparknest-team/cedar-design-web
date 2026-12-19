@@ -5,7 +5,7 @@ import { TimePickerProps } from '../../time/picker/types'
 export type CalendarValue = Date | string | number
 export type ValueFormat = 'timestamp' | 'Date' | string
 
-export interface ShortcutType {
+export interface DateShortcut {
   /**
    * @zh 选项的内容
    * @en the content of shortcut
@@ -84,7 +84,7 @@ export interface BasePickerProps {
   clearable: boolean
   readonly: boolean
   size: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-  shortcuts: ShortcutType[]
+  shortcuts: DateShortcut[]
   shortcutsPosition: 'left' | 'bottom' | 'right'
   placement: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end'
   open: boolean | undefined

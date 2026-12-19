@@ -87,4 +87,4 @@ export const buttonProps = {
 }
 export type ButtonProps = ExtractPublicPropTypes<typeof buttonProps>
 export { buttonGroupProps, buttonGroupShapes } from './group-props'
-export type { ButtonGroupProps, ButtonGroupShape } from './group-props'
+export type { ButtonGroupProps } from './group-props'

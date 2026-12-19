@@ -13,9 +13,9 @@ const Checkbox: import('../_utils/global-config').CedarComponentWithInstall<
   { components: [_Checkbox, _CheckboxGroup] },
 )
 
-export type CheckboxInstance = InstanceType<typeof _Checkbox> & import('./props').CheckboxMethods
+export type CheckboxInstance = InstanceType<typeof _Checkbox> & import('./props').CheckboxExpose
 export type CheckboxGroupInstance = InstanceType<typeof _CheckboxGroup> &
-  import('./use-checkbox-group-methods').CheckboxGroupMethods
+  import('./use-checkbox-group-methods').CheckboxGroupExpose
 export { checkboxGroupProps, checkboxProps }
 export type { CheckboxGroupProps, CheckboxProps, CheckboxValue } from './props'
 export type { CheckboxOption } from './types'
@@ -26,11 +26,11 @@ export const _CheckboxGroupComponent: typeof _CheckboxGroup = _CheckboxGroup
 
 export default Checkbox
 
-export type { CheckboxMethods } from './props'
+export type { CheckboxExpose } from './props'
 
 export type { ChoiceFieldNames } from './choice-options'
 
-export type { CheckboxGroupMethods } from './use-checkbox-group-methods'
+export type { CheckboxGroupExpose } from './use-checkbox-group-methods'
 
 export type { CheckboxVariant } from './variant'
 

@@ -1,12 +1,12 @@
-import type { OptionSearchField } from '../_utils/option-data'
 import type { InjectionKey } from 'vue'
-import type { FilterOption, SelectFieldNames, SelectOptionInfo } from './types'
+import type { OptionSearchField } from '../_utils/option-data'
+import type { SelectFieldNames, SelectFilterOption, SelectOptionInfo } from './types'
 
 export interface SelectContext {
   multiple?: boolean
   fieldNames?: Required<SelectFieldNames>
   inputValue?: string
-  filterOption?: FilterOption
+  filterOption?: SelectFilterOption
   caseSensitive?: boolean
   searchFields?: readonly OptionSearchField[]
   component?: string

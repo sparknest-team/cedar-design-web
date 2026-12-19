@@ -130,10 +130,10 @@ Set `empty-value` to `null` to submit null when cleared. In popup editing, confi
 | variant                   | The variant of the input                                                                                                                                                       | `'filled' \| 'outline' \| 'standard'`                                                                                                                                                    |  `'outline'`  |
 | max-tag-count             | Finite nonnegative integer; 0 is unlimited, invalid values diagnose and fall back to unlimited display                                                                         | `number`                                                                                                                                                                                 |      `0`      |
 | retain-input-value        | Whether to keep the content of the input box                                                                                                                                   | `boolean \| { create?: boolean; blur?: boolean }`                                                                                                                                        |    `false`    |
-| format-label              | Format tag content                                                                                                                                                             | `(data: TagData) => string`                                                                                                                                                              |      `-`      |
-| fallback-option           | Synchronously resolve display data for primitive values; show the value when unresolved                                                                                        | `(value: string \| number) => TagData \| null \| undefined`                                                                                                                              |      `-`      |
+| format-label              | Format tag content                                                                                                                                                             | `(data: InputTagData) => string`                                                                                                                                                         |      `-`      |
+| fallback-option           | Synchronously resolve display data for primitive values; show the value when unresolved                                                                                        | `(value: string \| number) => InputTagData \| null \| undefined`                                                                                                                         |      `-`      |
 | unique-value              | Whether to create only unique values                                                                                                                                           | `boolean`                                                                                                                                                                                |    `false`    |
-| field-names               | Customize fields in `TagData`                                                                                                                                                  | `InputTagFieldNames`                                                                                                                                                                     |      `-`      |
+| field-names               | Customize fields in `InputTagData`                                                                                                                                             | `InputTagFieldNames`                                                                                                                                                                     |      `-`      |
 | tag-nowrap                | Tag content does not wrap                                                                                                                                                      | `boolean`                                                                                                                                                                                |    `false`    |
 | loading                   | Business-controlled loading state; does not block input                                                                                                                        | `boolean`                                                                                                                                                                                |    `false`    |
 | loading-mode              | Shared field feedback appearance, independent of Loading animation types                                                                                                       | `'default' \| 'line'`                                                                                                                                                                    |  `'default'`  |
@@ -179,7 +179,7 @@ Public methods remain callable from initial component mount. Stored methods reso
 
 | Slot       |                      Description                       | Prop                                     |
 | ---------- | :----------------------------------------------------: | ---------------------------------------- |
-| label      |           Display content for selected tags            | data: `TagData`                          |
+| label      |           Display content for selected tags            | data: `InputTagData`                     |
 | prefix     |                     Prefix content                     | -                                        |
 | suffix     |                     Suffix content                     | -                                        |
 | clear-icon |                  Custom clear control                  | clear: `(event?: Event) => void`         |
@@ -191,7 +191,7 @@ Public methods remain callable from initial component mount. Stored methods reso
 import { InputTag, type InputTagInstance, type InputTagProps } from '@cedar-design/ui-vue'
 ```
 
-### TagData
+### InputTagData
 
 | Parameter | Description      | Type               | Default |
 | --------- | ---------------- | ------------------ | :-----: |
@@ -204,6 +204,7 @@ The component exports the following types
 
 ```ts
 import type {
+  InputTagData,
   InputTagEmits,
   InputTagExpose,
   InputTagFieldNames,
@@ -211,7 +212,6 @@ import type {
   InputTagProps,
   InputTagSlots,
   InputTagValue,
-  TagData,
 } from '@cedar-design/ui-vue'
 ```
 
@@ -243,35 +243,35 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                  | Default / condition                   | Affected styles                              |
-| ----------------------------------------- | ------------------------------------- | -------------------------------------------- |
-| `--c-input-tag-color-text-default`        | `var(--c-sys-color-content-primary)`  | `color`                                      |
-| `--c-input-tag-color-text-disabled`       | `var(--c-sys-color-content-disabled)` | `color`                                      |
-| `--c-input-tag-padding-x`                 | `4px`                                 | `padding-inline-end`, `padding-inline-start` |
-| `--c-input-tag-size-lg-font-size`         | `14px`                                | `font-size`                                  |
-| `--c-input-tag-size-lg-padding-y`         | `2px`                                 | `padding-bottom`, `padding-top`              |
-| `--c-input-tag-size-lg-tag-height`        | `28px`                                | `line-height`, `max-height`, `min-height`    |
-| `--c-input-tag-size-md-font-size`         | `14px`                                | `font-size`                                  |
-| `--c-input-tag-size-md-padding-y`         | `2px`                                 | `padding-bottom`, `padding-top`              |
-| `--c-input-tag-size-md-tag-height`        | `24px`                                | `line-height`, `max-height`, `min-height`    |
-| `--c-input-tag-size-sm-font-size`         | `14px`                                | `font-size`                                  |
-| `--c-input-tag-size-sm-padding-y`         | `2px`                                 | `padding-bottom`, `padding-top`              |
-| `--c-input-tag-size-sm-tag-height`        | `20px`                                | `line-height`, `max-height`, `min-height`    |
-| `--c-input-tag-size-xl-font-size`         | `16px`                                | `font-size`                                  |
-| `--c-input-tag-size-xl-padding-y`         | `4px`                                 | `padding-bottom`, `padding-top`              |
-| `--c-input-tag-size-xl-tag-height`        | `32px`                                | `line-height`, `max-height`, `min-height`    |
-| `--c-input-tag-size-xs-font-size`         | `12px`                                | `font-size`                                  |
-| `--c-input-tag-size-xs-padding-y`         | `0px`                                 | `padding-bottom`, `padding-top`              |
-| `--c-input-tag-size-xs-tag-height`        | `20px`                                | `line-height`, `max-height`, `min-height`    |
-| `--c-input-tag-tag-color-bg`              | `var(--c-sys-color-surface-default)`  | `background-color`                           |
-| `--c-input-tag-tag-color-bg-disabled`     | `var(--c-sys-color-state-hover)`      | `background-color`                           |
-| `--c-input-tag-tag-color-bg-focus`        | `var(--c-sys-color-state-hover)`      | Component styling                            |
-| `--c-input-tag-tag-color-border`          | `var(--c-color-fill-3)`               | `border-color`                               |
-| `--c-input-tag-tag-color-border-disabled` | `var(--c-color-fill-3)`               | `border-color`                               |
-| `--c-input-tag-tag-color-border-focus`    | `var(--c-sys-color-state-hover)`      | Component styling                            |
-| `--c-input-tag-tag-font-size`             | `12px`                                | `font-size`                                  |
-| `--c-input-tag-tag-margin-right`          | `4px`                                 | `margin-inline-end`                          |
-| `--c-input-tag-tag-margin-y`              | `2px`                                 | `margin-bottom`, `margin-top`, `max-height`  |
+| Variable                                      | Default / condition                   | Affected styles                              |
+| --------------------------------------------- | ------------------------------------- | -------------------------------------------- |
+| `--c-input-tag-default-text-color`            | `var(--c-sys-color-content-primary)`  | `color`                                      |
+| `--c-input-tag-disabled-text-color`           | `var(--c-sys-color-content-disabled)` | `color`                                      |
+| `--c-input-tag-padding-horizontal`            | `4px`                                 | `padding-inline-end`, `padding-inline-start` |
+| `--c-input-tag-size-lg-font-size`             | `14px`                                | `font-size`                                  |
+| `--c-input-tag-size-lg-padding-vertical`      | `2px`                                 | `padding-bottom`, `padding-top`              |
+| `--c-input-tag-size-lg-tag-height`            | `28px`                                | `line-height`, `max-height`, `min-height`    |
+| `--c-input-tag-size-md-font-size`             | `14px`                                | `font-size`                                  |
+| `--c-input-tag-size-md-padding-vertical`      | `2px`                                 | `padding-bottom`, `padding-top`              |
+| `--c-input-tag-size-md-tag-height`            | `24px`                                | `line-height`, `max-height`, `min-height`    |
+| `--c-input-tag-size-sm-font-size`             | `14px`                                | `font-size`                                  |
+| `--c-input-tag-size-sm-padding-vertical`      | `2px`                                 | `padding-bottom`, `padding-top`              |
+| `--c-input-tag-size-sm-tag-height`            | `20px`                                | `line-height`, `max-height`, `min-height`    |
+| `--c-input-tag-size-xl-font-size`             | `16px`                                | `font-size`                                  |
+| `--c-input-tag-size-xl-padding-vertical`      | `4px`                                 | `padding-bottom`, `padding-top`              |
+| `--c-input-tag-size-xl-tag-height`            | `32px`                                | `line-height`, `max-height`, `min-height`    |
+| `--c-input-tag-size-xs-font-size`             | `12px`                                | `font-size`                                  |
+| `--c-input-tag-size-xs-padding-vertical`      | `0px`                                 | `padding-bottom`, `padding-top`              |
+| `--c-input-tag-size-xs-tag-height`            | `20px`                                | `line-height`, `max-height`, `min-height`    |
+| `--c-input-tag-tag-background-color`          | `var(--c-sys-color-surface-default)`  | `background-color`                           |
+| `--c-input-tag-tag-disabled-background-color` | `var(--c-sys-color-state-hover)`      | `background-color`                           |
+| `--c-input-tag-tag-focus-background-color`    | `var(--c-sys-color-state-hover)`      | Component styling                            |
+| `--c-input-tag-tag-border-color`              | `var(--c-color-fill-3)`               | `border-color`                               |
+| `--c-input-tag-tag-disabled-border-color`     | `var(--c-color-fill-3)`               | `border-color`                               |
+| `--c-input-tag-tag-focus-border-color`        | `var(--c-sys-color-state-hover)`      | Component styling                            |
+| `--c-input-tag-tag-font-size`                 | `12px`                                | `font-size`                                  |
+| `--c-input-tag-tag-margin-right`              | `4px`                                 | `margin-inline-end`                          |
+| `--c-input-tag-tag-margin-y`                  | `2px`                                 | `margin-bottom`, `margin-top`, `max-height`  |
 
 </div>
 
@@ -279,7 +279,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-input-tag-color-text-default: var(--c-sys-color-content-primary);
+  --c-input-tag-default-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

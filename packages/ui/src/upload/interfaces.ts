@@ -99,19 +99,6 @@ export type UploadIsSuccessResponse = (xhr: XMLHttpRequest, file: UploadFileItem
 
 export type UploadRenderFile = (file: UploadFileItem, index: number) => VNodeChild
 
-export interface UploadPublicMethods {
-  replace: (file: UploadFileItem, replacement?: File) => Promise<void>
-  chooseFile: () => Promise<void>
-  submit: (file?: UploadFileItem) => Promise<void>
-  abort: (file?: UploadFileItem) => void
-  retry: (file: UploadFileItem) => Promise<void>
-  remove: (file: UploadFileItem) => Promise<void>
-  reset: () => void
-  clearSuccess: () => void
-  clearError: () => void
-  getFiles: (status?: UploadStatus) => UploadFileItem[]
-}
-
 export interface UploadTriggerSlotProps {
   chooseFile: () => Promise<void>
   dragOver: boolean
@@ -158,7 +145,17 @@ export interface UploadSlots {
   item?: (scope: UploadItemSlotProps) => VNodeChild
   'remove-button'?: (scope: UploadItemSlotProps) => VNodeChild
 }
-export interface UploadExpose extends UploadPublicMethods {
+export interface UploadExpose {
+  replace: (file: UploadFileItem, replacement?: File) => Promise<void>
+  chooseFile: () => Promise<void>
+  submit: (file?: UploadFileItem) => Promise<void>
+  abort: (file?: UploadFileItem) => void
+  retry: (file: UploadFileItem) => Promise<void>
+  remove: (file: UploadFileItem) => Promise<void>
+  reset: () => void
+  clearSuccess: () => void
+  clearError: () => void
+  getFiles: (status?: UploadStatus) => UploadFileItem[]
   closePreview: () => void
   preview: (file: UploadFileItem) => void
 }

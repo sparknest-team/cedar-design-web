@@ -6,7 +6,7 @@
 
 <script lang="ts" setup>
 import { createNamespace } from '../_utils/global-config'
-import { countdownProps, type CountdownSlots, type CountdownEvents, type CountdownExpose } from './props'
+import { countdownProps, type CountdownEmits, type CountdownExpose, type CountdownSlots } from './props'
 import { useCountdown } from './use-countdown'
 
 defineOptions({
@@ -15,7 +15,7 @@ defineOptions({
 
 const { n } = createNamespace('countdown')
 const props = defineProps(countdownProps)
-const emit = defineEmits<CountdownEvents>()
+const emit = defineEmits<CountdownEmits>()
 defineSlots<CountdownSlots>()
 
 const { showTime, timeData, start, pause, reset } = useCountdown(props, emit)

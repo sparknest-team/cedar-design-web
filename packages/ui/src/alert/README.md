@@ -182,13 +182,13 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-box-shadow` | `none` | `box-shadow` |
 | `--c-alert-close-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-alert-close-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
-| `--c-alert-default-danger-bg` | `var(--c-sys-color-status-danger)` | `background-color` |
-| `--c-alert-default-default-bg` | `var(--c-sys-color-status-default)` | `background-color` |
+| `--c-alert-default-danger-background-color` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-alert-default-default-background-color` | `var(--c-sys-color-status-default)` | `background-color` |
 | `--c-alert-default-default-color` | `var(--c-sys-color-content-on-default)` | `color` |
-| `--c-alert-default-info-bg` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-alert-default-info-background-color` | `var(--c-sys-color-status-info)` | `background-color` |
 | `--c-alert-default-solid-color` | `var(--c-sys-color-content-on-action)` | `color` |
-| `--c-alert-default-success-bg` | `var(--c-sys-color-status-success)` | `background-color` |
-| `--c-alert-default-warning-bg` | `var(--c-sys-color-status-warning)` | `background-color` |
+| `--c-alert-default-success-background-color` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-alert-default-warning-background-color` | `var(--c-sys-color-status-warning)` | `background-color` |
 | `--c-alert-font-size-content` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-alert-font-size-title` | `var(--c-sys-font-size-lg)` | `font-size`, `min-height` |
 | `--c-alert-font-weight-title` | `var(--c-sys-font-weight-medium)` | `font-weight` |
@@ -220,49 +220,49 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-padding-horizontal-with-title` | `var(--c-sys-space-6)` | `padding` |
 | `--c-alert-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
 | `--c-alert-padding-vertical-with-title` | `var(--c-sys-space-6)` | `padding` |
-| `--c-alert-standard-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-danger-border` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
 | `--c-alert-standard-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) 5%, var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-default-background-color` | `color-mix(in srgb, var(--c-sys-color-content-primary) 5%, var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-default-border` | `var(--c-sys-color-border-default)` | `border-color` |
 | `--c-alert-standard-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-info-background-color` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-info-border` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-info-icon` | `var(--c-sys-color-status-info)` | `color` |
 | `--c-alert-standard-info-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-success-background-color` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-success-border` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-success-icon` | `var(--c-sys-color-status-success)` | `color` |
 | `--c-alert-standard-success-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-warning-background-color` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-warning-border` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
 | `--c-alert-standard-warning-title` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-alert-title-margin-bottom` | `var(--c-sys-space-2)` | `margin-top` |
-| `--c-alert-tonal-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-alert-tonal-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-alert-tonal-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
 | `--c-alert-tonal-danger-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-default-bg` | `color-mix(in srgb, var(--c-sys-color-content-primary) var(--c-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
+| `--c-alert-tonal-default-background-color` | `color-mix(in srgb, var(--c-sys-color-content-primary) var(--c-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--c-alert-tonal-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-info-bg` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-alert-tonal-info-background-color` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-alert-tonal-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-info-icon` | `var(--c-sys-color-status-info)` | `color` |
 | `--c-alert-tonal-info-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-success-bg` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-alert-tonal-success-background-color` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-alert-tonal-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-success-icon` | `var(--c-sys-color-status-success)` | `color` |
 | `--c-alert-tonal-success-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-tonal-warning-bg` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-alert-tonal-warning-background-color` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-alert-tonal-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-tonal-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |
 | `--c-alert-tonal-warning-title` | `var(--c-sys-color-content-primary)` | `color` |

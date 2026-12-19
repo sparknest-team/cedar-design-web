@@ -9,13 +9,14 @@ export type { TimePickerProps } from './picker/props'
 
 const TimePicker: import('../_utils/global-config').ComponentWithInstall<typeof _TimePicker> = withInstall(_TimePicker)
 
-const Time: import('../_utils/global-config').ComponentWithInstall<typeof _Time & { Picker: typeof TimePicker }> = withInstall(
-  _Time,
-  Object.assign(_Time, {
-    Picker: TimePicker,
-  }),
-  { components: [_Time, TimePicker] },
-)
+const Time: import('../_utils/global-config').ComponentWithInstall<typeof _Time & { Picker: typeof TimePicker }> =
+  withInstall(
+    _Time,
+    Object.assign(_Time, {
+      Picker: TimePicker,
+    }),
+    { components: [_Time, TimePicker] },
+  )
 
 export type TimeInstance = InstanceType<typeof _Time> & import('./public-types').TimeExpose
 export type TimePickerInstance = InstanceType<typeof _TimePicker>
@@ -34,7 +35,14 @@ export type {
   TimeWheelPresentationProps,
 } from './presentation-props'
 
-export type { TimeModelValue, TimeEmits, TimeReadScope, TimeSuffixIconScope, TimeActionsScope, TimeExpose } from './public-types'
+export type {
+  TimeModelValue,
+  TimeEmits,
+  TimeReadSlotProps,
+  TimeSuffixIconSlotProps,
+  TimeActionsSlotProps,
+  TimeExpose,
+} from './public-types'
 export type { TimeSlots } from './slots'
 
 export type { TimePickerEmits, TimePickerSlots } from './picker-contract'

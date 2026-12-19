@@ -94,10 +94,10 @@ import { Section, type SectionProps, type SectionInstance } from '@cedar-design/
 | `--c-section-accent-color` | `var(--c-sys-color-action-primary)` | `background`, `background-color`, `border`, `border-inline-start` |
 | `--c-section-after-gap` | `24px` | `margin-block`, `padding-block-start` |
 | `--c-section-before-gap` | `32px` | `padding-block-start` |
-| `--c-section-card-background` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-section-card-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-section-card-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-section-card-padding` | `16px` | `padding` |
-| `--c-section-card-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
+| `--c-section-card-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
 | `--c-section-content-size` | `14px` | `font-size` |
 | `--c-section-description-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-section-description-gap` | `4px` | `margin-block-start` |
@@ -110,7 +110,7 @@ import { Section, type SectionProps, type SectionInstance } from '@cedar-design/
 | `--c-section-heading-size-step` | `1px` | `font-size`, `line-height` |
 | `--c-section-marker-gap` | `12px` | `padding-inline-end`, `padding-inline-start`, `row-gap` |
 | `--c-section-marker-height` | `calc(100% - 1lh + 1em)` | `height` |
-| `--c-section-marker-radius` | `2px` | `border-radius` |
+| `--c-section-marker-border-radius` | `2px` | `border-radius` |
 | `--c-section-marker-width` | `3px` | `border-inline-start`, `padding-inline-start`, `width` |
 | `--c-section-outline-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-section-size-lg-card-padding` | `20px` | `padding` |
@@ -137,7 +137,7 @@ import { Section, type SectionProps, type SectionInstance } from '@cedar-design/
 | `--c-section-title-line-height` | `24px` | `line-height` |
 | `--c-section-title-size` | `16px` | `font-size` |
 | `--c-section-title-weight` | `600` | `font-weight` |
-| `--c-section-tonal-background` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-section-card-background))` | `background-color` |
+| `--c-section-tonal-background-color` | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-section-card-background-color))` | `background-color` |
 
 </div>
 

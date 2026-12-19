@@ -130,7 +130,7 @@ import { Popconfirm, type PopconfirmProps, type PopconfirmInstance } from '@ceda
 | `--c-popconfirm-border-width` | `var(--c-sys-popup-border-width)` | `border` |
 | `--c-popconfirm-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
 | `--c-popconfirm-button-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
-| `--c-popconfirm-content-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-popconfirm-content-background-color` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-popconfirm-content-text-color` | `var(--c-color-text-2)` | `color` |
 | `--c-popconfirm-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-popconfirm-icon-margin-right` | `var(--c-sys-space-4)` | `margin-inline-end` |

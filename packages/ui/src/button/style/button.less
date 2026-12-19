@@ -119,20 +119,20 @@
     @dis-std-border
   ) {
     &--status-@{status} {
-      --c-internal-button-solid-bg: var(~'--c-button-@{status}-color');
-      --c-internal-button-solid-fg: var(~'--c-button-@{solid-text}');
-      --c-internal-button-solid-layer: var(~'--c-button-@{solid-layer}');
-      --c-internal-button-fg: var(~'--c-button-@{status}-foreground-color');
-      --c-internal-button-tonal-bg: var(~'--c-button-@{status}-tonal-color');
-      --c-internal-button-standard-fg: var(~'--c-button-@{status}-standard-text-color');
-      --c-internal-button-standard-bg: @std-bg;
-      --c-internal-button-standard-border: @std-border;
-      --c-internal-button-outline-border: @outline-border;
-      --c-internal-button-disabled-fg: @dis-fg;
-      --c-internal-button-disabled-solid-bg: @dis-solid-bg;
-      --c-internal-button-disabled-solid-fg: @dis-solid-fg;
-      --c-internal-button-disabled-standard-bg: @dis-std-bg;
-      --c-internal-button-disabled-standard-border: @dis-std-border;
+      --c-internal-button-solid-background-color: var(~'--c-button-@{status}-color');
+      --c-internal-button-solid-text-color: var(~'--c-button-@{solid-text}');
+      --c-internal-button-solid-state-layer-color: var(~'--c-button-@{solid-layer}');
+      --c-internal-button-foreground-color: var(~'--c-button-@{status}-foreground-color');
+      --c-internal-button-tonal-background-color: var(~'--c-button-@{status}-tonal-color');
+      --c-internal-button-standard-foreground-color: var(~'--c-button-@{status}-standard-text-color');
+      --c-internal-button-standard-background-color: @std-bg;
+      --c-internal-button-standard-border-color: @std-border;
+      --c-internal-button-outline-border-color: @outline-border;
+      --c-internal-button-disabled-foreground-color: @dis-fg;
+      --c-internal-button-disabled-solid-background-color: @dis-solid-bg;
+      --c-internal-button-disabled-solid-text-color: @dis-solid-fg;
+      --c-internal-button-disabled-standard-background-color: @dis-std-bg;
+      --c-internal-button-disabled-standard-border-color: @dis-std-border;
     }
   }
 
@@ -215,33 +215,33 @@
   isolation: isolate;
 
   &--variant-default {
-    color: var(--c-internal-button-solid-fg);
-    background-color: var(--c-internal-button-solid-bg);
-    --c-internal-button-state-layer-color: var(--c-internal-button-solid-layer);
+    color: var(--c-internal-button-solid-text-color);
+    background-color: var(--c-internal-button-solid-background-color);
+    --c-internal-button-state-layer-color: var(--c-internal-button-solid-state-layer-color);
   }
   &--variant-standard {
-    color: var(--c-internal-button-standard-fg);
-    background-color: var(--c-internal-button-standard-bg);
-    border-color: var(--c-internal-button-standard-border);
+    color: var(--c-internal-button-standard-foreground-color);
+    background-color: var(--c-internal-button-standard-background-color);
+    border-color: var(--c-internal-button-standard-border-color);
     --c-internal-button-state-layer-color: currentColor;
   }
   &--variant-tonal {
-    color: var(--c-internal-button-fg);
-    background-color: var(--c-internal-button-tonal-bg);
+    color: var(--c-internal-button-foreground-color);
+    background-color: var(--c-internal-button-tonal-background-color);
   }
   &--variant-outline {
-    color: var(--c-internal-button-fg);
+    color: var(--c-internal-button-foreground-color);
     background-color: transparent;
-    border-color: var(--c-internal-button-outline-border);
-    --c-internal-button-state-layer-color: var(--c-internal-button-tonal-bg);
+    border-color: var(--c-internal-button-outline-border-color);
+    --c-internal-button-state-layer-color: var(--c-internal-button-tonal-background-color);
     --c-internal-button-state-opacity-hover: var(--c-button-plain-state-opacity-hover);
     --c-internal-button-state-opacity-active: var(--c-button-plain-state-opacity-active);
   }
   &--variant-text {
-    color: var(--c-internal-button-fg);
+    color: var(--c-internal-button-foreground-color);
     background-color: transparent;
     box-shadow: none;
-    --c-internal-button-state-layer-color: var(--c-internal-button-tonal-bg);
+    --c-internal-button-state-layer-color: var(--c-internal-button-tonal-background-color);
     --c-internal-button-state-opacity-hover: var(--c-button-plain-state-opacity-hover);
     --c-internal-button-state-opacity-active: var(--c-button-plain-state-opacity-active);
   }
@@ -279,19 +279,19 @@
     }
   }
   &&--disabled {
-    color: var(--c-internal-button-disabled-fg);
+    color: var(--c-internal-button-disabled-foreground-color);
     cursor: not-allowed;
     box-shadow: none !important;
     &.c-button--variant-default {
-      color: var(--c-internal-button-disabled-solid-fg);
-      background-color: var(--c-internal-button-disabled-solid-bg);
+      color: var(--c-internal-button-disabled-solid-text-color);
+      background-color: var(--c-internal-button-disabled-solid-background-color);
     }
     &.c-button--variant-standard {
-      background-color: var(--c-internal-button-disabled-standard-bg);
-      border-color: var(--c-internal-button-disabled-standard-border);
+      background-color: var(--c-internal-button-disabled-standard-background-color);
+      border-color: var(--c-internal-button-disabled-standard-border-color);
     }
     &.c-button--variant-tonal {
-      background-color: var(--c-internal-button-tonal-bg);
+      background-color: var(--c-internal-button-tonal-background-color);
     }
     &.c-button--variant-text,
     &.c-button--variant-outline {

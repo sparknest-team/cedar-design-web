@@ -1,14 +1,14 @@
 import type { ComputedRef } from 'vue'
 import { useChildren } from '@cedar-design/use-vue'
-import type { ComponentSize, SemanticStatus } from '../_utils/constant'
-import type { ButtonGroupShape, ButtonVariant } from './props'
+import type { ComponentSize, ControlShape, SemanticStatus } from '../_utils/constant'
+import type { ButtonVariant } from './props'
 
 export interface ButtonGroupProvider {
   elevation: ComputedRef<number | boolean>
   status: ComputedRef<SemanticStatus>
   size: ComputedRef<ComponentSize>
   variant: ComputedRef<ButtonVariant>
-  shape: ComputedRef<ButtonGroupShape>
+  shape: ComputedRef<ControlShape>
   color: ComputedRef<string | undefined>
   textColor: ComputedRef<string | undefined>
   disabled: ComputedRef<boolean>

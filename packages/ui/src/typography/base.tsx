@@ -28,7 +28,7 @@ import EditContent from './EditContent.vue'
 import Operations from './Operations.vue'
 import { typographyBaseInternalProps } from './props'
 import type { TypographyBaseProps } from './props'
-import type { EllipsisConfig, EllipsisInternalConfig } from './types'
+import type { EllipsisInternalConfig, TypographyEllipsisConfig } from './types'
 import measure from './utils/measure'
 
 interface BaseInternalProps extends TypographyBaseProps {
@@ -69,7 +69,7 @@ function Wrap(props: BaseInternalProps, children: VNodeTypes) {
   }, children)
 }
 
-function normalizeEllipsisConfig(config: EllipsisConfig): EllipsisInternalConfig {
+function normalizeEllipsisConfig(config: TypographyEllipsisConfig): EllipsisInternalConfig {
   const showTooltip = !!config.showTooltip
   const TooltipComponent = isObject(config.showTooltip) && config.showTooltip.type === 'popover' ? Popover : Tooltip
   const tooltipProps = (isObject(config.showTooltip) && config.showTooltip.props) || {}

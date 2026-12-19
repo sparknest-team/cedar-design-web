@@ -142,10 +142,10 @@ permalink: /components/input-tag/
 | variant                   | 输入框的变体                       | `'filled' \| 'outline' \| 'standard'`             | `'outline'` |
 | max-tag-count             | 有限非负整数；0 不限，非法值诊断后按不限展示 | `number`                                          |    `0`     |
 | retain-input-value        | 是否保留输入框的内容               | `boolean \| { create?: boolean; blur?: boolean }` |  `false`   |
-| format-label                | 格式化标签内容                     | `(data: TagData) => string`                       |    `-`     |
-| fallback-option | 同步解析原始值的展示数据；不返回结果时显示原始值 | `(value: string \| number) => TagData \| null \| undefined` | `-` |
+| format-label                | 格式化标签内容                     | `(data: InputTagData) => string`                       |    `-`     |
+| fallback-option | 同步解析原始值的展示数据；不返回结果时显示原始值 | `(value: string \| number) => InputTagData \| null \| undefined` | `-` |
 | unique-value              | 是否仅创建唯一的值                 | `boolean`                                         |  `false`   |
-| field-names               | 自定义 `TagData` 中的字段          | `InputTagFieldNames`                              |    `-`     |
+| field-names               | 自定义 `InputTagData` 中的字段          | `InputTagFieldNames`                              |    `-`     |
 | tag-nowrap                | 标签内容不换行                     | `boolean`                                         |  `false`   |
 | loading | 业务控制的加载状态，不禁止输入 | `boolean` | `false` |
 | loading-mode | 共享字段反馈形态，不是 Loading 动画类型 | `'default' \| 'line'` | `'default'` |
@@ -191,7 +191,7 @@ permalink: /components/input-tag/
 
 | 插槽名 |         描述         | 参数            |
 | ------ | :------------------: | --------------- |
-| label  | 已选标签的显示内容 | data: `TagData` |
+| label  | 已选标签的显示内容 | data: `InputTagData` |
 | prefix |       前缀元素       | -               |
 | suffix |       后缀元素       | -               |
 | clear-icon | 自定义清空入口 | clear: `(event?: Event) => void` |
@@ -203,7 +203,7 @@ permalink: /components/input-tag/
 import { InputTag, type InputTagProps, type InputTagInstance } from '@cedar-design/ui-vue'
 ```
 
-### TagData
+### InputTagData
 
 | 参数名   | 描述       | 类型               | 默认值  |
 | -------- | ---------- | ------------------ | :-----: |
@@ -215,7 +215,7 @@ import { InputTag, type InputTagProps, type InputTagInstance } from '@cedar-desi
 组件导出以下类型定义
 
 ```ts
-import type { InputTagProps, InputTagValue, InputTagEmits, InputTagSlots, InputTagExpose, InputTagInstance, InputTagFieldNames, TagData } from "@cedar-design/ui-vue";
+import type { InputTagProps, InputTagValue, InputTagEmits, InputTagSlots, InputTagExpose, InputTagInstance, InputTagFieldNames, InputTagData } from "@cedar-design/ui-vue";
 ```
 
 ## InputTag 外壳与内容职责
@@ -250,30 +250,30 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-input-tag-color-text-default` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-input-tag-color-text-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
-| `--c-input-tag-padding-x` | `4px` | `padding-inline-end`, `padding-inline-start` |
+| `--c-input-tag-default-text-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-input-tag-disabled-text-color` | `var(--c-sys-color-content-disabled)` | `color` |
+| `--c-input-tag-padding-horizontal` | `4px` | `padding-inline-end`, `padding-inline-start` |
 | `--c-input-tag-size-lg-font-size` | `14px` | `font-size` |
-| `--c-input-tag-size-lg-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-lg-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-lg-tag-height` | `28px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-md-font-size` | `14px` | `font-size` |
-| `--c-input-tag-size-md-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-md-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-md-tag-height` | `24px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-sm-font-size` | `14px` | `font-size` |
-| `--c-input-tag-size-sm-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-sm-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-sm-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-xl-font-size` | `16px` | `font-size` |
-| `--c-input-tag-size-xl-padding-y` | `4px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-xl-padding-vertical` | `4px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-xl-tag-height` | `32px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-xs-font-size` | `12px` | `font-size` |
-| `--c-input-tag-size-xs-padding-y` | `0px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-xs-padding-vertical` | `0px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-xs-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
-| `--c-input-tag-tag-color-bg` | `var(--c-sys-color-surface-default)` | `background-color` |
-| `--c-input-tag-tag-color-bg-disabled` | `var(--c-sys-color-state-hover)` | `background-color` |
-| `--c-input-tag-tag-color-bg-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
-| `--c-input-tag-tag-color-border` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-color-border-disabled` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-color-border-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
+| `--c-input-tag-tag-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-input-tag-tag-disabled-background-color` | `var(--c-sys-color-state-hover)` | `background-color` |
+| `--c-input-tag-tag-focus-background-color` | `var(--c-sys-color-state-hover)` | 组件样式 |
+| `--c-input-tag-tag-border-color` | `var(--c-color-fill-3)` | `border-color` |
+| `--c-input-tag-tag-disabled-border-color` | `var(--c-color-fill-3)` | `border-color` |
+| `--c-input-tag-tag-focus-border-color` | `var(--c-sys-color-state-hover)` | 组件样式 |
 | `--c-input-tag-tag-font-size` | `12px` | `font-size` |
 | `--c-input-tag-tag-margin-right` | `4px` | `margin-inline-end` |
 | `--c-input-tag-tag-margin-y` | `2px` | `margin-bottom`, `margin-top`, `max-height` |
@@ -284,7 +284,7 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 ```css
 .component-theme {
-  --c-input-tag-color-text-default: var(--c-sys-color-content-primary);
+  --c-input-tag-default-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

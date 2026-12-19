@@ -82,7 +82,7 @@ permalink: /components/typography/
 | copyable | 开启复制功能 | `boolean` | `false` |
 | copy-text | 复制的文字 | `string` | `-` |
 | copy-delay | 复制成功反馈的显示时长（毫秒）；期间仍可再次复制 | `number` | `3000` |
-| ellipsis | 自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig) | `boolean \| EllipsisConfig` | `false` |
+| ellipsis | 自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig) | `boolean \| TypographyEllipsisConfig` | `false` |
 | edit-tooltip-props | 编辑按钮 Tooltip 配置 | `object` | `-` |
 | copy-tooltip-props | 拷贝按钮 Tooltip 配置 | `object` | `-` |
 
@@ -126,7 +126,7 @@ permalink: /components/typography/
 | copyable | 开启复制功能 | `boolean` | `false` |
 | copy-text | 复制的文字 | `string` | `-` |
 | copy-delay | 复制成功反馈的显示时长（毫秒）；期间仍可再次复制 | `number` | `3000` |
-| ellipsis | 自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig) | `boolean \| EllipsisConfig` | `false` |
+| ellipsis | 自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig) | `boolean \| TypographyEllipsisConfig` | `false` |
 | edit-tooltip-props | 编辑按钮 Tooltip 配置 | `object` | `-` |
 | copy-tooltip-props | 拷贝按钮 Tooltip 配置 | `object` | `-` |
 | heading | 标题级别，相当于 `h1` `h2` `h3` `h4` `h5` `h6` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` |
@@ -171,7 +171,7 @@ permalink: /components/typography/
 | copyable | 开启复制功能 | `boolean` | `false` |
 | copy-text | 复制的文字 | `string` | `-` |
 | copy-delay | 复制成功反馈的显示时长（毫秒）；期间仍可再次复制 | `number` | `3000` |
-| ellipsis | 自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig) | `boolean \| EllipsisConfig` | `false` |
+| ellipsis | 自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig) | `boolean \| TypographyEllipsisConfig` | `false` |
 | edit-tooltip-props | 编辑按钮 Tooltip 配置 | `object` | `-` |
 | copy-tooltip-props | 拷贝按钮 Tooltip 配置 | `object` | `-` |
 | blockquote | 长引用 | `boolean` | `false` |
@@ -218,7 +218,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-### EllipsisConfig
+### TypographyEllipsisConfig
 
 | 属性名 | 描述 | 类型 | 默认值 |
 | --- | --- | --- | :---: |
@@ -253,17 +253,17 @@ CSS 省略只裁剪文本内容；复制和编辑按钮仍显示在裁剪区域�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-typography-blockquote-bg` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-typography-blockquote-background-color` | `var(--c-color-bg-2)` | `background-color` |
 | `--c-typography-blockquote-border-left-color` | `var(--c-color-neutral-6)` | `border-inline-start` |
 | `--c-typography-blockquote-border-width` | `var(--c-border-width-2)` | `border-inline-start` |
 | `--c-typography-blockquote-padding-left` | `var(--c-sys-space-4)` | `padding-inline-start` |
-| `--c-typography-code-bg` | `var(--c-color-neutral-2)` | `background-color` |
+| `--c-typography-code-background-color` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-typography-code-border-color` | `var(--c-color-neutral-3)` | `border` |
 | `--c-typography-code-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-typography-code-text-color` | `var(--c-color-text-2)` | `color` |
 | `--c-typography-edit-border-width` | `var(--c-sys-border-width)` | `inset-inline-start`, `margin-bottom`, `margin-inline-end`, `margin-top` |
-| `--c-typography-edit-padding-x` | `var(--c-sys-space-5)` | `inset-inline-start`, `margin-inline-end` |
-| `--c-typography-edit-padding-y` | `var(--c-sys-space-2)` | `margin-bottom`, `margin-top` |
+| `--c-typography-edit-padding-horizontal` | `var(--c-sys-space-5)` | `inset-inline-start`, `margin-inline-end` |
+| `--c-typography-edit-padding-vertical` | `var(--c-sys-space-2)` | `margin-bottom`, `margin-top` |
 | `--c-typography-expand-margin-x` | `var(--c-sys-space-2)` | `margin` |
 | `--c-typography-expand-text-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-typography-expand-text-color-hover` | `var(--c-primary-5)` | `color` |
@@ -276,13 +276,13 @@ CSS 省略只裁剪文本内容；复制和编辑按钮仍显示在裁剪区域�
 | `--c-typography-heading-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-typography-heading-margin-bottom` | `0` | `margin-bottom` |
 | `--c-typography-heading-margin-top` | `0` | `margin-top` |
-| `--c-typography-icon-copy-bg` | `transparent` | `background-color` |
-| `--c-typography-icon-copy-bg-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-typography-icon-copy-background-color` | `transparent` | `background-color` |
+| `--c-typography-icon-copy-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-typography-icon-copy-color` | `var(--c-color-text-2)` | `color` |
 | `--c-typography-icon-copy-color-copied` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-typography-icon-copy-color-hover` | `var(--c-color-text-2)` | `color` |
-| `--c-typography-icon-edit-bg` | `transparent` | `background-color` |
-| `--c-typography-icon-edit-bg-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-typography-icon-edit-background-color` | `transparent` | `background-color` |
+| `--c-typography-icon-edit-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-typography-icon-edit-color` | `var(--c-color-text-2)` | `color` |
 | `--c-typography-icon-edit-color-hover` | `var(--c-color-text-2)` | `color` |
 | `--c-typography-list-item-margin-left` | `var(--c-sys-space-7)` | `margin-inline-start` |
@@ -291,7 +291,7 @@ CSS 省略只裁剪文本内容；复制和编辑按钮仍显示在裁剪区域�
 | `--c-typography-operation-padding` | `var(--c-sys-space-1)` | `padding` |
 | `--c-typography-paragraph-line-height` | `var(--c-line-height)` | `line-height` |
 | `--c-typography-paragraph-line-height-close` | `1.3` | `line-height` |
-| `--c-typography-text-bg-mark` | `var(--c-yellow-4)` | `background-color` |
+| `--c-typography-text-background-color-mark` | `var(--c-yellow-4)` | `background-color` |
 | `--c-typography-text-color` | `var(--c-color-text-1)` | `color` |
 | `--c-typography-text-color-disabled` | `var(--c-color-text-4)` | `color` |
 | `--c-typography-text-color-error` | `var(--c-sys-color-content-danger)` | `color` |

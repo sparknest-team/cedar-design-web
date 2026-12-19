@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, VNodeChild } from 'vue'
+
 export type NavMenuKey = string | number
 export type NavMenuMode = import('../_utils/constant').Orientation
 export type NavMenuPopupLayout = 'dropdown' | 'full-width' | 'full-height' | 'full'
@@ -22,11 +23,24 @@ export interface NavMenuOption {
   props?: HTMLAttributes & { style?: CSSProperties }
   [key: string]: unknown
 }
-export interface NavMenuFieldNames { key?: string; label?: string; children?: string; disabled?: string }
-export interface NavMenuNode { key: NavMenuKey; option: NavMenuOption; children: NavMenuNode[]; parent?: NavMenuNode; level: number; disabled: boolean; type: 'item' | 'group' | 'divider' }
+export interface NavMenuFieldNames {
+  key?: string
+  label?: string
+  children?: string
+  disabled?: string
+}
+export interface NavMenuNode {
+  key: NavMenuKey
+  option: NavMenuOption
+  children: NavMenuNode[]
+  parent?: NavMenuNode
+  level: number
+  disabled: boolean
+  type: 'item' | 'group' | 'divider'
+}
 export type NavMenuProps = import('../_utils/public-props').CompatiblePublicProps<typeof import('./props').navMenuProps>
 
-export interface NavMenuExposed {
+export interface NavMenuExpose {
   close(): void
   showOption(key?: NavMenuKey | null): void
   scrollTo(key?: NavMenuKey | null): Promise<void>

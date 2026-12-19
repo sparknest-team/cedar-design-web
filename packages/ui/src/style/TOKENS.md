@@ -37,7 +37,7 @@ Run `pnpm check:style-vars` before submitting changes.
 
 Corner roundness and control geometry follow three orthogonal layers:
 
-1. **Theme & Design Tokens (`sys-radius-*` + component `*-radius`)**: Global brand and platform default corners belong in CSS tokens (`--c-sys-radius-sm | md | lg | pill` and component tokens such as `--c-button-border-radius`, `--c-tag-border-radius`, `--c-search-field-radius`). Switching between rectangular and capsule-default brand skins only changes token values without changing component templates.
+1. **Theme & Design Tokens (`sys-radius-*` + component `*-radius`)**: Global brand and platform default corners belong in CSS tokens (`--c-sys-radius-sm | md | lg | pill` and component tokens such as `--c-button-border-radius`, `--c-tag-border-radius`, `--c-search-field-border-radius`). Switching between rectangular and capsule-default brand skins only changes token values without changing component templates.
 2. **Component `shape` prop**: Controls local geometric intent on an instance (`'default' | 'rounded' | 'pill' | 'circle'` on `Button`, `'default' | 'rounded' | 'pill'` on `ButtonGroup`, `Tag`, and `Search`). `'default'` inherits the active theme's component radius token; explicit `'rounded'`, `'pill'`, and `'circle'` support bidirectional overrides (including opting back into `'rounded'` inside a capsule-default theme).
 3. **Component `variant` prop**: Strictly expresses visual surface hierarchy (fill, outline, tonal, text) and never controls outer corner roundness.
 

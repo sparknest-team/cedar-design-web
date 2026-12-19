@@ -165,7 +165,7 @@ import { Slider, type SliderProps, type SliderInstance } from '@cedar-design/ui-
 | `--c-slider-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
 | `--c-slider-gap` | `var(--c-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
 | `--c-slider-input-width` | `80px` | `width` |
-| `--c-slider-radius` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-slider-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-slider-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `border-color` |
 | `--c-slider-status-default-color` | `var(--c-sys-color-content-primary)` | `background`, `border-color` |
 | `--c-slider-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-color` |
@@ -179,7 +179,7 @@ import { Slider, type SliderProps, type SliderInstance } from '@cedar-design/ui-
 | `--c-slider-thumb-border-width` | `2px` | `border` |
 | `--c-slider-thumb-color` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-slider-thumb-size` | `16px` | `height`, `width` |
-| `--c-slider-tooltip-background` | `var(--c-sys-color-surface-tooltip)` | `background` |
+| `--c-slider-tooltip-background-color` | `var(--c-sys-color-surface-tooltip)` | `background` |
 | `--c-slider-tooltip-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-slider-track-color` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-slider-track-height` | `4px` | `height`, `width` |

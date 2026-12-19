@@ -184,20 +184,20 @@
 
 // === Axis 1: Status Registers (write internal registers only) ===
 .message-standard-palette(@palette) when (@palette = neutral) {
-  --c-internal-message-standard-bg: color-mix(
+  --c-internal-message-standard-background-color: color-mix(
     in srgb,
     var(--c-sys-color-content-primary) 5%,
     var(--c-sys-color-surface-default)
   );
-  --c-internal-message-standard-border: var(--c-sys-color-border-default);
+  --c-internal-message-standard-border-color: var(--c-sys-color-border-default);
 }
 .message-standard-palette(@palette) when (@palette = primary) {
-  --c-internal-message-standard-bg: color-mix(
+  --c-internal-message-standard-background-color: color-mix(
     in srgb,
     var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-bg-mix),
     var(--c-sys-color-surface-default)
   );
-  --c-internal-message-standard-border: color-mix(
+  --c-internal-message-standard-border-color: color-mix(
     in srgb,
     var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-border-mix),
     var(--c-sys-color-surface-default)
@@ -205,12 +205,12 @@
 }
 .message-standard-palette(@palette)
   when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
-  --c-internal-message-standard-bg: color-mix(
+  --c-internal-message-standard-background-color: color-mix(
     in srgb,
     var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-bg-mix),
     var(--c-sys-color-surface-default)
   );
-  --c-internal-message-standard-border: color-mix(
+  --c-internal-message-standard-border-color: color-mix(
     in srgb,
     var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-border-mix),
     var(--c-sys-color-surface-default)
@@ -220,19 +220,19 @@
 .message-status-register(@status, @palette, @accent) {
   .c-message--status-@{status},
   .c-message-@{status} {
-    --c-internal-message-default-bg: var(~'--c-message-default-@{status}-bg');
-    --c-internal-message-default-fg: var(~'--c-message-default-@{status}-content-color');
-    --c-internal-message-default-border: var(~'--c-message-default-@{status}-border-color');
+    --c-internal-message-default-background-color: var(~'--c-message-default-@{status}-background-color');
+    --c-internal-message-default-foreground-color: var(~'--c-message-default-@{status}-content-color');
+    --c-internal-message-default-border-color: var(~'--c-message-default-@{status}-border-color');
     --c-internal-message-default-icon: var(~'--c-message-default-@{status}-icon-color');
     --c-internal-message-default-close: var(~'--c-message-default-@{status}-close-color');
-    --c-internal-message-tonal-bg: var(~'--c-message-tonal-@{status}-bg');
-    --c-internal-message-tonal-fg: var(~'--c-message-tonal-@{status}-content-color');
-    --c-internal-message-tonal-border: var(~'--c-message-tonal-@{status}-border-color');
+    --c-internal-message-tonal-background-color: var(~'--c-message-tonal-@{status}-background-color');
+    --c-internal-message-tonal-foreground-color: var(~'--c-message-tonal-@{status}-content-color');
+    --c-internal-message-tonal-border-color: var(~'--c-message-tonal-@{status}-border-color');
     --c-internal-message-tonal-icon: var(~'--c-message-tonal-@{status}-icon-color');
     --c-internal-message-tonal-close: var(~'--c-message-tonal-@{status}-close-color');
-    --c-internal-message-text-bg: var(~'--c-message-text-@{status}-bg');
-    --c-internal-message-text-fg: var(~'--c-message-text-@{status}-content-color');
-    --c-internal-message-text-border: var(~'--c-message-text-@{status}-border-color');
+    --c-internal-message-text-background-color: var(~'--c-message-text-@{status}-bg');
+    --c-internal-message-text-color: var(~'--c-message-text-@{status}-content-color');
+    --c-internal-message-text-border-color: var(~'--c-message-text-@{status}-border-color');
     --c-internal-message-text-icon: var(~'--c-message-text-@{status}-icon-color');
     --c-internal-message-text-close: var(~'--c-message-text-@{status}-close-color');
     --c-internal-message-accent: @accent;
@@ -249,15 +249,15 @@
 
 // === Axis 2: Variant Renderers (consume internal registers only) ===
 .c-message--variant-default {
-  background-color: var(--c-internal-message-default-bg);
-  color: var(--c-internal-message-default-fg);
-  border-color: var(--c-internal-message-default-border);
+  background-color: var(--c-internal-message-default-background-color);
+  color: var(--c-internal-message-default-foreground-color);
+  border-color: var(--c-internal-message-default-border-color);
 
   .c-message-icon {
     color: var(--c-internal-message-default-icon);
   }
   .c-message-content {
-    color: var(--c-internal-message-default-fg);
+    color: var(--c-internal-message-default-foreground-color);
   }
   .c-message-close-btn {
     color: var(--c-internal-message-default-close);
@@ -265,15 +265,15 @@
 }
 
 .c-message--variant-tonal {
-  background-color: var(--c-internal-message-tonal-bg);
-  color: var(--c-internal-message-tonal-fg);
-  border-color: var(--c-internal-message-tonal-border);
+  background-color: var(--c-internal-message-tonal-background-color);
+  color: var(--c-internal-message-tonal-foreground-color);
+  border-color: var(--c-internal-message-tonal-border-color);
 
   .c-message-icon {
     color: var(--c-internal-message-tonal-icon);
   }
   .c-message-content {
-    color: var(--c-internal-message-tonal-fg);
+    color: var(--c-internal-message-tonal-foreground-color);
   }
   .c-message-close-btn {
     color: var(--c-internal-message-tonal-close);
@@ -281,15 +281,15 @@
 }
 
 .c-message--variant-text {
-  background-color: var(--c-internal-message-text-bg);
-  color: var(--c-internal-message-text-fg);
-  border-color: var(--c-internal-message-text-border);
+  background-color: var(--c-internal-message-text-background-color);
+  color: var(--c-internal-message-text-color);
+  border-color: var(--c-internal-message-text-border-color);
 
   .c-message-icon {
     color: var(--c-internal-message-text-icon);
   }
   .c-message-content {
-    color: var(--c-internal-message-text-fg);
+    color: var(--c-internal-message-text-color);
   }
   .c-message-close-btn {
     color: var(--c-internal-message-text-close);
@@ -298,8 +298,8 @@
 
 .c-message--variant-standard {
   border: 1px solid;
-  background-color: var(--c-internal-message-standard-bg);
-  border-color: var(--c-internal-message-standard-border);
+  background-color: var(--c-internal-message-standard-background-color);
+  border-color: var(--c-internal-message-standard-border-color);
   color: var(--c-sys-color-content-primary);
 
   .c-message-icon {

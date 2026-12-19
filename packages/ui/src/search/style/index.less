@@ -9,14 +9,14 @@
   min-width: 0;
   min-height: var(--c-search-size-min-height);
   padding: var(--c-search-spacing-padding);
-  background: var(--c-search-color-bg);
+  background: var(--c-search-background-color);
 
   .c-input-group {
     flex: 1;
     min-width: 0;
   }
   .c-field-decorator {
-    border-radius: var(--c-search-field-radius);
+    border-radius: var(--c-search-field-border-radius);
   }
   &--shape-rounded .c-field-decorator {
     border-radius: var(--c-sys-radius-md);
@@ -27,7 +27,7 @@
   &__label {
     align-self: center;
     margin-inline-end: var(--c-search-label-spacing-inline-end);
-    color: var(--c-search-label-color-text);
+    color: var(--c-search-label-text-color);
     font-size: var(--c-search-label-font-size);
     white-space: nowrap;
   }
@@ -37,7 +37,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--c-search-color-icon);
+    color: var(--c-search-icon-color);
     font-size: var(--c-search-size-icon);
     margin-inline-end: var(--c-search-icon-spacing);
     cursor: pointer;
@@ -48,7 +48,7 @@
   }
   &__action {
     margin-inline-start: var(--c-search-action-spacing-inline-start);
-    color: var(--c-search-action-color-text);
+    color: var(--c-search-action-text-color);
     font-size: var(--c-search-action-font-size);
   }
   &__field {
@@ -56,7 +56,7 @@
     align-items: center;
     min-height: var(--c-search-field-size-min-height);
     padding: var(--c-search-field-spacing-padding);
-    background: var(--c-search-field-color-bg);
+    background: var(--c-search-field-background-color);
   }
   &__input {
     flex: 1;
@@ -80,9 +80,9 @@
     min-height: var(--c-search-history-item-size-min-height);
     padding: 0;
     border: 0;
-    border-bottom: 1px solid var(--c-search-history-item-color-border);
+    border-bottom: 1px solid var(--c-search-history-item-border-color);
     background: transparent;
-    color: var(--c-search-history-item-color-text);
+    color: var(--c-search-history-item-text-color);
     font: inherit;
     text-align: start;
     cursor: pointer;

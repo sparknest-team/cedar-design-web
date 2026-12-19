@@ -363,38 +363,38 @@ Use edit-mode for editing presentation and read-pretty for reading state. The in
 
 ### Form Props
 
-| Parameter         | Description                                                                                                                                                          | Type                                       |        Default        |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | :-------------------: |
-| model             | Form data object                                                                                                                                                     | `object`                                   |         `{}`          |
-| layout            | The layout of the form, including horizontal, vertical, and multi-column                                                                                             | `'horizontal' \| 'vertical' \| 'inline'`   |    `'horizontal'`     |
-| size              | The size of the form                                                                                                                                                 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`     |        `'md'`         |
-| label-col-flex    | Label-column flex; numbers are flex ratios, unit-bearing strings are widths                                                                                          | `number \| string`                         |          `-`          |
-| label-col-style   | Per-instance label column style                                                                                                                                      | `CSSProperties`                            |          `-`          |
-| wrapper-col-style | Per-instance control column style                                                                                                                                    | `CSSProperties`                            |          `-`          |
-| label-col-props   | Label layout options; same parameters as the col component                                                                                                           | `object`                                   | `span: 5, offset: 0`  |
-| wrapper-col-props | Form-control layout options; same parameters as the col component                                                                                                    | `object`                                   | `span: 19, offset: 0` |
-| label-align       | Label alignment                                                                                                                                                      | `'start' \| 'end'`                         |        `'end'`        |
-| `content-align`   | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align                                                         | `'start' \| 'center' \| 'end'`             |       `'start'`       |
-| `read-pretty`     | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset                       | `boolean`                                  |          `-`          |
-| `item-divider`    | Show a divider between adjacent sibling form items within each group                                                                                                 | `boolean`                                  |        `false`        |
-| `edit-mode`       | Shared editing mode for form fields; when unset, preserves each field default                                                                                        | `'direct' \| 'click' \| 'dblclick'`        |          `-`          |
-| disabled          | Whether to disable the form                                                                                                                                          | `boolean`                                  |          `-`          |
-| readonly          | Whether form controls are readonly                                                                                                                                   | `boolean`                                  |          `-`          |
-| rules             | Form item validation rules                                                                                                                                           | `Record<string, FieldRule \| FieldRule[]>` |          `-`          |
-| auto-label-width  | Automatically measure label widths; only effective with `layout="horizontal"`                                                                                        | `boolean`                                  |        `false`        |
-| id                | Prefix for form-control ids                                                                                                                                          | `string`                                   |          `-`          |
-| scroll-to-error   | After failed validation, scroll to the first (start) or last (end) invalid field in document order; this is not viewport alignment                                   | `'start' \| 'end'`                         |     Do not scroll     |
-| `empty-values`    | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](/en/guide/empty-values/) | `readonly unknown[]`                       |       Inherited       |
-| `empty-text`      | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.               | `string`                                   |         `'-'`         |
+| Parameter         | Description                                                                                                                                                          | Type                                               |        Default        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | :-------------------: |
+| model             | Form data object                                                                                                                                                     | `object`                                           |         `{}`          |
+| layout            | The layout of the form, including horizontal, vertical, and multi-column                                                                                             | `'horizontal' \| 'vertical' \| 'inline'`           |    `'horizontal'`     |
+| size              | The size of the form                                                                                                                                                 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`             |        `'md'`         |
+| label-col-flex    | Label-column flex; numbers are flex ratios, unit-bearing strings are widths                                                                                          | `number \| string`                                 |          `-`          |
+| label-col-style   | Per-instance label column style                                                                                                                                      | `CSSProperties`                                    |          `-`          |
+| wrapper-col-style | Per-instance control column style                                                                                                                                    | `CSSProperties`                                    |          `-`          |
+| label-col-props   | Label layout options; same parameters as the col component                                                                                                           | `object`                                           | `span: 5, offset: 0`  |
+| wrapper-col-props | Form-control layout options; same parameters as the col component                                                                                                    | `object`                                           | `span: 19, offset: 0` |
+| label-align       | Label alignment                                                                                                                                                      | `'start' \| 'end'`                                 |        `'end'`        |
+| `content-align`   | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align                                                         | `'start' \| 'center' \| 'end'`                     |       `'start'`       |
+| `read-pretty`     | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset                       | `boolean`                                          |          `-`          |
+| `item-divider`    | Show a divider between adjacent sibling form items within each group                                                                                                 | `boolean`                                          |        `false`        |
+| `edit-mode`       | Shared editing mode for form fields; when unset, preserves each field default                                                                                        | `'direct' \| 'click' \| 'dblclick'`                |          `-`          |
+| disabled          | Whether to disable the form                                                                                                                                          | `boolean`                                          |          `-`          |
+| readonly          | Whether form controls are readonly                                                                                                                                   | `boolean`                                          |          `-`          |
+| rules             | Form item validation rules                                                                                                                                           | `Record<string, FormFieldRule \| FormFieldRule[]>` |          `-`          |
+| auto-label-width  | Automatically measure label widths; only effective with `layout="horizontal"`                                                                                        | `boolean`                                          |        `false`        |
+| id                | Prefix for form-control ids                                                                                                                                          | `string`                                           |          `-`          |
+| scroll-to-error   | After failed validation, scroll to the first (start) or last (end) invalid field in document order; this is not viewport alignment                                   | `'start' \| 'end'`                                 |     Do not scroll     |
+| `empty-values`    | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](/en/guide/empty-values/) | `readonly unknown[]`                               |       Inherited       |
+| `empty-text`      | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.               | `string`                                           |         `'-'`         |
 
-FieldRule retains object rules and callback errors: callback(message) reports business validation failure. An asynchronous rule must return a Promise; normal completion without an error callback means success. A delayed callback without a returned Promise is not awaited. Returning false or an error string does not replace callback.
+FormFieldRule retains object rules and callback errors: callback(message) reports business validation failure. An asynchronous rule must return a Promise; normal completion without an error callback means success. A delayed callback without a returned Promise is not awaited. Returning false or an error string does not replace callback.
 
 Unexpected throws or Promise rejection reject public validate. Handle them with try/catch. The current task releases validating and restores the previous business error without synthesizing a new validation failure. A stale exception cannot clear a newer pending task.
 
 ```ts
-import type { FieldRule } from '@cedar-design/ui-vue'
+import type { FormFieldRule } from '@cedar-design/ui-vue'
 
-const nameRule: FieldRule<string> = {
+const nameRule: FormFieldRule<string> = {
   validator: async (value, callback, context) => {
     await Promise.resolve()
     if (!value) callback(`${context?.field} is required`)
@@ -404,29 +404,29 @@ const nameRule: FieldRule<string> = {
 
 ### Form Events
 
-| Event          | Description                                                            | Arguments                                                                                                 |
-| -------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| submit         | Triggered when the form is submitted                                   | data: `{values: Record<string, any>; errors: Record<string, ValidatedError> \| undefined}`<br>ev: `Event` |
-| submit-success | Emitted when validation succeeds                                       | values: `Record<string, any>`<br>ev: `Event`                                                              |
-| submit-failed  | Emitted when validation fails                                          | data: `{values: Record<string, any>; errors: Record<string, FormSubmitError>}`<br>ev: `Event`             |
-| reset          | Emitted on native reset; also resets field values and validation state | ev: `Event`                                                                                               |
+| Event          | Description                                                            | Arguments                                                                                                     |
+| -------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| submit         | Triggered when the form is submitted                                   | data: `{values: Record<string, any>; errors: Record<string, FormValidatedError> \| undefined}`<br>ev: `Event` |
+| submit-success | Emitted when validation succeeds                                       | values: `Record<string, any>`<br>ev: `Event`                                                                  |
+| submit-failed  | Emitted when validation fails                                          | data: `{values: Record<string, any>; errors: Record<string, FormSubmitError>}`<br>ev: `Event`                 |
+| reset          | Emitted on native reset; also resets field values and validation state | ev: `Event`                                                                                                   |
 
 ### Form Methods
 
-| Method        | Description                     | Arguments                                                                                                | Returns                                              |
-| ------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| validate      | Validate all form data          | callback: `(errors: undefined \| Record<string, ValidatedError>) => void`                                | Promise<undefined \| Record<string, ValidatedError>> |
-| validateField | Validate selected form fields   | field: `string \| string[]`<br>callback: `(errors: undefined \| Record<string, ValidatedError>) => void` | Promise<undefined \| Record<string, ValidatedError>> |
-| resetFields   | Reset form data                 | field: `string \| string[]`                                                                              | -                                                    |
-| clearValidate | Clear validation state          | field: `string \| string[]`                                                                              | -                                                    |
-| setFields     | Set form-item values and states | data: `Record<string, FieldData>`                                                                        | -                                                    |
-| scrollToField | Scroll to a form item           | `field: string`                                                                                          | `-`                                                  |
+| Method        | Description                     | Arguments                                                                                                    | Returns                                                  |
+| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| validate      | Validate all form data          | callback: `(errors: undefined \| Record<string, FormValidatedError>) => void`                                | Promise<undefined \| Record<string, FormValidatedError>> |
+| validateField | Validate selected form fields   | field: `string \| string[]`<br>callback: `(errors: undefined \| Record<string, FormValidatedError>) => void` | Promise<undefined \| Record<string, FormValidatedError>> |
+| resetFields   | Reset form data                 | field: `string \| string[]`                                                                                  | -                                                        |
+| clearValidate | Clear validation state          | field: `string \| string[]`                                                                                  | -                                                        |
+| setFields     | Set form-item values and states | data: `Record<string, FormFieldData>`                                                                        | -                                                        |
+| scrollToField | Scroll to a form item           | `field: string`                                                                                              | `-`                                                      |
 
 Form and FormItem default slots have no scoped arguments. FormItem also provides label, help and extra slots without model helpers. Form manages state through the model object and field paths.
 
 `validate(callback?)` and `validateField(fields, callback?)` await their rules, returning undefined on success or an error record by field on business failure. Callbacks only notify for a current task. Errors contain field, message, label, value, type and isRequiredError. The value remains the original field value.
 
-submit-success precedes submit; business failure sends submit-failed before submit. An unfinished editing session sends only submit-failed. Its errors.editing contains only field="editing" and message, without fabricated field-validation data. FormSubmitError distinguishes this notice from a full ValidatedError.
+submit-success precedes submit; business failure sends submit-failed before submit. An unfinished editing session sends only submit-failed. Its errors.editing contains only field="editing" and message, without fabricated field-validation data. FormSubmitError distinguishes this notice from a full FormValidatedError.
 
 These events notify only: listener Promises are not awaited and do not execute requests or control loading. Business code manages asynchronous-save loading. Native reset prevents default behavior, resets fields and then notifies reset. Form resetFields writes to model; an inner Form inside FilterForm has its own scope.
 
@@ -435,8 +435,8 @@ These events notify only: listener Promises are not awaited and do not execute r
 ```ts
 import type {
   BeforeFieldCommit,
-  FieldData,
   FormEmits,
+  FormFieldData,
   FormInstance,
   FormItemInstance,
   FormItemProps,
@@ -444,8 +444,8 @@ import type {
   FormProps,
   FormSlots,
   FormSubmitError,
+  FormValidatedError,
   FormValidateErrors,
-  ValidatedError,
 } from '@cedar-design/ui-vue'
 ```
 
@@ -470,7 +470,7 @@ Layout, label/content columns, styles, alignment and flex inherit from Form when
 | extra             | Extra text                                                                                                                                                        | `string`                                              |         `-`         |
 | required          | Whether a value is required                                                                                                                                       | `boolean`                                             |       `false`       |
 | asterisk-position | Logical start/end position of the required asterisk within the field label, default start; not the form or popup position                                         | `'start' \| 'end'`                                    |      `'start'`      |
-| rules             | Field validation rules; take precedence over Form rules                                                                                                           | `FieldRule \| FieldRule[]`                            |         `-`         |
+| rules             | Field validation rules; take precedence over Form rules                                                                                                           | `FormFieldRule \| FormFieldRule[]`                    |         `-`         |
 | validate-status   | Validation state                                                                                                                                                  | `'success' \| 'warning' \| 'danger' \| 'validating'`  |         `-`         |
 | validate-trigger  | Events that trigger validation; `clear` is emitted only by a control `clear` action and is distinct from `change`                                                 | `'change' \| 'input' \| 'focus' \| 'blur' \| 'clear'` |     `'change'`      |
 | size              | Control size; inherits from Form when omitted. Form layout still controls label appearance                                                                        | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                |         `-`         |
@@ -517,7 +517,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-### FieldRule
+### FormFieldRule
 
 | Parameter | Description                                                                               | Type                                                                                                        | Default |
 | --------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | :-----: |
@@ -543,15 +543,15 @@ import {
 | hasKeys   | Whether an object contains the specified property                                         | `string[]`                                                                                                  |   `-`   |
 | validator | Custom validation; context contains model/field; asynchronous rules must return a Promise | `(value, callback, context?) => void \| Promise<void>`                                                      |   `-`   |
 
-### FieldData
+### FormFieldData
 
-| Parameter | Description         | Type                                                                     | Default |
-| --------- | ------------------- | ------------------------------------------------------------------------ | :-----: |
-| value     | Field value         | `any`                                                                    |   `-`   |
-| status    | Field state         | `ValidateStatus`<br>`'danger' \| 'success' \| 'warning' \| 'validating'` |   `-`   |
-| message   | Field error message | `string`                                                                 |   `-`   |
+| Parameter | Description         | Type                                                                         | Default |
+| --------- | ------------------- | ---------------------------------------------------------------------------- | :-----: |
+| value     | Field value         | `any`                                                                        |   `-`   |
+| status    | Field state         | `FormValidateStatus`<br>`'danger' \| 'success' \| 'warning' \| 'validating'` |   `-`   |
+| message   | Field error message | `string`                                                                     |   `-`   |
 
-### ValidatedError
+### FormValidatedError
 
 | Parameter       | Description                            | Type      | Default |
 | --------------- | -------------------------------------- | --------- | :-----: |
@@ -597,85 +597,85 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                        | Default / condition                                                                                                      | Affected styles                                                     |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `--c-form-error-text-font-size`                 | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
-| `--c-form-extra-margin-bottom`                  | `var(--c-sys-space-2)`                                                                                                   | `margin-bottom`                                                     |
-| `--c-form-extra-margin-top`                     | `var(--c-sys-space-2)`                                                                                                   | `margin-top`                                                        |
-| `--c-form-extra-text-color`                     | `var(--c-sys-color-content-secondary)`                                                                                   | `color`                                                             |
-| `--c-form-extra-text-font-size`                 | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
-| `--c-form-feedback-icon-font-size`              | `14px`                                                                                                                   | `font-size`                                                         |
-| `--c-form-feedback-icon-right`                  | `9px`                                                                                                                    | `inset-inline-end`                                                  |
-| `--c-form-feedback-loading-font-size`           | `12px`                                                                                                                   | `font-size`                                                         |
-| `--c-form-has-feedback-control-padding-right`   | `28px`                                                                                                                   | `padding-inline-end`                                                |
-| `--c-form-inline-item-margin-bottom`            | `var(--c-sys-space-4)`                                                                                                   | `margin-bottom`                                                     |
-| `--c-form-inline-item-margin-right`             | `var(--c-sys-space-8)`                                                                                                   | `margin-inline-end`                                                 |
-| `--c-form-label-margin-right`                   | `var(--c-sys-space-6)`                                                                                                   | `padding-inline-end`                                                |
-| `--c-form-label-text-color`                     | `var(--c-sys-color-content-primary)`                                                                                     | `color`                                                             |
-| `--c-form-line-height`                          | `var(--c-line-height)`                                                                                                   | `line-height`, `padding-top`                                        |
-| `--c-form-required-symbol-color`                | `var(--c-sys-color-content-danger)`                                                                                      | `color`                                                             |
-| `--c-form-required-symbol-font-size`            | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
-| `--c-form-size-lg-height`                       | `var(--c-size-lg)`                                                                                                       | `line-height`, `min-height`                                         |
-| `--c-form-size-lg-item-margin-bottom`           | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-lg-label-font-size`              | `var(--c-sys-font-size-md)`                                                                                              | `font-size`                                                         |
-| `--c-form-size-md-height`                       | `var(--c-size-md)`                                                                                                       | `line-height`, `min-height`                                         |
-| `--c-form-size-md-item-margin-bottom`           | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-md-label-font-size`              | `var(--c-sys-font-size-md)`                                                                                              | `font-size`                                                         |
-| `--c-form-size-sm-height`                       | `var(--c-size-sm)`                                                                                                       | `line-height`, `min-height`                                         |
-| `--c-form-size-sm-item-margin-bottom`           | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-sm-label-font-size`              | `var(--c-sys-font-size-md)`                                                                                              | `font-size`                                                         |
-| `--c-form-size-xl-height`                       | `var(--c-size-xl)`                                                                                                       | `line-height`, `min-height`                                         |
-| `--c-form-size-xl-item-margin-bottom`           | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-xl-label-font-size`              | `var(--c-sys-font-size-lg)`                                                                                              | `font-size`                                                         |
-| `--c-form-size-xs-height`                       | `var(--c-size-xs)`                                                                                                       | `line-height`, `min-height`                                         |
-| `--c-form-size-xs-item-margin-bottom`           | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
-| `--c-form-size-xs-label-font-size`              | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
-| `--c-form-status-danger-bg`                     | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | Component styling                                                   |
-| `--c-form-status-danger-border-color`           | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-danger-focus-bg`               | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
-| `--c-form-status-danger-focus-border-color`     | `var(--c-sys-color-content-danger)`                                                                                      | Component styling                                                   |
-| `--c-form-status-danger-focus-shadow-color`     | `var(--c-color-danger-light-2)`                                                                                          | Component styling                                                   |
-| `--c-form-status-danger-focus-shadow-size`      | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
-| `--c-form-status-danger-hover-bg`               | `var(--c-color-danger-light-2)`                                                                                          | Component styling                                                   |
-| `--c-form-status-danger-hover-border-color`     | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-danger-tip-icon-color`         | `var(--c-sys-color-content-danger)`                                                                                      | `color`                                                             |
-| `--c-form-status-danger-tip-text-color`         | `var(--c-sys-color-content-danger)`                                                                                      | `color`                                                             |
-| `--c-form-status-success-bg`                    | `var(--c-color-fill-2)`                                                                                                  | Component styling                                                   |
-| `--c-form-status-success-border-color`          | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-success-focus-bg`              | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
-| `--c-form-status-success-focus-border-color`    | `var(--c-sys-color-content-success)`                                                                                     | Component styling                                                   |
-| `--c-form-status-success-focus-shadow-color`    | `var(--c-color-success-light-2)`                                                                                         | Component styling                                                   |
-| `--c-form-status-success-focus-shadow-size`     | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
-| `--c-form-status-success-hover-bg`              | `var(--c-color-fill-3)`                                                                                                  | Component styling                                                   |
-| `--c-form-status-success-hover-border-color`    | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-success-tip-icon-color`        | `var(--c-sys-color-content-success)`                                                                                     | `color`                                                             |
-| `--c-form-status-success-tip-text-color`        | `var(--c-sys-color-content-success)`                                                                                     | `color`                                                             |
-| `--c-form-status-validating-bg`                 | `var(--c-color-fill-2)`                                                                                                  | Component styling                                                   |
-| `--c-form-status-validating-border-color`       | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-validating-focus-bg`           | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
-| `--c-form-status-validating-focus-border-color` | `var(--c-sys-color-action-primary)`                                                                                      | Component styling                                                   |
-| `--c-form-status-validating-focus-shadow-color` | `var(--c-color-primary-light-2)`                                                                                         | Component styling                                                   |
-| `--c-form-status-validating-focus-shadow-size`  | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
-| `--c-form-status-validating-hover-bg`           | `var(--c-color-fill-3)`                                                                                                  | Component styling                                                   |
-| `--c-form-status-validating-hover-border-color` | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-validating-tip-icon-color`     | `var(--c-sys-color-content-brand)`                                                                                       | `color`                                                             |
-| `--c-form-status-validating-tip-text-color`     | `var(--c-sys-color-content-brand)`                                                                                       | `color`                                                             |
-| `--c-form-status-warning-bg`                    | `var(--c-color-warning-light-1)`                                                                                         | Component styling                                                   |
-| `--c-form-status-warning-border-color`          | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-warning-focus-bg`              | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
-| `--c-form-status-warning-focus-border-color`    | `var(--c-sys-color-content-warning)`                                                                                     | Component styling                                                   |
-| `--c-form-status-warning-focus-shadow-color`    | `var(--c-color-warning-light-2)`                                                                                         | Component styling                                                   |
-| `--c-form-status-warning-focus-shadow-size`     | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
-| `--c-form-status-warning-hover-bg`              | `var(--c-color-warning-light-2)`                                                                                         | Component styling                                                   |
-| `--c-form-status-warning-hover-border-color`    | `transparent`                                                                                                            | Component styling                                                   |
-| `--c-form-status-warning-tip-icon-color`        | `var(--c-sys-color-content-warning)`                                                                                     | `color`                                                             |
-| `--c-form-status-warning-tip-text-color`        | `var(--c-sys-color-content-warning)`                                                                                     | `color`                                                             |
-| `--c-form-tooltip-margin-left`                  | `var(--c-sys-space-2)`                                                                                                   | `padding-inline-start`                                              |
-| `--c-form-tooltip-text-color`                   | `var(--c-sys-color-content-secondary)`                                                                                   | `color`                                                             |
-| `--c-form-transition-duration-3`                | `var(--c-sys-motion-duration-slow)`                                                                                      | `transition`                                                        |
-| `--c-form-transition-duration-5`                | `var(--c-transition-duration-5)`                                                                                         | `animation`                                                         |
-| `--c-form-transition-timing-function-linear`    | `var(--c-transition-timing-function-linear)`                                                                             | `animation`, `transition`                                           |
-| `--c-form-vertical-label-margin-bottom`         | `var(--c-sys-space-4)`                                                                                                   | `margin-bottom`, `padding-top`                                      |
+| Variable                                            | Default / condition                                                                                                      | Affected styles                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `--c-form-error-text-font-size`                     | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
+| `--c-form-extra-margin-bottom`                      | `var(--c-sys-space-2)`                                                                                                   | `margin-bottom`                                                     |
+| `--c-form-extra-margin-top`                         | `var(--c-sys-space-2)`                                                                                                   | `margin-top`                                                        |
+| `--c-form-extra-text-color`                         | `var(--c-sys-color-content-secondary)`                                                                                   | `color`                                                             |
+| `--c-form-extra-text-font-size`                     | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
+| `--c-form-feedback-icon-font-size`                  | `14px`                                                                                                                   | `font-size`                                                         |
+| `--c-form-feedback-icon-right`                      | `9px`                                                                                                                    | `inset-inline-end`                                                  |
+| `--c-form-feedback-loading-font-size`               | `12px`                                                                                                                   | `font-size`                                                         |
+| `--c-form-has-feedback-control-padding-right`       | `28px`                                                                                                                   | `padding-inline-end`                                                |
+| `--c-form-inline-item-margin-bottom`                | `var(--c-sys-space-4)`                                                                                                   | `margin-bottom`                                                     |
+| `--c-form-inline-item-margin-right`                 | `var(--c-sys-space-8)`                                                                                                   | `margin-inline-end`                                                 |
+| `--c-form-label-margin-right`                       | `var(--c-sys-space-6)`                                                                                                   | `padding-inline-end`                                                |
+| `--c-form-label-text-color`                         | `var(--c-sys-color-content-primary)`                                                                                     | `color`                                                             |
+| `--c-form-line-height`                              | `var(--c-line-height)`                                                                                                   | `line-height`, `padding-top`                                        |
+| `--c-form-required-symbol-color`                    | `var(--c-sys-color-content-danger)`                                                                                      | `color`                                                             |
+| `--c-form-required-symbol-font-size`                | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
+| `--c-form-size-lg-height`                           | `var(--c-size-lg)`                                                                                                       | `line-height`, `min-height`                                         |
+| `--c-form-size-lg-item-margin-bottom`               | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-lg-label-font-size`                  | `var(--c-sys-font-size-md)`                                                                                              | `font-size`                                                         |
+| `--c-form-size-md-height`                           | `var(--c-size-md)`                                                                                                       | `line-height`, `min-height`                                         |
+| `--c-form-size-md-item-margin-bottom`               | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-md-label-font-size`                  | `var(--c-sys-font-size-md)`                                                                                              | `font-size`                                                         |
+| `--c-form-size-sm-height`                           | `var(--c-size-sm)`                                                                                                       | `line-height`, `min-height`                                         |
+| `--c-form-size-sm-item-margin-bottom`               | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-sm-label-font-size`                  | `var(--c-sys-font-size-md)`                                                                                              | `font-size`                                                         |
+| `--c-form-size-xl-height`                           | `var(--c-size-xl)`                                                                                                       | `line-height`, `min-height`                                         |
+| `--c-form-size-xl-item-margin-bottom`               | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-xl-label-font-size`                  | `var(--c-sys-font-size-lg)`                                                                                              | `font-size`                                                         |
+| `--c-form-size-xs-height`                           | `var(--c-size-xs)`                                                                                                       | `line-height`, `min-height`                                         |
+| `--c-form-size-xs-item-margin-bottom`               | `var(--c-sys-space-6)`                                                                                                   | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
+| `--c-form-size-xs-label-font-size`                  | `var(--c-sys-font-size-xs)`                                                                                              | `font-size`                                                         |
+| `--c-form-status-danger-background-color`           | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | Component styling                                                   |
+| `--c-form-status-danger-border-color`               | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-danger-focus-background-color`     | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
+| `--c-form-status-danger-focus-border-color`         | `var(--c-sys-color-content-danger)`                                                                                      | Component styling                                                   |
+| `--c-form-status-danger-focus-shadow-color`         | `var(--c-color-danger-light-2)`                                                                                          | Component styling                                                   |
+| `--c-form-status-danger-focus-shadow-size`          | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
+| `--c-form-status-danger-hover-background-color`     | `var(--c-color-danger-light-2)`                                                                                          | Component styling                                                   |
+| `--c-form-status-danger-hover-border-color`         | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-danger-tip-icon-color`             | `var(--c-sys-color-content-danger)`                                                                                      | `color`                                                             |
+| `--c-form-status-danger-tip-text-color`             | `var(--c-sys-color-content-danger)`                                                                                      | `color`                                                             |
+| `--c-form-status-success-background-color`          | `var(--c-color-fill-2)`                                                                                                  | Component styling                                                   |
+| `--c-form-status-success-border-color`              | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-success-focus-background-color`    | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
+| `--c-form-status-success-focus-border-color`        | `var(--c-sys-color-content-success)`                                                                                     | Component styling                                                   |
+| `--c-form-status-success-focus-shadow-color`        | `var(--c-color-success-light-2)`                                                                                         | Component styling                                                   |
+| `--c-form-status-success-focus-shadow-size`         | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
+| `--c-form-status-success-hover-background-color`    | `var(--c-color-fill-3)`                                                                                                  | Component styling                                                   |
+| `--c-form-status-success-hover-border-color`        | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-success-tip-icon-color`            | `var(--c-sys-color-content-success)`                                                                                     | `color`                                                             |
+| `--c-form-status-success-tip-text-color`            | `var(--c-sys-color-content-success)`                                                                                     | `color`                                                             |
+| `--c-form-status-validating-background-color`       | `var(--c-color-fill-2)`                                                                                                  | Component styling                                                   |
+| `--c-form-status-validating-border-color`           | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-validating-focus-background-color` | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
+| `--c-form-status-validating-focus-border-color`     | `var(--c-sys-color-action-primary)`                                                                                      | Component styling                                                   |
+| `--c-form-status-validating-focus-shadow-color`     | `var(--c-color-primary-light-2)`                                                                                         | Component styling                                                   |
+| `--c-form-status-validating-focus-shadow-size`      | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
+| `--c-form-status-validating-hover-background-color` | `var(--c-color-fill-3)`                                                                                                  | Component styling                                                   |
+| `--c-form-status-validating-hover-border-color`     | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-validating-tip-icon-color`         | `var(--c-sys-color-content-brand)`                                                                                       | `color`                                                             |
+| `--c-form-status-validating-tip-text-color`         | `var(--c-sys-color-content-brand)`                                                                                       | `color`                                                             |
+| `--c-form-status-warning-background-color`          | `var(--c-color-warning-light-1)`                                                                                         | Component styling                                                   |
+| `--c-form-status-warning-border-color`              | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-warning-focus-background-color`    | `var(--c-color-bg-2)`                                                                                                    | Component styling                                                   |
+| `--c-form-status-warning-focus-border-color`        | `var(--c-sys-color-content-warning)`                                                                                     | Component styling                                                   |
+| `--c-form-status-warning-focus-shadow-color`        | `var(--c-color-warning-light-2)`                                                                                         | Component styling                                                   |
+| `--c-form-status-warning-focus-shadow-size`         | `var(--c-shadow-distance-none)`                                                                                          | Component styling                                                   |
+| `--c-form-status-warning-hover-background-color`    | `var(--c-color-warning-light-2)`                                                                                         | Component styling                                                   |
+| `--c-form-status-warning-hover-border-color`        | `transparent`                                                                                                            | Component styling                                                   |
+| `--c-form-status-warning-tip-icon-color`            | `var(--c-sys-color-content-warning)`                                                                                     | `color`                                                             |
+| `--c-form-status-warning-tip-text-color`            | `var(--c-sys-color-content-warning)`                                                                                     | `color`                                                             |
+| `--c-form-tooltip-margin-left`                      | `var(--c-sys-space-2)`                                                                                                   | `padding-inline-start`                                              |
+| `--c-form-tooltip-text-color`                       | `var(--c-sys-color-content-secondary)`                                                                                   | `color`                                                             |
+| `--c-form-transition-duration-3`                    | `var(--c-sys-motion-duration-slow)`                                                                                      | `transition`                                                        |
+| `--c-form-transition-duration-5`                    | `var(--c-transition-duration-5)`                                                                                         | `animation`                                                         |
+| `--c-form-transition-timing-function-linear`        | `var(--c-transition-timing-function-linear)`                                                                             | `animation`, `transition`                                           |
+| `--c-form-vertical-label-margin-bottom`             | `var(--c-sys-space-4)`                                                                                                   | `margin-bottom`, `padding-top`                                      |
 
 </div>
 

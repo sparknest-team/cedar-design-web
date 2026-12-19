@@ -3,9 +3,15 @@ import _Collapse from './Collapse.vue'
 import _CollapseItem from './CollapseItem.vue'
 import { collapseItemProps, collapseProps } from './props'
 
-const Collapse: import('../_utils/global-config').CedarComponentWithInstall<typeof _Collapse & { Item: typeof _CollapseItem }> = withInstall(_Collapse, Object.assign(_Collapse, {
-  Item: _CollapseItem,
-}), { components: [_Collapse, _CollapseItem] })
+const Collapse: import('../_utils/global-config').CedarComponentWithInstall<
+  typeof _Collapse & { Item: typeof _CollapseItem }
+> = withInstall(
+  _Collapse,
+  Object.assign(_Collapse, {
+    Item: _CollapseItem,
+  }),
+  { components: [_Collapse, _CollapseItem] },
+)
 
 export type CollapseInstance = InstanceType<typeof _Collapse>
 export type CollapseItemInstance = InstanceType<typeof _CollapseItem>
@@ -18,7 +24,7 @@ export type {
   CollapseName,
   CollapseProps,
   CollapseToggleAllOptions,
-  ExpandIconPosition,
+  CollapseExpandIconPosition,
 } from './props'
 export { Collapse, collapseItemProps, collapseProps }
 export const _CollapseComponent: typeof Collapse = Collapse

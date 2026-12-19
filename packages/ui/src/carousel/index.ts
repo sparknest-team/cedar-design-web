@@ -3,7 +3,9 @@ import _Carousel from './carousel.vue'
 import _CarouselItem from './CarouselItem.vue'
 import { carouselItemProps, carouselProps } from './props'
 
-const Carousel: import('../_utils/global-config').CedarComponentWithInstall<typeof _Carousel & { Item: typeof _CarouselItem }> = withInstall(_Carousel, Object.assign(_Carousel, { Item: _CarouselItem }), {
+const Carousel: import('../_utils/global-config').CedarComponentWithInstall<
+  typeof _Carousel & { Item: typeof _CarouselItem }
+> = withInstall(_Carousel, Object.assign(_Carousel, { Item: _CarouselItem }), {
   components: [_Carousel, _CarouselItem],
 })
 export type CarouselInstance = InstanceType<typeof _Carousel>
@@ -23,7 +25,7 @@ export type {
   CarouselSlots,
   CarouselItemSlots,
   CarouselExpose,
-  CarouselSlotScope,
+  CarouselSlotProps,
 } from './types'
 export { Carousel, _CarouselItem as CarouselItem, carouselProps, carouselItemProps }
 export const _CarouselComponent: typeof Carousel = Carousel

@@ -57,7 +57,7 @@
     min-width: 0;
     width: 100%;
     --c-internal-section-accent: var(--c-section-accent-color);
-    --c-internal-section-fill: var(--c-section-tonal-background);
+    --c-internal-section-fill: var(--c-section-tonal-background-color);
     --c-internal-section-outline: var(--c-section-outline-color);
   }
   &--status-default > &__surface,
@@ -74,7 +74,7 @@
     &--status-@{key} > &__surface,
     &--@{key} > &__surface {
       --c-internal-section-accent: var(~'--c-sys-color-status-@{key}');
-      --c-internal-section-fill: color-mix(in srgb, var(--c-internal-section-accent) var(--c-sys-recipe-standard-bg-mix), var(--c-section-card-background));
+      --c-internal-section-fill: color-mix(in srgb, var(--c-internal-section-accent) var(--c-sys-recipe-standard-bg-mix), var(--c-section-card-background-color));
       --c-internal-section-outline: var(--c-internal-section-accent);
     }
   });
@@ -83,7 +83,7 @@
   &--variant-outline > &__surface,
   &--outline > &__surface {
     padding: var(--c-internal-section-card-padding);
-    border-radius: var(--c-section-card-radius);
+    border-radius: var(--c-section-card-border-radius);
     box-shadow: var(--c-section-card-box-shadow);
   }
   &--variant-tonal > &__surface,
@@ -104,7 +104,7 @@
     position: absolute;
     inset-inline-start: 0;
     width: var(--c-section-marker-width);
-    border-radius: var(--c-section-marker-radius);
+    border-radius: var(--c-section-marker-border-radius);
     background: var(--c-internal-section-accent);
     pointer-events: none;
   }
@@ -123,7 +123,7 @@
   }
   &--variant-outline > &__surface--marked::before,
   &--outline > &__surface--marked::before {
-    border-radius: max(0px, calc(var(--c-section-card-radius) - var(--c-section-divider-width)));
+    border-radius: max(0px, calc(var(--c-section-card-border-radius) - var(--c-section-divider-width)));
   }
   &__label--marked > &__title::before {
     top: 50%;

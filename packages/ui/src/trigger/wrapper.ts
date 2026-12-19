@@ -1,6 +1,6 @@
 import { computed, mergeProps, shallowRef, type ComputedRef } from 'vue'
-import type { Reference, TriggerElement } from './reference'
 import { triggerProps } from './props'
+import type { TriggerElement, TriggerReference } from './reference'
 
 export interface TriggerWrapperHandle {
   open(): void
@@ -9,7 +9,7 @@ export interface TriggerWrapperHandle {
   allowClose(): void
   getReference(): TriggerElement | undefined
   focusReference(): void
-  setReference(reference?: Reference): void
+  setReference(reference?: TriggerReference): void
 }
 export interface TriggerWrapperAppearance {
   triggerBindings: ComputedRef<Record<string, unknown>>
@@ -33,13 +33,15 @@ export function useTriggerWrapper(
     return mergeProps(forwarded, appearance(), attrs)
   })
   return {
-    triggerRef, triggerBindings,
+    triggerRef,
+    triggerBindings,
     open: () => triggerRef.value?.open(),
     close: () => triggerRef.value?.close(),
     resize: () => triggerRef.value?.resize(),
     allowClose: () => triggerRef.value?.allowClose(),
     getReference: () => triggerRef.value?.getReference(),
     focusReference: () => triggerRef.value?.focusReference(),
-    setReference: (...args: Parameters<TriggerWrapperHandle['setReference']>) => triggerRef.value?.setReference(...args),
+    setReference: (...args: Parameters<TriggerWrapperHandle['setReference']>) =>
+      triggerRef.value?.setReference(...args),
   }
 }

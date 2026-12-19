@@ -106,21 +106,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                            | Default / condition                 | Affected styles   |
-| ----------------------------------- | ----------------------------------- | ----------------- |
-| `--c-back-top-background`           | `var(--c-sys-color-surface-raised)` | `background`      |
-| `--c-back-top-bottom`               | `40px`                              | `bottom`          |
-| `--c-back-top-button-border-radius` | `50%`                               | `border-radius`   |
-| `--c-back-top-button-size`          | `var(--c-sys-control-touch-target)` | `height`, `width` |
-| `--c-back-top-focus-color`          | `var(--c-sys-color-action-primary)` | Component styling |
-| `--c-back-top-focus-offset`         | `2px`                               | Component styling |
-| `--c-back-top-focus-width`          | `2px`                               | Component styling |
-| `--c-back-top-font-size`            | `var(--c-sys-font-size-md)`         | `font-size`       |
-| `--c-back-top-hover-background`     | `var(--c-sys-color-state-hover)`    | `background`      |
-| `--c-back-top-icon-size`            | `20px`                              | `height`, `width` |
-| `--c-back-top-right`                | `40px`                              | `right`           |
-| `--c-back-top-text-color`           | `var(--c-sys-color-content-brand)`  | `color`           |
-| `--c-back-top-z-index`              | `var(--c-z-index-local-sticky)`     | `z-index`         |
+| Variable                              | Default / condition                 | Affected styles   |
+| ------------------------------------- | ----------------------------------- | ----------------- |
+| `--c-back-top-background-color`       | `var(--c-sys-color-surface-raised)` | `background`      |
+| `--c-back-top-bottom`                 | `40px`                              | `bottom`          |
+| `--c-back-top-button-border-radius`   | `50%`                               | `border-radius`   |
+| `--c-back-top-button-size`            | `var(--c-sys-control-touch-target)` | `height`, `width` |
+| `--c-back-top-focus-color`            | `var(--c-sys-color-action-primary)` | Component styling |
+| `--c-back-top-focus-offset`           | `2px`                               | Component styling |
+| `--c-back-top-focus-width`            | `2px`                               | Component styling |
+| `--c-back-top-font-size`              | `var(--c-sys-font-size-md)`         | `font-size`       |
+| `--c-back-top-hover-background-color` | `var(--c-sys-color-state-hover)`    | `background`      |
+| `--c-back-top-icon-size`              | `20px`                              | `height`, `width` |
+| `--c-back-top-right`                  | `40px`                              | `right`           |
+| `--c-back-top-text-color`             | `var(--c-sys-color-content-brand)`  | `color`           |
+| `--c-back-top-z-index`                | `var(--c-z-index-local-sticky)`     | `z-index`         |
 
 </div>
 
@@ -128,7 +128,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-back-top-background: var(--c-sys-color-surface-raised);
+  --c-back-top-background-color: var(--c-sys-color-surface-raised);
 }
 ```
 

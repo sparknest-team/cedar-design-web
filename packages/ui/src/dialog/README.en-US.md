@@ -286,7 +286,7 @@ import type {
 
 Normal and simple modes grow with their content up to `90dvh`, falling back to `90vh` when unsupported. Beyond this height, only the body scrolls; the title and actions remain visible. Override the limit with `--c-dialog-max-height` or `dialogStyle.maxHeight`; fullscreen mode uses the full viewport height. In non-centered mode, the default top offset is capped at `5dvh`, falling back to `5vh`; an explicit `top` remains application-controlled.
 
-Dialog public color variables have the same meanings as Maple: `--c-dialog-background` is the raised panel background (`surface-raised`); `--c-dialog-overlay-background` is the scrim; `--c-dialog-title-text-color` and `--c-dialog-content-text-color` are primary content; `--c-dialog-close-button-color` is the secondary action. `--c-dialog-status-{info|success|warning|danger}-color` uses readable content-info/success/warning/danger, not status fills. Business themes should override these component variables; shared themes should override the corresponding system variables. Borders, widths, spacing and layout retain desktop specifications.
+Dialog public color variables have the same meanings as Maple: `--c-dialog-background-color` is the raised panel background (`surface-raised`); `--c-dialog-overlay-background-color` is the scrim; `--c-dialog-title-text-color` and `--c-dialog-content-text-color` are primary content; `--c-dialog-close-button-color` is the secondary action. `--c-dialog-status-{info|success|warning|danger}-color` uses readable content-info/success/warning/danger, not status fills. Business themes should override these component variables; shared themes should override the corresponding system variables. Borders, widths, spacing and layout retain desktop specifications.
 
 The backdrop consumes `sys-color-scrim` through the Dialog component variable. Dialog uses its own backdrop variables. Set a per-instance backdrop variable via `overlay-style`; a variable on the panel (`dialog-style`) does not inherit to its sibling backdrop. Explicit `overlay-style.backgroundColor` wins. Teleported content needs variables on its actual DOM ancestors. Dark themes inherit the same semantic colors; geometry remains platform-specific. Status icons use readable content colors.
 
@@ -305,7 +305,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-dialog-animation-duration`            | `var(--c-sys-motion-duration-slow)`         | `transition`                  |
 | `--c-dialog-animation-easing`              | `var(--c-sys-motion-easing-standard)`       | `transition`                  |
 | `--c-dialog-backdrop-filter`               | `var(--c-sys-backdrop-filter-popup)`        | `backdrop-filter`             |
-| `--c-dialog-background`                    | `var(--c-sys-color-surface-raised)`         | `background-color`            |
+| `--c-dialog-background-color`              | `var(--c-sys-color-surface-raised)`         | `background-color`            |
 | `--c-dialog-border-color`                  | `var(--c-sys-popup-border-color)`           | `border-bottom`, `border-top` |
 | `--c-dialog-border-radius`                 | `var(--c-sys-popup-radius)`                 | `border-radius`               |
 | `--c-dialog-border-width`                  | `var(--c-sys-popup-border-width)`           | `border-bottom`, `border-top` |
@@ -322,7 +322,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-dialog-fullscreen-width`              | `100vw`                                     | `width`                       |
 | `--c-dialog-margin-top`                    | `min(100px, 5vh)`<br>`min(100px, 5dvh)`     | `top`                         |
 | `--c-dialog-max-height`                    | `90vh`<br>`90dvh`                           | `max-height`                  |
-| `--c-dialog-overlay-background`            | `var(--c-sys-color-scrim)`                  | `background-color`            |
+| `--c-dialog-overlay-background-color`      | `var(--c-sys-color-scrim)`                  | `background-color`            |
 | `--c-dialog-simple-actions-gap`            | `32px`                                      | `margin-top`                  |
 | `--c-dialog-simple-border-radius`          | `var(--c-sys-popup-radius)`                 | `border-radius`               |
 | `--c-dialog-simple-content-gap`            | `28px`                                      | `margin-bottom`               |

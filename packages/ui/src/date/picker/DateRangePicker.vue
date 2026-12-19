@@ -41,7 +41,7 @@ import useRangePickerState from './hooks/use-range-picker-state'
 import useRangeTimePickerValue from './hooks/use-range-time-picker-value'
 import { getReturnRangeValue } from './hooks/use-value-format'
 import { dateRangePickerProps } from './props'
-import { CalendarValue, Mode, ShortcutType } from './types'
+import { CalendarValue, DateShortcut, Mode } from './types'
 import { isCompleteRangeValue, isValidRangeValue, mergeValueWithTime } from './utils'
 
 export default defineComponent({
@@ -115,9 +115,9 @@ export default defineComponent({
     /**
      * @zh 点击快捷选项
      * @en Click on the shortcut option
-     * @param {ShortcutType} shortcut
+     * @param {DateShortcut} shortcut
      */
-    'select-shortcut': (shortcut: ShortcutType) => {
+    'select-shortcut': (shortcut: DateShortcut) => {
       return true
     },
     /**
@@ -645,7 +645,7 @@ export default defineComponent({
       }, 100)
     }
 
-    function onPanelShortcutClick(value: Array<Dayjs | undefined>, shortcut: ShortcutType) {
+    function onPanelShortcutClick(value: Array<Dayjs | undefined>, shortcut: DateShortcut) {
       emit('select-shortcut', shortcut)
       confirm(value, false)
     }

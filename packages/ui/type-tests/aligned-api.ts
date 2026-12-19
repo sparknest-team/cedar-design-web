@@ -20,7 +20,7 @@ import NavMenu, {
   type NavMenuOption,
   type NavMenuProps,
 } from '@cedar-design/ui-vue/nav-menu'
-import type { NavMenuItemInstance, NavMenuItemProps, NavMenuItemSlotContext } from '@cedar-design/ui-vue/nav-menu'
+import type { NavMenuItemInstance, NavMenuItemProps, NavMenuItemSlotProps } from '@cedar-design/ui-vue/nav-menu'
 
 const card: CardProps = { variant: 'outline', size: 'sm', direction: 'row' }
 const progress: ProgressProps[] = [{}, { size: 24 }, { size: '2rem' }, { size: 'xl' }]
@@ -107,7 +107,7 @@ const itemMethods = (item: NavMenuItemInstance) => {
   item.select(null)
   item.setOpen(true)
 }
-const itemSlot = (slot: NavMenuItemSlotContext) => {
+const itemSlot = (slot: NavMenuItemSlotProps) => {
   slot.select('custom')
   slot.close()
 }

@@ -7,18 +7,18 @@ export type FieldDecoratorVariant = (typeof fieldVariants)[number]
 export type FieldDecoratorSize = ComponentSize
 
 export const fieldLoadingModes = ['default', 'line'] as const
-export type FieldLoadingMode = (typeof fieldLoadingModes)[number]
+export type FieldDecoratorLoadingMode = (typeof fieldLoadingModes)[number]
 /** Shared presentation contract; loading never changes disabled or readonly. */
 export const fieldLoadingProps = {
   loading: Boolean,
   loadingMode: {
-    type: String as PropType<FieldLoadingMode>,
+    type: String as PropType<FieldDecoratorLoadingMode>,
     default: 'default',
-    validator: (value: FieldLoadingMode) => fieldLoadingModes.includes(value),
+    validator: (value: FieldDecoratorLoadingMode) => fieldLoadingModes.includes(value),
   },
 }
 
-export type FieldLoadingProps = ExtractPublicPropTypes<typeof fieldLoadingProps>
+export type FieldDecoratorLoadingProps = ExtractPublicPropTypes<typeof fieldLoadingProps>
 
 export const fieldDecoratorProps = {
   ...fieldLoadingProps,

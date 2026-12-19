@@ -110,7 +110,7 @@ export interface UseTableColumnManagerReturn {
   /** 列管理弹层可见性 */
   managerVisible: Ref<boolean>
   /** 列管理器 ref（传给 c-table-column-manager） */
-  managerRef: ShallowRef<TableColumnManagerExposed | undefined>
+  managerRef: ShallowRef<TableColumnManagerExpose | undefined>
   /** v-bind 到 c-table-column-manager 的 props */
   managerProps: ComputedRef<TableColumnManagerBindings>
   /** 可直接持久化的规范化状态。 */
@@ -152,7 +152,7 @@ export interface UseTableColumnManagerReturn {
    * </template>
    * ```
    */
-  columnActions: (dataIndex: string) => TableColumnHeaderActionBindings
+  columnActions: (dataIndex: string) => TableColumnManagerHeaderActionBindings
   /** 表头操作按钮组件（内联定义，可直接在模板中使用） */
   HeaderAction: typeof TableColumnHeaderAction
   /** 打开插入列弹窗 */
@@ -172,7 +172,7 @@ export interface UseTableColumnManagerReturn {
   handleEditConfirm: () => void
 }
 
-export interface TableColumnManagerExposed {
+export interface TableColumnManagerExpose {
   getResult: () => ColumnManagerResult
   loadCatalog: () => Promise<void>
   resetInitialKeys: () => void
@@ -184,7 +184,7 @@ export type TableColumnManagerBindings = TableColumnManagerProps & {
   onConfirm: (result: ColumnManagerResult) => void
 }
 
-export interface TableColumnHeaderActionBindings {
+export interface TableColumnManagerHeaderActionBindings {
   actions: HeaderActionKey[]
   onInsert: (side: 'left' | 'right') => void
   onFreeze: (fixed: 'left' | 'right') => void
@@ -376,7 +376,7 @@ export function useTableColumnManager(options: UseTableColumnManagerOptions): Us
 
   // manager internal state
   const _managerItems = ref<ColumnManagerState['items']>([])
-  const managerRef = shallowRef<TableColumnManagerExposed>()
+  const managerRef = shallowRef<TableColumnManagerExpose>()
 
   // leaf info
   const leafColumns = computed(() => collectLeaves(columns.value))

@@ -54,7 +54,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 | Prop         | Description                                                                 |                                                 Type                                                  | Default        |
 | ------------ | --------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------: | :------------- |
-| data         | Description-list data                                                       |                                             `DescData[]`                                              | `[]`           |
+| data         | Description-list data                                                       |                                         `DescriptionsData[]`                                          | `[]`           |
 | column       | Items per row. Responsive configuration is supported since 2.20.0; see Grid |                                      `number \| ResponsiveValue`                                      | `3`            |
 | title        | Description-list title                                                      |                                               `string`                                                | `-`            |
 | layout       | Description-list arrangement                                                |       `'horizontal' \| 'vertical' \| 'inline-horizontal' \| 'inline-vertical' \| 'inline-auto'`       | `'horizontal'` |
@@ -72,12 +72,12 @@ Columns and each span must be finite positive integers, including responsive val
 
 ### Descriptions Slots
 
-| Slot    |              Description              | Prop                                                                     |
-| ------- | :-----------------------------------: | ------------------------------------------------------------------------ |
-| default | Item list; takes precedence over data | -                                                                        |
-| value   |                Content                | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| label   |                 Label                 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescData` |
-| title   |                 Title                 | -                                                                        |
+| Slot    |              Description              | Prop                                                                             |
+| ------- | :-----------------------------------: | -------------------------------------------------------------------------------- |
+| default | Item list; takes precedence over data | -                                                                                |
+| value   |                Content                | value: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
+| label   |                 Label                 | label: `string \| RenderFunction`<br>index: `number`<br>data: `DescriptionsData` |
+| title   |                 Title                 | -                                                                                |
 
 ### DescriptionsItem Props
 
@@ -106,9 +106,9 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-Public types include `DescData`, `DescLayout`, `DescriptionsSlotScope`, `DescriptionsSlots`, and `DescriptionsItemSlots`.
+Public types include `DescriptionsData`, `DescriptionsLayout`, `DescriptionsSlotProps`, `DescriptionsSlots`, and `DescriptionsItemSlots`.
 
-### DescData
+### DescriptionsData
 
 | Parameter | Description | Type                       | Default |
 | --------- | ----------- | -------------------------- | :-----: |
@@ -132,7 +132,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                                  | Default / condition                      | Affected styles                                |
 | --------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
-| `--c-descriptions-border-bg-label`                        | `var(--c-color-fill-1)`                  | `background-color`                             |
+| `--c-descriptions-border-background-color-label`          | `var(--c-color-fill-1)`                  | `background-color`                             |
 | `--c-descriptions-border-color`                           | `var(--c-color-neutral-3)`               | `border`, `border-bottom`, `border-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-sys-space-7)`                   | `padding`, `padding-inline-end`                |
 | `--c-descriptions-border-item-size-lg-padding-vertical`   | `9px`                                    | `padding`                                      |
@@ -155,7 +155,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-descriptions-inline-vertical-padding-extra`          | `5px`                                    | `padding`                                      |
 | `--c-descriptions-item-label-inline-margin-bottom`        | `var(--c-sys-space-1)`                   | `margin-bottom`                                |
 | `--c-descriptions-item-label-inline-margin-right`         | `var(--c-sys-space-2)`                   | `margin-inline-end`                            |
-| `--c-descriptions-item-label-padding-x`                   | `var(--c-sys-space-2)`                   | `padding`                                      |
+| `--c-descriptions-item-label-padding-horizontal`          | `var(--c-sys-space-2)`                   | `padding`                                      |
 | `--c-descriptions-item-size-lg-spacing-bottom`            | `var(--c-sys-space-5)`                   | `padding-bottom`                               |
 | `--c-descriptions-item-size-md-spacing-bottom`            | `var(--c-sys-space-4)`                   | `padding`, `padding-bottom`                    |
 | `--c-descriptions-item-size-sm-spacing-bottom`            | `var(--c-sys-space-2)`                   | `padding-bottom`                               |

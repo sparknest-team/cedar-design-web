@@ -116,9 +116,9 @@ import {
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-anchor-border-radius-title-hover` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-anchor-color-bg-line` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-anchor-color-bg-line-active` | `var(--c-primary-6)` | `background-color` |
-| `--c-anchor-color-bg-title-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-anchor-line-background-color` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-anchor-line-active-background-color` | `var(--c-primary-6)` | `background-color` |
+| `--c-anchor-title-hover-background-color` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-anchor-color-title` | `var(--c-color-text-2)` | `color` |
 | `--c-anchor-color-title-active` | `var(--c-sys-color-action-primary)` | `color` |
 | `--c-anchor-color-title-hover` | `var(--c-primary-5)` | `color` |
@@ -129,8 +129,8 @@ import {
 | `--c-anchor-line-width` | `2px` | `inset-inline-start`, `width` |
 | `--c-anchor-sub-item-inset` | `-6px` | `margin-inline-start` |
 | `--c-anchor-title-margin-bottom` | `var(--c-sys-space-1)` | `margin-bottom` |
-| `--c-anchor-title-padding-x` | `16px` | `padding-inline-start` |
-| `--c-anchor-title-padding-y` | `4px` | `padding` |
+| `--c-anchor-title-padding-horizontal` | `16px` | `padding-inline-start` |
+| `--c-anchor-title-padding-vertical` | `4px` | `padding` |
 
 </div>
 

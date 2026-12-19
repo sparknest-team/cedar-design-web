@@ -75,7 +75,7 @@
       font-weight: var(~'--c-transfer-header-font-weight');
       font-size: var(~'--c-transfer-header-font-size');
       line-height: $height;
-      background-color: var(~'--c-transfer-header-bg');
+      background-color: var(~'--c-transfer-header-background-color');
 
       &-title {
         display: flex;
@@ -109,7 +109,7 @@
         cursor: pointer;
 
         &:hover .c-icon-hover::before {
-          background-color: var(~'--c-transfer-icon-bg');
+          background-color: var(~'--c-transfer-icon-background-color');
         }
       }
 
@@ -173,7 +173,7 @@
 
     &-draggable-list {
       min-height: 100%;
-      padding: var(~'--c-transfer-draggable-list-padding-y') 0;
+      padding: var(~'--c-transfer-draggable-list-padding-vertical') 0;
     }
 
     .c-scrollbar {
@@ -222,7 +222,7 @@
       }
 
       .c-icon-hover:hover::before {
-        background-color: var(~'--c-transfer-icon-bg');
+        background-color: var(~'--c-transfer-icon-background-color');
       }
     }
   }
@@ -236,7 +236,7 @@
     color: var(~'--c-transfer-item-text-color');
     line-height: $height;
     list-style: none;
-    background-color: var(~'--c-transfer-item-bg');
+    background-color: var(~'--c-transfer-item-background-color');
     cursor: default;
 
     &-drag-handle {
@@ -274,7 +274,7 @@
 
     &-disabled {
       color: var(~'--c-transfer-item-text-color-disabled');
-      background-color: var(~'--c-transfer-item-bg-disabled');
+      background-color: var(~'--c-transfer-item-background-color-disabled');
       cursor: not-allowed;
     }
 
@@ -284,7 +284,7 @@
 
     &:not(&-disabled):hover {
       color: var(~'--c-transfer-item-text-color-hover');
-      background-color: var(~'--c-transfer-item-bg-hover');
+      background-color: var(~'--c-transfer-item-background-color-hover');
     }
 
     .c-checkbox {
@@ -307,7 +307,7 @@
       cursor: pointer;
 
       &:hover .c-icon-hover::before {
-        background-color: var(~'--c-transfer-icon-bg');
+        background-color: var(~'--c-transfer-icon-background-color');
       }
     }
 
@@ -318,8 +318,8 @@
       flex-direction: column;
 
       button {
-        padding: var(~'--c-transfer-operation-menu-button-padding-y')
-          var(~'--c-transfer-operation-menu-button-padding-x');
+        padding: var(~'--c-transfer-operation-menu-button-padding-vertical')
+          var(~'--c-transfer-operation-menu-button-padding-horizontal');
         color: var(~'--c-color-text-1');
         text-align: start;
         background: transparent;
@@ -355,17 +355,17 @@
 
     &-gap-bottom::before {
       bottom: calc(var(~'--c-transfer-item-draggable-gap-height') * -1);
-      background-color: var(~'--c-transfer-item-draggable-gap-bg');
+      background-color: var(~'--c-transfer-item-draggable-gap-background-color');
     }
 
     &-gap-top::before {
       top: calc(var(~'--c-transfer-item-draggable-gap-height') * -1);
-      background-color: var(~'--c-transfer-item-draggable-gap-bg');
+      background-color: var(~'--c-transfer-item-draggable-gap-background-color');
     }
 
     &-dragging {
       color: var(~'--c-transfer-item-draggable-text-color-dragging') !important;
-      background-color: var(~'--c-transfer-item-draggable-bg-dragging') !important;
+      background-color: var(~'--c-transfer-item-draggable-background-color-dragging') !important;
     }
 
     &-dragged {
@@ -388,7 +388,7 @@
     &-words {
       .c-btn {
         width: 100%;
-        padding: 0 var(~'--c-transfer-operation-words-button-padding-x');
+        padding: 0 var(~'--c-transfer-operation-words-button-padding-horizontal');
         text-align: start;
       }
     }
@@ -415,7 +415,7 @@
 
 @keyframes ~ 'c-transfer-drag-item-blink' {
   0% {
-    background-color: var(~'--c-transfer-item-draggable-bg-blink');
+    background-color: var(~'--c-transfer-item-draggable-background-color-blink');
   }
 
   100% {

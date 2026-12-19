@@ -1,15 +1,14 @@
 import type { ExtractPropTypes, PropType } from 'vue'
 import { semanticStatuses } from '../_utils/constant'
 import type { SemanticStatus } from '../_utils/constant'
-import type { EllipsisConfig } from './types'
+import type { TypographyEllipsisConfig } from './types'
 
-export const typographyProps = {} 
+export const typographyProps = {}
 
 export const typographyBaseProps = {
   status: {
     type: String as PropType<SemanticStatus>,
-    validator: (value: unknown): value is SemanticStatus =>
-      semanticStatuses.includes(value as SemanticStatus),
+    validator: (value: unknown): value is SemanticStatus => semanticStatuses.includes(value as SemanticStatus),
   },
   bold: Boolean,
   mark: {
@@ -26,14 +25,18 @@ export const typographyBaseProps = {
   editText: String,
   copyable: Boolean,
   copyText: String,
-  copyDelay: { type: Number, default: 3000, validator: (value: number) => Number.isFinite(value) && value >= 0 && value <= 2147483647 },
+  copyDelay: {
+    type: Number,
+    default: 3000,
+    validator: (value: number) => Number.isFinite(value) && value >= 0 && value <= 2147483647,
+  },
   ellipsis: {
-    type: [Boolean, Object] as PropType<boolean | EllipsisConfig>,
+    type: [Boolean, Object] as PropType<boolean | TypographyEllipsisConfig>,
     default: false,
   },
   editTooltipProps: Object as PropType<Record<string, unknown>>,
   copyTooltipProps: Object as PropType<Record<string, unknown>>,
-} 
+}
 
 export const typographyBaseInternalProps = {
   ...typographyBaseProps,
@@ -41,7 +44,7 @@ export const typographyBaseInternalProps = {
     type: String as PropType<keyof HTMLElementTagNameMap>,
     required: true as const,
   },
-} 
+}
 
 export const typographyHeadingLevels = [1, 2, 3, 4, 5, 6] as const
 export const typographyParagraphSpacings = ['default', 'close'] as const
@@ -57,9 +60,9 @@ export const typographyTitleProps = {
     validator: (value: unknown): value is TypographyHeadingLevel =>
       typographyHeadingLevels.includes(value as TypographyHeadingLevel),
   },
-} 
+}
 
-export const typographyTextProps = { ...typographyBaseProps } 
+export const typographyTextProps = { ...typographyBaseProps }
 
 export const typographyParagraphProps = {
   ...typographyBaseProps,
@@ -70,10 +73,12 @@ export const typographyParagraphProps = {
     validator: (value: unknown): value is TypographyParagraphSpacing =>
       typographyParagraphSpacings.includes(value as TypographyParagraphSpacing),
   },
-} 
+}
 
 export type TypographyProps = import('../_utils/public-props').CompatiblePublicProps<typeof typographyProps>
 export type TypographyBaseProps = import('../_utils/public-props').CompatiblePublicProps<typeof typographyBaseProps>
 export type TypographyTitleProps = import('../_utils/public-props').CompatiblePublicProps<typeof typographyTitleProps>
 export type TypographyTextProps = import('../_utils/public-props').CompatiblePublicProps<typeof typographyTextProps>
-export type TypographyParagraphProps = import('../_utils/public-props').CompatiblePublicProps<typeof typographyParagraphProps>
+export type TypographyParagraphProps = import('../_utils/public-props').CompatiblePublicProps<
+  typeof typographyParagraphProps
+>

@@ -303,7 +303,7 @@ NavMenu 继承最近的原生 `dir` 并支持动态切换。横向菜单的左�
 
 ## CSS Variables
 
-菜单与子菜单使用同一组主题变量。`--c-nav-menu-light-bg` 控制背景，`--c-nav-menu-light-item-bg-hover` 控制悬停背景，选中和禁用状态使用表中对应变量。名称带 `light` 的变量在亮色和暗色主题中均生效；使用 ThemeProvider 可为局部菜单和其弹层设置主题与覆盖值。
+菜单与子菜单使用同一组主题变量。`--c-nav-menu-light-background-color` 控制背景，`--c-nav-menu-light-item-background-color-hover` 控制悬停背景，选中和禁用状态使用表中对应变量。名称带 `light` 的变量在亮色和暗色主题中均生效；使用 ThemeProvider 可为局部菜单和其弹层设置主题与覆盖值。
 
 <!-- component-css-variables:start -->
 
@@ -323,9 +323,9 @@ NavMenu 继承最近的原生 `dir` 并支持动态切换。横向菜单的左�
 | `--c-nav-menu-focus-width` | `2px` | 组件样式 |
 | `--c-nav-menu-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-nav-menu-icon-size` | `20px` | `font-size` |
-| `--c-nav-menu-light-bg` | `var(--c-color-bg-2)` | `background` |
-| `--c-nav-menu-light-item-bg-hover` | `var(--c-color-fill-2)` | `background` |
-| `--c-nav-menu-light-item-bg-selected` | `var(--c-color-fill-2)` | `background` |
+| `--c-nav-menu-light-background-color` | `var(--c-color-bg-2)` | `background` |
+| `--c-nav-menu-light-item-background-color-hover` | `var(--c-color-fill-2)` | `background` |
+| `--c-nav-menu-light-item-background-color-selected` | `var(--c-color-fill-2)` | `background` |
 | `--c-nav-menu-light-item-text-color` | `var(--c-color-text-2)` | `color` |
 | `--c-nav-menu-light-item-text-color-disabled` | `var(--c-color-text-4)` | `color` |
 | `--c-nav-menu-light-item-text-color-selected` | `var(--c-sys-color-action-primary)` | `color` |

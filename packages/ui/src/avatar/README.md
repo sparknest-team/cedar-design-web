@@ -198,7 +198,7 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-avatar-bg` | `var(--c-color-fill-4)` | `background-color` |
+| `--c-avatar-background-color` | `var(--c-color-fill-4)` | `background-color` |
 | `--c-avatar-border-color` | `var(--c-sys-color-surface-default)` | `border` |
 | `--c-avatar-border-width` | `2px` | `border` |
 | `--c-avatar-circle-border-radius` | `50%` | `border-radius` |
@@ -220,11 +220,11 @@ import {
 | `--c-avatar-square-border-radius` | `4px` | `border-radius` |
 | `--c-avatar-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-avatar-text-padding-inline` | `4px` | `padding-inline` |
-| `--c-avatar-trigger-button-bg` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-avatar-trigger-button-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-avatar-trigger-button-background-color` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-avatar-trigger-button-background-color-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-avatar-trigger-button-border-radius` | `50%` | `border-radius` |
 | `--c-avatar-trigger-icon-button` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-avatar-trigger-overlay-bg` | `color-mix(in srgb, var(--c-color-black) 60%, transparent)` | `background-color` |
+| `--c-avatar-trigger-overlay-background-color` | `color-mix(in srgb, var(--c-color-black) 60%, transparent)` | `background-color` |
 | `--c-avatar-trigger-overlay-font-size` | `16px` | `font-size` |
 | `--c-avatar-trigger-overlay-icon` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-avatar-z-index-overlay` | `0` | `z-index` |

@@ -1,6 +1,7 @@
 import type { CSSProperties, PropType } from 'vue'
-import { navMenuProps } from './props'
 import { triggerProps } from '../trigger/props'
+import { navMenuProps } from './props'
+
 export const navMenuItemProps = {
   /** 参与根菜单互斥激活的入口标识；省略时保持独立激活。 */
   name: { type: [String, Number] as PropType<import('./types').NavMenuKey> },
@@ -26,7 +27,7 @@ export const navMenuItemProps = {
   optionsMode: navMenuProps.mode,
 }
 export type NavMenuItemProps = import('../_utils/public-props').CompatiblePublicProps<typeof navMenuItemProps>
-export interface NavMenuItemSlotContext {
+export interface NavMenuItemSlotProps {
   modelValue: import('./types').NavMenuKey | null
   selectedOption: import('./types').NavMenuOption | undefined
   /** 业务当前入口；独立于 highlight 和 open。 */
@@ -36,7 +37,7 @@ export interface NavMenuItemSlotContext {
   close: () => void
 }
 
-export interface NavMenuItemExposed {
+export interface NavMenuItemExpose {
   close(): void
   select(key: import('./types').NavMenuKey | null, event?: Event): void
   setOpen(open: boolean): void

@@ -230,8 +230,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                     | Default / condition                     | Affected styles                  |
 | -------------------------------------------- | --------------------------------------- | -------------------------------- |
-| `--c-carousel-arrow-background`              | `rgb(0 0 0 / 35%)`                      | `background`                     |
-| `--c-carousel-arrow-background-hover`        | `rgb(0 0 0 / 55%)`                      | `background`                     |
+| `--c-carousel-arrow-background-color`        | `rgb(0 0 0 / 35%)`                      | `background`                     |
+| `--c-carousel-arrow-background-color-hover`  | `rgb(0 0 0 / 55%)`                      | `background`                     |
 | `--c-carousel-arrow-color`                   | `var(--c-sys-color-content-on-dark)`    | `color`                          |
 | `--c-carousel-arrow-disabled-opacity`        | `0.4`                                   | `opacity`                        |
 | `--c-carousel-arrow-font-size`               | `var(--c-sys-font-size-xl)`             | `font-size`                      |
@@ -263,7 +263,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-carousel-arrow-background: rgb(0 0 0 / 35%);
+  --c-carousel-arrow-background-color: rgb(0 0 0 / 35%);
 }
 ```
 

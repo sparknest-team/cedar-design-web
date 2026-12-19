@@ -16,12 +16,12 @@ export type PeopleSelectOptionsLoader = (
   context: AsyncDataContext,
 ) => readonly PeopleSelectOption[] | Promise<readonly PeopleSelectOption[]>
 export type PeopleSelectFallbackOption = boolean | ((value: string) => PeopleSelectOption)
-export interface PeopleSelectActionScope {
+export interface PeopleSelectActionSlotProps {
   person: PeopleSelectOption
   disabled: boolean
 }
 /** Generic application-rendered read actions; the UI does not know any business action. */
-export type PeopleSelectRenderActions = (scope: PeopleSelectActionScope) => import('vue').VNodeChild
+export type PeopleSelectRenderActions = (scope: PeopleSelectActionSlotProps) => import('vue').VNodeChild
 
 export type PeopleSelectAction = (person: PeopleSelectOption) => void | Promise<unknown>
 
@@ -32,7 +32,7 @@ export interface PeopleSelectExpose {
 }
 
 /** Shared read scope across component reading and field reading presentations. */
-export interface PeopleSelectReadScope {
+export interface PeopleSelectReadSlotProps {
   value: PeopleSelectValue
   /** All resolved people in multiple mode; person remains the first person. */
   people?: readonly PeopleSelectOption[]
@@ -45,8 +45,8 @@ export type PeopleSelectEmits = {
   >
 }
 export interface PeopleSelectSlots extends Omit<import('../select/types').SelectSlots, 'read' | 'option' | 'label'> {
-  read?(scope: PeopleSelectReadScope): import('vue').VNodeChild
-  actions?(scope: PeopleSelectActionScope): import('vue').VNodeChild
+  read?(scope: PeopleSelectReadSlotProps): import('vue').VNodeChild
+  actions?(scope: PeopleSelectActionSlotProps): import('vue').VNodeChild
   option?(scope: { data: PeopleSelectOption }): import('vue').VNodeChild
   label?(scope: { data: PeopleSelectOption }): import('vue').VNodeChild
 }

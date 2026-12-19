@@ -25,14 +25,14 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 ## 覆盖与选用建议
 
-1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--c-dialog-background`、`--c-button-border-radius`），影响边界最清晰。
+1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--c-dialog-background-color`、`--c-button-border-radius`），影响边界最清晰。
 2. **切换整套品牌或明暗风格**：使用 `ThemeProvider` 切换主题预设，或在主题层覆盖 **System Token**（如 `--c-sys-color-surface-raised`）。
 3. **避免越层硬编码**：不要在业务中覆盖 `--c-internal-*` 内部变量；修改任何背景表面时，请成对检查文字、图标、边框与悬停／聚焦态的可读性。
 
 ```css
 /* 定向定制单个对话框，不影响其他浮层 */
 .custom-dialog {
-  --c-dialog-background: #fff8ef;
+  --c-dialog-background-color: #fff8ef;
 }
 
 /* 在自定义主题作用域统一调整浮层表面语义色 */
@@ -96,7 +96,7 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 层级 | 控制入口 | 职责与适用场景 |
 | --- | --- | --- |
-| 皮肤默认圆角 | `--c-sys-radius-sm / md / lg / pill` 与 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-radius` | 决定品牌或区域内的默认圆角基调。切换硬朗矩形皮肤或圆润胶囊皮肤时，只需覆盖 Token，无需改动业务模板。 |
+| 皮肤默认圆角 | `--c-sys-radius-sm / md / lg / pill` 与 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-border-radius` | 决定品牌或区域内的默认圆角基调。切换硬朗矩形皮肤或圆润胶囊皮肤时，只需覆盖 Token，无需改动业务模板。 |
 | 局部几何语义 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 跟随当前主题圆角变量；显式传入 `'rounded'`、`'pill'` 或 `'circle'` 可双向指定单实例几何形态（例如在胶囊主题下通过 `shape="rounded"` 局部切回圆角矩形）。 |
 | 视觉表面层级 | 组件 `variant` 属性（`default`、`standard`、`outline`、`tonal`、`text` 等） | 仅控制背景填充、描边与文字层次，与外轮廓圆角完全正交，可任意自由组合。 |
 
@@ -110,11 +110,11 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 维度 | 说明 | 示例 |
 | --- | --- | --- |
-| `part` | 组件内可独立定制的子部位（无子部位可省略） | `--c-dialog-title-text-color`、`--c-card-close-button-background` |
-| `variant` | 外观变体（如 `outline`、`filled`、`standard`、`tonal`） | `--c-field-variant-filled-background` |
+| `part` | 组件内可独立定制的子部位（无子部位可省略） | `--c-dialog-title-text-color`、`--c-card-close-button-background-color` |
+| `variant` | 外观变体（如 `outline`、`filled`、`standard`、`tonal`） | `--c-field-variant-filled-background-color` |
 | `status` | 语义状态（如 `primary`、`info`、`success`、`warning`、`danger`） | `--c-dialog-status-danger-color` |
 | `size` | 尺寸档位（`xs`、`sm`、`md`、`lg`、`xl`） | `--c-card-size-sm-title-font-size` |
-| `state` | 交互或可用性状态（`hover`、`focus-visible`、`active`、`disabled`、`selected`、`error`） | `--c-field-variant-filled-background-hover` |
+| `state` | 交互或可用性状态（`hover`、`focus-visible`、`active`、`disabled`、`selected`、`error`） | `--c-field-variant-filled-background-color-hover` |
 | `property` | 实际控制的样式属性 | `background`、`border-color`、`text-color`、`padding` |
 
 常见交互态优先级约定：
@@ -127,7 +127,7 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 使用 CSS 变量做局部定制时，需要注意两条浏览器与组件边界：
 
-1. **别名在声明处解析**：CSS 自定义属性中的 `var()` 在变量**声明节点**求值后再向后代继承。由于组件默认变量声明在 `:root`（如 `--c-drawer-bg: var(--c-sys-color-surface-raised)`），仅在某个普通 `div` 上覆盖 `--c-sys-color-surface-raised`，并不会让后代重新计算 `:root` 上已解析的 `--c-drawer-bg`。
+1. **别名在声明处解析**：CSS 自定义属性中的 `var()` 在变量**声明节点**求值后再向后代继承。由于组件默认变量声明在 `:root`（如 `--c-drawer-background-color: var(--c-sys-color-surface-raised)`），仅在某个普通 `div` 上覆盖 `--c-sys-color-surface-raised`，并不会让后代重新计算 `:root` 上已解析的 `--c-drawer-background-color`。
 2. **Teleport 改变真实 DOM 祖先**：Dialog、Drawer、Tooltip、Popover、Select 等弹层默认挂载到 `body`，按**实际挂载位置的 DOM 祖先**继承原生 CSS，而不是按模板调用位置继承。
 
 | 场景 | 推荐方式 |
@@ -143,7 +143,7 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 ```css
 /* 在自定义挂载宿主上同时定制抽屉面板及其局部语义联动 */
 .portal-host {
-  --c-drawer-bg: #182230;
+  --c-drawer-background-color: #182230;
   --c-drawer-header-text-color: #f8f9fc;
   --c-drawer-content-text-color: #f8f9fc;
 }

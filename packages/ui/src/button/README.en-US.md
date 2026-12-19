@@ -196,7 +196,6 @@ import {
   ButtonGroup,
   type ButtonGroupInstance,
   type ButtonGroupProps,
-  type ButtonGroupShape,
   type ButtonInstance,
   type ButtonProps,
   type ButtonShape,

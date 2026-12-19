@@ -280,7 +280,7 @@ import type {
 
 普通和简洁模式随内容自然撑开，最大高度为 `90dvh`（不支持时回退 `90vh`）。超出时仅正文滚动，标题和操作区保持可见。通过 `--c-dialog-max-height` 或 `dialogStyle.maxHeight` 覆盖；全屏模式使用完整视口高度。非居中模式的默认顶部偏移限制在 `5dvh`（回退 `5vh`）以内；显式 `top` 仍由使用方控制。
 
-Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background` 表示浮层背景（`surface-raised`），`--c-dialog-overlay-background` 表示遮罩，`--c-dialog-title-text-color` 和 `--c-dialog-content-text-color` 表示主要内容，`--c-dialog-close-button-color` 表示次要操作；`--c-dialog-status-{info|success|warning|danger}-color` 对应可读状态内容色（content-info/success/warning/danger），不是状态填充色。业务主题优先覆盖这些组件变量，跨组件主题则覆盖相应的 system 变量。边框、宽度、间距和布局仍遵循桌面端规格。
+Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background-color` 表示浮层背景（`surface-raised`），`--c-dialog-overlay-background-color` 表示遮罩，`--c-dialog-title-text-color` 和 `--c-dialog-content-text-color` 表示主要内容，`--c-dialog-close-button-color` 表示次要操作；`--c-dialog-status-{info|success|warning|danger}-color` 对应可读状态内容色（content-info/success/warning/danger），不是状态填充色。业务主题优先覆盖这些组件变量，跨组件主题则覆盖相应的 system 变量。边框、宽度、间距和布局仍遵循桌面端规格。
 
 遮罩通过 Dialog 组件变量消费 `sys-color-scrim`；Dialog 的遮罩颜色由自身变量控制。实例遮罩变量可放在 `overlay-style` 上；放在面板 `dialog-style` 上的变量不会继承给兄弟遮罩节点。显式 `overlay-style.backgroundColor` 优先。Teleport 场景需要在实际 DOM 祖先作用域设置变量。暗色主题继承同一套颜色语义；几何保留平台差异。状态图标使用可读的 content 状态色。
 
@@ -299,7 +299,7 @@ Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background` 表示浮
 | `--c-dialog-animation-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-dialog-animation-easing` | `var(--c-sys-motion-easing-standard)` | `transition` |
 | `--c-dialog-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-dialog-background` | `var(--c-sys-color-surface-raised)` | `background-color` |
+| `--c-dialog-background-color` | `var(--c-sys-color-surface-raised)` | `background-color` |
 | `--c-dialog-border-color` | `var(--c-sys-popup-border-color)` | `border-bottom`, `border-top` |
 | `--c-dialog-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-dialog-border-width` | `var(--c-sys-popup-border-width)` | `border-bottom`, `border-top` |
@@ -316,7 +316,7 @@ Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background` 表示浮
 | `--c-dialog-fullscreen-width` | `100vw` | `width` |
 | `--c-dialog-margin-top` | `min(100px, 5vh)`<br>`min(100px, 5dvh)` | `top` |
 | `--c-dialog-max-height` | `90vh`<br>`90dvh` | `max-height` |
-| `--c-dialog-overlay-background` | `var(--c-sys-color-scrim)` | `background-color` |
+| `--c-dialog-overlay-background-color` | `var(--c-sys-color-scrim)` | `background-color` |
 | `--c-dialog-simple-actions-gap` | `32px` | `margin-top` |
 | `--c-dialog-simple-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-dialog-simple-content-gap` | `28px` | `margin-bottom` |

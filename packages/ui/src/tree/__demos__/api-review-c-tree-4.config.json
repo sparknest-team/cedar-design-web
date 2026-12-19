@@ -6,13 +6,7 @@
       "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       "defaultValue": "'md'",
       "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "options": ["xs", "sm", "md", "lg", "xl"],
       "initial": "md"
     },
     {
@@ -63,11 +57,7 @@
       "type": "'all' | 'parent' | 'child'",
       "defaultValue": "'all'",
       "kind": "enum",
-      "options": [
-        "all",
-        "parent",
-        "child"
-      ],
+      "options": ["all", "parent", "child"],
       "initial": "all"
     },
     {
@@ -219,14 +209,12 @@
       "type": "'expand'",
       "defaultValue": "undefined",
       "kind": "enum",
-      "options": [
-        "expand"
-      ],
+      "options": ["expand"],
       "initial": "expand"
     },
     {
       "name": "filter-tree-node",
-      "type": "FilterTreeNode",
+      "type": "TreeFilterNode",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "callback"
@@ -251,11 +239,7 @@
       "type": "string | number",
       "defaultValue": "-",
       "kind": "scalar",
-      "path": [
-        "data",
-        0,
-        "value"
-      ]
+      "path": ["data", 0, "value"]
     },
     {
       "name": "TreeNodeData.label",
@@ -263,11 +247,7 @@
       "type": "string",
       "defaultValue": "-",
       "kind": "string",
-      "path": [
-        "data",
-        0,
-        "label"
-      ]
+      "path": ["data", 0, "label"]
     },
     {
       "name": "TreeNodeData.selectable",
@@ -275,11 +255,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "selectable"
-      ]
+      "path": ["data", 0, "selectable"]
     },
     {
       "name": "TreeNodeData.disabled",
@@ -287,11 +263,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "disabled"
-      ]
+      "path": ["data", 0, "disabled"]
     },
     {
       "name": "TreeNodeData.disable-checkbox",
@@ -299,11 +271,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "disableCheckbox"
-      ]
+      "path": ["data", 0, "disableCheckbox"]
     },
     {
       "name": "TreeNodeData.checkable",
@@ -311,11 +279,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "checkable"
-      ]
+      "path": ["data", 0, "checkable"]
     },
     {
       "name": "TreeNodeData.draggable",
@@ -323,11 +287,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "draggable"
-      ]
+      "path": ["data", 0, "draggable"]
     },
     {
       "name": "TreeNodeData.is-leaf",
@@ -335,11 +295,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "data",
-        0,
-        "isLeaf"
-      ]
+      "path": ["data", 0, "isLeaf"]
     },
     {
       "name": "TreeNodeData.icon",
@@ -347,11 +303,7 @@
       "type": "() => VNode",
       "defaultValue": "-",
       "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "icon"
-      ]
+      "path": ["data", 0, "icon"]
     },
     {
       "name": "TreeNodeData.switcher-icon",
@@ -359,11 +311,7 @@
       "type": "() => VNode",
       "defaultValue": "-",
       "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "switcherIcon"
-      ]
+      "path": ["data", 0, "switcherIcon"]
     },
     {
       "name": "TreeNodeData.loading-icon",
@@ -371,11 +319,7 @@
       "type": "() => VNode",
       "defaultValue": "-",
       "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "loadingIcon"
-      ]
+      "path": ["data", 0, "loadingIcon"]
     },
     {
       "name": "TreeNodeData.drag-icon",
@@ -383,11 +327,7 @@
       "type": "() => VNode",
       "defaultValue": "-",
       "kind": "callback",
-      "path": [
-        "data",
-        0,
-        "dragIcon"
-      ]
+      "path": ["data", 0, "dragIcon"]
     },
     {
       "name": "TreeNodeData.children",
@@ -396,11 +336,7 @@
       "defaultValue": "-",
       "kind": "json",
       "initial": "[]",
-      "path": [
-        "data",
-        0,
-        "children"
-      ]
+      "path": ["data", 0, "children"]
     },
     {
       "name": "TreeFieldNames.value",
@@ -408,10 +344,7 @@
       "type": "string",
       "defaultValue": "value",
       "kind": "string",
-      "path": [
-        "field-names",
-        "value"
-      ]
+      "path": ["field-names", "value"]
     },
     {
       "name": "TreeFieldNames.label",
@@ -419,10 +352,7 @@
       "type": "string",
       "defaultValue": "label",
       "kind": "string",
-      "path": [
-        "field-names",
-        "label"
-      ]
+      "path": ["field-names", "label"]
     },
     {
       "name": "TreeFieldNames.disabled",
@@ -430,10 +360,7 @@
       "type": "string",
       "defaultValue": "disabled",
       "kind": "string",
-      "path": [
-        "field-names",
-        "disabled"
-      ]
+      "path": ["field-names", "disabled"]
     },
     {
       "name": "TreeFieldNames.children",
@@ -441,10 +368,7 @@
       "type": "string",
       "defaultValue": "children",
       "kind": "string",
-      "path": [
-        "field-names",
-        "children"
-      ]
+      "path": ["field-names", "children"]
     },
     {
       "name": "TreeFieldNames.is-leaf",
@@ -452,10 +376,7 @@
       "type": "string",
       "defaultValue": "isLeaf",
       "kind": "string",
-      "path": [
-        "field-names",
-        "isLeaf"
-      ]
+      "path": ["field-names", "isLeaf"]
     },
     {
       "name": "TreeFieldNames.disable-checkbox",
@@ -463,10 +384,7 @@
       "type": "string",
       "defaultValue": "disableCheckbox",
       "kind": "string",
-      "path": [
-        "field-names",
-        "disableCheckbox"
-      ]
+      "path": ["field-names", "disableCheckbox"]
     },
     {
       "name": "TreeFieldNames.checkable",
@@ -474,10 +392,7 @@
       "type": "string",
       "defaultValue": "checkable",
       "kind": "string",
-      "path": [
-        "field-names",
-        "checkable"
-      ]
+      "path": ["field-names", "checkable"]
     },
     {
       "name": "TreeFieldNames.icon",
@@ -485,10 +400,7 @@
       "type": "string",
       "defaultValue": "checkable",
       "kind": "string",
-      "path": [
-        "field-names",
-        "icon"
-      ]
+      "path": ["field-names", "icon"]
     },
     {
       "name": "VirtualListProps.height",
@@ -496,10 +408,7 @@
       "type": "number | string",
       "defaultValue": "-",
       "kind": "scalar",
-      "path": [
-        "virtual-list-props",
-        "height"
-      ]
+      "path": ["virtual-list-props", "height"]
     },
     {
       "name": "VirtualListProps.threshold",
@@ -507,10 +416,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "virtual-list-props",
-        "threshold"
-      ]
+      "path": ["virtual-list-props", "threshold"]
     },
     {
       "name": "VirtualListProps.is-static-item-height",
@@ -518,10 +424,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "virtual-list-props",
-        "isStaticItemHeight"
-      ]
+      "path": ["virtual-list-props", "isStaticItemHeight"]
     },
     {
       "name": "VirtualListProps.fixed-size",
@@ -529,10 +432,7 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "virtual-list-props",
-        "fixedSize"
-      ]
+      "path": ["virtual-list-props", "fixedSize"]
     },
     {
       "name": "VirtualListProps.estimated-size",
@@ -540,10 +440,7 @@
       "type": "number",
       "defaultValue": "-",
       "kind": "number",
-      "path": [
-        "virtual-list-props",
-        "estimatedSize"
-      ]
+      "path": ["virtual-list-props", "estimatedSize"]
     },
     {
       "name": "VirtualListProps.buffer",
@@ -551,10 +448,7 @@
       "type": "number",
       "defaultValue": "10",
       "kind": "number",
-      "path": [
-        "virtual-list-props",
-        "buffer"
-      ]
+      "path": ["virtual-list-props", "buffer"]
     }
   ],
   "methodNames": [
@@ -585,14 +479,7 @@
     "update:halfCheckedValues",
     "update:expandedValues"
   ],
-  "slotNames": [
-    "switcher-icon",
-    "label",
-    "extra",
-    "drag-icon",
-    "loading-icon",
-    "icon"
-  ],
+  "slotNames": ["switcher-icon", "label", "extra", "drag-icon", "loading-icon", "icon"],
   "slotDefaults": {
     "switcher-icon": true,
     "label": false,

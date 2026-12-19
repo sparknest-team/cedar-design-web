@@ -309,7 +309,7 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 Field update:modelValue/change use TimeModelValue (TimeRangeModelValue for ranges). Normal selections commit formatted strings; explicit clears retain configured null, timestamps, Date objects or range arrays accepted by the property. Auxiliary dates may be undefined; clearing a range to an empty array also yields an empty auxiliary array. Clear does not emit select. Select remains a formatted user draft, which may be incomplete for a range.
 
-Exports TimeEmits, TimeModelValue, TimeReadScope, TimeSuffixIconScope, TimeSlots, TimeActionsScope and TimeExpose, plus TimeRangeEmits, TimeRangeModelValue, TimeRangeReadScope, TimeRangeSlots, TimeRangeActionsScope and TimeRangeExpose. Import each from the root or its component entry. Instances include the public Expose contract.
+Exports TimeEmits, TimeModelValue, TimeReadSlotProps, TimeSuffixIconSlotProps, TimeSlots, TimeActionsSlotProps and TimeExpose, plus TimeRangeEmits, TimeRangeModelValue, TimeRangeReadSlotProps, TimeRangeSlots, TimeRangeActionsSlotProps and TimeRangeExpose. Import each from the root or its component entry. Instances include the public Expose contract.
 
 Field read receives { value, text } with a nullable model; suffix-icon receives { focus, popupOpen }; clear-icon receives a guarded clear(event?). Range fields also support separator. Cedar direct mode supports a default custom trigger, while Maple does not. Neither platform currently forwards field loading-icon, so types do not promise it. actions/extra operate on panel drafts: Cedar forwards them in direct mode; Maple forwards them during deferred editing, not direct mode. Inner confirm is not the outer final-save entry.
 
@@ -353,8 +353,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-time-picker-border-color`                         | `var(--c-color-neutral-3)`  | `border`, `border-bottom`, `border-inline-end`, `border-top` |
 | `--c-time-picker-border-radius`                        | `var(--c-border-radius-md)` | `border-radius`                                              |
 | `--c-time-picker-box-shadow`                           | `var(--c-shadow1-down)`     | `box-shadow`                                                 |
-| `--c-time-picker-cell-bg-active`                       | `var(--c-color-fill-2)`     | `background-color`                                           |
-| `--c-time-picker-cell-bg-hover`                        | `var(--c-color-fill-2)`     | `background-color`                                           |
+| `--c-time-picker-cell-background-color-active`         | `var(--c-color-fill-2)`     | `background-color`                                           |
+| `--c-time-picker-cell-background-color-hover`          | `var(--c-color-fill-2)`     | `background-color`                                           |
 | `--c-time-picker-cell-font-size`                       | `var(--c-font-size-body-3)` | `font-size`                                                  |
 | `--c-time-picker-cell-font-weight`                     | `var(--c-font-weight-500)`  | `font-weight`                                                |
 | `--c-time-picker-cell-font-weight-active`              | `var(--c-font-weight-500)`  | `font-weight`                                                |

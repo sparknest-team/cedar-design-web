@@ -208,7 +208,6 @@ import {
   type ButtonShape,
   type ButtonInstance,
   type ButtonGroupProps,
-  type ButtonGroupShape,
   type ButtonGroupInstance,
 } from '@cedar-design/ui-vue'
 ```

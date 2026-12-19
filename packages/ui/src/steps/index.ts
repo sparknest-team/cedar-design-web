@@ -1,23 +1,20 @@
 import { withInstall } from '../_utils/global-config'
-import _Steps from './Steps'
+import { stepProps, stepsProps } from './props'
 import _StepsStep from './Step.vue'
-import { stepsProps, stepProps } from './props'
+import _Steps from './Steps'
 
-const Steps: import('../_utils/global-config').CedarComponentWithInstall<typeof _Steps & { Step: typeof _StepsStep }> = withInstall(_Steps, Object.assign(_Steps, {
-  Step: _StepsStep,
-}), { components: [_Steps, _StepsStep] })
+const Steps: import('../_utils/global-config').CedarComponentWithInstall<typeof _Steps & { Step: typeof _StepsStep }> =
+  withInstall(
+    _Steps,
+    Object.assign(_Steps, {
+      Step: _StepsStep,
+    }),
+    { components: [_Steps, _StepsStep] },
+  )
 
 export type StepsInstance = InstanceType<typeof _Steps>
 export type StepInstance = InstanceType<typeof _StepsStep>
-export type StepsStepInstance = StepInstance
-export type {
-  StepsProps,
-  StepProps,
-  StepStatus,
-  StepsType,
-  StepsSize,
-  StepsContentPlacement,
-} from './props'
+export type { StepsProps, StepProps, StepStatus, StepsType, StepsSize, StepsContentPlacement } from './props'
 
 export { stepsProps, stepProps }
 export { _StepsStep as Step }

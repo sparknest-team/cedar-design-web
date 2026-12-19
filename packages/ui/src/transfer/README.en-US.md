@@ -165,66 +165,66 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                           | Default / condition                          | Affected styles                            |
-| -------------------------------------------------- | -------------------------------------------- | ------------------------------------------ |
-| `--c-transfer-border-color`                        | `var(--c-color-neutral-3)`                   | `border`                                   |
-| `--c-transfer-border-radius`                       | `var(--c-sys-radius-sm)`                     | `border-radius`                            |
-| `--c-transfer-border-width`                        | `var(--c-sys-border-width)`                  | `border`, `margin-inline-start`            |
-| `--c-transfer-checkbox-padding-left`               | `var(--c-sys-space-3)`                       | `padding-inline-start`                     |
-| `--c-transfer-clear-text-color`                    | `var(--c-sys-color-content-brand)`           | `color`                                    |
-| `--c-transfer-draggable-list-padding-y`            | `var(--c-sys-space-4)`                       | `padding`                                  |
-| `--c-transfer-footer-height`                       | `var(--c-size-10)`                           | `height`                                   |
-| `--c-transfer-footer-padding-horizontal`           | `var(--c-sys-space-4)`                       | `inset-inline-end`, `padding`              |
-| `--c-transfer-group-title-font-weight`             | `var(--c-sys-font-weight-medium)`            | `font-weight`                              |
-| `--c-transfer-group-title-height`                  | `var(--c-size-9)`                            | `height`                                   |
-| `--c-transfer-group-title-line-height`             | `var(--c-size-7)`                            | `line-height`                              |
-| `--c-transfer-group-title-padding-top`             | `var(--c-sys-space-4)`                       | `padding`                                  |
-| `--c-transfer-header-bg`                           | `var(--c-color-fill-1)`                      | `background-color`                         |
-| `--c-transfer-header-count-margin-right`           | `var(--c-sys-space-1)`                       | `margin-inline-end`                        |
-| `--c-transfer-header-flex-basis`                   | `var(--c-size-11)`                           | `flex`                                     |
-| `--c-transfer-header-font-size`                    | `var(--c-sys-font-size-md)`                  | `font-size`                                |
-| `--c-transfer-header-font-weight`                  | `var(--c-sys-font-weight-medium)`            | `font-weight`                              |
-| `--c-transfer-header-selected-count-margin-left`   | `var(--c-sys-space-4)`                       | `margin-inline-start`                      |
-| `--c-transfer-header-text-color`                   | `var(--c-color-text-1)`                      | `color`                                    |
-| `--c-transfer-header-title-margin-right`           | `var(--c-sys-space-4)`                       | `margin-inline-end`                        |
-| `--c-transfer-header-unit-font-size`               | `var(--c-sys-font-size-xs)`                  | `font-size`                                |
-| `--c-transfer-header-unit-text-color`              | `var(--c-color-text-3)`                      | `color`                                    |
-| `--c-transfer-height`                              | `400px`                                      | `height`                                   |
-| `--c-transfer-icon-bg`                             | `var(--c-color-fill-3)`                      | `background-color`                         |
-| `--c-transfer-icon-color`                          | `var(--c-color-text-2)`                      | `color`                                    |
-| `--c-transfer-icon-font-size`                      | `var(--c-sys-font-size-xs)`                  | `font-size`                                |
-| `--c-transfer-item-bg`                             | `transparent`                                | `background-color`                         |
-| `--c-transfer-item-bg-disabled`                    | `transparent`                                | `background-color`                         |
-| `--c-transfer-item-bg-hover`                       | `var(--c-color-fill-2)`                      | `background-color`                         |
-| `--c-transfer-item-drag-handle-margin-right`       | `var(--c-sys-space-4)`                       | `margin-inline-end`                        |
-| `--c-transfer-item-draggable-bg-blink`             | `var(--c-sys-color-state-selected)`          | `background-color`                         |
-| `--c-transfer-item-draggable-bg-dragging`          | `var(--c-color-fill-1)`                      | `background-color`                         |
-| `--c-transfer-item-draggable-gap-bg`               | `var(--c-primary-6)`                         | `background-color`                         |
-| `--c-transfer-item-draggable-gap-height`           | `var(--c-sys-space-1)`                       | `border-radius`, `bottom`, `height`, `top` |
-| `--c-transfer-item-draggable-text-color-dragging`  | `var(--c-color-text-4)`                      | `color`                                    |
-| `--c-transfer-item-font-size`                      | `var(--c-sys-font-size-md)`                  | `font-size`                                |
-| `--c-transfer-item-height`                         | `var(--c-size-9)`                            | `height`, `line-height`                    |
-| `--c-transfer-item-padding-horizontal`             | `var(--c-spacing-5)`                         | `padding`                                  |
-| `--c-transfer-item-text-color`                     | `var(--c-color-text-1)`                      | `color`                                    |
-| `--c-transfer-item-text-color-disabled`            | `var(--c-color-text-4)`                      | `color`                                    |
-| `--c-transfer-item-text-color-hover`               | `var(--c-color-text-1)`                      | `color`                                    |
-| `--c-transfer-item-tip-margin-left`                | `var(--c-sys-space-4)`                       | `margin-inline-start`                      |
-| `--c-transfer-operation-buttons-gap`               | `var(--c-sys-space-5)`                       | `margin-top`                               |
-| `--c-transfer-operation-menu-button-border-radius` | `var(--c-sys-radius-md)`                     | `border-radius`                            |
-| `--c-transfer-operation-menu-button-padding-x`     | `var(--c-sys-space-5)`                       | `padding`                                  |
-| `--c-transfer-operation-menu-button-padding-y`     | `7px`                                        | `padding`                                  |
-| `--c-transfer-operation-menu-min-width`            | `140px`                                      | `min-width`                                |
-| `--c-transfer-operation-menu-padding`              | `var(--c-sys-space-2)`                       | `padding`                                  |
-| `--c-transfer-operation-padding-horizontal`        | `var(--c-sys-space-7)`                       | `padding`                                  |
-| `--c-transfer-operation-words-button-padding-x`    | `var(--c-sys-space-5)`                       | `padding`                                  |
-| `--c-transfer-pagination-input-width`              | `var(--c-size-6)`                            | `width`                                    |
-| `--c-transfer-pagination-separator-gap`            | `var(--c-sys-space-4)`                       | `padding`                                  |
-| `--c-transfer-search-padding-bottom`               | `var(--c-sys-space-2)`                       | `padding-block`                            |
-| `--c-transfer-search-padding-left`                 | `var(--c-sys-space-5)`                       | `padding-inline`                           |
-| `--c-transfer-search-padding-right`                | `var(--c-sys-space-5)`                       | `padding-inline`                           |
-| `--c-transfer-search-padding-top`                  | `var(--c-sys-space-4)`                       | `padding-block`                            |
-| `--c-transfer-title-height`                        | `var(--c-size-10)`                           | `height`, `line-height`                    |
-| `--c-transfer-transition-timing-function-linear`   | `var(--c-transition-timing-function-linear)` | `animation-timing-function`                |
+| Variable                                                 | Default / condition                          | Affected styles                            |
+| -------------------------------------------------------- | -------------------------------------------- | ------------------------------------------ |
+| `--c-transfer-border-color`                              | `var(--c-color-neutral-3)`                   | `border`                                   |
+| `--c-transfer-border-radius`                             | `var(--c-sys-radius-sm)`                     | `border-radius`                            |
+| `--c-transfer-border-width`                              | `var(--c-sys-border-width)`                  | `border`, `margin-inline-start`            |
+| `--c-transfer-checkbox-padding-left`                     | `var(--c-sys-space-3)`                       | `padding-inline-start`                     |
+| `--c-transfer-clear-text-color`                          | `var(--c-sys-color-content-brand)`           | `color`                                    |
+| `--c-transfer-draggable-list-padding-vertical`           | `var(--c-sys-space-4)`                       | `padding`                                  |
+| `--c-transfer-footer-height`                             | `var(--c-size-10)`                           | `height`                                   |
+| `--c-transfer-footer-padding-horizontal`                 | `var(--c-sys-space-4)`                       | `inset-inline-end`, `padding`              |
+| `--c-transfer-group-title-font-weight`                   | `var(--c-sys-font-weight-medium)`            | `font-weight`                              |
+| `--c-transfer-group-title-height`                        | `var(--c-size-9)`                            | `height`                                   |
+| `--c-transfer-group-title-line-height`                   | `var(--c-size-7)`                            | `line-height`                              |
+| `--c-transfer-group-title-padding-top`                   | `var(--c-sys-space-4)`                       | `padding`                                  |
+| `--c-transfer-header-background-color`                   | `var(--c-color-fill-1)`                      | `background-color`                         |
+| `--c-transfer-header-count-margin-right`                 | `var(--c-sys-space-1)`                       | `margin-inline-end`                        |
+| `--c-transfer-header-flex-basis`                         | `var(--c-size-11)`                           | `flex`                                     |
+| `--c-transfer-header-font-size`                          | `var(--c-sys-font-size-md)`                  | `font-size`                                |
+| `--c-transfer-header-font-weight`                        | `var(--c-sys-font-weight-medium)`            | `font-weight`                              |
+| `--c-transfer-header-selected-count-margin-left`         | `var(--c-sys-space-4)`                       | `margin-inline-start`                      |
+| `--c-transfer-header-text-color`                         | `var(--c-color-text-1)`                      | `color`                                    |
+| `--c-transfer-header-title-margin-right`                 | `var(--c-sys-space-4)`                       | `margin-inline-end`                        |
+| `--c-transfer-header-unit-font-size`                     | `var(--c-sys-font-size-xs)`                  | `font-size`                                |
+| `--c-transfer-header-unit-text-color`                    | `var(--c-color-text-3)`                      | `color`                                    |
+| `--c-transfer-height`                                    | `400px`                                      | `height`                                   |
+| `--c-transfer-icon-background-color`                     | `var(--c-color-fill-3)`                      | `background-color`                         |
+| `--c-transfer-icon-color`                                | `var(--c-color-text-2)`                      | `color`                                    |
+| `--c-transfer-icon-font-size`                            | `var(--c-sys-font-size-xs)`                  | `font-size`                                |
+| `--c-transfer-item-background-color`                     | `transparent`                                | `background-color`                         |
+| `--c-transfer-item-background-color-disabled`            | `transparent`                                | `background-color`                         |
+| `--c-transfer-item-background-color-hover`               | `var(--c-color-fill-2)`                      | `background-color`                         |
+| `--c-transfer-item-drag-handle-margin-right`             | `var(--c-sys-space-4)`                       | `margin-inline-end`                        |
+| `--c-transfer-item-draggable-background-color-blink`     | `var(--c-sys-color-state-selected)`          | `background-color`                         |
+| `--c-transfer-item-draggable-background-color-dragging`  | `var(--c-color-fill-1)`                      | `background-color`                         |
+| `--c-transfer-item-draggable-gap-background-color`       | `var(--c-primary-6)`                         | `background-color`                         |
+| `--c-transfer-item-draggable-gap-height`                 | `var(--c-sys-space-1)`                       | `border-radius`, `bottom`, `height`, `top` |
+| `--c-transfer-item-draggable-text-color-dragging`        | `var(--c-color-text-4)`                      | `color`                                    |
+| `--c-transfer-item-font-size`                            | `var(--c-sys-font-size-md)`                  | `font-size`                                |
+| `--c-transfer-item-height`                               | `var(--c-size-9)`                            | `height`, `line-height`                    |
+| `--c-transfer-item-padding-horizontal`                   | `var(--c-spacing-5)`                         | `padding`                                  |
+| `--c-transfer-item-text-color`                           | `var(--c-color-text-1)`                      | `color`                                    |
+| `--c-transfer-item-text-color-disabled`                  | `var(--c-color-text-4)`                      | `color`                                    |
+| `--c-transfer-item-text-color-hover`                     | `var(--c-color-text-1)`                      | `color`                                    |
+| `--c-transfer-item-tip-margin-left`                      | `var(--c-sys-space-4)`                       | `margin-inline-start`                      |
+| `--c-transfer-operation-buttons-gap`                     | `var(--c-sys-space-5)`                       | `margin-top`                               |
+| `--c-transfer-operation-menu-button-border-radius`       | `var(--c-sys-radius-md)`                     | `border-radius`                            |
+| `--c-transfer-operation-menu-button-padding-horizontal`  | `var(--c-sys-space-5)`                       | `padding`                                  |
+| `--c-transfer-operation-menu-button-padding-vertical`    | `7px`                                        | `padding`                                  |
+| `--c-transfer-operation-menu-min-width`                  | `140px`                                      | `min-width`                                |
+| `--c-transfer-operation-menu-padding`                    | `var(--c-sys-space-2)`                       | `padding`                                  |
+| `--c-transfer-operation-padding-horizontal`              | `var(--c-sys-space-7)`                       | `padding`                                  |
+| `--c-transfer-operation-words-button-padding-horizontal` | `var(--c-sys-space-5)`                       | `padding`                                  |
+| `--c-transfer-pagination-input-width`                    | `var(--c-size-6)`                            | `width`                                    |
+| `--c-transfer-pagination-separator-gap`                  | `var(--c-sys-space-4)`                       | `padding`                                  |
+| `--c-transfer-search-padding-bottom`                     | `var(--c-sys-space-2)`                       | `padding-block`                            |
+| `--c-transfer-search-padding-left`                       | `var(--c-sys-space-5)`                       | `padding-inline`                           |
+| `--c-transfer-search-padding-right`                      | `var(--c-sys-space-5)`                       | `padding-inline`                           |
+| `--c-transfer-search-padding-top`                        | `var(--c-sys-space-4)`                       | `padding-block`                            |
+| `--c-transfer-title-height`                              | `var(--c-size-10)`                           | `height`, `line-height`                    |
+| `--c-transfer-transition-timing-function-linear`         | `var(--c-transition-timing-function-linear)` | `animation-timing-function`                |
 
 </div>
 

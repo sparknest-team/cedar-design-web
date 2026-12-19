@@ -31,11 +31,11 @@
   }
 
   &--checkable:not(.c-tag--checked):not(.c-tag--loading):hover {
-    background-color: var(~'--c-tag-bg-not-checked-hover');
+    background-color: var(~'--c-tag-background-color-not-checked-hover');
   }
 
   &--checked {
-    background-color: var(~'--c-tag-default-bg');
+    background-color: var(~'--c-tag-default-background-color');
     border-color: var(~'--c-tag-default-border-color');
   }
 
@@ -110,58 +110,58 @@
 
   // === Axis 1: Status & Color Palette Registers (write internal registers only) ===
   &--status-default {
-    --c-internal-tag-solid-fg: var(~'--c-tag-variant-default-default-text-color');
-    --c-internal-tag-solid-bg: var(~'--c-tag-variant-default-default-bg-color');
-    --c-internal-tag-solid-bg-hover: var(~'--c-tag-default-bg-hover');
+    --c-internal-tag-solid-text-color: var(~'--c-tag-variant-default-default-text-color');
+    --c-internal-tag-solid-background-color: var(~'--c-tag-variant-default-default-background-color');
+    --c-internal-tag-solid-background-color-hover: var(~'--c-tag-default-background-color-hover');
     --c-internal-tag-solid-border-hover: var(~'--c-tag-default-border-color-hover');
-    --c-internal-tag-tonal-fg: var(~'--c-tag-default-text-color');
-    --c-internal-tag-tonal-bg: var(~'--c-tag-default-bg');
-    --c-internal-tag-tonal-border: var(~'--c-tag-default-border-color');
-    --c-internal-tag-tonal-bg-hover: var(~'--c-tag-default-bg-hover');
+    --c-internal-tag-tonal-foreground-color: var(~'--c-tag-default-text-color');
+    --c-internal-tag-tonal-background-color: var(~'--c-tag-default-background-color');
+    --c-internal-tag-tonal-border-color: var(~'--c-tag-default-border-color');
+    --c-internal-tag-tonal-background-color-hover: var(~'--c-tag-default-background-color-hover');
     --c-internal-tag-tonal-border-hover: var(~'--c-tag-default-border-color-hover');
-    --c-internal-tag-standard-fg: var(--c-tag-default-text-color);
-    --c-internal-tag-standard-bg: color-mix(
+    --c-internal-tag-standard-foreground-color: var(--c-tag-default-text-color);
+    --c-internal-tag-standard-background-color: color-mix(
       in srgb,
       var(--c-sys-color-content-primary) 5%,
       var(--c-sys-color-surface-default)
     );
-    --c-internal-tag-standard-border: var(--c-sys-color-border-default);
-    --c-internal-tag-standard-bg-hover: var(~'--c-tag-default-bg-hover');
+    --c-internal-tag-standard-border-color: var(--c-sys-color-border-default);
+    --c-internal-tag-standard-background-color-hover: var(~'--c-tag-default-background-color-hover');
     --c-internal-tag-standard-border-hover: var(~'--c-tag-default-border-color-hover');
-    --c-internal-tag-outline-fg: var(~'--c-tag-variant-outline-default-color');
-    --c-internal-tag-outline-border: var(~'--c-tag-variant-outline-default-border-color');
+    --c-internal-tag-outline-foreground-color: var(~'--c-tag-variant-outline-default-color');
+    --c-internal-tag-outline-border-color: var(~'--c-tag-variant-outline-default-border-color');
     --c-internal-tag-icon-color: var(~'--c-tag-default-icon-color');
     --c-internal-tag-action-icon-color: inherit;
   }
 
   .tagStatusStandardPalette(@palette) when (@palette = primary) {
-    --c-internal-tag-standard-bg: color-mix(
+    --c-internal-tag-standard-background-color: color-mix(
       in srgb,
       var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-bg-mix),
       var(--c-sys-color-surface-default)
     );
-    --c-internal-tag-standard-border: color-mix(
+    --c-internal-tag-standard-border-color: color-mix(
       in srgb,
       var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-border-mix),
       var(--c-sys-color-surface-default)
     );
   }
   .tagStatusStandardPalette(@palette) when (@palette = neutral) {
-    --c-internal-tag-standard-bg: color-mix(
+    --c-internal-tag-standard-background-color: color-mix(
       in srgb,
       var(--c-sys-color-content-primary) 5%,
       var(--c-sys-color-surface-default)
     );
-    --c-internal-tag-standard-border: var(--c-sys-color-border-default);
+    --c-internal-tag-standard-border-color: var(--c-sys-color-border-default);
   }
   .tagStatusStandardPalette(@palette)
     when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
-    --c-internal-tag-standard-bg: color-mix(
+    --c-internal-tag-standard-background-color: color-mix(
       in srgb,
       var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-bg-mix),
       var(--c-sys-color-surface-default)
     );
-    --c-internal-tag-standard-border: color-mix(
+    --c-internal-tag-standard-border-color: color-mix(
       in srgb,
       var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-border-mix),
       var(--c-sys-color-surface-default)
@@ -170,15 +170,15 @@
 
   .tagStatusRegister(@status, @palette) {
     &--status-@{status} {
-      --c-internal-tag-solid-fg: var(~'--c-tag-status-@{status}-text-color');
-      --c-internal-tag-solid-bg: var(~'--c-tag-status-@{status}-bg-color');
-      --c-internal-tag-tonal-fg: var(~'--c-tag-variant-tonal-status-@{status}-text-color');
-      --c-internal-tag-tonal-bg: var(~'--c-tag-variant-tonal-status-@{status}-bg-color');
-      --c-internal-tag-tonal-border: transparent;
-      --c-internal-tag-standard-fg: var(~'--c-tag-variant-tonal-status-@{status}-text-color');
+      --c-internal-tag-solid-text-color: var(~'--c-tag-status-@{status}-text-color');
+      --c-internal-tag-solid-background-color: var(~'--c-tag-status-@{status}-bg-color');
+      --c-internal-tag-tonal-foreground-color: var(~'--c-tag-variant-tonal-status-@{status}-text-color');
+      --c-internal-tag-tonal-background-color: var(~'--c-tag-variant-tonal-status-@{status}-bg-color');
+      --c-internal-tag-tonal-border-color: transparent;
+      --c-internal-tag-standard-foreground-color: var(~'--c-tag-variant-tonal-status-@{status}-text-color');
       .tagStatusStandardPalette(@palette);
-      --c-internal-tag-outline-fg: var(~'--c-tag-variant-outline-status-@{status}-color');
-      --c-internal-tag-outline-border: var(~'--c-tag-variant-outline-status-@{status}-color');
+      --c-internal-tag-outline-foreground-color: var(~'--c-tag-variant-outline-status-@{status}-color');
+      --c-internal-tag-outline-border-color: var(~'--c-tag-variant-outline-status-@{status}-color');
       --c-internal-tag-icon-color: var(~'--c-tag-default-icon-color');
       --c-internal-tag-action-icon-color: inherit;
     }
@@ -194,32 +194,32 @@
   each(@colors, {
     &--color-@{value},
     &--@{value} {
-      --c-internal-tag-solid-fg: var(--c-sys-color-content-on-dark);
-      --c-internal-tag-solid-bg: var(~'--c-tag-@{value}-text-color');
-      --c-internal-tag-tonal-fg: var(~'--c-tag-@{value}-text-color');
-      --c-internal-tag-tonal-bg: var(~'--c-tag-@{value}-bg');
-      --c-internal-tag-tonal-border: var(~'--c-tag-@{value}-border-color');
-      --c-internal-tag-tonal-bg-hover: var(~'--c-tag-@{value}-bg-hover');
+      --c-internal-tag-solid-text-color: var(--c-sys-color-content-on-dark);
+      --c-internal-tag-solid-background-color: var(~'--c-tag-@{value}-text-color');
+      --c-internal-tag-tonal-foreground-color: var(~'--c-tag-@{value}-text-color');
+      --c-internal-tag-tonal-background-color: var(~'--c-tag-@{value}-bg');
+      --c-internal-tag-tonal-border-color: var(~'--c-tag-@{value}-border-color');
+      --c-internal-tag-tonal-background-color-hover: var(~'--c-tag-@{value}-bg-hover');
       --c-internal-tag-tonal-border-hover: var(~'--c-tag-@{value}-border-color-hover');
-      --c-internal-tag-standard-fg: var(~'--c-tag-@{value}-text-color');
-      --c-internal-tag-standard-bg: var(~'--c-tag-@{value}-bg');
-      --c-internal-tag-standard-border: color-mix(in srgb, var(~'--c-tag-@{value}-text-color') 35%, transparent);
-      --c-internal-tag-outline-fg: var(~'--c-tag-@{value}-text-color');
-      --c-internal-tag-outline-border: var(~'--c-tag-@{value}-text-color');
+      --c-internal-tag-standard-foreground-color: var(~'--c-tag-@{value}-text-color');
+      --c-internal-tag-standard-background-color: var(~'--c-tag-@{value}-bg');
+      --c-internal-tag-standard-border-color: color-mix(in srgb, var(~'--c-tag-@{value}-text-color') 35%, transparent);
+      --c-internal-tag-outline-foreground-color: var(~'--c-tag-@{value}-text-color');
+      --c-internal-tag-outline-border-color: var(~'--c-tag-@{value}-text-color');
       --c-internal-tag-icon-color: var(~'--c-tag-@{value}-icon-color');
       --c-internal-tag-action-icon-color: var(~'--c-tag-@{value}-icon-color');
     }
   });
 
   &&--custom-color {
-    --c-internal-tag-solid-fg: var(~'--c-tag-custom-text-color');
+    --c-internal-tag-solid-text-color: var(~'--c-tag-custom-text-color');
     color: var(~'--c-tag-custom-text-color');
   }
 
   // === Axis 2: Variant Renderers (consume internal registers only) ===
   &--checked&--variant-default {
-    color: var(--c-internal-tag-solid-fg);
-    background-color: var(--c-internal-tag-solid-bg);
+    color: var(--c-internal-tag-solid-text-color);
+    background-color: var(--c-internal-tag-solid-background-color);
     border-color: transparent;
 
     .c-tag__icon,
@@ -230,30 +230,33 @@
   }
 
   &--checkable&--checked&--variant-default:not(.c-tag--loading):hover {
-    background-color: var(--c-internal-tag-solid-bg-hover, var(--c-internal-tag-solid-bg));
+    background-color: var(--c-internal-tag-solid-background-color-hover, var(--c-internal-tag-solid-background-color));
     border-color: var(--c-internal-tag-solid-border-hover, transparent);
   }
 
   &--checked&--variant-tonal {
-    color: var(--c-internal-tag-tonal-fg);
-    background-color: var(--c-internal-tag-tonal-bg);
-    border-color: var(--c-internal-tag-tonal-border);
+    color: var(--c-internal-tag-tonal-foreground-color);
+    background-color: var(--c-internal-tag-tonal-background-color);
+    border-color: var(--c-internal-tag-tonal-border-color);
   }
 
   &--checkable&--checked&--variant-tonal:not(.c-tag--loading):hover {
-    background-color: var(--c-internal-tag-tonal-bg-hover, var(--c-internal-tag-tonal-bg));
-    border-color: var(--c-internal-tag-tonal-border-hover, var(--c-internal-tag-tonal-border));
+    background-color: var(--c-internal-tag-tonal-background-color-hover, var(--c-internal-tag-tonal-background-color));
+    border-color: var(--c-internal-tag-tonal-border-hover, var(--c-internal-tag-tonal-border-color));
   }
 
   &--checked&--variant-standard {
-    color: var(--c-internal-tag-standard-fg);
-    background-color: var(--c-internal-tag-standard-bg);
-    border-color: var(--c-internal-tag-standard-border);
+    color: var(--c-internal-tag-standard-foreground-color);
+    background-color: var(--c-internal-tag-standard-background-color);
+    border-color: var(--c-internal-tag-standard-border-color);
   }
 
   &--checkable&--checked&--variant-standard:not(.c-tag--loading):hover {
-    background-color: var(--c-internal-tag-standard-bg-hover, var(--c-internal-tag-standard-bg));
-    border-color: var(--c-internal-tag-standard-border-hover, var(--c-internal-tag-standard-border));
+    background-color: var(
+      --c-internal-tag-standard-background-color-hover,
+      var(--c-internal-tag-standard-background-color)
+    );
+    border-color: var(--c-internal-tag-standard-border-hover, var(--c-internal-tag-standard-border-color));
   }
 
   &--variant-outline {
@@ -264,9 +267,9 @@
   }
 
   &--checked&--variant-outline {
-    color: var(--c-internal-tag-outline-fg);
+    color: var(--c-internal-tag-outline-foreground-color);
     background-color: transparent;
-    border: var(~'--c-tag-border-width') var(~'--c-tag-border-type') var(--c-internal-tag-outline-border);
+    border: var(~'--c-tag-border-width') var(~'--c-tag-border-type') var(--c-internal-tag-outline-border-color);
   }
 
   &--variant-text {
@@ -276,7 +279,7 @@
   }
 
   &--checked&--variant-text {
-    color: var(--c-internal-tag-outline-fg);
+    color: var(--c-internal-tag-outline-foreground-color);
     background-color: transparent;
     border-color: transparent;
   }

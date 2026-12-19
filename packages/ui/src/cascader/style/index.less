@@ -11,7 +11,7 @@
     white-space: nowrap;
     list-style: none;
     background-color: var(~'--c-sys-color-surface-overlay');
-    border: 1px solid var(~'--c-cascader-popup-color-border');
+    border: 1px solid var(~'--c-cascader-popup-border-color');
     border-radius: var(~'--c-cascader-popup-border-radius');
     box-shadow: var(~'--c-cascader-popup-box-shadow');
   }
@@ -48,7 +48,7 @@
     }
 
     &:not(:last-of-type) {
-      border-inline-end: 1px solid var(~'--c-cascader-popup-color-border');
+      border-inline-end: 1px solid var(~'--c-cascader-popup-border-color');
     }
   }
 
@@ -118,7 +118,7 @@
     height: var(~'--c-cascader-size-item-height');
     padding-inline-start: var(~'--c-cascader-padding-item-left');
     line-height: var(~'--c-cascader-size-item-height');
-    border-top: 1px solid var(~'--c-cascader-popup-color-border');
+    border-top: 1px solid var(~'--c-cascader-popup-border-color');
   }
 
   &-option,
@@ -186,14 +186,14 @@
   &-option:hover,
   &-search-option-hover {
     color: var(~'--c-cascader-item-text-color-hover');
-    background-color: var(~'--c-cascader-item-bg-hover');
+    background-color: var(~'--c-cascader-item-background-color-hover');
 
     .c-checkbox:not(.c-checkbox--disabled):not(.c-checkbox--checked):hover .c-checkbox__control {
-      background-color: var(~'--c-cascader-checkbox-bg-hover');
+      background-color: var(~'--c-cascader-checkbox-background-color-hover');
     }
 
     .c-radio:not(.c-radio--disabled):not(.c-radio--checked):hover .c-radio__control {
-      background-color: var(~'--c-cascader-checkbox-bg-hover');
+      background-color: var(~'--c-cascader-checkbox-background-color-hover');
     }
   }
 
@@ -202,7 +202,7 @@
     &-disabled,
     &-disabled:hover {
       color: var(~'--c-cascader-item-text-color-disabled');
-      background-color: var(~'--c-cascader-item-bg-disabled');
+      background-color: var(~'--c-cascader-item-background-color-disabled');
       cursor: not-allowed;
 
       .c-cascader-option-expand-icon {
@@ -219,20 +219,20 @@
   &-search-option {
     &-active {
       color: var(~'--c-cascader-item-text-color-hover');
-      background-color: var(~'--c-cascader-item-bg-hover');
+      background-color: var(~'--c-cascader-item-background-color-hover');
       transition: all var(~'--c-sys-motion-duration-standard') var(~'--c-sys-motion-easing-standard');
     }
 
     &-selected {
       color: var(~'--c-cascader-item-text-color-active');
-      background-color: var(~'--c-cascader-item-bg-active');
+      background-color: var(~'--c-cascader-item-background-color-active');
 
       &:hover,
       &.c-cascader-option-active,
       &.c-cascader-search-option-active,
       &.c-cascader-search-option-hover {
         color: var(~'--c-cascader-item-text-color-active');
-        background-color: var(~'--c-cascader-item-bg-hover');
+        background-color: var(~'--c-cascader-item-background-color-hover');
       }
     }
 
@@ -241,7 +241,7 @@
     &-selected&-disabled,
     &-selected&-disabled:hover {
       color: var(~'--c-cascader-item-text-color-disabled-active');
-      background-color: var(~'--c-cascader-item-bg-disabled-active');
+      background-color: var(~'--c-cascader-item-background-color-disabled-active');
     }
   }
 }

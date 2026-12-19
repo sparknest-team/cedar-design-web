@@ -4,22 +4,22 @@
 @c-button-group-filled: ~':is(.c-button--variant-default, .c-button--variant-tonal)';
 
 .c-button-group {
-  --c-internal-button-group-radius: var(--c-button-border-radius);
+  --c-internal-button-group-border-radius: var(--c-button-border-radius);
   &--shape-rounded {
-    --c-internal-button-group-radius: var(--c-sys-radius-md);
+    --c-internal-button-group-border-radius: var(--c-sys-radius-md);
   }
   &--shape-pill {
-    --c-internal-button-group-radius: var(--c-sys-radius-pill);
+    --c-internal-button-group-border-radius: var(--c-sys-radius-pill);
   }
   display: inline-flex;
-  border-radius: var(--c-internal-button-group-radius);
+  border-radius: var(--c-internal-button-group-border-radius);
   max-width: 100%;
   box-sizing: border-box;
   align-items: stretch;
   overflow: visible;
 
   > .c-button {
-    border-radius: var(--c-internal-button-group-radius);
+    border-radius: var(--c-internal-button-group-border-radius);
     flex-shrink: 0;
     &:active {
       box-shadow: none;
@@ -47,20 +47,20 @@
     }
 
     &:dir(ltr) > .c-button:first-child {
-      border-top-left-radius: var(--c-internal-button-group-radius);
-      border-bottom-left-radius: var(--c-internal-button-group-radius);
+      border-top-left-radius: var(--c-internal-button-group-border-radius);
+      border-bottom-left-radius: var(--c-internal-button-group-border-radius);
     }
     &:dir(ltr) > .c-button:last-child {
-      border-top-right-radius: var(--c-internal-button-group-radius);
-      border-bottom-right-radius: var(--c-internal-button-group-radius);
+      border-top-right-radius: var(--c-internal-button-group-border-radius);
+      border-bottom-right-radius: var(--c-internal-button-group-border-radius);
     }
     &:dir(rtl) > .c-button:first-child {
-      border-top-right-radius: var(--c-internal-button-group-radius);
-      border-bottom-right-radius: var(--c-internal-button-group-radius);
+      border-top-right-radius: var(--c-internal-button-group-border-radius);
+      border-bottom-right-radius: var(--c-internal-button-group-border-radius);
     }
     &:dir(rtl) > .c-button:last-child {
-      border-top-left-radius: var(--c-internal-button-group-radius);
-      border-bottom-left-radius: var(--c-internal-button-group-radius);
+      border-top-left-radius: var(--c-internal-button-group-border-radius);
+      border-bottom-left-radius: var(--c-internal-button-group-border-radius);
     }
   }
 
@@ -154,5 +154,5 @@
 }
 
 .c-button-group > .c-button:only-child {
-  border-radius: var(--c-internal-button-group-radius);
+  border-radius: var(--c-internal-button-group-border-radius);
 }

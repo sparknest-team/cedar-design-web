@@ -96,14 +96,16 @@
 
   &-table &-item-label-block {
     width: 1px;
-    padding: 0 var(~'--c-descriptions-item-label-padding-x') var(~'--c-descriptions-item-size-md-spacing-bottom') 0;
+    padding: 0 var(~'--c-descriptions-item-label-padding-horizontal')
+      var(~'--c-descriptions-item-size-md-spacing-bottom') 0;
     color: var(~'--c-descriptions-text-color-label');
     font-weight: var(~'--c-descriptions-font-weight-text-label');
     white-space: nowrap;
   }
 
   &-table &-item-value-block {
-    padding: 0 var(~'--c-descriptions-item-label-padding-x') var(~'--c-descriptions-item-size-md-spacing-bottom') 0;
+    padding: 0 var(~'--c-descriptions-item-label-padding-horizontal')
+      var(~'--c-descriptions-item-size-md-spacing-bottom') 0;
     color: var(~'--c-descriptions-text-color-value');
     font-weight: var(~'--c-descriptions-font-weight-text-value');
     white-space: pre-wrap;
@@ -200,7 +202,7 @@
   }
 
   &-border &-table &-item-label-block {
-    background-color: var(~'--c-descriptions-border-bg-label');
+    background-color: var(~'--c-descriptions-border-background-color-label');
   }
 
   &-border &-table &-item-value-block:last-child {
