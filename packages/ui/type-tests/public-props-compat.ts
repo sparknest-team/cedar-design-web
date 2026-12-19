@@ -124,7 +124,7 @@ import {
   useTriggerReference as triggerRefProbe,
   useTriggerTarget as triggerTargetProbe,
   type TriggerElement as TriggerElementProbe,
-  type Reference as TriggerReferenceProbe,
+  type TriggerReference as TriggerReferenceProbe,
 } from '../src/trigger/reference'
 import { useUploader as uploaderCompatProbe } from '../src/upload/composables/use-uploader'
 import type {

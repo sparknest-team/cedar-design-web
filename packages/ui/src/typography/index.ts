@@ -30,7 +30,6 @@ export type TypographyTitleInstance = InstanceType<typeof _TypographyTitle>
 export type TypographyTextInstance = InstanceType<typeof _TypographyText>
 export { typographyParagraphProps, typographyProps, typographyTextProps, typographyTitleProps }
 export type {
-  TypographyBaseProps,
   TypographyHeadingLevel,
   TypographyParagraphProps,
   TypographyParagraphSpacing,

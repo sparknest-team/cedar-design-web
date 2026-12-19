@@ -6,7 +6,7 @@ const SplitButton: import('../_utils/global-config').ComponentWithInstall<typeof
   withInstall(_SplitButton)
 
 export type SplitButtonInstance = InstanceType<typeof _SplitButton>
-export type { SplitButtonInnerProps, SplitButtonProps } from './props'
+export type { SplitButtonActionProps, SplitButtonProps } from './props'
 export { splitButtonProps, SplitButton }
 export const _SplitButtonComponent: typeof SplitButton = SplitButton
 

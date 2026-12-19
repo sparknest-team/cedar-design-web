@@ -42,6 +42,9 @@ export type { FormItemProps } from './item-props'
 
 export type { FormItemAsteriskPosition, FormItemValidateStatus } from './item-decoration'
 
-export type { FieldEditMode, BeforeFieldCommit } from '../_components/field-presentation/context'
+export type {
+  FieldEditMode as FormFieldEditMode,
+  BeforeFieldCommit as FormBeforeFieldCommit,
+} from '../_components/field-presentation/context'
 
 export type { FormFieldData, FormEmits, FormSlots, FormItemSlots, FormEditingError, FormSubmitError } from './types'

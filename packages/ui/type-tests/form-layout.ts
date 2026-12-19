@@ -76,7 +76,7 @@ void contentAlignType
 
 const directForm: FormProps = { editMode: 'direct', readPretty: false }
 const overlayItem: FormItemProps = { editMode: 'click', readPretty: true }
-const editingType: import('@cedar-design/ui-vue').FieldEditMode = 'direct'
+const editingType: import('@cedar-design/ui-vue').FormFieldEditMode = 'direct'
 // @ts-expect-error New edit-mode calls the direct mode direct, not inline.
 const invalidEditMode: FormProps = { editMode: 'inline' }
 void [directForm, overlayItem, editingType, invalidEditMode]
