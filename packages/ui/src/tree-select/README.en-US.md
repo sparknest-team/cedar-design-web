@@ -196,14 +196,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                   | Default / condition                          | Affected styles                                       |
-| ------------------------------------------ | -------------------------------------------- | ----------------------------------------------------- |
-| `--c-tree-select-highlight-font-weight`    | `var(--c-sys-font-weight-medium)`            | `font-weight`                                         |
-| `--c-tree-select-option-active-background` | `var(--c-color-fill-2)`                      | `background`                                          |
-| `--c-tree-select-option-radius`            | `var(--c-select-popup-option-border-radius)` | `border-radius`                                       |
-| `--c-tree-select-popup-padding-left`       | `var(--c-select-popup-padding-horizontal)`   | `padding-inline-start`                                |
-| `--c-tree-select-popup-padding-right`      | `var(--c-select-popup-padding-horizontal)`   | `padding-inline-end`                                  |
-| `--c-tree-select-popup-padding-vertical`   | `var(--c-select-popup-padding-vertical)`     | `padding`, `padding-block-end`, `padding-block-start` |
+| Variable                                         | Default / condition                          | Affected styles                                       |
+| ------------------------------------------------ | -------------------------------------------- | ----------------------------------------------------- |
+| `--c-tree-select-highlight-font-weight`          | `var(--c-sys-font-weight-medium)`            | `font-weight`                                         |
+| `--c-tree-select-option-active-background-color` | `var(--c-color-fill-2)`                      | `background`                                          |
+| `--c-tree-select-option-border-radius`           | `var(--c-select-popup-option-border-radius)` | `border-radius`                                       |
+| `--c-tree-select-popup-padding-left`             | `var(--c-select-popup-padding-horizontal)`   | `padding-inline-start`                                |
+| `--c-tree-select-popup-padding-right`            | `var(--c-select-popup-padding-horizontal)`   | `padding-inline-end`                                  |
+| `--c-tree-select-popup-padding-vertical`         | `var(--c-select-popup-padding-vertical)`     | `padding`, `padding-block-end`, `padding-block-start` |
 
 </div>
 
@@ -211,7 +211,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-tree-select-option-active-background: var(--c-color-fill-2);
+  --c-tree-select-option-active-background-color: var(--c-color-fill-2);
 }
 ```
 

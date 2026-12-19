@@ -145,7 +145,7 @@ import { List, ListItem, type ListProps, type ListInstance, type ListItemInstanc
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-list-background` | `transparent` | `background` |
+| `--c-list-background-color` | `transparent` | `background` |
 | `--c-list-border-color` | `var(--c-sys-surface-card-border-color)` | `border`, `border-bottom`, `border-top` |
 | `--c-list-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
 | `--c-list-border-width` | `var(--c-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-top` |
@@ -187,7 +187,7 @@ import { List, ListItem, type ListProps, type ListInstance, type ListItemInstanc
 
 ```css
 .component-theme {
-  --c-list-background: transparent;
+  --c-list-background-color: transparent;
 }
 ```
 

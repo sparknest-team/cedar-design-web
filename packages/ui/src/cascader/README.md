@@ -375,12 +375,12 @@ import type { CascaderProps } from "@cedar-design/ui-vue";
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-cascader-checkbox-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-cascader-checkbox-background-color-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-cascader-font-item-size` | `var(--c-sys-font-size-md)` | `font-size` |
-| `--c-cascader-item-bg-active` | `transparent` | `background`, `background-color` |
-| `--c-cascader-item-bg-disabled` | `transparent` | `background-color` |
-| `--c-cascader-item-bg-disabled-active` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-cascader-item-bg-hover` | `var(--c-color-fill-2)` | `background`, `background-color` |
+| `--c-cascader-item-background-color-active` | `transparent` | `background`, `background-color` |
+| `--c-cascader-item-background-color-disabled` | `transparent` | `background-color` |
+| `--c-cascader-item-background-color-disabled-active` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-cascader-item-background-color-hover` | `var(--c-color-fill-2)` | `background`, `background-color` |
 | `--c-cascader-item-check-color` | `var(--c-sys-color-action-primary)` | `color` |
 | `--c-cascader-item-check-size` | `var(--c-sys-font-size-md)` | `height`, `width` |
 | `--c-cascader-item-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |
@@ -398,7 +398,7 @@ import type { CascaderProps } from "@cedar-design/ui-vue";
 | `--c-cascader-panel-column-min-width` | `120px` | `min-width` |
 | `--c-cascader-popup-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-cascader-popup-box-shadow` | `0 4px 10px rgba(0, 0, 0, 0.1)` | `box-shadow` |
-| `--c-cascader-popup-color-border` | `var(--c-color-fill-3)` | `border`, `border-inline-end`, `border-top` |
+| `--c-cascader-popup-border-color` | `var(--c-color-fill-3)` | `border`, `border-inline-end`, `border-top` |
 | `--c-cascader-popup-max-height` | `200px` | `height` |
 | `--c-cascader-popup-padding-vertical` | `var(--c-sys-space-2)` | `padding`, `padding-block-end` |
 | `--c-cascader-size-item-height` | `36px` | `height`, `line-height` |

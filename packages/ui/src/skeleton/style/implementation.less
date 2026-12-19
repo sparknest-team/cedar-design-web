@@ -1,4 +1,3 @@
-
 @keyframes c-skeleton-animation {
   from {
     transform: translateX(-100%);
@@ -81,7 +80,7 @@
   &--animation &__shimmer {
     z-index: 1;
     animation: c-skeleton-animation var(--c-skeleton-animation-duration) infinite;
-    background: var(--c-skeleton-animation-background);
+    background: var(--c-skeleton-animation-background-color);
   }
 }
 
@@ -103,7 +102,9 @@
   .c-skeleton__avatar,
   .c-skeleton__title,
   .c-skeleton__row,
-  .c-skeleton__fullscreen { transition: none; }
+  .c-skeleton__fullscreen {
+    transition: none;
+  }
   .c-skeleton--animation .c-skeleton__shimmer {
     animation: none;
     opacity: 0;

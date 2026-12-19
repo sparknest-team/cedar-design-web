@@ -11,27 +11,27 @@
   --c-notification-close-icon-right: var(--c-sys-space-5);
   --c-notification-close-icon-top: var(--c-sys-space-5);
   --c-notification-content-font-size: var(--c-sys-font-size-md);
-  --c-notification-danger-bg: var(--c-sys-color-surface-overlay);
+  --c-notification-danger-background-color: var(--c-sys-color-surface-overlay);
   --c-notification-danger-border-color: var(--c-sys-color-border-default);
   --c-notification-danger-content-color: var(--c-sys-color-content-primary);
   --c-notification-danger-icon-color: var(--c-sys-color-content-danger);
   --c-notification-danger-title-color: var(--c-sys-color-content-primary);
-  --c-notification-default-danger-bg: var(--c-sys-color-status-danger);
-  --c-notification-default-default-bg: var(--c-color-black);
+  --c-notification-default-danger-background-color: var(--c-sys-color-status-danger);
+  --c-notification-default-default-background-color: var(--c-color-black);
   --c-notification-default-default-color: var(--c-sys-color-content-on-dark);
-  --c-notification-default-info-bg: var(--c-sys-color-status-info);
-  --c-notification-default-success-bg: var(--c-sys-color-status-success);
-  --c-notification-default-warning-bg: var(--c-sys-color-status-warning);
+  --c-notification-default-info-background-color: var(--c-sys-color-status-info);
+  --c-notification-default-success-background-color: var(--c-sys-color-status-success);
+  --c-notification-default-warning-background-color: var(--c-sys-color-status-warning);
   --c-notification-footer-margin-top: var(--c-sys-space-6);
   --c-notification-icon-font-size: 24px;
   --c-notification-icon-margin-right: var(--c-sys-space-6);
-  --c-notification-info-bg: var(--c-sys-color-surface-overlay);
+  --c-notification-info-background-color: var(--c-sys-color-surface-overlay);
   --c-notification-info-border-color: var(--c-sys-color-border-default);
   --c-notification-info-content-color: var(--c-sys-color-content-primary);
   --c-notification-info-icon-color: var(--c-sys-color-content-info);
   --c-notification-info-title-color: var(--c-sys-color-content-primary);
   --c-notification-margin-bottom: var(--c-sys-space-7);
-  --c-notification-normal-bg: var(--c-sys-color-surface-overlay);
+  --c-notification-normal-background-color: var(--c-sys-color-surface-overlay);
   --c-notification-normal-border-color: var(--c-sys-color-border-default);
   --c-notification-normal-content-color: var(--c-sys-color-content-primary);
   --c-notification-normal-icon-color: var(--c-sys-color-content-primary);
@@ -40,7 +40,7 @@
   --c-notification-padding-left: var(--c-sys-space-7);
   --c-notification-padding-right: var(--c-sys-space-7);
   --c-notification-padding-top: var(--c-sys-space-7);
-  --c-notification-success-bg: var(--c-sys-color-surface-overlay);
+  --c-notification-success-background-color: var(--c-sys-color-surface-overlay);
   --c-notification-success-border-color: var(--c-sys-color-border-default);
   --c-notification-success-content-color: var(--c-sys-color-content-primary);
   --c-notification-success-icon-color: var(--c-sys-color-content-success);
@@ -48,18 +48,30 @@
   --c-notification-title-font-size: var(--c-font-size-title-1);
   --c-notification-title-font-weight: var(--c-sys-font-weight-medium);
   --c-notification-title-margin-bottom: var(--c-sys-space-2);
-  --c-notification-tonal-danger-bg: color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent);
-  --c-notification-tonal-default-bg: color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent);
-  --c-notification-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent);
-  --c-notification-tonal-success-bg: color-mix(in srgb, var(--c-sys-color-status-success) 12%, transparent);
-  --c-notification-tonal-warning-bg: color-mix(in srgb, var(--c-sys-color-status-warning) 12%, transparent);
+  --c-notification-tonal-danger-background-color: color-mix(in srgb, var(--c-sys-color-status-danger) 12%, transparent);
+  --c-notification-tonal-default-background-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-primary) 8%,
+    transparent
+  );
+  --c-notification-tonal-info-background-color: color-mix(in srgb, var(--c-sys-color-status-info) 12%, transparent);
+  --c-notification-tonal-success-background-color: color-mix(
+    in srgb,
+    var(--c-sys-color-status-success) 12%,
+    transparent
+  );
+  --c-notification-tonal-warning-background-color: color-mix(
+    in srgb,
+    var(--c-sys-color-status-warning) 12%,
+    transparent
+  );
   --c-notification-transition-duration: var(--c-sys-motion-duration-standard);
   --c-notification-transition-duration-enter: var(--c-transition-duration-4);
   --c-notification-transition-duration-leave: var(--c-sys-motion-duration-slow);
   --c-notification-transition-timing-function: var(--c-transition-timing-function-linear);
   --c-notification-transition-timing-function-enter: var(--c-transition-timing-function-overshoot);
   --c-notification-transition-timing-function-leave: var(--c-transition-timing-function-standard);
-  --c-notification-warning-bg: var(--c-sys-color-surface-overlay);
+  --c-notification-warning-background-color: var(--c-sys-color-surface-overlay);
   --c-notification-warning-border-color: var(--c-sys-color-border-default);
   --c-notification-warning-content-color: var(--c-sys-color-content-primary);
   --c-notification-warning-icon-color: var(--c-sys-color-content-warning);
@@ -74,11 +86,23 @@
 }
 
 :root[cedar-theme='dark'] {
-  --c-notification-default-default-bg: var(--c-gray-9);
+  --c-notification-default-default-background-color: var(--c-gray-9);
   --c-notification-default-default-color: var(--c-sys-color-content-on-bright);
-  --c-notification-tonal-danger-bg: color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent);
-  --c-notification-tonal-default-bg: color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent);
-  --c-notification-tonal-info-bg: color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent);
-  --c-notification-tonal-success-bg: color-mix(in srgb, var(--c-sys-color-status-success) 18%, transparent);
-  --c-notification-tonal-warning-bg: color-mix(in srgb, var(--c-sys-color-status-warning) 18%, transparent);
+  --c-notification-tonal-danger-background-color: color-mix(in srgb, var(--c-sys-color-status-danger) 18%, transparent);
+  --c-notification-tonal-default-background-color: color-mix(
+    in srgb,
+    var(--c-sys-color-content-on-dark) 12%,
+    transparent
+  );
+  --c-notification-tonal-info-background-color: color-mix(in srgb, var(--c-sys-color-status-info) 18%, transparent);
+  --c-notification-tonal-success-background-color: color-mix(
+    in srgb,
+    var(--c-sys-color-status-success) 18%,
+    transparent
+  );
+  --c-notification-tonal-warning-background-color: color-mix(
+    in srgb,
+    var(--c-sys-color-status-warning) 18%,
+    transparent
+  );
 }

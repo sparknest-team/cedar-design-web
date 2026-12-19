@@ -157,17 +157,17 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                   | Default / condition                           | Affected styles                                                                                                             |
-| ------------------------------------------ | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `--c-verification-code-cell-background`    | `var(--c-field-variant-outline-background)`   | `background`, `background-color`                                                                                            |
-| `--c-verification-code-cell-border-color`  | `var(--c-field-variant-outline-border-color)` | `border`, `border-color`                                                                                                    |
-| `--c-verification-code-cell-border-radius` | `var(--c-field-border-radius)`                | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--c-verification-code-cell-border-width`  | `var(--c-field-border-width)`                 | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `outline`, `padding-inline-start`            |
-| `--c-verification-code-cell-height`        | `initial`                                     | `height`                                                                                                                    |
-| `--c-verification-code-cell-max-width`     | `initial`                                     | `flex`                                                                                                                      |
-| `--c-verification-code-gutter`             | `var(--c-sys-space-2)`                        | `gap`                                                                                                                       |
-| `--c-verification-code-input-font-size`    | `initial`                                     | `font-size`                                                                                                                 |
-| `--c-verification-code-input-text-color`   | `var(--c-field-control-text-color)`           | `color`                                                                                                                     |
+| Variable                                      | Default / condition                               | Affected styles                                                                                                             |
+| --------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `--c-verification-code-cell-background-color` | `var(--c-field-variant-outline-background-color)` | `background`, `background-color`                                                                                            |
+| `--c-verification-code-cell-border-color`     | `var(--c-field-variant-outline-border-color)`     | `border`, `border-color`                                                                                                    |
+| `--c-verification-code-cell-border-radius`    | `var(--c-field-border-radius)`                    | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--c-verification-code-cell-border-width`     | `var(--c-field-border-width)`                     | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `outline`, `padding-inline-start`            |
+| `--c-verification-code-cell-height`           | `initial`                                         | `height`                                                                                                                    |
+| `--c-verification-code-cell-max-width`        | `initial`                                         | `flex`                                                                                                                      |
+| `--c-verification-code-gutter`                | `var(--c-sys-space-2)`                            | `gap`                                                                                                                       |
+| `--c-verification-code-input-font-size`       | `initial`                                         | `font-size`                                                                                                                 |
+| `--c-verification-code-input-text-color`      | `var(--c-field-control-text-color)`               | `color`                                                                                                                     |
 
 </div>
 
@@ -175,7 +175,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-verification-code-cell-background: var(--c-field-variant-outline-background);
+  --c-verification-code-cell-background-color: var(--c-field-variant-outline-background-color);
 }
 ```
 

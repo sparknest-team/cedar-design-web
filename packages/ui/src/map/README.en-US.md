@@ -172,43 +172,43 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                            | Default / condition               | Affected styles       |
-| ----------------------------------- | --------------------------------- | --------------------- |
-| `--c-map-locate-me-bg`              | `var(--c-color-bg-white)`         | `background`          |
-| `--c-map-locate-me-bottom`          | `var(--c-spacing-10)`             | `bottom`              |
-| `--c-map-locate-me-icon-size`       | `18px`                            | `height`, `width`     |
-| `--c-map-locate-me-left`            | `var(--c-sys-space-5)`            | `left`                |
-| `--c-map-locate-me-shadow-blur`     | `var(--c-sys-space-2)`            | `box-shadow`          |
-| `--c-map-locate-me-shadow-color`    | `var(--c-gray-10)`                | `box-shadow`          |
-| `--c-map-locate-me-size`            | `var(--c-size-6)`                 | `height`, `width`     |
-| `--c-map-poi-address-color`         | `var(--c-color-text-3)`           | `color`, `stroke`     |
-| `--c-map-poi-address-font-size`     | `var(--c-sys-font-size-xs)`       | `font-size`           |
-| `--c-map-poi-bg`                    | `var(--c-gray-10)`                | `background-color`    |
-| `--c-map-poi-border-radius`         | `var(--c-size-25)`                | `border-radius`       |
-| `--c-map-poi-edit-margin-left`      | `var(--c-sys-space-2)`            | `margin-inline-start` |
-| `--c-map-poi-name-color`            | `var(--c-color-white)`            | `color`               |
-| `--c-map-poi-name-font-size`        | `var(--c-sys-font-size-md)`       | `font-size`           |
-| `--c-map-poi-padding-x`             | `var(--c-sys-space-8)`            | `padding`             |
-| `--c-map-poi-padding-y`             | `var(--c-spacing-5)`              | `padding`             |
-| `--c-map-poi-translate-y`           | `-7px`                            | `transform`           |
-| `--c-map-position-current-right`    | `var(--c-size-10)`                | `right`               |
-| `--c-map-position-current-size`     | `var(--c-size-6)`                 | `height`, `width`     |
-| `--c-map-position-current-top`      | `var(--c-size-25)`                | `top`                 |
-| `--c-map-position-dot-margin-left`  | `calc(-1 * var(--c-sys-space-5))` | `margin-left`         |
-| `--c-map-position-dot-margin-top`   | `calc(-1 * var(--c-size-6))`      | `margin-top`          |
-| `--c-map-position-dot-size`         | `var(--c-size-6)`                 | `height`, `width`     |
-| `--c-map-search-box-padding-x`      | `var(--c-sys-space-5)`            | `padding`             |
-| `--c-map-search-box-padding-y`      | `7px`                             | `padding`             |
-| `--c-map-search-empty-padding`      | `var(--c-sys-space-7)`            | `padding`             |
-| `--c-map-search-item-address-color` | `var(--c-color-text-3)`           | `color`               |
-| `--c-map-search-item-name-color`    | `var(--c-color-text-1)`           | `color`               |
-| `--c-map-search-item-padding-x`     | `var(--c-sys-space-5)`            | `padding`             |
-| `--c-map-search-item-padding-y`     | `var(--c-sys-space-4)`            | `padding`             |
-| `--c-map-search-item-selected-bg`   | `var(--c-color-fill-1)`           | `background-color`    |
-| `--c-map-search-margin`             | `var(--c-sys-space-8)`            | `margin`              |
-| `--c-map-search-width`              | `230px`                           | `width`               |
-| `--c-map-tips-color`                | `var(--c-color-text-3)`           | `color`               |
-| `--c-map-tips-padding-y`            | `var(--c-spacing-5)`              | `padding`             |
+| Variable                                        | Default / condition               | Affected styles       |
+| ----------------------------------------------- | --------------------------------- | --------------------- |
+| `--c-map-locate-me-background-color`            | `var(--c-color-bg-white)`         | `background`          |
+| `--c-map-locate-me-bottom`                      | `var(--c-spacing-10)`             | `bottom`              |
+| `--c-map-locate-me-icon-size`                   | `18px`                            | `height`, `width`     |
+| `--c-map-locate-me-left`                        | `var(--c-sys-space-5)`            | `left`                |
+| `--c-map-locate-me-shadow-blur`                 | `var(--c-sys-space-2)`            | `box-shadow`          |
+| `--c-map-locate-me-shadow-color`                | `var(--c-gray-10)`                | `box-shadow`          |
+| `--c-map-locate-me-size`                        | `var(--c-size-6)`                 | `height`, `width`     |
+| `--c-map-poi-address-color`                     | `var(--c-color-text-3)`           | `color`, `stroke`     |
+| `--c-map-poi-address-font-size`                 | `var(--c-sys-font-size-xs)`       | `font-size`           |
+| `--c-map-poi-background-color`                  | `var(--c-gray-10)`                | `background-color`    |
+| `--c-map-poi-border-radius`                     | `var(--c-size-25)`                | `border-radius`       |
+| `--c-map-poi-edit-margin-left`                  | `var(--c-sys-space-2)`            | `margin-inline-start` |
+| `--c-map-poi-name-color`                        | `var(--c-color-white)`            | `color`               |
+| `--c-map-poi-name-font-size`                    | `var(--c-sys-font-size-md)`       | `font-size`           |
+| `--c-map-poi-padding-horizontal`                | `var(--c-sys-space-8)`            | `padding`             |
+| `--c-map-poi-padding-vertical`                  | `var(--c-spacing-5)`              | `padding`             |
+| `--c-map-poi-translate-y`                       | `-7px`                            | `transform`           |
+| `--c-map-position-current-right`                | `var(--c-size-10)`                | `right`               |
+| `--c-map-position-current-size`                 | `var(--c-size-6)`                 | `height`, `width`     |
+| `--c-map-position-current-top`                  | `var(--c-size-25)`                | `top`                 |
+| `--c-map-position-dot-margin-left`              | `calc(-1 * var(--c-sys-space-5))` | `margin-left`         |
+| `--c-map-position-dot-margin-top`               | `calc(-1 * var(--c-size-6))`      | `margin-top`          |
+| `--c-map-position-dot-size`                     | `var(--c-size-6)`                 | `height`, `width`     |
+| `--c-map-search-box-padding-horizontal`         | `var(--c-sys-space-5)`            | `padding`             |
+| `--c-map-search-box-padding-vertical`           | `7px`                             | `padding`             |
+| `--c-map-search-empty-padding`                  | `var(--c-sys-space-7)`            | `padding`             |
+| `--c-map-search-item-address-color`             | `var(--c-color-text-3)`           | `color`               |
+| `--c-map-search-item-name-color`                | `var(--c-color-text-1)`           | `color`               |
+| `--c-map-search-item-padding-horizontal`        | `var(--c-sys-space-5)`            | `padding`             |
+| `--c-map-search-item-padding-vertical`          | `var(--c-sys-space-4)`            | `padding`             |
+| `--c-map-search-item-selected-background-color` | `var(--c-color-fill-1)`           | `background-color`    |
+| `--c-map-search-margin`                         | `var(--c-sys-space-8)`            | `margin`              |
+| `--c-map-search-width`                          | `230px`                           | `width`               |
+| `--c-map-tips-color`                            | `var(--c-color-text-3)`           | `color`               |
+| `--c-map-tips-padding-vertical`                 | `var(--c-spacing-5)`              | `padding`             |
 
 </div>
 

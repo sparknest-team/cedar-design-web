@@ -95,16 +95,16 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                 | Default / condition                 | Affected styles                                                                 |
-| ---------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------- |
-| `--c-scrollbar-thumb-bar-bg-color`       | `var(--c-sys-color-border-subtle)`  | `background-color`                                                              |
-| `--c-scrollbar-thumb-bar-bg-color-hover` | `var(--c-sys-color-border-default)` | `background-color`                                                              |
-| `--c-scrollbar-thumb-bar-border-radius`  | `6px`                               | `border-radius`                                                                 |
-| `--c-scrollbar-thumb-bar-size`           | `9px`                               | `height`, `margin`, `width`                                                     |
-| `--c-scrollbar-track-bg-color`           | `var(--c-sys-color-surface-muted)`  | `background-color`                                                              |
-| `--c-scrollbar-track-border-color`       | `var(--c-sys-color-border-subtle)`  | `border-bottom`, `border-left`, `border-right`, `border-top`                    |
-| `--c-scrollbar-track-border-size`        | `1px`                               | `border-bottom`, `border-left`, `border-right`, `border-top`, `margin`, `right` |
-| `--c-scrollbar-track-size`               | `15px`                              | `height`, `margin`, `width`                                                     |
+| Variable                                         | Default / condition                 | Affected styles                                                                 |
+| ------------------------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------- |
+| `--c-scrollbar-thumb-bar-background-color`       | `var(--c-sys-color-border-subtle)`  | `background-color`                                                              |
+| `--c-scrollbar-thumb-bar-background-color-hover` | `var(--c-sys-color-border-default)` | `background-color`                                                              |
+| `--c-scrollbar-thumb-bar-border-radius`          | `6px`                               | `border-radius`                                                                 |
+| `--c-scrollbar-thumb-bar-size`                   | `9px`                               | `height`, `margin`, `width`                                                     |
+| `--c-scrollbar-track-background-color`           | `var(--c-sys-color-surface-muted)`  | `background-color`                                                              |
+| `--c-scrollbar-track-border-color`               | `var(--c-sys-color-border-subtle)`  | `border-bottom`, `border-left`, `border-right`, `border-top`                    |
+| `--c-scrollbar-track-border-size`                | `1px`                               | `border-bottom`, `border-left`, `border-right`, `border-top`, `margin`, `right` |
+| `--c-scrollbar-track-size`                       | `15px`                              | `height`, `margin`, `width`                                                     |
 
 </div>
 
@@ -112,7 +112,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-scrollbar-thumb-bar-bg-color: var(--c-sys-color-border-subtle);
+  --c-scrollbar-thumb-bar-background-color: var(--c-sys-color-border-subtle);
 }
 ```
 

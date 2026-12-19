@@ -660,43 +660,43 @@ const useFormItem = (data: {
 | `--c-form-size-xs-height` | `var(--c-size-xs)` | `line-height`, `min-height` |
 | `--c-form-size-xs-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
 | `--c-form-size-xs-label-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
-| `--c-form-status-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | 组件样式 |
+| `--c-form-status-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | 组件样式 |
 | `--c-form-status-danger-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-danger-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-danger-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-danger-focus-border-color` | `var(--c-sys-color-content-danger)` | 组件样式 |
 | `--c-form-status-danger-focus-shadow-color` | `var(--c-color-danger-light-2)` | 组件样式 |
 | `--c-form-status-danger-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-danger-hover-bg` | `var(--c-color-danger-light-2)` | 组件样式 |
+| `--c-form-status-danger-hover-background-color` | `var(--c-color-danger-light-2)` | 组件样式 |
 | `--c-form-status-danger-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-danger-tip-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-form-status-danger-tip-text-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-form-status-success-bg` | `var(--c-color-fill-2)` | 组件样式 |
+| `--c-form-status-success-background-color` | `var(--c-color-fill-2)` | 组件样式 |
 | `--c-form-status-success-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-success-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-success-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-success-focus-border-color` | `var(--c-sys-color-content-success)` | 组件样式 |
 | `--c-form-status-success-focus-shadow-color` | `var(--c-color-success-light-2)` | 组件样式 |
 | `--c-form-status-success-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-success-hover-bg` | `var(--c-color-fill-3)` | 组件样式 |
+| `--c-form-status-success-hover-background-color` | `var(--c-color-fill-3)` | 组件样式 |
 | `--c-form-status-success-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-success-tip-icon-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-form-status-success-tip-text-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-form-status-validating-bg` | `var(--c-color-fill-2)` | 组件样式 |
+| `--c-form-status-validating-background-color` | `var(--c-color-fill-2)` | 组件样式 |
 | `--c-form-status-validating-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-validating-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-validating-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-validating-focus-border-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
 | `--c-form-status-validating-focus-shadow-color` | `var(--c-color-primary-light-2)` | 组件样式 |
 | `--c-form-status-validating-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-validating-hover-bg` | `var(--c-color-fill-3)` | 组件样式 |
+| `--c-form-status-validating-hover-background-color` | `var(--c-color-fill-3)` | 组件样式 |
 | `--c-form-status-validating-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-validating-tip-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-form-status-validating-tip-text-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-form-status-warning-bg` | `var(--c-color-warning-light-1)` | 组件样式 |
+| `--c-form-status-warning-background-color` | `var(--c-color-warning-light-1)` | 组件样式 |
 | `--c-form-status-warning-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-warning-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-warning-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-warning-focus-border-color` | `var(--c-sys-color-content-warning)` | 组件样式 |
 | `--c-form-status-warning-focus-shadow-color` | `var(--c-color-warning-light-2)` | 组件样式 |
 | `--c-form-status-warning-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-warning-hover-bg` | `var(--c-color-warning-light-2)` | 组件样式 |
+| `--c-form-status-warning-hover-background-color` | `var(--c-color-warning-light-2)` | 组件样式 |
 | `--c-form-status-warning-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-warning-tip-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-form-status-warning-tip-text-color` | `var(--c-sys-color-content-warning)` | `color` |

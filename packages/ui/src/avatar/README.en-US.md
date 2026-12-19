@@ -172,40 +172,40 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                   | Default / condition                                         | Affected styles                             |
-| ------------------------------------------ | ----------------------------------------------------------- | ------------------------------------------- |
-| `--c-avatar-bg`                            | `var(--c-color-fill-4)`                                     | `background-color`                          |
-| `--c-avatar-border-color`                  | `var(--c-sys-color-surface-default)`                        | `border`                                    |
-| `--c-avatar-border-width`                  | `2px`                                                       | `border`                                    |
-| `--c-avatar-circle-border-radius`          | `50%`                                                       | `border-radius`                             |
-| `--c-avatar-font-size-max-count`           | `20px`                                                      | `font-size`                                 |
-| `--c-avatar-font-size-text`                | `20px`                                                      | `font-size`                                 |
-| `--c-avatar-font-weight-text`              | `500`                                                       | `font-weight`                               |
-| `--c-avatar-group-item-border`             | `var(--c-sys-color-surface-default)`                        | `border`                                    |
-| `--c-avatar-group-item-border-width`       | `2px`                                                       | `border`                                    |
-| `--c-avatar-group-offset`                  | `-10px`                                                     | `margin-block-start`, `margin-inline-start` |
-| `--c-avatar-group-popover-item-spacing`    | `8px`                                                       | `gap`                                       |
-| `--c-avatar-hover-transform`               | `scale(1.1)`                                                | `transform`                                 |
-| `--c-avatar-max-count-text-color`          | `var(--c-sys-color-content-primary)`                        | `color`                                     |
-| `--c-avatar-motion-duration`               | `0.2s`                                                      | `transition`                                |
-| `--c-avatar-size-default`                  | `40px`                                                      | `height`, `width`                           |
-| `--c-avatar-size-trigger-button`           | `20px`                                                      | `height`, `width`                           |
-| `--c-avatar-size-trigger-icon`             | `12px`                                                      | `font-size`                                 |
-| `--c-avatar-spacing-trigger-button-bottom` | `4px`                                                       | `bottom`                                    |
-| `--c-avatar-spacing-trigger-button-right`  | `4px`                                                       | `inset-inline-end`                          |
-| `--c-avatar-square-border-radius`          | `4px`                                                       | `border-radius`                             |
-| `--c-avatar-text-color`                    | `var(--c-sys-color-content-primary)`                        | `color`                                     |
-| `--c-avatar-text-padding-inline`           | `4px`                                                       | `padding-inline`                            |
-| `--c-avatar-trigger-button-bg`             | `var(--c-color-fill-2)`                                     | `background-color`                          |
-| `--c-avatar-trigger-button-bg-hover`       | `var(--c-color-fill-3)`                                     | `background-color`                          |
-| `--c-avatar-trigger-button-border-radius`  | `50%`                                                       | `border-radius`                             |
-| `--c-avatar-trigger-icon-button`           | `var(--c-sys-color-content-primary)`                        | `color`                                     |
-| `--c-avatar-trigger-overlay-bg`            | `color-mix(in srgb, var(--c-color-black) 60%, transparent)` | `background-color`                          |
-| `--c-avatar-trigger-overlay-font-size`     | `16px`                                                      | `font-size`                                 |
-| `--c-avatar-trigger-overlay-icon`          | `var(--c-sys-color-content-on-dark)`                        | `color`                                     |
-| `--c-avatar-z-index-overlay`               | `0`                                                         | `z-index`                                   |
-| `--c-avatar-z-index-overlay-hover`         | `2`                                                         | `z-index`                                   |
-| `--c-avatar-z-index-trigger`               | `1`                                                         | `z-index`                                   |
+| Variable                                           | Default / condition                                         | Affected styles                             |
+| -------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
+| `--c-avatar-background-color`                      | `var(--c-color-fill-4)`                                     | `background-color`                          |
+| `--c-avatar-border-color`                          | `var(--c-sys-color-surface-default)`                        | `border`                                    |
+| `--c-avatar-border-width`                          | `2px`                                                       | `border`                                    |
+| `--c-avatar-circle-border-radius`                  | `50%`                                                       | `border-radius`                             |
+| `--c-avatar-font-size-max-count`                   | `20px`                                                      | `font-size`                                 |
+| `--c-avatar-font-size-text`                        | `20px`                                                      | `font-size`                                 |
+| `--c-avatar-font-weight-text`                      | `500`                                                       | `font-weight`                               |
+| `--c-avatar-group-item-border`                     | `var(--c-sys-color-surface-default)`                        | `border`                                    |
+| `--c-avatar-group-item-border-width`               | `2px`                                                       | `border`                                    |
+| `--c-avatar-group-offset`                          | `-10px`                                                     | `margin-block-start`, `margin-inline-start` |
+| `--c-avatar-group-popover-item-spacing`            | `8px`                                                       | `gap`                                       |
+| `--c-avatar-hover-transform`                       | `scale(1.1)`                                                | `transform`                                 |
+| `--c-avatar-max-count-text-color`                  | `var(--c-sys-color-content-primary)`                        | `color`                                     |
+| `--c-avatar-motion-duration`                       | `0.2s`                                                      | `transition`                                |
+| `--c-avatar-size-default`                          | `40px`                                                      | `height`, `width`                           |
+| `--c-avatar-size-trigger-button`                   | `20px`                                                      | `height`, `width`                           |
+| `--c-avatar-size-trigger-icon`                     | `12px`                                                      | `font-size`                                 |
+| `--c-avatar-spacing-trigger-button-bottom`         | `4px`                                                       | `bottom`                                    |
+| `--c-avatar-spacing-trigger-button-right`          | `4px`                                                       | `inset-inline-end`                          |
+| `--c-avatar-square-border-radius`                  | `4px`                                                       | `border-radius`                             |
+| `--c-avatar-text-color`                            | `var(--c-sys-color-content-primary)`                        | `color`                                     |
+| `--c-avatar-text-padding-inline`                   | `4px`                                                       | `padding-inline`                            |
+| `--c-avatar-trigger-button-background-color`       | `var(--c-color-fill-2)`                                     | `background-color`                          |
+| `--c-avatar-trigger-button-background-color-hover` | `var(--c-color-fill-3)`                                     | `background-color`                          |
+| `--c-avatar-trigger-button-border-radius`          | `50%`                                                       | `border-radius`                             |
+| `--c-avatar-trigger-icon-button`                   | `var(--c-sys-color-content-primary)`                        | `color`                                     |
+| `--c-avatar-trigger-overlay-background-color`      | `color-mix(in srgb, var(--c-color-black) 60%, transparent)` | `background-color`                          |
+| `--c-avatar-trigger-overlay-font-size`             | `16px`                                                      | `font-size`                                 |
+| `--c-avatar-trigger-overlay-icon`                  | `var(--c-sys-color-content-on-dark)`                        | `color`                                     |
+| `--c-avatar-z-index-overlay`                       | `0`                                                         | `z-index`                                   |
+| `--c-avatar-z-index-overlay-hover`                 | `2`                                                         | `z-index`                                   |
+| `--c-avatar-z-index-trigger`                       | `1`                                                         | `z-index`                                   |
 
 </div>
 

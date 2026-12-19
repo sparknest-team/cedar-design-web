@@ -48,7 +48,7 @@
   padding: var(~'--c-notification-padding-top') var(~'--c-notification-padding-right')
     var(~'--c-notification-padding-bottom') var(~'--c-notification-padding-left');
   overflow: hidden;
-  background-color: var(~'--c-notification-normal-bg');
+  background-color: var(~'--c-notification-normal-background-color');
   border: var(~'--c-notification-border-width') var(~'--c-notification-border-style')
     var(~'--c-notification-normal-border-color');
   border-radius: var(~'--c-notification-border-radius');
@@ -70,7 +70,7 @@
 
   &-info {
     color: var(--c-notification-info-content-color);
-    background-color: var(~'--c-notification-info-bg');
+    background-color: var(~'--c-notification-info-background-color');
     border-color: var(~'--c-notification-info-border-color');
   }
 
@@ -80,7 +80,7 @@
 
   &-success {
     color: var(--c-notification-success-content-color);
-    background-color: var(~'--c-notification-success-bg');
+    background-color: var(~'--c-notification-success-background-color');
     border-color: var(~'--c-notification-success-border-color');
   }
 
@@ -90,7 +90,7 @@
 
   &-warning {
     color: var(--c-notification-warning-content-color);
-    background-color: var(~'--c-notification-warning-bg');
+    background-color: var(~'--c-notification-warning-background-color');
     border-color: var(~'--c-notification-warning-border-color');
   }
 
@@ -100,7 +100,7 @@
 
   &-danger {
     color: var(--c-notification-danger-content-color);
-    background-color: var(~'--c-notification-danger-bg');
+    background-color: var(~'--c-notification-danger-background-color');
     border-color: var(~'--c-notification-danger-border-color');
   }
 
@@ -288,12 +288,12 @@
     .standard-surface(@palette);
   }
   .c-notification-@{status}.c-notification--variant-text {
-    background-color: var(--c-notification-normal-bg);
+    background-color: var(--c-notification-normal-background-color);
     color: @accent;
     border-color: transparent;
   }
   .c-notification-@{status}.c-notification--variant-outline {
-    background-color: var(--c-notification-normal-bg);
+    background-color: var(--c-notification-normal-background-color);
     color: @accent;
     border-color: @accent;
   }

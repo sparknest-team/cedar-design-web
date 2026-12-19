@@ -261,7 +261,7 @@ import { Upload, type UploadInstance, type UploadProps } from '@cedar-design/ui-
 
 `UploadFileItem.duration?: number` uses seconds, displayed as mm:ss / h:mm:ss; unknown/invalid durations are hidden. Metadata reads local File objects only, waits at most 5 seconds and cleans temporary resources. Business code supplies remote durations. Video previews use popupContainer.
 
-Duration-badge variables: `--c-upload-duration-background: var(--c-sys-color-surface-tooltip)`, `--c-upload-duration-color: var(--c-sys-color-content-on-dark)`, `--c-upload-duration-radius: var(--c-sys-radius-sm)`, `--c-upload-duration-padding: var(--c-sys-space-1) var(--c-sys-space-2)`, `--c-upload-duration-font-size: var(--c-sys-font-size-sm)`.
+Duration-badge variables: `--c-upload-duration-background-color: var(--c-sys-color-surface-tooltip)`, `--c-upload-duration-color: var(--c-sys-color-content-on-dark)`, `--c-upload-duration-border-radius: var(--c-sys-radius-sm)`, `--c-upload-duration-padding: var(--c-sys-space-1) var(--c-sys-space-2)`, `--c-upload-duration-font-size: var(--c-sys-font-size-sm)`.
 
 ### Async operation feedback
 
@@ -285,20 +285,20 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | ----------------------------------------- | ------------------------------------------- | ------------------------------- |
 | `--c-upload-action-size`                  | `var(--c-sys-control-touch-target)`         | `height`, `width`               |
 | `--c-upload-active-color`                 | `var(--c-sys-color-action-primary)`         | `accent-color`, `border-color`  |
-| `--c-upload-background`                   | `var(--c-sys-color-surface-default)`        | `background`                    |
+| `--c-upload-background-color`             | `var(--c-sys-color-surface-default)`        | `background`                    |
 | `--c-upload-border-color`                 | `var(--c-sys-color-border-default)`         | `border`                        |
 | `--c-upload-border-radius`                | `var(--c-sys-radius-md)`                    | `border-radius`                 |
 | `--c-upload-card-size`                    | `calc(var(--c-sys-control-height-md) * 2)`  | `height`, `min-height`, `width` |
 | `--c-upload-disabled-opacity`             | `0.56`                                      | `opacity`                       |
-| `--c-upload-duration-background`          | `var(--c-sys-color-surface-tooltip)`        | `background`                    |
+| `--c-upload-duration-background-color`    | `var(--c-sys-color-surface-tooltip)`        | `background`                    |
 | `--c-upload-duration-color`               | `var(--c-sys-color-content-on-dark)`        | `color`                         |
 | `--c-upload-duration-font-size`           | `var(--c-sys-font-size-sm)`                 | `font-size`                     |
 | `--c-upload-duration-padding`             | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding`                       |
-| `--c-upload-duration-radius`              | `var(--c-sys-radius-sm)`                    | `border-radius`                 |
+| `--c-upload-duration-border-radius`       | `var(--c-sys-radius-sm)`                    | `border-radius`                 |
 | `--c-upload-error-color`                  | `var(--c-sys-color-content-danger)`         | `color`                         |
 | `--c-upload-font-size`                    | `var(--c-sys-font-size-md)`                 | `font-size`                     |
 | `--c-upload-gap`                          | `var(--c-sys-space-4)`                      | `gap`                           |
-| `--c-upload-hover-background`             | `var(--c-sys-color-state-hover)`            | `background`                    |
+| `--c-upload-hover-background-color`       | `var(--c-sys-color-state-hover)`            | `background`                    |
 | `--c-upload-item-min-height`              | `var(--c-sys-control-height-md)`            | `min-height`                    |
 | `--c-upload-item-padding`                 | `var(--c-sys-space-4)`                      | `padding`                       |
 | `--c-upload-progress-height`              | `var(--c-sys-space-2)`                      | `height`                        |

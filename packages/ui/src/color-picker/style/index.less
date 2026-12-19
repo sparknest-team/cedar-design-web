@@ -7,7 +7,7 @@
   font: inherit;
   align-items: center;
   box-sizing: border-box;
-  background-color: var(~'--c-color-picker-input-bg-color');
+  background-color: var(~'--c-color-picker-input-background-color');
   border-radius: var(~'--c-color-picker-input-border-radius');
 
   &__border,
@@ -61,13 +61,13 @@
   }
 
   &--variant-outline {
-    background-color: var(--c-field-variant-outline-background);
+    background-color: var(--c-field-variant-outline-background-color);
     > .c-color-picker__border {
       border-color: var(--c-field-variant-outline-border-color);
     }
 
     &:hover:not(.c-color-picker-disabled) {
-      background-color: var(--c-field-variant-outline-background);
+      background-color: var(--c-field-variant-outline-background-color);
       > .c-color-picker__border-state {
         opacity: 1;
         border-color: var(--c-field-variant-outline-border-color-hover);
@@ -81,7 +81,7 @@
   }
 
   &--variant-filled:is(.c-color-picker--open, :focus-visible):not(.c-color-picker-disabled) {
-    background-color: var(--c-field-variant-filled-background-focus);
+    background-color: var(--c-field-variant-filled-background-color-focus);
     > .c-color-picker__border-state {
       opacity: 1;
       border: 0;
@@ -144,14 +144,14 @@
   }
 
   &&-disabled {
-    background-color: var(~'--c-color-picker-input-bg-color');
+    background-color: var(~'--c-color-picker-input-background-color');
     cursor: not-allowed;
     > .c-color-picker__border-state {
       opacity: 0;
     }
 
     &.c-color-picker--variant-outline {
-      background-color: var(--c-field-variant-outline-background);
+      background-color: var(--c-field-variant-outline-background-color);
       > .c-color-picker__border {
         border-color: var(--c-field-variant-outline-border-color-disabled);
       }
@@ -174,7 +174,7 @@
       background-color: color-mix(
         in srgb,
         var(~'--c-color-picker-status-@{status}-color') 10%,
-        var(~'--c-color-picker-input-bg-color')
+        var(~'--c-color-picker-input-background-color')
       );
       > .c-color-picker__border,
       > .c-color-picker__border-state {
@@ -183,7 +183,7 @@
       }
 
       &.c-color-picker--variant-outline {
-        background-color: var(--c-field-variant-outline-background);
+        background-color: var(--c-field-variant-outline-background-color);
       }
 
       &.c-color-picker--variant-standard {
@@ -209,7 +209,7 @@
 
 .c-color-picker-panel {
   width: var(~'--c-color-picker-panel-width');
-  background-color: var(~'--c-color-picker-panel-bg-color');
+  background-color: var(~'--c-color-picker-panel-background-color');
   border-radius: var(~'--c-color-picker-panel-border-radius');
   box-shadow: var(~'--c-color-picker-panel-box-shadow');
 
@@ -294,7 +294,7 @@
       .c-selection-field,
       .c-input-wrapper {
         margin-inline-end: 0;
-        padding: 0 var(~'--c-color-picker-panel-input-padding-x');
+        padding: 0 var(~'--c-color-picker-panel-input-padding-horizontal');
       }
 
       .c-input-suffix,

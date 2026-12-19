@@ -213,7 +213,7 @@ describe('Scheduler pointer interaction', () => {
     wrappers.push(wrapper)
     expect(wrapper.classes()).toContain('c-scheduler__event--static')
     expect(wrapper.classes()).toContain('c-scheduler__event--pattern-diagonal-stripes')
-    expect(wrapper.attributes('style')).toContain('--c-scheduler-event-background: #f0fff4')
+    expect(wrapper.attributes('style')).toContain('--c-scheduler-event-background-color: #f0fff4')
     expect(wrapper.attributes('style')).toContain('--c-scheduler-event-accent-color: #f53f3f')
     await wrapper.setProps({
       event: { ...event, readonly: false },

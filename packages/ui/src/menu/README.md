@@ -255,7 +255,7 @@ import {
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-menu-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-menu-bg` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-menu-background-color` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-menu-border-color` | `var(--c-color-fill-3)` | `background-color`, `border`, `border-top` |
 | `--c-menu-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-menu-border-width` | `var(--c-sys-popup-border-width)` | `border` |
@@ -267,11 +267,11 @@ import {
 | `--c-menu-group-title-padding-horizontal` | `var(--c-sys-space-5)` | `padding` |
 | `--c-menu-group-title-text-color` | `var(--c-color-text-3)` | `color` |
 | `--c-menu-max-height` | `var(--c-size-50)` | `max-height` |
-| `--c-menu-option-bg` | `transparent` | `background-color` |
-| `--c-menu-option-bg-disabled` | `transparent` | `background-color` |
-| `--c-menu-option-bg-hover` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-menu-option-bg-selected` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-menu-option-bg-selected-hover` | `var(--c-menu-option-bg-selected)` | `background-color` |
+| `--c-menu-option-background-color` | `transparent` | `background-color` |
+| `--c-menu-option-background-color-disabled` | `transparent` | `background-color` |
+| `--c-menu-option-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-menu-option-background-color-selected` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-menu-option-background-color-selected-hover` | `var(--c-menu-option-background-color-selected)` | `background-color` |
 | `--c-menu-option-font-weight-selected` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-menu-option-height` | `var(--c-size-9)` | `line-height` |
 | `--c-menu-option-icon-margin-right` | `var(--c-sys-space-4)` | `margin-inline-end` |
@@ -299,4 +299,4 @@ import {
 
 ### 选项状态颜色
 
-通过 `--c-menu-option-bg-selected` 设置选中背景，`--c-menu-option-bg-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。
+通过 `--c-menu-option-background-color-selected` 设置选中背景，`--c-menu-option-background-color-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。

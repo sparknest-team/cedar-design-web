@@ -86,55 +86,55 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                | Default / condition                                                                          | Affected styles                                                   |
-| --------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `--c-section-accent-color`              | `var(--c-sys-color-action-primary)`                                                          | `background`, `background-color`, `border`, `border-inline-start` |
-| `--c-section-after-gap`                 | `24px`                                                                                       | `margin-block`, `padding-block-start`                             |
-| `--c-section-before-gap`                | `32px`                                                                                       | `padding-block-start`                                             |
-| `--c-section-card-background`           | `var(--c-sys-color-surface-default)`                                                         | `background-color`                                                |
-| `--c-section-card-box-shadow`           | `var(--c-sys-surface-card-shadow)`                                                           | `box-shadow`                                                      |
-| `--c-section-card-padding`              | `16px`                                                                                       | `padding`                                                         |
-| `--c-section-card-radius`               | `var(--c-sys-surface-card-radius)`                                                           | `border-radius`                                                   |
-| `--c-section-content-size`              | `14px`                                                                                       | `font-size`                                                       |
-| `--c-section-description-color`         | `var(--c-sys-color-content-secondary)`                                                       | `color`                                                           |
-| `--c-section-description-gap`           | `4px`                                                                                        | `margin-block-start`                                              |
-| `--c-section-description-line-height`   | `20px`                                                                                       | `line-height`                                                     |
-| `--c-section-description-size`          | `13px`                                                                                       | `font-size`                                                       |
-| `--c-section-divider-color`             | `var(--c-sys-color-border-default)`                                                          | `border-block-start`                                              |
-| `--c-section-divider-width`             | `var(--c-sys-surface-card-border-width)`                                                     | `border`, `border-block-start`, `border-radius`                   |
-| `--c-section-header-gap`                | `16px`                                                                                       | `margin-block-start`                                              |
-| `--c-section-heading-gap`               | `16px`                                                                                       | `margin-inline-start`                                             |
-| `--c-section-heading-size-step`         | `1px`                                                                                        | `font-size`, `line-height`                                        |
-| `--c-section-marker-gap`                | `12px`                                                                                       | `padding-inline-end`, `padding-inline-start`, `row-gap`           |
-| `--c-section-marker-height`             | `calc(100% - 1lh + 1em)`                                                                     | `height`                                                          |
-| `--c-section-marker-radius`             | `2px`                                                                                        | `border-radius`                                                   |
-| `--c-section-marker-width`              | `3px`                                                                                        | `border-inline-start`, `padding-inline-start`, `width`            |
-| `--c-section-outline-color`             | `var(--c-sys-color-border-default)`                                                          | `border`                                                          |
-| `--c-section-size-lg-card-padding`      | `20px`                                                                                       | `padding`                                                         |
-| `--c-section-size-lg-header-gap`        | `20px`                                                                                       | `margin-block-start`                                              |
-| `--c-section-size-lg-marker-height`     | `calc(100% - 1lh + 1em)`                                                                     | `height`                                                          |
-| `--c-section-size-lg-title-line-height` | `28px`                                                                                       | `line-height`                                                     |
-| `--c-section-size-lg-title-size`        | `16px`                                                                                       | `font-size`                                                       |
-| `--c-section-size-sm-card-padding`      | `12px`                                                                                       | `padding`                                                         |
-| `--c-section-size-sm-header-gap`        | `12px`                                                                                       | `margin-block-start`                                              |
-| `--c-section-size-sm-marker-height`     | `calc(100% - 1lh + 1em)`                                                                     | `height`                                                          |
-| `--c-section-size-sm-title-line-height` | `20px`                                                                                       | `line-height`                                                     |
-| `--c-section-size-sm-title-size`        | `16px`                                                                                       | `font-size`                                                       |
-| `--c-section-size-xl-card-padding`      | `24px`                                                                                       | `padding`                                                         |
-| `--c-section-size-xl-header-gap`        | `24px`                                                                                       | `margin-block-start`                                              |
-| `--c-section-size-xl-marker-height`     | `calc(100% - 1lh + 1em)`                                                                     | `height`                                                          |
-| `--c-section-size-xl-title-line-height` | `32px`                                                                                       | `line-height`                                                     |
-| `--c-section-size-xl-title-size`        | `16px`                                                                                       | `font-size`                                                       |
-| `--c-section-size-xs-card-padding`      | `8px`                                                                                        | `padding`                                                         |
-| `--c-section-size-xs-header-gap`        | `8px`                                                                                        | `margin-block-start`                                              |
-| `--c-section-size-xs-marker-height`     | `calc(100% - 1lh + 1em)`                                                                     | `height`                                                          |
-| `--c-section-size-xs-title-line-height` | `18px`                                                                                       | `line-height`                                                     |
-| `--c-section-size-xs-title-size`        | `16px`                                                                                       | `font-size`                                                       |
-| `--c-section-title-color`               | `var(--c-sys-color-content-primary)`                                                         | `color`                                                           |
-| `--c-section-title-line-height`         | `24px`                                                                                       | `line-height`                                                     |
-| `--c-section-title-size`                | `16px`                                                                                       | `font-size`                                                       |
-| `--c-section-title-weight`              | `600`                                                                                        | `font-weight`                                                     |
-| `--c-section-tonal-background`          | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-section-card-background))` | `background-color`                                                |
+| Variable                                | Default / condition                                                                                | Affected styles                                                   |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `--c-section-accent-color`              | `var(--c-sys-color-action-primary)`                                                                | `background`, `background-color`, `border`, `border-inline-start` |
+| `--c-section-after-gap`                 | `24px`                                                                                             | `margin-block`, `padding-block-start`                             |
+| `--c-section-before-gap`                | `32px`                                                                                             | `padding-block-start`                                             |
+| `--c-section-card-background-color`     | `var(--c-sys-color-surface-default)`                                                               | `background-color`                                                |
+| `--c-section-card-box-shadow`           | `var(--c-sys-surface-card-shadow)`                                                                 | `box-shadow`                                                      |
+| `--c-section-card-padding`              | `16px`                                                                                             | `padding`                                                         |
+| `--c-section-card-border-radius`        | `var(--c-sys-surface-card-radius)`                                                                 | `border-radius`                                                   |
+| `--c-section-content-size`              | `14px`                                                                                             | `font-size`                                                       |
+| `--c-section-description-color`         | `var(--c-sys-color-content-secondary)`                                                             | `color`                                                           |
+| `--c-section-description-gap`           | `4px`                                                                                              | `margin-block-start`                                              |
+| `--c-section-description-line-height`   | `20px`                                                                                             | `line-height`                                                     |
+| `--c-section-description-size`          | `13px`                                                                                             | `font-size`                                                       |
+| `--c-section-divider-color`             | `var(--c-sys-color-border-default)`                                                                | `border-block-start`                                              |
+| `--c-section-divider-width`             | `var(--c-sys-surface-card-border-width)`                                                           | `border`, `border-block-start`, `border-radius`                   |
+| `--c-section-header-gap`                | `16px`                                                                                             | `margin-block-start`                                              |
+| `--c-section-heading-gap`               | `16px`                                                                                             | `margin-inline-start`                                             |
+| `--c-section-heading-size-step`         | `1px`                                                                                              | `font-size`, `line-height`                                        |
+| `--c-section-marker-gap`                | `12px`                                                                                             | `padding-inline-end`, `padding-inline-start`, `row-gap`           |
+| `--c-section-marker-height`             | `calc(100% - 1lh + 1em)`                                                                           | `height`                                                          |
+| `--c-section-marker-border-radius`      | `2px`                                                                                              | `border-radius`                                                   |
+| `--c-section-marker-width`              | `3px`                                                                                              | `border-inline-start`, `padding-inline-start`, `width`            |
+| `--c-section-outline-color`             | `var(--c-sys-color-border-default)`                                                                | `border`                                                          |
+| `--c-section-size-lg-card-padding`      | `20px`                                                                                             | `padding`                                                         |
+| `--c-section-size-lg-header-gap`        | `20px`                                                                                             | `margin-block-start`                                              |
+| `--c-section-size-lg-marker-height`     | `calc(100% - 1lh + 1em)`                                                                           | `height`                                                          |
+| `--c-section-size-lg-title-line-height` | `28px`                                                                                             | `line-height`                                                     |
+| `--c-section-size-lg-title-size`        | `16px`                                                                                             | `font-size`                                                       |
+| `--c-section-size-sm-card-padding`      | `12px`                                                                                             | `padding`                                                         |
+| `--c-section-size-sm-header-gap`        | `12px`                                                                                             | `margin-block-start`                                              |
+| `--c-section-size-sm-marker-height`     | `calc(100% - 1lh + 1em)`                                                                           | `height`                                                          |
+| `--c-section-size-sm-title-line-height` | `20px`                                                                                             | `line-height`                                                     |
+| `--c-section-size-sm-title-size`        | `16px`                                                                                             | `font-size`                                                       |
+| `--c-section-size-xl-card-padding`      | `24px`                                                                                             | `padding`                                                         |
+| `--c-section-size-xl-header-gap`        | `24px`                                                                                             | `margin-block-start`                                              |
+| `--c-section-size-xl-marker-height`     | `calc(100% - 1lh + 1em)`                                                                           | `height`                                                          |
+| `--c-section-size-xl-title-line-height` | `32px`                                                                                             | `line-height`                                                     |
+| `--c-section-size-xl-title-size`        | `16px`                                                                                             | `font-size`                                                       |
+| `--c-section-size-xs-card-padding`      | `8px`                                                                                              | `padding`                                                         |
+| `--c-section-size-xs-header-gap`        | `8px`                                                                                              | `margin-block-start`                                              |
+| `--c-section-size-xs-marker-height`     | `calc(100% - 1lh + 1em)`                                                                           | `height`                                                          |
+| `--c-section-size-xs-title-line-height` | `18px`                                                                                             | `line-height`                                                     |
+| `--c-section-size-xs-title-size`        | `16px`                                                                                             | `font-size`                                                       |
+| `--c-section-title-color`               | `var(--c-sys-color-content-primary)`                                                               | `color`                                                           |
+| `--c-section-title-line-height`         | `24px`                                                                                             | `line-height`                                                     |
+| `--c-section-title-size`                | `16px`                                                                                             | `font-size`                                                       |
+| `--c-section-title-weight`              | `600`                                                                                              | `font-weight`                                                     |
+| `--c-section-tonal-background-color`    | `color-mix(in srgb, var(--c-sys-color-surface-muted) 60%, var(--c-section-card-background-color))` | `background-color`                                                |
 
 </div>
 

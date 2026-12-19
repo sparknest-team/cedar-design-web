@@ -82,7 +82,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                        | Default / condition                      | Affected styles |
 | ------------------------------- | ---------------------------------------- | --------------- |
-| `--c-paper-background`          | `var(--c-sys-color-surface-default)`     | `background`    |
+| `--c-paper-background-color`    | `var(--c-sys-color-surface-default)`     | `background`    |
 | `--c-paper-border-color`        | `var(--c-sys-surface-card-border-color)` | `border`        |
 | `--c-paper-border-radius`       | `var(--c-sys-surface-card-radius)`       | `border-radius` |
 | `--c-paper-border-width`        | `var(--c-sys-surface-card-border-width)` | `border`        |
@@ -95,7 +95,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-paper-background: var(--c-sys-color-surface-default);
+  --c-paper-background-color: var(--c-sys-color-surface-default);
 }
 ```
 

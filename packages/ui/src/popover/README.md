@@ -86,7 +86,7 @@ Maple 暗色保留圆角 2px，阴影保留平台差异。内容与箭头共用�
 | `--c-popover-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
 | `--c-popover-arrow-z-index` | `1` | `z-index` |
 | `--c-popover-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-popover-background` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-popover-background-color` | `var(--c-sys-color-surface-overlay)` | `background-color` |
 | `--c-popover-border-color` | `var(--c-sys-popup-border-color)` | `border` |
 | `--c-popover-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
 | `--c-popover-border-width` | `var(--c-sys-popup-border-width)` | `border` |
@@ -107,7 +107,7 @@ Maple 暗色保留圆角 2px，阴影保留平台差异。内容与箭头共用�
 
 ```css
 .component-theme {
-  --c-popover-background: var(--c-sys-color-surface-overlay);
+  --c-popover-background-color: var(--c-sys-color-surface-overlay);
 }
 ```
 

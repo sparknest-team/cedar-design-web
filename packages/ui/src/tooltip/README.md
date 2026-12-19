@@ -122,7 +122,7 @@ import { Tooltip, type TooltipProps, type TooltipInstance } from '@cedar-design/
 | --- | --- | --- |
 | `--c-tooltip-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
 | `--c-tooltip-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-tooltip-background` | `var(--c-sys-color-surface-tooltip)` | `background-color` |
+| `--c-tooltip-background-color` | `var(--c-sys-color-surface-tooltip)` | `background-color` |
 | `--c-tooltip-border-color` | `transparent` | `border` |
 | `--c-tooltip-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-tooltip-border-width` | `var(--c-sys-popup-border-width)` | `border` |
@@ -136,15 +136,15 @@ import { Tooltip, type TooltipProps, type TooltipInstance } from '@cedar-design/
 | `--c-tooltip-size-xs-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-tooltip-size-xs-padding-horizontal` | `var(--c-sys-space-4)` | `padding` |
 | `--c-tooltip-size-xs-padding-vertical` | `var(--c-sys-space-2)` | `padding` |
-| `--c-tooltip-status-danger-background` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-tooltip-status-danger-background-color` | `var(--c-sys-color-status-danger)` | `background-color` |
 | `--c-tooltip-status-danger-text-color` | `var(--c-sys-color-content-on-danger)` | `color` |
-| `--c-tooltip-status-info-background` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-tooltip-status-info-background-color` | `var(--c-sys-color-status-info)` | `background-color` |
 | `--c-tooltip-status-info-text-color` | `var(--c-sys-color-content-on-info)` | `color` |
-| `--c-tooltip-status-primary-background` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-tooltip-status-primary-background-color` | `var(--c-sys-color-action-primary)` | `background-color` |
 | `--c-tooltip-status-primary-text-color` | `var(--c-sys-color-content-on-action)` | `color` |
-| `--c-tooltip-status-success-background` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-tooltip-status-success-background-color` | `var(--c-sys-color-status-success)` | `background-color` |
 | `--c-tooltip-status-success-text-color` | `var(--c-sys-color-content-on-success)` | `color` |
-| `--c-tooltip-status-warning-background` | `var(--c-sys-color-status-warning)` | `background-color` |
+| `--c-tooltip-status-warning-background-color` | `var(--c-sys-color-status-warning)` | `background-color` |
 | `--c-tooltip-status-warning-text-color` | `var(--c-sys-color-content-on-warning)` | `color` |
 | `--c-tooltip-text-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 
@@ -154,7 +154,7 @@ import { Tooltip, type TooltipProps, type TooltipInstance } from '@cedar-design/
 
 ```css
 .component-theme {
-  --c-tooltip-background: var(--c-sys-color-surface-tooltip);
+  --c-tooltip-background-color: var(--c-sys-color-surface-tooltip);
 }
 ```
 

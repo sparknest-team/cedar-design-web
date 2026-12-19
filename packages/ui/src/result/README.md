@@ -116,7 +116,7 @@ import { Result, type ResultProps, type ResultInstance } from '@cedar-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-result-background` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-result-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-result-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-result-content-margin` | `var(--c-sys-space-7) 0 0` | `margin` |
 | `--c-result-danger-border-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) 30%, transparent)` | `border-color` |
@@ -149,7 +149,7 @@ import { Result, type ResultProps, type ResultInstance } from '@cedar-design/ui-
 
 ```css
 .component-theme {
-  --c-result-background: var(--c-sys-color-surface-default);
+  --c-result-background-color: var(--c-sys-color-surface-default);
 }
 ```
 

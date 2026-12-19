@@ -1,6 +1,6 @@
 .c-checkbox-group--segment {
-  --c-internal-checkbox-segment-current-radius: var(--c-internal-checkbox-segment-radius);
-  --c-internal-checkbox-segment-item-radius: ~'min(var(--c-internal-checkbox-segment-current-radius), max(2px, calc(var(--c-internal-checkbox-segment-current-radius) - var(--c-internal-checkbox-segment-gap))))';
+  --c-internal-checkbox-segment-current-border-radius: var(--c-internal-checkbox-segment-border-radius);
+  --c-internal-checkbox-segment-item-border-radius: ~'min(var(--c-internal-checkbox-segment-current-border-radius), max(2px, calc(var(--c-internal-checkbox-segment-current-border-radius) - var(--c-internal-checkbox-segment-gap))))';
   --c-internal-checkbox-segment-item-height: calc(
     var(--c-internal-checkbox-segment-height) - var(--c-internal-checkbox-segment-gap) * 2
   );
@@ -19,13 +19,13 @@
     }
   }
   &.c-checkbox-group--variant-capsule {
-    --c-internal-checkbox-segment-current-radius: var(--c-internal-checkbox-segment-capsule-radius);
-    --c-internal-checkbox-segment-item-radius: var(--c-internal-checkbox-segment-capsule-radius);
+    --c-internal-checkbox-segment-current-border-radius: var(--c-internal-checkbox-segment-capsule-border-radius);
+    --c-internal-checkbox-segment-item-border-radius: var(--c-internal-checkbox-segment-capsule-border-radius);
   }
   gap: var(--c-internal-checkbox-segment-gap);
   padding: var(--c-internal-checkbox-segment-gap);
-  background: var(--c-internal-checkbox-segment-group-bg);
-  border-radius: var(--c-internal-checkbox-segment-current-radius);
+  background: var(--c-internal-checkbox-segment-group-background-color);
+  border-radius: var(--c-internal-checkbox-segment-current-border-radius);
 }
 
 .c-checkbox-segment-size(@size, @padding, @gap) {
@@ -45,7 +45,7 @@
 .c-checkbox-segment-size(xl, var(--c-sys-space-8), 3px);
 
 .c-checkbox--segment {
-  background: var(--c-internal-checkbox-segment-group-bg);
+  background: var(--c-internal-checkbox-segment-group-background-color);
 }
 
 .c-checkbox-group--segment .c-checkbox--segment {
@@ -70,11 +70,14 @@
   color: var(--c-checkbox-label-text-color);
   font-size: var(--c-internal-checkbox-segment-font-size);
   line-height: 1.2;
-  border-radius: var(--c-internal-checkbox-segment-item-radius, var(--c-internal-checkbox-segment-radius));
+  border-radius: var(
+    --c-internal-checkbox-segment-item-border-radius,
+    var(--c-internal-checkbox-segment-border-radius)
+  );
   cursor: pointer;
 
   &.c-checkbox--variant-capsule {
-    border-radius: var(--c-internal-checkbox-segment-capsule-radius);
+    border-radius: var(--c-internal-checkbox-segment-capsule-border-radius);
   }
 
   .c-checkbox__button-label {
@@ -90,7 +93,7 @@
   &.c-checkbox--indeterminate {
     color: var(--c-checkbox-label-text-color);
     font-weight: var(--c-internal-checkbox-segment-active-weight);
-    background: var(--c-internal-checkbox-segment-bg);
+    background: var(--c-internal-checkbox-segment-background-color);
   }
   .status(@status) {
     &.c-checkbox--status-@{status}.c-checkbox--checked:not(.c-checkbox--disabled),
@@ -142,16 +145,16 @@
     }
     &:dir(ltr) > .c-checkbox--variant-outline:first-child,
     &:dir(rtl) > .c-checkbox--variant-outline:last-child {
-      border-top-left-radius: var(--c-internal-checkbox-outline-radius);
-      border-bottom-left-radius: var(--c-internal-checkbox-outline-radius);
+      border-top-left-radius: var(--c-internal-checkbox-outline-border-radius);
+      border-bottom-left-radius: var(--c-internal-checkbox-outline-border-radius);
     }
     &:dir(ltr) > .c-checkbox--variant-outline:last-child,
     &:dir(rtl) > .c-checkbox--variant-outline:first-child {
-      border-top-right-radius: var(--c-internal-checkbox-outline-radius);
-      border-bottom-right-radius: var(--c-internal-checkbox-outline-radius);
+      border-top-right-radius: var(--c-internal-checkbox-outline-border-radius);
+      border-bottom-right-radius: var(--c-internal-checkbox-outline-border-radius);
     }
     > .c-checkbox--variant-outline:only-child {
-      border-radius: var(--c-internal-checkbox-outline-radius);
+      border-radius: var(--c-internal-checkbox-outline-border-radius);
     }
     > .c-checkbox--variant-outline + .c-checkbox--variant-outline {
       margin-inline-start: calc(-1 * var(--c-internal-checkbox-outline-border-width));
@@ -166,15 +169,15 @@
       border-radius: 0;
     }
     > .c-checkbox--variant-outline:first-child {
-      border-start-start-radius: var(--c-internal-checkbox-outline-radius);
-      border-start-end-radius: var(--c-internal-checkbox-outline-radius);
+      border-start-start-radius: var(--c-internal-checkbox-outline-border-radius);
+      border-start-end-radius: var(--c-internal-checkbox-outline-border-radius);
     }
     > .c-checkbox--variant-outline:last-child {
-      border-end-start-radius: var(--c-internal-checkbox-outline-radius);
-      border-end-end-radius: var(--c-internal-checkbox-outline-radius);
+      border-end-start-radius: var(--c-internal-checkbox-outline-border-radius);
+      border-end-end-radius: var(--c-internal-checkbox-outline-border-radius);
     }
     > .c-checkbox--variant-outline:only-child {
-      border-radius: var(--c-internal-checkbox-outline-radius);
+      border-radius: var(--c-internal-checkbox-outline-border-radius);
     }
     > .c-checkbox--variant-outline + .c-checkbox--variant-outline {
       margin-block-start: calc(-1 * var(--c-internal-checkbox-outline-border-width));
@@ -196,11 +199,11 @@
   min-width: calc(var(--c-internal-checkbox-segment-height) * var(--c-internal-checkbox-segment-min-width-ratio));
   margin: 0;
   padding: 0;
-  background: var(--c-internal-checkbox-outline-bg);
+  background: var(--c-internal-checkbox-outline-background-color);
   color: var(--c-checkbox-label-text-color);
   font-size: var(--c-internal-checkbox-segment-font-size);
   line-height: 1.2;
-  border-radius: var(--c-internal-checkbox-outline-radius);
+  border-radius: var(--c-internal-checkbox-outline-border-radius);
   cursor: pointer;
 
   .c-checkbox__button-label {
@@ -237,7 +240,7 @@
     z-index: 2;
     color: var(--c-checkbox-label-text-color);
     font-weight: var(--c-internal-checkbox-segment-active-weight);
-    background: var(--c-internal-checkbox-outline-checked-bg);
+    background: var(--c-internal-checkbox-outline-checked-background-color);
     > .c-checkbox__border-state {
       opacity: 1;
       border-color: var(

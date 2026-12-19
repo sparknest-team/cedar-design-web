@@ -175,7 +175,7 @@ const sider: SiderProps = { resizeDirections: ['right'], onCollapse: (collapsed,
 | `--c-layout-border-color` | `var(--c-color-border-2)` | `border-bottom`, `border-left`, `border-right`, `border-top` |
 | `--c-layout-focus-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
 | `--c-layout-font-color` | `var(--c-color-text-1)` | `color` |
-| `--c-layout-sider-background-light` | `var(--c-color-bg-2)` | `background` |
+| `--c-layout-sider-background-color-light` | `var(--c-color-bg-2)` | `background` |
 | `--c-layout-sider-light-box-shadow` | `0 2px 5px 0 rgba(0, 0, 0, 0.08)` | `box-shadow` |
 | `--c-layout-trigger-height` | `var(--c-size-12)` | `height`, `padding-bottom`, `width` |
 | `--c-layout-trigger-light-border-color` | `var(--c-color-bg-5)` | `border-top` |

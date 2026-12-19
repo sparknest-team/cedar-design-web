@@ -414,72 +414,72 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                        | Default / condition                                                     | Affected styles                          |
-| ----------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------- |
-| `--c-image-border-radius`                       | `var(--c-sys-radius-sm)`                                                | `border-radius`                          |
-| `--c-image-description-footer-inner-text-color` | `var(--c-color-white)`                                                  | `color`                                  |
-| `--c-image-description-footer-outer-text-color` | `var(--c-color-neutral-6)`                                              | `color`                                  |
-| `--c-image-error-bg`                            | `var(--c-color-neutral-1)`                                              | `background-color`                       |
-| `--c-image-error-text-color`                    | `var(--c-color-neutral-4)`                                              | `color`                                  |
-| `--c-image-font-size-description`               | `var(--c-sys-font-size-md)`                                             | `font-size`                              |
-| `--c-image-font-size-error-icon`                | `60px`                                                                  | `height`, `width`                        |
-| `--c-image-font-size-error-text`                | `var(--c-sys-font-size-xs)`                                             | `font-size`                              |
-| `--c-image-font-size-loader-spin`               | `32px`                                                                  | `font-size`                              |
-| `--c-image-font-size-loader-spin-text`          | `var(--c-font-size-title-1)`                                            | `font-size`                              |
-| `--c-image-font-size-title`                     | `var(--c-font-size-title-1)`                                            | `font-size`                              |
-| `--c-image-font-weight-title`                   | `var(--c-sys-font-weight-medium)`                                       | `font-weight`                            |
-| `--c-image-footer-inner-bg`                     | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background`                             |
-| `--c-image-footer-inner-text-color`             | `var(--c-color-white)`                                                  | `color`                                  |
-| `--c-image-footer-outer-text-color`             | `var(--c-color-neutral-8)`                                              | `color`                                  |
-| `--c-image-line-height-error-text`              | `1.6667`                                                                | `line-height`                            |
-| `--c-image-loader-bg`                           | `var(--c-color-neutral-1)`                                              | `background-color`                       |
-| `--c-image-loader-spin-text-color`              | `var(--c-sys-color-content-brand)`                                      | `color`                                  |
-| `--c-image-loader-spin-text-text-color`         | `var(--c-color-neutral-6)`                                              | `color`                                  |
-| `--c-image-padding-footer-inner-horizontal`     | `16px`                                                                  | `padding`                                |
-| `--c-image-padding-footer-inner-vertical`       | `9px`                                                                   | `padding`                                |
-| `--c-image-preview-arrow-bg`                    | `rgba(255, 255, 255, 0.3)`                                              | `background-color`                       |
-| `--c-image-preview-arrow-bg-disabled`           | `rgba(255, 255, 255, 0.2)`                                              | `background-color`                       |
-| `--c-image-preview-arrow-bg-hover`              | `rgba(255, 255, 255, 0.5)`                                              | `background-color`                       |
-| `--c-image-preview-arrow-font-size`             | `var(--c-size-4)`                                                       | `font-size`                              |
-| `--c-image-preview-arrow-icon-color`            | `var(--c-color-white)`                                                  | `color`                                  |
-| `--c-image-preview-arrow-icon-color-disabled`   | `rgba(255, 255, 255, 0.3)`                                              | `color`                                  |
-| `--c-image-preview-arrow-position`              | `var(--c-sys-space-7)`                                                  | `inset-inline-end`, `inset-inline-start` |
-| `--c-image-preview-arrow-size`                  | `var(--c-size-8)`                                                       | `height`, `width`                        |
-| `--c-image-preview-border-radius-action`        | `var(--c-sys-radius-sm)`                                                | `border-radius`                          |
-| `--c-image-preview-border-radius-loading`       | `var(--c-sys-radius-md)`                                                | `border-radius`                          |
-| `--c-image-preview-border-radius-toolbar`       | `var(--c-sys-radius-md)`                                                | `border-radius`                          |
-| `--c-image-preview-color-action-bg`             | `transparent`                                                           | `background-color`                       |
-| `--c-image-preview-color-action-disabled-bg`    | `transparent`                                                           | `background-color`                       |
-| `--c-image-preview-color-action-disabled-text`  | `var(--c-color-text-4)`                                                 | `color`                                  |
-| `--c-image-preview-color-action-hover-bg`       | `var(--c-color-neutral-2)`                                              | `background-color`                       |
-| `--c-image-preview-color-action-hover-text`     | `var(--c-sys-color-content-brand)`                                      | `color`                                  |
-| `--c-image-preview-color-action-text`           | `var(--c-color-neutral-8)`                                              | `color`                                  |
-| `--c-image-preview-color-close-btn-bg`          | `rgba(0, 0, 0, 0.5)`                                                    | `background`                             |
-| `--c-image-preview-color-close-btn-text`        | `var(--c-color-white)`                                                  | `color`                                  |
-| `--c-image-preview-color-loading-bg`            | `#232324`                                                               | `background-color`                       |
-| `--c-image-preview-color-loading-text`          | `var(--c-sys-color-content-brand)`                                      | `color`                                  |
-| `--c-image-preview-color-scale-value-text`      | `var(--c-color-white)`                                                  | `color`                                  |
-| `--c-image-preview-color-toolbar-bg`            | `var(--c-color-bg-2)`                                                   | `background-color`                       |
-| `--c-image-preview-font-size-action`            | `14px`                                                                  | `font-size`                              |
-| `--c-image-preview-font-size-loading`           | `18px`                                                                  | `font-size`                              |
-| `--c-image-preview-margin-action-right`         | `var(--c-spacing-none)`                                                 | `margin-inline-end`                      |
-| `--c-image-preview-overlay-bg`                  | `var(--c-color-overlay-bg)`                                             | `background-color`                       |
-| `--c-image-preview-padding-action-content`      | `13px`                                                                  | `padding`                                |
-| `--c-image-preview-position-close-btn-right`    | `36px`                                                                  | `inset-inline-end`                       |
-| `--c-image-preview-position-close-btn-top`      | `36px`                                                                  | `top`                                    |
-| `--c-image-preview-position-toolbar-bottom`     | `46px`                                                                  | `bottom`                                 |
-| `--c-image-preview-size-close-btn-width`        | `32px`                                                                  | `height`, `line-height`, `width`         |
-| `--c-image-preview-size-close-icon`             | `14px`                                                                  | `font-size`                              |
-| `--c-image-preview-size-loading-height`         | `48px`                                                                  | `height`                                 |
-| `--c-image-preview-size-loading-width`          | `48px`                                                                  | `width`                                  |
-| `--c-image-preview-spacing-loading-padding`     | `var(--c-spacing-5)`                                                    | `padding`                                |
-| `--c-image-preview-spacing-toolbar-horizontal`  | `var(--c-sys-space-6)`                                                  | `padding`                                |
-| `--c-image-preview-spacing-toolbar-vertical`    | `var(--c-sys-space-2)`                                                  | `padding`                                |
-| `--c-image-spacing-actions-left`                | `var(--c-sys-space-5)`                                                  | `padding-inline-start`                   |
-| `--c-image-spacing-error-padding`               | `var(--c-sys-space-6)`                                                  | `padding`                                |
-| `--c-image-spacing-footer-top`                  | `var(--c-sys-space-2)`                                                  | `margin-top`                             |
-| `--c-image-title-text-color-footer-inner`       | `var(--c-color-white)`                                                  | `color`                                  |
-| `--c-image-title-text-color-footer-outer`       | `var(--c-color-text-1)`                                                 | `color`                                  |
+| Variable                                                   | Default / condition                                                     | Affected styles                          |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------- |
+| `--c-image-border-radius`                                  | `var(--c-sys-radius-sm)`                                                | `border-radius`                          |
+| `--c-image-description-footer-inner-text-color`            | `var(--c-color-white)`                                                  | `color`                                  |
+| `--c-image-description-footer-outer-text-color`            | `var(--c-color-neutral-6)`                                              | `color`                                  |
+| `--c-image-error-background-color`                         | `var(--c-color-neutral-1)`                                              | `background-color`                       |
+| `--c-image-error-text-color`                               | `var(--c-color-neutral-4)`                                              | `color`                                  |
+| `--c-image-font-size-description`                          | `var(--c-sys-font-size-md)`                                             | `font-size`                              |
+| `--c-image-font-size-error-icon`                           | `60px`                                                                  | `height`, `width`                        |
+| `--c-image-font-size-error-text`                           | `var(--c-sys-font-size-xs)`                                             | `font-size`                              |
+| `--c-image-font-size-loader-spin`                          | `32px`                                                                  | `font-size`                              |
+| `--c-image-font-size-loader-spin-text`                     | `var(--c-font-size-title-1)`                                            | `font-size`                              |
+| `--c-image-font-size-title`                                | `var(--c-font-size-title-1)`                                            | `font-size`                              |
+| `--c-image-font-weight-title`                              | `var(--c-sys-font-weight-medium)`                                       | `font-weight`                            |
+| `--c-image-footer-inner-background-color`                  | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background`                             |
+| `--c-image-footer-inner-text-color`                        | `var(--c-color-white)`                                                  | `color`                                  |
+| `--c-image-footer-outer-text-color`                        | `var(--c-color-neutral-8)`                                              | `color`                                  |
+| `--c-image-line-height-error-text`                         | `1.6667`                                                                | `line-height`                            |
+| `--c-image-loader-background-color`                        | `var(--c-color-neutral-1)`                                              | `background-color`                       |
+| `--c-image-loader-spin-text-color`                         | `var(--c-sys-color-content-brand)`                                      | `color`                                  |
+| `--c-image-loader-spin-text-text-color`                    | `var(--c-color-neutral-6)`                                              | `color`                                  |
+| `--c-image-padding-footer-inner-horizontal`                | `16px`                                                                  | `padding`                                |
+| `--c-image-padding-footer-inner-vertical`                  | `9px`                                                                   | `padding`                                |
+| `--c-image-preview-arrow-background-color`                 | `rgba(255, 255, 255, 0.3)`                                              | `background-color`                       |
+| `--c-image-preview-arrow-background-color-disabled`        | `rgba(255, 255, 255, 0.2)`                                              | `background-color`                       |
+| `--c-image-preview-arrow-background-color-hover`           | `rgba(255, 255, 255, 0.5)`                                              | `background-color`                       |
+| `--c-image-preview-arrow-font-size`                        | `var(--c-size-4)`                                                       | `font-size`                              |
+| `--c-image-preview-arrow-icon-color`                       | `var(--c-color-white)`                                                  | `color`                                  |
+| `--c-image-preview-arrow-icon-color-disabled`              | `rgba(255, 255, 255, 0.3)`                                              | `color`                                  |
+| `--c-image-preview-arrow-position`                         | `var(--c-sys-space-7)`                                                  | `inset-inline-end`, `inset-inline-start` |
+| `--c-image-preview-arrow-size`                             | `var(--c-size-8)`                                                       | `height`, `width`                        |
+| `--c-image-preview-border-radius-action`                   | `var(--c-sys-radius-sm)`                                                | `border-radius`                          |
+| `--c-image-preview-border-radius-loading`                  | `var(--c-sys-radius-md)`                                                | `border-radius`                          |
+| `--c-image-preview-border-radius-toolbar`                  | `var(--c-sys-radius-md)`                                                | `border-radius`                          |
+| `--c-image-preview-color-action-background-color`          | `transparent`                                                           | `background-color`                       |
+| `--c-image-preview-color-action-disabled-background-color` | `transparent`                                                           | `background-color`                       |
+| `--c-image-preview-color-action-disabled-text`             | `var(--c-color-text-4)`                                                 | `color`                                  |
+| `--c-image-preview-color-action-hover-background-color`    | `var(--c-color-neutral-2)`                                              | `background-color`                       |
+| `--c-image-preview-color-action-hover-text`                | `var(--c-sys-color-content-brand)`                                      | `color`                                  |
+| `--c-image-preview-color-action-text`                      | `var(--c-color-neutral-8)`                                              | `color`                                  |
+| `--c-image-preview-color-close-btn-background-color`       | `rgba(0, 0, 0, 0.5)`                                                    | `background`                             |
+| `--c-image-preview-color-close-btn-text`                   | `var(--c-color-white)`                                                  | `color`                                  |
+| `--c-image-preview-color-loading-background-color`         | `#232324`                                                               | `background-color`                       |
+| `--c-image-preview-color-loading-text`                     | `var(--c-sys-color-content-brand)`                                      | `color`                                  |
+| `--c-image-preview-color-scale-value-text`                 | `var(--c-color-white)`                                                  | `color`                                  |
+| `--c-image-preview-color-toolbar-background-color`         | `var(--c-color-bg-2)`                                                   | `background-color`                       |
+| `--c-image-preview-font-size-action`                       | `14px`                                                                  | `font-size`                              |
+| `--c-image-preview-font-size-loading`                      | `18px`                                                                  | `font-size`                              |
+| `--c-image-preview-margin-action-right`                    | `var(--c-spacing-none)`                                                 | `margin-inline-end`                      |
+| `--c-image-preview-overlay-background-color`               | `var(--c-color-overlay-bg)`                                             | `background-color`                       |
+| `--c-image-preview-padding-action-content`                 | `13px`                                                                  | `padding`                                |
+| `--c-image-preview-position-close-btn-right`               | `36px`                                                                  | `inset-inline-end`                       |
+| `--c-image-preview-position-close-btn-top`                 | `36px`                                                                  | `top`                                    |
+| `--c-image-preview-position-toolbar-bottom`                | `46px`                                                                  | `bottom`                                 |
+| `--c-image-preview-size-close-btn-width`                   | `32px`                                                                  | `height`, `line-height`, `width`         |
+| `--c-image-preview-size-close-icon`                        | `14px`                                                                  | `font-size`                              |
+| `--c-image-preview-size-loading-height`                    | `48px`                                                                  | `height`                                 |
+| `--c-image-preview-size-loading-width`                     | `48px`                                                                  | `width`                                  |
+| `--c-image-preview-spacing-loading-padding`                | `var(--c-spacing-5)`                                                    | `padding`                                |
+| `--c-image-preview-spacing-toolbar-horizontal`             | `var(--c-sys-space-6)`                                                  | `padding`                                |
+| `--c-image-preview-spacing-toolbar-vertical`               | `var(--c-sys-space-2)`                                                  | `padding`                                |
+| `--c-image-spacing-actions-left`                           | `var(--c-sys-space-5)`                                                  | `padding-inline-start`                   |
+| `--c-image-spacing-error-padding`                          | `var(--c-sys-space-6)`                                                  | `padding`                                |
+| `--c-image-spacing-footer-top`                             | `var(--c-sys-space-2)`                                                  | `margin-top`                             |
+| `--c-image-title-text-color-footer-inner`                  | `var(--c-color-white)`                                                  | `color`                                  |
+| `--c-image-title-text-color-footer-outer`                  | `var(--c-color-text-1)`                                                 | `color`                                  |
 
 </div>
 

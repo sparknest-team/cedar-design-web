@@ -148,8 +148,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-time-picker-border-color`                         | `var(--c-color-neutral-3)`  | `border`, `border-bottom`, `border-inline-end`, `border-top` |
 | `--c-time-picker-border-radius`                        | `var(--c-border-radius-md)` | `border-radius`                                              |
 | `--c-time-picker-box-shadow`                           | `var(--c-shadow1-down)`     | `box-shadow`                                                 |
-| `--c-time-picker-cell-bg-active`                       | `var(--c-color-fill-2)`     | `background-color`                                           |
-| `--c-time-picker-cell-bg-hover`                        | `var(--c-color-fill-2)`     | `background-color`                                           |
+| `--c-time-picker-cell-background-color-active`         | `var(--c-color-fill-2)`     | `background-color`                                           |
+| `--c-time-picker-cell-background-color-hover`          | `var(--c-color-fill-2)`     | `background-color`                                           |
 | `--c-time-picker-cell-font-size`                       | `var(--c-font-size-body-3)` | `font-size`                                                  |
 | `--c-time-picker-cell-font-weight`                     | `var(--c-font-weight-500)`  | `font-weight`                                                |
 | `--c-time-picker-cell-font-weight-active`              | `var(--c-font-weight-500)`  | `font-weight`                                                |

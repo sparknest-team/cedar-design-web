@@ -75,19 +75,19 @@
   .alert-status-register(@type, @solid-bg, @solid-fg, @text-fg) {
     &--status-@{type},
     &--@{type} {
-      --c-internal-alert-solid-bg: @solid-bg;
-      --c-internal-alert-solid-fg: @solid-fg;
-      --c-internal-alert-text-fg: @text-fg;
-      --c-internal-alert-standard-bg: var(~'--c-alert-standard-@{type}-bg');
-      --c-internal-alert-standard-border: var(~'--c-alert-standard-@{type}-border');
+      --c-internal-alert-solid-background-color: @solid-bg;
+      --c-internal-alert-solid-text-color: @solid-fg;
+      --c-internal-alert-text-color: @text-fg;
+      --c-internal-alert-standard-background-color: var(~'--c-alert-standard-@{type}-bg');
+      --c-internal-alert-standard-border-color: var(~'--c-alert-standard-@{type}-border');
       --c-internal-alert-standard-icon: var(~'--c-alert-standard-@{type}-icon');
       --c-internal-alert-standard-title: var(~'--c-alert-standard-@{type}-title');
       --c-internal-alert-standard-content: var(~'--c-alert-standard-@{type}-content');
-      --c-internal-alert-tonal-bg: var(~'--c-alert-tonal-@{type}-bg');
+      --c-internal-alert-tonal-background-color: var(~'--c-alert-tonal-@{type}-bg');
       --c-internal-alert-tonal-icon: var(~'--c-alert-tonal-@{type}-icon');
       --c-internal-alert-tonal-title: var(~'--c-alert-tonal-@{type}-title');
       --c-internal-alert-tonal-content: var(~'--c-alert-tonal-@{type}-content');
-      --c-internal-alert-outline-border: var(~'--c-alert-outline-@{type}-border');
+      --c-internal-alert-outline-border-color: var(~'--c-alert-outline-@{type}-border');
       --c-internal-alert-outline-icon: var(~'--c-alert-outline-@{type}-icon');
       --c-internal-alert-outline-title: var(~'--c-alert-outline-@{type}-title');
       --c-internal-alert-outline-content: var(~'--c-alert-outline-@{type}-content');
@@ -96,29 +96,29 @@
 
   .alert-status-register(
     default,
-    var(--c-alert-default-default-bg),
+    var(--c-alert-default-default-background-color),
     var(--c-alert-default-default-color),
     var(--c-sys-color-content-primary)
   );
-  .alert-status-register(info, var(--c-alert-default-info-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-info));
-  .alert-status-register(success, var(--c-alert-default-success-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-success));
-  .alert-status-register(warning, var(--c-alert-default-warning-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-warning));
-  .alert-status-register(danger, var(--c-alert-default-danger-bg), var(--c-alert-default-solid-color), var(--c-sys-color-status-danger));
+  .alert-status-register(info, var(--c-alert-default-info-background-color), var(--c-alert-default-solid-color), var(--c-sys-color-status-info));
+  .alert-status-register(success, var(--c-alert-default-success-background-color), var(--c-alert-default-solid-color), var(--c-sys-color-status-success));
+  .alert-status-register(warning, var(--c-alert-default-warning-background-color), var(--c-alert-default-solid-color), var(--c-sys-color-status-warning));
+  .alert-status-register(danger, var(--c-alert-default-danger-background-color), var(--c-alert-default-solid-color), var(--c-sys-color-status-danger));
 
   // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
   &--variant-default {
-    color: var(--c-internal-alert-solid-fg);
-    background-color: var(--c-internal-alert-solid-bg);
+    color: var(--c-internal-alert-solid-text-color);
+    background-color: var(--c-internal-alert-solid-background-color);
   }
   &--variant-text {
-    color: var(--c-internal-alert-text-fg);
+    color: var(--c-internal-alert-text-color);
     background-color: transparent;
   }
   &--variant-standard,
   &--standard {
     color: var(--c-internal-alert-standard-content);
-    background-color: var(--c-internal-alert-standard-bg);
-    border-color: var(--c-internal-alert-standard-border);
+    background-color: var(--c-internal-alert-standard-background-color);
+    border-color: var(--c-internal-alert-standard-border-color);
 
     .c-alert__icon {
       color: var(--c-internal-alert-standard-icon);
@@ -133,7 +133,7 @@
   &--variant-tonal,
   &--tonal {
     color: var(--c-internal-alert-tonal-content);
-    background-color: var(--c-internal-alert-tonal-bg);
+    background-color: var(--c-internal-alert-tonal-background-color);
     border-color: transparent;
 
     .c-alert__icon {
@@ -150,7 +150,7 @@
   &--outline {
     color: var(--c-internal-alert-outline-content);
     background-color: transparent;
-    border-color: var(--c-internal-alert-outline-border);
+    border-color: var(--c-internal-alert-outline-border-color);
 
     .c-alert__icon {
       color: var(--c-internal-alert-outline-icon);

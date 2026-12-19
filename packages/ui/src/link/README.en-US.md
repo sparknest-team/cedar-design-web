@@ -113,8 +113,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                               | Default / condition                    | Affected styles     |
 | -------------------------------------- | -------------------------------------- | ------------------- |
-| `--c-link-bg-active`                   | `var(--c-color-fill-3)`                | `background-color`  |
-| `--c-link-bg-hover`                    | `var(--c-color-fill-2)`                | `background-color`  |
+| `--c-link-background-color-active`     | `var(--c-color-fill-3)`                | `background-color`  |
+| `--c-link-background-color-hover`      | `var(--c-color-fill-2)`                | `background-color`  |
 | `--c-link-border-radius`               | `var(--c-sys-radius-sm)`               | `border-radius`     |
 | `--c-link-focus-color`                 | `currentColor`                         | Component styling   |
 | `--c-link-focus-offset`                | `2px`                                  | Component styling   |

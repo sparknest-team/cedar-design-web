@@ -177,10 +177,10 @@ Steps 继承最近的 `dir="ltr"` 或 `dir="rtl"`，支持运行时切换。横�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-steps-arrow-item-bg-error` | `var(--c-sys-color-content-danger)` | `background-color`, `border-inline-start` |
-| `--c-steps-arrow-item-bg-finish` | `var(--c-sys-color-state-selected)` | `background-color`, `border-inline-start` |
-| `--c-steps-arrow-item-bg-process` | `var(--c-sys-color-action-primary)` | `background-color`, `border-inline-start` |
-| `--c-steps-arrow-item-bg-wait` | `var(--c-sys-color-surface-muted)` | `background-color`, `border-inline-start` |
+| `--c-steps-arrow-item-background-color-error` | `var(--c-sys-color-content-danger)` | `background-color`, `border-inline-start` |
+| `--c-steps-arrow-item-background-color-finish` | `var(--c-sys-color-state-selected)` | `background-color`, `border-inline-start` |
+| `--c-steps-arrow-item-background-color-process` | `var(--c-sys-color-action-primary)` | `background-color`, `border-inline-start` |
+| `--c-steps-arrow-item-background-color-wait` | `var(--c-sys-color-surface-muted)` | `background-color`, `border-inline-start` |
 | `--c-steps-arrow-item-description-color-error` | `var(--c-sys-color-surface-default)` | `color` |
 | `--c-steps-arrow-item-description-color-finish` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-steps-arrow-item-description-color-process` | `var(--c-sys-color-surface-default)` | `color` |
@@ -196,10 +196,10 @@ Steps 继承最近的 `dir="ltr"` 或 `dir="rtl"`，支持运行时切换。横�
 | `--c-steps-arrow-size-sm-title-padding-left` | `var(--c-sys-space-7)` | `padding-inline-start` |
 | `--c-steps-changeable-hover-text-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-steps-circle-horizontal-item-description-margin-top` | `var(--c-sys-space-1)` | `margin-top` |
-| `--c-steps-circle-item-bg-error` | `var(--c-sys-color-content-danger)` | `background-color` |
-| `--c-steps-circle-item-bg-finish` | `var(--c-sys-color-state-selected)` | `background-color` |
-| `--c-steps-circle-item-bg-process` | `var(--c-sys-color-action-primary)` | `background-color` |
-| `--c-steps-circle-item-bg-wait` | `var(--c-sys-color-surface-muted)` | `background-color` |
+| `--c-steps-circle-item-background-color-error` | `var(--c-sys-color-content-danger)` | `background-color` |
+| `--c-steps-circle-item-background-color-finish` | `var(--c-sys-color-state-selected)` | `background-color` |
+| `--c-steps-circle-item-background-color-process` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-steps-circle-item-background-color-wait` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-steps-circle-item-border-color-error` | `transparent` | `border` |
 | `--c-steps-circle-item-border-color-finish` | `transparent` | `border` |
 | `--c-steps-circle-item-border-color-process` | `transparent` | `border` |
@@ -229,10 +229,10 @@ Steps 继承最近的 `dir="ltr"` 或 `dir="rtl"`，支持运行时切换。横�
 | `--c-steps-direction-horizontal-description-width` | `var(--c-size-35)` | `max-width` |
 | `--c-steps-dot-horizontal-item-description-margin-top` | `var(--c-sys-space-2)` | `margin-top` |
 | `--c-steps-dot-horizontal-item-title-margin-top` | `var(--c-sys-space-2)` | `margin-top` |
-| `--c-steps-dot-item-bg-error` | `var(--c-sys-color-content-danger)` | `background-color` |
-| `--c-steps-dot-item-bg-finish` | `var(--c-sys-color-action-primary)` | `background-color` |
-| `--c-steps-dot-item-bg-process` | `var(--c-sys-color-action-primary)` | `background-color` |
-| `--c-steps-dot-item-bg-wait` | `var(--c-sys-color-content-secondary)` | `background-color` |
+| `--c-steps-dot-item-background-color-error` | `var(--c-sys-color-content-danger)` | `background-color` |
+| `--c-steps-dot-item-background-color-finish` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-steps-dot-item-background-color-process` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-steps-dot-item-background-color-wait` | `var(--c-sys-color-content-secondary)` | `background-color` |
 | `--c-steps-dot-item-border-color-error` | `var(--c-sys-color-content-danger)` | `border-color` |
 | `--c-steps-dot-item-border-color-finish` | `var(--c-sys-color-action-primary)` | `border-color` |
 | `--c-steps-dot-item-border-color-process` | `var(--c-sys-color-action-primary)` | `border-color` |
@@ -270,7 +270,7 @@ Steps 继承最近的 `dir="ltr"` 或 `dir="rtl"`，支持运行时切换。横�
 | `--c-steps-navigation-arrow-top` | `var(--c-spacing-5)` | `top` |
 | `--c-steps-navigation-content-margin-bottom` | `var(--c-sys-space-7)` | `margin-bottom` |
 | `--c-steps-navigation-description-padding-right` | `var(--c-sys-space-7)` | `padding-inline-end` |
-| `--c-steps-navigation-ink-bg` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-steps-navigation-ink-background-color` | `var(--c-sys-color-action-primary)` | `background-color` |
 | `--c-steps-navigation-ink-height` | `var(--c-border-width-2)` | `height` |
 | `--c-steps-navigation-ink-spacing-left` | `var(--c-spacing-none)` | `inset-inline-start` |
 | `--c-steps-navigation-ink-spacing-right` | `30px` | `inset-inline-end` |

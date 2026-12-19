@@ -248,7 +248,7 @@ Nested data-menu popovers prefer inline end and adjust when space is limited, in
 
 ## CSS Variables
 
-The menu and its submenus share theme variables. `--c-nav-menu-light-bg` controls the background and `--c-nav-menu-light-item-bg-hover` controls hover backgrounds; use the corresponding variables below for selected and disabled states. Variables whose names contain `light` apply in both light and dark themes. Use ThemeProvider to theme a local menu and its popups.
+The menu and its submenus share theme variables. `--c-nav-menu-light-background-color` controls the background and `--c-nav-menu-light-item-background-color-hover` controls hover backgrounds; use the corresponding variables below for selected and disabled states. Variables whose names contain `light` apply in both light and dark themes. Use ThemeProvider to theme a local menu and its popups.
 
 <!-- component-css-variables:start -->
 
@@ -256,34 +256,34 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                      | Default / condition                 | Affected styles             |
-| --------------------------------------------- | ----------------------------------- | --------------------------- |
-| `--c-nav-menu-arrow-size`                     | `12px`                              | `width`                     |
-| `--c-nav-menu-border-radius`                  | `var(--c-sys-radius-sm)`            | `border-radius`             |
-| `--c-nav-menu-content-gap`                    | `8px`                               | `gap`, `margin`, `padding`  |
-| `--c-nav-menu-content-padding`                | `12px`                              | `padding`                   |
-| `--c-nav-menu-divider-color`                  | `var(--c-color-border-2)`           | `background`, `border`      |
-| `--c-nav-menu-divider-width`                  | `1px`                               | `border`, `height`, `width` |
-| `--c-nav-menu-focus-offset`                   | `-2px`                              | `outline-offset`            |
-| `--c-nav-menu-focus-width`                    | `2px`                               | Component styling           |
-| `--c-nav-menu-font-size`                      | `var(--c-sys-font-size-md)`         | `font-size`                 |
-| `--c-nav-menu-icon-size`                      | `20px`                              | `font-size`                 |
-| `--c-nav-menu-light-bg`                       | `var(--c-color-bg-2)`               | `background`                |
-| `--c-nav-menu-light-item-bg-hover`            | `var(--c-color-fill-2)`             | `background`                |
-| `--c-nav-menu-light-item-bg-selected`         | `var(--c-color-fill-2)`             | `background`                |
-| `--c-nav-menu-light-item-text-color`          | `var(--c-color-text-2)`             | `color`                     |
-| `--c-nav-menu-light-item-text-color-disabled` | `var(--c-color-text-4)`             | `color`                     |
-| `--c-nav-menu-light-item-text-color-selected` | `var(--c-sys-color-action-primary)` | `color`                     |
-| `--c-nav-menu-motion-duration`                | `150ms`                             | `transition`                |
-| `--c-nav-menu-panel-width`                    | `min(400px, 100vw)`                 | Component styling           |
-| `--c-nav-menu-popup-max-height`               | `320px`                             | `max-height`                |
-| `--c-nav-menu-popup-min-width`                | `180px`                             | `min-width`                 |
-| `--c-nav-menu-popup-shadow`                   | `0 6px 24px rgba(0, 0, 0, 0.12)`    | `box-shadow`                |
-| `--c-nav-menu-row-height`                     | `40px`                              | `min-height`                |
-| `--c-nav-menu-row-height-lg`                  | `48px`                              | `min-height`                |
-| `--c-nav-menu-row-height-sm`                  | `32px`                              | `min-height`                |
-| `--c-nav-menu-row-height-xl`                  | `56px`                              | `min-height`                |
-| `--c-nav-menu-row-height-xs`                  | `28px`                              | `min-height`                |
+| Variable                                            | Default / condition                 | Affected styles             |
+| --------------------------------------------------- | ----------------------------------- | --------------------------- |
+| `--c-nav-menu-arrow-size`                           | `12px`                              | `width`                     |
+| `--c-nav-menu-border-radius`                        | `var(--c-sys-radius-sm)`            | `border-radius`             |
+| `--c-nav-menu-content-gap`                          | `8px`                               | `gap`, `margin`, `padding`  |
+| `--c-nav-menu-content-padding`                      | `12px`                              | `padding`                   |
+| `--c-nav-menu-divider-color`                        | `var(--c-color-border-2)`           | `background`, `border`      |
+| `--c-nav-menu-divider-width`                        | `1px`                               | `border`, `height`, `width` |
+| `--c-nav-menu-focus-offset`                         | `-2px`                              | `outline-offset`            |
+| `--c-nav-menu-focus-width`                          | `2px`                               | Component styling           |
+| `--c-nav-menu-font-size`                            | `var(--c-sys-font-size-md)`         | `font-size`                 |
+| `--c-nav-menu-icon-size`                            | `20px`                              | `font-size`                 |
+| `--c-nav-menu-light-background-color`               | `var(--c-color-bg-2)`               | `background`                |
+| `--c-nav-menu-light-item-background-color-hover`    | `var(--c-color-fill-2)`             | `background`                |
+| `--c-nav-menu-light-item-background-color-selected` | `var(--c-color-fill-2)`             | `background`                |
+| `--c-nav-menu-light-item-text-color`                | `var(--c-color-text-2)`             | `color`                     |
+| `--c-nav-menu-light-item-text-color-disabled`       | `var(--c-color-text-4)`             | `color`                     |
+| `--c-nav-menu-light-item-text-color-selected`       | `var(--c-sys-color-action-primary)` | `color`                     |
+| `--c-nav-menu-motion-duration`                      | `150ms`                             | `transition`                |
+| `--c-nav-menu-panel-width`                          | `min(400px, 100vw)`                 | Component styling           |
+| `--c-nav-menu-popup-max-height`                     | `320px`                             | `max-height`                |
+| `--c-nav-menu-popup-min-width`                      | `180px`                             | `min-width`                 |
+| `--c-nav-menu-popup-shadow`                         | `0 6px 24px rgba(0, 0, 0, 0.12)`    | `box-shadow`                |
+| `--c-nav-menu-row-height`                           | `40px`                              | `min-height`                |
+| `--c-nav-menu-row-height-lg`                        | `48px`                              | `min-height`                |
+| `--c-nav-menu-row-height-sm`                        | `32px`                              | `min-height`                |
+| `--c-nav-menu-row-height-xl`                        | `56px`                              | `min-height`                |
+| `--c-nav-menu-row-height-xs`                        | `28px`                              | `min-height`                |
 
 </div>
 

@@ -236,36 +236,36 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                  | Default / condition                  | Affected styles                            |
-| ----------------------------------------- | ------------------------------------ | ------------------------------------------ |
-| `--c-menu-backdrop-filter`                | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter`                          |
-| `--c-menu-bg`                             | `var(--c-sys-color-surface-overlay)` | `background-color`                         |
-| `--c-menu-border-color`                   | `var(--c-color-fill-3)`              | `background-color`, `border`, `border-top` |
-| `--c-menu-border-radius`                  | `var(--c-sys-popup-radius)`          | `border-radius`                            |
-| `--c-menu-border-width`                   | `var(--c-sys-popup-border-width)`    | `border`                                   |
-| `--c-menu-box-shadow`                     | `var(--c-sys-popup-shadow)`          | `box-shadow`                               |
-| `--c-menu-font-size`                      | `var(--c-sys-font-size-md)`          | `font-size`                                |
-| `--c-menu-group-title-font-size`          | `var(--c-sys-font-size-xs)`          | `font-size`                                |
-| `--c-menu-group-title-height`             | `var(--c-size-5)`                    | `line-height`                              |
-| `--c-menu-group-title-margin-top`         | `var(--c-sys-space-4)`               | `margin-top`                               |
-| `--c-menu-group-title-padding-horizontal` | `var(--c-sys-space-5)`               | `padding`                                  |
-| `--c-menu-group-title-text-color`         | `var(--c-color-text-3)`              | `color`                                    |
-| `--c-menu-max-height`                     | `var(--c-size-50)`                   | `max-height`                               |
-| `--c-menu-option-bg`                      | `transparent`                        | `background-color`                         |
-| `--c-menu-option-bg-disabled`             | `transparent`                        | `background-color`                         |
-| `--c-menu-option-bg-hover`                | `var(--c-color-fill-2)`              | `background-color`                         |
-| `--c-menu-option-bg-selected`             | `var(--c-color-fill-2)`              | `background-color`                         |
-| `--c-menu-option-bg-selected-hover`       | `var(--c-menu-option-bg-selected)`   | `background-color`                         |
-| `--c-menu-option-font-weight-selected`    | `var(--c-sys-font-weight-medium)`    | `font-weight`                              |
-| `--c-menu-option-height`                  | `var(--c-size-9)`                    | `line-height`                              |
-| `--c-menu-option-icon-margin-right`       | `var(--c-sys-space-4)`               | `margin-inline-end`                        |
-| `--c-menu-option-padding-horizontal`      | `var(--c-sys-space-5)`               | `padding`                                  |
-| `--c-menu-option-suffix-icon-margin-left` | `var(--c-sys-space-5)`               | `margin-inline-start`                      |
-| `--c-menu-option-text-color`              | `var(--c-color-text-2)`              | `color`                                    |
-| `--c-menu-option-text-color-disabled`     | `var(--c-color-text-4)`              | `color`                                    |
-| `--c-menu-option-text-color-hover`        | `var(--c-color-text-1)`              | `color`                                    |
-| `--c-menu-option-text-color-selected`     | `var(--c-color-text-1)`              | `color`                                    |
-| `--c-menu-padding-vertical`               | `var(--c-sys-space-2)`               | `margin`, `margin-top`, `padding`          |
+| Variable                                          | Default / condition                              | Affected styles                            |
+| ------------------------------------------------- | ------------------------------------------------ | ------------------------------------------ |
+| `--c-menu-backdrop-filter`                        | `var(--c-sys-backdrop-filter-popup)`             | `backdrop-filter`                          |
+| `--c-menu-background-color`                       | `var(--c-sys-color-surface-overlay)`             | `background-color`                         |
+| `--c-menu-border-color`                           | `var(--c-color-fill-3)`                          | `background-color`, `border`, `border-top` |
+| `--c-menu-border-radius`                          | `var(--c-sys-popup-radius)`                      | `border-radius`                            |
+| `--c-menu-border-width`                           | `var(--c-sys-popup-border-width)`                | `border`                                   |
+| `--c-menu-box-shadow`                             | `var(--c-sys-popup-shadow)`                      | `box-shadow`                               |
+| `--c-menu-font-size`                              | `var(--c-sys-font-size-md)`                      | `font-size`                                |
+| `--c-menu-group-title-font-size`                  | `var(--c-sys-font-size-xs)`                      | `font-size`                                |
+| `--c-menu-group-title-height`                     | `var(--c-size-5)`                                | `line-height`                              |
+| `--c-menu-group-title-margin-top`                 | `var(--c-sys-space-4)`                           | `margin-top`                               |
+| `--c-menu-group-title-padding-horizontal`         | `var(--c-sys-space-5)`                           | `padding`                                  |
+| `--c-menu-group-title-text-color`                 | `var(--c-color-text-3)`                          | `color`                                    |
+| `--c-menu-max-height`                             | `var(--c-size-50)`                               | `max-height`                               |
+| `--c-menu-option-background-color`                | `transparent`                                    | `background-color`                         |
+| `--c-menu-option-background-color-disabled`       | `transparent`                                    | `background-color`                         |
+| `--c-menu-option-background-color-hover`          | `var(--c-color-fill-2)`                          | `background-color`                         |
+| `--c-menu-option-background-color-selected`       | `var(--c-color-fill-2)`                          | `background-color`                         |
+| `--c-menu-option-background-color-selected-hover` | `var(--c-menu-option-background-color-selected)` | `background-color`                         |
+| `--c-menu-option-font-weight-selected`            | `var(--c-sys-font-weight-medium)`                | `font-weight`                              |
+| `--c-menu-option-height`                          | `var(--c-size-9)`                                | `line-height`                              |
+| `--c-menu-option-icon-margin-right`               | `var(--c-sys-space-4)`                           | `margin-inline-end`                        |
+| `--c-menu-option-padding-horizontal`              | `var(--c-sys-space-5)`                           | `padding`                                  |
+| `--c-menu-option-suffix-icon-margin-left`         | `var(--c-sys-space-5)`                           | `margin-inline-start`                      |
+| `--c-menu-option-text-color`                      | `var(--c-color-text-2)`                          | `color`                                    |
+| `--c-menu-option-text-color-disabled`             | `var(--c-color-text-4)`                          | `color`                                    |
+| `--c-menu-option-text-color-hover`                | `var(--c-color-text-1)`                          | `color`                                    |
+| `--c-menu-option-text-color-selected`             | `var(--c-color-text-1)`                          | `color`                                    |
+| `--c-menu-padding-vertical`                       | `var(--c-sys-space-2)`                           | `margin`, `margin-top`, `padding`          |
 
 </div>
 
@@ -283,4 +283,4 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 ### Option state colors
 
-Use `--c-menu-option-bg-selected` for selected rows and `--c-menu-option-bg-selected-hover` for their hover background. Disabled colors take precedence over selected, hover and focus styles.
+Use `--c-menu-option-background-color-selected` for selected rows and `--c-menu-option-background-color-selected-hover` for their hover background. Disabled colors take precedence over selected, hover and focus styles.

@@ -1,29 +1,42 @@
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test, vi } from 'vitest'
-import Trigger from '../../trigger'
+import { popupContainerProp, resolvePopupContainer } from '../../_utils/popup-container'
 import Dialog from '../../dialog'
 import Drawer from '../../drawer'
-import { popupContainerProp, resolvePopupContainer } from '../../_utils/popup-container'
+import Trigger from '../../trigger'
 
-const surfaces = [['trigger', Trigger], ['dialog', Dialog], ['drawer', Drawer]]
-const tick = async () => { await nextTick(); await nextTick() }
+const surfaces = [
+  ['trigger', Trigger],
+  ['dialog', Dialog],
+  ['drawer', Drawer],
+]
+const tick = async () => {
+  await nextTick()
+  await nextTick()
+}
 const Probe = defineComponent({
   setup() {
     const draft = ref('draft')
-    return () => h('input', {
-      'data-portal-scope-probe': '', value: draft.value,
-      onInput: event => { draft.value = event.target.value },
-    })
+    return () =>
+      h('input', {
+        'data-portal-scope-probe': '',
+        value: draft.value,
+        onInput: (event) => {
+          draft.value = event.target.value
+        },
+      })
   },
 })
 const probe = () => h(Probe)
-const slots = kind => kind === 'trigger'
-  ? { default: () => h('button', 'reference'), content: probe }
-  : { default: probe }
+const slots = (kind) =>
+  kind === 'trigger' ? { default: () => h('button', 'reference'), content: probe } : { default: probe }
 
 describe('real Teleport scope and target ownership', () => {
-  for (const [kind, Component] of [['dialog', Dialog], ['panel', Drawer]]) {
+  for (const [kind, Component] of [
+    ['dialog', Dialog],
+    ['panel', Drawer],
+  ]) {
     test(kind + ' inline in another document owns that document and can move to body', async () => {
       const frame = document.createElement('iframe')
       document.body.append(frame)
@@ -45,7 +58,9 @@ describe('real Teleport scope and target ownership', () => {
         expect(foreignDocument.body.style.overflow).toBe('hidden')
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
         expect(update).not.toHaveBeenCalled()
-        foreignDocument.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        foreignDocument.dispatchEvent(
+          new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        )
         expect(update).toHaveBeenCalledTimes(1)
         await wrapper.setProps({ popupContainer: undefined })
         await tick()
@@ -66,7 +81,10 @@ describe('real Teleport scope and target ownership', () => {
       }
     })
   }
-  for (const [kind, Component] of [['dialog', Dialog], ['panel', Drawer]]) {
+  for (const [kind, Component] of [
+    ['dialog', Dialog],
+    ['panel', Drawer],
+  ]) {
     test(kind + ' moves document listeners and stack ownership with an open panel', async () => {
       const frame = document.createElement('iframe')
       const caller = document.createElement('div')
@@ -98,7 +116,11 @@ describe('real Teleport scope and target ownership', () => {
         await tick()
         expect(destination.querySelector('[data-portal-scope-probe]')).toBe(input)
         expect(input.ownerDocument).toBe(foreignDocument)
-        const foreignTab = new frame.contentWindow.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+        const foreignTab = new frame.contentWindow.KeyboardEvent('keydown', {
+          key: 'Tab',
+          bubbles: true,
+          cancelable: true,
+        })
         foreignDocument.dispatchEvent(foreignTab)
         expect(foreignTab.defaultPrevented).toBe(true)
         const oldTab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
@@ -109,7 +131,9 @@ describe('real Teleport scope and target ownership', () => {
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
         expect(remainingUpdate).toHaveBeenCalledTimes(1)
         expect(update).not.toHaveBeenCalled()
-        foreignDocument.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        foreignDocument.dispatchEvent(
+          new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        )
         expect(update).toHaveBeenCalledTimes(1)
         expect(wrapper.props('open')).toBe(true)
         expect(destination.querySelector('[data-portal-scope-probe]')).toBe(input)
@@ -117,7 +141,9 @@ describe('real Teleport scope and target ownership', () => {
         await tick()
         expect(first.querySelector('[data-portal-scope-probe]')).toBe(input)
         expect(input.value).toBe('cross-document draft')
-        foreignDocument.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        foreignDocument.dispatchEvent(
+          new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        )
         expect(update).toHaveBeenCalledTimes(1)
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
         expect(update).toHaveBeenCalledTimes(2)
@@ -134,39 +160,58 @@ describe('real Teleport scope and target ownership', () => {
     })
   }
   for (const [kind, Component] of surfaces) {
-    test.each(['body', 'selector', 'element', 'inline'])(kind + ' mounts in %s without copying caller tokens', async mode => {
-      const caller = document.createElement('div')
-      const host = document.createElement('div')
-      const sibling = document.createElement('div')
-      const token = kind === 'trigger' ? '--c-trigger-arrow-background'
-        : kind === 'dialog' ? '--c-dialog-background'
-          : '--c-drawer-bg'
-      caller.setAttribute('data-portal-owner', 'caller')
-      host.setAttribute('data-portal-owner', 'host')
-      host.id = 'portal-scope-target'
-      caller.style.setProperty(token, '#123456')
-      host.style.setProperty(token, '#654321')
-      document.body.append(caller, host, sibling)
-      const popupContainer = mode === 'selector' ? '#portal-scope-target' : mode === 'element' ? host : mode === 'inline' ? false : undefined
-      const wrapper = mount(Component, { attachTo: caller, props: { open: true, popupContainer }, slots: slots(kind) })
-      try {
-        await tick()
-        const panel = document.querySelector('[data-portal-scope-probe]')
-        expect(panel).toBeTruthy()
-        const expected = mode === 'inline' ? caller : mode === 'body' ? document.body : host
-        expect(expected.contains(panel)).toBe(true)
-        expect(panel.closest('[data-portal-owner]')).toBe(mode === 'inline' ? caller : mode === 'body' ? null : host)
-        for (let node = panel; node && node !== expected; node = node.parentElement) {
-          expect(node.style.getPropertyValue(token)).toBe('')
+    test.each(['body', 'selector', 'element', 'inline'])(
+      kind + ' mounts in %s without copying caller tokens',
+      async (mode) => {
+        const caller = document.createElement('div')
+        const host = document.createElement('div')
+        const sibling = document.createElement('div')
+        const token =
+          kind === 'trigger'
+            ? '--c-trigger-arrow-background-color'
+            : kind === 'dialog'
+              ? '--c-dialog-background-color'
+              : '--c-drawer-background-color'
+        caller.setAttribute('data-portal-owner', 'caller')
+        host.setAttribute('data-portal-owner', 'host')
+        host.id = 'portal-scope-target'
+        caller.style.setProperty(token, '#123456')
+        host.style.setProperty(token, '#654321')
+        document.body.append(caller, host, sibling)
+        const popupContainer =
+          mode === 'selector'
+            ? '#portal-scope-target'
+            : mode === 'element'
+              ? host
+              : mode === 'inline'
+                ? false
+                : undefined
+        const wrapper = mount(Component, {
+          attachTo: caller,
+          props: { open: true, popupContainer },
+          slots: slots(kind),
+        })
+        try {
+          await tick()
+          const panel = document.querySelector('[data-portal-scope-probe]')
+          expect(panel).toBeTruthy()
+          const expected = mode === 'inline' ? caller : mode === 'body' ? document.body : host
+          expect(expected.contains(panel)).toBe(true)
+          expect(panel.closest('[data-portal-owner]')).toBe(mode === 'inline' ? caller : mode === 'body' ? null : host)
+          for (let node = panel; node && node !== expected; node = node.parentElement) {
+            expect(node.style.getPropertyValue(token)).toBe('')
+          }
+          expect(sibling.style.getPropertyValue(token)).toBe('')
+          expect(sibling.childElementCount).toBe(0)
+        } finally {
+          wrapper.unmount()
+          expect(document.querySelector('[data-portal-scope-probe]')).toBeNull()
+          caller.remove()
+          host.remove()
+          sibling.remove()
         }
-        expect(sibling.style.getPropertyValue(token)).toBe('')
-        expect(sibling.childElementCount).toBe(0)
-      } finally {
-        wrapper.unmount()
-        expect(document.querySelector('[data-portal-scope-probe]')).toBeNull()
-        caller.remove(); host.remove(); sibling.remove()
-      }
-    })
+      },
+    )
 
     test(kind + ' moves the same content between hosts, inline and body and releases locks', async () => {
       const caller = document.createElement('div')
@@ -175,7 +220,11 @@ describe('real Teleport scope and target ownership', () => {
       first.style.overflow = 'auto'
       second.style.overflow = 'scroll'
       document.body.append(caller, first, second)
-      const wrapper = mount(Component, { attachTo: caller, props: { open: true, popupContainer: first }, slots: slots(kind) })
+      const wrapper = mount(Component, {
+        attachTo: caller,
+        props: { open: true, popupContainer: first },
+        slots: slots(kind),
+      })
       try {
         await tick()
         const panel = first.querySelector('[data-portal-scope-probe]')
@@ -220,7 +269,9 @@ describe('real Teleport scope and target ownership', () => {
         expect(first.style.overflow).toBe('auto')
         expect(second.style.overflow).toBe('scroll')
         expect(document.querySelector('[data-portal-scope-probe]')).toBeNull()
-        caller.remove(); first.remove(); second.remove()
+        caller.remove()
+        first.remove()
+        second.remove()
       }
     })
   }
@@ -237,11 +288,17 @@ describe('real Teleport scope and target ownership', () => {
       try {
         expect(host.ownerDocument).toBe(document)
         expect(popupContainerProp.validator(host)).toBe(true)
-      } finally { host.remove() }
+      } finally {
+        host.remove()
+      }
       expect(popupContainerProp.validator(document.createElementNS('http://www.w3.org/2000/svg', 'svg'))).toBe(false)
       expect(popupContainerProp.validator({ ownerDocument: document })).toBe(false)
-      expect(popupContainerProp.validator({ ownerDocument: document, namespaceURI: 'http://www.w3.org/1999/xhtml' })).toBe(false)
-    } finally { frame.remove() }
+      expect(
+        popupContainerProp.validator({ ownerDocument: document, namespaceURI: 'http://www.w3.org/1999/xhtml' }),
+      ).toBe(false)
+    } finally {
+      frame.remove()
+    }
   })
 
   test('modal in another document listens there and cleans up without locking the caller body', async () => {
@@ -273,7 +330,8 @@ describe('real Teleport scope and target ownership', () => {
       expect(host.querySelector('[data-portal-scope-probe]')).toBeNull()
       expect(host.style.overflow).toBe('')
       expect(document.body.style.overflow).toBe(initialOverflow)
-      caller.remove(); frame.remove()
+      caller.remove()
+      frame.remove()
     }
   })
 })

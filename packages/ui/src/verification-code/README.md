@@ -147,7 +147,7 @@ import { VerificationCode, type VerificationCodeProps, type VerificationCodeInst
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-verification-code-cell-background` | `var(--c-field-variant-outline-background)` | `background`, `background-color` |
+| `--c-verification-code-cell-background-color` | `var(--c-field-variant-outline-background-color)` | `background`, `background-color` |
 | `--c-verification-code-cell-border-color` | `var(--c-field-variant-outline-border-color)` | `border`, `border-color` |
 | `--c-verification-code-cell-border-radius` | `var(--c-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--c-verification-code-cell-border-width` | `var(--c-field-border-width)` | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `outline`, `padding-inline-start` |
@@ -163,7 +163,7 @@ import { VerificationCode, type VerificationCodeProps, type VerificationCodeInst
 
 ```css
 .component-theme {
-  --c-verification-code-cell-background: var(--c-field-variant-outline-background);
+  --c-verification-code-cell-background-color: var(--c-field-variant-outline-background-color);
 }
 ```
 

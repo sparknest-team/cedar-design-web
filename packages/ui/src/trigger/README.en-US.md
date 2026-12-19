@@ -154,13 +154,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                          | Default / condition                   | Affected styles    |
-| --------------------------------- | ------------------------------------- | ------------------ |
-| `--c-trigger-arrow-background`    | `var(--c-sys-color-surface-overlay)`  | `background-color` |
-| `--c-trigger-arrow-radius`        | `var(--c-sys-radius-sm)`              | `border-radius`    |
-| `--c-trigger-arrow-size`          | `var(--c-sys-space-4)`                | `height`, `width`  |
-| `--c-trigger-transition-duration` | `var(--c-sys-motion-duration-fast)`   | `transition`       |
-| `--c-trigger-transition-easing`   | `var(--c-sys-motion-easing-standard)` | `transition`       |
+| Variable                             | Default / condition                   | Affected styles    |
+| ------------------------------------ | ------------------------------------- | ------------------ |
+| `--c-trigger-arrow-background-color` | `var(--c-sys-color-surface-overlay)`  | `background-color` |
+| `--c-trigger-arrow-border-radius`    | `var(--c-sys-radius-sm)`              | `border-radius`    |
+| `--c-trigger-arrow-size`             | `var(--c-sys-space-4)`                | `height`, `width`  |
+| `--c-trigger-transition-duration`    | `var(--c-sys-motion-duration-fast)`   | `transition`       |
+| `--c-trigger-transition-easing`      | `var(--c-sys-motion-easing-standard)` | `transition`       |
 
 </div>
 
@@ -168,7 +168,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-trigger-arrow-background: var(--c-sys-color-surface-overlay);
+  --c-trigger-arrow-background-color: var(--c-sys-color-surface-overlay);
 }
 ```
 

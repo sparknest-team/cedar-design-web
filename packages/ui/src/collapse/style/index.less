@@ -58,7 +58,7 @@
 .c-collapse-item {
   box-sizing: border-box;
   border-bottom: var(~'--c-collapse-item-border-width') solid var(~'--c-collapse-item-border-color');
-  background: var(~'--c-collapse-title-bg');
+  background: var(~'--c-collapse-title-background-color');
   color: var(~'--c-collapse-title-text-color');
   transition: margin-top var(~'--c-collapse-motion-duration');
 
@@ -68,7 +68,7 @@
 
   &--active {
     > .c-collapse-item__header {
-      background-color: var(~'--c-collapse-title-bg-active');
+      background-color: var(~'--c-collapse-title-background-color-active');
       font-weight: var(~'--c-collapse-title-font-weight-active');
     }
 
@@ -87,7 +87,7 @@
 
     > .c-collapse-item__header {
       color: var(~'--c-collapse-title-text-color-disabled');
-      background-color: var(~'--c-collapse-title-bg-disabled');
+      background-color: var(~'--c-collapse-title-background-color-disabled');
       cursor: not-allowed;
     }
   }
@@ -103,7 +103,7 @@
     color: var(~'--c-collapse-title-text-color');
     font-size: var(~'--c-collapse-title-font-size');
     line-height: var(~'--c-collapse-title-line-height');
-    background-color: var(~'--c-collapse-title-bg');
+    background-color: var(~'--c-collapse-title-background-color');
     cursor: pointer;
     outline: none;
     -webkit-tap-highlight-color: transparent;
@@ -154,7 +154,7 @@
     overflow: hidden;
     color: var(~'--c-collapse-content-text-color');
     font-size: var(~'--c-collapse-content-font-size');
-    background-color: var(~'--c-collapse-content-bg');
+    background-color: var(~'--c-collapse-content-background-color');
   }
 
   &__content-box {

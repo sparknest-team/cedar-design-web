@@ -1,4 +1,4 @@
-@import "./token.less";
+@import './token.less';
 .c-auto-complete {
   position: relative;
   display: inline-flex;
@@ -12,7 +12,7 @@
 // Keep compact-menu styles below the shared selection editor surface.
 .c-select-dropdown:where(.c-auto-complete__dropdown) {
   padding-block: var(--c-auto-complete-popup-padding-vertical);
-  background-color: var(--c-auto-complete-popup-bg);
+  background-color: var(--c-auto-complete-popup-background-color);
   border: 1px solid var(--c-auto-complete-popup-border-color);
   border-radius: var(--c-auto-complete-popup-border-radius);
   box-shadow: var(--c-auto-complete-popup-box-shadow);
@@ -25,25 +25,25 @@
     font-size: var(--c-auto-complete-popup-font-size);
     line-height: var(--c-auto-complete-option-height);
     color: var(--c-auto-complete-option-text-color-default);
-    background-color: var(--c-auto-complete-option-bg-default);
+    background-color: var(--c-auto-complete-option-background-color-default);
     &-selected {
       font-weight: var(--c-auto-complete-option-font-weight-selected);
       color: var(--c-auto-complete-option-text-color-selected);
-      background-color: var(--c-auto-complete-option-bg-selected);
+      background-color: var(--c-auto-complete-option-background-color-selected);
     }
     &-active:not(.c-select-option-selected):not(.c-select-option-disabled),
     &:not(.c-select-option-selected):not(.c-select-option-disabled):hover {
       color: var(--c-auto-complete-option-text-color-hover);
-      background-color: var(--c-auto-complete-option-bg-hover);
+      background-color: var(--c-auto-complete-option-background-color-hover);
     }
     &-selected.c-select-option-active:not(.c-select-option-disabled),
     &-selected:not(.c-select-option-disabled):hover {
       color: var(--c-auto-complete-option-text-color-selected);
-      background-color: var(--c-auto-complete-option-bg-hover);
+      background-color: var(--c-auto-complete-option-background-color-hover);
     }
     &-disabled {
       color: var(--c-auto-complete-option-text-color-disabled);
-      background-color: var(--c-auto-complete-option-bg-disabled);
+      background-color: var(--c-auto-complete-option-background-color-disabled);
     }
   }
   .c-select-group-title {

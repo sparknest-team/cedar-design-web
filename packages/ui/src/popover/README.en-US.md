@@ -87,7 +87,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-popover-animation-duration` | `var(--c-sys-motion-duration-standard)` | `transition`       |
 | `--c-popover-arrow-z-index`      | `1`                                     | `z-index`          |
 | `--c-popover-backdrop-filter`    | `var(--c-sys-backdrop-filter-popup)`    | `backdrop-filter`  |
-| `--c-popover-background`         | `var(--c-sys-color-surface-overlay)`    | `background-color` |
+| `--c-popover-background-color`   | `var(--c-sys-color-surface-overlay)`    | `background-color` |
 | `--c-popover-border-color`       | `var(--c-sys-popup-border-color)`       | `border`           |
 | `--c-popover-border-radius`      | `var(--c-sys-popup-radius)`             | `border-radius`    |
 | `--c-popover-border-width`       | `var(--c-sys-popup-border-width)`       | `border`           |
@@ -108,7 +108,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-popover-background: var(--c-sys-color-surface-overlay);
+  --c-popover-background-color: var(--c-sys-color-surface-overlay);
 }
 ```
 

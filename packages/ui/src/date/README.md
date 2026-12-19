@@ -324,14 +324,14 @@ import {
 | `--c-date-picker-body-padding-vertical` | `14px` | `padding` |
 | `--c-date-picker-box-shadow` | `var(--c-shadow1-down)` | `box-shadow` |
 | `--c-date-picker-btn-confirm-margin-vertical` | `5px` | `margin` |
-| `--c-date-picker-cell-bg-disabled` | `var(--c-color-fill-1)` | `background-color` |
-| `--c-date-picker-cell-bg-hover-in-range` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-date-picker-cell-bg-in-range` | `var(--c-color-primary-light-1)` | `background-color` |
+| `--c-date-picker-cell-background-color-disabled` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-date-picker-cell-background-color-hover-in-range` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-date-picker-cell-background-color-in-range` | `var(--c-color-primary-light-1)` | `background-color` |
 | `--c-date-picker-cell-font-size` | `var(--c-font-size-body-3)` | `font-size` |
 | `--c-date-picker-cell-font-weight-in-view` | `var(--c-font-weight-500)` | `font-weight` |
-| `--c-date-picker-cell-hover-range-boundary-bg` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-background-color` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-date-picker-cell-hover-range-boundary-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-date-picker-cell-range-boundary-bg` | `var(--c-primary-6)` | `background-color` |
+| `--c-date-picker-cell-range-boundary-background-color` | `var(--c-primary-6)` | `background-color` |
 | `--c-date-picker-cell-range-boundary-text-color` | `var(--c-color-white)` | `color` |
 | `--c-date-picker-cell-text-color-in-view` | `var(--c-color-text-1)` | `color` |
 | `--c-date-picker-cell-text-color-not-in-view` | `var(--c-color-text-4)` | `color` |
@@ -350,11 +350,11 @@ import {
 | `--c-date-picker-header-padding-vertical` | `var(--c-spacing-4)` | `padding` |
 | `--c-date-picker-header-title-font-size` | `var(--c-font-size-body-3)` | `font-size` |
 | `--c-date-picker-header-title-line-height` | `var(--c-size-6)` | `line-height` |
-| `--c-date-picker-panel-background` | `var(--c-sys-color-surface-overlay)` | `background` |
+| `--c-date-picker-panel-background-color` | `var(--c-sys-color-surface-overlay)` | `background` |
 | `--c-date-picker-panel-border` | `var(--c-color-border-2)` | `border`, `border-block-start` |
 | `--c-date-picker-panel-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-image`, `border-inline-start`, `border-left`, `border-right`, `border-top` |
-| `--c-date-picker-panel-cell-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-date-picker-panel-cell-bg-selected` | `var(--c-primary-6)` | `background-color` |
+| `--c-date-picker-panel-cell-background-color-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-date-picker-panel-cell-background-color-selected` | `var(--c-primary-6)` | `background-color` |
 | `--c-date-picker-panel-cell-border-radius` | `var(--c-date-picker-panel-cell-circle-height)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--c-date-picker-panel-cell-boundary-border-radius` | `var(--c-date-picker-panel-cell-circle-height)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--c-date-picker-panel-cell-circle-height` | `var(--c-size-6)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `height`, `line-height`, `min-width`, `width` |
@@ -364,11 +364,11 @@ import {
 | `--c-date-picker-panel-cell-text-color-selected` | `var(--c-color-white)` | `color` |
 | `--c-date-picker-panel-current-time-dot-color` | `var(--c-primary-6)` | `background-color` |
 | `--c-date-picker-panel-date-width` | `265px` | `flex`, `width` |
-| `--c-date-picker-panel-label-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-date-picker-panel-label-background-color-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-date-picker-panel-month-width` | `265px` | `width` |
 | `--c-date-picker-panel-preferred-width` | `var(--c-date-picker-popover-width)` | `flex`, `width` |
 | `--c-date-picker-panel-quarter-width` | `265px` | `width` |
-| `--c-date-picker-panel-radius` | `8px` | `border-radius` |
+| `--c-date-picker-panel-border-radius` | `8px` | `border-radius` |
 | `--c-date-picker-panel-time-cell-spacing-horizontal` | `var(--c-spacing-2)` | `padding` |
 | `--c-date-picker-panel-time-cell-width` | `var(--c-size-9)` | `width` |
 | `--c-date-picker-panel-time-padding` | `var(--c-spacing-3)` | `padding` |
@@ -395,8 +395,8 @@ import {
 | `--c-date-picker-shortcuts-placement-padding-horizontal` | `var(--c-spacing-4)` | `padding` |
 | `--c-date-picker-shortcuts-placement-padding-vertical` | `5px` | `padding` |
 | `--c-date-picker-shortcuts-width` | `106px` | `width` |
-| `--c-date-picker-switch-icon-bg` | `var(--c-color-bg-popup)` | `background-color` |
-| `--c-date-picker-switch-icon-bg-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-date-picker-switch-icon-background-color` | `var(--c-color-bg-popup)` | `background-color` |
+| `--c-date-picker-switch-icon-background-color-hover` | `var(--c-color-fill-3)` | `background-color` |
 | `--c-date-picker-switch-icon-border-radius` | `var(--c-border-radius-circle)` | `border-radius` |
 | `--c-date-picker-switch-icon-color` | `var(--c-color-text-2)` | `color` |
 | `--c-date-picker-switch-icon-font-size` | `var(--c-font-size-body-1)` | `font-size` |

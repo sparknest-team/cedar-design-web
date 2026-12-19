@@ -63,7 +63,7 @@ const cardBackground = computed(() => backgrounds.find((item) => item.value === 
       class="button-variant-card"
       :data-background="background"
       :elevation="false"
-      :style="{ '--c-card-background': cardBackground, backgroundColor: cardBackground }"
+      :style="{ '--c-card-background-color': cardBackground, backgroundColor: cardBackground }"
     >
       <c-space wrap>
         <c-button v-for="status in statuses" :key="status" :status="status" :variant="variant" :size="size">{{

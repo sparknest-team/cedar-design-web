@@ -209,7 +209,7 @@ import { InputNumber, type InputNumberProps, type InputNumberInstance } from '@c
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-input-number-addon-background` | `var(--c-sys-color-surface-muted)` | `background` |
+| `--c-input-number-addon-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
 | `--c-input-number-addon-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-input-number-addon-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-input-number-border-radius` | `var(--c-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
@@ -220,12 +220,12 @@ import { InputNumber, type InputNumberProps, type InputNumberInstance } from '@c
 | `--c-input-number-size-sm-step-button-width` | `var(--c-sys-control-height-sm)` | `width` |
 | `--c-input-number-size-xl-step-button-width` | `var(--c-sys-control-height-xl)` | `width` |
 | `--c-input-number-size-xs-step-button-width` | `var(--c-sys-control-height-xs)` | `width` |
-| `--c-input-number-step-button-active-background` | `var(--c-sys-color-state-selected)` | `background` |
-| `--c-input-number-step-button-background` | `var(--c-sys-color-surface-muted)` | `background` |
+| `--c-input-number-step-button-active-background-color` | `var(--c-sys-color-state-selected)` | `background` |
+| `--c-input-number-step-button-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
 | `--c-input-number-step-button-border-color` | `var(--c-sys-color-border-subtle)` | `border-inline-end`, `border-inline-start`, `border-top` |
 | `--c-input-number-step-button-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-input-number-step-button-disabled-color` | `var(--c-sys-color-content-disabled)` | `color` |
-| `--c-input-number-step-button-hover-background` | `var(--c-sys-color-state-hover)` | `background` |
+| `--c-input-number-step-button-hover-background-color` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-input-number-step-button-icon-size` | `14px` | `font-size` |
 | `--c-input-number-step-button-transition-duration` | `0.2s` | `transition` |
 | `--c-input-number-step-button-width` | `var(--c-sys-control-height-md)` | `width` |
@@ -236,7 +236,7 @@ import { InputNumber, type InputNumberProps, type InputNumberInstance } from '@c
 
 ```css
 .component-theme {
-  --c-input-number-addon-background: var(--c-sys-color-surface-muted);
+  --c-input-number-addon-background-color: var(--c-sys-color-surface-muted);
 }
 ```
 

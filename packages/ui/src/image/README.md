@@ -418,7 +418,7 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-image-description-footer-inner-text-color` | `var(--c-color-white)` | `color` |
 | `--c-image-description-footer-outer-text-color` | `var(--c-color-neutral-6)` | `color` |
-| `--c-image-error-bg` | `var(--c-color-neutral-1)` | `background-color` |
+| `--c-image-error-background-color` | `var(--c-color-neutral-1)` | `background-color` |
 | `--c-image-error-text-color` | `var(--c-color-neutral-4)` | `color` |
 | `--c-image-font-size-description` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-image-font-size-error-icon` | `60px` | `height`, `width` |
@@ -427,18 +427,18 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-font-size-loader-spin-text` | `var(--c-font-size-title-1)` | `font-size` |
 | `--c-image-font-size-title` | `var(--c-font-size-title-1)` | `font-size` |
 | `--c-image-font-weight-title` | `var(--c-sys-font-weight-medium)` | `font-weight` |
-| `--c-image-footer-inner-bg` | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background` |
+| `--c-image-footer-inner-background-color` | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background` |
 | `--c-image-footer-inner-text-color` | `var(--c-color-white)` | `color` |
 | `--c-image-footer-outer-text-color` | `var(--c-color-neutral-8)` | `color` |
 | `--c-image-line-height-error-text` | `1.6667` | `line-height` |
-| `--c-image-loader-bg` | `var(--c-color-neutral-1)` | `background-color` |
+| `--c-image-loader-background-color` | `var(--c-color-neutral-1)` | `background-color` |
 | `--c-image-loader-spin-text-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-loader-spin-text-text-color` | `var(--c-color-neutral-6)` | `color` |
 | `--c-image-padding-footer-inner-horizontal` | `16px` | `padding` |
 | `--c-image-padding-footer-inner-vertical` | `9px` | `padding` |
-| `--c-image-preview-arrow-bg` | `rgba(255, 255, 255, 0.3)` | `background-color` |
-| `--c-image-preview-arrow-bg-disabled` | `rgba(255, 255, 255, 0.2)` | `background-color` |
-| `--c-image-preview-arrow-bg-hover` | `rgba(255, 255, 255, 0.5)` | `background-color` |
+| `--c-image-preview-arrow-background-color` | `rgba(255, 255, 255, 0.3)` | `background-color` |
+| `--c-image-preview-arrow-background-color-disabled` | `rgba(255, 255, 255, 0.2)` | `background-color` |
+| `--c-image-preview-arrow-background-color-hover` | `rgba(255, 255, 255, 0.5)` | `background-color` |
 | `--c-image-preview-arrow-font-size` | `var(--c-size-4)` | `font-size` |
 | `--c-image-preview-arrow-icon-color` | `var(--c-color-white)` | `color` |
 | `--c-image-preview-arrow-icon-color-disabled` | `rgba(255, 255, 255, 0.3)` | `color` |
@@ -447,22 +447,22 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-preview-border-radius-action` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-image-preview-border-radius-loading` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-image-preview-border-radius-toolbar` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-image-preview-color-action-bg` | `transparent` | `background-color` |
-| `--c-image-preview-color-action-disabled-bg` | `transparent` | `background-color` |
+| `--c-image-preview-color-action-background-color` | `transparent` | `background-color` |
+| `--c-image-preview-color-action-disabled-background-color` | `transparent` | `background-color` |
 | `--c-image-preview-color-action-disabled-text` | `var(--c-color-text-4)` | `color` |
-| `--c-image-preview-color-action-hover-bg` | `var(--c-color-neutral-2)` | `background-color` |
+| `--c-image-preview-color-action-hover-background-color` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-image-preview-color-action-hover-text` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-preview-color-action-text` | `var(--c-color-neutral-8)` | `color` |
-| `--c-image-preview-color-close-btn-bg` | `rgba(0, 0, 0, 0.5)` | `background` |
+| `--c-image-preview-color-close-btn-background-color` | `rgba(0, 0, 0, 0.5)` | `background` |
 | `--c-image-preview-color-close-btn-text` | `var(--c-color-white)` | `color` |
-| `--c-image-preview-color-loading-bg` | `#232324` | `background-color` |
+| `--c-image-preview-color-loading-background-color` | `#232324` | `background-color` |
 | `--c-image-preview-color-loading-text` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-preview-color-scale-value-text` | `var(--c-color-white)` | `color` |
-| `--c-image-preview-color-toolbar-bg` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-image-preview-color-toolbar-background-color` | `var(--c-color-bg-2)` | `background-color` |
 | `--c-image-preview-font-size-action` | `14px` | `font-size` |
 | `--c-image-preview-font-size-loading` | `18px` | `font-size` |
 | `--c-image-preview-margin-action-right` | `var(--c-spacing-none)` | `margin-inline-end` |
-| `--c-image-preview-overlay-bg` | `var(--c-color-overlay-bg)` | `background-color` |
+| `--c-image-preview-overlay-background-color` | `var(--c-color-overlay-bg)` | `background-color` |
 | `--c-image-preview-padding-action-content` | `13px` | `padding` |
 | `--c-image-preview-position-close-btn-right` | `36px` | `inset-inline-end` |
 | `--c-image-preview-position-close-btn-top` | `36px` | `top` |

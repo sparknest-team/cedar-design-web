@@ -249,11 +249,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                          | Default / condition | Affected styles   |
-| --------------------------------- | ------------------- | ----------------- |
-| `--c-people-select-avatar-radius` | `50%`               | `border-radius`   |
-| `--c-people-select-avatar-size`   | `24px`              | `height`, `width` |
-| `--c-people-select-content-gap`   | `8px`               | `gap`             |
+| Variable                                 | Default / condition | Affected styles   |
+| ---------------------------------------- | ------------------- | ----------------- |
+| `--c-people-select-avatar-border-radius` | `50%`               | `border-radius`   |
+| `--c-people-select-avatar-size`          | `24px`              | `height`, `width` |
+| `--c-people-select-content-gap`          | `8px`               | `gap`             |
 
 </div>
 

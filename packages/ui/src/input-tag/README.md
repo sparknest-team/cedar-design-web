@@ -250,30 +250,30 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-input-tag-color-text-default` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-input-tag-color-text-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
-| `--c-input-tag-padding-x` | `4px` | `padding-inline-end`, `padding-inline-start` |
+| `--c-input-tag-default-text-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-input-tag-disabled-text-color` | `var(--c-sys-color-content-disabled)` | `color` |
+| `--c-input-tag-padding-horizontal` | `4px` | `padding-inline-end`, `padding-inline-start` |
 | `--c-input-tag-size-lg-font-size` | `14px` | `font-size` |
-| `--c-input-tag-size-lg-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-lg-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-lg-tag-height` | `28px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-md-font-size` | `14px` | `font-size` |
-| `--c-input-tag-size-md-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-md-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-md-tag-height` | `24px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-sm-font-size` | `14px` | `font-size` |
-| `--c-input-tag-size-sm-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-sm-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-sm-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-xl-font-size` | `16px` | `font-size` |
-| `--c-input-tag-size-xl-padding-y` | `4px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-xl-padding-vertical` | `4px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-xl-tag-height` | `32px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-size-xs-font-size` | `12px` | `font-size` |
-| `--c-input-tag-size-xs-padding-y` | `0px` | `padding-bottom`, `padding-top` |
+| `--c-input-tag-size-xs-padding-vertical` | `0px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-xs-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
-| `--c-input-tag-tag-color-bg` | `var(--c-sys-color-surface-default)` | `background-color` |
-| `--c-input-tag-tag-color-bg-disabled` | `var(--c-sys-color-state-hover)` | `background-color` |
-| `--c-input-tag-tag-color-bg-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
-| `--c-input-tag-tag-color-border` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-color-border-disabled` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-color-border-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
+| `--c-input-tag-tag-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-input-tag-tag-disabled-background-color` | `var(--c-sys-color-state-hover)` | `background-color` |
+| `--c-input-tag-tag-focus-background-color` | `var(--c-sys-color-state-hover)` | 组件样式 |
+| `--c-input-tag-tag-border-color` | `var(--c-color-fill-3)` | `border-color` |
+| `--c-input-tag-tag-disabled-border-color` | `var(--c-color-fill-3)` | `border-color` |
+| `--c-input-tag-tag-focus-border-color` | `var(--c-sys-color-state-hover)` | 组件样式 |
 | `--c-input-tag-tag-font-size` | `12px` | `font-size` |
 | `--c-input-tag-tag-margin-right` | `4px` | `margin-inline-end` |
 | `--c-input-tag-tag-margin-y` | `2px` | `margin-bottom`, `margin-top`, `max-height` |
@@ -284,7 +284,7 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 
 ```css
 .component-theme {
-  --c-input-tag-color-text-default: var(--c-sys-color-content-primary);
+  --c-input-tag-default-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

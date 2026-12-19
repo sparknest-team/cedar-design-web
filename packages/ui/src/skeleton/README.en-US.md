@@ -119,30 +119,30 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                               | Default / condition                                                                    | Affected styles     |
-| -------------------------------------- | -------------------------------------------------------------------------------------- | ------------------- |
-| `--c-skeleton-animation-background`    | `linear-gradient(90deg, transparent, var(--c-sys-color-surface-default), transparent)` | `background`        |
-| `--c-skeleton-animation-duration`      | `1s`                                                                                   | `animation`         |
-| `--c-skeleton-avatar-background-color` | `var(--c-sys-color-state-hover)`                                                       | `background-color`  |
-| `--c-skeleton-avatar-border-radius`    | `50%`                                                                                  | `border-radius`     |
-| `--c-skeleton-avatar-margin-right`     | `var(--c-sys-space-6)`                                                                 | `margin-inline-end` |
-| `--c-skeleton-avatar-size`             | `34px`                                                                                 | `height`, `width`   |
-| `--c-skeleton-card-background-color`   | `var(--c-sys-color-state-hover)`                                                       | `background-color`  |
-| `--c-skeleton-card-border-radius`      | `var(--c-sys-radius-md)`                                                               | `border-radius`     |
-| `--c-skeleton-card-height`             | `160px`                                                                                | `height`            |
-| `--c-skeleton-card-margin-bottom`      | `var(--c-sys-space-6)`                                                                 | `margin-bottom`     |
-| `--c-skeleton-content-padding`         | `var(--c-sys-space-6)`                                                                 | `padding`           |
-| `--c-skeleton-row-border-radius`       | `10px`                                                                                 | `border-radius`     |
-| `--c-skeleton-row-height`              | `12px`                                                                                 | `height`            |
-| `--c-skeleton-row-margin-top`          | `10px`                                                                                 | `margin-top`        |
-| `--c-skeleton-shape-border-radius`     | `var(--c-sys-radius-md)`                                                               | `border-radius`     |
-| `--c-skeleton-shape-size-lg`           | `60px`                                                                                 | `height`, `width`   |
-| `--c-skeleton-shape-size-md`           | `48px`                                                                                 | `height`, `width`   |
-| `--c-skeleton-shape-size-sm`           | `36px`                                                                                 | `height`, `width`   |
-| `--c-skeleton-title-background-color`  | `var(--c-sys-color-state-hover)`                                                       | `background-color`  |
-| `--c-skeleton-title-border-radius`     | `10px`                                                                                 | `border-radius`     |
-| `--c-skeleton-title-width`             | `50%`                                                                                  | `width`             |
-| `--c-skeleton-transition-duration`     | `var(--c-sys-motion-duration-slow)`                                                    | `transition`        |
+| Variable                                  | Default / condition                                                                    | Affected styles     |
+| ----------------------------------------- | -------------------------------------------------------------------------------------- | ------------------- |
+| `--c-skeleton-animation-background-color` | `linear-gradient(90deg, transparent, var(--c-sys-color-surface-default), transparent)` | `background`        |
+| `--c-skeleton-animation-duration`         | `1s`                                                                                   | `animation`         |
+| `--c-skeleton-avatar-background-color`    | `var(--c-sys-color-state-hover)`                                                       | `background-color`  |
+| `--c-skeleton-avatar-border-radius`       | `50%`                                                                                  | `border-radius`     |
+| `--c-skeleton-avatar-margin-right`        | `var(--c-sys-space-6)`                                                                 | `margin-inline-end` |
+| `--c-skeleton-avatar-size`                | `34px`                                                                                 | `height`, `width`   |
+| `--c-skeleton-card-background-color`      | `var(--c-sys-color-state-hover)`                                                       | `background-color`  |
+| `--c-skeleton-card-border-radius`         | `var(--c-sys-radius-md)`                                                               | `border-radius`     |
+| `--c-skeleton-card-height`                | `160px`                                                                                | `height`            |
+| `--c-skeleton-card-margin-bottom`         | `var(--c-sys-space-6)`                                                                 | `margin-bottom`     |
+| `--c-skeleton-content-padding`            | `var(--c-sys-space-6)`                                                                 | `padding`           |
+| `--c-skeleton-row-border-radius`          | `10px`                                                                                 | `border-radius`     |
+| `--c-skeleton-row-height`                 | `12px`                                                                                 | `height`            |
+| `--c-skeleton-row-margin-top`             | `10px`                                                                                 | `margin-top`        |
+| `--c-skeleton-shape-border-radius`        | `var(--c-sys-radius-md)`                                                               | `border-radius`     |
+| `--c-skeleton-shape-size-lg`              | `60px`                                                                                 | `height`, `width`   |
+| `--c-skeleton-shape-size-md`              | `48px`                                                                                 | `height`, `width`   |
+| `--c-skeleton-shape-size-sm`              | `36px`                                                                                 | `height`, `width`   |
+| `--c-skeleton-title-background-color`     | `var(--c-sys-color-state-hover)`                                                       | `background-color`  |
+| `--c-skeleton-title-border-radius`        | `10px`                                                                                 | `border-radius`     |
+| `--c-skeleton-title-width`                | `50%`                                                                                  | `width`             |
+| `--c-skeleton-transition-duration`        | `var(--c-sys-motion-duration-slow)`                                                    | `transition`        |
 
 </div>
 
@@ -150,7 +150,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-skeleton-animation-background: linear-gradient(
+  --c-skeleton-animation-background-color: linear-gradient(
     90deg,
     transparent,
     var(--c-sys-color-surface-default),

@@ -173,15 +173,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                | Default / condition                 | Affected styles                                              |
-| --------------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
-| `--c-layout-border-color`               | `var(--c-color-border-2)`           | `border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--c-layout-focus-color`                | `var(--c-sys-color-action-primary)` | Component styling                                            |
-| `--c-layout-font-color`                 | `var(--c-color-text-1)`             | `color`                                                      |
-| `--c-layout-sider-background-light`     | `var(--c-color-bg-2)`               | `background`                                                 |
-| `--c-layout-sider-light-box-shadow`     | `0 2px 5px 0 rgba(0, 0, 0, 0.08)`   | `box-shadow`                                                 |
-| `--c-layout-trigger-height`             | `var(--c-size-12)`                  | `height`, `padding-bottom`, `width`                          |
-| `--c-layout-trigger-light-border-color` | `var(--c-color-bg-5)`               | `border-top`                                                 |
+| Variable                                  | Default / condition                 | Affected styles                                              |
+| ----------------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
+| `--c-layout-border-color`                 | `var(--c-color-border-2)`           | `border-bottom`, `border-left`, `border-right`, `border-top` |
+| `--c-layout-focus-color`                  | `var(--c-sys-color-action-primary)` | Component styling                                            |
+| `--c-layout-font-color`                   | `var(--c-color-text-1)`             | `color`                                                      |
+| `--c-layout-sider-background-color-light` | `var(--c-color-bg-2)`               | `background`                                                 |
+| `--c-layout-sider-light-box-shadow`       | `0 2px 5px 0 rgba(0, 0, 0, 0.08)`   | `box-shadow`                                                 |
+| `--c-layout-trigger-height`               | `var(--c-size-12)`                  | `height`, `padding-bottom`, `width`                          |
+| `--c-layout-trigger-light-border-color`   | `var(--c-color-bg-5)`               | `border-top`                                                 |
 
 </div>
 

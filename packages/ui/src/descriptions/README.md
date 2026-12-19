@@ -128,7 +128,7 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-descriptions-border-bg-label` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-descriptions-border-background-color-label` | `var(--c-color-fill-1)` | `background-color` |
 | `--c-descriptions-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-vertical` | `9px` | `padding` |
@@ -151,7 +151,7 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 | `--c-descriptions-inline-vertical-padding-extra` | `5px` | `padding` |
 | `--c-descriptions-item-label-inline-margin-bottom` | `var(--c-sys-space-1)` | `margin-bottom` |
 | `--c-descriptions-item-label-inline-margin-right` | `var(--c-sys-space-2)` | `margin-inline-end` |
-| `--c-descriptions-item-label-padding-x` | `var(--c-sys-space-2)` | `padding` |
+| `--c-descriptions-item-label-padding-horizontal` | `var(--c-sys-space-2)` | `padding` |
 | `--c-descriptions-item-size-lg-spacing-bottom` | `var(--c-sys-space-5)` | `padding-bottom` |
 | `--c-descriptions-item-size-md-spacing-bottom` | `var(--c-sys-space-4)` | `padding`, `padding-bottom` |
 | `--c-descriptions-item-size-sm-spacing-bottom` | `var(--c-sys-space-2)` | `padding-bottom` |

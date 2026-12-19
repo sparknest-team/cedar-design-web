@@ -259,7 +259,7 @@ import { PeopleSelect, type PeopleSelectProps, type PeopleSelectInstance } from 
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-people-select-avatar-radius` | `50%` | `border-radius` |
+| `--c-people-select-avatar-border-radius` | `50%` | `border-radius` |
 | `--c-people-select-avatar-size` | `24px` | `height`, `width` |
 | `--c-people-select-content-gap` | `8px` | `gap` |
 
