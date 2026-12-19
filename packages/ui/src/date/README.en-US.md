@@ -9,11 +9,37 @@ Select one date. Use `format` for the input text and `value-format` for the subm
 
 ## Basic examples
 
-### Basic
+### Date
 
 Use the arrow keys to navigate dates and Escape to close a popup.
 
 <demo src="./__demos__/basic.vue"></demo>
+
+### Date Time
+
+<demo src="./__demos__/show-time.en-US.vue"></demo>
+
+### Formatted Value
+
+Save the same date as a string, Date object or timestamp and compare the bound values.
+
+<demo src="./__demos__/value-formats.en-US.vue"></demo>
+
+### Month
+
+<demo src="./__demos__/month.vue"></demo>
+
+### Year
+
+<demo src="./__demos__/year.vue"></demo>
+
+### Quarter
+
+<demo src="./__demos__/quarter.vue"></demo>
+
+### Week
+
+<demo src="./__demos__/week.vue"></demo>
 
 ## Appearance and date presentation
 
@@ -25,7 +51,7 @@ Use the arrow keys to navigate dates and Escape to close a popup.
 
 <demo src="../field-decorator/__demos__/control-sizes.en-US.vue"></demo>
 
-### Type
+### Type Overview
 
 <demo src="./__demos__/type.vue"></demo>
 
@@ -35,19 +61,7 @@ The display follows the interface language. Month names in `value-format` use En
 
 <demo src="./picker/__demos__/locale-isolation.en-US.vue"></demo>
 
-## Time and selection rules
-
-### Show Time
-
-<demo src="./__demos__/show-time.en-US.vue"></demo>
-
 ## Value model and text input
-
-### Value Formats
-
-Save the same date as a string, Date object or timestamp and compare the bound values.
-
-<demo src="./__demos__/value-formats.en-US.vue"></demo>
 
 ### String Values
 

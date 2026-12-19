@@ -10,21 +10,51 @@ permalink: /components/date-range/
 
 ## 基础示例
 
-### 基本用法
+### 日期范围
 
 用方向键浏览日期，按 Escape 关闭弹层。
 
 <demo src="./__demos__/basic.vue"></demo>
 
+### 日期时间范围
+
+<demo src="./__demos__/show-time.vue"></demo>
+
+### 使用格式化的值
+
+显示月日但需要区分年份时，把年份保留在 `value-format` 中。
+
+<demo src="./__demos__/string-values.vue"></demo>
+
+### 月份范围
+
+<demo src="./__demos__/month-range.vue"></demo>
+
+### 年份范围
+
+<demo src="./__demos__/year-range.vue"></demo>
+
 ### 季度范围
 
 <demo src="./__demos__/quarter-range.vue"></demo>
+
+### 周范围
+
+<demo src="./__demos__/week-range.vue"></demo>
+
+## 范围分组与规则
 
 ### 范围分组
 
 按起止端编辑时，可以单独调整一端。双日历反选时，`exchange-time` 决定两端的时刻是否一起交换。
 
 <demo src="./__demos__/range-grouping.vue"></demo>
+
+### 边界和端点禁用
+
+禁用规则检查起点和终点。两个可选端点之间可以跨过禁用日期。
+
+<demo src="./__demos__/boundaries.vue"></demo>
 
 ## 外观与日期展示
 
@@ -34,7 +64,7 @@ permalink: /components/date-range/
 
 <demo src="./__demos__/appearance-lab.vue"></demo>
 
-### 选择类型
+### 选择类型总览
 
 <demo src="./__demos__/mode.vue"></demo>
 
@@ -42,25 +72,7 @@ permalink: /components/date-range/
 
 <demo src="./__demos__/separator.vue"></demo>
 
-## 时间与范围规则
-
-### 带时间
-
-<demo src="./__demos__/show-time.vue"></demo>
-
-### 边界和端点禁用
-
-禁用规则检查起点和终点。两个可选端点之间可以跨过禁用日期。
-
-<demo src="./__demos__/boundaries.vue"></demo>
-
 ## 值模型与输入
-
-### 字符串模型：年月日、年月与月日范围
-
-显示月日但需要区分年份时，把年份保留在 `value-format` 中。
-
-<demo src="./__demos__/string-values.vue"></demo>
 
 ### 手输与面板选择
 
