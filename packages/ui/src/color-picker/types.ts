@@ -8,20 +8,20 @@ export interface ColorPickerSlots {
   default?: (props: ColorPickerTriggerSlotProps) => VNodeChild
 }
 
-export interface RGB {
+export interface ColorPickerRGB {
   r: number
   g: number
   b: number
 }
 
-export interface HSV {
+export interface ColorPickerHSV {
   h: number
   s: number
   v: number
 }
 
-export interface Color {
-  hsv: HSV
-  rgb: RGB
+export interface ColorPickerColor {
+  hsv: ColorPickerHSV
+  rgb: ColorPickerRGB
   hex: string
 }

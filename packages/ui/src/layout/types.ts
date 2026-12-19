@@ -1,5 +1,5 @@
 export type LayoutProps = InstanceType<(typeof import('./Layout.vue'))['default']>['$props']
-export type SiderProps = InstanceType<(typeof import('./Sider.vue'))['default']>['$props']
+export type LayoutSiderProps = InstanceType<(typeof import('./Sider.vue'))['default']>['$props']
 export type LayoutContentProps = InstanceType<(typeof import('./Content.vue'))['default']>['$props']
 export type LayoutHeaderProps = InstanceType<(typeof import('./Header.vue'))['default']>['$props']
 export type LayoutFooterProps = InstanceType<(typeof import('./Footer.vue'))['default']>['$props']

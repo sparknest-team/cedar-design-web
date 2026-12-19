@@ -28,7 +28,7 @@
     justify-content: center;
     box-sizing: content-box;
     padding: var(--c-radio-action-padding);
-    border-radius: var(--c-internal-radio-circle-radius);
+    border-radius: var(--c-internal-radio-circle-border-radius);
   }
   &__icon {
     display: block;
@@ -37,8 +37,8 @@
     width: var(--c-internal-radio-instance-size, var(--c-radio-control-size));
     height: var(--c-internal-radio-instance-size, var(--c-radio-control-size));
     font-size: var(--c-internal-radio-instance-size, var(--c-radio-control-size));
-    border: var(--c-internal-radio-circle-border) solid currentColor;
-    border-radius: var(--c-internal-radio-circle-radius);
+    border: var(--c-internal-radio-circle-border-color) solid currentColor;
+    border-radius: var(--c-internal-radio-circle-border-radius);
     &::after {
       content: '';
       position: absolute;

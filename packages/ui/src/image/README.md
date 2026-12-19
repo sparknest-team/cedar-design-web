@@ -343,7 +343,7 @@ permalink: /components/image/
 | rotateLeft() / rotateRight() | 旋转 90 度 |
 | toggleFullscreen() | 切换浏览器全屏，返回浏览器 Promise；不支持时返回 undefined |
 
-`Image.showPreview()` 请求打开当前可预览图片；服务 `imagePreview`、`previewImage` 和 `ImagePreviewFn` 接受 URL、URL 数组或配置对象，返回 `ImagePreviewHandle | undefined`（例如 SSR）。返回的 handle 提供 Group 的 12 项能力，单图中不适用的翻页调用无效果。服务还提供 `close()`、`setDefaultOptions()` 和 `resetDefaultOptions()`。调用 `imagePreview({ closable: true })` 时会使用 `setDefaultOptions()` 配置的默认图片。调用时传入的非空 `images` 列表或 `src` 地址会覆盖默认图片，同时传入两者时优先使用列表。原生 `lazy` 由浏览器调度，不承诺自动重试。
+`Image.showPreview()` 请求打开当前可预览图片；服务 `imagePreview`、`previewImage` 和 `ImagePreviewFn` 接受 URL、URL 数组或配置对象，返回 `ImagePreviewExpose | undefined`（例如 SSR）。返回的 handle 提供 Group 的 12 项能力，单图中不适用的翻页调用无效果。服务还提供 `close()`、`setDefaultOptions()` 和 `resetDefaultOptions()`。调用 `imagePreview({ closable: true })` 时会使用 `setDefaultOptions()` 配置的默认图片。调用时传入的非空 `images` 列表或 `src` 地址会覆盖默认图片，同时传入两者时优先使用列表。原生 `lazy` 由浏览器调度，不承诺自动重试。
 
 缩放参数必须为有限正数；无效的 min/max/default/step 分别回退 0.5/8/1/0.5，若 max 小于 min 则按 min 处理。初始与重置缩放限制在区间内；边界变化会夹紧当前值，`zoomTo` 忽略非有限值。`actionsLayout` 中的 `close` 是工具栏关闭动作，与 `closable` 控制的独立关闭按钮分别配置。
 
@@ -418,7 +418,7 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-image-description-footer-inner-text-color` | `var(--c-color-white)` | `color` |
 | `--c-image-description-footer-outer-text-color` | `var(--c-color-neutral-6)` | `color` |
-| `--c-image-error-bg` | `var(--c-color-neutral-1)` | `background-color` |
+| `--c-image-error-background-color` | `var(--c-color-neutral-1)` | `background-color` |
 | `--c-image-error-text-color` | `var(--c-color-neutral-4)` | `color` |
 | `--c-image-font-size-description` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-image-font-size-error-icon` | `60px` | `height`, `width` |
@@ -427,18 +427,18 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-font-size-loader-spin-text` | `var(--c-font-size-title-1)` | `font-size` |
 | `--c-image-font-size-title` | `var(--c-font-size-title-1)` | `font-size` |
 | `--c-image-font-weight-title` | `var(--c-sys-font-weight-medium)` | `font-weight` |
-| `--c-image-footer-inner-bg` | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background` |
+| `--c-image-footer-inner-background-color` | `linear-gradient(360deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)` | `background` |
 | `--c-image-footer-inner-text-color` | `var(--c-color-white)` | `color` |
 | `--c-image-footer-outer-text-color` | `var(--c-color-neutral-8)` | `color` |
 | `--c-image-line-height-error-text` | `1.6667` | `line-height` |
-| `--c-image-loader-bg` | `var(--c-color-neutral-1)` | `background-color` |
+| `--c-image-loader-background-color` | `var(--c-color-neutral-1)` | `background-color` |
 | `--c-image-loader-spin-text-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-loader-spin-text-text-color` | `var(--c-color-neutral-6)` | `color` |
 | `--c-image-padding-footer-inner-horizontal` | `16px` | `padding` |
 | `--c-image-padding-footer-inner-vertical` | `9px` | `padding` |
-| `--c-image-preview-arrow-bg` | `rgba(255, 255, 255, 0.3)` | `background-color` |
-| `--c-image-preview-arrow-bg-disabled` | `rgba(255, 255, 255, 0.2)` | `background-color` |
-| `--c-image-preview-arrow-bg-hover` | `rgba(255, 255, 255, 0.5)` | `background-color` |
+| `--c-image-preview-arrow-background-color` | `rgba(255, 255, 255, 0.3)` | `background-color` |
+| `--c-image-preview-arrow-background-color-disabled` | `rgba(255, 255, 255, 0.2)` | `background-color` |
+| `--c-image-preview-arrow-background-color-hover` | `rgba(255, 255, 255, 0.5)` | `background-color` |
 | `--c-image-preview-arrow-font-size` | `var(--c-size-4)` | `font-size` |
 | `--c-image-preview-arrow-icon-color` | `var(--c-color-white)` | `color` |
 | `--c-image-preview-arrow-icon-color-disabled` | `rgba(255, 255, 255, 0.3)` | `color` |
@@ -447,22 +447,22 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-preview-border-radius-action` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-image-preview-border-radius-loading` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-image-preview-border-radius-toolbar` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-image-preview-color-action-bg` | `transparent` | `background-color` |
-| `--c-image-preview-color-action-disabled-bg` | `transparent` | `background-color` |
+| `--c-image-preview-color-action-background-color` | `transparent` | `background-color` |
+| `--c-image-preview-color-action-disabled-background-color` | `transparent` | `background-color` |
 | `--c-image-preview-color-action-disabled-text` | `var(--c-color-text-4)` | `color` |
-| `--c-image-preview-color-action-hover-bg` | `var(--c-color-neutral-2)` | `background-color` |
+| `--c-image-preview-color-action-hover-background-color` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-image-preview-color-action-hover-text` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-preview-color-action-text` | `var(--c-color-neutral-8)` | `color` |
-| `--c-image-preview-color-close-btn-bg` | `rgba(0, 0, 0, 0.5)` | `background` |
+| `--c-image-preview-color-close-btn-background-color` | `rgba(0, 0, 0, 0.5)` | `background` |
 | `--c-image-preview-color-close-btn-text` | `var(--c-color-white)` | `color` |
-| `--c-image-preview-color-loading-bg` | `#232324` | `background-color` |
+| `--c-image-preview-color-loading-background-color` | `#232324` | `background-color` |
 | `--c-image-preview-color-loading-text` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-preview-color-scale-value-text` | `var(--c-color-white)` | `color` |
-| `--c-image-preview-color-toolbar-bg` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-image-preview-color-toolbar-background-color` | `var(--c-color-bg-2)` | `background-color` |
 | `--c-image-preview-font-size-action` | `14px` | `font-size` |
 | `--c-image-preview-font-size-loading` | `18px` | `font-size` |
 | `--c-image-preview-margin-action-right` | `var(--c-spacing-none)` | `margin-inline-end` |
-| `--c-image-preview-overlay-bg` | `var(--c-color-overlay-bg)` | `background-color` |
+| `--c-image-preview-overlay-background-color` | `var(--c-color-overlay-bg)` | `background-color` |
 | `--c-image-preview-padding-action-content` | `13px` | `padding` |
 | `--c-image-preview-position-close-btn-right` | `36px` | `inset-inline-end` |
 | `--c-image-preview-position-close-btn-top` | `36px` | `top` |

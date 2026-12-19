@@ -74,7 +74,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                              | Default / condition        | Affected styles       |
 | ------------------------------------- | -------------------------- | --------------------- |
-| `--c-split-trigger-bg`                | `var(--c-color-neutral-3)` | `background-color`    |
+| `--c-split-trigger-background-color`  | `var(--c-color-neutral-3)` | `background-color`    |
 | `--c-split-trigger-font-size-icon`    | `12px`                     | `font-size`, `margin` |
 | `--c-split-trigger-icon-color`        | `var(--c-color-text-1)`    | `color`               |
 | `--c-split-trigger-size-icon-wrapper` | `6px`                      | `height`, `width`     |

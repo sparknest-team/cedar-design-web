@@ -135,14 +135,14 @@
     {
       "name": "format-label",
       "description": "格式化标签内容",
-      "type": "(data: TagData) => string",
+      "type": "(data: InputTagData) => string",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
       "name": "fallback-option",
       "description": "同步解析原始值的展示数据；不返回结果时显示原始值",
-      "type": "(value: string | number) => TagData | null | undefined",
+      "type": "(value: string | number) => InputTagData | null | undefined",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
@@ -155,7 +155,7 @@
     },
     {
       "name": "field-names",
-      "description": "自定义 TagData 中的字段",
+      "description": "自定义 InputTagData 中的字段",
       "type": "InputTagFieldNames",
       "defaultValue": "undefined",
       "kind": "scenario"

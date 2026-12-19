@@ -138,7 +138,7 @@ import { ProgressGroup, type ProgressGroupProps, type ProgressGroupInstance } fr
 | `--c-progress-group-gap` | `var(--c-sys-space-3)` | `gap` |
 | `--c-progress-group-item-gap` | `var(--c-sys-space-2)` | `gap` |
 | `--c-progress-group-muted-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-progress-group-radius` | `9999px` | `border-radius`, `clip-path` |
+| `--c-progress-group-border-radius` | `9999px` | `border-radius`, `clip-path` |
 | `--c-progress-group-size-lg-thickness` | `12px` | `height`, `width` |
 | `--c-progress-group-size-md-thickness` | `8px` | `height`, `width` |
 | `--c-progress-group-size-sm-thickness` | `4px` | `height`, `width` |
@@ -146,7 +146,7 @@ import { ProgressGroup, type ProgressGroupProps, type ProgressGroupInstance } fr
 | `--c-progress-group-size-xs-thickness` | `2px` | `height`, `width` |
 | `--c-progress-group-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-progress-group-text-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
-| `--c-progress-group-tooltip-bg` | `var(--c-sys-color-surface-tooltip)` | `background` |
+| `--c-progress-group-tooltip-background-color` | `var(--c-sys-color-surface-tooltip)` | `background` |
 | `--c-progress-group-tooltip-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-progress-group-tooltip-duration` | `var(--c-sys-motion-duration-fast)` | `animation` |
 | `--c-progress-group-tooltip-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
@@ -154,7 +154,7 @@ import { ProgressGroup, type ProgressGroupProps, type ProgressGroupInstance } fr
 | `--c-progress-group-tooltip-max-width` | `240px` | `max-width` |
 | `--c-progress-group-tooltip-offset` | `var(--c-sys-space-4)` | `bottom`, `height`, `inset-inline-start`, `width` |
 | `--c-progress-group-tooltip-padding` | `5px var(--c-sys-space-4)` | `padding` |
-| `--c-progress-group-tooltip-radius` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-progress-group-tooltip-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-progress-group-track-color` | `var(--c-sys-color-state-hover)` | `background`, `stroke` |
 | `--c-progress-group-transition-duration` | `var(--c-sys-motion-duration-standard)` | `animation`, `transition` |
 

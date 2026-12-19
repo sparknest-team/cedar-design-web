@@ -420,20 +420,20 @@ const model = reactive({ account: '' })
 | `edit-mode`       | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'click' \| 'dblclick'`        |          `-`          |
 | disabled          | 是否禁用表单                                                                                            | `boolean`                                  |          `-`          |
 | readonly          | 是否将表单控件设为只读                                                                                  | `boolean`                                  |          `-`          |
-| rules             | 表单项校验规则                                                                                          | `Record<string, FieldRule \| FieldRule[]>` |          `-`          |
+| rules             | 表单项校验规则                                                                                          | `Record<string, FormFieldRule \| FormFieldRule[]>` |          `-`          |
 | auto-label-width  | 是否开启自动标签宽度，仅在 `layout="horizontal"` 下生效。                                               | `boolean`                                  |        `false`        |
 | id                | 表单控件`id`的前缀                                                                                      | `string`                                   |          `-`          |
 | scroll-to-error   | 验证失败后滚动到页面顺序的第一个（start）或最后一个（end）错误字段；不是视口对齐方式                    | `'start' \| 'end'`                         |        不滚动         |
 | `empty-values` | 后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
-FieldRule 保留对象规则及 callback 错误通路：调用 callback(message) 表示业务不通过，异步规则必须返回 Promise，正常完成且没有错误回调才表示通过。仅稍后调用 callback 却不返回 Promise 不在等待合同内；返回 false 或错误字符串不会替代 callback。
+FormFieldRule 保留对象规则及 callback 错误通路：调用 callback(message) 表示业务不通过，异步规则必须返回 Promise，正常完成且没有错误回调才表示通过。仅稍后调用 callback 却不返回 Promise 不在等待合同内；返回 false 或错误字符串不会替代 callback。
 
 意外 throw 或 Promise 拒绝会让公开 validate 拒绝，调用方用 try/catch 处理；最新任务释放 validating 并恢复之前的业务错误，不合成业务校验失败。旧任务异常不会清除新任务的等待状态。
 
 ```ts
-import type { FieldRule } from '@cedar-design/ui-vue'
-const nameRule: FieldRule<string> = {
+import type { FormFieldRule } from '@cedar-design/ui-vue'
+const nameRule: FormFieldRule<string> = {
   validator: async (value, callback, context) => {
     await Promise.resolve()
     if (!value) callback(`${context?.field} is required`)
@@ -445,7 +445,7 @@ const nameRule: FieldRule<string> = {
 
 | 事件名         | 描述                                   | 参数                                                                                                      |
 | -------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| submit         | 表单提交时触发                         | data: `{values: Record<string, any>; errors: Record<string, ValidatedError> \| undefined}`<br>ev: `Event` |
+| submit         | 表单提交时触发                         | data: `{values: Record<string, any>; errors: Record<string, FormValidatedError> \| undefined}`<br>ev: `Event` |
 | submit-success | 验证成功时触发                         | values: `Record<string, any>`<br>ev: `Event`                                                              |
 | submit-failed  | 验证失败时触发                         | data: `{values: Record<string, any>; errors: Record<string, FormSubmitError>}`<br>ev: `Event`              |
 | reset          | 原生重置时触发，并重置字段值与校验状态 | ev: `Event`                                                                                               |
@@ -454,18 +454,18 @@ const nameRule: FieldRule<string> = {
 
 | 方法名        | 描述                 | 参数                                                                                                     | 返回值                                               |
 | ------------- | -------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| validate      | 校验全部表单数据     | callback: `(errors: undefined \| Record<string, ValidatedError>) => void`                                | Promise<undefined \| Record<string, ValidatedError>> |
-| validateField | 校验部分表单数据     | field: `string \| string[]`<br>callback: `(errors: undefined \| Record<string, ValidatedError>) => void` | Promise<undefined \| Record<string, ValidatedError>> |
+| validate      | 校验全部表单数据     | callback: `(errors: undefined \| Record<string, FormValidatedError>) => void`                                | Promise<undefined \| Record<string, FormValidatedError>> |
+| validateField | 校验部分表单数据     | field: `string \| string[]`<br>callback: `(errors: undefined \| Record<string, FormValidatedError>) => void` | Promise<undefined \| Record<string, FormValidatedError>> |
 | resetFields   | 重置表单数据         | field: `string \| string[]`                                                                              | -                                                    |
 | clearValidate | 清除校验状态         | field: `string \| string[]`                                                                              | -                                                    |
-| setFields     | 设置表单项的值和状态 | data: `Record<string, FieldData>`                                                                        | -                                                    |
+| setFields     | 设置表单项的值和状态 | data: `Record<string, FormFieldData>`                                                                        | -                                                    |
 | scrollToField | 滚动到指定表单项     | `field: string`                                                                                          | `-`                                                  |
 
 Form 与 FormItem 的默认插槽没有作用域参数；FormItem 还提供 label、help、extra 插槽，均不通过参数操作模型。Form 使用 model 对象及字段路径管理状态，不以插槽参数替代业务模型。
 
 `validate(callback?)` 和 `validateField(fields, callback?)` 等待对应规则，成功返回 undefined，业务失败返回按字段聚合的错误对象；回调只通知当前有效任务。错误记录包含 field、message、label、value、type、isRequiredError。value 保留原字段值，不先转换成显示文字。
 
-submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于 submit。编辑会话未完成的阻止分支只通知 submit-failed，其 errors.editing 只有 field="editing" 与 message，不伪造字段校验信息；公开类型 FormSubmitError 区分该提示与完整 ValidatedError。
+submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于 submit。编辑会话未完成的阻止分支只通知 submit-failed，其 errors.editing 只有 field="editing" 与 message，不伪造字段校验信息；公开类型 FormSubmitError 区分该提示与完整 FormValidatedError。
 
 这些事件是通知，不等待监听器 Promise，也不自动执行请求或切换 loading。业务异步保存自行控制 loading。原生 reset 会阻止默认行为、执行 resetFields 后通知 reset；Form 的 resetFields 会写回 model，与 FilterForm 内部 Form 的职责不同。
 
@@ -474,7 +474,7 @@ submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于
 ```ts
 import type {
   FormProps, FormItemProps, FormInstance, FormItemInstance,
-  ValidatedError, FormValidateErrors, FieldData,
+  FormValidatedError, FormValidateErrors, FormFieldData,
   FormEmits, FormSlots, FormItemSlots, FormSubmitError,
   BeforeFieldCommit,
 } from '@cedar-design/ui-vue'
@@ -500,7 +500,7 @@ import type {
 | extra             | 额外显示的文案                                                                                          | `string`                                              |       `-`        |
 | required          | 是否必须填写                                                                                            | `boolean`                                             |     `false`      |
 | asterisk-position | 必填星号在字段标签中的逻辑 start/end 位置，默认 start；不是表单或浮层位置                               | `'start' \| 'end'`                                    |    `'start'`     |
-| rules             | 表单项校验规则（优先级高于 form 的 rules）                                                              | `FieldRule \| FieldRule[]`                            |       `-`        |
+| rules             | 表单项校验规则（优先级高于 form 的 rules）                                                              | `FormFieldRule \| FormFieldRule[]`                            |       `-`        |
 | validate-status   | 校验状态                                                                                                | `'success' \| 'warning' \| 'danger' \| 'validating'`  |       `-`        |
 | validate-trigger  | 触发校验的事件；`clear` 仅由控件清空动作触发，不等同于 `change`                                         | `'change' \| 'input' \| 'focus' \| 'blur' \| 'clear'` |    `'change'`    |
 | size              | 控件尺寸，未传继承 Form；标签外观仍由 Form 布局控制                                                     | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                |       `-`        |
@@ -547,7 +547,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-### FieldRule
+### FormFieldRule
 
 | 参数名    | 描述                              | 类型                                                                                                        | 默认值  |
 | --------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------- | :-----: |
@@ -573,15 +573,15 @@ import {
 | hasKeys   | 对象是否包含给定属性（object）    | `string[]`                                                                                                  |   `-`   |
 | validator | 自定义校验；context 含 model/field；异步必须返回 Promise | `(value, callback, context?) => void \| Promise<void>` | `-` |
 
-### FieldData
+### FormFieldData
 
 | 参数名  | 描述           | 类型             | 默认值 |
 | ------- | -------------- | ---------------- | :----: |
 | value   | 字段的值       | `any`            |  `-`   |
-| status  | 字段的状态     | `ValidateStatus`<br>`'danger' \| 'success' \| 'warning' \| 'validating'` |  `-`   |
+| status  | 字段的状态     | `FormValidateStatus`<br>`'danger' \| 'success' \| 'warning' \| 'validating'` |  `-`   |
 | message | 字段的错误信息 | `string`         |  `-`   |
 
-### ValidatedError
+### FormValidatedError
 
 | 参数名          | 描述                   | 类型      | 默认值  |
 | --------------- | ---------------------- | --------- | :-----: |
@@ -660,43 +660,43 @@ const useFormItem = (data: {
 | `--c-form-size-xs-height` | `var(--c-size-xs)` | `line-height`, `min-height` |
 | `--c-form-size-xs-item-margin-bottom` | `var(--c-sys-space-6)` | `line-height`, `margin-bottom`, `min-height`, `padding-block-start` |
 | `--c-form-size-xs-label-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
-| `--c-form-status-danger-bg` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | 组件样式 |
+| `--c-form-status-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | 组件样式 |
 | `--c-form-status-danger-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-danger-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-danger-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-danger-focus-border-color` | `var(--c-sys-color-content-danger)` | 组件样式 |
 | `--c-form-status-danger-focus-shadow-color` | `var(--c-color-danger-light-2)` | 组件样式 |
 | `--c-form-status-danger-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-danger-hover-bg` | `var(--c-color-danger-light-2)` | 组件样式 |
+| `--c-form-status-danger-hover-background-color` | `var(--c-color-danger-light-2)` | 组件样式 |
 | `--c-form-status-danger-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-danger-tip-icon-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-form-status-danger-tip-text-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-form-status-success-bg` | `var(--c-color-fill-2)` | 组件样式 |
+| `--c-form-status-success-background-color` | `var(--c-color-fill-2)` | 组件样式 |
 | `--c-form-status-success-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-success-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-success-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-success-focus-border-color` | `var(--c-sys-color-content-success)` | 组件样式 |
 | `--c-form-status-success-focus-shadow-color` | `var(--c-color-success-light-2)` | 组件样式 |
 | `--c-form-status-success-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-success-hover-bg` | `var(--c-color-fill-3)` | 组件样式 |
+| `--c-form-status-success-hover-background-color` | `var(--c-color-fill-3)` | 组件样式 |
 | `--c-form-status-success-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-success-tip-icon-color` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-form-status-success-tip-text-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-form-status-validating-bg` | `var(--c-color-fill-2)` | 组件样式 |
+| `--c-form-status-validating-background-color` | `var(--c-color-fill-2)` | 组件样式 |
 | `--c-form-status-validating-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-validating-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-validating-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-validating-focus-border-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
 | `--c-form-status-validating-focus-shadow-color` | `var(--c-color-primary-light-2)` | 组件样式 |
 | `--c-form-status-validating-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-validating-hover-bg` | `var(--c-color-fill-3)` | 组件样式 |
+| `--c-form-status-validating-hover-background-color` | `var(--c-color-fill-3)` | 组件样式 |
 | `--c-form-status-validating-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-validating-tip-icon-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-form-status-validating-tip-text-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-form-status-warning-bg` | `var(--c-color-warning-light-1)` | 组件样式 |
+| `--c-form-status-warning-background-color` | `var(--c-color-warning-light-1)` | 组件样式 |
 | `--c-form-status-warning-border-color` | `transparent` | 组件样式 |
-| `--c-form-status-warning-focus-bg` | `var(--c-color-bg-2)` | 组件样式 |
+| `--c-form-status-warning-focus-background-color` | `var(--c-color-bg-2)` | 组件样式 |
 | `--c-form-status-warning-focus-border-color` | `var(--c-sys-color-content-warning)` | 组件样式 |
 | `--c-form-status-warning-focus-shadow-color` | `var(--c-color-warning-light-2)` | 组件样式 |
 | `--c-form-status-warning-focus-shadow-size` | `var(--c-shadow-distance-none)` | 组件样式 |
-| `--c-form-status-warning-hover-bg` | `var(--c-color-warning-light-2)` | 组件样式 |
+| `--c-form-status-warning-hover-background-color` | `var(--c-color-warning-light-2)` | 组件样式 |
 | `--c-form-status-warning-hover-border-color` | `transparent` | 组件样式 |
 | `--c-form-status-warning-tip-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-form-status-warning-tip-text-color` | `var(--c-sys-color-content-warning)` | `color` |

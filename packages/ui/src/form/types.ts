@@ -1,15 +1,15 @@
 import type { VNodeChild } from 'vue'
 import { ComponentSize } from '../_utils/constant'
 import type { FormValidateErrors as ControllerErrors, FormFieldError } from './form-controller'
-import type { ValidateTrigger } from './validate-trigger'
+import type { FormValidateTrigger } from './validate-trigger'
 
 export const VALIDATE_STATUSES = ['success', 'warning', 'danger', 'validating'] as const
-export type ValidateStatus = (typeof VALIDATE_STATUSES)[number]
+export type FormValidateStatus = (typeof VALIDATE_STATUSES)[number]
 
 export { VALIDATE_TRIGGERS } from './validate-trigger'
-export type { ValidateTrigger } from './validate-trigger'
+export type { FormValidateTrigger } from './validate-trigger'
 
-export interface FieldRule<FieldValue = any> {
+export interface FormFieldRule<FieldValue = any> {
   /**
    * @zh 校验的值的类型，默认为 `'string'`
    * @en The type of the value to be checked, the default is `'string'`
@@ -123,7 +123,7 @@ export interface FieldRule<FieldValue = any> {
   ) => void | Promise<void>
 }
 
-export interface FieldData {
+export interface FormFieldData {
   /**
    * @zh 字段的值
    * @en Field value
@@ -133,7 +133,7 @@ export interface FieldData {
    * @zh 字段的状态
    * @en Field status
    */
-  status?: ValidateStatus | ''
+  status?: FormValidateStatus | ''
   /**
    * @zh 字段的错误信息
    * @en Field error message
@@ -141,7 +141,7 @@ export interface FieldData {
   message?: string
 }
 
-export interface ValidatedError {
+export interface FormValidatedError {
   /**
    * @zh 标签的文本
    * @en Label text
@@ -204,9 +204,12 @@ export interface FormEditingError {
   field: 'editing'
   message: string
 }
-export type FormSubmitError = ValidatedError | FormEditingError
+export type FormSubmitError = FormValidatedError | FormEditingError
 export interface FormEmits {
-  submit: [data: { values: Record<string, unknown>; errors: Record<string, ValidatedError> | undefined }, event: Event]
+  submit: [
+    data: { values: Record<string, unknown>; errors: Record<string, FormValidatedError> | undefined },
+    event: Event,
+  ]
   'submit-success': [values: Record<string, unknown>, event: Event]
   'submit-failed': [data: { values: Record<string, unknown>; errors: Record<string, FormSubmitError> }, event: Event]
   reset: [event: Event]
@@ -221,4 +224,4 @@ export interface FormItemSlots {
   extra?: () => VNodeChild
 }
 
-export type FormValidateErrors<Error extends FormFieldError = ValidatedError> = ControllerErrors<Error>
+export type FormValidateErrors<Error extends FormFieldError = FormValidatedError> = ControllerErrors<Error>

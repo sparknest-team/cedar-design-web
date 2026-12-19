@@ -113,35 +113,35 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                 | Default / condition                     | Affected styles    |
-| ---------------------------------------- | --------------------------------------- | ------------------ |
-| `--c-tooltip-animation-duration`         | `var(--c-sys-motion-duration-standard)` | `transition`       |
-| `--c-tooltip-backdrop-filter`            | `var(--c-sys-backdrop-filter-popup)`    | `backdrop-filter`  |
-| `--c-tooltip-background`                 | `var(--c-sys-color-surface-tooltip)`    | `background-color` |
-| `--c-tooltip-border-color`               | `transparent`                           | `border`           |
-| `--c-tooltip-border-radius`              | `var(--c-sys-radius-sm)`                | `border-radius`    |
-| `--c-tooltip-border-width`               | `var(--c-sys-popup-border-width)`       | `border`           |
-| `--c-tooltip-box-shadow`                 | `var(--c-sys-shadow-sm)`                | `box-shadow`       |
-| `--c-tooltip-font-size`                  | `var(--c-sys-font-size-md)`             | `font-size`        |
-| `--c-tooltip-line-height`                | `var(--c-line-height)`                  | `line-height`      |
-| `--c-tooltip-max-width`                  | `350px`                                 | `max-width`        |
-| `--c-tooltip-opacity`                    | `1`                                     | `opacity`          |
-| `--c-tooltip-padding-horizontal`         | `var(--c-sys-space-6)`                  | `padding`          |
-| `--c-tooltip-padding-vertical`           | `var(--c-sys-space-4)`                  | `padding`          |
-| `--c-tooltip-size-xs-font-size`          | `var(--c-sys-font-size-xs)`             | `font-size`        |
-| `--c-tooltip-size-xs-padding-horizontal` | `var(--c-sys-space-4)`                  | `padding`          |
-| `--c-tooltip-size-xs-padding-vertical`   | `var(--c-sys-space-2)`                  | `padding`          |
-| `--c-tooltip-status-danger-background`   | `var(--c-sys-color-status-danger)`      | `background-color` |
-| `--c-tooltip-status-danger-text-color`   | `var(--c-sys-color-content-on-danger)`  | `color`            |
-| `--c-tooltip-status-info-background`     | `var(--c-sys-color-status-info)`        | `background-color` |
-| `--c-tooltip-status-info-text-color`     | `var(--c-sys-color-content-on-info)`    | `color`            |
-| `--c-tooltip-status-primary-background`  | `var(--c-sys-color-action-primary)`     | `background-color` |
-| `--c-tooltip-status-primary-text-color`  | `var(--c-sys-color-content-on-action)`  | `color`            |
-| `--c-tooltip-status-success-background`  | `var(--c-sys-color-status-success)`     | `background-color` |
-| `--c-tooltip-status-success-text-color`  | `var(--c-sys-color-content-on-success)` | `color`            |
-| `--c-tooltip-status-warning-background`  | `var(--c-sys-color-status-warning)`     | `background-color` |
-| `--c-tooltip-status-warning-text-color`  | `var(--c-sys-color-content-on-warning)` | `color`            |
-| `--c-tooltip-text-color`                 | `var(--c-sys-color-content-on-dark)`    | `color`            |
+| Variable                                      | Default / condition                     | Affected styles    |
+| --------------------------------------------- | --------------------------------------- | ------------------ |
+| `--c-tooltip-animation-duration`              | `var(--c-sys-motion-duration-standard)` | `transition`       |
+| `--c-tooltip-backdrop-filter`                 | `var(--c-sys-backdrop-filter-popup)`    | `backdrop-filter`  |
+| `--c-tooltip-background-color`                | `var(--c-sys-color-surface-tooltip)`    | `background-color` |
+| `--c-tooltip-border-color`                    | `transparent`                           | `border`           |
+| `--c-tooltip-border-radius`                   | `var(--c-sys-radius-sm)`                | `border-radius`    |
+| `--c-tooltip-border-width`                    | `var(--c-sys-popup-border-width)`       | `border`           |
+| `--c-tooltip-box-shadow`                      | `var(--c-sys-shadow-sm)`                | `box-shadow`       |
+| `--c-tooltip-font-size`                       | `var(--c-sys-font-size-md)`             | `font-size`        |
+| `--c-tooltip-line-height`                     | `var(--c-line-height)`                  | `line-height`      |
+| `--c-tooltip-max-width`                       | `350px`                                 | `max-width`        |
+| `--c-tooltip-opacity`                         | `1`                                     | `opacity`          |
+| `--c-tooltip-padding-horizontal`              | `var(--c-sys-space-6)`                  | `padding`          |
+| `--c-tooltip-padding-vertical`                | `var(--c-sys-space-4)`                  | `padding`          |
+| `--c-tooltip-size-xs-font-size`               | `var(--c-sys-font-size-xs)`             | `font-size`        |
+| `--c-tooltip-size-xs-padding-horizontal`      | `var(--c-sys-space-4)`                  | `padding`          |
+| `--c-tooltip-size-xs-padding-vertical`        | `var(--c-sys-space-2)`                  | `padding`          |
+| `--c-tooltip-status-danger-background-color`  | `var(--c-sys-color-status-danger)`      | `background-color` |
+| `--c-tooltip-status-danger-text-color`        | `var(--c-sys-color-content-on-danger)`  | `color`            |
+| `--c-tooltip-status-info-background-color`    | `var(--c-sys-color-status-info)`        | `background-color` |
+| `--c-tooltip-status-info-text-color`          | `var(--c-sys-color-content-on-info)`    | `color`            |
+| `--c-tooltip-status-primary-background-color` | `var(--c-sys-color-action-primary)`     | `background-color` |
+| `--c-tooltip-status-primary-text-color`       | `var(--c-sys-color-content-on-action)`  | `color`            |
+| `--c-tooltip-status-success-background-color` | `var(--c-sys-color-status-success)`     | `background-color` |
+| `--c-tooltip-status-success-text-color`       | `var(--c-sys-color-content-on-success)` | `color`            |
+| `--c-tooltip-status-warning-background-color` | `var(--c-sys-color-status-warning)`     | `background-color` |
+| `--c-tooltip-status-warning-text-color`       | `var(--c-sys-color-content-on-warning)` | `color`            |
+| `--c-tooltip-text-color`                      | `var(--c-sys-color-content-on-dark)`    | `color`            |
 
 </div>
 
@@ -149,7 +149,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-tooltip-background: var(--c-sys-color-surface-tooltip);
+  --c-tooltip-background-color: var(--c-sys-color-surface-tooltip);
 }
 ```
 

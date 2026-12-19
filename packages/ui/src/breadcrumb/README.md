@@ -159,8 +159,8 @@ import type { BreadcrumbProps, BreadcrumbItemProps, BreadcrumbRoute } from '@ced
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-breadcrumb-bg` | `transparent` | `background-color` |
-| `--c-breadcrumb-bg-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-breadcrumb-background-color` | `transparent` | `background-color` |
+| `--c-breadcrumb-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
 | `--c-breadcrumb-dropdown-icon` | `var(--c-color-text-2)` | `color` |
 | `--c-breadcrumb-font-weight-active` | `var(--c-sys-font-weight-regular)` | `font-weight` |
 | `--c-breadcrumb-icon-color` | `var(--c-color-text-3)` | `color` |

@@ -135,7 +135,7 @@ const eventTheme = computed(() => ({
   ...(props.event.accentColor ? { '--c-scheduler-event-accent-color': props.event.accentColor } : {}),
   ...(props.event.backgroundColor
     ? {
-        '--c-scheduler-event-background': props.event.backgroundColor,
+        '--c-scheduler-event-background-color': props.event.backgroundColor,
         ...(props.event.backgroundPattern && props.event.backgroundPattern !== 'solid'
           ? {}
           : {
@@ -316,7 +316,7 @@ function pointerDown(event: PointerEvent, resize: SchedulerResize) {
     if (!current()) return
   }
   // Teleport must retain per-instance theme overrides instead of using body defaults.
-  theme['--c-scheduler-event-background'] = styles.backgroundColor
+  theme['--c-scheduler-event-background-color'] = styles.backgroundColor
   theme['--c-scheduler-event-background-image'] = styles.backgroundImage
   theme['--c-scheduler-event-accent-color'] = styles.borderInlineStartColor
   theme['--c-scheduler-color'] = styles.color

@@ -55,8 +55,8 @@ export type {
   InsertColumnContext,
   HeaderActionKey,
   TableColumnManagerBindings,
-  TableColumnManagerExposed,
-  TableColumnHeaderActionBindings,
+  TableColumnManagerExpose,
+  TableColumnManagerHeaderActionBindings,
 } from './use-table-column-manager'
 
 export { TableColumnManager }

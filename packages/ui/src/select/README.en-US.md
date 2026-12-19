@@ -385,42 +385,42 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                          | Default / condition                               | Affected styles                                                        |
-| ------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
-| `--c-select-popup-backdrop-filter`                | `var(--c-sys-backdrop-filter-popup)`              | `backdrop-filter`                                                      |
-| `--c-select-popup-bg`                             | `var(--c-sys-color-surface-overlay)`              | `background-color`                                                     |
-| `--c-select-popup-border-color`                   | `var(--c-sys-popup-border-color)`                 | `border`, `border-bottom`, `border-top`                                |
-| `--c-select-popup-border-radius`                  | `var(--c-sys-popup-radius)`                       | `border-radius`                                                        |
-| `--c-select-popup-border-width`                   | `var(--c-sys-popup-border-width)`                 | `border`                                                               |
-| `--c-select-popup-box-shadow`                     | `var(--c-sys-popup-shadow)`                       | `box-shadow`                                                           |
-| `--c-select-popup-font-size`                      | `var(--c-sys-font-size-md)`                       | `font-size`                                                            |
-| `--c-select-popup-group-title-font-size`          | `var(--c-sys-font-size-xs)`                       | `font-size`                                                            |
-| `--c-select-popup-group-title-height`             | `20px`                                            | `line-height`                                                          |
-| `--c-select-popup-group-title-padding-horizontal` | `var(--c-select-popup-option-padding-horizontal)` | `padding`                                                              |
-| `--c-select-popup-group-title-padding-top`        | `var(--c-sys-space-4)`                            | `margin-top`                                                           |
-| `--c-select-popup-group-title-text-color`         | `var(--c-sys-color-content-secondary)`            | `color`                                                                |
-| `--c-select-popup-loading-min-height`             | `50px`                                            | `min-height`                                                           |
-| `--c-select-popup-max-height`                     | `200px`                                           | `max-height`                                                           |
-| `--c-select-popup-option-bg`                      | `transparent`                                     | `background-color`                                                     |
-| `--c-select-popup-option-bg-disabled`             | `transparent`                                     | `background-color`                                                     |
-| `--c-select-popup-option-bg-hover`                | `var(--c-sys-option-background-hover)`            | `background-color`                                                     |
-| `--c-select-popup-option-bg-selected`             | `var(--c-sys-option-background-selected)`         | `background`, `background-color`                                       |
-| `--c-select-popup-option-bg-selected-hover`       | `var(--c-sys-option-background-selected)`         | `background`, `background-color`                                       |
-| `--c-select-popup-option-border-radius`           | `var(--c-sys-option-radius)`                      | `border-radius`                                                        |
-| `--c-select-popup-option-check-color`             | `var(--c-sys-color-content-accent)`               | `color`                                                                |
-| `--c-select-popup-option-check-gap`               | `var(--c-sys-space-4)`                            | `margin-inline-start`                                                  |
-| `--c-select-popup-option-check-size`              | `var(--c-sys-font-size-md)`                       | `height`, `width`                                                      |
-| `--c-select-popup-option-font-weight-selected`    | `var(--c-sys-font-weight-medium)`                 | `font-weight`                                                          |
-| `--c-select-popup-option-height`                  | `36px`                                            | `line-height`, `min-height`                                            |
-| `--c-select-popup-option-icon-margin-right`       | `var(--c-sys-space-4)`                            | `margin-inline-end`                                                    |
-| `--c-select-popup-option-padding-horizontal`      | `var(--c-sys-space-4)`                            | `padding`, `padding-inline`                                            |
-| `--c-select-popup-option-suffix-icon-margin-left` | `var(--c-sys-space-5)`                            | `margin-inline-start`                                                  |
-| `--c-select-popup-option-text-color`              | `var(--c-sys-color-content-primary)`              | `color`                                                                |
-| `--c-select-popup-option-text-color-disabled`     | `var(--c-sys-color-content-disabled)`             | `color`                                                                |
-| `--c-select-popup-option-text-color-hover`        | `var(--c-sys-color-content-primary)`              | `color`                                                                |
-| `--c-select-popup-option-text-color-selected`     | `var(--c-sys-color-action-primary)`               | `color`                                                                |
-| `--c-select-popup-padding-horizontal`             | `0`                                               | `padding-inline`, `padding-inline-end`, `padding-inline-start`         |
-| `--c-select-popup-padding-vertical`               | `var(--c-sys-space-2)`                            | `padding`, `padding-block`, `padding-block-end`, `padding-block-start` |
+| Variable                                                  | Default / condition                               | Affected styles                                                        |
+| --------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
+| `--c-select-popup-backdrop-filter`                        | `var(--c-sys-backdrop-filter-popup)`              | `backdrop-filter`                                                      |
+| `--c-select-popup-background-color`                       | `var(--c-sys-color-surface-overlay)`              | `background-color`                                                     |
+| `--c-select-popup-border-color`                           | `var(--c-sys-popup-border-color)`                 | `border`, `border-bottom`, `border-top`                                |
+| `--c-select-popup-border-radius`                          | `var(--c-sys-popup-radius)`                       | `border-radius`                                                        |
+| `--c-select-popup-border-width`                           | `var(--c-sys-popup-border-width)`                 | `border`                                                               |
+| `--c-select-popup-box-shadow`                             | `var(--c-sys-popup-shadow)`                       | `box-shadow`                                                           |
+| `--c-select-popup-font-size`                              | `var(--c-sys-font-size-md)`                       | `font-size`                                                            |
+| `--c-select-popup-group-title-font-size`                  | `var(--c-sys-font-size-xs)`                       | `font-size`                                                            |
+| `--c-select-popup-group-title-height`                     | `20px`                                            | `line-height`                                                          |
+| `--c-select-popup-group-title-padding-horizontal`         | `var(--c-select-popup-option-padding-horizontal)` | `padding`                                                              |
+| `--c-select-popup-group-title-padding-top`                | `var(--c-sys-space-4)`                            | `margin-top`                                                           |
+| `--c-select-popup-group-title-text-color`                 | `var(--c-sys-color-content-secondary)`            | `color`                                                                |
+| `--c-select-popup-loading-min-height`                     | `50px`                                            | `min-height`                                                           |
+| `--c-select-popup-max-height`                             | `200px`                                           | `max-height`                                                           |
+| `--c-select-popup-option-background-color`                | `transparent`                                     | `background-color`                                                     |
+| `--c-select-popup-option-background-color-disabled`       | `transparent`                                     | `background-color`                                                     |
+| `--c-select-popup-option-background-color-hover`          | `var(--c-sys-option-background-hover)`            | `background-color`                                                     |
+| `--c-select-popup-option-background-color-selected`       | `var(--c-sys-option-background-selected)`         | `background`, `background-color`                                       |
+| `--c-select-popup-option-background-color-selected-hover` | `var(--c-sys-option-background-selected)`         | `background`, `background-color`                                       |
+| `--c-select-popup-option-border-radius`                   | `var(--c-sys-option-radius)`                      | `border-radius`                                                        |
+| `--c-select-popup-option-check-color`                     | `var(--c-sys-color-content-accent)`               | `color`                                                                |
+| `--c-select-popup-option-check-gap`                       | `var(--c-sys-space-4)`                            | `margin-inline-start`                                                  |
+| `--c-select-popup-option-check-size`                      | `var(--c-sys-font-size-md)`                       | `height`, `width`                                                      |
+| `--c-select-popup-option-font-weight-selected`            | `var(--c-sys-font-weight-medium)`                 | `font-weight`                                                          |
+| `--c-select-popup-option-height`                          | `36px`                                            | `line-height`, `min-height`                                            |
+| `--c-select-popup-option-icon-margin-right`               | `var(--c-sys-space-4)`                            | `margin-inline-end`                                                    |
+| `--c-select-popup-option-padding-horizontal`              | `var(--c-sys-space-4)`                            | `padding`, `padding-inline`                                            |
+| `--c-select-popup-option-suffix-icon-margin-left`         | `var(--c-sys-space-5)`                            | `margin-inline-start`                                                  |
+| `--c-select-popup-option-text-color`                      | `var(--c-sys-color-content-primary)`              | `color`                                                                |
+| `--c-select-popup-option-text-color-disabled`             | `var(--c-sys-color-content-disabled)`             | `color`                                                                |
+| `--c-select-popup-option-text-color-hover`                | `var(--c-sys-color-content-primary)`              | `color`                                                                |
+| `--c-select-popup-option-text-color-selected`             | `var(--c-sys-color-action-primary)`               | `color`                                                                |
+| `--c-select-popup-padding-horizontal`                     | `0`                                               | `padding-inline`, `padding-inline-end`, `padding-inline-start`         |
+| `--c-select-popup-padding-vertical`                       | `var(--c-sys-space-2)`                            | `padding`, `padding-block`, `padding-block-end`, `padding-block-start` |
 
 </div>
 

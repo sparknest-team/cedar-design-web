@@ -12,7 +12,7 @@ import { useI18n } from '../locale'
 import Trigger from '../trigger'
 import Panel from './panel'
 import { colorPickerProps } from './props'
-import type { ColorPickerSlots, HSV } from './types'
+import type { ColorPickerHSV, ColorPickerSlots } from './types'
 
 const { name } = createNamespace('color-picker')
 
@@ -133,7 +133,7 @@ export default defineComponent({
       return alpha.value < 1 && !props.disabledAlpha ? `#${rgbaToHex(r, g, b, alpha.value)}` : `#${rgbToHex(r, g, b)}`
     })
 
-    const propose = (value: HSV, nextAlpha: number) => {
+    const propose = (value: ColorPickerHSV, nextAlpha: number) => {
       if (mergedDisabled.value) return
       const previous = formatValue.value
       setHsv(value)
@@ -149,9 +149,9 @@ export default defineComponent({
         })
       }
     }
-    const onHsvChange = (value: HSV) => propose(value, alpha.value)
+    const onHsvChange = (value: ColorPickerHSV) => propose(value, alpha.value)
     const onAlphaChange = (value: number) => propose(hsv.value, value)
-    const onColorChange = (value: HSV, nextAlpha: number) => propose(value, nextAlpha)
+    const onColorChange = (value: ColorPickerHSV, nextAlpha: number) => propose(value, nextAlpha)
 
     const handleOpenChange = (open: boolean) => {
       emit('open-change', open, formatValue.value)

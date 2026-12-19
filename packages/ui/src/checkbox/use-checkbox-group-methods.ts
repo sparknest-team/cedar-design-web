@@ -1,7 +1,7 @@
 import { onActivated, onDeactivated, onScopeDispose } from 'vue'
 import { bulkChoices } from './choice-state'
 
-export interface CheckboxGroupMethods {
+export interface CheckboxGroupExpose {
   checkAll(): (string | number | boolean)[]
   inverseAll(): (string | number | boolean)[]
 }
@@ -57,7 +57,7 @@ export function useCheckboxGroupMethods(
     commit(next)
     return [...next]
   }
-  const methods: CheckboxGroupMethods = { checkAll: () => bulk(false), inverseAll: () => bulk(true) }
+  const methods: CheckboxGroupExpose = { checkAll: () => bulk(false), inverseAll: () => bulk(true) }
   return { register, methods }
 }
 

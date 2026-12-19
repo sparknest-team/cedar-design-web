@@ -1,12 +1,12 @@
 import { resolveFieldPath } from '../_utils/field-path'
-import { VALIDATE_STATUSES, ValidateStatus } from './types'
+import { FormValidateStatus, VALIDATE_STATUSES } from './types'
 
 export function getValueByPath(obj: any, path: string, strict: boolean) {
   return resolveFieldPath(obj, path, strict)
 }
 
-export const getFinalValidateStatus = (validateStatus: Record<string, ValidateStatus | ''>) => {
-  let status: ValidateStatus | '' = ''
+export const getFinalValidateStatus = (validateStatus: Record<string, FormValidateStatus | ''>) => {
+  let status: FormValidateStatus | '' = ''
   for (const key of Object.keys(validateStatus)) {
     const _status = validateStatus[key]
     if (_status) {

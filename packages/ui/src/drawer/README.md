@@ -185,7 +185,7 @@ overlay-style 可设置实例遮罩变量，drawer-style 可设置面板内变�
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-drawer-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-drawer-bg` | `var(--c-sys-color-surface-raised)` | `background-color` |
+| `--c-drawer-background-color` | `var(--c-sys-color-surface-raised)` | `background-color` |
 | `--c-drawer-border-color` | `var(--c-sys-color-border-default)` | `border-bottom`, `border-top` |
 | `--c-drawer-border-radius` | `0px` | `border-radius` |
 | `--c-drawer-border-width` | `var(--c-sys-popup-border-width)` | `border-bottom`, `border-top` |
@@ -201,7 +201,7 @@ overlay-style 可设置实例遮罩变量，drawer-style 可设置面板内变�
 | `--c-drawer-header-height` | `var(--c-size-12)` | `height` |
 | `--c-drawer-header-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-drawer-line-height` | `var(--c-line-height)` | `line-height` |
-| `--c-drawer-overlay-bg` | `var(--c-sys-color-scrim)` | `background-color` |
+| `--c-drawer-overlay-background-color` | `var(--c-sys-color-scrim)` | `background-color` |
 | `--c-drawer-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
 | `--c-drawer-transition-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-drawer-transition-timing-function` | `var(--c-transition-timing-function-standard)` | `transition` |

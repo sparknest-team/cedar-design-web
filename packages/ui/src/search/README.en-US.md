@@ -98,7 +98,7 @@ Direct mode updates the keyword immediately and supports inline history. Click a
 | `disabled`                 | Inherits FormItem/Form when omitted; explicit false overrides                                                                                                                  | _boolean_                                                             | `undefined`                           |
 | `readonly`                 | Inherits FormItem/Form when omitted; explicit false overrides                                                                                                                  | _boolean_                                                             | `undefined`                           |
 | `label`                    | Keyword label; supplies a name fallback in field-selector mode                                                                                                                 | _string_                                                              | `-`                                   |
-| `shape`                    | Inner field shape; `default` follows theme `--c-search-field-radius`, or explicitly set `rounded` / `pill`                                                                     | `'default' \| 'rounded' \| 'pill'`                                    | `'default'`                           |
+| `shape`                    | Inner field shape; `default` follows theme `--c-search-field-border-radius`, or explicitly set `rounded` / `pill`                                                              | `'default' \| 'rounded' \| 'pill'`                                    | `'default'`                           |
 | `background`               | Outer background color                                                                                                                                                         | _string_                                                              | `-`                                   |
 | `input-background`         | Inner field background color                                                                                                                                                   | _string_                                                              | `-`                                   |
 | `show-action`              | Whether to show the mobile action                                                                                                                                              | _boolean_                                                             | `false`                               |
@@ -192,7 +192,7 @@ Editing emits `input → update:modelValue`; changed commits emit `change`. Clea
 
 ### Platform differences
 
-Standalone searches default to direct editing. Cedar also supports click and double-click keyword editing. Maple supports fullscreen search. Both platforms default `shape` to `'default'`, with platform default geometry driven by tokens (Cedar `--c-search-field-radius` defaults to `var(--c-sys-radius-md)`, while Maple `--mp-search-field-radius` defaults to `var(--mp-sys-radius-pill)`). Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
+Standalone searches default to direct editing. Cedar also supports click and double-click keyword editing. Maple supports fullscreen search. Both platforms default `shape` to `'default'`, with platform default geometry driven by tokens (Cedar `--c-search-field-border-radius` defaults to `var(--c-sys-radius-md)`, while Maple `--mp-search-field-border-radius` defaults to `var(--mp-sys-radius-pill)`). Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
 
 ### Forwarded Input props
 
@@ -208,21 +208,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                  | Default / condition                    | Affected styles       |
 | ----------------------------------------- | -------------------------------------- | --------------------- |
-| `--c-search-action-color-text`            | `var(--c-sys-color-content-primary)`   | `color`               |
+| `--c-search-action-text-color`            | `var(--c-sys-color-content-primary)`   | `color`               |
 | `--c-search-action-font-size`             | `16px`                                 | `font-size`           |
 | `--c-search-action-spacing-inline-start`  | `16px`                                 | `margin-inline-start` |
-| `--c-search-color-bg`                     | `var(--c-sys-color-surface-default)`   | `background`          |
-| `--c-search-color-icon`                   | `var(--c-sys-color-content-secondary)` | `color`               |
-| `--c-search-field-color-bg`               | `var(--c-sys-color-surface-muted)`     | `background`          |
-| `--c-search-field-radius`                 | `var(--c-sys-radius-md)`               | `border-radius`       |
+| `--c-search-background-color`             | `var(--c-sys-color-surface-default)`   | `background`          |
+| `--c-search-icon-color`                   | `var(--c-sys-color-content-secondary)` | `color`               |
+| `--c-search-field-background-color`       | `var(--c-sys-color-surface-muted)`     | `background`          |
+| `--c-search-field-border-radius`          | `var(--c-sys-radius-md)`               | `border-radius`       |
 | `--c-search-field-size-min-height`        | `32px`                                 | `min-height`          |
 | `--c-search-field-spacing-padding`        | `0`                                    | `padding`             |
-| `--c-search-history-item-color-border`    | `var(--c-sys-color-border-default)`    | `border-bottom`       |
-| `--c-search-history-item-color-text`      | `var(--c-sys-color-content-primary)`   | `color`               |
+| `--c-search-history-item-border-color`    | `var(--c-sys-color-border-default)`    | `border-bottom`       |
+| `--c-search-history-item-text-color`      | `var(--c-sys-color-content-primary)`   | `color`               |
 | `--c-search-history-item-size-min-height` | `44px`                                 | `min-height`          |
 | `--c-search-history-spacing-padding`      | `8px 16px 24px`                        | `padding`             |
 | `--c-search-icon-spacing`                 | `8px`                                  | `margin-inline-end`   |
-| `--c-search-label-color-text`             | `var(--c-sys-color-content-primary)`   | `color`               |
+| `--c-search-label-text-color`             | `var(--c-sys-color-content-primary)`   | `color`               |
 | `--c-search-label-font-size`              | `16px`                                 | `font-size`           |
 | `--c-search-label-spacing-inline-end`     | `10px`                                 | `margin-inline-end`   |
 | `--c-search-opacity-disabled`             | `0.6`                                  | `opacity`             |
@@ -240,7 +240,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-search-action-color-text: var(--c-sys-color-content-primary);
+  --c-search-action-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

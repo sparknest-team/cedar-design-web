@@ -1,7 +1,6 @@
 import type { PropType } from 'vue'
-import type { BreadcrumbRoute } from './types'
 import type { MenuProps } from '../menu'
-
+import type { BreadcrumbRoute } from './types'
 
 export const breadcrumbProps = {
   /**
@@ -28,7 +27,6 @@ export const breadcrumbProps = {
 }
 
 export type BreadcrumbProps = import('../_utils/public-props').CompatiblePublicProps<typeof breadcrumbProps>
-
 
 export const breadcrumbItemProps = {
   /** @internal 由 Breadcrumb 注入的稳定索引 */
@@ -60,4 +58,4 @@ export const breadcrumbItemProps = {
 export type BreadcrumbItemProps = import('../_utils/public-props').CompatiblePublicProps<typeof breadcrumbItemProps>
 
 export { breadcrumbProps as props }
-export type { BreadcrumbRoute, BreadcrumbMoreIconSlotData } from './types'
+export type { BreadcrumbRoute, BreadcrumbMoreIconSlotProps } from './types'

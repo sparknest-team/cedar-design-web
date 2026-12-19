@@ -26,7 +26,7 @@
     justify-content: center;
     box-sizing: content-box;
     padding: var(--c-checkbox-action-padding);
-    border-radius: var(--c-internal-checkbox-action-radius);
+    border-radius: var(--c-internal-checkbox-action-border-radius);
     transition: background-color var(--c-checkbox-animation-duration);
   }
   &__visual {
@@ -57,7 +57,7 @@
     height: var(--c-internal-checkbox-instance-size, var(--c-checkbox-control-size));
     border: var(--c-internal-checkbox-border-width) solid currentColor;
     border-radius: var(--c-internal-checkbox-border-radius);
-    background-color: var(--c-internal-checkbox-background);
+    background-color: var(--c-internal-checkbox-background-color);
     transition:
       background-color var(--c-checkbox-animation-duration),
       border-color var(--c-checkbox-animation-duration);
@@ -71,7 +71,7 @@
   &__mark {
     width: var(--c-internal-checkbox-mark-size);
     height: var(--c-internal-checkbox-mark-height);
-    border-radius: var(--c-internal-checkbox-mark-radius);
+    border-radius: var(--c-internal-checkbox-mark-border-radius);
     background-color: var(--c-internal-checkbox-mark-color);
   }
   &__label {
@@ -109,7 +109,7 @@
     cursor: not-allowed;
   }
   &--disabled &__icon {
-    background-color: var(--c-internal-checkbox-background-disabled);
+    background-color: var(--c-internal-checkbox-background-color-disabled);
   }
   &--disabled&--checked &__icon,
   &--disabled&--indeterminate &__icon {

@@ -120,7 +120,7 @@
     {
       "name": "rules",
       "description": "表单项校验规则",
-      "type": "Record<string, FieldRule | FieldRule[]>",
+      "type": "Record<string, FormFieldRule | FormFieldRule[]>",
       "defaultValue": "undefined",
       "kind": "scenario"
     },

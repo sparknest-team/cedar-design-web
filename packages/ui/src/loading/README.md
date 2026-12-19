@@ -81,7 +81,7 @@ app.directive("c-loading", vLoading);
 
 | 变量 | 说明 |
 | --- | --- |
-| `--c-loading-overlay-background` | 指令覆盖层背景色；background 选项可覆盖该值。 |
+| `--c-loading-overlay-background-color` | 指令覆盖层背景色；background 选项可覆盖该值。 |
 
 内容覆盖层类名：`.c-loading__content-overlay`。
 
@@ -125,7 +125,7 @@ import { Loading, type LoadingProps, type LoadingInstance } from '@cedar-design/
 | `--c-loading-directive-z-index` | `2000` | `z-index` |
 | `--c-loading-indicator-size` | `20px` | `font-size` |
 | `--c-loading-opacity` | `0.38` | `opacity` |
-| `--c-loading-overlay-background` | `color-mix(in srgb, var(--c-color-bg-white) 62%, transparent)` | `background` |
+| `--c-loading-overlay-background-color` | `color-mix(in srgb, var(--c-color-bg-white) 62%, transparent)` | `background` |
 | `--c-loading-tip-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-loading-tip-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-loading-tip-margin` | `var(--c-sys-space-3) 0 0` | `margin` |

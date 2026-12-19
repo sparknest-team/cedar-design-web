@@ -143,7 +143,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                     | Default / condition                             | Affected styles                         |
 | -------------------------------------------- | ----------------------------------------------- | --------------------------------------- |
-| `--c-list-background`                        | `transparent`                                   | `background`                            |
+| `--c-list-background-color`                  | `transparent`                                   | `background`                            |
 | `--c-list-border-color`                      | `var(--c-sys-surface-card-border-color)`        | `border`, `border-bottom`, `border-top` |
 | `--c-list-border-radius`                     | `var(--c-sys-surface-card-radius)`              | `border-radius`                         |
 | `--c-list-border-width`                      | `var(--c-sys-surface-card-border-width)`        | `border`, `border-bottom`, `border-top` |
@@ -185,7 +185,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-list-background: transparent;
+  --c-list-background-color: transparent;
 }
 ```
 

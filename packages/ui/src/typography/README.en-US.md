@@ -88,7 +88,7 @@ Preview configuration: `copyable`, `editable`, `v-model:edit-text="str"`.
 | copyable                | Enable copying                                                                       | `boolean`                                                                                                                 | `false` |
 | copy-text               | Text to copy                                                                         | `string`                                                                                                                  |   `-`   |
 | copy-delay              | Duration of successful copy feedback in ms; copying remains available                | `number`                                                                                                                  | `3000`  |
-| ellipsis                | Automatic truncation; see EllipsisConfig                                             | `boolean \| EllipsisConfig`                                                                                               | `false` |
+| ellipsis                | Automatic truncation; see TypographyEllipsisConfig                                   | `boolean \| TypographyEllipsisConfig`                                                                                     | `false` |
 | edit-tooltip-props      | Edit-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 | copy-tooltip-props      | Copy-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 
@@ -132,7 +132,7 @@ Preview configuration: `copyable`, `editable`, `v-model:edit-text="str"`.
 | copyable                | Enable copying                                                                       | `boolean`                                                                                                                 | `false` |
 | copy-text               | Text to copy                                                                         | `string`                                                                                                                  |   `-`   |
 | copy-delay              | Duration of successful copy feedback in ms; copying remains available                | `number`                                                                                                                  | `3000`  |
-| ellipsis                | Automatic truncation; see EllipsisConfig                                             | `boolean \| EllipsisConfig`                                                                                               | `false` |
+| ellipsis                | Automatic truncation; see TypographyEllipsisConfig                                   | `boolean \| TypographyEllipsisConfig`                                                                                     | `false` |
 | edit-tooltip-props      | Edit-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 | copy-tooltip-props      | Copy-button Tooltip options                                                          | `object`                                                                                                                  |   `-`   |
 | heading                 | Heading level, equivalent to `h1`/`h2`/`h3`/`h4`/`h5`/`h6`                           | `1 \| 2 \| 3 \| 4 \| 5 \| 6`                                                                                              |   `1`   |
@@ -177,7 +177,7 @@ Preview configuration: `copyable`, `editable`, `v-model:edit-text="str"`.
 | copyable                | Enable copying                                                                       | `boolean`                                                                                                                 |   `false`   |
 | copy-text               | Text to copy                                                                         | `string`                                                                                                                  |     `-`     |
 | copy-delay              | Duration of successful copy feedback in ms; copying remains available                | `number`                                                                                                                  |   `3000`    |
-| ellipsis                | Automatic truncation; see EllipsisConfig                                             | `boolean \| EllipsisConfig`                                                                                               |   `false`   |
+| ellipsis                | Automatic truncation; see TypographyEllipsisConfig                                   | `boolean \| TypographyEllipsisConfig`                                                                                     |   `false`   |
 | edit-tooltip-props      | Edit-button Tooltip options                                                          | `object`                                                                                                                  |     `-`     |
 | copy-tooltip-props      | Copy-button Tooltip options                                                          | `object`                                                                                                                  |     `-`     |
 | blockquote              | Block quotation                                                                      | `boolean`                                                                                                                 |   `false`   |
@@ -224,7 +224,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-### EllipsisConfig
+### TypographyEllipsisConfig
 
 | Prop        | Description                                                                         | Type                                                                      | Default |
 | ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | :-----: |
@@ -257,60 +257,60 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                      | Default / condition                   | Affected styles                                                          |
-| --------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
-| `--c-typography-blockquote-bg`                | `var(--c-color-bg-2)`                 | `background-color`                                                       |
-| `--c-typography-blockquote-border-left-color` | `var(--c-color-neutral-6)`            | `border-inline-start`                                                    |
-| `--c-typography-blockquote-border-width`      | `var(--c-border-width-2)`             | `border-inline-start`                                                    |
-| `--c-typography-blockquote-padding-left`      | `var(--c-sys-space-4)`                | `padding-inline-start`                                                   |
-| `--c-typography-code-bg`                      | `var(--c-color-neutral-2)`            | `background-color`                                                       |
-| `--c-typography-code-border-color`            | `var(--c-color-neutral-3)`            | `border`                                                                 |
-| `--c-typography-code-border-radius`           | `var(--c-sys-radius-sm)`              | `border-radius`                                                          |
-| `--c-typography-code-text-color`              | `var(--c-color-text-2)`               | `color`                                                                  |
-| `--c-typography-edit-border-width`            | `var(--c-sys-border-width)`           | `inset-inline-start`, `margin-bottom`, `margin-inline-end`, `margin-top` |
-| `--c-typography-edit-padding-x`               | `var(--c-sys-space-5)`                | `inset-inline-start`, `margin-inline-end`                                |
-| `--c-typography-edit-padding-y`               | `var(--c-sys-space-2)`                | `margin-bottom`, `margin-top`                                            |
-| `--c-typography-expand-margin-x`              | `var(--c-sys-space-2)`                | `margin`                                                                 |
-| `--c-typography-expand-text-color`            | `var(--c-sys-color-content-brand)`    | `color`                                                                  |
-| `--c-typography-expand-text-color-hover`      | `var(--c-primary-5)`                  | `color`                                                                  |
-| `--c-typography-font-size-h1`                 | `var(--c-font-size-display-1)`        | `font-size`                                                              |
-| `--c-typography-font-size-h2`                 | `var(--c-size-8)`                     | `font-size`                                                              |
-| `--c-typography-font-size-h3`                 | `var(--c-size-7)`                     | `font-size`                                                              |
-| `--c-typography-font-size-h4`                 | `var(--c-font-size-title-3)`          | `font-size`                                                              |
-| `--c-typography-font-size-h5`                 | `var(--c-font-size-title-2)`          | `font-size`                                                              |
-| `--c-typography-font-size-h6`                 | `var(--c-font-size-title-1)`          | `font-size`                                                              |
-| `--c-typography-heading-font-weight`          | `var(--c-sys-font-weight-medium)`     | `font-weight`                                                            |
-| `--c-typography-heading-margin-bottom`        | `0`                                   | `margin-bottom`                                                          |
-| `--c-typography-heading-margin-top`           | `0`                                   | `margin-top`                                                             |
-| `--c-typography-icon-copy-bg`                 | `transparent`                         | `background-color`                                                       |
-| `--c-typography-icon-copy-bg-hover`           | `var(--c-color-fill-2)`               | `background-color`                                                       |
-| `--c-typography-icon-copy-color`              | `var(--c-color-text-2)`               | `color`                                                                  |
-| `--c-typography-icon-copy-color-copied`       | `var(--c-sys-color-content-success)`  | `color`                                                                  |
-| `--c-typography-icon-copy-color-hover`        | `var(--c-color-text-2)`               | `color`                                                                  |
-| `--c-typography-icon-edit-bg`                 | `transparent`                         | `background-color`                                                       |
-| `--c-typography-icon-edit-bg-hover`           | `var(--c-color-fill-2)`               | `background-color`                                                       |
-| `--c-typography-icon-edit-color`              | `var(--c-color-text-2)`               | `color`                                                                  |
-| `--c-typography-icon-edit-color-hover`        | `var(--c-color-text-2)`               | `color`                                                                  |
-| `--c-typography-list-item-margin-left`        | `var(--c-sys-space-7)`                | `margin-inline-start`                                                    |
-| `--c-typography-operation-border-radius`      | `var(--c-sys-radius-sm)`              | `border-radius`                                                          |
-| `--c-typography-operation-margin-left`        | `var(--c-sys-space-1)`                | `margin-inline-start`                                                    |
-| `--c-typography-operation-padding`            | `var(--c-sys-space-1)`                | `padding`                                                                |
-| `--c-typography-paragraph-line-height`        | `var(--c-line-height)`                | `line-height`                                                            |
-| `--c-typography-paragraph-line-height-close`  | `1.3`                                 | `line-height`                                                            |
-| `--c-typography-text-bg-mark`                 | `var(--c-yellow-4)`                   | `background-color`                                                       |
-| `--c-typography-text-color`                   | `var(--c-color-text-1)`               | `color`                                                                  |
-| `--c-typography-text-color-disabled`          | `var(--c-color-text-4)`               | `color`                                                                  |
-| `--c-typography-text-color-error`             | `var(--c-sys-color-content-danger)`   | `color`                                                                  |
-| `--c-typography-text-color-info`              | `var(--c-sys-color-content-info)`     | `color`                                                                  |
-| `--c-typography-text-color-primary`           | `var(--c-sys-color-content-brand)`    | `color`                                                                  |
-| `--c-typography-text-color-secondary`         | `var(--c-color-text-2)`               | `color`                                                                  |
-| `--c-typography-text-color-success`           | `var(--c-sys-color-content-success)`  | `color`                                                                  |
-| `--c-typography-text-color-tertiary`          | `var(--c-sys-color-content-tertiary)` | `color`                                                                  |
-| `--c-typography-text-color-warning`           | `var(--c-sys-color-content-warning)`  | `color`                                                                  |
-| `--c-typography-text-font-weight-bold`        | `var(--c-sys-font-weight-medium)`     | `font-weight`                                                            |
-| `--c-typography-text-margin-code-horizontal`  | `var(--c-sys-space-1)`                | `margin`                                                                 |
-| `--c-typography-text-padding-code-horizontal` | `var(--c-sys-space-4)`                | `padding`                                                                |
-| `--c-typography-text-padding-code-vertical`   | `var(--c-sys-space-1)`                | `padding`                                                                |
+| Variable                                          | Default / condition                   | Affected styles                                                          |
+| ------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
+| `--c-typography-blockquote-background-color`      | `var(--c-color-bg-2)`                 | `background-color`                                                       |
+| `--c-typography-blockquote-border-left-color`     | `var(--c-color-neutral-6)`            | `border-inline-start`                                                    |
+| `--c-typography-blockquote-border-width`          | `var(--c-border-width-2)`             | `border-inline-start`                                                    |
+| `--c-typography-blockquote-padding-left`          | `var(--c-sys-space-4)`                | `padding-inline-start`                                                   |
+| `--c-typography-code-background-color`            | `var(--c-color-neutral-2)`            | `background-color`                                                       |
+| `--c-typography-code-border-color`                | `var(--c-color-neutral-3)`            | `border`                                                                 |
+| `--c-typography-code-border-radius`               | `var(--c-sys-radius-sm)`              | `border-radius`                                                          |
+| `--c-typography-code-text-color`                  | `var(--c-color-text-2)`               | `color`                                                                  |
+| `--c-typography-edit-border-width`                | `var(--c-sys-border-width)`           | `inset-inline-start`, `margin-bottom`, `margin-inline-end`, `margin-top` |
+| `--c-typography-edit-padding-horizontal`          | `var(--c-sys-space-5)`                | `inset-inline-start`, `margin-inline-end`                                |
+| `--c-typography-edit-padding-vertical`            | `var(--c-sys-space-2)`                | `margin-bottom`, `margin-top`                                            |
+| `--c-typography-expand-margin-x`                  | `var(--c-sys-space-2)`                | `margin`                                                                 |
+| `--c-typography-expand-text-color`                | `var(--c-sys-color-content-brand)`    | `color`                                                                  |
+| `--c-typography-expand-text-color-hover`          | `var(--c-primary-5)`                  | `color`                                                                  |
+| `--c-typography-font-size-h1`                     | `var(--c-font-size-display-1)`        | `font-size`                                                              |
+| `--c-typography-font-size-h2`                     | `var(--c-size-8)`                     | `font-size`                                                              |
+| `--c-typography-font-size-h3`                     | `var(--c-size-7)`                     | `font-size`                                                              |
+| `--c-typography-font-size-h4`                     | `var(--c-font-size-title-3)`          | `font-size`                                                              |
+| `--c-typography-font-size-h5`                     | `var(--c-font-size-title-2)`          | `font-size`                                                              |
+| `--c-typography-font-size-h6`                     | `var(--c-font-size-title-1)`          | `font-size`                                                              |
+| `--c-typography-heading-font-weight`              | `var(--c-sys-font-weight-medium)`     | `font-weight`                                                            |
+| `--c-typography-heading-margin-bottom`            | `0`                                   | `margin-bottom`                                                          |
+| `--c-typography-heading-margin-top`               | `0`                                   | `margin-top`                                                             |
+| `--c-typography-icon-copy-background-color`       | `transparent`                         | `background-color`                                                       |
+| `--c-typography-icon-copy-background-color-hover` | `var(--c-color-fill-2)`               | `background-color`                                                       |
+| `--c-typography-icon-copy-color`                  | `var(--c-color-text-2)`               | `color`                                                                  |
+| `--c-typography-icon-copy-color-copied`           | `var(--c-sys-color-content-success)`  | `color`                                                                  |
+| `--c-typography-icon-copy-color-hover`            | `var(--c-color-text-2)`               | `color`                                                                  |
+| `--c-typography-icon-edit-background-color`       | `transparent`                         | `background-color`                                                       |
+| `--c-typography-icon-edit-background-color-hover` | `var(--c-color-fill-2)`               | `background-color`                                                       |
+| `--c-typography-icon-edit-color`                  | `var(--c-color-text-2)`               | `color`                                                                  |
+| `--c-typography-icon-edit-color-hover`            | `var(--c-color-text-2)`               | `color`                                                                  |
+| `--c-typography-list-item-margin-left`            | `var(--c-sys-space-7)`                | `margin-inline-start`                                                    |
+| `--c-typography-operation-border-radius`          | `var(--c-sys-radius-sm)`              | `border-radius`                                                          |
+| `--c-typography-operation-margin-left`            | `var(--c-sys-space-1)`                | `margin-inline-start`                                                    |
+| `--c-typography-operation-padding`                | `var(--c-sys-space-1)`                | `padding`                                                                |
+| `--c-typography-paragraph-line-height`            | `var(--c-line-height)`                | `line-height`                                                            |
+| `--c-typography-paragraph-line-height-close`      | `1.3`                                 | `line-height`                                                            |
+| `--c-typography-text-background-color-mark`       | `var(--c-yellow-4)`                   | `background-color`                                                       |
+| `--c-typography-text-color`                       | `var(--c-color-text-1)`               | `color`                                                                  |
+| `--c-typography-text-color-disabled`              | `var(--c-color-text-4)`               | `color`                                                                  |
+| `--c-typography-text-color-error`                 | `var(--c-sys-color-content-danger)`   | `color`                                                                  |
+| `--c-typography-text-color-info`                  | `var(--c-sys-color-content-info)`     | `color`                                                                  |
+| `--c-typography-text-color-primary`               | `var(--c-sys-color-content-brand)`    | `color`                                                                  |
+| `--c-typography-text-color-secondary`             | `var(--c-color-text-2)`               | `color`                                                                  |
+| `--c-typography-text-color-success`               | `var(--c-sys-color-content-success)`  | `color`                                                                  |
+| `--c-typography-text-color-tertiary`              | `var(--c-sys-color-content-tertiary)` | `color`                                                                  |
+| `--c-typography-text-color-warning`               | `var(--c-sys-color-content-warning)`  | `color`                                                                  |
+| `--c-typography-text-font-weight-bold`            | `var(--c-sys-font-weight-medium)`     | `font-weight`                                                            |
+| `--c-typography-text-margin-code-horizontal`      | `var(--c-sys-space-1)`                | `margin`                                                                 |
+| `--c-typography-text-padding-code-horizontal`     | `var(--c-sys-space-4)`                | `padding`                                                                |
+| `--c-typography-text-padding-code-vertical`       | `var(--c-sys-space-1)`                | `padding`                                                                |
 
 </div>
 

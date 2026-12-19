@@ -152,7 +152,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | 插槽 | 参数 | 说明 |
 | --- | --- | --- |
 | trigger | — | 替换默认字段触发内容。 |
-| read | TreeSelectReadScope | 统一阅读 { value, text }；text 是格式化值，空值为空串，empty-text 只影响默认阅读。 |
+| read | TreeSelectReadSlotProps | 统一阅读 { value, text }；text 是格式化值，空值为空串，empty-text 只影响默认阅读。 |
 | label | { data: SelectionFieldItem } | 默认字段的已选项内容。 |
 | selected / prefix / suffix | — | 默认字段的选中区域、前缀和后缀，与 Select 一致。 |
 | clear-icon | { clear(event?) } | 自定义清空节点，调用 clear 执行标准清空。 |
@@ -217,8 +217,8 @@ import { TreeSelect, type TreeSelectProps, type TreeSelectInstance } from '@ceda
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-tree-select-highlight-font-weight` | `var(--c-sys-font-weight-medium)` | `font-weight` |
-| `--c-tree-select-option-active-background` | `var(--c-color-fill-2)` | `background` |
-| `--c-tree-select-option-radius` | `var(--c-select-popup-option-border-radius)` | `border-radius` |
+| `--c-tree-select-option-active-background-color` | `var(--c-color-fill-2)` | `background` |
+| `--c-tree-select-option-border-radius` | `var(--c-select-popup-option-border-radius)` | `border-radius` |
 | `--c-tree-select-popup-padding-left` | `var(--c-select-popup-padding-horizontal)` | `padding-inline-start` |
 | `--c-tree-select-popup-padding-right` | `var(--c-select-popup-padding-horizontal)` | `padding-inline-end` |
 | `--c-tree-select-popup-padding-vertical` | `var(--c-select-popup-padding-vertical)` | `padding`, `padding-block-end`, `padding-block-start` |
@@ -229,7 +229,7 @@ import { TreeSelect, type TreeSelectProps, type TreeSelectInstance } from '@ceda
 
 ```css
 .component-theme {
-  --c-tree-select-option-active-background: var(--c-color-fill-2);
+  --c-tree-select-option-active-background-color: var(--c-color-fill-2);
 }
 ```
 

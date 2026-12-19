@@ -1,9 +1,8 @@
-import { defineComponent, PropType, toRefs, computed } from 'vue'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import { Color } from './types'
-import { useControlBlock } from './hooks/use-control-block'
+import { computed, defineComponent, PropType, toRefs } from 'vue'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { useI18n } from '../locale'
-
+import { useControlBlock } from './hooks/use-control-block'
+import { ColorPickerColor } from './types'
 
 const { name } = createNamespace('control-bar')
 
@@ -15,7 +14,7 @@ export default defineComponent({
       required: true,
     },
     color: {
-      type: Object as PropType<Color>,
+      type: Object as PropType<ColorPickerColor>,
       required: true,
     },
     colorString: String,
@@ -40,11 +39,12 @@ export default defineComponent({
         props.onChange?.(event.key === 'Home' ? 0 : 1)
         return
       }
-      const delta = event.key === 'ArrowRight' || event.key === 'ArrowUp'
-        ? 0.01
-        : event.key === 'ArrowLeft' || event.key === 'ArrowDown'
-          ? -0.01
-          : 0
+      const delta =
+        event.key === 'ArrowRight' || event.key === 'ArrowUp'
+          ? 0.01
+          : event.key === 'ArrowLeft' || event.key === 'ArrowDown'
+            ? -0.01
+            : 0
       if (delta) {
         event.preventDefault()
         props.onChange?.(Math.min(1, Math.max(0, props.x + delta)))
@@ -81,7 +81,9 @@ export default defineComponent({
               style={{
                 background: `linear-gradient(to right, rgba(0, 0, 0, 0), rgb(${rgb.value.r}, ${rgb.value.g}, ${rgb.value.b}))`,
               }}
-              onMousedown={(event: MouseEvent) => { if (!props.disabled) onMouseDown(event) }}
+              onMousedown={(event: MouseEvent) => {
+                if (!props.disabled) onMouseDown(event)
+              }}
               onKeydown={(event: KeyboardEvent) => handleKeydown(event)}
             >
               {renderHandler()}
@@ -100,7 +102,9 @@ export default defineComponent({
           aria-valuemax={360}
           aria-valuenow={Math.round(props.x * 360)}
           class={[`${prefixCls}-control-bar`, `${prefixCls}-control-bar-hue`]}
-          onMousedown={(event: MouseEvent) => { if (!props.disabled) onMouseDown(event) }}
+          onMousedown={(event: MouseEvent) => {
+            if (!props.disabled) onMouseDown(event)
+          }}
           onKeydown={(event: KeyboardEvent) => handleKeydown(event)}
         >
           {renderHandler()}

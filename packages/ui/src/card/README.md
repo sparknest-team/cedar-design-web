@@ -190,12 +190,12 @@ import { Card, type CardProps, type CardInstance } from '@cedar-design/ui-vue'
 | --- | --- | --- |
 | `--c-card-animation-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
 | `--c-card-animation-easing` | `var(--c-sys-motion-easing-standard)` | `transition-timing-function` |
-| `--c-card-background` | `var(--c-sys-color-surface-default)` | `background` |
+| `--c-card-background-color` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-card-border-color` | `var(--c-sys-surface-card-border-color)` | `border` |
 | `--c-card-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
 | `--c-card-border-width` | `var(--c-sys-surface-card-border-width)` | `border` |
 | `--c-card-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
-| `--c-card-close-button-background` | `#212121` | `background-color` |
+| `--c-card-close-button-background-color` | `#212121` | `background-color` |
 | `--c-card-close-button-border-radius` | `50%` | `border-radius` |
 | `--c-card-close-button-icon-size` | `24px` | `font-size` |
 | `--c-card-close-button-size` | `56px` | `height`, `width` |
@@ -209,7 +209,7 @@ import { Card, type CardProps, type CardInstance } from '@cedar-design/ui-vue'
 | `--c-card-description-font-size` | `15px` | `font-size` |
 | `--c-card-description-margin` | `6px 0 0 0` | `margin` |
 | `--c-card-description-padding` | `0 16px` | `padding` |
-| `--c-card-filled-background` | `var(--c-sys-color-surface-muted)` | `background-color` |
+| `--c-card-filled-background-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-card-floating-buttons-bottom` | `16px` | `bottom` |
 | `--c-card-floating-buttons-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-card-floating-buttons-right` | `16px` | `inset-inline-end` |
@@ -256,7 +256,7 @@ import { Card, type CardProps, type CardInstance } from '@cedar-design/ui-vue'
 
 ```css
 .component-theme {
-  --c-card-background: var(--c-sys-color-surface-default);
+  --c-card-background-color: var(--c-sys-color-surface-default);
 }
 ```
 

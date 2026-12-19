@@ -255,7 +255,7 @@ Deferred editor clearing and confirmation are unavailable while loading; cancell
 
 option({ data }) receives normalized CascaderOptionInfo; data.raw is the original option and data.path is the normalized root-to-current path. label({ data }) receives the field display item key/value/label/closable/tagProps. arrow-icon({ focus, menuOpen }) receives the real field focus and open state. read({ value, text }) retains null/undefined and the original model shape.
 
-Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadScope, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
+Public types include CascaderBaseValue, CascaderOptionInfo, CascaderReadSlotProps, CascaderEmits, CascaderSlots and CascaderExpose from the root and cascader entry points. Standalone CascaderPanel accepts option arrays and does not own a root candidate loader.
 
 ### Cascader Events
 
@@ -368,37 +368,37 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                       | Default / condition                    | Affected styles                              |
-| ---------------------------------------------- | -------------------------------------- | -------------------------------------------- |
-| `--c-cascader-checkbox-bg-hover`               | `var(--c-color-fill-3)`                | `background-color`                           |
-| `--c-cascader-font-item-size`                  | `var(--c-sys-font-size-md)`            | `font-size`                                  |
-| `--c-cascader-item-bg-active`                  | `transparent`                          | `background`, `background-color`             |
-| `--c-cascader-item-bg-disabled`                | `transparent`                          | `background-color`                           |
-| `--c-cascader-item-bg-disabled-active`         | `var(--c-color-fill-2)`                | `background-color`                           |
-| `--c-cascader-item-bg-hover`                   | `var(--c-color-fill-2)`                | `background`, `background-color`             |
-| `--c-cascader-item-check-color`                | `var(--c-sys-color-action-primary)`    | `color`                                      |
-| `--c-cascader-item-check-size`                 | `var(--c-sys-font-size-md)`            | `height`, `width`                            |
-| `--c-cascader-item-icon-color`                 | `var(--c-sys-color-content-secondary)` | `color`                                      |
-| `--c-cascader-item-text-color`                 | `var(--c-sys-color-content-primary)`   | `color`                                      |
-| `--c-cascader-item-text-color-active`          | `var(--c-sys-color-action-primary)`    | `color`                                      |
-| `--c-cascader-item-text-color-disabled`        | `var(--c-sys-color-content-disabled)`  | `color`                                      |
-| `--c-cascader-item-text-color-disabled-active` | `var(--c-sys-color-content-disabled)`  | `color`                                      |
-| `--c-cascader-item-text-color-hover`           | `var(--c-cascader-item-text-color)`    | `color`                                      |
-| `--c-cascader-margin-checkbox-right`           | `var(--c-sys-space-4)`                 | `margin-inline-end`                          |
-| `--c-cascader-margin-item-icon-left`           | `var(--c-sys-space-5)`                 | `margin-inline-start`                        |
-| `--c-cascader-option-min-width`                | `100px`                                | `min-width`                                  |
-| `--c-cascader-padding-item-left`               | `var(--c-sys-space-5)`                 | `padding-inline-end`, `padding-inline-start` |
-| `--c-cascader-padding-item-right`              | `var(--c-sys-space-5)`                 | `margin-inline-end`, `padding-inline-end`    |
-| `--c-cascader-panel-column-max-height`         | `200px`                                | `max-height`                                 |
-| `--c-cascader-panel-column-min-width`          | `120px`                                | `min-width`                                  |
-| `--c-cascader-popup-border-radius`             | `var(--c-sys-radius-md)`               | `border-radius`                              |
-| `--c-cascader-popup-box-shadow`                | `0 4px 10px rgba(0, 0, 0, 0.1)`        | `box-shadow`                                 |
-| `--c-cascader-popup-color-border`              | `var(--c-color-fill-3)`                | `border`, `border-inline-end`, `border-top`  |
-| `--c-cascader-popup-max-height`                | `200px`                                | `height`                                     |
-| `--c-cascader-popup-padding-vertical`          | `var(--c-sys-space-2)`                 | `padding`, `padding-block-end`               |
-| `--c-cascader-size-item-height`                | `36px`                                 | `height`, `line-height`                      |
-| `--c-cascader-size-item-icon`                  | `12px`                                 | `height`, `width`                            |
-| `--c-cascader-slide-margin`                    | `120px`                                | `margin-inline-start`                        |
+| Variable                                             | Default / condition                    | Affected styles                              |
+| ---------------------------------------------------- | -------------------------------------- | -------------------------------------------- |
+| `--c-cascader-checkbox-background-color-hover`       | `var(--c-color-fill-3)`                | `background-color`                           |
+| `--c-cascader-font-item-size`                        | `var(--c-sys-font-size-md)`            | `font-size`                                  |
+| `--c-cascader-item-background-color-active`          | `transparent`                          | `background`, `background-color`             |
+| `--c-cascader-item-background-color-disabled`        | `transparent`                          | `background-color`                           |
+| `--c-cascader-item-background-color-disabled-active` | `var(--c-color-fill-2)`                | `background-color`                           |
+| `--c-cascader-item-background-color-hover`           | `var(--c-color-fill-2)`                | `background`, `background-color`             |
+| `--c-cascader-item-check-color`                      | `var(--c-sys-color-action-primary)`    | `color`                                      |
+| `--c-cascader-item-check-size`                       | `var(--c-sys-font-size-md)`            | `height`, `width`                            |
+| `--c-cascader-item-icon-color`                       | `var(--c-sys-color-content-secondary)` | `color`                                      |
+| `--c-cascader-item-text-color`                       | `var(--c-sys-color-content-primary)`   | `color`                                      |
+| `--c-cascader-item-text-color-active`                | `var(--c-sys-color-action-primary)`    | `color`                                      |
+| `--c-cascader-item-text-color-disabled`              | `var(--c-sys-color-content-disabled)`  | `color`                                      |
+| `--c-cascader-item-text-color-disabled-active`       | `var(--c-sys-color-content-disabled)`  | `color`                                      |
+| `--c-cascader-item-text-color-hover`                 | `var(--c-cascader-item-text-color)`    | `color`                                      |
+| `--c-cascader-margin-checkbox-right`                 | `var(--c-sys-space-4)`                 | `margin-inline-end`                          |
+| `--c-cascader-margin-item-icon-left`                 | `var(--c-sys-space-5)`                 | `margin-inline-start`                        |
+| `--c-cascader-option-min-width`                      | `100px`                                | `min-width`                                  |
+| `--c-cascader-padding-item-left`                     | `var(--c-sys-space-5)`                 | `padding-inline-end`, `padding-inline-start` |
+| `--c-cascader-padding-item-right`                    | `var(--c-sys-space-5)`                 | `margin-inline-end`, `padding-inline-end`    |
+| `--c-cascader-panel-column-max-height`               | `200px`                                | `max-height`                                 |
+| `--c-cascader-panel-column-min-width`                | `120px`                                | `min-width`                                  |
+| `--c-cascader-popup-border-radius`                   | `var(--c-sys-radius-md)`               | `border-radius`                              |
+| `--c-cascader-popup-box-shadow`                      | `0 4px 10px rgba(0, 0, 0, 0.1)`        | `box-shadow`                                 |
+| `--c-cascader-popup-border-color`                    | `var(--c-color-fill-3)`                | `border`, `border-inline-end`, `border-top`  |
+| `--c-cascader-popup-max-height`                      | `200px`                                | `height`                                     |
+| `--c-cascader-popup-padding-vertical`                | `var(--c-sys-space-2)`                 | `padding`, `padding-block-end`               |
+| `--c-cascader-size-item-height`                      | `36px`                                 | `height`, `line-height`                      |
+| `--c-cascader-size-item-icon`                        | `12px`                                 | `height`, `width`                            |
+| `--c-cascader-slide-margin`                          | `120px`                                | `margin-inline-start`                        |
 
 </div>
 

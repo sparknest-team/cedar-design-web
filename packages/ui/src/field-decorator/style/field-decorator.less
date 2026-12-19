@@ -65,7 +65,7 @@
     align-self: center;
     padding: var(--c-field-clear-padding);
     border: 0;
-    border-radius: var(--c-field-clear-radius);
+    border-radius: var(--c-field-clear-border-radius);
     background: transparent;
     color: var(--c-field-clear-icon-color);
     font: inherit;
@@ -162,7 +162,7 @@
   }
 
   &--variant-outline {
-    background: var(--c-field-variant-outline-background);
+    background: var(--c-field-variant-outline-background-color);
   }
 
   &--variant-outline &__border {
@@ -179,17 +179,17 @@
   }
 
   &--variant-filled {
-    background: var(--c-field-variant-filled-background);
+    background: var(--c-field-variant-filled-background-color);
     .c-field-decorator__border-state {
       border-bottom: var(--c-field-variant-filled-line-size) solid var(--c-field-variant-filled-line-color);
     }
   }
   &--variant-filled:where(:hover):not(&--disabled) {
-    background: var(--c-field-variant-filled-background-hover);
+    background: var(--c-field-variant-filled-background-color-hover);
   }
   &&--variant-filled&--focus,
   &&--variant-filled:focus-within {
-    background: var(--c-field-variant-filled-background-focus);
+    background: var(--c-field-variant-filled-background-color-focus);
   }
   &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
   &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
@@ -246,7 +246,7 @@
     border-bottom-color: var(--c-field-variant-standard-line-color-disabled);
   }
   &--variant-filled&--disabled {
-    background: var(--c-field-variant-filled-background-disabled);
+    background: var(--c-field-variant-filled-background-color-disabled);
   }
 }
 

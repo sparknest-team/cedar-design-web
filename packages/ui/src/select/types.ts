@@ -1,7 +1,7 @@
 import type { HTMLAttributes, RenderFunction, VNodeChild } from 'vue'
+import { FieldString } from '../_utils/types'
 import type { TagProps } from '../tag/props'
 import type { TagEmits } from '../tag/types'
-import { FieldString } from '../_utils/types'
 import type { selectEmits } from './emits'
 
 type SelectTagListeners = {
@@ -11,9 +11,11 @@ type SelectTagListeners = {
 }
 
 /** Attributes and event listeners forwarded to an option's selected Tag. */
-export type SelectOptionTagProps = TagProps & Omit<HTMLAttributes, keyof SelectTagListeners> & SelectTagListeners & {
-  [key: `data-${string}`]: unknown
-}
+export type SelectOptionTagProps = TagProps &
+  Omit<HTMLAttributes, keyof SelectTagListeners> &
+  SelectTagListeners & {
+    [key: `data-${string}`]: unknown
+  }
 
 export type SelectOptionValue = string | number | boolean | Record<string, unknown>
 
@@ -104,7 +106,7 @@ export interface SelectOptionGroupInfo extends SelectOptionGroup {
  * @zh 筛选
  * @en Filter
  */
-export type FilterOption = boolean | ((inputValue: string, option: SelectOptionData) => boolean)
+export type SelectFilterOption = boolean | ((inputValue: string, option: SelectOptionData) => boolean)
 
 /** Event argument tuples derived from the runtime validators. */
 export type SelectEmits = {

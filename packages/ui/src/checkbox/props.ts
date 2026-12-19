@@ -64,7 +64,7 @@ export const checkboxGroupProps = {
 }
 export type CheckboxProps = ExtractPublicPropTypes<typeof checkboxProps>
 export type CheckboxGroupProps = ExtractPublicPropTypes<typeof checkboxGroupProps>
-export interface CheckboxMethods {
+export interface CheckboxExpose {
   toggle(checked?: boolean): void
   focus(options?: FocusOptions): void
   blur(): void

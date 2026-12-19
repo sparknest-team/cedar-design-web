@@ -341,7 +341,7 @@ import type { CheckboxProps } from "@cedar-design/ui-vue";
 
 公开导出类型：`CheckboxOption`、`ChoiceFieldNames`、`CheckboxSlots`、`CheckboxGroupSlots`；根入口和子入口保持一致。
 
-公开方法类型：`CheckboxGroupMethods`；`CheckboxGroupInstance` 包含上述方法。
+公开方法类型：`CheckboxGroupExpose`；`CheckboxGroupInstance` 包含上述方法。
 
 ## CSS Variables
 
@@ -357,7 +357,7 @@ import type { CheckboxProps } from "@cedar-design/ui-vue";
 | --- | --- | --- |
 | `--c-checkbox-action-padding` | `5px` | `padding` |
 | `--c-checkbox-animation-duration` | `var(--c-sys-motion-duration-slow)` | `transition` |
-| `--c-checkbox-control-background` | `var(--c-sys-color-surface-default)` | `background-color` |
+| `--c-checkbox-control-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-checkbox-control-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-checkbox-control-border-width` | `var(--c-sys-border-width)` | `border` |
 | `--c-checkbox-control-color` | `var(--c-sys-color-border-default)` | `border-color`, `color` |

@@ -94,7 +94,7 @@
   }
 
   & mark {
-    background-color: var(~'--c-typography-text-bg-mark');
+    background-color: var(~'--c-typography-text-background-color-mark');
   }
 
   & u {
@@ -114,7 +114,7 @@
     padding: var(~'--c-typography-text-padding-code-vertical') var(~'--c-typography-text-padding-code-horizontal');
     color: var(~'--c-typography-code-text-color');
     font-size: 85%;
-    background-color: var(~'--c-typography-code-bg');
+    background-color: var(~'--c-typography-code-background-color');
     border: 1px solid var(~'--c-typography-code-border-color');
     border-radius: var(~'--c-typography-code-border-radius');
   }
@@ -124,7 +124,7 @@
     margin: 0;
     margin-bottom: 1em;
     padding-inline-start: var(~'--c-typography-blockquote-padding-left');
-    background-color: var(~'--c-typography-blockquote-bg');
+    background-color: var(~'--c-typography-blockquote-background-color');
     border-inline-start: var(~'--c-typography-blockquote-border-width') solid
       var(~'--c-typography-blockquote-border-left-color');
   }
@@ -167,14 +167,14 @@
 
   &-operation-copy {
     color: var(~'--c-typography-icon-copy-color');
-    background-color: var(~'--c-typography-icon-copy-bg');
+    background-color: var(~'--c-typography-icon-copy-background-color');
     border-radius: var(~'--c-typography-operation-border-radius');
     cursor: pointer;
     transition: background-color var(~'--c-transition-duration-1') var(~'--c-transition-timing-function-linear');
 
     &:hover {
       color: var(~'--c-typography-icon-copy-color-hover');
-      background-color: var(~'--c-typography-icon-copy-bg-hover');
+      background-color: var(~'--c-typography-icon-copy-background-color-hover');
     }
   }
 
@@ -186,14 +186,14 @@
     margin-inline-start: var(~'--c-typography-operation-margin-left');
     padding: var(~'--c-typography-operation-padding');
     color: var(~'--c-typography-icon-edit-color');
-    background-color: var(~'--c-typography-icon-edit-bg');
+    background-color: var(~'--c-typography-icon-edit-background-color');
     border-radius: var(~'--c-typography-operation-border-radius');
     cursor: pointer;
     transition: background-color var(~'--c-transition-duration-1') var(~'--c-transition-timing-function-linear');
 
     &:hover {
       color: var(~'--c-typography-icon-edit-color-hover');
-      background-color: var(~'--c-typography-icon-edit-bg-hover');
+      background-color: var(~'--c-typography-icon-edit-background-color-hover');
     }
   }
 
@@ -210,10 +210,14 @@
   // edit content
   &-edit-content {
     position: relative;
-    inset-inline-start: calc(0px - var(~'--c-typography-edit-padding-x') + var(~'--c-typography-edit-border-width'));
-    margin-top: calc(0px - var(~'--c-typography-edit-padding-y') + var(~'--c-typography-edit-border-width'));
-    margin-inline-end: calc(0px - var(~'--c-typography-edit-padding-x') + var(~'--c-typography-edit-border-width'));
-    margin-bottom: calc(1em - var(~'--c-typography-edit-padding-y') - var(~'--c-typography-edit-border-width'));
+    inset-inline-start: calc(
+      0px - var(~'--c-typography-edit-padding-horizontal') + var(~'--c-typography-edit-border-width')
+    );
+    margin-top: calc(0px - var(~'--c-typography-edit-padding-vertical') + var(~'--c-typography-edit-border-width'));
+    margin-inline-end: calc(
+      0px - var(~'--c-typography-edit-padding-horizontal') + var(~'--c-typography-edit-border-width')
+    );
+    margin-bottom: calc(1em - var(~'--c-typography-edit-padding-vertical') - var(~'--c-typography-edit-border-width'));
   }
 
   // css

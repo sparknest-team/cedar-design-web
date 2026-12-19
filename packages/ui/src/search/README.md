@@ -101,7 +101,7 @@ direct 模式在输入时更新 v-model，并可展示历史菜单；click 和 d
 | `disabled` | 未设置时继承 FormItem/Form；显式 false 可覆盖 | _boolean_ | `undefined` |
 | `readonly` | 未设置时继承 FormItem/Form；显式 false 可覆盖 | _boolean_ | `undefined` |
 | `label` | 关键词标签；字段选择器模式下提供名称回退 | _string_ | `-` |
-| `shape` | 内层搜索框形状；`default` 跟随主题 `--c-search-field-radius`，可显式指定 `rounded` 或 `pill` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
+| `shape` | 内层搜索框形状；`default` 跟随主题 `--c-search-field-border-radius`，可显式指定 `rounded` 或 `pill` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
 | `background` | 外层背景色 | _string_ | `-` |
 | `input-background` | 内层搜索框背景色 | _string_ | `-` |
 | `show-action` | 是否显示操作按钮 | _boolean_ | `false` |
@@ -195,7 +195,7 @@ import { Search, type SearchProps, type SearchShape, type SearchInstance } from 
 
 ### 平台差异
 
-两端独立使用时均默认直接编辑。Cedar 的关键词支持单击和双击编辑，Maple 支持全屏搜索。两端 `shape` 均默认 `'default'`，平台默认形态由各自 Token 控制（Cedar `--c-search-field-radius` 默认 `var(--c-sys-radius-md)`，Maple `--mp-search-field-radius` 默认 `var(--mp-sys-radius-pill)`）。Cedar 保留外侧 InputGroup，Maple 使用移动搜索条布局和触控间距。Input 支持五种尺寸，外层条密度通过 Search 的 CSS 变量控制。
+两端独立使用时均默认直接编辑。Cedar 的关键词支持单击和双击编辑，Maple 支持全屏搜索。两端 `shape` 均默认 `'default'`，平台默认形态由各自 Token 控制（Cedar `--c-search-field-border-radius` 默认 `var(--c-sys-radius-md)`，Maple `--mp-search-field-border-radius` 默认 `var(--mp-sys-radius-pill)`）。Cedar 保留外侧 InputGroup，Maple 使用移动搜索条布局和触控间距。Input 支持五种尺寸，外层条密度通过 Search 的 CSS 变量控制。
 
 ### Input 属性透传
 
@@ -211,21 +211,21 @@ import { Search, type SearchProps, type SearchShape, type SearchInstance } from 
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-search-action-color-text` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-search-action-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-search-action-font-size` | `16px` | `font-size` |
 | `--c-search-action-spacing-inline-start` | `16px` | `margin-inline-start` |
-| `--c-search-color-bg` | `var(--c-sys-color-surface-default)` | `background` |
-| `--c-search-color-icon` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-search-field-color-bg` | `var(--c-sys-color-surface-muted)` | `background` |
-| `--c-search-field-radius` | `var(--c-sys-radius-md)` | `border-radius` |
+| `--c-search-background-color` | `var(--c-sys-color-surface-default)` | `background` |
+| `--c-search-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-search-field-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
+| `--c-search-field-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-search-field-size-min-height` | `32px` | `min-height` |
 | `--c-search-field-spacing-padding` | `0` | `padding` |
-| `--c-search-history-item-color-border` | `var(--c-sys-color-border-default)` | `border-bottom` |
-| `--c-search-history-item-color-text` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-search-history-item-border-color` | `var(--c-sys-color-border-default)` | `border-bottom` |
+| `--c-search-history-item-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-search-history-item-size-min-height` | `44px` | `min-height` |
 | `--c-search-history-spacing-padding` | `8px 16px 24px` | `padding` |
 | `--c-search-icon-spacing` | `8px` | `margin-inline-end` |
-| `--c-search-label-color-text` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-search-label-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-search-label-font-size` | `16px` | `font-size` |
 | `--c-search-label-spacing-inline-end` | `10px` | `margin-inline-end` |
 | `--c-search-opacity-disabled` | `0.6` | `opacity` |
@@ -243,7 +243,7 @@ import { Search, type SearchProps, type SearchShape, type SearchInstance } from 
 
 ```css
 .component-theme {
-  --c-search-action-color-text: var(--c-sys-color-content-primary);
+  --c-search-action-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

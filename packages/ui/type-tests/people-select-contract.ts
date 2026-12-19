@@ -1,7 +1,12 @@
-import type { PeopleSelectValue, PeopleSelectEmits, PeopleSelectReadScope, PeopleSelectSlots } from '@cedar-design/ui-vue'
-import type { PeopleSelectReadScope as SubScope } from '@cedar-design/ui-vue/people-select'
+import type {
+  PeopleSelectEmits,
+  PeopleSelectReadSlotProps,
+  PeopleSelectSlots,
+  PeopleSelectValue,
+} from '@cedar-design/ui-vue'
+import type { PeopleSelectReadSlotProps as SubScope } from '@cedar-design/ui-vue/people-select'
 
-export const scope: PeopleSelectReadScope = { value: null, text: 'Empty', person: { value: '', label: 'Empty' } }
+export const scope: PeopleSelectReadSlotProps = { value: null, text: 'Empty', person: { value: '', label: 'Empty' } }
 export const sub: SubScope = scope
 export const slots: PeopleSelectSlots = {
   read: ({ text, person, value }) => text + person.label + String(value),
@@ -17,7 +22,12 @@ export const failed: PeopleSelectEmits['load-error'] = [new Error('offline'), 'o
 export const invalid: PeopleSelectEmits['load-error'] = [null, 'arbitrary']
 
 export const multipleChange: PeopleSelectEmits['change'] = [['alice', 'bob']]
-export const multipleScope: PeopleSelectReadScope = { value: ['alice'], text: 'Alice', person: { value: 'alice', label: 'Alice' }, people: [{ value: 'alice', label: 'Alice' }] }
+export const multipleScope: PeopleSelectReadSlotProps = {
+  value: ['alice'],
+  text: 'Alice',
+  person: { value: 'alice', label: 'Alice' },
+  people: [{ value: 'alice', label: 'Alice' }],
+}
 
 export const multipleValue: PeopleSelectValue = ['alice', 'bob']
 export const subValue: import('@cedar-design/ui-vue/people-select').PeopleSelectValue = multipleValue

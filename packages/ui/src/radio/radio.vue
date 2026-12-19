@@ -12,7 +12,7 @@ import Ripple from '../ripple'
 import { radioGroupKey } from './context'
 import { useRadioForm } from './form-adapter'
 import { radioProps } from './props'
-import type { RadioMethods } from './props'
+import type { RadioExpose } from './props'
 import type { RadioSlots } from './types'
 import { useRadioRegistration } from './use-radio-navigation'
 
@@ -132,7 +132,7 @@ function handleBlur(event: FocusEvent) {
   emit('blur', event)
   form.eventHandlers.value.onBlur?.(event)
 }
-defineExpose<RadioMethods>({
+defineExpose<RadioExpose>({
   select,
   focus: (options) => {
     if (!disabled.value) {

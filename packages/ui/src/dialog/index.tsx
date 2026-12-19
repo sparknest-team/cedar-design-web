@@ -73,4 +73,7 @@ export default Dialog
 
 export type { DialogBeforeClose } from './types'
 
-export type { BeforeHookContext, BeforeHookDone } from '../_hooks/use-action-guard'
+export type {
+  BeforeHookContext as DialogBeforeHookContext,
+  BeforeHookDone as DialogBeforeHookDone,
+} from '../_hooks/use-action-guard'

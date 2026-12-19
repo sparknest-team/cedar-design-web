@@ -57,11 +57,11 @@ import useTreeData from './hooks/use-tree-data'
 import TreeNode from './node'
 import { treeProps } from './props'
 import type {
-  CheckedStrategy,
-  DropPosition,
-  FilterTreeNode,
   Node,
+  TreeCheckedStrategy,
+  TreeDropPosition,
   TreeFieldNames,
+  TreeFilterNode,
   TreeNodeData,
   TreeNodeValue,
 } from './types'
@@ -445,14 +445,14 @@ export default defineComponent({
       else if ((event.key === 'Enter' || event.key === ' ') && isNodeSelectable(node)) onSelect(node.key, event)
     }
 
-    function getPublicCheckedValues(rawCheckedValues: TreeNodeValue[], rawCheckedStrategy = checkedStrategy.value) {
+    function getPublicCheckedValues(rawCheckedValues: TreeNodeValue[], rawTreeCheckedStrategy = checkedStrategy.value) {
       let publicCheckedValues = [...rawCheckedValues]
-      if (rawCheckedStrategy === 'parent') {
+      if (rawTreeCheckedStrategy === 'parent') {
         publicCheckedValues = rawCheckedValues.filter((_key) => {
           const item = key2TreeNode.value.get(_key)
           return item && !(!isUndefined(item.parentKey) && rawCheckedValues.includes(item.parentKey))
         })
-      } else if (rawCheckedStrategy === 'child') {
+      } else if (rawTreeCheckedStrategy === 'child') {
         publicCheckedValues = rawCheckedValues.filter((_key) => {
           return !key2TreeNode.value.get(_key)?.children?.length
         })
@@ -787,7 +787,7 @@ export default defineComponent({
       onSelect,
       onExpand,
       onExpandEnd,
-      allowDrop(key: TreeNodeValue, dropPosition: DropPosition) {
+      allowDrop(key: TreeNodeValue, dropPosition: TreeDropPosition) {
         const node = key2TreeNode.value.get(key)
         if (node && isFunction(allowDrop.value)) {
           return !!allowDrop.value({
@@ -905,7 +905,7 @@ export default defineComponent({
      */
     getCheckedNodes(
       options: {
-        checkedStrategy?: CheckedStrategy
+        checkedStrategy?: TreeCheckedStrategy
         includeHalfChecked?: boolean
       } = {},
     ) {

@@ -6,7 +6,7 @@ import { componentSizes, semanticStatuses } from '../_utils/constant'
 import { emptyValueProp } from '../_utils/empty-value'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldLoadingProps } from '../field-decorator/props'
-import type { InputTagFieldNames, InputTagOption, InputTagValue, TagData } from './types'
+import type { InputTagData, InputTagFieldNames, InputTagOption, InputTagValue } from './types'
 
 export const inputTagProps = {
   /** Candidate data or a remote search function; omit to create free-form tags. */
@@ -128,11 +128,11 @@ export const inputTagProps = {
    * @en Format the selected label text
    */
   formatLabel: {
-    type: Function as PropType<(data: TagData) => string>,
+    type: Function as PropType<(data: InputTagData) => string>,
   },
   /** Synchronously resolves display data for a primitive tag value. */
   fallbackOption: {
-    type: Function as PropType<(value: string | number) => TagData | null | undefined>,
+    type: Function as PropType<(value: string | number) => InputTagData | null | undefined>,
   },
   /**
    * @zh 是否仅创建唯一的值
@@ -143,8 +143,8 @@ export const inputTagProps = {
     default: false,
   },
   /**
-   * @zh 自定义 `TagData` 中的字段
-   * @en Customize fields in `TagData`
+   * @zh 自定义 `InputTagData` 中的字段
+   * @en Customize fields in `InputTagData`
    */
   fieldNames: {
     type: Object as PropType<InputTagFieldNames>,

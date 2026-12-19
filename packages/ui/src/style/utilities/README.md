@@ -20,7 +20,7 @@ Cedar / Maple 语义与结构一致，**类名必须带库前缀**（`c-` / `mp-
 ## 圆角与组件几何职责边界
 
 - **布局容器与自定义节点**：使用原子圆角工具类或 System 圆角变量（`--c-sys-radius-sm / md / lg / pill`）。
-- **交互组件默认圆角**：由主题与组件公开圆角变量（如 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-radius`）统一驱动，详见 [主题定制](/themes/) 与 [Design Token 分层](/guide/design-tokens/)。
+- **交互组件默认圆角**：由主题与组件公开圆角变量（如 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-border-radius`）统一驱动，详见 [主题定制](/themes/) 与 [Design Token 分层](/guide/design-tokens/)。
 - **单实例几何形态**：优先使用组件的 `shape` 属性（`'default' | 'rounded' | 'pill' | 'circle'`）做双向几何覆写，不要用外层圆角工具类硬改组件内部结构；`variant` 属性仅负责填充与描边层级。
 
 ## 基础示例

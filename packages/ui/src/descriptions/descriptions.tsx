@@ -1,14 +1,13 @@
-import type { VNode, CSSProperties } from 'vue'
+import type { CSSProperties, VNode } from 'vue'
 import { computed, defineComponent, isVNode, toRefs } from 'vue'
-import { useId } from '../_utils/vue-compat'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
+import { useSize } from '../_hooks/use-size'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isFunction, isObject } from '../_utils/is'
-import { DescData, RenderData } from './types'
+import { useId } from '../_utils/vue-compat'
 import { getAllElements, isSlotsChildren } from '../_utils/vue-utils'
 import { useResponsiveState } from '../grid/hook/use-responsive-state'
-import { useSize } from '../_hooks/use-size'
 import { descriptionsProps, isPositiveInteger } from './props'
-
+import { DescriptionsData, RenderData } from './types'
 
 const { name } = createNamespace('descriptions')
 
@@ -26,7 +25,7 @@ export default defineComponent({
    * @slot label
    * @binding {string} label
    * @binding {number} index
-   * @binding {DescData} data
+   * @binding {DescriptionsData} data
    */
   /**
    * @zh 数据内容
@@ -34,16 +33,18 @@ export default defineComponent({
    * @slot value
    * @binding {string} value
    * @binding {number} index
-   * @binding {DescData} data
+   * @binding {DescriptionsData} data
    */
   setup(props, { slots }) {
     const { column, size } = toRefs(props)
     const prefixCls = getPrefixCls('descriptions')
     const { mergedSize } = useSize(size)
 
-    const safeColumn = computed(() => typeof column.value === 'number' || (column.value && typeof column.value === 'object') ? column.value : 3)
+    const safeColumn = computed(() =>
+      typeof column.value === 'number' || (column.value && typeof column.value === 'object') ? column.value : 3,
+    )
     const responsiveColumn = useResponsiveState(safeColumn, 3, true)
-    const computedColumn = computed(() => isPositiveInteger(responsiveColumn.value) ? responsiveColumn.value : 3)
+    const computedColumn = computed(() => (isPositiveInteger(responsiveColumn.value) ? responsiveColumn.value : 3))
     const titleId = `descriptions-title-${useId()}`
 
     const labelAlign = computed(() => (isObject(props.align) ? props.align.label : props.align) ?? 'left')
@@ -59,12 +60,12 @@ export default defineComponent({
       ...props.valueStyle,
     }))
 
-    const getItemSpan = (item: DescData | VNode) => {
+    const getItemSpan = (item: DescriptionsData | VNode) => {
       const span = isVNode(item) ? item.props?.span : item.span
       return Math.min(isPositiveInteger(span) ? span : 1, computedColumn.value)
     }
 
-    const getGroupedData = (data: (DescData | VNode)[]) => {
+    const getGroupedData = (data: (DescriptionsData | VNode)[]) => {
       if (props.layout === 'inline-auto') {
         return [data.map((item, index) => ({ data: item, span: getItemSpan(item), index }))]
       }
@@ -108,7 +109,7 @@ export default defineComponent({
 
     const groupedData = computed(() => getGroupedData(props.data ?? []))
 
-    const renderLabel = (item: DescData | VNode, index: number) => {
+    const renderLabel = (item: DescriptionsData | VNode, index: number) => {
       if (isVNode(item)) {
         return (isSlotsChildren(item, item.children) && item.children.label?.()) || item.props?.label
       }
@@ -117,7 +118,7 @@ export default defineComponent({
       )
     }
 
-    const renderValue = (item: DescData | VNode, index: number) => {
+    const renderValue = (item: DescriptionsData | VNode, index: number) => {
       if (isVNode(item)) {
         return item
       }
@@ -160,7 +161,11 @@ export default defineComponent({
       <tr class={`${prefixCls}-row`} key={`tr-${index}`}>
         {data.map((item) => (
           <>
-            <th scope="row" class={[`${prefixCls}-item-label`, `${prefixCls}-item-label-block`]} style={labelStyle.value}>
+            <th
+              scope="row"
+              class={[`${prefixCls}-item-label`, `${prefixCls}-item-label-block`]}
+              style={labelStyle.value}
+            >
               {renderLabel(item.data, item.index)}
             </th>
             <td
@@ -215,7 +220,11 @@ export default defineComponent({
     const renderTitle = () => {
       const title = slots.title?.() ?? props.title
       if (title) {
-        return <div id={slots.title ? titleId : undefined} class={`${prefixCls}-title`}>{title}</div>
+        return (
+          <div id={slots.title ? titleId : undefined} class={`${prefixCls}-title`}>
+            {title}
+          </div>
+        )
       }
       return null
     }
@@ -227,7 +236,11 @@ export default defineComponent({
         <div class={cls.value}>
           {renderTitle()}
           <div class={`${prefixCls}-body`}>
-            <table class={`${prefixCls}-table`} aria-label={props.ariaLabel ?? (slots.title ? undefined : props.title)} aria-labelledby={props.ariaLabel == null && slots.title ? titleId : undefined}>
+            <table
+              class={`${prefixCls}-table`}
+              aria-label={props.ariaLabel ?? (slots.title ? undefined : props.title)}
+              aria-labelledby={props.ariaLabel == null && slots.title ? titleId : undefined}
+            >
               <tbody>{_groupedData.map((data, index) => renderItems(data, index))}</tbody>
             </table>
           </div>

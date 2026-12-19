@@ -35,7 +35,7 @@
 </template>
 <script setup lang="ts">
 import { onBeforeUnmount, onDeactivated, reactive, ref, shallowRef, useId } from 'vue'
-import type { FieldRule, FormInstance } from '@cedar-design/ui-vue'
+import type { FormFieldRule, FormInstance } from '@cedar-design/ui-vue'
 
 interface Pending {
   value: unknown
@@ -57,7 +57,7 @@ function request(value: unknown) {
     pending.value = [...pending.value, { value, resolve }]
   })
 }
-const rules: FieldRule[] = [
+const rules: FormFieldRule[] = [
   {
     validator: async (value, callback) => {
       const answer = await request(value)

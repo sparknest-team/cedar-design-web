@@ -1,6 +1,5 @@
-import { usePendingFeedback } from '../../_hooks/use-pending-feedback'
-import { isVideo, readVideoDuration } from '../utils/video-duration'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, reactive, ref, watch } from 'vue'
+import { usePendingFeedback } from '../../_hooks/use-pending-feedback'
 import type {
   UploadBeforeRead,
   UploadBeforeRemove,
@@ -21,10 +20,11 @@ import { isAcceptedFile } from '../utils/accept'
 import { uploadRequest } from '../utils/request'
 import { resolveThumbnailUrl } from '../utils/thumbnail'
 import { createUploadUid } from '../utils/uid'
+import { isVideo, readVideoDuration } from '../utils/video-duration'
 import { useFilePicker } from './use-file-picker'
 import { useUploadQueue } from './use-upload-queue'
 
-export interface UseUploaderOptions {
+export interface UploadUseUploaderOptions {
   modelValue?: () => UploadFileItem[] | undefined
   defaultValue?: () => UploadFileItem[] | undefined
   accept?: () => string | undefined
@@ -62,7 +62,11 @@ export interface UseUploaderOptions {
   onError?: (file: UploadFileItem) => void
   onReplace?: (file: UploadFileItem, previous: UploadFileItem) => void
   onRemove?: (file: UploadFileItem) => void
-  onPreview?: (file: UploadFileItem, event: import('../interfaces').UploadPreviewEvent, isCurrent: () => boolean) => void
+  onPreview?: (
+    file: UploadFileItem,
+    event: import('../interfaces').UploadPreviewEvent,
+    isCurrent: () => boolean,
+  ) => void
   listType?: () => UploadListType
 }
 
@@ -96,7 +100,7 @@ type UploaderResult = {
   disabled: import('vue').ComputedRef<boolean>
 }
 
-export function useUploader(options: UseUploaderOptions): UploaderResult {
+export function useUploader(options: UploadUseUploaderOptions): UploaderResult {
   const feedback = usePendingFeedback()
   const preparation = usePendingFeedback()
   let active = true
@@ -134,9 +138,10 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
       void enqueue(files, rejected, previous)
     },
   })
-  const sameTarget = (previous: UploadFileItem) => queue.fileList.value.find(
-    (item) => item.uid === previous.uid && item.file === previous.file && item.url === previous.url,
-  )
+  const sameTarget = (previous: UploadFileItem) =>
+    queue.fileList.value.find(
+      (item) => item.uid === previous.uid && item.file === previous.file && item.url === previous.url,
+    )
   async function chooseFile() {
     replacementTarget.value = undefined
     await nextTick()
@@ -235,7 +240,11 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
     () => [metadataVersion.value, queue.fileList.value.map((file) => [file.uid, file.file, file.duration] as const)],
     () => {
       for (const [uid, task] of durationTasks) {
-        if (!queue.fileList.value.some((file) => file.uid === uid && file.file === durationReads.get(uid) && file.duration === undefined)) {
+        if (
+          !queue.fileList.value.some(
+            (file) => file.uid === uid && file.file === durationReads.get(uid) && file.duration === undefined,
+          )
+        ) {
           task.abort()
           durationTasks.delete(uid)
         }
@@ -245,17 +254,22 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
       }
       if (!active || inactive) return
       for (const file of queue.fileList.value) {
-        if (!file.file || !isVideo(file) || file.duration !== undefined || durationReads.get(file.uid) === file.file) continue
+        if (!file.file || !isVideo(file) || file.duration !== undefined || durationReads.get(file.uid) === file.file)
+          continue
         const raw = file.file
         const task = new AbortController()
         durationReads.set(file.uid, raw)
         durationTasks.set(file.uid, task)
-        void readVideoDuration(raw, task.signal).then((duration) => {
-          if (durationTasks.get(file.uid) === task) durationTasks.delete(file.uid)
-          if (!active || inactive || task.signal.aborted || duration === undefined) return
-          const current = queue.fileList.value.find((item) => item.uid === file.uid && item.file === raw)
-          if (current?.duration === undefined && current) queue.patch(file.uid, { duration })
-        }).catch(() => { if (durationTasks.get(file.uid) === task) durationTasks.delete(file.uid) })
+        void readVideoDuration(raw, task.signal)
+          .then((duration) => {
+            if (durationTasks.get(file.uid) === task) durationTasks.delete(file.uid)
+            if (!active || inactive || task.signal.aborted || duration === undefined) return
+            const current = queue.fileList.value.find((item) => item.uid === file.uid && item.file === raw)
+            if (current?.duration === undefined && current) queue.patch(file.uid, { duration })
+          })
+          .catch(() => {
+            if (durationTasks.get(file.uid) === task) durationTasks.delete(file.uid)
+          })
       }
     },
     { immediate: true, flush: 'post' },
@@ -271,7 +285,12 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
     adding = preparation.track(() => adding.then(() => prepareFiles(files, rejected, epoch, previous)).catch(() => {}))
     return adding
   }
-  async function prepareFiles(files: File[], initialRejected: UploadRejectedFile[], epoch: number, previous?: UploadFileItem) {
+  async function prepareFiles(
+    files: File[],
+    initialRejected: UploadRejectedFile[],
+    epoch: number,
+    previous?: UploadFileItem,
+  ) {
     if (!valid(epoch)) return
     const rejected = [...initialRejected]
     let candidates = files
@@ -308,12 +327,18 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
       }
       if (!valid(epoch)) break
       let reason: UploadRejectedFile['reason'] | undefined
-      const total = [...queue.fileList.value.filter((item) => item.uid !== previous?.uid), ...items].reduce((sum, item) => sum + (item.size ?? 0), 0)
+      const total = [...queue.fileList.value.filter((item) => item.uid !== previous?.uid), ...items].reduce(
+        (sum, item) => sum + (item.size ?? 0),
+        0,
+      )
       if (!isAcceptedFile(file, options.accept?.())) reason = 'accept'
       else if (options.maxFileSize?.() !== undefined && file.size > options.maxFileSize!()!) reason = 'max-file-size'
       else if (options.maxTotalSize?.() !== undefined && total + file.size > options.maxTotalSize!()!)
         reason = 'max-total-size'
-      else if ((options.maxFiles?.() ?? 0) > 0 && queue.fileList.value.length - (previous ? 1 : 0) + items.length >= options.maxFiles!()!)
+      else if (
+        (options.maxFiles?.() ?? 0) > 0 &&
+        queue.fileList.value.length - (previous ? 1 : 0) + items.length >= options.maxFiles!()!
+      )
         reason = 'max-files'
       if (reason) {
         rejected.push({ file, reason })
@@ -369,7 +394,11 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
         return
       }
       try {
-        if ((await feedback.track(() => options.beforeRemove?.()?.(previous, queue.fileList.value))) === false || !valid(epoch) || !sameTarget(previous)) {
+        if (
+          (await feedback.track(() => options.beforeRemove?.()?.(previous, queue.fileList.value))) === false ||
+          !valid(epoch) ||
+          !sameTarget(previous)
+        ) {
           items.forEach((item) => release(item.uid))
           return
         }
@@ -389,7 +418,6 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
       options.onRead?.(reactive(file))
     }
     await nextTick()
-
   }
   async function submit(file?: UploadFileItem) {
     if (disabled.value || !(options.action?.() || options.customRequest?.())) return
@@ -579,15 +607,19 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
     const epoch = generation
     const revision = ++previewRevision
     let prevented = false
-    options.onPreview?.(file, {
-      originalEvent,
-      get defaultPrevented() {
-        return prevented
+    options.onPreview?.(
+      file,
+      {
+        originalEvent,
+        get defaultPrevented() {
+          return prevented
+        },
+        preventDefault() {
+          prevented = true
+        },
       },
-      preventDefault() {
-        prevented = true
-      },
-    }, () => active && generation === epoch && previewRevision === revision && !options.disabled?.())
+      () => active && generation === epoch && previewRevision === revision && !options.disabled?.(),
+    )
   }
   function reset() {
     if (disabled.value) return

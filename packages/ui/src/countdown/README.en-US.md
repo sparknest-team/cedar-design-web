@@ -67,16 +67,16 @@ Pause and deactivation synchronize the displayed and slot values with the frozen
 
 ### Countdown Events
 
-| Event    | Description                     | Arguments            |
-| -------- | ------------------------------- | -------------------- |
-| `change` | Emitted after countdown changed | `timeData: TimeData` |
-| `end`    | Emitted after countdown ended   | `-`                  |
+| Event    | Description                     | Arguments                     |
+| -------- | ------------------------------- | ----------------------------- |
+| `change` | Emitted after countdown changed | `timeData: CountdownTimeData` |
+| `end`    | Emitted after countdown ended   | `-`                           |
 
 ### Countdown Slots
 
-| Slot      | Description    | Prop                 |
-| --------- | -------------- | -------------------- |
-| `default` | Custom content | `timeData: TimeData` |
+| Slot      | Description    | Prop                          |
+| --------- | -------------- | ----------------------------- |
+| `default` | Custom content | `timeData: CountdownTimeData` |
 
 ### Countdown Methods
 
@@ -92,7 +92,7 @@ Pause and deactivation synchronize the displayed and slot values with the frozen
 import { Countdown, type CountdownInstance, type CountdownProps } from '@cedar-design/ui-vue'
 ```
 
-### TimeData
+### CountdownTimeData
 
 | Name           | Description         | Type     |
 | -------------- | ------------------- | -------- |
@@ -105,7 +105,7 @@ import { Countdown, type CountdownInstance, type CountdownProps } from '@cedar-d
 The component exports the following types
 
 ```ts
-import type { CountdownInstance, CountdownProps, TimeData } from '@cedar-design/ui-vue'
+import type { CountdownInstance, CountdownProps, CountdownTimeData } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

@@ -258,7 +258,7 @@ import { Upload, type UploadProps, type UploadInstance } from '@cedar-design/ui-
 
 `UploadFileItem.duration?: number` 为秒，显示 mm:ss / h:mm:ss；未知或无效时隐藏。元数据仅尝试读取本地 File，最多等待 5 秒，并清理临时资源。远端回显由业务提供 duration。视频预览使用 popupContainer。
 
-时长角标公开变量：`--c-upload-duration-background: var(--c-sys-color-surface-tooltip)`、`--c-upload-duration-color: var(--c-sys-color-content-on-dark)`、`--c-upload-duration-radius: var(--c-sys-radius-sm)`、`--c-upload-duration-padding: var(--c-sys-space-1) var(--c-sys-space-2)`、`--c-upload-duration-font-size: var(--c-sys-font-size-sm)`。
+时长角标公开变量：`--c-upload-duration-background-color: var(--c-sys-color-surface-tooltip)`、`--c-upload-duration-color: var(--c-sys-color-content-on-dark)`、`--c-upload-duration-border-radius: var(--c-sys-radius-sm)`、`--c-upload-duration-padding: var(--c-sys-space-1) var(--c-sys-space-2)`、`--c-upload-duration-font-size: var(--c-sys-font-size-sm)`。
 
 ### 异步操作反馈
 
@@ -282,20 +282,20 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | --- | --- | --- |
 | `--c-upload-action-size` | `var(--c-sys-control-touch-target)` | `height`, `width` |
 | `--c-upload-active-color` | `var(--c-sys-color-action-primary)` | `accent-color`, `border-color` |
-| `--c-upload-background` | `var(--c-sys-color-surface-default)` | `background` |
+| `--c-upload-background-color` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-upload-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-upload-border-radius` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-upload-card-size` | `calc(var(--c-sys-control-height-md) * 2)` | `height`, `min-height`, `width` |
 | `--c-upload-disabled-opacity` | `0.56` | `opacity` |
-| `--c-upload-duration-background` | `var(--c-sys-color-surface-tooltip)` | `background` |
+| `--c-upload-duration-background-color` | `var(--c-sys-color-surface-tooltip)` | `background` |
 | `--c-upload-duration-color` | `var(--c-sys-color-content-on-dark)` | `color` |
 | `--c-upload-duration-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
 | `--c-upload-duration-padding` | `var(--c-sys-space-1) var(--c-sys-space-2)` | `padding` |
-| `--c-upload-duration-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
+| `--c-upload-duration-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-upload-error-color` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-upload-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-upload-gap` | `var(--c-sys-space-4)` | `gap` |
-| `--c-upload-hover-background` | `var(--c-sys-color-state-hover)` | `background` |
+| `--c-upload-hover-background-color` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-upload-item-min-height` | `var(--c-sys-control-height-md)` | `min-height` |
 | `--c-upload-item-padding` | `var(--c-sys-space-4)` | `padding` |
 | `--c-upload-progress-height` | `var(--c-sys-space-2)` | `height` |

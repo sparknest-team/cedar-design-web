@@ -3,9 +3,9 @@ import type { PropType } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { useUploader } from '../composables/use-uploader'
-import type { UseUploaderOptions } from '../composables/use-uploader'
-import { uploadRequest } from '../utils/request'
+import type { UploadUseUploaderOptions } from '../composables/use-uploader'
 import type { UploadFileItem, UploadRequestOptions } from '../interfaces'
+import { uploadRequest } from '../utils/request'
 
 const wrappers: Array<{ exists(): boolean; unmount(): void }> = []
 const OriginalURL = URL
@@ -21,25 +21,34 @@ beforeEach(() => {
 })
 afterEach(() => {
   for (const wrapper of wrappers.splice(0)) if (wrapper.exists()) wrapper.unmount()
-  vi.stubGlobal('URL', OriginalURL); vi.stubGlobal('XMLHttpRequest', OriginalXHR); vi.restoreAllMocks() })
+  vi.stubGlobal('URL', OriginalURL)
+  vi.stubGlobal('XMLHttpRequest', OriginalXHR)
+  vi.restoreAllMocks()
+})
 function deferred<T>() {
   let resolve!: (value: T) => void
   let reject!: (reason?: unknown) => void
-  const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no })
+  const promise = new Promise<T>((yes, no) => {
+    resolve = yes
+    reject = no
+  })
   return { promise, resolve, reject }
 }
 function item(uid: string, file = new File(['x'], uid + '.txt', { type: 'text/plain' })): UploadFileItem {
   return { uid, file, name: file.name, type: file.type, size: file.size, percent: 0, status: 'ready' }
 }
-function host(options: UseUploaderOptions = {}, initial?: UploadFileItem[]) {
+function host(options: UploadUseUploaderOptions = {}, initial?: UploadFileItem[]) {
   let api!: ReturnType<typeof useUploader>
-  const wrapper = mount(defineComponent({
-    props: { modelValue: { type: Array as PropType<UploadFileItem[]>, default: undefined } },
-    setup(props) {
-      api = useUploader({ ...options, modelValue: () => props.modelValue })
-      return () => h('div')
-    },
-  }), { props: { modelValue: initial } })
+  const wrapper = mount(
+    defineComponent({
+      props: { modelValue: { type: Array as PropType<UploadFileItem[]>, default: undefined } },
+      setup(props) {
+        api = useUploader({ ...options, modelValue: () => props.modelValue })
+        return () => h('div')
+      },
+    }),
+    { props: { modelValue: initial } },
+  )
   wrappers.push(wrapper)
   return { api, wrapper }
 }
@@ -50,9 +59,16 @@ describe('Upload controller concurrency and ownership', () => {
     const frozen = Object.freeze(item('a'))
     const accepted = Object.freeze([frozen]) as unknown as UploadFileItem[]
     const proposals: UploadFileItem[][] = []
-    const result = host({ customRequest: () => options => { requestOptions = options; return {} },
-      onUpdateModelValue: files => proposals.push(files),
-    }, accepted)
+    const result = host(
+      {
+        customRequest: () => (options) => {
+          requestOptions = options
+          return {}
+        },
+        onUpdateModelValue: (files) => proposals.push(files),
+      },
+      accepted,
+    )
     await result.api.submit()
     requestOptions.onSuccess({ ok: true })
     await nextTick()
@@ -81,26 +97,43 @@ describe('Upload controller concurrency and ownership', () => {
   test('request callbacks never restore stale externally replaced metadata on the same File', async () => {
     let requestOptions!: UploadRequestOptions
     const initial = { ...item('a'), url: 'https://example.test/old' }
-    const result = host({ customRequest: () => options => { requestOptions = options; return { abort: vi.fn() } },
-      onUpdateModelValue: files => { void result.wrapper.setProps({ modelValue: files }) },
-    }, [initial])
+    const result = host(
+      {
+        customRequest: () => (options) => {
+          requestOptions = options
+          return { abort: vi.fn() }
+        },
+        onUpdateModelValue: (files) => {
+          void result.wrapper.setProps({ modelValue: files })
+        },
+      },
+      [initial],
+    )
     await result.api.submit()
-    await result.wrapper.setProps({ modelValue: [{ ...result.api.getFiles()[0], name: 'renamed.txt', url: 'https://example.test/new' }] })
+    await result.wrapper.setProps({
+      modelValue: [{ ...result.api.getFiles()[0], name: 'renamed.txt', url: 'https://example.test/new' }],
+    })
     requestOptions.onSuccess('ok')
     await nextTick()
     expect(result.api.getFiles()[0].name).toBe('renamed.txt')
     expect(result.api.getFiles()[0].url).toBe('https://example.test/new')
   })
 
-  test.each(['file', 'blob'] as const)('valid beforeUpload %s replacement remains a live request', async kind => {
-    const replacement = kind === 'file'
-      ? new File(['new'], 'new.txt', { type: 'text/plain' })
-      : new Blob(['new'], { type: 'text/plain' })
+  test.each(['file', 'blob'] as const)('valid beforeUpload %s replacement remains a live request', async (kind) => {
+    const replacement =
+      kind === 'file' ? new File(['new'], 'new.txt', { type: 'text/plain' }) : new Blob(['new'], { type: 'text/plain' })
     let requestOptions!: UploadRequestOptions
     const abort = vi.fn()
     const success = vi.fn()
-    const result = host({ defaultValue: () => [item('a')], beforeUpload: () => () => replacement,
-      onSuccess: success, customRequest: () => options => { requestOptions = options; return { abort } } })
+    const result = host({
+      defaultValue: () => [item('a')],
+      beforeUpload: () => () => replacement,
+      onSuccess: success,
+      customRequest: () => (options) => {
+        requestOptions = options
+        return { abort }
+      },
+    })
     await result.api.submit()
     await nextTick()
     expect(abort).not.toHaveBeenCalled()
@@ -113,43 +146,61 @@ describe('Upload controller concurrency and ownership', () => {
   test('concurrent controlled replacement sizes reserve the combined total', async () => {
     const request = vi.fn()
     const rejected = vi.fn()
-    const result = host({ maxTotalSize: () => 3, beforeUpload: () => () => new File(['xx'], 'new.txt', { type: 'text/plain' }),
-      customRequest: () => request, onRejected: rejected,
-      onUpdateModelValue: files => { void result.wrapper.setProps({ modelValue: files }) },
-    }, [item('a'), item('b')])
+    const result = host(
+      {
+        maxTotalSize: () => 3,
+        beforeUpload: () => () => new File(['xx'], 'new.txt', { type: 'text/plain' }),
+        customRequest: () => request,
+        onRejected: rejected,
+        onUpdateModelValue: (files) => {
+          void result.wrapper.setProps({ modelValue: files })
+        },
+      },
+      [item('a'), item('b')],
+    )
     await result.api.submit()
     await nextTick()
     expect(request).toHaveBeenCalledTimes(1)
-    expect(rejected.mock.calls.flatMap(call => call[0]).map(file => file.reason)).toContain('max-total-size')
+    expect(rejected.mock.calls.flatMap((call) => call[0]).map((file) => file.reason)).toContain('max-total-size')
     expect(result.api.getFiles().reduce((total, file) => total + (file.size ?? 0), 0)).toBeLessThanOrEqual(3)
   })
-  test.each(['reset', 'disabled'] as const)('a %s-interrupted removal does not lock future removal', async interruption => {
-    const gate = deferred<boolean>()
-    let calls = 0
-    const disabled = ref(false)
-    const result = host({ disabled: () => disabled.value, beforeRemove: () => () => ++calls === 1 ? gate.promise : true },
-      [item('a')])
-    const first = result.api.remove(result.api.getFiles()[0])
-    if (interruption === 'reset') result.api.reset()
-    else disabled.value = true
-    gate.resolve(true)
-    await first
-    disabled.value = false
-    await result.api.remove(result.api.getFiles()[0])
-    expect(calls).toBe(2)
-  })
+  test.each(['reset', 'disabled'] as const)(
+    'a %s-interrupted removal does not lock future removal',
+    async (interruption) => {
+      const gate = deferred<boolean>()
+      let calls = 0
+      const disabled = ref(false)
+      const result = host(
+        { disabled: () => disabled.value, beforeRemove: () => () => (++calls === 1 ? gate.promise : true) },
+        [item('a')],
+      )
+      const first = result.api.remove(result.api.getFiles()[0])
+      if (interruption === 'reset') result.api.reset()
+      else disabled.value = true
+      gate.resolve(true)
+      await first
+      disabled.value = false
+      await result.api.remove(result.api.getFiles()[0])
+      expect(calls).toBe(2)
+    },
+  )
 
   test('KeepAlive deactivation invalidates preparation before a custom request can start', async () => {
     const shown = ref(true)
     const gate = deferred<boolean>()
     const request = vi.fn()
     let api!: ReturnType<typeof useUploader>
-    const Child = defineComponent({ setup() {
-      api = useUploader({ defaultValue: () => [item('a')], beforeUpload: () => () => gate.promise,
-        customRequest: () => request })
-      return () => h('div')
-    } })
-    wrappers.push(mount({ render: () => h(KeepAlive, null, () => shown.value ? h(Child) : null) }))
+    const Child = defineComponent({
+      setup() {
+        api = useUploader({
+          defaultValue: () => [item('a')],
+          beforeUpload: () => () => gate.promise,
+          customRequest: () => request,
+        })
+        return () => h('div')
+      },
+    })
+    wrappers.push(mount({ render: () => h(KeepAlive, null, () => (shown.value ? h(Child) : null)) }))
     const submitting = api.submit()
     await flushPromises()
     shown.value = false
@@ -165,8 +216,12 @@ describe('Upload controller concurrency and ownership', () => {
 
   test('a synchronous parent abort on uploading proposal prevents the custom transport', async () => {
     const request = vi.fn()
-    const result = host({ defaultValue: () => [item('a')], customRequest: () => request,
-      onUpdateModelValue: files => { if (files[0]?.status === 'uploading') result.api.abort(files[0]) },
+    const result = host({
+      defaultValue: () => [item('a')],
+      customRequest: () => request,
+      onUpdateModelValue: (files) => {
+        if (files[0]?.status === 'uploading') result.api.abort(files[0])
+      },
     })
     const api = result.api
     await api.submit()
@@ -176,30 +231,44 @@ describe('Upload controller concurrency and ownership', () => {
   test('same-tick controlled state proposals compose rather than restore another file', async () => {
     const proposals: UploadFileItem[][] = []
     const request = vi.fn(() => ({ abort: vi.fn() }))
-    const result = host({ customRequest: () => request, onUpdateModelValue: files => {
-      proposals.push(files)
-      void result.wrapper.setProps({ modelValue: files })
-    } }, [item('a'), item('b')])
+    const result = host(
+      {
+        customRequest: () => request,
+        onUpdateModelValue: (files) => {
+          proposals.push(files)
+          void result.wrapper.setProps({ modelValue: files })
+        },
+      },
+      [item('a'), item('b')],
+    )
     await result.api.submit()
     await nextTick()
     expect(request).toHaveBeenCalledTimes(2)
-    expect(proposals.at(-1)?.map(file => file.status)).toEqual(['uploading', 'uploading'])
-    expect(result.api.getFiles().map(file => file.status)).toEqual(['uploading', 'uploading'])
+    expect(proposals.at(-1)?.map((file) => file.status)).toEqual(['uploading', 'uploading'])
+    expect(result.api.getFiles().map((file) => file.status)).toEqual(['uploading', 'uploading'])
   })
   test('serialized adds recheck the accepted list and enforce maxFiles', async () => {
     const rejected = vi.fn()
-    const result = host({ autoUpload: () => false, maxFiles: () => 1, onRejected: rejected,
-      onUpdateModelValue: files => { void result.wrapper.setProps({ modelValue: files }) },
-    }, [])
+    const result = host(
+      {
+        autoUpload: () => false,
+        maxFiles: () => 1,
+        onRejected: rejected,
+        onUpdateModelValue: (files) => {
+          void result.wrapper.setProps({ modelValue: files })
+        },
+      },
+      [],
+    )
     await Promise.all([result.api.addFiles([item('a').file!]), result.api.addFiles([item('b').file!])])
     await nextTick()
     expect(result.api.getFiles()).toHaveLength(1)
-    expect(rejected.mock.calls.flatMap(call => call[0]).map(file => file.reason)).toContain('max-files')
+    expect(rejected.mock.calls.flatMap((call) => call[0]).map((file) => file.reason)).toContain('max-files')
   })
   test('a rejected controlled append does not start work; later acceptance starts exactly once', async () => {
     const proposals: UploadFileItem[][] = []
     const request = vi.fn()
-    const result = host({ customRequest: () => request, onUpdateModelValue: files => proposals.push(files) }, [])
+    const result = host({ customRequest: () => request, onUpdateModelValue: (files) => proposals.push(files) }, [])
     await result.api.addFiles([item('a').file!])
     expect(result.api.getFiles()).toEqual([])
     expect(request).not.toHaveBeenCalled()
@@ -214,8 +283,12 @@ describe('Upload controller concurrency and ownership', () => {
     const gate = deferred<boolean>()
     const removed = vi.fn()
     const changes = vi.fn()
-    const result = host({ defaultValue: () => [item('a')], beforeRemove: () => () => gate.promise,
-      onRemove: removed, onChange: changes })
+    const result = host({
+      defaultValue: () => [item('a')],
+      beforeRemove: () => () => gate.promise,
+      onRemove: removed,
+      onChange: changes,
+    })
     const file = result.api.getFiles()[0]
     const first = result.api.remove(file)
     const second = result.api.remove(file)
@@ -245,9 +318,17 @@ describe('Upload controller concurrency and ownership', () => {
     const proposals: UploadFileItem[][] = []
     const old = item('a')
     const fresh = item('a', new File(['new'], 'new.txt', { type: 'text/plain' }))
-    const result = host({ customRequest: () => options => { requestOptions = options; return { abort } },
-      onSuccess: success, onUpdateModelValue: files => proposals.push(files),
-    }, [old])
+    const result = host(
+      {
+        customRequest: () => (options) => {
+          requestOptions = options
+          return { abort }
+        },
+        onSuccess: success,
+        onUpdateModelValue: (files) => proposals.push(files),
+      },
+      [old],
+    )
     await result.api.submit()
     await result.wrapper.setProps({ modelValue: [fresh] })
     const count = proposals.length
@@ -262,8 +343,14 @@ describe('Upload controller concurrency and ownership', () => {
     const abort = vi.fn()
     const success = vi.fn()
     let requestOptions!: UploadRequestOptions
-    const result = host({ defaultValue: () => [item('a')], onSuccess: success,
-      customRequest: () => options => { requestOptions = options; return gate.promise } })
+    const result = host({
+      defaultValue: () => [item('a')],
+      onSuccess: success,
+      customRequest: () => (options) => {
+        requestOptions = options
+        return gate.promise
+      },
+    })
     const uploading = result.api.submit()
     await flushPromises()
     result.api.abort()
@@ -276,7 +363,7 @@ describe('Upload controller concurrency and ownership', () => {
   })
   test('removing a rejected proposal releases its owned URL but never an external URL', async () => {
     const proposals: UploadFileItem[][] = []
-    const result = host({ autoUpload: () => false, onUpdateModelValue: files => proposals.push(files) }, [])
+    const result = host({ autoUpload: () => false, onUpdateModelValue: (files) => proposals.push(files) }, [])
     await result.api.addFiles([item('a').file!])
     const proposal = proposals[0][0]
     expect(proposal.url).toBe('blob:owned-1')
@@ -289,29 +376,44 @@ describe('Upload controller concurrency and ownership', () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledTimes(1)
   })
   test('same-uid external URL replacement releases a superseded owned URL', async () => {
-    const result = host({ autoUpload: () => false, onUpdateModelValue: files => {
-      void result.wrapper.setProps({ modelValue: files })
-    } }, [])
+    const result = host(
+      {
+        autoUpload: () => false,
+        onUpdateModelValue: (files) => {
+          void result.wrapper.setProps({ modelValue: files })
+        },
+      },
+      [],
+    )
     await result.api.addFiles([item('a').file!])
-    await result.wrapper.setProps({ modelValue: [{ ...result.api.getFiles()[0], url: 'https://example.test/a', thumbnailUrl: undefined }] })
+    await result.wrapper.setProps({
+      modelValue: [{ ...result.api.getFiles()[0], url: 'https://example.test/a', thumbnailUrl: undefined }],
+    })
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:owned-1')
     result.wrapper.unmount()
     expect(URL.revokeObjectURL).not.toHaveBeenCalledWith('https://example.test/a')
     expect(URL.revokeObjectURL).toHaveBeenCalledTimes(1)
   })
-  test.each(['accept', 'max-file-size', 'max-total-size'] as const)('beforeUpload replacement is revalidated: %s', async reason => {
-    const request = vi.fn()
-    const rejected = vi.fn()
-    const replacement = new File(['too large'], 'new.bin', { type: 'application/octet-stream' })
-    const result = host({ defaultValue: () => [item('a')], customRequest: () => request,
-      accept: () => reason === 'accept' ? 'text/plain' : undefined,
-      maxFileSize: () => reason === 'max-file-size' ? 2 : undefined,
-      maxTotalSize: () => reason === 'max-total-size' ? 2 : undefined,
-      beforeUpload: () => () => replacement, onRejected: rejected })
-    await result.api.submit()
-    expect(request).not.toHaveBeenCalled()
-    expect(rejected.mock.calls.flatMap(call => call[0]).map(file => file.reason)).toContain(reason)
-  })
+  test.each(['accept', 'max-file-size', 'max-total-size'] as const)(
+    'beforeUpload replacement is revalidated: %s',
+    async (reason) => {
+      const request = vi.fn()
+      const rejected = vi.fn()
+      const replacement = new File(['too large'], 'new.bin', { type: 'application/octet-stream' })
+      const result = host({
+        defaultValue: () => [item('a')],
+        customRequest: () => request,
+        accept: () => (reason === 'accept' ? 'text/plain' : undefined),
+        maxFileSize: () => (reason === 'max-file-size' ? 2 : undefined),
+        maxTotalSize: () => (reason === 'max-total-size' ? 2 : undefined),
+        beforeUpload: () => () => replacement,
+        onRejected: rejected,
+      })
+      await result.api.submit()
+      expect(request).not.toHaveBeenCalled()
+      expect(rejected.mock.calls.flatMap((call) => call[0]).map((file) => file.reason)).toContain(reason)
+    },
+  )
   test('KeepAlive deactivation invalidates reading and request preparation, then permits fresh work', async () => {
     const shown = ref(true)
     const gate = deferred<boolean>()
@@ -319,12 +421,23 @@ describe('Upload controller concurrency and ownership', () => {
     const request = vi.fn()
     let api!: ReturnType<typeof useUploader>
     let first = true
-    const Child = defineComponent({ setup() {
-      api = useUploader({ beforeRead: () => () => { if (first) { first = false; return gate.promise } return true },
-        onRead: read, customRequest: () => request })
-      return () => h('div')
-    } })
-    wrappers.push(mount({ render: () => h(KeepAlive, null, () => shown.value ? h(Child) : null) }))
+    const Child = defineComponent({
+      setup() {
+        api = useUploader({
+          beforeRead: () => () => {
+            if (first) {
+              first = false
+              return gate.promise
+            }
+            return true
+          },
+          onRead: read,
+          customRequest: () => request,
+        })
+        return () => h('div')
+      },
+    })
+    wrappers.push(mount({ render: () => h(KeepAlive, null, () => (shown.value ? h(Child) : null)) }))
     const adding = api.addFiles([item('a').file!])
     await flushPromises()
     shown.value = false
@@ -359,16 +472,31 @@ class FakeXHR {
   abort = vi.fn()
   setRequestHeader = vi.fn()
   getResponseHeader = vi.fn(() => 'application/json')
-  constructor() { FakeXHR.instances.push(this) }
+  constructor() {
+    FakeXHR.instances.push(this)
+  }
 }
 function nativeOptions(overrides: Partial<UploadRequestOptions> = {}): UploadRequestOptions {
-  return { file: item('a'), action: '/upload', method: 'post', name: 'file', withCredentials: false,
-    onProgress: vi.fn(), onSuccess: vi.fn(), onError: vi.fn(), ...overrides }
+  return {
+    file: item('a'),
+    action: '/upload',
+    method: 'post',
+    name: 'file',
+    withCredentials: false,
+    onProgress: vi.fn(),
+    onSuccess: vi.fn(),
+    onError: vi.fn(),
+    ...overrides,
+  }
 }
 describe('Upload native request terminal and cancellation guards', () => {
   test('consumer success exceptions do not cause a second terminal error notification', async () => {
     const error = new Error('consumer success')
-    const options = nativeOptions({ onSuccess: vi.fn(() => { throw error }) })
+    const options = nativeOptions({
+      onSuccess: vi.fn(() => {
+        throw error
+      }),
+    })
     uploadRequest(options)
     await flushPromises()
     const xhr = FakeXHR.instances[0]
@@ -380,39 +508,61 @@ describe('Upload native request terminal and cancellation guards', () => {
   })
   test('consumer error exceptions are not recursively reported as another error', async () => {
     const error = new Error('consumer error')
-    const options = nativeOptions({ isSuccessResponse: () => false, onError: vi.fn(() => { throw error }) })
+    const options = nativeOptions({
+      isSuccessResponse: () => false,
+      onError: vi.fn(() => {
+        throw error
+      }),
+    })
     uploadRequest(options)
     await flushPromises()
     expect(() => FakeXHR.instances[0].onload?.(new ProgressEvent('load'))).toThrow(error)
     expect(options.onError).toHaveBeenCalledTimes(1)
   })
 
-  beforeEach(() => { FakeXHR.instances = []; vi.stubGlobal('XMLHttpRequest', FakeXHR) })
-  test.each(['headers', 'data', 'name'] as const)('abort while %s resolves prevents xhr.open/send and callbacks', async key => {
-    const gate = deferred<never>()
-    const options = nativeOptions({ [key]: () => gate.promise } as Partial<UploadRequestOptions>)
-    const request = uploadRequest(options)
-    request.abort?.()
-    gate.resolve(undefined as never)
-    await flushPromises()
-    const xhr = FakeXHR.instances[0]
-    expect(xhr.open).not.toHaveBeenCalled()
-    expect(xhr.send).not.toHaveBeenCalled()
-    expect(options.onError).not.toHaveBeenCalled()
-    expect(options.onSuccess).not.toHaveBeenCalled()
+  beforeEach(() => {
+    FakeXHR.instances = []
+    vi.stubGlobal('XMLHttpRequest', FakeXHR)
   })
-  test.each(['headers', 'data', 'name'] as const)('synchronous %s hook throws become one request error', async key => {
-    const error = new Error('hook failed')
-    const options = nativeOptions({ [key]: () => { throw error } })
-    expect(() => uploadRequest(options)).not.toThrow()
-    await flushPromises()
-    expect(options.onError).toHaveBeenCalledTimes(1)
-    expect(options.onError).toHaveBeenCalledWith(error)
-    expect(FakeXHR.instances[0].send).not.toHaveBeenCalled()
-  })
+  test.each(['headers', 'data', 'name'] as const)(
+    'abort while %s resolves prevents xhr.open/send and callbacks',
+    async (key) => {
+      const gate = deferred<never>()
+      const options = nativeOptions({ [key]: () => gate.promise } as Partial<UploadRequestOptions>)
+      const request = uploadRequest(options)
+      request.abort?.()
+      gate.resolve(undefined as never)
+      await flushPromises()
+      const xhr = FakeXHR.instances[0]
+      expect(xhr.open).not.toHaveBeenCalled()
+      expect(xhr.send).not.toHaveBeenCalled()
+      expect(options.onError).not.toHaveBeenCalled()
+      expect(options.onSuccess).not.toHaveBeenCalled()
+    },
+  )
+  test.each(['headers', 'data', 'name'] as const)(
+    'synchronous %s hook throws become one request error',
+    async (key) => {
+      const error = new Error('hook failed')
+      const options = nativeOptions({
+        [key]: () => {
+          throw error
+        },
+      })
+      expect(() => uploadRequest(options)).not.toThrow()
+      await flushPromises()
+      expect(options.onError).toHaveBeenCalledTimes(1)
+      expect(options.onError).toHaveBeenCalledWith(error)
+      expect(FakeXHR.instances[0].send).not.toHaveBeenCalled()
+    },
+  )
   test('a throwing success predicate terminates through onError exactly once', async () => {
     const error = new Error('predicate failed')
-    const options = nativeOptions({ isSuccessResponse: () => { throw error } })
+    const options = nativeOptions({
+      isSuccessResponse: () => {
+        throw error
+      },
+    })
     uploadRequest(options)
     await flushPromises()
     const xhr = FakeXHR.instances[0]
@@ -529,8 +679,12 @@ describe('atomic file replacement', () => {
   })
 })
 
-
-test.each([['remove', 'disabled'], ['upload', 'disabled'], ['remove', 'readonly'], ['upload', 'readonly']] as const)('%s guard survives reset while %s', async (kind, restriction) => {
+test.each([
+  ['remove', 'disabled'],
+  ['upload', 'disabled'],
+  ['remove', 'readonly'],
+  ['upload', 'readonly'],
+] as const)('%s guard survives reset while %s', async (kind, restriction) => {
   const disabled = ref(false)
   const gate = deferred<boolean>()
   const file = item('pending')
@@ -595,29 +749,31 @@ test.each([
   expect(result.api.getFiles().map((item) => item.name)).toEqual(['pending.txt'])
 })
 
-
-test.each(['reset', 'disabled', 'readonly'] as const)('late beforeAdd rejection is ignored after %s', async (interruption) => {
-  const blocked = ref(false)
-  const gate = deferred<File[]>()
-  const rejected = vi.fn()
-  const result = host({
-    disabled: () => interruption === 'disabled' && blocked.value,
-    readonly: () => interruption === 'readonly' && blocked.value,
-    beforeAdd: () => gate.promise,
-    onRejected: rejected,
-  })
-  const work = result.api.addFiles([new File(['x'], 'pending.txt', { type: 'text/plain' })])
-  await flushPromises()
-  expect(result.api.guardPending.value).toBe(true)
-  if (interruption === 'reset') result.api.reset()
-  else blocked.value = true
-  gate.reject(new Error('late failure'))
-  await work
-  await flushPromises()
-  expect(rejected).not.toHaveBeenCalled()
-  expect(result.api.getFiles()).toEqual([])
-  expect(result.api.guardPending.value).toBe(false)
-})
+test.each(['reset', 'disabled', 'readonly'] as const)(
+  'late beforeAdd rejection is ignored after %s',
+  async (interruption) => {
+    const blocked = ref(false)
+    const gate = deferred<File[]>()
+    const rejected = vi.fn()
+    const result = host({
+      disabled: () => interruption === 'disabled' && blocked.value,
+      readonly: () => interruption === 'readonly' && blocked.value,
+      beforeAdd: () => gate.promise,
+      onRejected: rejected,
+    })
+    const work = result.api.addFiles([new File(['x'], 'pending.txt', { type: 'text/plain' })])
+    await flushPromises()
+    expect(result.api.guardPending.value).toBe(true)
+    if (interruption === 'reset') result.api.reset()
+    else blocked.value = true
+    gate.reject(new Error('late failure'))
+    await work
+    await flushPromises()
+    expect(rejected).not.toHaveBeenCalled()
+    expect(result.api.getFiles()).toEqual([])
+    expect(result.api.guardPending.value).toBe(false)
+  },
+)
 
 test('active beforeAdd rejection still reports before-add exactly once', async () => {
   const gate = deferred<File[]>()
@@ -634,13 +790,16 @@ test('active beforeAdd rejection still reports before-add exactly once', async (
   expect(result.api.guardPending.value).toBe(false)
 })
 
-
 test('a stale beforeAdd rejection does not notify or clear a newer pending operation', async () => {
   const first = deferred<File[]>()
   const second = deferred<File[]>()
   const rejected = vi.fn()
   let calls = 0
-  const result = host({ beforeAdd: () => (++calls === 1 ? first.promise : second.promise), onRejected: rejected, autoUpload: () => false })
+  const result = host({
+    beforeAdd: () => (++calls === 1 ? first.promise : second.promise),
+    onRejected: rejected,
+    autoUpload: () => false,
+  })
   const oldWork = result.api.addFiles([new File(['x'], 'old.txt', { type: 'text/plain' })])
   await flushPromises()
   result.api.reset()
@@ -660,38 +819,39 @@ test('a stale beforeAdd rejection does not notify or clear a newer pending opera
   expect(result.api.getFiles().map((item) => item.name)).toEqual(['new.txt'])
 })
 
-
-test.each(['reactivated', 'unmounted'] as const)('a beforeAdd rejection after %s does not notify', async (lifecycle) => {
-  const shown = ref(true)
-  const gate = deferred<File[]>()
-  const rejected = vi.fn()
-  let api!: ReturnType<typeof useUploader>
-  const Child = defineComponent({
-    setup() {
-      api = useUploader({ beforeAdd: () => gate.promise, onRejected: rejected })
-      return () => h('div')
-    },
-  })
-  const wrapper = mount({ render: () => h(KeepAlive, null, () => (shown.value ? h(Child) : null)) })
-  wrappers.push(wrapper)
-  const work = api.addFiles([new File(['x'], 'pending.txt')])
-  await flushPromises()
-  expect(api.guardPending.value).toBe(true)
-  if (lifecycle === 'unmounted') {
-    wrapper.unmount()
-  } else {
-    shown.value = false
-    await nextTick()
-    shown.value = true
-    await nextTick()
-  }
-  gate.reject(new Error('late'))
-  await work
-  await flushPromises()
-  expect(rejected).not.toHaveBeenCalled()
-  expect(api.guardPending.value).toBe(false)
-})
-
+test.each(['reactivated', 'unmounted'] as const)(
+  'a beforeAdd rejection after %s does not notify',
+  async (lifecycle) => {
+    const shown = ref(true)
+    const gate = deferred<File[]>()
+    const rejected = vi.fn()
+    let api!: ReturnType<typeof useUploader>
+    const Child = defineComponent({
+      setup() {
+        api = useUploader({ beforeAdd: () => gate.promise, onRejected: rejected })
+        return () => h('div')
+      },
+    })
+    const wrapper = mount({ render: () => h(KeepAlive, null, () => (shown.value ? h(Child) : null)) })
+    wrappers.push(wrapper)
+    const work = api.addFiles([new File(['x'], 'pending.txt')])
+    await flushPromises()
+    expect(api.guardPending.value).toBe(true)
+    if (lifecycle === 'unmounted') {
+      wrapper.unmount()
+    } else {
+      shown.value = false
+      await nextTick()
+      shown.value = true
+      await nextTick()
+    }
+    gate.reject(new Error('late'))
+    await work
+    await flushPromises()
+    expect(rejected).not.toHaveBeenCalled()
+    expect(api.guardPending.value).toBe(false)
+  },
+)
 
 test.each(['rejected', 'exceed'] as const)('reset from %s stops the old mixed preparation', async (callback) => {
   const read = vi.fn()
@@ -701,7 +861,13 @@ test.each(['rejected', 'exceed'] as const)('reset from %s stops the old mixed pr
   const rejected = vi.fn(() => {
     if (callback === 'rejected') result.api.reset()
   })
-  const result = host({ maxFiles: () => 1, autoUpload: () => false, onRejected: rejected, onExceed: exceeded, onRead: read })
+  const result = host({
+    maxFiles: () => 1,
+    autoUpload: () => false,
+    onRejected: rejected,
+    onExceed: exceeded,
+    onRead: read,
+  })
   const files = [new File(['a'], 'a.txt'), new File(['b'], 'b.txt')]
   await result.api.addFiles(files)
   await flushPromises()
@@ -717,10 +883,10 @@ test.each(['update', 'change'] as const)('reset from %s stops stale queue notifi
   const read = vi.fn()
   const result = host({
     autoUpload: () => false,
-    onUpdateModelValue: files => {
+    onUpdateModelValue: (files) => {
       if (callback === 'update' && files.length) result.api.reset()
     },
-    onChange: files => {
+    onChange: (files) => {
       changes.push(files.length)
       if (callback === 'change' && files.length) result.api.reset()
     },
@@ -732,7 +898,6 @@ test.each(['update', 'change'] as const)('reset from %s stops stale queue notifi
   expect(changes).toEqual(callback === 'update' ? [0] : [1, 0])
   expect(read).not.toHaveBeenCalled()
 })
-
 
 test('reset during the first read stops notifications for the rest of the batch', async () => {
   const read = vi.fn(() => result.api.reset())
@@ -746,12 +911,17 @@ test('reset during the first read stops notifications for the rest of the batch'
 test('reset during an unaccepted controlled proposal suppresses its old change', async () => {
   const change = vi.fn()
   const read = vi.fn()
-  const result = host({
-    autoUpload: () => false,
-    onUpdateModelValue: files => { if (files.length) result.api.reset() },
-    onChange: change,
-    onRead: read,
-  }, [])
+  const result = host(
+    {
+      autoUpload: () => false,
+      onUpdateModelValue: (files) => {
+        if (files.length) result.api.reset()
+      },
+      onChange: change,
+      onRead: read,
+    },
+    [],
+  )
   await result.api.addFiles([new File(['a'], 'a.txt')])
   await flushPromises()
   expect(result.api.getFiles()).toEqual([])
@@ -759,23 +929,26 @@ test('reset during an unaccepted controlled proposal suppresses its old change',
   expect(read).not.toHaveBeenCalled()
 })
 
-test.each(['disabled', 'unmounted'] as const)('update callback %s preserves committed change unless unmounted', async (lifecycle) => {
-  const disabled = ref(false)
-  const change = vi.fn()
-  const read = vi.fn()
-  const result = host({
-    autoUpload: () => false,
-    disabled: () => disabled.value,
-    onUpdateModelValue: files => {
-      if (!files.length) return
-      if (lifecycle === 'disabled') disabled.value = true
-      else result.wrapper.unmount()
-    },
-    onChange: change,
-    onRead: read,
-  })
-  await result.api.addFiles([new File(['a'], 'a.txt')])
-  await flushPromises()
-  expect(change).toHaveBeenCalledTimes(lifecycle === 'disabled' ? 1 : 0)
-  expect(read).not.toHaveBeenCalled()
-})
+test.each(['disabled', 'unmounted'] as const)(
+  'update callback %s preserves committed change unless unmounted',
+  async (lifecycle) => {
+    const disabled = ref(false)
+    const change = vi.fn()
+    const read = vi.fn()
+    const result = host({
+      autoUpload: () => false,
+      disabled: () => disabled.value,
+      onUpdateModelValue: (files) => {
+        if (!files.length) return
+        if (lifecycle === 'disabled') disabled.value = true
+        else result.wrapper.unmount()
+      },
+      onChange: change,
+      onRead: read,
+    })
+    await result.api.addFiles([new File(['a'], 'a.txt')])
+    await flushPromises()
+    expect(change).toHaveBeenCalledTimes(lifecycle === 'disabled' ? 1 : 0)
+    expect(read).not.toHaveBeenCalled()
+  },
+)

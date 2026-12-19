@@ -58,30 +58,30 @@
   </div>
 </template>
 <script lang="ts">
-import { createNamespace } from '../../_utils/global-config'
 import { computed, defineComponent, PropType, reactive, toRefs, watch } from 'vue'
 import type { Dayjs } from 'dayjs'
-import { isFunction } from '../../_utils/is'
+import RenderFunction, { RenderFunc } from '../../_components/render-function'
 import { getDayjsValue, getNow } from '../../_utils/date'
+import { createNamespace } from '../../_utils/global-config'
+import { isFunction } from '../../_utils/is'
+import { TimePickerProps } from '../../time/picker/types'
+import useHeaderValue from './hooks/use-header-value'
+import DatePanel from './panels/date/Index.vue'
+import PanelFooter from './panels/Footer.vue'
+import MonthPanel from './panels/month/Index.vue'
+import QuarterPanel from './panels/quarter/Index.vue'
+import PanelShortcuts from './panels/Shortcuts.vue'
+import WeekPanel from './panels/week/Index.vue'
+import YearPanel from './panels/year/Index.vue'
 import {
   CalendarValue,
+  DateShortcut,
   DisabledDate,
   DisabledTime,
   HeaderIcons,
   HeaderOperations,
-  ShortcutType,
   WeekStart,
 } from './types'
-import PanelShortcuts from './panels/Shortcuts.vue'
-import DatePanel from './panels/date/Index.vue'
-import WeekPanel from './panels/week/Index.vue'
-import MonthPanel from './panels/month/Index.vue'
-import YearPanel from './panels/year/Index.vue'
-import QuarterPanel from './panels/quarter/Index.vue'
-import PanelFooter from './panels/Footer.vue'
-import { TimePickerProps } from '../../time/picker/types'
-import RenderFunction, { RenderFunc } from '../../_components/render-function'
-import useHeaderValue from './hooks/use-header-value'
 
 export default defineComponent({
   name: createNamespace('date-picker-panel').name,
@@ -123,7 +123,7 @@ export default defineComponent({
       type: Boolean,
     },
     shortcuts: {
-      type: Array as PropType<ShortcutType[]>,
+      type: Array as PropType<DateShortcut[]>,
       default: () => [],
     },
     shortcutsPosition: {
@@ -237,18 +237,18 @@ export default defineComponent({
       setHeaderPanelHeaderValue(val)
     })
 
-    function getShortcutValue(shortcut: ShortcutType) {
+    function getShortcutValue(shortcut: DateShortcut) {
       const { value } = shortcut
       return getDayjsValue((isFunction(value) ? value() : value) as CalendarValue, shortcut.format || format.value)
     }
 
-    function onShortcutClick(shortcut: ShortcutType) {
+    function onShortcutClick(shortcut: DateShortcut) {
       emit('shortcut-click', getShortcutValue(shortcut), shortcut)
     }
-    function onShortcutMouseEnter(shortcut: ShortcutType) {
+    function onShortcutMouseEnter(shortcut: DateShortcut) {
       emit('shortcut-mouse-enter', getShortcutValue(shortcut))
     }
-    function onShortcutMouseLeave(shortcut: ShortcutType) {
+    function onShortcutMouseLeave(shortcut: DateShortcut) {
       emit('shortcut-mouse-leave', getShortcutValue(shortcut))
     }
 

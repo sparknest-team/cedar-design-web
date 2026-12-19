@@ -1,6 +1,6 @@
 import type { RenderFunction, VNode, VNodeChild } from 'vue'
 
-export interface DescData {
+export interface DescriptionsData {
   /**
    * @zh 标签
    * @en Label
@@ -19,17 +19,17 @@ export interface DescData {
   span?: number
 }
 
-export type DescLayout = 'horizontal' | 'vertical' | 'inline-horizontal' | 'inline-vertical' | 'inline-auto'
+export type DescriptionsLayout = 'horizontal' | 'vertical' | 'inline-horizontal' | 'inline-vertical' | 'inline-auto'
 
-export interface DescriptionsSlotScope {
+export interface DescriptionsSlotProps {
   index: number
-  data: DescData
+  data: DescriptionsData
 }
 export interface DescriptionsSlots {
   default?: () => VNodeChild
   title?: () => VNodeChild
-  label?: (scope: DescriptionsSlotScope & { label: DescData['label'] }) => VNodeChild
-  value?: (scope: DescriptionsSlotScope & { value: DescData['value'] }) => VNodeChild
+  label?: (scope: DescriptionsSlotProps & { label: DescriptionsData['label'] }) => VNodeChild
+  value?: (scope: DescriptionsSlotProps & { value: DescriptionsData['value'] }) => VNodeChild
 }
 export interface DescriptionsItemSlots {
   default?: () => VNodeChild
@@ -42,7 +42,7 @@ export interface DescItemData {
 }
 
 export interface RenderData {
-  data: DescData | VNode
+  data: DescriptionsData | VNode
   span: number
   index: number
 }

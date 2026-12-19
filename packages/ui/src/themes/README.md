@@ -65,7 +65,7 @@ Cedar 将控件圆角拆分为三层正交职责，使品牌皮肤切换与局�
 
 | 层级 | 控制方式 | 设计意图与适用场景 |
 | --- | --- | --- |
-| 皮肤默认圆角 | `--c-sys-radius-sm / md / lg / pill` 与 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-radius` | 统一定义应用或局部主题区域的默认圆角风格。需要整套界面偏锐利或偏圆润时，在 `ThemeProvider` 的主题预设或 `style-vars` 中调整变量即可。 |
+| 皮肤默认圆角 | `--c-sys-radius-sm / md / lg / pill` 与 `--c-button-border-radius`、`--c-tag-border-radius`、`--c-search-field-border-radius` | 统一定义应用或局部主题区域的默认圆角风格。需要整套界面偏锐利或偏圆润时，在 `ThemeProvider` 的主题预设或 `style-vars` 中调整变量即可。 |
 | 局部几何形态 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 继承当前主题圆角变量；需要胶囊操作钮、纯图标圆形按钮或在胶囊主题内局部回退为圆角矩形时，显式传入 `shape="pill"`、`shape="circle"` 或 `shape="rounded"`。 |
 | 视觉填充层级 | 组件 `variant` 属性（`default`、`outline`、`tonal`、`text` 等） | 仅控制底色、描边与文字对比层级，不改变外轮廓圆角，可与任意 `shape` 和主题圆角自由组合。 |
 

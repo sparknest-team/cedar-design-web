@@ -111,7 +111,7 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | readonly | boolean | undefined | 省略时继承表单；保留回显读取，禁止编辑。 |
 | filterable | boolean | true | 显示候选搜索输入。 |
-| filter-option | FilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |
+| filter-option | SelectFilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |
 | case-sensitive | boolean | false | 内置本地搜索区分大小写。 |
 | search-fields | readonly OptionSearchField[]<br>`OptionSearchField: 'label' \| 'value'` | ['label'] | 内置本地搜索使用的候选字段，默认 label。 |
 | search-delay | number | 500 | 搜索通知与请求的防抖毫秒数。 |
@@ -175,8 +175,8 @@ type PeopleSelectOptionsLoader = (
 | 插槽 | 参数 | 说明 |
 | --- | --- | --- |
 | default | — | 透传 Select 的自定义 Option 内容。 |
-| read | PeopleSelectReadScope | 两种阅读入口均为 { value, text, person }；空值也可自定义。 |
-| actions | PeopleSelectActionScope | 人员阅读操作区域，参数为 { person, disabled }。 |
+| read | PeopleSelectReadSlotProps | 两种阅读入口均为 { value, text, person }；空值也可自定义。 |
+| actions | PeopleSelectActionSlotProps | 人员阅读操作区域，参数为 { person, disabled }。 |
 | option / label | { data: PeopleSelectOption } | 候选及已选人员内容；默认渲染姓名和头像。 |
 | selected / trigger / prefix / suffix / empty / header / footer | — | 沿用 Select 同名插槽及其呈现范围。 |
 | arrow-icon | { focus, menuOpen } | 字段箭头图标状态。 |
@@ -196,7 +196,7 @@ type PeopleSelectOptionsLoader = (
 
 signal 可选地传给 fetch 取消过期请求；不是 HTTP 参数，也不会回滚服务器操作。忽略 signal 时，组件仍隔离旧结果。函数结果默认不再本地二次过滤，filter-option 只配置本地匹配策略。
 
-公开类型包含 PeopleSelectReadScope、PeopleSelectSlots、PeopleSelectEmits 及既有数据、任务和实例类型，可从根入口及 people-select 子入口导入。
+公开类型包含 PeopleSelectReadSlotProps、PeopleSelectSlots、PeopleSelectEmits 及既有数据、任务和实例类型，可从根入口及 people-select 子入口导入。
 
 `empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。确认式弹出编辑中，清空先修改草稿并在确认后提交；无需确认时清空会直接提交。
 
@@ -259,7 +259,7 @@ import { PeopleSelect, type PeopleSelectProps, type PeopleSelectInstance } from 
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-people-select-avatar-radius` | `50%` | `border-radius` |
+| `--c-people-select-avatar-border-radius` | `50%` | `border-radius` |
 | `--c-people-select-avatar-size` | `24px` | `height`, `width` |
 | `--c-people-select-content-gap` | `8px` | `gap` |
 

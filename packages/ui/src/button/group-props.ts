@@ -4,7 +4,6 @@ import type { ComponentSize, ControlShape, SemanticStatus } from '../_utils/cons
 import { buttonVariants, type ButtonVariant } from './variant'
 
 export const buttonGroupShapes = controlShapes
-export type ButtonGroupShape = ControlShape
 
 export const buttonGroupProps = {
   /**
@@ -35,9 +34,9 @@ export const buttonGroupProps = {
    * 按钮组几何形状
    */
   shape: {
-    type: String as PropType<ButtonGroupShape>,
+    type: String as PropType<ControlShape>,
     default: 'default',
-    validator: (value: ButtonGroupShape) => buttonGroupShapes.includes(value),
+    validator: (value: ControlShape) => buttonGroupShapes.includes(value),
   },
   /**
    * 自定义背景色

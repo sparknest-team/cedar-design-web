@@ -4,7 +4,7 @@ import type { ComponentSize } from '../_utils/constant'
 import { emptyTextProp, emptyValuesProp } from '../_utils/empty-value'
 import { formLayoutProps } from './layout-props'
 import type { FormLayout } from './layout-props'
-import type { FieldRule } from './types'
+import type { FormFieldRule } from './types'
 
 export type { FormLayout, FormLabelAlign } from './layout-props'
 
@@ -65,7 +65,7 @@ export const formProps = {
    * @en Form item validation rules
    */
   rules: {
-    type: Object as PropType<Record<string, FieldRule | FieldRule[]>>,
+    type: Object as PropType<Record<string, FormFieldRule | FormFieldRule[]>>,
   },
   /**
    * @zh 表单 `id` 属性和字段容器 `id` 前缀

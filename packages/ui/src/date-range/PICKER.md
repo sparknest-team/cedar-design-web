@@ -128,17 +128,17 @@ import { DateRangePicker, type DateRangePickerProps } from '@cedar-design/ui-vue
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| 变量                                                   | 默认值／条件                                            | 影响的样式         |
-| ------------------------------------------------------ | ------------------------------------------------------- | ------------------ |
-| `--c-date-picker-cell-bg-hover-in-range`               | `var(--c-color-fill-2)`                                 | `background-color` |
-| `--c-date-picker-cell-bg-in-range`                     | `var(--c-color-primary-light-1)`                        | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-bg`         | `var(--c-color-fill-2)`                                 | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-text-color` | `var(--c-color-text-1)`                                 | `color`            |
-| `--c-date-picker-cell-range-boundary-bg`               | `var(--c-primary-6)`                                    | `background-color` |
-| `--c-date-picker-cell-range-boundary-text-color`       | `var(--c-color-white)`                                  | `color`            |
-| `--c-date-picker-range-panel-min-width`                | `224px`                                                 | `min-width`        |
-| `--c-date-picker-range-popover-width`                  | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width`    |
-| `--c-date-picker-week-range-popover-width`             | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)` | `flex`, `width`    |
+| 变量                                                         | 默认值／条件                                            | 影响的样式         |
+| ------------------------------------------------------------ | ------------------------------------------------------- | ------------------ |
+| `--c-date-picker-cell-background-color-hover-in-range`       | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-background-color-in-range`             | `var(--c-color-primary-light-1)`                        | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-background-color` | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-text-color`       | `var(--c-color-text-1)`                                 | `color`            |
+| `--c-date-picker-cell-range-boundary-background-color`       | `var(--c-primary-6)`                                    | `background-color` |
+| `--c-date-picker-cell-range-boundary-text-color`             | `var(--c-color-white)`                                  | `color`            |
+| `--c-date-picker-range-panel-min-width`                      | `224px`                                                 | `min-width`        |
+| `--c-date-picker-range-popover-width`                        | `calc(var(--c-date-picker-panel-date-width) * 2 + 2px)` | `flex`, `width`    |
+| `--c-date-picker-week-range-popover-width`                   | `calc(var(--c-date-picker-panel-week-width) * 2 + 2px)` | `flex`, `width`    |
 
 </div>
 

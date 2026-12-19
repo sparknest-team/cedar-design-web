@@ -96,7 +96,7 @@ export interface Node extends TreeNodeProps {
   children?: Node[]
 }
 
-export type FilterTreeNode = (node: TreeNodeData) => boolean
+export type TreeFilterNode = (node: TreeNodeData) => boolean
 
 export interface TreeFieldNames {
   /**
@@ -149,10 +149,10 @@ export interface TreeFieldNames {
   icon?: string
 }
 
-export type LoadMore = (node: TreeNodeData) => Promise<void>
-export type DropPosition = -1 | 0 | 1
-export type CheckedStrategy = 'all' | 'parent' | 'child'
-export type CheckableType =
+export type TreeLoadMore = (node: TreeNodeData) => Promise<void>
+export type TreeDropPosition = -1 | 0 | 1
+export type TreeCheckedStrategy = 'all' | 'parent' | 'child'
+export type TreeCheckableType =
   | boolean
   | ((
       node: TreeNodeData,
@@ -161,19 +161,19 @@ export type CheckableType =
         isLeaf: boolean
       },
     ) => boolean)
-export type SelectableType = CheckableType
+export type TreeSelectableType = TreeCheckableType
 
 export interface TreeProps {
   size: ComponentSize
   blockNode: boolean
   defaultExpandAll: boolean
   multiple: boolean
-  checkable: CheckableType
+  checkable: TreeCheckableType
   draggable: boolean
-  allowDrop?: (options: { dropNode: TreeNodeData; dropPosition: DropPosition }) => boolean
-  selectable: SelectableType
+  allowDrop?: (options: { dropNode: TreeNodeData; dropPosition: TreeDropPosition }) => boolean
+  selectable: TreeSelectableType
   checkStrictly: boolean
-  checkedStrategy: CheckedStrategy
+  checkedStrategy: TreeCheckedStrategy
   defaultSelectedValues?: TreeNodeValue[]
   selectedValues?: TreeNodeValue[]
   defaultCheckedValues?: TreeNodeValue[]
@@ -185,7 +185,7 @@ export interface TreeProps {
   fieldNames?: TreeFieldNames
   virtualListProps?: VirtualListProps
   showLine: boolean
-  loadMore?: LoadMore
+  loadMore?: TreeLoadMore
   defaultExpandSelected?: boolean
   defaultExpandChecked?: boolean
   autoExpandParent?: boolean
@@ -231,7 +231,12 @@ export interface TreeProps {
   onDragEnd?: (e: DragEvent, node: TreeNodeData) => void
   onDragOver?: (e: DragEvent, node: TreeNodeData) => void
   onDragLeave?: (e: DragEvent, node: TreeNodeData) => void
-  onDrop?: (event: { e: DragEvent; dragNode: TreeNodeData; dropNode: TreeNodeData; dropPosition: DropPosition }) => void
+  onDrop?: (event: {
+    e: DragEvent
+    dragNode: TreeNodeData
+    dropNode: TreeNodeData
+    dropPosition: TreeDropPosition
+  }) => void
   filterTreeNode?: (node: TreeNodeData) => boolean
   searchValue?: string
 }

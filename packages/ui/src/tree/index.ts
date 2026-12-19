@@ -1,11 +1,24 @@
 import { withInstall } from '../_utils/global-config'
-import _Tree from './Tree.vue'
 import { treeProps } from './props'
+import _Tree from './Tree.vue'
 
-export type { TreeNodeData, TreeFieldNames, TreeNodeValue, FilterTreeNode, CheckedStrategy, CheckableType, SelectableType, LoadMore, DropPosition } from './types'
+export type {
+  TreeNodeData,
+  TreeFieldNames,
+  TreeNodeValue,
+  TreeFilterNode,
+  TreeCheckedStrategy,
+  TreeCheckableType,
+  TreeSelectableType,
+  TreeLoadMore,
+  TreeDropPosition,
+} from './types'
 
-const Tree: import('../_utils/global-config').ComponentWithInstall<typeof _Tree> = withInstall(_Tree, Object.assign(_Tree, {
-}), { components: [_Tree] })
+const Tree: import('../_utils/global-config').ComponentWithInstall<typeof _Tree> = withInstall(
+  _Tree,
+  Object.assign(_Tree, {}),
+  { components: [_Tree] },
+)
 
 export type TreeInstance = InstanceType<typeof _Tree>
 

@@ -29,8 +29,8 @@ export type {
   ColorPickerProps,
   ColorPickerSlots,
   ColorPickerTriggerSlotProps,
-  RGB,
-  HSV,
+  ColorPickerRGB,
+  ColorPickerHSV,
 } from './color-picker'
 export * from './config-provider'
 export * from './context'

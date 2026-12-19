@@ -1,12 +1,14 @@
-import type { CompatiblePublicProps } from '../_utils/public-props'
 import { withInstall } from '../_utils/global-config'
+import type { CompatiblePublicProps } from '../_utils/public-props'
+import { optgroupProps } from './optgroup-props'
 import _Optgroup from './Optgroup.vue'
 import _Option from './Option.vue'
-import { selectProps, optionProps } from './props'
-import { optgroupProps } from './optgroup-props'
+import { optionProps, selectProps } from './props'
 import _Select from './select'
 
-const Select: import('../_utils/global-config').ComponentWithInstall<typeof _Select & { Option: typeof _Option; OptGroup: typeof _Optgroup }> = withInstall(
+const Select: import('../_utils/global-config').ComponentWithInstall<
+  typeof _Select & { Option: typeof _Option; OptGroup: typeof _Optgroup }
+> = withInstall(
   _Select,
   Object.assign(_Select, {
     Option: _Option,
@@ -32,7 +34,7 @@ export type {
   SelectOptionTagProps,
   SelectOptionGroup,
   SelectFieldNames,
-  FilterOption,
+  SelectFilterOption,
 } from './types'
 export type { SelectProps, SelectEditMode } from './props'
 

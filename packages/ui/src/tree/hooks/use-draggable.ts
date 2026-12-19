@@ -1,6 +1,6 @@
 import { ref, toRefs } from 'vue'
 import { throttleByRaf } from '../../_utils/throttle-by-raf'
-import { DropPosition, TreeNodeValue } from '../types'
+import { TreeDropPosition, TreeNodeValue } from '../types'
 import useTreeContext from './use-tree-context'
 
 export default function useDraggable(props: { key: TreeNodeValue; refTitle: HTMLElement | undefined }) {
@@ -10,7 +10,7 @@ export default function useDraggable(props: { key: TreeNodeValue; refTitle: HTML
   const isDragOver = ref(false)
   const isDragging = ref(false)
   const isAllowDrop = ref(false)
-  const dropPosition = ref<DropPosition>(0)
+  const dropPosition = ref<TreeDropPosition>(0)
 
   const updateDropPosition = throttleByRaf((e: DragEvent) => {
     if (!refTitle.value) return

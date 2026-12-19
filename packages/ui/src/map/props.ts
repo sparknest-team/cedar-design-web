@@ -1,8 +1,8 @@
-import { popupContainerProp } from '../_utils/popup-container'
 import type { CSSProperties, PropType } from 'vue'
+import { popupContainerProp } from '../_utils/popup-container'
 import type { MapSdk } from './sdk'
 
-export type PoiKeys = 'longitude' | 'latitude' | 'address' | 'name' | 'adcode' | 'countryCode' | 'city' | 'country'
+export type MapPoiKeys = 'longitude' | 'latitude' | 'address' | 'name' | 'adcode' | 'countryCode' | 'city' | 'country'
 export interface MapGeocoderResult {
   address?: string
   poi?: string
@@ -50,7 +50,7 @@ export const mapProps = {
   },
   defaultValue: {
     type: Object as PropType<{
-      [key in PoiKeys]?: string | number
+      [key in MapPoiKeys]?: string | number
     }>,
   },
   enableGisSearch: {
@@ -62,12 +62,12 @@ export const mapProps = {
     default: '/pe/powerpro',
   },
   valueKeyScope: {
-    type: Array as PropType<PoiKeys[]>,
+    type: Array as PropType<MapPoiKeys[]>,
     default: () => ['longitude', 'latitude', 'address', 'name', 'adcode', 'countryCode', 'city', 'country'],
   },
   valueKeyAlias: {
     type: Object as PropType<{
-      [key in PoiKeys]?: string
+      [key in MapPoiKeys]?: string
     }>,
     default: () => ({
       longitude: 'longitude',
@@ -92,7 +92,7 @@ export const mapSelectProps = {
 export type MapProps = import('../_utils/public-props').CompatiblePublicProps<typeof mapProps>
 export type MapSelectProps = import('../_utils/public-props').CompatiblePublicProps<typeof mapSelectProps>
 
-export interface ModelValueType {
+export interface MapModelValue {
   adcode?: string
   city?: string
   country?: string

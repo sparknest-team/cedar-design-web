@@ -1,8 +1,8 @@
-import type { OptionSearchField } from '../../_utils/option-data'
 import type { Ref } from 'vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { isNumber } from '../../_utils/is'
-import type { FilterOption, SelectFieldNames, SelectOption, SelectOptionInfo } from '../types'
+import type { OptionSearchField } from '../../_utils/option-data'
+import type { SelectFieldNames, SelectFilterOption, SelectOption, SelectOptionInfo } from '../types'
 import { getOptionInfos, getValidOptions, isValidOption } from '../utils'
 
 const DEFAULT_FIELD_NAMES = {
@@ -26,7 +26,7 @@ export const useOptions = ({
   options?: Ref<SelectOption[]>
   extraOptions?: Ref<SelectOption[]>
   inputValue?: Ref<string>
-  filterOption?: Ref<FilterOption>
+  filterOption?: Ref<SelectFilterOption>
   caseSensitive?: Ref<boolean>
   searchFields?: Ref<readonly OptionSearchField[]>
   showExtraOptions?: Ref<boolean>

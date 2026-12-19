@@ -13,10 +13,7 @@
       "type": "'default' | 'close'",
       "defaultValue": "'default'",
       "kind": "enum",
-      "options": [
-        "default",
-        "close"
-      ],
+      "options": ["default", "close"],
       "initial": "default"
     },
     {
@@ -25,16 +22,7 @@
       "type": "SemanticStatus",
       "defaultValue": "-",
       "kind": "enum",
-      "options": [
-        "default",
-        "primary",
-        "secondary",
-        "tertiary",
-        "info",
-        "success",
-        "warning",
-        "danger"
-      ],
+      "options": ["default", "primary", "secondary", "tertiary", "info", "success", "warning", "danger"],
       "initial": "default"
     },
     {
@@ -131,8 +119,8 @@
     },
     {
       "name": "ellipsis",
-      "description": "自动溢出省略，具体参数配置看 [EllipsisConfig](#ellipsisconfig)",
-      "type": "boolean | EllipsisConfig",
+      "description": "自动溢出省略，具体参数配置看 [TypographyEllipsisConfig](#ellipsisconfig)",
+      "type": "boolean | TypographyEllipsisConfig",
       "defaultValue": "false",
       "kind": "json",
       "initial": "{}"
@@ -154,87 +142,58 @@
       "initial": "review-class"
     },
     {
-      "name": "EllipsisConfig.rows",
+      "name": "TypographyEllipsisConfig.rows",
       "description": "ellipsis · 显示省略的行数",
       "type": "number",
       "defaultValue": "1",
       "kind": "number",
-      "path": [
-        "ellipsis",
-        "rows"
-      ]
+      "path": ["ellipsis", "rows"]
     },
     {
-      "name": "EllipsisConfig.expandable",
+      "name": "TypographyEllipsisConfig.expandable",
       "description": "ellipsis · 是否支持展开/折叠",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "ellipsis",
-        "expandable"
-      ]
+      "path": ["ellipsis", "expandable"]
     },
     {
-      "name": "EllipsisConfig.ellipsis-str",
+      "name": "TypographyEllipsisConfig.ellipsis-str",
       "description": "ellipsis · 省略号",
       "type": "string",
       "defaultValue": "'...'",
       "kind": "string",
-      "path": [
-        "ellipsis",
-        "ellipsisStr"
-      ]
+      "path": ["ellipsis", "ellipsisStr"]
     },
     {
-      "name": "EllipsisConfig.suffix",
+      "name": "TypographyEllipsisConfig.suffix",
       "description": "ellipsis · 后缀",
       "type": "string",
       "defaultValue": "-",
       "kind": "string",
-      "path": [
-        "ellipsis",
-        "suffix"
-      ]
+      "path": ["ellipsis", "suffix"]
     },
     {
-      "name": "EllipsisConfig.show-tooltip",
+      "name": "TypographyEllipsisConfig.show-tooltip",
       "description": "ellipsis · 配置省略时的弹出框",
       "type": "boolean | { type: 'tooltip' | 'popover'; props: Record<string, any> }",
       "defaultValue": "false",
       "kind": "json",
       "initial": "{}",
-      "path": [
-        "ellipsis",
-        "showTooltip"
-      ]
+      "path": ["ellipsis", "showTooltip"]
     },
     {
-      "name": "EllipsisConfig.css",
+      "name": "TypographyEllipsisConfig.css",
       "description": "ellipsis · 是否使用 CSS 省略（此模式暂不支持展开、自定义省略号和后缀）",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean",
-      "path": [
-        "ellipsis",
-        "css"
-      ]
+      "path": ["ellipsis", "css"]
     }
   ],
   "methodNames": [],
-  "events": [
-    "edit-start",
-    "change",
-    "edit-end",
-    "copy",
-    "ellipsis",
-    "expand"
-  ],
-  "slotNames": [
-    "expand-node",
-    "copy-icon",
-    "copy-tooltip"
-  ],
+  "events": ["edit-start", "change", "edit-end", "copy", "ellipsis", "expand"],
+  "slotNames": ["expand-node", "copy-icon", "copy-tooltip"],
   "slotDefaults": {
     "expand-node": true,
     "copy-icon": false,

@@ -88,9 +88,9 @@ import type { LoadingProps } from '@cedar-design/ui-vue'
 
 The loading-directive mask prevents default click behavior and propagation. Clicking it does not activate Card or ordinary parent click handlers. Normal clicking resumes after loading. It does not disable keyboard access to underlying controls; set those controls’ `disabled` props to block all interaction.
 
-| Variable                         | Description                                                               |
-| -------------------------------- | ------------------------------------------------------------------------- |
-| `--c-loading-overlay-background` | Directive overlay background; the background option overrides this value. |
+| Variable                               | Description                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| `--c-loading-overlay-background-color` | Directive overlay background; the background option overrides this value. |
 
 Content-overlay class: `.c-loading__content-overlay`.
 
@@ -126,16 +126,16 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                         | Default / condition                                            | Affected styles             |
-| -------------------------------- | -------------------------------------------------------------- | --------------------------- |
-| `--c-loading-color`              | `var(--c-primary-6)`                                           | `background-color`, `color` |
-| `--c-loading-directive-z-index`  | `2000`                                                         | `z-index`                   |
-| `--c-loading-indicator-size`     | `20px`                                                         | `font-size`                 |
-| `--c-loading-opacity`            | `0.38`                                                         | `opacity`                   |
-| `--c-loading-overlay-background` | `color-mix(in srgb, var(--c-color-bg-white) 62%, transparent)` | `background`                |
-| `--c-loading-tip-color`          | `var(--c-sys-color-content-brand)`                             | `color`                     |
-| `--c-loading-tip-font-weight`    | `var(--c-sys-font-weight-medium)`                              | `font-weight`               |
-| `--c-loading-tip-margin`         | `var(--c-sys-space-3) 0 0`                                     | `margin`                    |
+| Variable                               | Default / condition                                            | Affected styles             |
+| -------------------------------------- | -------------------------------------------------------------- | --------------------------- |
+| `--c-loading-color`                    | `var(--c-primary-6)`                                           | `background-color`, `color` |
+| `--c-loading-directive-z-index`        | `2000`                                                         | `z-index`                   |
+| `--c-loading-indicator-size`           | `20px`                                                         | `font-size`                 |
+| `--c-loading-opacity`                  | `0.38`                                                         | `opacity`                   |
+| `--c-loading-overlay-background-color` | `color-mix(in srgb, var(--c-color-bg-white) 62%, transparent)` | `background`                |
+| `--c-loading-tip-color`                | `var(--c-sys-color-content-brand)`                             | `color`                     |
+| `--c-loading-tip-font-weight`          | `var(--c-sys-font-weight-medium)`                              | `font-weight`               |
+| `--c-loading-tip-margin`               | `var(--c-sys-space-3) 0 0`                                     | `margin`                    |
 
 </div>
 

@@ -222,26 +222,26 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                        | Default / condition                                 | Affected styles    |
-| ----------------------------------------------- | --------------------------------------------------- | ------------------ |
-| `--c-auto-complete-option-bg-default`           | `var(--c-select-popup-option-bg)`                   | `background-color` |
-| `--c-auto-complete-option-bg-disabled`          | `var(--c-select-popup-option-bg-disabled)`          | `background-color` |
-| `--c-auto-complete-option-bg-hover`             | `var(--c-select-popup-option-bg-hover)`             | `background-color` |
-| `--c-auto-complete-option-bg-selected`          | `var(--c-select-popup-option-bg-selected)`          | `background-color` |
-| `--c-auto-complete-option-font-weight-selected` | `var(--c-select-popup-option-font-weight-selected)` | `font-weight`      |
-| `--c-auto-complete-option-height`               | `var(--c-select-popup-option-height)`               | `line-height`      |
-| `--c-auto-complete-option-padding-horizontal`   | `var(--c-select-popup-option-padding-horizontal)`   | `padding-inline`   |
-| `--c-auto-complete-option-text-color-default`   | `var(--c-select-popup-option-text-color)`           | `color`            |
-| `--c-auto-complete-option-text-color-disabled`  | `var(--c-select-popup-option-text-color-disabled)`  | `color`            |
-| `--c-auto-complete-option-text-color-hover`     | `var(--c-select-popup-option-text-color-hover)`     | `color`            |
-| `--c-auto-complete-option-text-color-selected`  | `var(--c-select-popup-option-text-color-selected)`  | `color`            |
-| `--c-auto-complete-popup-bg`                    | `var(--c-select-popup-bg)`                          | `background-color` |
-| `--c-auto-complete-popup-border-color`          | `var(--c-select-popup-border-color)`                | `border`           |
-| `--c-auto-complete-popup-border-radius`         | `var(--c-select-popup-border-radius)`               | `border-radius`    |
-| `--c-auto-complete-popup-box-shadow`            | `var(--c-select-popup-box-shadow)`                  | `box-shadow`       |
-| `--c-auto-complete-popup-font-size`             | `var(--c-select-popup-font-size)`                   | `font-size`        |
-| `--c-auto-complete-popup-max-height`            | `var(--c-select-popup-max-height)`                  | `max-height`       |
-| `--c-auto-complete-popup-padding-vertical`      | `var(--c-select-popup-padding-vertical)`            | `padding-block`    |
+| Variable                                             | Default / condition                                      | Affected styles    |
+| ---------------------------------------------------- | -------------------------------------------------------- | ------------------ |
+| `--c-auto-complete-option-background-color-default`  | `var(--c-select-popup-option-background-color)`          | `background-color` |
+| `--c-auto-complete-option-background-color-disabled` | `var(--c-select-popup-option-background-color-disabled)` | `background-color` |
+| `--c-auto-complete-option-background-color-hover`    | `var(--c-select-popup-option-background-color-hover)`    | `background-color` |
+| `--c-auto-complete-option-background-color-selected` | `var(--c-select-popup-option-background-color-selected)` | `background-color` |
+| `--c-auto-complete-option-font-weight-selected`      | `var(--c-select-popup-option-font-weight-selected)`      | `font-weight`      |
+| `--c-auto-complete-option-height`                    | `var(--c-select-popup-option-height)`                    | `line-height`      |
+| `--c-auto-complete-option-padding-horizontal`        | `var(--c-select-popup-option-padding-horizontal)`        | `padding-inline`   |
+| `--c-auto-complete-option-text-color-default`        | `var(--c-select-popup-option-text-color)`                | `color`            |
+| `--c-auto-complete-option-text-color-disabled`       | `var(--c-select-popup-option-text-color-disabled)`       | `color`            |
+| `--c-auto-complete-option-text-color-hover`          | `var(--c-select-popup-option-text-color-hover)`          | `color`            |
+| `--c-auto-complete-option-text-color-selected`       | `var(--c-select-popup-option-text-color-selected)`       | `color`            |
+| `--c-auto-complete-popup-background-color`           | `var(--c-select-popup-background-color)`                 | `background-color` |
+| `--c-auto-complete-popup-border-color`               | `var(--c-select-popup-border-color)`                     | `border`           |
+| `--c-auto-complete-popup-border-radius`              | `var(--c-select-popup-border-radius)`                    | `border-radius`    |
+| `--c-auto-complete-popup-box-shadow`                 | `var(--c-select-popup-box-shadow)`                       | `box-shadow`       |
+| `--c-auto-complete-popup-font-size`                  | `var(--c-select-popup-font-size)`                        | `font-size`        |
+| `--c-auto-complete-popup-max-height`                 | `var(--c-select-popup-max-height)`                       | `max-height`       |
+| `--c-auto-complete-popup-padding-vertical`           | `var(--c-select-popup-padding-vertical)`                 | `padding-block`    |
 
 </div>
 

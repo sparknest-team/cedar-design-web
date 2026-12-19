@@ -27,13 +27,13 @@ import { isFunction } from '../../../_utils/is'
 import type { WithNativeListeners } from '../../../_utils/native-listener-types'
 import ButtonComponent from '../../../button/base'
 import useInjectDatePickerTransform from '../hooks/use-inject-datepicker-transform'
-import { ShortcutType } from '../types'
+import { DateShortcut } from '../types'
 
 const Button = ButtonComponent as WithNativeListeners<typeof ButtonComponent, 'onMouseenter' | 'onMouseleave'>
 
 export interface ShortcutsProps {
   prefixCls: string
-  shortcuts: ShortcutType[]
+  shortcuts: DateShortcut[]
 }
 
 export default defineComponent({
@@ -60,13 +60,13 @@ export default defineComponent({
     const datePickerT = useInjectDatePickerTransform()
     return {
       datePickerT,
-      onItemClick: (item: ShortcutType) => {
+      onItemClick: (item: DateShortcut) => {
         emit('item-click', item)
       },
-      onItemMouseEnter: (item: ShortcutType) => {
+      onItemMouseEnter: (item: DateShortcut) => {
         emit('item-mouse-enter', item)
       },
-      onItemMouseLeave: (item: ShortcutType) => {
+      onItemMouseLeave: (item: DateShortcut) => {
         emit('item-mouse-leave', item)
       },
       onNowClick: () => {

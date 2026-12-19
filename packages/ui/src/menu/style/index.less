@@ -4,7 +4,7 @@
 .c-menu {
   box-sizing: border-box;
   padding: var(~'--c-menu-padding-vertical') 0;
-  background-color: var(~'--c-menu-bg');
+  background-color: var(~'--c-menu-background-color');
   border: var(--c-menu-border-width) solid var(~'--c-menu-border-color');
   border-radius: var(~'--c-menu-border-radius');
   backdrop-filter: var(--c-menu-backdrop-filter);
@@ -43,7 +43,7 @@
     font-size: var(~'--c-menu-font-size');
     line-height: var(~'--c-menu-option-height');
     text-align: start;
-    background-color: var(~'--c-menu-option-bg');
+    background-color: var(~'--c-menu-option-background-color');
     cursor: pointer;
 
     &-size-xs {
@@ -74,26 +74,26 @@
     &-selected {
       color: var(~'--c-menu-option-text-color-selected');
       font-weight: var(~'--c-menu-option-font-weight-selected');
-      background-color: var(~'--c-menu-option-bg-selected');
+      background-color: var(~'--c-menu-option-background-color-selected');
     }
 
     // hover
     &-active:not(&-selected):not(&-disabled),
     &:not(&-selected):not(&-disabled):hover {
       color: var(~'--c-menu-option-text-color-hover');
-      background-color: var(~'--c-menu-option-bg-hover');
+      background-color: var(~'--c-menu-option-background-color-hover');
       transition: all var(~'--c-transition-duration-1') var(~'--c-transition-timing-function-linear');
     }
 
     // disabled
     &-selected:not(&-disabled):hover,
     &-selected&-active:not(&-disabled) {
-      background-color: var(--c-menu-option-bg-selected-hover);
+      background-color: var(--c-menu-option-background-color-selected-hover);
     }
 
     &-disabled {
       color: var(~'--c-menu-option-text-color-disabled');
-      background-color: var(~'--c-menu-option-bg-disabled');
+      background-color: var(~'--c-menu-option-background-color-disabled');
       cursor: not-allowed;
     }
 

@@ -20,8 +20,10 @@ export type SearchHandler = (searchKey: string) => void
 
 export type ClearHandler = () => void
 
-export type TreeSelectProps = import('../_utils/public-props').CompatiblePublicProps<typeof import('./props').treeSelectProps>
-export interface TreeSelectReadScope {
+export type TreeSelectProps = import('../_utils/public-props').CompatiblePublicProps<
+  typeof import('./props').treeSelectProps
+>
+export interface TreeSelectReadSlotProps {
   value: TreeSelectValue | undefined
   text: string
 }
@@ -39,7 +41,7 @@ export type TreeSelectEmits = {
   >
 }
 export interface TreeSelectSlots {
-  read?(scope: TreeSelectReadScope): VNodeChild
+  read?(scope: TreeSelectReadSlotProps): VNodeChild
   trigger?(): VNodeChild
   prefix?(): VNodeChild
   suffix?(): VNodeChild

@@ -1,6 +1,6 @@
 @import './token.less';
 
-@trigger-arrow-tip-radius: ~'min(var(--c-trigger-arrow-radius), calc(var(--c-trigger-arrow-size) * 0.25))';
+@trigger-arrow-tip-radius: ~'min(var(--c-trigger-arrow-border-radius), calc(var(--c-trigger-arrow-size) * 0.25))';
 
 .c-trigger {
   &__arrow {
@@ -9,7 +9,7 @@
     box-sizing: border-box;
     width: var(--c-trigger-arrow-size);
     height: var(--c-trigger-arrow-size);
-    background-color: var(--c-trigger-arrow-background);
+    background-color: var(--c-trigger-arrow-background-color);
     border-radius: @trigger-arrow-tip-radius;
     pointer-events: none;
   }

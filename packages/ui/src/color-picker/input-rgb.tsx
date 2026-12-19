@@ -5,7 +5,7 @@ import { InputGroup } from '../input'
 import InputNumber from '../input-number'
 import { useI18n } from '../locale'
 import InputAlpha from './input-alpha'
-import { Color, HSV, RGB } from './types'
+import { ColorPickerColor, ColorPickerHSV, ColorPickerRGB } from './types'
 
 const { name } = createNamespace('input-rgb')
 
@@ -13,7 +13,7 @@ export default defineComponent({
   name,
   props: {
     color: {
-      type: Object as PropType<Color>,
+      type: Object as PropType<ColorPickerColor>,
       required: true,
     },
     alpha: {
@@ -22,7 +22,7 @@ export default defineComponent({
     },
     disabled: Boolean,
     disabledAlpha: Boolean,
-    onHsvChange: Function as PropType<(value: HSV) => void>,
+    onHsvChange: Function as PropType<(value: ColorPickerHSV) => void>,
     onAlphaChange: Function as PropType<(value: number) => void>,
   },
   setup(props) {
@@ -30,7 +30,7 @@ export default defineComponent({
     const { t } = useI18n()
     const { color } = toRefs(props)
 
-    const handleChange = (value: Partial<RGB>) => {
+    const handleChange = (value: Partial<ColorPickerRGB>) => {
       const newRGB = { ...color.value.rgb, ...value }
       const hsv = rgbToHsv(newRGB.r, newRGB.g, newRGB.b)
       props.onHsvChange?.(hsv)
@@ -38,7 +38,7 @@ export default defineComponent({
 
     return () => (
       <InputGroup class={`${prefixCls}-input-group`}>
-        {(['r', 'g', 'b'] as Array<keyof RGB>).map((channel) => (
+        {(['r', 'g', 'b'] as Array<keyof ColorPickerRGB>).map((channel) => (
           <InputNumber
             aria-label={t(`colorPicker.${{ r: 'red', g: 'green', b: 'blue' }[channel]}`)}
             key={channel}

@@ -296,15 +296,17 @@ test('disabled outline/standard borders stay neutral and partial-disabled seams 
   const indexLess = path.join(buttonStyleDir, 'index.less')
   const { css } = await less.default.render(await readFile(indexLess, 'utf8'), { filename: indexLess })
   expect(css).toMatch(
-    /\.c-button--status-default\s*\{[^}]*--c-internal-button-outline-border:\s*var\(--c-button-outline-border-color\)/,
+    /\.c-button--status-default\s*\{[^}]*--c-internal-button-outline-border-color:\s*var\(--c-button-outline-border-color\)/,
   )
   expect(css).toMatch(
-    /\.c-button--status-default\s*\{[^}]*--c-internal-button-disabled-standard-border:\s*var\(--c-sys-color-border-default\)/,
+    /\.c-button--status-default\s*\{[^}]*--c-internal-button-disabled-standard-border-color:\s*var\(--c-sys-color-border-default\)/,
   )
   expect(css).not.toContain('.c-button--status-default:not(.c-button--disabled)')
-  expect(css).toMatch(/\.c-button--variant-outline\s*\{[^}]*border-color:\s*var\(--c-internal-button-outline-border\)/)
   expect(css).toMatch(
-    /\.c-button--variant-standard\s*\{[^}]*border-color:\s*var\(--c-internal-button-standard-border\)/,
+    /\.c-button--variant-outline\s*\{[^}]*border-color:\s*var\(--c-internal-button-outline-border-color\)/,
+  )
+  expect(css).toMatch(
+    /\.c-button--variant-standard\s*\{[^}]*border-color:\s*var\(--c-internal-button-standard-border-color\)/,
   )
   expect(css).toContain('.c-button__border')
   expect(css).toContain('.c-button__border-state')

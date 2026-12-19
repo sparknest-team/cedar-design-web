@@ -129,7 +129,7 @@ import { Badge, type BadgeProps, type BadgeInstance } from '@cedar-design/ui-vue
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-badge-bg-color` | `var(--c-danger-7)` | `background-color` |
+| `--c-badge-background-color` | `var(--c-danger-7)` | `background-color` |
 | `--c-badge-border-color` | `var(--c-sys-color-surface-default)` | `background-color`, `box-shadow` |
 | `--c-badge-description-size-lg-font-size` | `var(--c-sys-font-size-lg)` | `font-size` |
 | `--c-badge-description-size-md-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
@@ -180,24 +180,24 @@ import { Badge, type BadgeProps, type BadgeInstance } from '@cedar-design/ui-vue
 | `--c-badge-size-xs-padding` | `0 var(--c-sys-space-3)` | `padding` |
 | `--c-badge-size-xs-scale` | `0.6667` | `transform` |
 | `--c-badge-size-xs-space` | `0px` | `margin-inline` |
-| `--c-badge-status-danger-bg-color` | `var(--c-sys-color-status-danger)` | `background-color` |
+| `--c-badge-status-danger-background-color` | `var(--c-sys-color-status-danger)` | `background-color` |
 | `--c-badge-status-danger-text-color` | `var(--c-sys-color-content-on-danger)` | `color` |
-| `--c-badge-status-default-bg-color` | `var(--c-sys-color-status-default)` | `background-color` |
+| `--c-badge-status-default-background-color` | `var(--c-sys-color-status-default)` | `background-color` |
 | `--c-badge-status-default-text-color` | `var(--c-sys-color-content-on-default)` | `color` |
-| `--c-badge-status-info-bg-color` | `var(--c-sys-color-status-info)` | `background-color` |
+| `--c-badge-status-info-background-color` | `var(--c-sys-color-status-info)` | `background-color` |
 | `--c-badge-status-info-text-color` | `var(--c-sys-color-content-on-info)` | `color` |
-| `--c-badge-status-primary-bg-color` | `var(--c-sys-color-action-primary)` | `background-color` |
+| `--c-badge-status-primary-background-color` | `var(--c-sys-color-action-primary)` | `background-color` |
 | `--c-badge-status-primary-text-color` | `var(--c-sys-color-content-on-action)` | `color` |
-| `--c-badge-status-secondary-bg-color` | `var(--c-sys-color-status-secondary)` | `background-color` |
+| `--c-badge-status-secondary-background-color` | `var(--c-sys-color-status-secondary)` | `background-color` |
 | `--c-badge-status-secondary-text-color` | `var(--c-sys-color-content-on-secondary)` | `color` |
-| `--c-badge-status-success-bg-color` | `var(--c-sys-color-status-success)` | `background-color` |
+| `--c-badge-status-success-background-color` | `var(--c-sys-color-status-success)` | `background-color` |
 | `--c-badge-status-success-text-color` | `var(--c-sys-color-content-on-success)` | `color` |
-| `--c-badge-status-tertiary-bg-color` | `var(--c-sys-color-status-tertiary)` | `background-color` |
+| `--c-badge-status-tertiary-background-color` | `var(--c-sys-color-status-tertiary)` | `background-color` |
 | `--c-badge-status-tertiary-text-color` | `var(--c-sys-color-content-on-tertiary)` | `color` |
-| `--c-badge-status-warning-bg-color` | `var(--c-sys-color-status-warning)` | `background-color` |
+| `--c-badge-status-warning-background-color` | `var(--c-sys-color-status-warning)` | `background-color` |
 | `--c-badge-status-warning-text-color` | `var(--c-sys-color-content-on-warning)` | `color` |
 | `--c-badge-text-color` | `var(--c-sys-color-content-on-action)` | `color` |
-| `--c-badge-variant-outline-bg-color` | `transparent` | `background-color` |
+| `--c-badge-variant-outline-background-color` | `transparent` | `background-color` |
 | `--c-badge-variant-outline-status-danger-text-color` | `var(--c-sys-color-content-danger)` | `border`, `color` |
 | `--c-badge-variant-outline-status-default-text-color` | `var(--c-sys-color-content-primary)` | `border`, `color` |
 | `--c-badge-variant-outline-status-info-text-color` | `var(--c-sys-color-content-info)` | `border`, `color` |
@@ -207,22 +207,22 @@ import { Badge, type BadgeProps, type BadgeInstance } from '@cedar-design/ui-vue
 | `--c-badge-variant-outline-status-tertiary-text-color` | `var(--c-sys-color-content-tertiary)` | `border`, `color` |
 | `--c-badge-variant-outline-status-warning-text-color` | `var(--c-sys-color-content-warning)` | `border`, `color` |
 | `--c-badge-variant-outline-text-color` | `var(--c-sys-color-content-danger)` | `border`, `color` |
-| `--c-badge-variant-tonal-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
-| `--c-badge-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-danger) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-background-color` | `color-mix(in srgb, var(--c-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-danger) 18%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-badge-variant-tonal-status-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-content-danger) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-danger-text-color` | `var(--c-sys-color-content-danger)` | `color` |
-| `--c-badge-variant-tonal-status-default-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
+| `--c-badge-variant-tonal-status-default-background-color` | `color-mix(in srgb, var(--c-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--c-sys-color-content-on-dark) 12%, transparent)` (`:root[cedar-theme='dark']`) | `background-color` |
 | `--c-badge-variant-tonal-status-default-text-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-badge-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-info) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-status-info-background-color` | `color-mix(in srgb, var(--c-sys-color-content-info) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-info-text-color` | `var(--c-sys-color-content-info)` | `color` |
-| `--c-badge-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-brand) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-status-primary-background-color` | `color-mix(in srgb, var(--c-sys-color-content-brand) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-primary-text-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-badge-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-secondary) var(--c-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-status-secondary-background-color` | `color-mix(in srgb, var(--c-sys-color-content-secondary) var(--c-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-secondary-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-badge-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-success) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-status-success-background-color` | `color-mix(in srgb, var(--c-sys-color-content-success) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-success-text-color` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-badge-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-tertiary) var(--c-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-status-tertiary-background-color` | `color-mix(in srgb, var(--c-sys-color-content-tertiary) var(--c-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-tertiary-text-color` | `var(--c-sys-color-content-tertiary)` | `color` |
-| `--c-badge-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--c-sys-color-content-warning) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--c-badge-variant-tonal-status-warning-background-color` | `color-mix(in srgb, var(--c-sys-color-content-warning) var(--c-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--c-badge-variant-tonal-status-warning-text-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-badge-variant-tonal-text-color` | `var(--c-sys-color-content-danger)` | `color` |
 
@@ -232,7 +232,7 @@ import { Badge, type BadgeProps, type BadgeInstance } from '@cedar-design/ui-vue
 
 ```css
 .component-theme {
-  --c-badge-bg-color: var(--c-danger-7);
+  --c-badge-background-color: var(--c-danger-7);
 }
 ```
 

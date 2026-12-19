@@ -86,21 +86,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                             | Default / condition              | Affected styles       |
-| ------------------------------------ | -------------------------------- | --------------------- |
-| `--c-page-header-back-color`         | `var(--c-color-text-2)`          | `color`               |
-| `--c-page-header-back-hover-bg`      | `var(--c-sys-color-state-hover)` | `background`          |
-| `--c-page-header-back-hover-size`    | `30px`                           | `height`, `width`     |
-| `--c-page-header-back-size`          | `var(--c-sys-font-size-md)`      | `font-size`           |
-| `--c-page-header-content-margin-top` | `var(--c-sys-space-7)`           | `margin-top`          |
-| `--c-page-header-font-size`          | `var(--c-sys-font-size-md)`      | `font-size`           |
-| `--c-page-header-footer-margin-top`  | `var(--c-sys-space-7)`           | `margin-top`          |
-| `--c-page-header-item-gap`           | `var(--c-sys-space-5)`           | `margin-inline-start` |
-| `--c-page-header-row-gap`            | `var(--c-sys-space-5)`           | `margin-bottom`       |
-| `--c-page-header-subtitle-color`     | `var(--c-color-text-3)`          | `color`               |
-| `--c-page-header-title-color`        | `var(--c-color-text-1)`          | `color`               |
-| `--c-page-header-title-font-size`    | `var(--c-font-size-title-2)`     | `font-size`           |
-| `--c-page-header-title-font-weight`  | `600`                            | `font-weight`         |
+| Variable                                      | Default / condition              | Affected styles       |
+| --------------------------------------------- | -------------------------------- | --------------------- |
+| `--c-page-header-back-color`                  | `var(--c-color-text-2)`          | `color`               |
+| `--c-page-header-back-hover-background-color` | `var(--c-sys-color-state-hover)` | `background`          |
+| `--c-page-header-back-hover-size`             | `30px`                           | `height`, `width`     |
+| `--c-page-header-back-size`                   | `var(--c-sys-font-size-md)`      | `font-size`           |
+| `--c-page-header-content-margin-top`          | `var(--c-sys-space-7)`           | `margin-top`          |
+| `--c-page-header-font-size`                   | `var(--c-sys-font-size-md)`      | `font-size`           |
+| `--c-page-header-footer-margin-top`           | `var(--c-sys-space-7)`           | `margin-top`          |
+| `--c-page-header-item-gap`                    | `var(--c-sys-space-5)`           | `margin-inline-start` |
+| `--c-page-header-row-gap`                     | `var(--c-sys-space-5)`           | `margin-bottom`       |
+| `--c-page-header-subtitle-color`              | `var(--c-color-text-3)`          | `color`               |
+| `--c-page-header-title-color`                 | `var(--c-color-text-1)`          | `color`               |
+| `--c-page-header-title-font-size`             | `var(--c-font-size-title-2)`     | `font-size`           |
+| `--c-page-header-title-font-weight`           | `600`                            | `font-weight`         |
 
 </div>
 

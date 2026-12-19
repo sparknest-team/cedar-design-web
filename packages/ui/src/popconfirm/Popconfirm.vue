@@ -82,7 +82,7 @@ import { isBoolean, isFunction, isPromise } from '../_utils/is'
 import { useId } from '../_utils/vue-compat'
 import Button from '../button'
 import { useI18n } from '../locale'
-import type { TriggerReferenceScope } from '../trigger'
+import type { TriggerReferenceSlotProps } from '../trigger'
 import { SemanticTrigger as Trigger } from '../trigger/trigger'
 import { popconfirmProps } from './props'
 
@@ -99,7 +99,7 @@ export default defineComponent({
   props: popconfirmProps,
   slots: Object as SlotsType<{
     default?: () => VNode[]
-    reference?: (scope: TriggerReferenceScope) => VNode[]
+    reference?: (scope: TriggerReferenceSlotProps) => VNode[]
     icon?: () => VNode[]
     content?: () => VNode[]
   }>,

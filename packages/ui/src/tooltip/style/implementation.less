@@ -8,7 +8,7 @@
     line-height: var(--c-tooltip-line-height);
     text-align: start;
     overflow-wrap: anywhere;
-    background-color: var(--c-tooltip-background);
+    background-color: var(--c-tooltip-background-color);
     border: var(--c-tooltip-border-width) solid var(--c-tooltip-border-color);
     border-radius: var(--c-tooltip-border-radius);
     box-shadow: var(--c-tooltip-box-shadow);
@@ -18,34 +18,34 @@
 
   // Wrapper appearance must win even when Trigger CSS is loaded last.
   &__arrow&__arrow {
-    background-color: var(--c-tooltip-background);
+    background-color: var(--c-tooltip-background-color);
     opacity: var(--c-tooltip-opacity);
   }
 
   &__content&--status-primary,
   &__arrow&--status-primary {
     color: var(--c-tooltip-status-primary-text-color);
-    background-color: var(--c-tooltip-status-primary-background);
+    background-color: var(--c-tooltip-status-primary-background-color);
   }
   &__content&--status-info,
   &__arrow&--status-info {
     color: var(--c-tooltip-status-info-text-color);
-    background-color: var(--c-tooltip-status-info-background);
+    background-color: var(--c-tooltip-status-info-background-color);
   }
   &__content&--status-success,
   &__arrow&--status-success {
     color: var(--c-tooltip-status-success-text-color);
-    background-color: var(--c-tooltip-status-success-background);
+    background-color: var(--c-tooltip-status-success-background-color);
   }
   &__content&--status-warning,
   &__arrow&--status-warning {
     color: var(--c-tooltip-status-warning-text-color);
-    background-color: var(--c-tooltip-status-warning-background);
+    background-color: var(--c-tooltip-status-warning-background-color);
   }
   &__content&--status-danger,
   &__arrow&--status-danger {
     color: var(--c-tooltip-status-danger-text-color);
-    background-color: var(--c-tooltip-status-danger-background);
+    background-color: var(--c-tooltip-status-danger-background-color);
   }
 
   &--size-xs {

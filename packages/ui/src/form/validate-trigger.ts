@@ -1,10 +1,10 @@
 export const VALIDATE_TRIGGERS = ['change', 'input', 'focus', 'blur', 'clear'] as const
 
-export type ValidateTrigger = (typeof VALIDATE_TRIGGERS)[number]
+export type FormValidateTrigger = (typeof VALIDATE_TRIGGERS)[number]
 
 export function hasValidateTrigger(
-  configured: ValidateTrigger | readonly ValidateTrigger[] | undefined,
-  trigger: ValidateTrigger,
+  configured: FormValidateTrigger | readonly FormValidateTrigger[] | undefined,
+  trigger: FormValidateTrigger,
 ): boolean {
   if (!configured) {
     return false

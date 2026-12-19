@@ -4,8 +4,8 @@
   display: flex;
   flex-direction: column;
   border: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
-  border-radius: var(--c-scheduler-radius);
-  background: var(--c-scheduler-background);
+  border-radius: var(--c-scheduler-border-radius);
+  background: var(--c-scheduler-background-color);
   color: var(--c-scheduler-color);
   font-size: var(--c-scheduler-font-size);
   line-height: var(--c-scheduler-line-height);
@@ -74,11 +74,11 @@
     position: sticky;
     top: 0;
     z-index: var(--c-scheduler-header-z-index);
-    background: var(--c-scheduler-background);
+    background: var(--c-scheduler-background-color);
   }
   &__column-heading--today {
     color: var(--c-scheduler-today-color);
-    background: var(--c-scheduler-today-background);
+    background: var(--c-scheduler-today-background-color);
   }
   &__time-labels {
     position: relative;
@@ -90,7 +90,7 @@
     inset-inline-end: 0;
     transform: translateY(-50%);
     color: var(--c-scheduler-now-color);
-    background: var(--c-scheduler-background);
+    background: var(--c-scheduler-background-color);
     font-size: var(--c-scheduler-event-font-size);
     z-index: var(--c-scheduler-now-z-index);
     pointer-events: none;
@@ -188,7 +188,7 @@
     height: 100%;
     min-height: var(--c-scheduler-event-min-height);
     justify-content: flex-start;
-    background: var(--c-scheduler-event-background);
+    background: var(--c-scheduler-event-background-color);
     border: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__overlap-more-content {
@@ -204,8 +204,8 @@
     user-select: none;
     position: relative;
     border-inline-start: var(--c-scheduler-event-accent-width) solid var(--c-scheduler-event-accent-color);
-    border-radius: var(--c-scheduler-event-radius);
-    background-color: var(--c-scheduler-event-background);
+    border-radius: var(--c-scheduler-event-border-radius);
+    background-color: var(--c-scheduler-event-background-color);
     background-image: var(--c-scheduler-event-background-image);
     margin-bottom: var(--c-scheduler-event-gap);
     overflow: hidden;
@@ -282,9 +282,9 @@
     position: fixed;
     z-index: var(--c-scheduler-ghost-z-index);
     opacity: var(--c-scheduler-ghost-opacity);
-    background: var(--c-scheduler-event-background, var(--c-scheduler-background));
+    background: var(--c-scheduler-event-background-color, var(--c-scheduler-background-color));
     color: var(--c-scheduler-event-color);
-    border-radius: var(--c-scheduler-radius);
+    border-radius: var(--c-scheduler-border-radius);
     line-height: var(--c-scheduler-line-height);
     box-shadow: var(--c-scheduler-preview-shadow);
     pointer-events: none;
@@ -362,7 +362,7 @@
     white-space: nowrap;
   }
   &__month-cell--outside {
-    background: var(--c-scheduler-subtle-background);
+    background: var(--c-scheduler-subtle-background-color);
     color: var(--c-scheduler-muted-color);
   }
   &__timeline {
@@ -458,7 +458,7 @@
   position: sticky;
   inset-inline-start: 0;
   z-index: var(--c-scheduler-resource-z-index);
-  background: var(--c-scheduler-background);
+  background: var(--c-scheduler-background-color);
 }
 .c-scheduler__timeline-heading > span {
   padding: var(--c-scheduler-event-padding);
@@ -470,12 +470,12 @@
   height: 100%;
   display: flex;
   align-items: center;
-  background: var(--c-scheduler-background);
+  background: var(--c-scheduler-background-color);
   z-index: var(--c-scheduler-resource-z-index);
 }
 
 .c-scheduler .c-scheduler__cell--unavailable {
-  background: var(--c-scheduler-unavailable-background);
+  background: var(--c-scheduler-unavailable-background-color);
 }
 
 .c-scheduler__batch-toolbar {
@@ -514,7 +514,7 @@
   right: 0;
   pointer-events: none;
   z-index: var(--c-scheduler-preview-z-index);
-  background: var(--c-scheduler-selected-background);
+  background: var(--c-scheduler-selected-background-color);
   padding: var(--c-scheduler-event-padding);
 }
 

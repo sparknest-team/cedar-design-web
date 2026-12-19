@@ -181,7 +181,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 | `--c-switch-focus-width` | `2px` | 组件样式 |
 | `--c-switch-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-switch-gap` | `var(--c-sys-space-2)` | `inset-inline-start`, `padding-inline` |
-| `--c-switch-handle-background` | `var(--c-sys-color-surface-default)` | `background`, `color` |
+| `--c-switch-handle-background-color` | `var(--c-sys-color-surface-default)` | `background`, `color` |
 | `--c-switch-handle-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-switch-handle-size` | `16px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--c-switch-height` | `24px` | `height` |
@@ -197,45 +197,45 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 | `--c-switch-size-lg-scale` | `1.2` | `font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--c-switch-size-sm-scale` | `0.8` | `font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--c-switch-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `border-color`, `color` |
-| `--c-switch-status-danger-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-danger-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-danger-handle-color` | `var(--c-switch-status-danger-color)` | `color` |
 | `--c-switch-status-danger-text-color` | `var(--c-sys-color-content-on-danger)` | `color` |
 | `--c-switch-status-default-color` | `var(--c-sys-color-status-default)` | `background`, `border-color`, `color` |
-| `--c-switch-status-default-handle-background` | `var(--c-switch-handle-background)`<br>`var(--c-sys-color-surface-default)` (`:root[cedar-theme='dark']`) | `background` |
+| `--c-switch-status-default-handle-background-color` | `var(--c-switch-handle-background-color)`<br>`var(--c-sys-color-surface-default)` (`:root[cedar-theme='dark']`) | `background` |
 | `--c-switch-status-default-handle-color` | `var(--c-switch-status-default-color)`<br>`var(--c-sys-color-content-primary)` (`:root[cedar-theme='dark']`) | `color` |
 | `--c-switch-status-default-text-color` | `var(--c-sys-color-content-on-default)` | `color` |
 | `--c-switch-status-info-color` | `var(--c-sys-color-status-info)` | `background`, `border-color`, `color` |
-| `--c-switch-status-info-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-info-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-info-handle-color` | `var(--c-switch-status-info-color)` | `color` |
 | `--c-switch-status-info-text-color` | `var(--c-sys-color-content-on-info)` | `color` |
 | `--c-switch-status-primary-color` | `var(--c-sys-color-action-primary)` | `background`, `border-color`, `color` |
-| `--c-switch-status-primary-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-primary-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-primary-handle-color` | `var(--c-switch-status-primary-color)` | `color` |
 | `--c-switch-status-primary-text-color` | `var(--c-sys-color-content-on-action)` | `color` |
 | `--c-switch-status-secondary-color` | `var(--c-sys-color-status-secondary)` | `background`, `border-color`, `color` |
-| `--c-switch-status-secondary-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-secondary-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-secondary-handle-color` | `var(--c-switch-status-secondary-color)` | `color` |
 | `--c-switch-status-secondary-text-color` | `var(--c-sys-color-content-on-secondary)` | `color` |
 | `--c-switch-status-success-color` | `var(--c-sys-color-status-success)` | `background`, `border-color`, `color` |
-| `--c-switch-status-success-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-success-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-success-handle-color` | `var(--c-switch-status-success-color)` | `color` |
 | `--c-switch-status-success-text-color` | `var(--c-sys-color-content-on-success)` | `color` |
 | `--c-switch-status-tertiary-color` | `var(--c-sys-color-status-tertiary)` | `background`, `border-color`, `color` |
-| `--c-switch-status-tertiary-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-tertiary-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-tertiary-handle-color` | `var(--c-switch-status-tertiary-color)`<br>`var(--c-sys-color-content-secondary)` (`:root[cedar-theme='dark']`) | `color` |
 | `--c-switch-status-tertiary-text-color` | `var(--c-sys-color-content-on-tertiary)` | `color` |
 | `--c-switch-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `border-color`, `color` |
-| `--c-switch-status-warning-handle-background` | `var(--c-switch-handle-background)` | `background` |
+| `--c-switch-status-warning-handle-background-color` | `var(--c-switch-handle-background-color)` | `background` |
 | `--c-switch-status-warning-handle-color` | `var(--c-switch-status-warning-color)` | `color` |
 | `--c-switch-status-warning-text-color` | `var(--c-sys-color-content-on-warning)` | `color` |
 | `--c-switch-text-color` | `var(--c-sys-color-surface-default)` | `color` |
 | `--c-switch-tonal-handle-color` | `var(--c-sys-color-surface-default)` | `color` |
 | `--c-switch-tonal-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-switch-tonal-track-background` | `var(--c-sys-color-surface-muted)` | `background` |
-| `--c-switch-tonal-unchecked-handle-background` | `var(--c-sys-color-content-secondary)` | `background` |
-| `--c-switch-track-active-background` | `var(--c-sys-color-accent)` | `background`, `border-color` |
-| `--c-switch-track-background` | `var(--c-sys-color-content-secondary)` | `background` |
-| `--c-switch-track-error-background` | `var(--c-sys-color-content-danger)` | `background`, `border-color` |
+| `--c-switch-tonal-track-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
+| `--c-switch-tonal-unchecked-handle-background-color` | `var(--c-sys-color-content-secondary)` | `background` |
+| `--c-switch-track-active-background-color` | `var(--c-sys-color-accent)` | `background`, `border-color` |
+| `--c-switch-track-background-color` | `var(--c-sys-color-content-secondary)` | `background` |
+| `--c-switch-track-error-background-color` | `var(--c-sys-color-content-danger)` | `background`, `border-color` |
 | `--c-switch-width` | `40px` | `min-width` |
 
 </div>

@@ -1,15 +1,8 @@
 import type { PropType } from 'vue'
-import type { FieldRule } from '../form/types'
-import type {
-  FilterFormField,
-  FilterFormFieldMap,
-} from './types'
+import type { FormFieldRule } from '../form/types'
+import type { FilterFormField, FilterFormFieldMap } from './types'
 
-export type {
-  FilterFormField,
-  FilterFormFieldMap,
-  FilterFormFieldRegistration,
-} from './types'
+export type { FilterFormField, FilterFormFieldMap, FilterFormFieldRegistration } from './types'
 
 export const filterFormProps = {
   /**
@@ -39,7 +32,7 @@ export const filterFormProps = {
    * 表单校验规则，透传 Form
    */
   rules: {
-    type: Object as PropType<Record<string, FieldRule | FieldRule[]>>,
+    type: Object as PropType<Record<string, FormFieldRule | FormFieldRule[]>>,
   },
   /**
    * 默认是否折叠多余筛选项（可用 v-model:collapsed）

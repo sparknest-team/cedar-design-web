@@ -91,14 +91,14 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 
 | 事件名   | 说明             | 参数                  |
 | -------- | ---------------- | --------------------- |
-| `change` | 倒计时变化时触发 | `timeData: TimeData`  |
+| `change` | 倒计时变化时触发 | `timeData: CountdownTimeData`  |
 | `end`    | 倒计时结束时触发 | `-`                   |
 
 ### Countdown Slots
 
 | 插槽名    | 说明       | 参数                  |
 | --------- | ---------- | --------------------- |
-| `default` | 自定义内容 | `timeData: TimeData`  |
+| `default` | 自定义内容 | `timeData: CountdownTimeData`  |
 
 ### Countdown Methods
 
@@ -114,7 +114,7 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 import { Countdown, type CountdownProps, type CountdownInstance } from '@cedar-design/ui-vue'
 ```
 
-### TimeData
+### CountdownTimeData
 
 | 名称           | 说明     | 类型     |
 | -------------- | -------- | -------- |
@@ -127,7 +127,7 @@ import { Countdown, type CountdownProps, type CountdownInstance } from '@cedar-d
 组件导出以下类型定义
 
 ```ts
-import type { CountdownProps, CountdownInstance, TimeData } from '@cedar-design/ui-vue'
+import type { CountdownProps, CountdownInstance, CountdownTimeData } from '@cedar-design/ui-vue'
 ```
 
 ## CSS Variables

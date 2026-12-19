@@ -1,21 +1,34 @@
 import { withInstall } from '../_utils/global-config'
-import _Table from './table'
-import _Thead from './table-thead'
-import _Tbody from './table-tbody'
-import _Tr from './table-tr'
-import _Th from './table-th'
-import _Td from './table-td'
-import _Column from './table-column'
 import { tableProps } from './props'
+import _Table from './table'
+import _Column from './table-column'
+import _Tbody from './table-tbody'
+import _Td from './table-td'
+import _Th from './table-th'
+import _Thead from './table-thead'
+import _Tr from './table-tr'
 
-const Table: import('../_utils/global-config').ComponentWithInstall<typeof _Table & { Thead: typeof _Thead; Tbody: typeof _Tbody; Tr: typeof _Tr; Th: typeof _Th; Td: typeof _Td; Column: typeof _Column }> = withInstall(_Table, Object.assign(_Table, {
-  Thead: _Thead,
-  Tbody: _Tbody,
-  Tr: _Tr,
-  Th: _Th,
-  Td: _Td,
-  Column: _Column,
-}), { components: [_Table, _Thead, _Tbody, _Tr, _Th, _Td, _Column] })
+const Table: import('../_utils/global-config').ComponentWithInstall<
+  typeof _Table & {
+    Thead: typeof _Thead
+    Tbody: typeof _Tbody
+    Tr: typeof _Tr
+    Th: typeof _Th
+    Td: typeof _Td
+    Column: typeof _Column
+  }
+> = withInstall(
+  _Table,
+  Object.assign(_Table, {
+    Thead: _Thead,
+    Tbody: _Tbody,
+    Tr: _Tr,
+    Th: _Th,
+    Td: _Td,
+    Column: _Column,
+  }),
+  { components: [_Table, _Thead, _Tbody, _Tr, _Th, _Td, _Column] },
+)
 
 export type TableInstance = InstanceType<typeof _Table>
 export type TheadInstance = InstanceType<typeof _Thead>
@@ -27,7 +40,7 @@ export type TableColumnInstance = InstanceType<typeof _Column>
 
 export type {
   TablePaginationConfig,
-  TablePaginationScope,
+  TablePaginationSlotProps,
   TableData,
   TableSortable,
   TableFilterData,
@@ -42,7 +55,12 @@ export type {
   TableChangeExtra,
 } from './types'
 export type { TableExtraColumnConfig } from './extra-column'
-export { TABLE_EXTRA_COLUMN_KEY, resolveExtraColumnConfig, getExtraColumnWidth, DEFAULT_EXTRA_COLUMN_WIDTH } from './extra-column'
+export {
+  TABLE_EXTRA_COLUMN_KEY,
+  resolveExtraColumnConfig,
+  getExtraColumnWidth,
+  DEFAULT_EXTRA_COLUMN_WIDTH,
+} from './extra-column'
 
 export { _Thead as Thead, _Tbody as Tbody, _Tr as Tr, _Th as Th, _Td as Td, _Column as TableColumn }
 
@@ -62,4 +80,13 @@ export default Table
 export type TableProps = import('../_utils/public-props').CompatiblePublicProps<typeof import('./props').tableProps>
 
 export { defineTableConfig } from './typed-config'
-export type { TableDataPath, TypedTableRow, TypedTableRowKey, TypedTableColumn, TypedTableSortable, TypedTableFilterable, TypedTableExpandable, TypedTableConfig } from './typed-config'
+export type {
+  TableDataPath,
+  TypedTableRow,
+  TypedTableRowKey,
+  TypedTableColumn,
+  TypedTableSortable,
+  TypedTableFilterable,
+  TypedTableExpandable,
+  TypedTableConfig,
+} from './typed-config'
