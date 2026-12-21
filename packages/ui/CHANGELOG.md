@@ -1,5 +1,15 @@
 # @cedar-design/ui-vue
 
+## 1.10.1
+
+### Patch Changes
+
+- [#113](https://github.com/sparknest-team/cedar-design-web/pull/113) [`8432b10`](https://github.com/sparknest-team/cedar-design-web/commit/8432b10d330247031ddaa68f2cf66c6db5c80eef) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Pre-reserve root scrollbar padding before applying overflow hidden to prevent scroll position jumps.
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.10.1
+  - @cedar-design/shared-vue@1.10.1
+  - @cedar-design/use-vue@1.10.1
+
 ## 1.10.0
 
 ### Minor Changes
