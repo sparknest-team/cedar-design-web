@@ -6,7 +6,19 @@ import { parse, compileScript, compileTemplate } from '@vue/compiler-sfc'
 import { createPracticeWorkspace, projectError, usePracticeData } from '../../practices/__demos__/shared/usePracticeData.js'
 import { zhSideBar, enSideBar, componentSideBar } from '../configs/sidebar'
 import { zhNavBar } from '../configs/navbar/zh'
-const modes = ['dashboard', 'list', 'card', 'detail', 'form', 'result']
+const modes = [
+  'dashboard',
+  'list',
+  'card',
+  'detail',
+  'form',
+  'result',
+  'alarm',
+  'approval',
+  'warehouse',
+  'strategy',
+  'schedule',
+]
 
 test('project data remains consistent across filtering, creation, selection and reset', () => {
   const data = usePracticeData(createPracticeWorkspace())

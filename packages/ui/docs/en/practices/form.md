@@ -8,18 +8,15 @@ title: Multi-step project form
 
 ## When to use
 
-Use a multi-step form when a project request needs draft recovery and a budget review before submission. Validate required fields before advancing and allow a retry from the review step.
+Use a multi-step form when a project request needs draft recovery, owner and schedule assignment (`PeopleSelect`, `DateRange`), and a final budget review before submission.
 
-## Try the workflow
+## Best practices
 
-Continue with an empty name to see validation. Enter a name and owner, set the schedule and budget, and save a draft. Refresh this tab and restore it. At review, simulate a failed submission and retry. Open the new project from the success screen.
+- Validate required fields and domain rules before advancing to the next step.
+- Support explicit draft saving and draft recovery across refreshes, and keep inputs intact for in-place retry if submission fails.
 
 <demo src="../../practices/__demos__/form/basic.en-US.vue"></demo>
 
-## Use this example in a project
+## Implementation boundaries
 
-Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
-
-To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
-
-[Project details](/en/practices/detail/)
+Standalone Vue 3 SFC built exclusively with `@cedar-design/ui-vue`.

@@ -3,10 +3,15 @@ permalink: /practices/
 title: 最佳实践
 ---
 
-# 最佳实践
+# 业务场景与最佳实践
+
+基于真实中后台与运维业务提炼的 **11 类高频页面范式**（6 类通用基础场景 + 5 类核心业务场景），全部采用 Cedar 最新组件体系与精简 `<script setup>` 范式构建。
 
 <demo src="./__demos__/overview.vue"></demo>
 
-参考页面的信息分组与操作流程，界面全部由本库组件实现，不引入 Ant Design、Arco 或 TDesign 的组件和样式。
+## 核心设计准则
 
-参考：[Ant Design 表单页面设计](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。
+1. **优先使用高阶语义组件**：筛选栏统一使用 `FilterForm`，内容分区使用 `Section` / `Paper`，左右分栏使用 `Split`，人员指派使用 `PeopleSelect`，排班排期使用 `Scheduler`，避免手写繁琐布局。
+2. **浮层边界清晰**：3 个字段以内的轻量确认或单步录入用 `Dialog`；含多分组表单、流转时间线或关联明细的上下文处置统一用 `Drawer`。
+3. **状态闭环完备**：列表、详情与表单均需显式覆盖筛选空态（`Empty`）、提交防重、二次确认（`Popconfirm`）及 403/失败恢复（`Result`）。
+4. **双端同源心智**：与移动端 Maple 共享同一套 11 类业务场景分类与语义状态，桌面端聚焦批量治理与多维配置，移动端聚焦现场处置与触控流转。

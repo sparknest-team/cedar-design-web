@@ -1,306 +1,198 @@
 <script setup>
-import { computed, ref } from "vue";
-import { usePracticeData, projectError } from "../shared/usePracticeData.js";
-import { usePracticeNavigation } from "../shared/usePracticeNavigation.js";
-const data = usePracticeData();
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data;
-const { route, go, href } = usePracticeNavigation();
-const required = [
-  { required: true, whitespace: true, message: "此项不能为空" },
-];
-const money = (value) =>
-  Number(value).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
-const columns = [
-  { title: "项目 / 编号", slotName: "project" },
-  { title: "负责人", dataIndex: "owner" },
-  { title: "进度与状态", slotName: "state" },
-  { title: "预算", slotName: "budget" },
-  { title: "截止日期", dataIndex: "dueDate" },
-  { title: "操作", slotName: "actions" },
-];
+import { computed, reactive, ref } from 'vue'
+import { Input, Message, Select } from '@cedar-design/ui-vue'
+
+const filter = ref({ keyword: '', region: undefined, status: undefined })
+const applied = ref({ keyword: '', region: undefined, status: undefined })
+const selected = ref([])
+const page = ref(1)
+const drawerOpen = ref(false)
+const colMgrOpen = ref(false)
+
+const rows = ref([
+  { key: 'ST-201', name: '上海虹桥枢纽换电站', region: '华东', owner: '孟帅', bays: 21, status: '运行中' },
+  { key: 'ST-202', name: '苏州工业园超充站', region: '华东', owner: '吴甲明', bays: 12, status: '建设中' },
+  { key: 'ST-203', name: '深圳湾科技园换电站', region: '华南', owner: '陈琳', bays: 21, status: '运行中' },
+  { key: 'ST-204', name: '广州琶洲会展超充站', region: '华南', owner: '孟帅', bays: 16, status: '维护中' },
+  { key: 'ST-205', name: '杭州未来科技城站', region: '华东', owner: '陈琳', bays: 21, status: '运行中' },
+])
+
+const fields = [
+  { component: Input, field: 'keyword', label: '关键词', props: { placeholder: '站名 / 编号 / 负责人', clearable: true } },
+  {
+    component: Select,
+    field: 'region',
+    label: '所属区域',
+    props: { clearable: true, placeholder: '全部区域', options: [{ label: '华东', value: '华东' }, { label: '华南', value: '华南' }] },
+  },
+  {
+    component: Select,
+    field: 'status',
+    label: '运行状态',
+    props: {
+      clearable: true,
+      placeholder: '全部状态',
+      options: [{ label: '运行中', value: '运行中' }, { label: '建设中', value: '建设中' }, { label: '维护中', value: '维护中' }],
+    },
+  },
+]
+
+const allColumns = [
+  { title: '编号', dataIndex: 'key' },
+  { title: '场站名称', dataIndex: 'name' },
+  { title: '区域', dataIndex: 'region' },
+  { title: '负责人', dataIndex: 'owner' },
+  { title: '仓位/终端数', dataIndex: 'bays' },
+  { title: '状态', slotName: 'status' },
+  { title: '操作', slotName: 'actions' },
+]
+const visibleKeys = ref(['key', 'name', 'region', 'owner', 'bays', 'status', 'actions'])
+const columns = computed(() => allColumns.filter((col) => visibleKeys.value.includes(col.dataIndex || col.slotName)))
+
+const filtered = computed(() =>
+  rows.value.filter((row) => {
+    const kw = applied.value.keyword?.trim()
+    const hitKw = !kw || [row.key, row.name, row.owner].some((v) => v.includes(kw))
+    const hitRegion = !applied.value.region || row.region === applied.value.region
+    const hitStatus = !applied.value.status || row.status === applied.value.status
+    return hitKw && hitRegion && hitStatus
+  }),
+)
+const pageRows = computed(() => filtered.value.slice((page.value - 1) * 4, page.value * 4))
+
+const draft = reactive({ key: '', name: '', region: '华东', owner: '孟帅', bays: 16, status: '建设中' })
+
+function search() {
+  applied.value = { ...filter.value }
+  page.value = 1
+  selected.value = []
+}
+function reset() {
+  filter.value = { keyword: '', region: undefined, status: undefined }
+  search()
+}
+function openEdit(row) {
+  Object.assign(draft, row || { key: '', name: '', region: '华东', owner: '孟帅', bays: 16, status: '建设中' })
+  drawerOpen.value = true
+}
+function saveRow() {
+  if (!draft.name.trim()) return Message.warning('请输入场站名称')
+  if (draft.key) {
+    const target = rows.value.find((r) => r.key === draft.key)
+    if (target) Object.assign(target, draft)
+  } else {
+    rows.value.unshift({ ...draft, key: `ST-${200 + rows.value.length + 1}` })
+  }
+  drawerOpen.value = false
+  Message.success('台账已保存')
+}
+function batchOnline() {
+  rows.value.forEach((r) => {
+    if (selected.value.includes(r.key)) r.status = '运行中'
+  })
+  Message.success(`已批量上线 ${selected.value.length} 座场站`)
+  selected.value = []
+}
+function removeRow(key) {
+  rows.value = rows.value.filter((r) => r.key !== key)
+  Message.info(`已归档 ${key}`)
+}
+function handleMore(val) {
+  if (val === 'csv') Message.success(`已导出当前筛选的 ${filtered.value.length} 条记录`)
+  if (val === 'cols') colMgrOpen.value = true
+}
 </script>
+
 <template>
-  <c-space class="practice-page" direction="column" block size="lg"
-    ><c-page-header
-      title="项目管理"
-      subtitle="统一查询、编辑、交付与归档的项目台账"
-      :show-back="false"
-      ><template #extra
-        ><c-space wrap
-          ><c-button @click="exportCsv">导出查询结果</c-button
-          ><c-button @click="reset">重置工作区</c-button
-          ><c-button status="primary" @click="startCreate"
-            >快速新建</c-button
-          ></c-space
-        ></template
-      ></c-page-header
-    ><c-space wrap size="sm"
-      ><c-button @click="go('dashboard')">工作台</c-button
-      ><c-button @click="go('list')">项目列表</c-button
-      ><c-button @click="go('card')">卡片视图</c-button
-      ><c-button status="primary" @click="go('form')"
-        >创建申请</c-button
-      ></c-space
-    ><c-typography-paragraph
-      >本地演示工作区 ·
-      各页面共享数据，刷新保留本次会话。归档可恢复，重置会还原整个工作区。</c-typography-paragraph
-    ><c-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
-      ><c-grid-item
-        ><c-card
-          ><c-statistic
-            title="在管项目"
-            :value="projects.length" /></c-card></c-grid-item
-      ><c-grid-item
-        ><c-card
-          ><c-statistic title="已交付" :value="done" /></c-card></c-grid-item
-      ><c-grid-item
-        ><c-card
-          ><c-statistic
-            title="逾期待处理"
-            :value="overdue" /></c-card></c-grid-item
-      ><c-grid-item
-        ><c-card
-          ><c-statistic
-            title="预算合计（元）"
-            :value="budget"
-            show-group-separator /></c-card></c-grid-item></c-grid
-    ><c-card title="项目筛选"
-      ><c-form :model="query" layout="vertical" @submit="search"
-        ><c-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
-          ><c-grid-item
-            ><c-form-item label="关键词"
-              ><c-input
-                v-model="query.keyword"
-                placeholder="项目、编号、负责人或类型"
-                edit-mode="direct"
-                clearable /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="项目状态"
-              ><c-select
-                v-model="query.status"
-                :options="statusOptions"
-                edit-mode="direct" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="业务类型"
-              ><c-select
-                v-model="query.category"
-                :options="categoryOptions"
-                edit-mode="direct" /></c-form-item></c-grid-item></c-grid
-        ><c-space wrap
-          ><c-checkbox v-model="query.archived" edit-mode="direct"
-            >查看已归档项目</c-checkbox
-          ><c-checkbox v-model="query.favorites" edit-mode="direct"
-            >仅看收藏</c-checkbox
-          ><c-button html-type="submit" status="primary">查询项目</c-button
-          ><c-button @click="clear">清空筛选</c-button></c-space
-        ></c-form
-      ></c-card
-    ><c-card title="项目台账"
-      ><template #title-action
-        ><c-space wrap
-          ><c-button
-            :disabled="!selected.length || applied.archived"
-            @click="finishSelected"
-            >交付选中（{{ selected.length }}）</c-button
-          ><c-button
-            :disabled="!selected.length || applied.archived"
-            @click="requestArchive([...selected])"
-            >归档选中</c-button
-          ></c-space
-        ></template
-      ><c-table
-        :columns="columns"
-        :data="pageRows"
-        :pagination="false"
-        row-key="key"
-        v-model:selected-keys="selected"
-        :row-selection="{ type: 'checkbox', showCheckedAll: true }"
-        ><template #project="{ record }"
-          ><c-space direction="column" size="xs"
-            ><c-link
-              :href="href('detail', { project: record.key })"
-              @click.prevent="go('detail', { project: record.key })"
-              >{{ record.name }}</c-link
-            ><c-tag>{{ record.key }} · {{ record.category }}</c-tag></c-space
-          ></template
-        ><template #state="{ record }"
-          ><c-space direction="column" block size="xs"
-            ><c-tag
-              :status="record.status === '已完成' ? 'success' : 'primary'"
-              >{{ record.status }}</c-tag
-            ><c-progress :percent="record.progress" /></c-space></template
-        ><template #budget="{ record }">{{ money(record.budget) }} 元</template
-        ><template #actions="{ record }"
-          ><c-space wrap
-            ><c-button size="sm" @click="go('detail', { project: record.key })"
-              >详情</c-button
-            ><c-button
-              v-if="!record.archived"
-              size="sm"
-              @click="startEdit(record)"
-              >编辑</c-button
-            ><c-button
-              v-if="!record.archived"
-              size="sm"
-              :disabled="record.status === '已完成'"
-              @click="finish(record)"
-              >交付</c-button
-            ><c-button v-if="record.archived" size="sm" @click="restore(record)"
-              >恢复</c-button
-            ><c-button v-else size="sm" @click="requestArchive([record.key])"
-              >归档</c-button
-            ></c-space
-          ></template
-        ></c-table
-      ><c-empty
-        v-if="!filtered.length"
-        description="没有匹配项目，清空筛选可恢复结果" /><template #footer
-        ><c-pagination
-          v-model="current"
-          :total="filtered.length"
-          :page-size="4" /></template></c-card
-    ><c-typography-paragraph role="status" aria-live="polite">{{
-      notice
-    }}</c-typography-paragraph
-    ><c-dialog
-      v-model:open="createOpen"
-      :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-      :footer="false"
-      :unmount-on-close="true"
-      ><c-form :model="draft" layout="vertical" @submit="create"
-        ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><c-grid-item
-            ><c-form-item
-              label="项目名称"
-              field="name"
-              :rules="required"
-              feedback
-              ><c-input
-                v-model="draft.name"
-                edit-mode="direct"
-                placeholder="项目名称" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item
-              label="负责人"
-              field="owner"
-              :rules="required"
-              feedback
-              ><c-input
-                v-model="draft.owner"
-                edit-mode="direct"
-                placeholder="负责人" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="业务类型" field="category"
-              ><c-select
-                v-model="draft.category"
-                :options="categories"
-                edit-mode="direct" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="优先级" field="priority"
-              ><c-select
-                v-model="draft.priority"
-                :options="priorities"
-                edit-mode="direct" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="开始日期" field="startDate"
-              ><c-date
-                v-model="draft.startDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="direct" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="截止日期" field="dueDate"
-              ><c-date
-                v-model="draft.dueDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="direct" /></c-form-item></c-grid-item
-          ><c-grid-item
-            ><c-form-item label="项目预算（元）" field="budget"
-              ><c-input-number
-                v-model="draft.budget"
-                :min="0"
-                :precision="2"
-                edit-mode="direct" /></c-form-item></c-grid-item></c-grid
-        ><c-form-item label="项目说明" field="description"
-          ><c-textarea
-            v-model="draft.description"
-            edit-mode="direct"
-            placeholder="项目目标、交付物和验收要求" /></c-form-item
-        ><c-space wrap
-          ><c-button html-type="submit" status="primary">{{
-            editingKey ? "保存项目" : "创建项目"
-          }}</c-button
-          ><c-button @click="createOpen = false">取消</c-button></c-space
-        ><c-typography-paragraph role="status" aria-live="polite">{{
-          notice
-        }}</c-typography-paragraph></c-form
-      ></c-dialog
-    ><c-dialog v-model:open="archiveOpen" title="确认归档项目" :footer="false"
-      ><c-space direction="column" block
-        ><c-typography-paragraph
-          >将归档所选项目。项目、任务和操作记录会保留，可在“已归档”筛选中恢复。</c-typography-paragraph
-        ><c-space wrap
-          ><c-button status="warning" @click="confirmArchive">确认归档</c-button
-          ><c-button @click="archiveOpen = false">取消归档</c-button></c-space
-        ></c-space
-      ></c-dialog
-    ></c-space
-  >
+  <c-space direction="column" block size="lg">
+    <c-page-header title="场站资产台账" subtitle="FilterForm 组合筛选、批量运维与抽屉编辑" :show-back="false">
+      <template #extra>
+        <c-split-button placement="bottom-end" @click="openEdit()" @select="handleMore">
+          新建场站
+          <template #content>
+            <c-menu-option label="导出筛选 CSV" value="csv" />
+            <c-menu-option label="显示列配置" value="cols" />
+          </template>
+        </c-split-button>
+      </template>
+    </c-page-header>
+
+    <c-card>
+      <c-filter-form v-model="filter" :fields="fields" :collapsible="false">
+        <template #actions>
+          <c-button variant="outline" @click="reset">重置</c-button>
+          <c-button status="primary" variant="default" @click="search">查询</c-button>
+        </template>
+      </c-filter-form>
+    </c-card>
+
+    <c-section :title="`查询结果 (${filtered.length})`">
+      <template #extra>
+        <c-button size="sm" :disabled="!selected.length" @click="batchOnline">
+          批量设为运行中 ({{ selected.length }})
+        </c-button>
+      </template>
+      <c-card>
+        <c-table
+          v-model:selected-keys="selected"
+          row-key="key"
+          :columns="columns"
+          :data="pageRows"
+          :pagination="false"
+          :row-selection="{ type: 'checkbox', showCheckedAll: true }"
+        >
+          <template #status="{ record }">
+            <c-tag :color="record.status === '运行中' ? 'green' : record.status === '维护中' ? 'orange' : 'blue'">
+              {{ record.status }}
+            </c-tag>
+          </template>
+          <template #actions="{ record }">
+            <c-space>
+              <c-button size="sm" variant="outline" @click="openEdit(record)">编辑</c-button>
+              <c-popconfirm content="确认归档该场站吗？" @confirm="removeRow(record.key)">
+                <c-button size="sm" status="danger" variant="outline">归档</c-button>
+              </c-popconfirm>
+            </c-space>
+          </template>
+        </c-table>
+        <c-empty v-if="!filtered.length" description="暂无匹配场站，请清空筛选重试" />
+        <template #footer>
+          <c-pagination v-model="page" :total="filtered.length" :page-size="4" />
+        </template>
+      </c-card>
+    </c-section>
+
+    <c-dialog v-model:open="colMgrOpen" title="自定义显示列" @confirm="colMgrOpen = false">
+      <c-checkbox-group
+        v-model="visibleKeys"
+        :options="[
+          { label: '编号', value: 'key', disabled: true },
+          { label: '场站名称', value: 'name', disabled: true },
+          { label: '区域', value: 'region' },
+          { label: '负责人', value: 'owner' },
+          { label: '仓位/终端数', value: 'bays' },
+          { label: '状态', value: 'status' },
+          { label: '操作', value: 'actions', disabled: true },
+        ]"
+      />
+    </c-dialog>
+
+    <c-drawer v-model:open="drawerOpen" :width="400" @confirm="saveRow" unmount-on-close>
+      <template #title>{{ draft.key ? `编辑 ${draft.key}` : '新建场站' }}</template>
+      <c-form :model="draft" layout="vertical">
+        <c-form-item label="场站名称" required>
+          <c-input v-model="draft.name" placeholder="请输入场站名称" />
+        </c-form-item>
+        <c-form-item label="所属区域">
+          <c-select v-model="draft.region" :options="[{ label: '华东', value: '华东' }, { label: '华南', value: '华南' }]" />
+        </c-form-item>
+        <c-form-item label="负责人">
+          <c-input v-model="draft.owner" />
+        </c-form-item>
+        <c-form-item label="终端数量">
+          <c-input-number v-model="draft.bays" :min="1" :max="60" />
+        </c-form-item>
+      </c-form>
+    </c-drawer>
+  </c-space>
 </template>
-<style scoped>
-.practice-page {
-  width: 100%;
-  min-width: 0;
-}
-.practice-page :deep(.c-grid-item) {
-  min-width: 0;
-}
-.practice-page :deep(.c-grid) {
-  width: 100%;
-}
-.practice-page :deep(.c-space__item) {
-  min-width: 0;
-}
-</style>
