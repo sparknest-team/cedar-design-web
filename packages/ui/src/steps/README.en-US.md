@@ -68,7 +68,7 @@ content-placement shares side vocabulary and spelling, not an identical set acro
 
 - `status`: Selects the semantic state.
 
-<demo src="./__demos__/vertical.vue"></demo>
+<demo src="./__demos__/vertical.en-US.vue"></demo>
 
 ## Content and presentation
 
