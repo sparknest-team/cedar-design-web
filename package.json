@@ -71,7 +71,7 @@
     "@sparknest/design-tokens-vue": "^1.17.0",
     "@sparknest/theme-contract-vue": "^1.17.0",
     "@sparknest/ui-build-vue": "^1.17.0",
-    "@sparknest/ui-doc-preview-vue": "^1.17.0",
+    "@sparknest/ui-doc-preview-vue": "^1.17.1",
     "@vue/compiler-sfc": "catalog:",
     "@vue/server-renderer": "catalog:",
     "nano-staged": "^1.0.2",
