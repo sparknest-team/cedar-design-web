@@ -1,25 +1,22 @@
 ---
 permalink: /en/practices/list/
 lang: en-US
-title: Project list
+title: Query list
 ---
 
-# Project list
+# Query list
 
 ## When to use
 
-Use a searchable list when operators need to find records by several criteria and act on the results. Keep the draft filters, applied filters and selected rows separate so that each batch action has a clear scope.
+Use a query list when operators filter large ledgers with `FilterForm`, run bulk actions on selected rows, customize visible columns, export filtered CSV records, and edit items in a context `Drawer`.
 
-## Try the workflow
+## Best practices
 
-Search by project name, owner or ID and combine category and status filters. Edit a project, select multiple rows and archive them. Turn on “Show archived projects”, search again and restore a record. CSV export includes the filtered results across all pages.
+- Separate actions targeting **selected rows** (show selected count) from actions targeting **all filtered results** (such as CSV export).
+- Resetting filters should return pagination to page 1 and clear stale cross-filter selections.
 
 <demo src="../../practices/__demos__/list/basic.en-US.vue"></demo>
 
-## Use this example in a project
+## Implementation boundaries
 
-Copy the demo source into a Vue 3 single-file component with `@cedar-design/ui-vue` installed. It includes its component imports, styles, sample records and interaction logic. Data is local to this browser tab and survives a refresh when session storage is available.
-
-To connect the six examples, mount them at their corresponding `/en/practices/<scenario>/` paths or adapt the navigation helper to your routes. Replace the sample persistence with your application's data service when integrating real records.
-
-[Project details](/en/practices/detail/)
+Standalone Vue 3 SFC built exclusively with `@cedar-design/ui-vue`.

@@ -52,8 +52,9 @@ export default defineComponent({
       ['arrow', 'navigation'].includes(props.type) ? 'horizontal' : props.orientation,
     )
     const contentPlacement = computed(() => {
-      if (props.type === 'dot') return orientation.value === 'vertical' ? 'right' : 'bottom'
-      if (props.type === 'navigation') return 'right'
+      if (orientation.value === 'vertical') return 'right'
+      if (props.type === 'dot') return 'bottom'
+      if (['arrow', 'navigation'].includes(props.type)) return 'right'
       return props.contentPlacement
     })
     const size = computed(() => props.size)

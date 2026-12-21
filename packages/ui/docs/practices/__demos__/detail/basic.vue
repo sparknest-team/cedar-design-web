@@ -1,298 +1,107 @@
 <script setup>
-import { computed, ref } from "vue";
-import { usePracticeData, projectError } from "../shared/usePracticeData.js";
-import { usePracticeNavigation } from "../shared/usePracticeNavigation.js";
-const data = usePracticeData();
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data;
-const { route, go, href } = usePracticeNavigation();
-const required = [
-  { required: true, whitespace: true, message: "此项不能为空" },
-];
-const money = (value) =>
-  Number(value).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
-const project = computed(() =>
-  rows.value.find(
-    (row) => row.key === (route.query.project || projects.value[0]?.key),
-  ),
-);
-const noteText = ref("");
-const projectEvents = computed(() =>
-  activity.value.filter((event) => event.project === project.value?.key),
-);
-const info = computed(() =>
-  project.value
-    ? [
-        { label: "项目编号", value: project.value.key },
-        { label: "负责人", value: project.value.owner },
-        { label: "业务类型", value: project.value.category },
-        { label: "优先级", value: project.value.priority },
-        { label: "开始日期", value: project.value.startDate },
-        { label: "截止日期", value: project.value.dueDate },
-        { label: "预算", value: money(project.value.budget) + " 元" },
-        {
-          label: "当前状态",
-          value: project.value.archived ? "已归档" : project.value.status,
-        },
-      ]
-    : [],
-);
-function addNote() {
-  if (workspace.note(project.value, noteText.value)) {
-    noteText.value = "";
-    notice.value = "跟进已添加到项目记录和工作台动态。";
+import { computed, ref } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
+
+const stageNames = ['单据创建', '出库核验', '在途运输', '场站签收']
+const step = ref(2)
+const archived = ref(false)
+const noteText = ref('')
+
+const meta = [
+  { label: '单据编号', value: 'BAT-2026-0892' },
+  { label: '电池包规格', value: '100kWh 长续航电池包' },
+  { label: '当前持有人', value: '孟帅（华东运维组）' },
+  { label: '调出仓库', value: '上海嘉定中心仓' },
+  { label: '目标场站', value: '苏州工业园换电站' },
+  { label: '预计送达', value: '2026-12-22 18:00' },
+]
+
+const checks = ref([
+  { id: 'c1', label: 'BMS 固件版本一致性校验通过', done: true },
+  { id: 'c2', label: '电芯压差与绝缘阻抗检测合格', done: true },
+  { id: 'c3', label: '防震锁扣与运输铅封拍照归档', done: false },
+])
+
+const logs = ref([
+  { time: '14:20', text: '吴甲明 完成电芯绝缘阻抗出库复检' },
+  { time: '11:05', text: '孟帅 创建电池调拨流转单 BAT-2026-0892' },
+])
+
+const allChecked = computed(() => checks.value.every((c) => c.done))
+
+function toggleCheck(item, val) {
+  item.done = val
+  logs.value.unshift({ time: '刚刚', text: `${val ? '完成' : '撤回'}核验项：${item.label}` })
+}
+function advanceStep() {
+  if (!allChecked.value) return Message.warning('请先完成全部出库核验清单')
+  if (step.value < 4) {
+    step.value += 1
+    logs.value.unshift({ time: '刚刚', text: `流程推进至「${stageNames[step.value - 1]}」` })
+    Message.success(`已推进至：${stageNames[step.value - 1]}`)
   }
 }
-const timeLabel = (value) => new Date(value).toLocaleString("zh-CN");
+function addNote() {
+  if (!noteText.value.trim()) return
+  logs.value.unshift({ time: '刚刚', text: `跟进备注：${noteText.value.trim()}` })
+  noteText.value = ''
+}
 </script>
+
 <template>
-  <c-space class="practice-page" direction="column" block size="lg"
-    ><c-result
-      v-if="!project"
-      status="404"
-      title="项目不存在"
-      subtitle="该项目可能已重置或编号无效"
-      ><template #extra
-        ><c-button @click="go('list')">返回项目列表</c-button></template
-      ></c-result
-    ><template v-else
-      ><c-page-header
-        title="项目业务详情"
-        subtitle="项目资料、任务清单和操作记录在所有页面同步"
-        :show-back="false"
-        ><template #extra
-          ><c-space wrap
-            ><c-button v-if="!project.archived" @click="startEdit(project)"
-              >编辑项目</c-button
-            ><c-button
-              v-if="!project.archived"
-              :disabled="project.status === '已完成'"
-              status="primary"
-              @click="finish(project)"
-              >完成交付</c-button
-            ><c-button v-if="project.archived" @click="restore(project)"
-              >恢复项目</c-button
-            ><c-button v-else @click="requestArchive([project.key])"
-              >归档项目</c-button
-            ></c-space
-          ></template
-        ></c-page-header
-      ><c-space wrap size="sm"
-        ><c-button @click="go('dashboard')">工作台</c-button
-        ><c-button @click="go('list')">项目列表</c-button
-        ><c-button @click="go('card')">卡片视图</c-button
-        ><c-button status="primary" @click="go('form')"
-          >创建申请</c-button
-        ></c-space
-      ><c-card
-        :title="project.name"
-        :subtitle="project.key"
-        :description="project.description"
-        ><template #title-action
-          ><c-tag>{{
-            project.archived ? "已归档" : project.status
-          }}</c-tag></template
-        ><c-progress :percent="project.progress" /><c-steps
-          :model-value="
-            project.status === '已完成'
-              ? 3
-              : project.status === '进行中'
-                ? 2
-                : 1
-          "
-          ><c-step>项目创建</c-step><c-step>执行交付</c-step
-          ><c-step>交付完成</c-step></c-steps
-        ></c-card
-      ><c-tabs default-value="info"
-        ><c-tab-pane name="info" title="基本资料"
-          ><c-card title="项目资料"
-            ><c-descriptions
-              :data="info"
-              :column="{ xs: 1, md: 2 }"
-              bordered /></c-card></c-tab-pane
-        ><c-tab-pane name="tasks" title="任务清单"
-          ><c-card title="交付任务"
-            ><c-space direction="column" block
-              ><c-checkbox
-                v-for="task in project.tasks"
-                :key="task.key"
-                :model-value="task.done"
-                :disabled="project.archived"
-                @update:model-value="
-                  (checked) => workspace.toggleTask(project, task.key, checked)
-                "
-                >{{ task.title }}</c-checkbox
-              ></c-space
-            ></c-card
-          ></c-tab-pane
-        ><c-tab-pane name="history" title="操作记录"
-          ><c-card title="项目动态"
-            ><c-space direction="column" block
-              ><c-typography-paragraph
-                v-for="event in projectEvents"
-                :key="event.key"
-                >{{ timeLabel(event.at) }} ·
-                {{ event.text }}</c-typography-paragraph
-              ><c-empty
-                v-if="!projectEvents.length"
-                description="项目尚无新增记录" /></c-space></c-card></c-tab-pane></c-tabs
-      ><c-card title="新增跟进"
-        ><c-form layout="vertical"
-          ><c-form-item label="跟进内容"
-            ><c-textarea
-              v-model="noteText"
-              placeholder="记录当前进展、风险或下一步计划"
-              :disabled="project.archived"
-              edit-mode="direct" /></c-form-item></c-form
-        ><c-button
-          status="primary"
-          :disabled="!noteText.trim() || project.archived"
-          @click="addNote"
-          >添加跟进</c-button
-        ></c-card
-      ><c-typography-paragraph role="status" aria-live="polite">{{
-        notice
-      }}</c-typography-paragraph
-      ><c-dialog
-        v-model:open="createOpen"
-        :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-        :footer="false"
-        :unmount-on-close="true"
-        ><c-form :model="draft" layout="vertical" @submit="create"
-          ><c-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-            ><c-grid-item
-              ><c-form-item
-                label="项目名称"
-                field="name"
-                :rules="required"
-                feedback
-                ><c-input
-                  v-model="draft.name"
-                  edit-mode="direct"
-                  placeholder="项目名称" /></c-form-item></c-grid-item
-            ><c-grid-item
-              ><c-form-item
-                label="负责人"
-                field="owner"
-                :rules="required"
-                feedback
-                ><c-input
-                  v-model="draft.owner"
-                  edit-mode="direct"
-                  placeholder="负责人" /></c-form-item></c-grid-item
-            ><c-grid-item
-              ><c-form-item label="业务类型" field="category"
-                ><c-select
-                  v-model="draft.category"
-                  :options="categories"
-                  edit-mode="direct" /></c-form-item></c-grid-item
-            ><c-grid-item
-              ><c-form-item label="优先级" field="priority"
-                ><c-select
-                  v-model="draft.priority"
-                  :options="priorities"
-                  edit-mode="direct" /></c-form-item></c-grid-item
-            ><c-grid-item
-              ><c-form-item label="开始日期" field="startDate"
-                ><c-date
-                  v-model="draft.startDate"
-                  value-format="YYYY-MM-DD"
-                  edit-mode="direct" /></c-form-item></c-grid-item
-            ><c-grid-item
-              ><c-form-item label="截止日期" field="dueDate"
-                ><c-date
-                  v-model="draft.dueDate"
-                  value-format="YYYY-MM-DD"
-                  edit-mode="direct" /></c-form-item></c-grid-item
-            ><c-grid-item
-              ><c-form-item label="项目预算（元）" field="budget"
-                ><c-input-number
-                  v-model="draft.budget"
-                  :min="0"
-                  :precision="2"
-                  edit-mode="direct" /></c-form-item></c-grid-item></c-grid
-          ><c-form-item label="项目说明" field="description"
-            ><c-textarea
-              v-model="draft.description"
-              edit-mode="direct"
-              placeholder="项目目标、交付物和验收要求" /></c-form-item
-          ><c-space wrap
-            ><c-button html-type="submit" status="primary">{{
-              editingKey ? "保存项目" : "创建项目"
-            }}</c-button
-            ><c-button @click="createOpen = false">取消</c-button></c-space
-          ><c-typography-paragraph role="status" aria-live="polite">{{
-            notice
-          }}</c-typography-paragraph></c-form
-        ></c-dialog
-      ><c-dialog v-model:open="archiveOpen" title="确认归档项目" :footer="false"
-        ><c-space direction="column" block
-          ><c-typography-paragraph
-            >将归档所选项目。项目、任务和操作记录会保留，可在“已归档”筛选中恢复。</c-typography-paragraph
-          ><c-space wrap
-            ><c-button status="warning" @click="confirmArchive"
-              >确认归档</c-button
-            ><c-button @click="archiveOpen = false">取消归档</c-button></c-space
-          ></c-space
-        ></c-dialog
-      ></template
-    ></c-space
-  >
+  <c-space direction="column" block size="lg">
+    <c-page-header title="电池流转单详情" subtitle="BAT-2026-0892 · 100kWh 资产跨仓调拨" :show-back="false">
+      <template #extra>
+        <c-space>
+          <c-tag :color="archived ? 'gray' : step === 4 ? 'green' : 'brand'">
+            {{ archived ? '已归档' : step === 4 ? '已签收' : stageNames[step - 1] }}
+          </c-tag>
+          <c-button status="primary" variant="default" :disabled="archived || step >= 4" @click="advanceStep">推进下一阶段</c-button>
+          <c-popconfirm content="归档后单据转为只读，确认归档？" @confirm="archived = true">
+            <c-button variant="outline" :disabled="archived">归档单据</c-button>
+          </c-popconfirm>
+        </c-space>
+      </template>
+    </c-page-header>
+
+    <c-card>
+      <c-steps :model-value="step" :status="step === 4 ? 'finish' : 'process'">
+        <c-step description="调拨立项">单据创建</c-step>
+        <c-step description="安全检测">出库核验</c-step>
+        <c-step description="干线物流">在途运输</c-step>
+        <c-step description="入站上架">场站签收</c-step>
+      </c-steps>
+    </c-card>
+
+    <c-section title="基础档案">
+      <c-card>
+        <c-descriptions :data="meta" :column="{ xs: 1, md: 3 }" />
+      </c-card>
+    </c-section>
+
+    <c-card>
+      <c-tabs default-value="checks" tab-list-aria-label="详情子模块">
+        <c-tab-pane name="checks" title="出库安全核验">
+          <c-list>
+            <c-list-item v-for="item in checks" :key="item.id">
+              <c-checkbox :model-value="item.done" :disabled="archived" @change="(v) => toggleCheck(item, v)">
+                {{ item.label }}
+              </c-checkbox>
+            </c-list-item>
+          </c-list>
+        </c-tab-pane>
+        <c-tab-pane name="logs" title="审计与流转记录">
+          <c-space direction="column" block size="md">
+            <c-space>
+              <c-input v-model="noteText" placeholder="添加现场跟进备注" style="width: 280px" :disabled="archived" />
+              <c-button variant="outline" :disabled="archived" @click="addNote">记录备注</c-button>
+            </c-space>
+            <c-timeline>
+              <c-timeline-item v-for="(log, idx) in logs" :key="idx" :label="log.time">{{ log.text }}</c-timeline-item>
+            </c-timeline>
+          </c-space>
+        </c-tab-pane>
+      </c-tabs>
+    </c-card>
+  </c-space>
 </template>
-<style scoped>
-.practice-page {
-  width: 100%;
-  min-width: 0;
-}
-.practice-page :deep(.c-grid-item) {
-  min-width: 0;
-}
-.practice-page :deep(.c-grid) {
-  width: 100%;
-}
-.practice-page :deep(.c-space__item) {
-  min-width: 0;
-}
-</style>
