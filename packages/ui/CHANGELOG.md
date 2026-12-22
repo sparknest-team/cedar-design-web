@@ -1,5 +1,17 @@
 # @cedar-design/ui-vue
 
+## 1.10.2
+
+### Patch Changes
+
+- [#116](https://github.com/sparknest-team/cedar-design-web/pull/116) [`82f48c6`](https://github.com/sparknest-team/cedar-design-web/commit/82f48c68c227c4599208877b216a06f5ee4180f9) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align Steps vertical layout and expand 11-scenario web practice demos with `@sparknest/*-vue` 1.17.1.
+
+- [#118](https://github.com/sparknest-team/cedar-design-web/pull/118) [`1f3ee24`](https://github.com/sparknest-team/cedar-design-web/commit/1f3ee24632a58ec3bbcb4670820d2ad65a6ae7ae) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align temporal picker presentations, canonical component token CSS variables, alignment & token documentation, MCP snapshot tooling, and upgrade `@sparknest/*-vue` to `^1.17.3`.
+- Updated dependencies [[`1f3ee24`](https://github.com/sparknest-team/cedar-design-web/commit/1f3ee24632a58ec3bbcb4670820d2ad65a6ae7ae)]:
+  - @cedar-design/icons-vue@1.10.2
+  - @cedar-design/use-vue@1.10.2
+  - @cedar-design/shared-vue@1.10.2
+
 ## 1.10.1
 
 ### Patch Changes
