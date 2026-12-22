@@ -136,16 +136,26 @@ describe('date current action and interaction range policy', () => {
       wrapper.unmount()
     },
   )
-  it('stages Now for the start endpoint until confirmed even with immediate selection', async () => {
-    const wrapper = mountPanel({ modelValue: ['2025-01-01', '2025-01-20'], disableConfirm: true }, true)
-    expect(wrapper.getComponent(DatePanelActions).props('showNow')).toBe(true)
-    wrapper.getComponent(DatePanelActions).vm.$emit('select-now')
-    expect(wrapper.emitted('change')).toBeUndefined()
+  it('never shows or executes outer Now in range mode even when showNowButton is true', async () => {
+    const defaultRange = mountPanel({ modelValue: ['2025-01-01', '2025-01-20'], disableConfirm: true }, true)
+    expect(defaultRange.getComponent(DatePanelActions).props('showNow')).toBe(false)
+    expect(defaultRange.getComponent(DatePanelActions).props('nowDisabled')).toBe(true)
+    defaultRange.unmount()
+
+    const wrapper = mountPanel(
+      { modelValue: ['2025-01-01', '2025-01-20'], disableConfirm: true, showNowButton: true },
+      true,
+    )
+    const actions = wrapper.getComponent(DatePanelActions)
+    expect(actions.props('showNow')).toBe(false)
+    expect(actions.props('nowDisabled')).toBe(true)
+    expect(actions.props('showConfirm')).toBe(false)
+    actions.vm.$emit('select-now')
     await nextTick()
-    expect(wrapper.getComponent(Content).props('value')).toEqual(['2025-01-15', '2025-01-20'])
-    expect(wrapper.getComponent(DatePanelActions).props('showConfirm')).toBe(true)
-    wrapper.getComponent(DatePanelActions).vm.$emit('confirm')
-    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['2025-01-15', '2025-01-20']])
+    expect(wrapper.getComponent(Content).props('value')).toEqual(['2025-01-01', '2025-01-20'])
+    expect(wrapper.emitted('select')).toBeUndefined()
+    expect(wrapper.emitted('change')).toBeUndefined()
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     wrapper.unmount()
   })
 })

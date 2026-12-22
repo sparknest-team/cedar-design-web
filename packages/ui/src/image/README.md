@@ -2,7 +2,7 @@
 permalink: /components/image/
 ---
 
-# Image
+# Image 图片
 
 ## 基础示例
 

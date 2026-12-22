@@ -4,7 +4,7 @@ description: "表单颜色字段。面板请使用 ColorPicker。"
 permalink: /components/color/
 ---
 
-# Color
+# Color 颜色字段
 
 表单颜色字段（带触发器）。内部使用 `ColorPicker`。
 

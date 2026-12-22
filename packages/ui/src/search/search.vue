@@ -1,17 +1,23 @@
 <template>
-  <FieldPresentation
+  <div
     v-if="readPretty"
-    edit-mode="direct"
-    :read-pretty="true"
-    :loading="loading"
-    :empty="emptyPolicy.isEmpty(computedValue)"
-    :empty-text="emptyPolicy.emptyText.value"
-    :text="computedValue ?? ''"
+    :class="[classes(n(), n('--read-pretty'), n('$field-presentation-host')), attrs.class]"
+    :style="attrs.style as StyleValue"
   >
-    <template v-if="$slots.read" #read
-      ><slot name="read" :value="computedValue" :text="computedValue ?? ''"
-    /></template>
-  </FieldPresentation>
+    <FieldPresentation
+      edit-mode="direct"
+      :size="mergedSize"
+      :read-pretty="true"
+      :loading="loading"
+      :empty="emptyPolicy.isEmpty(computedValue)"
+      :empty-text="emptyPolicy.emptyText.value"
+      :text="computedValue ?? ''"
+    >
+      <template v-if="$slots.read" #read
+        ><slot name="read" :value="computedValue" :text="computedValue ?? ''"
+      /></template>
+    </FieldPresentation>
+  </div>
   <div
     v-else
     :aria-busy="loading || undefined"

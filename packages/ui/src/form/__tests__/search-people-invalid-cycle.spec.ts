@@ -69,7 +69,7 @@ test('Search click editor follows dynamic caller descriptions and Form errors', 
     },
   })
   try {
-    await wrapper.get('button.c-field-presentation__reference').trigger('click')
+    await wrapper.get('.c-field-presentation__reference[role="button"]').trigger('click')
     await flushPromises()
     const input = () => document.querySelector<HTMLInputElement>('input.c-input__inner')!
     expect(input()).toBeTruthy()

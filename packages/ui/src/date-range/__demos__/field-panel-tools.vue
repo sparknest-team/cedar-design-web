@@ -39,24 +39,16 @@ function choose(shortcut: { label?: unknown }) {
 </script>
 
 <template>
-  <div role="group" aria-label="起止选择模式">
-    <c-button
-      size="sm"
-      :variant="grouping === 'part' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'part'"
-      @click="grouping = 'part'"
-    >
-      依次选择起止
-    </c-button>
-    <c-button
-      size="sm"
-      :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'endpoint'"
-      @click="grouping = 'endpoint'"
-    >
-      分别编辑起止
-    </c-button>
-  </div>
+  <c-radio-group
+    v-model="grouping"
+    variant="enclosed"
+    size="sm"
+    aria-label="起止选择模式"
+    :options="[
+      { label: '依次选择起止', value: 'part' },
+      { label: '分别编辑起止', value: 'endpoint' },
+    ]"
+  />
   <c-date-range
     :range-grouping="grouping"
     show-time

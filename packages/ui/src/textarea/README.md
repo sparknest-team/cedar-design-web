@@ -2,7 +2,7 @@
 permalink: /components/textarea/
 ---
 
-# Textarea
+# Textarea 文本域
 
 Textarea 是用于多行纯文本编辑的基础表单控件，适合评论、反馈和说明等较长内容。
 

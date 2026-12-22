@@ -2,7 +2,7 @@
 permalink: /components/watermark/
 ---
 
-# Watermark
+# Watermark 水印
 
 给页面或局部区域添加文字、图片水印。组件会自动响应属性和主题变化，无需手动刷新。
 

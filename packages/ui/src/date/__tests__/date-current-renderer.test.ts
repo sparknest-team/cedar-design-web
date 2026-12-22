@@ -36,6 +36,7 @@ describe('date current renderer', () => {
     try {
       expect(wrapper.find('.c-range-grouping-summary').exists()).toBe(false)
       expect(wrapper.findAll('.c-panel-date-inner')).toHaveLength(2)
+      expect(wrapper.get('.c-date-panel-actions').findAll('button')).toHaveLength(1)
       const presets = wrapper.get('.c-date-shortcuts--bottom')
       expect(presets.element.nextElementSibling).toBe(wrapper.get('.c-date-panel-actions').element)
       await presets.get('button').trigger('click')
@@ -45,44 +46,80 @@ describe('date current renderer', () => {
       wrapper.unmount()
     }
   })
-  it('orders a future start and Now in the two-calendar draft before confirmation', async () => {
+  it('hides outer Now in range mode even with showNowButton=true and updates only clock time via time-popover Now by default', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 11, 4, 17, 37, 20))
+    const directRange = mount(DateRangePicker, {
+      props: {
+        showNowButton: true,
+        modelValue: ['2026-12-02', '2026-12-05'],
+      },
+    })
+    expect(directRange.find('.c-date-panel-actions').exists()).toBe(false)
+    directRange.unmount()
+
     const wrapper = mount(DateRangePicker, {
-      props: { showTime: true, disableConfirm: false, modelValue: ['2026-12-02 09:00:00', '2026-12-05 18:00:00'] },
+      props: {
+        showTime: true,
+        disableConfirm: false,
+        modelValue: ['2026-12-02 09:00:00', '2026-12-05 18:00:00'],
+      },
     })
     try {
-      const start = wrapper.findAll('.c-picker-cell-in-view').find((cell) => cell.text() === '10')!
-      await start.trigger('click')
       const actions = wrapper.get('.c-date-panel-actions')
-      await actions.get('button').trigger('click')
-      const expected = ['2026-12-04 17:37:20', '2026-12-10 09:00:00']
+      expect(actions.findAll('button').map((btn) => btn.text())).toEqual(['确定'])
+      await wrapper.setProps({ showNowButton: true })
+      expect(actions.findAll('button').map((btn) => btn.text())).toEqual(['确定'])
+
+      await wrapper.findAll('.c-picker-datetime-input--time')[0].trigger('click')
+      const popoverBtns = () => wrapper.findAll('.c-picker-datetime-popover .c-timepicker-footer-btn-wrapper button')
+      expect(popoverBtns().map((btn) => btn.text())).toEqual(['此刻', '确定'])
+
+      await popoverBtns()[0].trigger('click')
+      const expected = ['2026-12-02 17:37:20', '2026-12-05 18:00:00']
       expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(expected)
-      expect(wrapper.find('.c-grouped-date-caption').exists()).toBe(false)
       expect(wrapper.find('[role=alert]').exists()).toBe(false)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-      await actions.findAll('button')[1].trigger('click')
+
+      await actions.get('button').trigger('click')
       expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual(expected)
+
+      await wrapper.setProps({ showNowButton: false })
+      await wrapper.findAll('.c-picker-datetime-input--time')[0].trigger('click')
+      expect(popoverBtns().map((btn) => btn.text())).toEqual(['确定'])
     } finally {
       wrapper.unmount()
     }
   })
-  it('stages Now on the selected end and prevents confirming a reversed range', async () => {
+  it('updates only the selected endpoint clock via time-popover Now and prevents confirming a reversed range', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2025, 0, 15, 9, 30, 12))
     const wrapper = mount(DateRangePicker, {
-      props: { rangeGrouping: 'endpoint', showTime: true, modelValue: ['2025-01-16 08:00:00', '2025-01-17 18:00:00'] },
+      props: {
+        rangeGrouping: 'endpoint',
+        showTime: true,
+        disableConfirm: false,
+        modelValue: ['2025-01-16 18:00:00', '2025-01-16 20:00:00'],
+      },
     })
     try {
       await wrapper.findAll('.c-range-grouping-summary button')[1].trigger('click')
       const actions = wrapper.get('.c-date-panel-actions')
-      await actions.get('button').trigger('click')
-      expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(['2025-01-16 08:00:00', '2025-01-15 09:30:12'])
+      expect(actions.findAll('button').map((btn) => btn.text())).toEqual(['确定'])
+
+      await wrapper.get('.c-picker-datetime-input--time').trigger('click')
+      const popoverBtns = () => wrapper.findAll('.c-picker-datetime-popover .c-timepicker-footer-btn-wrapper button')
+      expect(popoverBtns().map((btn) => btn.text())).toEqual(['此刻', '确定'])
+
+      await popoverBtns()[0].trigger('click')
+      expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(['2025-01-16 18:00:00', '2025-01-16 09:30:12'])
       expect(wrapper.get('[role=alert]').text()).toBeTruthy()
-      expect(actions.findAll('button')[1].element.disabled).toBe(true)
+      expect(actions.get('button').element.disabled).toBe(true)
       expect(wrapper.emitted('change')).toBeUndefined()
+
       await wrapper.setProps({ showNowButton: false })
-      expect(actions.findAll('button')).toHaveLength(1)
+      expect(popoverBtns().map((btn) => btn.text())).toEqual(['确定'])
+      expect(actions.findAll('button').map((btn) => btn.text())).toEqual(['确定'])
     } finally {
       wrapper.unmount()
     }

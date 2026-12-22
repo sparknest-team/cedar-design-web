@@ -2,7 +2,7 @@
 permalink: /components/transfer/
 ---
 
-# Transfer
+# Transfer 数据穿梭框
 
 两栏布局的多选组件。勾选左侧选项后会即时加入右侧，右侧选项可以直接移除。
 

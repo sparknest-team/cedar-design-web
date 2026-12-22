@@ -8,8 +8,15 @@ interface LockState {
   count: number
   restore: Array<() => void>
   classes: Map<string, { count: number; existed: boolean }>
+  propagatesBody?: boolean
 }
 const locks = new WeakMap<HTMLElement, LockState>()
+
+function hasScrollOverflow(styles?: CSSStyleDeclaration) {
+  return Boolean(
+    styles && /auto|scroll|hidden|overlay/.test(`${styles.overflow} ${styles.overflowX} ${styles.overflowY}`),
+  )
+}
 
 function remember(style: CSSStyleDeclaration, property: string, state: LockState) {
   const value = style.getPropertyValue(property)
@@ -26,10 +33,29 @@ function lockOverflow(element: HTMLElement, state: LockState, reserveScrollBar: 
     }
   }
   const hide = () => style.setProperty('overflow', 'hidden', 'important')
-  if (element === body && element !== root) {
+  if (element === root) {
+    state.propagatesBody = !hasScrollOverflow(view ? view.getComputedStyle(root) : style)
+    if (
+      state.propagatesBody &&
+      body &&
+      body !== root &&
+      hasScrollOverflow(view ? view.getComputedStyle(body) : body.style)
+    ) {
+      const bodyStyle = body.style
+      state.restore.push(() => {
+        for (const property of ['overflow', 'overflow-x', 'overflow-y']) {
+          bodyStyle.removeProperty(property)
+        }
+      })
+      for (const property of Array.from(bodyStyle)) {
+        if (property === 'overflow' || property === 'overflow-x' || property === 'overflow-y') {
+          remember(bodyStyle, property, state)
+        }
+      }
+      bodyStyle.setProperty('overflow', 'visible', 'important')
+    }
+  } else if (element === body && root) {
     state.restore.push(acquireScrollLock(root, { reserveScrollBar }))
-    hide()
-    return
   }
   const styles = reserveScrollBar && view ? view.getComputedStyle(element) : undefined
   if (!styles || !view || styles.overflow === 'hidden') {
@@ -44,7 +70,13 @@ function lockOverflow(element: HTMLElement, state: LockState, reserveScrollBar: 
   const beforeWidth = element.clientWidth
   const beforeLeft = element.clientLeft
   const beforeRect = isRoot ? paddingTarget.getBoundingClientRect() : undefined
-  const bothEdges = styles.getPropertyValue('scrollbar-gutter').includes('both-edges')
+  const gutter = styles.getPropertyValue('scrollbar-gutter')
+  // The root clientWidth can grow even when a stable gutter still reserves layout space.
+  if (isRoot && gutter.includes('stable')) {
+    hide()
+    return
+  }
+  const bothEdges = gutter.includes('both-edges')
   const available = isRoot
     ? beforeWidth && view.innerWidth - beforeWidth
     : element.offsetWidth -
@@ -125,12 +157,19 @@ export function acquireScrollLock(
   element: HTMLElement,
   { className, reserveScrollBar = false }: ScrollLockOptions = {},
 ): () => void {
-  const previous = locks.get(element)
-  const state: LockState = previous ?? {
-    count: 0,
-    restore: [],
-    classes: new Map(),
+  const { body, documentElement: root, defaultView: view } = element.ownerDocument
+  if (
+    element === body &&
+    root &&
+    element !== root &&
+    !locks.has(element) &&
+    ((locks.get(root)?.propagatesBody ?? !hasScrollOverflow(view ? view.getComputedStyle(root) : root.style)) ||
+      !hasScrollOverflow(view ? view.getComputedStyle(element) : element.style))
+  ) {
+    return acquireScrollLock(root, { className, reserveScrollBar })
   }
+  const previous = locks.get(element)
+  const state: LockState = previous ?? { count: 0, restore: [], classes: new Map() }
   if (!previous) {
     locks.set(element, state)
     lockOverflow(element, state, reserveScrollBar)
@@ -158,8 +197,12 @@ export function acquireScrollLock(
       state.classes.delete(className)
     }
     if (--state.count === 0) {
-      for (const property of ['overflow', 'overflow-x', 'overflow-y']) element.style.removeProperty(property)
-      for (const restore of state.restore) restore()
+      for (const property of ['overflow', 'overflow-x', 'overflow-y']) {
+        element.style.removeProperty(property)
+      }
+      for (const restore of state.restore) {
+        restore()
+      }
       locks.delete(element)
     }
   }

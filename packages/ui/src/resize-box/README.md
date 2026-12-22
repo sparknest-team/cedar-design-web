@@ -2,7 +2,7 @@
 permalink: /components/resize-box/
 ---
 
-# ResizeBox
+# ResizeBox 伸缩框
 
 ## 基础示例
 

@@ -4,10 +4,19 @@
       >Every Monday in New York at 09:00, After a daylight saving transition UTC Time may change.RRULE is parsed by an
       adapter. The result retains the actual instant, and agenda cards also show the selected local time.</c-alert
     >
-    <c-space
-      ><c-button @click="zone = 'America/New_York'">New York time</c-button
-      ><c-button @click="zone = 'Asia/Shanghai'">Shanghai time</c-button><c-tag>{{ zone }}</c-tag></c-space
-    >
+    <c-space wrap align="center">
+      <c-radio-group
+        v-model="zone"
+        variant="enclosed"
+        size="sm"
+        aria-label="Display time zone"
+        :options="[
+          { label: 'New York time', value: 'America/New_York' },
+          { label: 'Shanghai time', value: 'Asia/Shanghai' },
+        ]"
+      />
+      <c-tag>{{ zone }}</c-tag>
+    </c-space>
     <c-scheduler :model-value="events" default-date="2026-03-09" default-mode="agenda" readonly>
       <template #event="{ event }">{{ event.title }} · {{ formatSchedulerZonedDate(event.start, zone) }}</template>
     </c-scheduler>

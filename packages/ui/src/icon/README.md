@@ -2,7 +2,7 @@
 permalink: /components/icon/
 ---
 
-# Icon
+# Icon 图标
 
 图标以独立 SVG Vue 组件提供。推荐通过 Resolver 自动按需导入；需要统一尺寸、颜色或旋转时，使用 Icon 容器包裹图标。
 

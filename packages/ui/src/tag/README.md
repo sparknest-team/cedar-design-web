@@ -2,7 +2,7 @@
 permalink: /components/tag/
 ---
 
-# Tag
+# Tag 标签
 
 用于信息的选择、筛选、分类。用户通过标签进行信息反馈和交互操作。
 

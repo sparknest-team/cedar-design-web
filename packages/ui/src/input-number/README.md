@@ -2,7 +2,7 @@
 permalink: /components/input-number/
 ---
 
-# InputNumber
+# InputNumber 数字输入框
 
 InputNumber 用于编辑和提交业务数字。
 

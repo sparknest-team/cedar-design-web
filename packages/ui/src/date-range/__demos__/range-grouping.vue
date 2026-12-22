@@ -9,22 +9,16 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 
 <template>
   <div class="grouping-example">
-    <div>
-      <c-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >按起止</c-button
-      >
-      <c-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >依次选起止</c-button
-      >
-    </div>
+    <c-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="范围分组"
+      :options="[
+        { label: '按起止', value: 'endpoint' },
+        { label: '依次选起止', value: 'part' },
+      ]"
+    />
     <c-checkbox v-model="withTime">包含时间</c-checkbox>
     <c-date-range v-if="withTime" v-model="datesWithTime" :range-grouping="grouping" show-time />
     <c-date-range v-else v-model="dates" :range-grouping="grouping" />

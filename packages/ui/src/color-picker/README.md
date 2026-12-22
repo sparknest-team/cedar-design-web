@@ -2,7 +2,7 @@
 permalink: /components/color-picker/
 ---
 
-# ColorPicker
+# ColorPicker 颜色面板
 
 颜色选择**面板**（默认无触发器）。
 

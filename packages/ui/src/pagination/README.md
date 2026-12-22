@@ -2,7 +2,7 @@
 permalink: /components/pagination/
 ---
 
-# Pagination
+# Pagination 分页
 
 两端统一 API、交互与演示，支持按容器宽度自适应布局。
 

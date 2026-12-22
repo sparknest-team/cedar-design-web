@@ -1,5 +1,20 @@
 <template>
   <div :class="prefixCls">
+    <DateTimeBar
+      v-if="showTime"
+      :value="datetimeValue !== undefined ? datetimeValue : value"
+      :header-value="headerValue"
+      :time-picker-value="timePickerValue"
+      :time-picker-props="timePickerProps"
+      :show-now-button="showTimeNowButton"
+      :disabled-date="datetimeDisabledDate || disabledDate"
+      :disabled-time="disabledTime"
+      :disabled="Boolean(disabled)"
+      :date-placeholder="datePlaceholder"
+      :time-placeholder="timePlaceholder"
+      @date-select="onDateInputSelect"
+      @time-select="onTimePanelSelect"
+    />
     <div :class="`${prefixCls}-inner`">
       <PanelHeader
         v-bind="{
@@ -10,7 +25,9 @@
         :title="headerTitle"
         :mode="mode"
         :value="headerValue"
+        :disabled="disabled"
         :on-label-click="onHeaderLabelClick"
+        @header-select="$emit('header-select', $event)"
       />
       <PanelWeekList :prefix-cls="pickerPrefixCls" :week-list="weekList" />
       <PanelBody
@@ -26,22 +43,6 @@
         @cell-mouse-enter="onCellMouseEnter"
       />
     </div>
-    <div v-if="showTime" :class="`${prefixCls}-timepicker`">
-      <header :class="`${prefixCls}-timepicker-title`">{{ datePickerT('datePicker.selectTime') }}</header>
-      <TimePanel
-        :visible="true"
-        v-bind="
-          {
-            ...timePickerProps,
-            ...disabledTimeProps,
-          } as any
-        "
-        hide-footer
-        :value="value ? timePickerValue : undefined"
-        :disabled="disabled"
-        @select="onTimePanelSelect"
-      />
-    </div>
   </div>
 </template>
 
@@ -49,13 +50,10 @@
 import { computed, defineComponent, PropType, toRefs } from 'vue'
 import type { Dayjs } from 'dayjs'
 import { RenderFunc } from '../../../../_components/render-function'
-import { getDateValue, getNow, methods } from '../../../../_utils/date'
+import { methods } from '../../../../_utils/date'
 import { createNamespace, getPrefixCls } from '../../../../_utils/global-config'
 import { calendarMonthDays } from '../../../../_utils/picker-data'
-import TimePanel from '../../../../time/picker/Panel.vue'
 import { TimePickerProps } from '../../../../time/picker/types'
-import { useScopedDate } from '../../../date-locale'
-import useDatePickerTransform from '../../hooks/use-inject-datepicker-transform'
 import type {
   Cell,
   DisabledDate,
@@ -68,6 +66,7 @@ import type {
 } from '../../types'
 import { newArray } from '../../utils'
 import PanelBody from '../Body.vue'
+import DateTimeBar from '../DateTimeBar.vue'
 import PanelHeader, { HeaderLabelClickFunc } from '../Header.vue'
 import PanelWeekList from '../WeekList.vue'
 
@@ -88,12 +87,21 @@ export default defineComponent({
     PanelHeader,
     PanelBody,
     PanelWeekList,
-    TimePanel,
+    DateTimeBar,
   },
   props: {
     value: {
       type: Object as PropType<Dayjs>,
     },
+    datetimeValue: {
+      type: Object as PropType<Dayjs>,
+      default: undefined,
+    },
+    datetimeDisabledDate: {
+      type: Function as PropType<DisabledDate>,
+    },
+    datePlaceholder: String,
+    timePlaceholder: String,
     rangeValues: {
       type: Array as PropType<Array<Dayjs | undefined>>,
     },
@@ -135,6 +143,10 @@ export default defineComponent({
     showTime: {
       type: Boolean,
     },
+    showTimeNowButton: {
+      type: Boolean,
+      default: true,
+    },
     timePickerProps: {
       type: Object as PropType<Partial<TimePickerProps>>,
     },
@@ -148,24 +160,14 @@ export default defineComponent({
       type: Function as PropType<HeaderLabelClickFunc>,
     },
   },
-  emits: ['select', 'time-picker-select', 'cell-mouse-enter'],
+  emits: ['select', 'date-input-select', 'time-picker-select', 'cell-mouse-enter', 'header-select'],
   setup(props, { emit }) {
-    const { headerValue, footerValue, dayStartOfWeek, isSameTime, mode, showTime, disabledTime } = toRefs(props)
-
-    const datePickerT = useDatePickerTransform()
-    const scoped = useScopedDate()
+    const { headerValue, dayStartOfWeek, isSameTime, mode } = toRefs(props)
 
     const isWeek = computed(() => mode?.value === 'week')
-
     const prefixCls = computed(() => getPrefixCls(isWeek.value ? 'panel-week' : 'panel-date'))
-
     const pickerPrefixCls = getPrefixCls('picker')
-
     const headerTitle = computed(() => headerValue.value.format('YYYY-MM'))
-
-    const disabledTimeProps = computed(
-      () => (showTime.value && disabledTime?.value?.(getDateValue(footerValue?.value || getNow()))) || {},
-    )
 
     const weekList = computed(() => {
       const list = [0, 1, 2, 3, 4, 5, 6]
@@ -188,20 +190,7 @@ export default defineComponent({
         }
       }
 
-      const rows = newArray(ROW_COUNT).map((_, index) => {
-        const row = flatData.slice(index * COL_COUNT, (index + 1) * COL_COUNT)
-        if (isWeek.value) {
-          // 取第一个作为周 cell 的值
-          const valueOfWeek = row[0].value
-          row.unshift({
-            label: scoped(valueOfWeek).week(),
-            value: valueOfWeek,
-          })
-        }
-        return row
-      })
-
-      return rows
+      return newArray(ROW_COUNT).map((_, index) => flatData.slice(index * COL_COUNT, (index + 1) * COL_COUNT))
     })
 
     const mergedIsSameTime = computed(
@@ -214,6 +203,10 @@ export default defineComponent({
 
     function onCellClick(cellData: Cell) {
       emit('select', cellData.value)
+    }
+
+    function onDateInputSelect(date: Dayjs) {
+      emit('date-input-select', date)
     }
 
     function onTimePanelSelect(time: Dayjs) {
@@ -229,13 +222,12 @@ export default defineComponent({
       pickerPrefixCls,
       headerTitle,
       rows,
-      weekList: computed(() => (isWeek.value ? [-1, ...weekList.value] : weekList.value)),
+      weekList,
       mergedIsSameTime,
-      disabledTimeProps,
       onCellClick,
+      onDateInputSelect,
       onCellMouseEnter,
       onTimePanelSelect,
-      datePickerT,
     }
   },
 })

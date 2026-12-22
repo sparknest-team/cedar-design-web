@@ -2,7 +2,7 @@
 permalink: /components/rate/
 ---
 
-# Rate
+# Rate 评分
 
 用于评分或打星的组件。
 

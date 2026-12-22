@@ -2,7 +2,7 @@
 permalink: /components/steps/
 ---
 
-# Steps
+# Steps 步骤条
 
 明示任务流程和当前完成程度，引导用户按照步骤完成任务。
 

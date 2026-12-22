@@ -2,7 +2,7 @@
 permalink: /components/search/
 ---
 
-# Search
+# Search 搜索框
 
 搜索组件，支持基础搜索、按钮搜索、字段搜索和受控的最近搜索记录。组件内部不持久化搜索历史；开发者可以根据 `search` 事件返回的 `recentSearches` 自行缓存到本地、服务端或状态管理中，再通过 `recent-searches` 回传给组件。
 

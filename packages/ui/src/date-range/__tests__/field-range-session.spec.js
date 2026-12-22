@@ -12,7 +12,6 @@ const props = {
   editMode: 'direct',
   disableConfirm: false,
   valueFormat: 'YYYY-MM-DD',
-  ...('panelType' in DateRange.props ? { panelType: 'calendar' } : {}),
 }
 const action = (panel, text) => panel.findAll('button').find((button) => text.includes(button.text()))
 const day = (panel, text) =>

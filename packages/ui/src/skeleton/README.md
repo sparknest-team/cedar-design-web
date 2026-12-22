@@ -2,7 +2,7 @@
 permalink: /components/skeleton/
 ---
 
-# Skeleton
+# Skeleton 骨架屏
 
 将加载中的数据用灰色占位。
 

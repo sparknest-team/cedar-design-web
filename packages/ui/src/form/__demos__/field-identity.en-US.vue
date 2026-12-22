@@ -18,11 +18,17 @@ function submitted(data) {
 <template>
   <section>
     <p>The same item retains a separate initial value for each field.</p>
-    <c-space wrap>
-      <c-button :disabled="field === 'a'" @click="field = 'a'">Bind A</c-button>
-      <c-button :disabled="field === 'b'" @click="field = 'b'">Bind B</c-button>
-      <c-button :disabled="!field" @click="field = ''">Unbind</c-button>
-    </c-space>
+    <c-radio-group
+      v-model="field"
+      variant="enclosed"
+      size="sm"
+      aria-label="Bound field"
+      :options="[
+        { label: 'Bind A', value: 'a' },
+        { label: 'Bind B', value: 'b' },
+        { label: 'Unbind', value: '' },
+      ]"
+    />
     <c-form ref="form" :model="model" edit-mode="direct" @submit="submitted">
       <c-form-item
         :field="field"

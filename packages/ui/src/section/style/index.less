@@ -86,6 +86,18 @@
     border-radius: var(--c-section-card-border-radius);
     box-shadow: var(--c-section-card-box-shadow);
   }
+  &--flush&--variant-tonal > &__surface,
+  &--flush&--tonal > &__surface,
+  &--flush&--variant-outline > &__surface,
+  &--flush&--outline > &__surface {
+    padding: 0;
+    > .c-section__header {
+      padding: var(--c-internal-section-card-padding) var(--c-internal-section-card-padding) 0;
+    }
+    > .c-section__header:last-child {
+      padding-bottom: var(--c-internal-section-card-padding);
+    }
+  }
   &--variant-tonal > &__surface,
   &--tonal > &__surface {
     background-color: var(--c-internal-section-fill);
@@ -136,10 +148,6 @@
   &--variant-heading-line > &__surface--marked,
   &--heading-line > &__surface--marked {
     padding-inline-start: calc(var(--c-section-marker-width) + var(--c-section-marker-gap));
-  }
-  &--variant-plain > &__surface,
-  &--plain > &__surface {
-    padding-inline-end: var(--c-section-marker-gap);
   }
   &__label {
     box-sizing: border-box;

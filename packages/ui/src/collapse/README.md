@@ -3,7 +3,7 @@ permalink: /components/collapse/
 ---
 
 
-# Collapse
+# Collapse 折叠面板
 
 可以折叠 / 展开的内容区域。
 
@@ -125,6 +125,7 @@ permalink: /components/collapse/
 | divider | 是否显示面板分割线 | `boolean` | `true` |
 | offset | 展开面板是否显示间距 | `boolean` | `false` |
 | destroy-on-hide | 是否在隐藏时销毁内容 | `boolean` | `false` |
+| flush | 取消面板内容区内边距（保留标题栏内边距）；子项可通过同名属性单独覆盖 | `boolean` | `false` |
 
 默认会立即挂载所有面板内容；父级或子项任一设置 `destroy-on-hide` 时，关闭的内容会在收起过渡结束后销毁，过渡中重新展开会保留内容。关闭状态下修改该配置会立即生效。父级显式设置 `show-expand-icon` 时覆盖子项配置。
 
@@ -162,6 +163,7 @@ permalink: /components/collapse/
 | disabled | 是否禁用 | `boolean` | `false` |
 | show-expand-icon | 是否显示展开图标 | `boolean` | `true` |
 | destroy-on-hide | 是否在隐藏时销毁内容 | `boolean` | `false` |
+| flush | 取消当前面板内容区内边距；未设置时继承父级 `Collapse` 的 `flush` | `boolean` | `—` |
 
 按页面结构设置 `heading-level`；面板较多时可设 `:region="false"`，避免产生过多区域地标。`extra` 位于标题按钮之外，适合放置独立操作；标题和展开图标插槽应避免放置交互控件。右侧展开图标位于标题按钮内，`extra` 位于按钮之后。
 
@@ -241,7 +243,7 @@ import type { CollapseInstance, CollapseToggleAllOptions, CollapseExpandIconPosi
 | `--c-collapse-title-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-collapse-title-font-weight-active` | `var(--c-sys-font-weight-medium)` | `font-weight` |
 | `--c-collapse-title-line-height` | `24px` | `line-height` |
-| `--c-collapse-title-padding-horizontal` | `13px` | `padding` |
+| `--c-collapse-title-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
 | `--c-collapse-title-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
 | `--c-collapse-title-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-collapse-title-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |

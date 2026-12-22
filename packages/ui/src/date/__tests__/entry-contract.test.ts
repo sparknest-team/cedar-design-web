@@ -37,6 +37,7 @@ describe('date public entry contract', () => {
       }
     }
     expect(Object.keys(datePickerProps)).toContain('showNowButton')
+    expect(datePickerProps.showNowButton.default).toBe(true)
     expect(Object.keys(dateRangePickerProps)).toContain('exchangeTime')
     expect(dateRangePickerProps.showNowButton.default).toBe(true)
     for (const key of ['open', 'popupContainer', 'placeholder', 'variant', 'clearable']) {

@@ -2,7 +2,7 @@
 permalink: /components/link/
 ---
 
-# Link
+# Link 链接
 
 链接的基本样式。
 

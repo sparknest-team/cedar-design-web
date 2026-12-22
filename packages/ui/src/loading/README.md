@@ -2,7 +2,7 @@
 permalink: /components/loading/
 ---
 
-# Loading
+# Loading 加载
 
 用于页面、区块或容器的加载中状态。
 

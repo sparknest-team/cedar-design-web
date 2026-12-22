@@ -3,48 +3,39 @@ import { expect, it } from 'vitest'
 import DateRange, { DateRangePicker } from '..'
 import DatePanel from '../../date/DatePanel.vue'
 
-it('uses the shared date and time views when range options omit grouping', async () => {
+it('renders top date and time inputs with floating time popovers for both sides in part mode', async () => {
   const panel = mount(DatePanel, {
     props: { range: true, options: { showTime: true, disableConfirm: false } },
   })
   try {
     expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
-    expect(panel.find('.c-panel-date-view-tabs').exists()).toBe(false)
-    const clock = panel.get('.c-grouped-date-clock button')
-    expect(clock.text()).toBe('选择时间')
-    await clock.get('svg').trigger('click')
-    expect(panel.findAll('.c-timepicker-range-panel')).toHaveLength(2)
+    const timeInputs = panel.findAll('.c-picker-datetime-input--time')
+    expect(timeInputs).toHaveLength(2)
+    await timeInputs[0].trigger('click')
+    expect(panel.findAll('.c-picker-datetime-popover')).toHaveLength(1)
+    expect(panel.findAll('[role=listbox]')).toHaveLength(3)
+    await timeInputs[1].trigger('click')
     expect(panel.findAll('[role=listbox]')).toHaveLength(6)
-    expect(clock.text()).toBe('选择日期')
-    await clock
-      .findAll('span')
-      .find((label) => label.element.textContent === '选择日期')
-      .trigger('click')
-    expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
   } finally {
     panel.unmount()
   }
 })
 
-it('activates an endpoint from its time title or a time option', async () => {
+it('edits an endpoint clock from its top time popover without committing prematurely', async () => {
   const panel = mount(DateRangePicker, {
     props: { showTime: true, disableConfirm: false, modelValue: ['2026-10-20 09:00:00', '2026-10-25 18:00:00'] },
   })
   try {
-    await panel.get('.c-grouped-date-clock button').trigger('click')
-    const titles = panel.findAll('button.c-timepicker-range-panel-title')
-    expect(titles.map((title) => title.get('small').text())).toEqual(['09:00:00', '18:00:00'])
-    await titles[1].trigger('click')
-    expect(titles.map((title) => title.attributes('aria-pressed'))).toEqual(['false', 'true'])
-    expect(panel.emitted('select')).toBeUndefined()
-    const hours = panel.get('.c-timepicker-range-panel [role=listbox]')
+    const timeInputs = panel.findAll('.c-picker-datetime-input--time')
+    expect(timeInputs.map((input) => input.element.value)).toEqual(['09:00:00', '18:00:00'])
+    await timeInputs[0].trigger('click')
+    const hours = panel.get('.c-picker-datetime-popover [role=listbox]')
     await hours
       .findAll('[role=option]')
       .find((option) => option.text() === '10')
       .trigger('click')
-    expect(titles.map((title) => title.attributes('aria-pressed'))).toEqual(['true', 'false'])
-    expect(titles[0].get('small').text()).toBe('10:00:00')
     expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-20 10:00:00', '2026-10-25 18:00:00'])
+    expect(panel.emitted('update:modelValue')).toBeUndefined()
   } finally {
     panel.unmount()
   }
@@ -81,7 +72,7 @@ it.each(['endpoint', 'part', undefined])('edits dates with %s grouping', async (
   }
 })
 
-it('keeps endpoint clocks when reversing dates and switches views only from the footer', async () => {
+it('keeps endpoint clocks when reversing dates and adapts top time inputs between part and endpoint modes', async () => {
   const panel = mount(DateRangePicker, {
     props: {
       rangeGrouping: 'part',
@@ -96,15 +87,12 @@ it('keeps endpoint clocks when reversing dates and switches views only from the 
     await day(21).trigger('click')
     expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-21 09:30:00', '2026-10-24 18:45:00'])
     expect(panel.find('.c-range-grouping-summary').exists()).toBe(false)
-    expect(panel.find('.c-picker-cell-in-view').exists()).toBe(true)
-    const clock = panel.get('.c-grouped-date-clock')
-    expect(panel.find('.c-grouped-date-caption').exists()).toBe(false)
-    expect(clock.get('button').text()).toBe('09:30:00 – 18:45:00')
-    await clock.get('button').trigger('click')
-    expect(panel.findAll('[role=listbox]')).toHaveLength(6)
-    expect(clock.get('button').text()).toBe('2026-10-21 – 2026-10-24')
+    expect(panel.findAll('.c-picker-datetime-input--time').map((i) => i.element.value)).toEqual([
+      '09:30:00',
+      '18:45:00',
+    ])
     await panel.setProps({ rangeGrouping: 'endpoint' })
-    expect(panel.findAll('[role=listbox]')).toHaveLength(3)
+    expect(panel.findAll('.c-picker-datetime-input--time')).toHaveLength(1)
     expect(panel.emitted('update:modelValue')).toBeUndefined()
   } finally {
     panel.unmount()
@@ -150,7 +138,7 @@ it.each([
   }
 })
 
-it.each(['endpoint', 'part'])('edits quarters with %s grouping', async (grouping) => {
+it.each(['endpoint', 'part'])('edits quarters with %s grouping using scroll columns', async (grouping) => {
   const panel = mount(DateRangePicker, {
     props: {
       type: 'quarter',
@@ -161,19 +149,17 @@ it.each(['endpoint', 'part'])('edits quarters with %s grouping', async (grouping
     },
   })
   try {
-    const choices = () => panel.findAll('.c-panel-quarter [data-temporal-cell]')
-    const quarters = ['Q1', 'Q2', 'Q3', 'Q4']
-    expect(choices().map((node) => node.text())).toEqual(
-      grouping === 'endpoint' ? quarters : [...quarters, ...quarters],
-    )
+    const quarterColumns = () => panel.findAll('.c-panel-quarter [role=listbox][aria-label="Quarters"]')
+    expect(quarterColumns()).toHaveLength(grouping === 'endpoint' ? 1 : 2)
     const endpoints = panel.findAll('.c-range-grouping-summary button')
     expect(endpoints).toHaveLength(grouping === 'endpoint' ? 2 : 0)
-    await choices()[3].trigger('click')
     if (grouping === 'endpoint') {
+      await quarterColumns()[0].findAll('[role=option]')[3].trigger('click')
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10', '2026-07'])
       expect(endpoints[0].attributes('aria-pressed')).toBe('true')
     } else {
-      await choices()[1].trigger('click')
+      await quarterColumns()[0].findAll('[role=option]')[1].trigger('click')
+      await quarterColumns()[1].findAll('[role=option]')[3].trigger('click')
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-04', '2026-10'])
     }
     expect(panel.emitted('update:modelValue')).toBeUndefined()
@@ -182,7 +168,7 @@ it.each(['endpoint', 'part'])('edits quarters with %s grouping', async (grouping
   }
 })
 
-it('keeps the first quarter while paging into the next year', async () => {
+it('selects cross-year quarters directly from start and end year columns', async () => {
   const panel = mount(DateRangePicker, {
     props: {
       type: 'quarter',
@@ -192,10 +178,11 @@ it('keeps the first quarter while paging into the next year', async () => {
     },
   })
   try {
-    const choices = () => panel.findAll('.c-panel-quarter [data-temporal-cell]')
-    await choices()[3].trigger('click')
-    await panel.findAll('.c-panel-quarter').at(-1).get('.c-picker-header > button:last-child').trigger('click')
-    await choices()[0].trigger('click')
+    const subPanels = panel.findAll('.c-panel-quarter')
+    const pickQuarter = (side, index) =>
+      subPanels[side].find('[role=listbox][aria-label="Quarters"]').findAll('[role=option]')[index].trigger('click')
+    await pickQuarter(0, 3)
+    await pickQuarter(1, 0)
     expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10', '2027-01'])
     expect(panel.emitted('update:modelValue')).toBeUndefined()
   } finally {
@@ -203,36 +190,8 @@ it('keeps the first quarter while paging into the next year', async () => {
   }
 })
 
-it.each(['endpoint', 'part'])(
-  'preserves the visible years when switching endpoints with %s grouping',
-  async (grouping) => {
-    const panel = mount(DateRangePicker, {
-      props: {
-        type: 'quarter',
-        rangeGrouping: grouping,
-        modelValue: ['2026-01', '2026-07'],
-      },
-    })
-    try {
-      const years = () => panel.findAll('.c-picker-header-title').map((header) => header.text())
-      await panel.findAll('.c-panel-quarter').at(-1).get('.c-picker-header > button:last-child').trigger('click')
-      expect(years()).toEqual(grouping === 'endpoint' ? ['2027'] : ['2027', '2028'])
-      const endpoints = panel.findAll('.c-range-grouping-summary button')
-      expect(endpoints).toHaveLength(grouping === 'endpoint' ? 2 : 0)
-      for (const index of endpoints.map((_, i) => i).reverse()) {
-        await endpoints[index].trigger('click')
-        expect(endpoints[index].attributes('aria-pressed')).toBe('true')
-        expect(years()).toEqual(grouping === 'endpoint' ? ['2027'] : ['2027', '2028'])
-      }
-      expect(panel.emitted('update:modelValue')).toBeUndefined()
-    } finally {
-      panel.unmount()
-    }
-  },
-)
-
 it.each([DateRangePicker, DateRange])(
-  'uses the grouped time editor when only showTime is supplied',
+  'renders top datetime inputs and adapts between part and endpoint grouping',
   async (component) => {
     const panel = mount(component, {
       props: {
@@ -248,13 +207,11 @@ it.each([DateRangePicker, DateRange])(
       }
       expect(panel.find('.c-range-grouping-summary').exists()).toBe(false)
       expect(panel.findAll('.c-panel-date-inner')).toHaveLength(2)
-      await panel.get('.c-grouped-date-current button').trigger('click')
-      expect(panel.findAll('[role=listbox]')).toHaveLength(6)
+      expect(panel.findAll('.c-picker-datetime-input--time')).toHaveLength(2)
       await panel.setProps({ rangeGrouping: 'endpoint' })
       expect(panel.findAll('.c-range-grouping-summary button')).toHaveLength(2)
-      expect(panel.findAll('[role=listbox]')).toHaveLength(3)
-      await panel.get('.c-grouped-date-current button').trigger('click')
       expect(panel.findAll('.c-panel-date-inner')).toHaveLength(1)
+      expect(panel.findAll('.c-picker-datetime-input--time')).toHaveLength(1)
       expect(panel.emitted('update:modelValue')).toBeUndefined()
     } finally {
       panel.unmount()
@@ -262,7 +219,7 @@ it.each([DateRangePicker, DateRange])(
   },
 )
 
-it('offers half-hour shortcuts for the active endpoint and respects its time restrictions', async () => {
+it('respects active endpoint time restrictions in the top time popover', async () => {
   const panel = mount(DateRangePicker, {
     props: {
       showTime: true,
@@ -273,26 +230,24 @@ it('offers half-hour shortcuts for the active endpoint and respects its time res
     },
   })
   try {
-    const slots = () => panel.get('.c-range-quick-time').findAll('[role=option]')
-    const slot = (label) => slots().find((option) => option.text() === label)
-    expect(slots()).toHaveLength(48)
-    expect(panel.emitted('select')).toBeUndefined()
-    expect(panel.get('.c-grouped-date-clock button').text()).toBe('09:17:12')
-    await slot('09:30').trigger('click')
-    expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-12-02 09:30:00', '2026-12-05 18:00:00'])
+    const timeInput = () => panel.get('.c-picker-datetime-input--time')
+    expect(timeInput().element.value).toBe('09:17:12')
+    await timeInput().trigger('click')
+    const hourOption = (h) =>
+      panel
+        .get('.c-picker-datetime-popover [role=listbox][aria-label="Hours"]')
+        .findAll('[role=option]')
+        .find((opt) => opt.text() === h)
+    expect(hourOption('10').attributes('aria-disabled')).toBe('false')
+    await hourOption('10').trigger('click')
+    expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-12-02 10:17:12', '2026-12-05 18:00:00'])
+
     await panel.findAll('.c-range-grouping-summary button')[1].trigger('click')
-    expect(panel.get('.c-grouped-date-clock button').text()).toBe('18:00:00')
-    expect(panel.get('.c-range-grouping-summary').text()).not.toContain('18:00:00')
-    expect(slot('10:00').attributes('aria-disabled')).toBe('true')
-    await slot('18:30').trigger('click')
-    expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-12-02 09:30:00', '2026-12-05 18:30:00'])
+    expect(timeInput().element.value).toBe('18:00:00')
+    expect(hourOption('10').attributes('aria-disabled')).toBe('true')
+    await hourOption('19').trigger('click')
+    expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-12-02 10:17:12', '2026-12-05 19:00:00'])
     expect(panel.emitted('update:modelValue')).toBeUndefined()
-    await panel.get('.c-grouped-date-current button').trigger('click')
-    expect(panel.find('.c-range-quick-time').exists()).toBe(false)
-    expect(panel.findAll('[role=listbox]')).toHaveLength(3)
-    await panel.get('.c-grouped-date-current button').trigger('click')
-    await panel.setProps({ rangeGrouping: 'part' })
-    expect(panel.find('.c-range-quick-time').exists()).toBe(false)
   } finally {
     panel.unmount()
   }
@@ -314,16 +269,18 @@ it('shows endpoint order feedback until the end time is corrected', async () => 
       .findAll('.c-picker-cell-in-view')
       .find((day) => day.text() === '2')
       .trigger('click')
-    const row = panel.get('.c-grouped-date-clock')
+    const row = panel.get('.c-grouped-date-current')
     expect(panel.findAll('[role=alert]')).toHaveLength(1)
     expect(row.get('[role=alert]').text()).toContain('结束时间不能早于开始时间')
     const shortcuts = row.get('.c-date-shortcuts--bottom')
     expect(shortcuts.element.nextElementSibling).toBe(row.get('[role=alert]').element)
-    expect(row.get(':scope > button').exists()).toBe(true)
     expect(panel.emitted('update:modelValue')).toBeUndefined()
-    await panel
-      .findAll('.c-range-quick-time [role=option]')
-      .find((slot) => slot.text() === '23:30')
+
+    await panel.get('.c-picker-datetime-input--time').trigger('click')
+    const minutes = panel.get('.c-picker-datetime-popover [role=listbox][aria-label="Minutes"]')
+    await minutes
+      .findAll('[role=option]')
+      .find((opt) => opt.text() === '30')
       .trigger('click')
     expect(panel.find('[role=alert]').exists()).toBe(false)
   } finally {

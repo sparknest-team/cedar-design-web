@@ -1,7 +1,8 @@
-import { defineComponent } from 'vue'
+import { defineComponent, h } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import EditorPanel from '../../_components/field-presentation/EditorPanel.vue'
+import Form from '../../form'
 import TimePanel from '../../time/picker/Panel.vue'
 import DatePanel from '../DatePanel.vue'
 import DatePicker from '../DatePicker.vue'
@@ -45,7 +46,10 @@ describe('date editor action ownership', () => {
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     const candidate = wrapper.emitted('select')?.[0][0]
     expect(candidate).toBeTruthy()
-    await panel.findAll('footer button').find(button => button.text() === '确定')!.trigger('click')
+    await panel
+      .findAll('footer button')
+      .find((button) => button.text() === '确定')!
+      .trigger('click')
     await flushPromises()
     expect(wrapper.emitted('update:modelValue')?.[0][0]).toEqual(candidate)
   })
@@ -64,6 +68,7 @@ describe('date editor action ownership', () => {
       props: { defaultValue: '2025-01-15 09:30:00', showTime: true, disableConfirm: false },
     })
     wrappers.push(wrapper)
+    await wrapper.get('.c-picker-datetime-input--time').trigger('click')
     expect(wrapper.getComponent(TimePanel).props('visible')).toBe(true)
     const hour = wrapper
       .findAll('.c-timepicker-column')[0]
@@ -72,5 +77,23 @@ describe('date editor action ownership', () => {
     await hour.trigger('click')
     const selections = wrapper.emitted('select')!
     expect(String(selections[selections.length - 1][0])).toContain('10:30')
+  })
+
+  it('renders localized placeholder styling on empty click trigger and inherits Form size when size is omitted', async () => {
+    const emptyTrigger = mount(DateInput, {
+      props: { editMode: 'click' },
+      global: { stubs: { Dialog: Surface, DatePanelContent: Content } },
+    })
+    wrappers.push(emptyTrigger)
+    const placeholder = emptyTrigger.find('.c-field-presentation__reference-placeholder')
+    expect(placeholder.exists()).toBe(true)
+    expect(placeholder.text()).toBe('请选择日期')
+
+    await emptyTrigger.setProps({ modelValue: '2025-01-15' })
+    expect(emptyTrigger.find('.c-field-presentation__reference-placeholder').exists()).toBe(false)
+
+    const formInherited = mount(() => h(Form, { size: 'lg' }, () => h(DateInput, { editMode: 'direct' })))
+    wrappers.push(formInherited)
+    expect(formInherited.find('.c-field-decorator--size-lg').exists()).toBe(true)
   })
 })

@@ -84,6 +84,17 @@
     --c-card-description-padding: var(--c-card-size-xl-section-padding);
     --c-card-footer-padding: var(--c-card-size-xl-section-padding);
   }
+  &--flush {
+    --c-card-content-padding: 0;
+  }
+  &--flush &__container:has(> .c-card__content:last-child) {
+    padding-bottom: 0;
+  }
+  &--flush &__content:first-child,
+  &--flush &__divider + &__content,
+  &--flush &__content + &__divider {
+    margin-top: 0;
+  }
   border-radius: var(--c-card-border-radius);
   box-shadow: var(--c-card-box-shadow);
   overflow: hidden;

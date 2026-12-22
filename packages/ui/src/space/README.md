@@ -2,7 +2,7 @@
 permalink: /components/space/
 ---
 
-# Space
+# Space 间距
 
 在相邻子项之间设置间距，可按行或列排列。
 

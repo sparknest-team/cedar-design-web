@@ -39,7 +39,7 @@ export const dateRangeProps = {
   clearable: { type: Boolean, default: true },
   placeholder: [String, Array] as PropType<string | string[]>,
   separator: { type: String, default: ' ~ ' },
-  size: fieldDecoratorProps.size,
+  size: { ...fieldDecoratorProps.size, default: undefined },
   status: fieldDecoratorProps.status,
   variant: { ...fieldDecoratorProps.variant, default: undefined },
   hint: fieldDecoratorProps.hint,

@@ -63,6 +63,7 @@ heading-line 在标题后绘制装饰线，操作放入 extra 插槽。
 | heading-level | 标题层级，取值 1 至 6 | `4` |
 | show-marker | 显示色条 | 默认关闭 |
 | marker-placement | 色条位置（`title` / `section`） | `title` |
+| flush | 取消正文区内边距（保留标题区内边距），便于内部列表或表格贴边铺满 | `false` |
 
 ### Section Slots
 

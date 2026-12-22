@@ -2,7 +2,7 @@
 permalink: /components/drawer/
 ---
 
-# Drawer
+# Drawer 抽屉
 
 从容器一侧进入的桌面抽屉。Drawer 与 Maple Popup 共用同一套模态表面控制逻辑；标题、页脚、操作按钮和宽高仍是 Drawer 的桌面端能力。
 
@@ -90,6 +90,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | --- | --- | --- | --- |
 | top-divider | 标题与内容之间的分割线 | `boolean` | `false` |
 | bottom-divider | 内容与底部之间的分割线 | `boolean` | `false` |
+| flush | 取消内容区内边距（保留页头与页脚内边距），便于内部列表或表格贴边铺满 | `boolean` | `false` |
 | dir | 阅读方向；省略时继承来源作用域。物理 left/right 方位保持原意。 | `ReadingDirection` (`ltr` / `rtl`) | — |
 | open **(v-model)** | 是否可见 | `boolean` | - |
 | default-open | 非受控模式下是否默认可见 | `boolean` | `false` |

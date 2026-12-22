@@ -2,7 +2,7 @@
 permalink: /components/affix/
 ---
 
-# Affix
+# Affix 固钉
 
 ## 基础示例
 

@@ -1,54 +1,31 @@
 <template>
   <div :class="prefixCls">
     <div :class="`${prefixCls}-inner`">
-      <PanelHeader
+      <PeriodColumns
         mode="year"
-        v-bind="{
-          ...headerOperations,
-          icons: headerIcons,
-        }"
-        :prefix-cls="pickerPrefixCls"
-        :title="headerTitle"
-      />
-      <PanelBody
-        mode="year"
-        :prefix-cls="pickerPrefixCls"
-        :rows="rows"
+        :header-value="headerValue"
         :value="value"
         :range-values="rangeValues"
         :disabled-date="disabledDate"
-        :is-same-time="isSameTime"
-        :date-render="dateRender"
-        @cell-click="onCellClick"
-        @cell-mouse-enter="onCellMouseEnter"
+        :disabled="disabled"
+        @select="$emit('select', $event)"
+        @navigate="$emit('navigate', $event)"
       />
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { createNamespace } from '../../../../_utils/global-config'
-import { computed, defineComponent, PropType, toRefs } from 'vue'
+import { computed, defineComponent, PropType } from 'vue'
 import type { Dayjs } from 'dayjs'
-import { getPrefixCls } from '../../../../_utils/global-config'
-import { dayjs } from '../../../../_utils/date'
-import type { Cell, DisabledDate, HeaderIcons, HeaderOperations, IsSameTime } from '../../types'
-import { newArray } from '../../utils'
-import PanelHeader from '../Header.vue'
-import PanelBody from '../Body.vue'
 import { RenderFunc } from '../../../../_components/render-function'
-
-const ROW_COUNT = 4
-const COL_COUNT = 3
-const CELL_COUNT = ROW_COUNT * COL_COUNT
-const SPAN = 10
+import { createNamespace, getPrefixCls } from '../../../../_utils/global-config'
+import type { DisabledDate, HeaderIcons, HeaderOperations } from '../../types'
+import PeriodColumns from '../PeriodColumns.vue'
 
 export default defineComponent({
   name: createNamespace('date-picker-year-panel').name,
-  components: {
-    PanelHeader,
-    PanelBody,
-  },
+  components: { PeriodColumns },
   props: {
     headerValue: {
       type: Object as PropType<Dayjs>,
@@ -68,6 +45,10 @@ export default defineComponent({
     disabledDate: {
       type: Function as PropType<DisabledDate>,
     },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
     rangeValues: {
       type: Array as PropType<Array<Dayjs | undefined>>,
     },
@@ -75,48 +56,10 @@ export default defineComponent({
       type: Function as PropType<RenderFunc>,
     },
   },
-  emits: ['select', 'cell-mouse-enter'],
-  setup(props, { emit }) {
-    const { headerValue } = toRefs(props)
+  emits: ['select', 'navigate', 'cell-mouse-enter'],
+  setup() {
     const prefixCls = computed(() => getPrefixCls('panel-year'))
-    const pickerPrefixCls = getPrefixCls('picker')
-
-    const rows = computed(() => {
-      const startYear = Math.floor(headerValue.value.year() / SPAN) * SPAN - 1
-
-      const flatData = newArray<Cell>(CELL_COUNT).map((_, index) => ({
-        label: startYear + index,
-        value: dayjs(`${startYear + index}`, 'YYYY'),
-        isPrev: index < 1,
-        isNext: index > SPAN,
-      }))
-
-      const rows = newArray(ROW_COUNT).map((_, index) => flatData.slice(index * COL_COUNT, (index + 1) * COL_COUNT))
-
-      return rows
-    })
-
-    const headerTitle = computed(() => `${rows.value[0][1].label}-${rows.value[ROW_COUNT - 1][COL_COUNT - 1].label}`)
-
-    const isSameTime: IsSameTime = (current, target) => current.isSame(target, 'year')
-
-    function onCellClick(cellData: Cell) {
-      emit('select', cellData.value)
-    }
-
-    function onCellMouseEnter(cellData: Cell) {
-      emit('cell-mouse-enter', cellData.value)
-    }
-
-    return {
-      prefixCls,
-      pickerPrefixCls,
-      headerTitle,
-      rows,
-      isSameTime,
-      onCellClick,
-      onCellMouseEnter,
-    }
+    return { prefixCls }
   },
 })
 </script>

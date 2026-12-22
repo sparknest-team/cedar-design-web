@@ -4,7 +4,7 @@ description: "表单日期字段。通过 type 切换年/月/周/日/季度；�
 permalink: /components/date/
 ---
 
-# Date
+# Date 日期字段
 
 选择一个日期。用 `format` 设置输入框文字，用 `value-format` 设置提交值的格式。
 

@@ -8,9 +8,13 @@ const statuses: FormItemValidateStatus[] = ['success', 'warning', 'danger', 'val
 
 <template>
   <div class="status-demo">
-    <c-space wrap>
-      <c-button v-for="item in statuses" :key="item" @click="status = item">{{ item }}</c-button>
-    </c-space>
+    <c-radio-group
+      v-model="status"
+      variant="enclosed"
+      size="sm"
+      aria-label="校验展示状态"
+      :options="statuses.map((item) => ({ label: item, value: item }))"
+    />
     <c-form layout="vertical">
       <c-form-item label="展示状态" feedback :validate-status="status" help="显式状态只控制外观，不改变实际校验结果。">
         <c-input placeholder="切换上方状态" />

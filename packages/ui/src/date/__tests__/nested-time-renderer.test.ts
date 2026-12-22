@@ -21,6 +21,7 @@ describe('date nested time renderer', () => {
         disabledTime: () => ({ disabledHours: () => [23] }),
       },
     })
+    await wrapper.get('.c-picker-datetime-input--time').trigger('click')
     const time = () => wrapper.findComponent(TimePanel)
     expect(time().props()).toMatchObject({ format: 'HH:mm', use12Hours: true, step: { minute: 15 }, hideFooter: true })
     expect(time().props('disabledHours')()).toEqual([23])

@@ -13,7 +13,9 @@ Tags wrap automatically and scroll inside the input after three rows. Candidates
 
 ### Basic usage
 
-<demo src="./__demos__/basic.vue"></demo>
+Basic usage of InputTag.
+
+<demo src="./__demos__/basic.en-US.vue"></demo>
 
 ## Appearance and states
 
@@ -33,18 +35,15 @@ Tags follow reading order while their source array stays unchanged. With empty i
 
 ## Content and presentation
 
-### Max
+### Maximum visible tags
 
-- `default-value`: Default value (uncontrolled state)
-- `placeholder`: Placeholder
-- `max-tag-count`: The maximum number of tags displayed, `0` means unlimited
-- `clearable`: Whether to allow clear
+Limit the number of visible tags while keeping the full array value intact.
 
 Tag controls tag and close-button appearance. Disabled, readonly and nonclosable tags cannot be removed with the close button.
 
 The accessible name of each close button combines the localized close action with the displayed tag label. For custom tag slots that do not render plain text, the item label is used; set `tagProps.closeButtonAriaLabel` to provide the full name explicitly.
 
-<demo src="./__demos__/max.vue"></demo>
+<demo src="./__demos__/max.en-US.vue"></demo>
 
 ## Data and options
 
