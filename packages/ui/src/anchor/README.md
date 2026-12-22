@@ -2,7 +2,7 @@
 permalink: /components/anchor/
 ---
 
-# Anchor
+# Anchor 锚点
 
 通过锚点可快速找到信息内容在当前页面的位置。
 

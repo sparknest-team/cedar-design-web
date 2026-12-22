@@ -4,9 +4,12 @@
       >A task links a station and a person. Filter by multiple stations or people and switch the row dimension above.
       Edit either link in the task details.</c-alert
     >
-    <c-space wrap>
-      <c-button @click="filters = { station: ['station:north'], person: ['person:lin'] }">North Station + Lin</c-button>
+    <c-space wrap align="center">
+      <c-button size="sm" @click="filters = { station: ['station:north'], person: ['person:lin'] }"
+        >North Station + Lin</c-button
+      >
       <c-button
+        size="sm"
         @click="
           filters = {
             station: ['station:north', 'station:south'],
@@ -15,9 +18,17 @@
         "
         >Both stations + Chen</c-button
       >
-      <c-button @click="filters = {}">Clear dimension filter</c-button>
-      <c-button @click="axis = 'station'">Group by station</c-button>
-      <c-button @click="axis = 'person'">Group by person</c-button>
+      <c-button size="sm" @click="filters = {}">Clear dimension filter</c-button>
+      <c-radio-group
+        v-model="axis"
+        variant="enclosed"
+        size="sm"
+        aria-label="Display dimension"
+        :options="[
+          { label: 'Group by station', value: 'station' },
+          { label: 'Group by person', value: 'person' },
+        ]"
+      />
       <c-tag>Match {{ matching.length }} / {{ events.length }} tasks</c-tag>
     </c-space>
     <c-scheduler

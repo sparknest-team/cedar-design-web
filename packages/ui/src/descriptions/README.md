@@ -2,7 +2,7 @@
 permalink: /components/descriptions/
 ---
 
-# Descriptions
+# Descriptions 描述列表
 
 一般用于详情页的信息展示。
 

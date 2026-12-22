@@ -20,6 +20,7 @@ export type DialogRenderContent = string | number | VNode | VNode[] | (() => VNo
 export interface DialogConfig {
   topDivider?: boolean
   bottomDivider?: boolean
+  flush?: boolean
   /** 阅读方向；省略时使用调用上下文或文档方向。 */
   dir?: ReadingDirection
   onGuardError?: (error: unknown, action: DialogAction) => void

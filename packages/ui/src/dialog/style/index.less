@@ -83,6 +83,10 @@
   box-shadow: var(--c-dialog-box-shadow);
   backdrop-filter: var(--c-dialog-backdrop-filter);
 
+  &--flush:not(&-simple) > &-body {
+    padding: 0;
+  }
+
   &-draggable {
     .c-dialog-header {
       cursor: move;

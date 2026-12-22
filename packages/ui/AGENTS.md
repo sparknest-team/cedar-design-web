@@ -40,6 +40,7 @@ src/<component>/
 - `classes([cond, truthy, falsy])` **不会自动 unwrap Vue Ref**，写 `block.value` 不要写 `block`。
 - CSS 变量必须以 `--c-<component>-` 开头，集中放 `style/token.less`。
 - 主样式只读 CSS 变量，颜色/间距常量必须落到 `token.less`。
+- **容器与表单对齐硬约束**：所有容器（`Card`、`Section`、`List`、`Collapse`、`Tabs`、`Drawer`、`Dialog`）与表单原位编辑（`edit-mode="click|dblclick"`、`readPretty`）改动必须遵守跨端 `16px`（`md`）基准线、流式分组 `0px` 对称边距、组件内负边距胶囊（`-8px/+8px` 不偏移锚点）及外层容器显式 `flush` 零耦合贴边契约（禁止跨组件负外边距选择器），详见 [docs/practices/component-spec.md](docs/practices/component-spec.md) 与同级 `design-ui/standards/layout-alignment.md`。
 - `index.ts` 必须导出：`default`、`CompInstance`、`CompProps`、`compProps`、`_CompComponent`。
 
 ## 开发命令

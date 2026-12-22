@@ -19,7 +19,7 @@ const emit = defineEmits<{
 }>()
 const slots = defineSlots<CollapseSlots>()
 const { n, classes } = createNamespace('collapse')
-const { expandIconPosition, destroyOnHide, showExpandIcon, divider, offset } = toRefs(props)
+const { expandIconPosition, destroyOnHide, showExpandIcon, divider, offset, flush } = toRefs(props)
 const items = shallowRef<CollapseItemContext[]>([])
 const innerExpandedNames = ref<CollapseName[]>([...(props.defaultValue ?? [])])
 const computedExpandedNames = computed(() => {
@@ -93,6 +93,7 @@ provide(
     destroyOnHide,
     divider,
     offset,
+    flush,
     handleClick,
     addItem,
     removeItem,
@@ -100,7 +101,13 @@ provide(
 )
 
 const cls = computed(() =>
-  classes(n(), [!props.bordered, n('--borderless')], [!props.divider, n('--no-divider')], [props.offset, n('--offset')]),
+  classes(
+    n(),
+    [!props.bordered, n('--borderless')],
+    [!props.divider, n('--no-divider')],
+    [props.offset, n('--offset')],
+    [props.flush, n('--flush')],
+  ),
 )
 
 defineExpose({

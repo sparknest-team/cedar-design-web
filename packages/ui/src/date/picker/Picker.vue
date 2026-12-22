@@ -46,7 +46,13 @@ export default defineComponent({
     PickerPanel,
   },
   inheritAttrs: false,
-  props: pickerProps,
+  props: {
+    ...pickerProps,
+    showTimeNowButton: {
+      type: Boolean,
+      default: true,
+    },
+  },
   emits: {
     /**
      * @zh 组件值发生改变
@@ -446,18 +452,13 @@ export default defineComponent({
     }
 
     function onPanelHeaderSelect(date: Dayjs) {
-      let newValue = headerValue.value
-      newValue = newValue.set('year', date.year())
-      if (headerMode.value === 'month') {
-        newValue = newValue.set('month', date.month())
-      }
-      setHeaderValue(newValue)
-      if (mode.value === 'quarter' || mode.value === 'month') {
-        // 季度选择器特殊处理，月份选完后关闭headerMode
-        headerMode.value = undefined
-        return
-      }
-      headerMode.value = headerMode.value === 'year' ? 'month' : undefined // 年选择完后选择月
+      setHeaderValue(date)
+      headerMode.value = undefined
+    }
+
+    function onDateInputSelect(date: Dayjs) {
+      setHeaderValue(date)
+      onPanelCellClick(date)
     }
 
     const computedTimePickerProps = computed(() => ({
@@ -478,7 +479,9 @@ export default defineComponent({
 
         'abbreviation',
       ]),
+      disabled: mergedDisabled.value || Boolean(props.readonly),
       showNowButton: props.showNowButton && mode.value === 'date',
+      showTimeNowButton: props.showTimeNowButton,
       prefixCls,
       format: parseValueFormat.value,
       value: panelValue.value,
@@ -499,6 +502,7 @@ export default defineComponent({
       timePickerValue: timePickerValue.value,
       headerMode: headerMode.value,
       onCellClick: onPanelCellClick,
+      onDateInputSelect,
       onTimePickerSelect,
       onConfirm: onPanelConfirm,
       onShortcutClick: onPanelShortcutClick,

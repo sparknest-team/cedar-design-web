@@ -112,6 +112,7 @@ The main value uses ordinary `v-model`: `modelValue` is an array of expanded pan
 | divider              | Show dividers                                                                                                     | `boolean`              | `true`   |
 | offset               | Gap between expanded panels                                                                                       | `boolean`              | `false`  |
 | destroy-on-hide      | Destroy content when hidden                                                                                       | `boolean`              | `false`  |
+| flush                | Removes panel content padding (keeping header insets); individual items can override via `flush`                  | `boolean`              | `false`  |
 
 Panel content is mounted eagerly by default. When either the parent or an item enables `destroy-on-hide`, closed content is destroyed after the closing transition; reopening during the transition preserves it. Changing this setting while closed takes effect immediately. An explicit parent `show-expand-icon` overrides the item setting.
 
@@ -140,15 +141,16 @@ The parent `expand-icon` slot is forwarded to items that do not provide their ow
 
 ### CollapseItem Props
 
-| Parameter           | Description                                                        | Type               | Default |
-| ------------------- | ------------------------------------------------------------------ | ------------------ | ------- |
-| name **(required)** | Unique panel identifier corresponding to a value in `modelValue`   | `string \| number` | `—`     |
-| title               | Panel title                                                        | `string`           | `—`     |
-| heading-level       | Heading level from 1 to 6, chosen for the page; omitted by default | `1–6`              | `—`     |
-| region              | Whether content is a region landmark                               | `boolean`          | `true`  |
-| disabled            | Whether disabled                                                   | `boolean`          | `false` |
-| show-expand-icon    | Whether to show an expansion icon                                  | `boolean`          | `true`  |
-| destroy-on-hide     | Destroy content when hidden                                        | `boolean`          | `false` |
+| Parameter           | Description                                                         | Type               | Default |
+| ------------------- | ------------------------------------------------------------------- | ------------------ | ------- |
+| name **(required)** | Unique panel identifier corresponding to a value in `modelValue`    | `string \| number` | `—`     |
+| title               | Panel title                                                         | `string`           | `—`     |
+| heading-level       | Heading level from 1 to 6, chosen for the page; omitted by default  | `1–6`              | `—`     |
+| region              | Whether content is a region landmark                                | `boolean`          | `true`  |
+| disabled            | Whether disabled                                                    | `boolean`          | `false` |
+| show-expand-icon    | Whether to show an expansion icon                                   | `boolean`          | `true`  |
+| destroy-on-hide     | Destroy content when hidden                                         | `boolean`          | `false` |
+| flush               | Removes content padding for this panel; inherits `Collapse` `flush` | `boolean`          | `—`     |
 
 Choose `heading-level` for the page structure; set `:region="false"` when many panels would create excessive region landmarks. `extra` sits outside the header button and can contain independent actions; avoid interactive controls in title and expand-icon slots. A right-side expand icon sits inside the header button, followed by `extra`.
 
@@ -228,7 +230,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-collapse-title-font-size`                    | `var(--c-sys-font-size-md)`                    | `font-size`                                                                                                                     |
 | `--c-collapse-title-font-weight-active`           | `var(--c-sys-font-weight-medium)`              | `font-weight`                                                                                                                   |
 | `--c-collapse-title-line-height`                  | `24px`                                         | `line-height`                                                                                                                   |
-| `--c-collapse-title-padding-horizontal`           | `13px`                                         | `padding`                                                                                                                       |
+| `--c-collapse-title-padding-horizontal`           | `var(--c-sys-space-6)`                         | `padding`                                                                                                                       |
 | `--c-collapse-title-padding-vertical`             | `var(--c-sys-space-4)`                         | `padding`                                                                                                                       |
 | `--c-collapse-title-text-color`                   | `var(--c-sys-color-content-primary)`           | `color`                                                                                                                         |
 | `--c-collapse-title-text-color-disabled`          | `var(--c-sys-color-content-disabled)`          | `color`                                                                                                                         |

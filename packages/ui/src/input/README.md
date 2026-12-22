@@ -2,7 +2,7 @@
 permalink: /components/input/
 ---
 
-# Input
+# Input 输入框
 
 基本表单组件，并在原生控件基础上进行了功能扩展，可以组合使用。
 

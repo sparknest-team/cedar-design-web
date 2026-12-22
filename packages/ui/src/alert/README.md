@@ -2,7 +2,7 @@
 permalink: /components/alert/
 ---
 
-# Alert
+# Alert 警告提示
 
 五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
 

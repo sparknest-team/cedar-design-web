@@ -228,6 +228,7 @@ const dialogCls = computed(() => [
   props.status && `${prefixCls}--status-${props.status}`,
   {
     [`${prefixCls}-simple`]: props.simple,
+    [`${prefixCls}--flush`]: props.flush,
     [`${prefixCls}-draggable`]: draggable.value,
     [`${prefixCls}-fullscreen`]: props.fullscreen,
   },

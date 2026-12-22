@@ -4,7 +4,7 @@ description: "Time 时间字段与 TimePicker 时间面板的用法及对照。"
 permalink: /components/time/
 ---
 
-# Time
+# Time 时间字段
 
 父级在确认后保持弹层展开时，没有新选择的重复确认不会重复提交；新的时间选择会开启新事务，可以再次确认。
 

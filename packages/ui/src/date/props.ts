@@ -38,7 +38,7 @@ export const dateProps = {
   clearable: { type: Boolean, default: true },
   placeholder: String,
   separator: { type: String, default: ', ' },
-  size: fieldDecoratorProps.size,
+  size: { ...fieldDecoratorProps.size, default: undefined },
   status: fieldDecoratorProps.status,
   variant: { ...fieldDecoratorProps.variant, default: undefined },
   hint: fieldDecoratorProps.hint,

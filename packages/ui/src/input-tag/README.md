@@ -2,7 +2,7 @@
 permalink: /components/input-tag/
 ---
 
-# InputTag
+# InputTag 标签输入
 
 用来输入标签。FormItem 有错误消息时，输入框会关联错误描述，并保留已有的 `aria-describedby`。
 

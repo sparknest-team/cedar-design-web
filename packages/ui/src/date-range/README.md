@@ -4,7 +4,7 @@ description: "表单日期范围字段。通过 type 切换类型；面板请使
 permalink: /components/date-range/
 ---
 
-# DateRange
+# DateRange 日期范围字段
 
 选择开始和结束日期。范围按起止顺序保存；锁定一端时仍可修改另一端。
 

@@ -2,7 +2,7 @@
 permalink: /components/layout/
 ---
 
-# Layout
+# Layout 布局
 
 页面的基础布局框架，常与组件嵌套使用，构建页面整体布局。
 

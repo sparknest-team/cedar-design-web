@@ -2,7 +2,7 @@
 permalink: /components/list/
 ---
 
-# List
+# List 列表
 
 最基础的列表展示，可承载文字、列表、图片、段落，常用于后台数据展示页面。
 
@@ -167,14 +167,14 @@ import { List, ListItem, type ListProps, type ListInstance, type ListItemInstanc
 | `--c-list-size-lg-padding-vertical-header` | `var(--c-sys-space-6)` | `padding` |
 | `--c-list-size-lg-padding-vertical-item` | `17px` | `padding` |
 | `--c-list-size-md-padding-horizontal-footer` | `var(--c-list-size-md-padding-horizontal-item)` | `padding` |
-| `--c-list-size-md-padding-horizontal-header` | `var(--c-sys-space-7)` | `padding` |
-| `--c-list-size-md-padding-horizontal-item` | `var(--c-sys-space-7)` | `padding` |
+| `--c-list-size-md-padding-horizontal-header` | `var(--c-sys-space-6)` | `padding` |
+| `--c-list-size-md-padding-horizontal-item` | `var(--c-sys-space-6)` | `padding` |
 | `--c-list-size-md-padding-vertical-footer` | `var(--c-list-size-md-padding-vertical-item)` | `padding` |
 | `--c-list-size-md-padding-vertical-header` | `var(--c-sys-space-5)` | `padding` |
 | `--c-list-size-md-padding-vertical-item` | `13px` | `padding` |
 | `--c-list-size-sm-padding-horizontal-footer` | `var(--c-list-size-sm-padding-horizontal-item)` | `padding` |
-| `--c-list-size-sm-padding-horizontal-header` | `var(--c-sys-space-7)` | `padding` |
-| `--c-list-size-sm-padding-horizontal-item` | `var(--c-sys-space-7)` | `padding` |
+| `--c-list-size-sm-padding-horizontal-header` | `var(--c-sys-space-5)` | `padding` |
+| `--c-list-size-sm-padding-horizontal-item` | `var(--c-sys-space-5)` | `padding` |
 | `--c-list-size-sm-padding-vertical-footer` | `var(--c-list-size-sm-padding-vertical-item)` | `padding` |
 | `--c-list-size-sm-padding-vertical-header` | `var(--c-sys-space-4)` | `padding` |
 | `--c-list-size-sm-padding-vertical-item` | `9px` | `padding` |

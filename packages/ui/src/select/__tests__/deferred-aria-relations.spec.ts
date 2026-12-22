@@ -10,10 +10,20 @@ test('deferred select keeps external name and description with form errors', asy
   const description = ref('help-a')
   const wrapper = mount(Form, {
     props: { model: { value: null } },
-    slots: { default: () => h(FormItem, { field: 'value', label: 'Form label' }, () => h(Select, { editMode: 'click', popupContainer: false, 'aria-labelledby': labelledby.value, 'aria-describedby': description.value })) },
+    slots: {
+      default: () =>
+        h(FormItem, { field: 'value', label: 'Form label' }, () =>
+          h(Select, {
+            editMode: 'click',
+            popupContainer: false,
+            'aria-labelledby': labelledby.value,
+            'aria-describedby': description.value,
+          }),
+        ),
+    },
   })
   try {
-    const button = () => wrapper.get('button.c-field-presentation__reference')
+    const button = () => wrapper.get('.c-field-presentation__reference[role="button"]')
     expect(button().attributes('aria-labelledby')).toBe('name-a')
     expect(button().attributes('aria-describedby')).toBe('help-a')
     ;(wrapper.vm as any).setFields({ value: { message: 'Invalid' } })
@@ -33,5 +43,7 @@ test('deferred select keeps external name and description with form errors', asy
     await new Promise((resolve) => setTimeout(resolve, 30))
     await flushPromises()
     expect(wrapper.get('[role=dialog]').attributes('aria-labelledby')).toBe('name-b')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

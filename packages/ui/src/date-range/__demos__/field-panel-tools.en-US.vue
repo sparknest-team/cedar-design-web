@@ -39,24 +39,16 @@ function choose(shortcut: { label?: unknown }) {
 </script>
 
 <template>
-  <div role="group" aria-label="Range selection mode">
-    <c-button
-      size="sm"
-      :variant="grouping === 'part' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'part'"
-      @click="grouping = 'part'"
-    >
-      Select in sequence
-    </c-button>
-    <c-button
-      size="sm"
-      :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'endpoint'"
-      @click="grouping = 'endpoint'"
-    >
-      Edit each endpoint
-    </c-button>
-  </div>
+  <c-radio-group
+    v-model="grouping"
+    variant="enclosed"
+    size="sm"
+    aria-label="Range selection mode"
+    :options="[
+      { label: 'Select in sequence', value: 'part' },
+      { label: 'Edit each endpoint', value: 'endpoint' },
+    ]"
+  />
   <c-date-range
     :range-grouping="grouping"
     show-time

@@ -35,10 +35,6 @@ async function searchPeople(query: string, { signal }: { signal: AbortSignal }) 
 
 <template>
   <c-space direction="column" style="width: 100%" :size="12">
-    <p>
-      Type or paste at least two characters. Enter al Choose one of the matches. Enter bob Automatically submit the only
-      match.
-    </p>
     <p>Type or paste at least two characters. Choose an “al” result, or type “bob” to commit the only result.</p>
     <c-input-tag
       v-model="tags"

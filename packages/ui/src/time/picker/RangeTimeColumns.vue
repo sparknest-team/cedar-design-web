@@ -1,7 +1,6 @@
 <template>
   <div class="c-timepicker-range-wrapper">
-    <template v-for="(panel, position) in panels" :key="panel.index">
-      <span v-if="position" class="c-timepicker-range-separator">{{ t('datePicker.rangeSeparator') }}</span>
+    <template v-for="panel in panels" :key="panel.index">
       <div
         class="c-timepicker-range-panel"
         role="group"

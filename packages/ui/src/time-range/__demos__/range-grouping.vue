@@ -7,22 +7,16 @@ const times = ref(['09:00:00', '18:00:00'])
 
 <template>
   <div class="grouping-example">
-    <div>
-      <c-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >按起止</c-button
-      >
-      <c-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >双组时间列</c-button
-      >
-    </div>
+    <c-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="范围分组"
+      :options="[
+        { label: '按起止', value: 'endpoint' },
+        { label: '双组时间列', value: 'part' },
+      ]"
+    />
     <c-time-range v-model="times" :range-grouping="grouping" />
   </div>
 </template>

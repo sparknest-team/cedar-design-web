@@ -1,6 +1,7 @@
 <template>
   <div :class="prefixCls" @keydown="onColumnsKeydown">
     <TimeColumn
+      custom-scrollbar
       :overlay-scrollbar="overlayScrollbar"
       v-if="columns.includes('H') || columns.includes('h')"
       :value="selectedHour"
@@ -15,6 +16,7 @@
       "
     />
     <TimeColumn
+      custom-scrollbar
       :overlay-scrollbar="overlayScrollbar"
       v-if="columns.includes('m')"
       :value="selectedMinute"
@@ -29,6 +31,7 @@
       "
     />
     <TimeColumn
+      custom-scrollbar
       :overlay-scrollbar="overlayScrollbar"
       v-if="columns.includes('s')"
       :value="selectedSecond"
@@ -43,6 +46,7 @@
       "
     />
     <TimeColumn
+      custom-scrollbar
       :overlay-scrollbar="overlayScrollbar"
       v-if="computedUse12Hours"
       :value="selectedAmpm"
@@ -62,11 +66,11 @@
   </div>
   <div v-if="!hideFooter || $slots.actions" :class="`${prefixCls}-footer-btn-wrapper`">
     <slot name="actions">
-      <Button v-if="!isRange" size="xs" @click="onSelectNow">
+      <Button v-if="!isRange" variant="outline" size="xs" :disabled="disabled" @click="onSelectNow">
         {{ t('datePicker.now') }}
       </Button>
       <Button
-        variant="text"
+        status="primary"
         size="xs"
         :disabled="confirmDisabled || confirmBtnDisabled || !selectedValue"
         @click="onConfirm"

@@ -2,7 +2,7 @@
 permalink: /components/calendar/
 ---
 
-# Calendar
+# Calendar 日历
 
 用于展示月历或年历，并支持单日期选择、自定义日期内容和受控状态。表单中的日期输入请使用 Date，带选择面板的复杂选择请使用 DatePicker，日程编排请使用 Scheduler。
 

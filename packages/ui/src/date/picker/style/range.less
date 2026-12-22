@@ -4,10 +4,13 @@
 .c-picker-range {
   &-wrapper {
     display: flex;
+
+    > * + * {
+      border-inline-start: 1px solid var(--c-date-picker-panel-border-color);
+    }
   }
 }
 
-.c-picker-range-panel-wrapper .c-picker-header,
 .c-grouped-date-current {
   border-image: linear-gradient(
       to right,

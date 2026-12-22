@@ -440,6 +440,7 @@ describe('Component', () => {
 - ❌ 提交残留的 `console.log`。
 - ❌ `index.ts` 漏导出 `xxxProps` / `_XxxComponent`。
 - ❌ 组件内部用 `marginTop` / `marginLeft` 等"视觉方位"命名间距 prop 配合 `orientation` 切换 —— 应使用沿线缩进与线外间距命名（`inset` / `spacing`）。
+- ❌ 在纯流式布局层（`Form`、`Section[plain|heading-line]`）私加单侧内边距，或在表面容器（`Card`、`Section[outline|tonal]`、`List`、`Collapse`）偏离 `8/12/16(md)/20/24px` 水平刻度，或将嵌套无边框 `List` 简单设为 `padding: 0` 截断悬停热区，或编写跨组件负外边距选择器抵消父容器内边距 —— 必须遵循跨端显式 `flush` 容器贴边与原位编辑胶囊对齐契约（详见工作区 `design-ui/standards/layout-alignment.md` 及文档站 `/guide/style/alignment/`）。
 
 ## 附录 A：跨端对齐案例 — Alert
 

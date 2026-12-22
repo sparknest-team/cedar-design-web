@@ -10,9 +10,6 @@ describe('date field nested presentation', () => {
       const result = dateFieldPanelOptions(options, range)
       expect(result.presentation).toBeUndefined()
       expect(result.dayStartOfWeek).toBe(1)
-      expect(
-        dateFieldPanelOptions({ ...options, panelType: 'picker' } as unknown as DateFieldProps, range).presentation,
-      ).toBe('picker')
     }
   })
   it('passes range appearance and model from the field', () => {

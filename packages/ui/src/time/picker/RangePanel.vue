@@ -26,7 +26,7 @@
     </div>
     <div v-if="!hideFooter || $slots.actions" :class="`${prefixCls}-footer-btn-wrapper`">
       <slot name="actions">
-        <Button variant="text" size="xs" :disabled="confirmDisabled || confirmBtnDisabled" @click="onConfirm">
+        <Button status="primary" size="xs" :disabled="confirmDisabled || confirmBtnDisabled" @click="onConfirm">
           {{ t('datePicker.confirmButtonText') }}
         </Button>
       </slot>

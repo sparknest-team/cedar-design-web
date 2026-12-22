@@ -2,7 +2,7 @@
 permalink: /components/split/
 ---
 
-# Split
+# Split 面板分割
 
 将面板分割成两部分。
 

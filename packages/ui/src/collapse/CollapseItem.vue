@@ -1,7 +1,11 @@
 <template>
   <div :class="itemClass">
     <div :class="headerClass" @click="handleClick">
-      <div :class="n('header-heading')" :role="validHeadingLevel ? 'heading' : undefined" :aria-level="validHeadingLevel">
+      <div
+        :class="n('header-heading')"
+        :role="validHeadingLevel ? 'heading' : undefined"
+        :aria-level="validHeadingLevel"
+      >
         <div
           :id="`${idBase}-header`"
           role="button"
@@ -59,11 +63,11 @@
 
 <script lang="ts" setup>
 import { computed, defineComponent, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useId } from '../_utils/vue-compat'
 import { createNamespace } from '../_utils/global-config'
+import { useId } from '../_utils/vue-compat'
 import { collapseKey, type CollapseContext } from './context'
 import { DefaultExpandIcon } from './platform'
-import { collapseItemProps, type CollapseName, type CollapseItemSlots, type CollapseExpandIconSlotProps } from './props'
+import { collapseItemProps, type CollapseExpandIconSlotProps, type CollapseItemSlots, type CollapseName } from './props'
 
 defineOptions({ name: createNamespace('collapse-item').name })
 
@@ -73,7 +77,9 @@ const { n, classes } = createNamespace('collapse-item')
 const collapseCtx = inject(collapseKey, {} as Partial<CollapseContext>)
 const itemName = computed(() => props.name as CollapseName)
 const validHeadingLevel = computed(() =>
-  Number.isInteger(props.headingLevel) && props.headingLevel! >= 1 && props.headingLevel! <= 6 ? props.headingLevel : undefined,
+  Number.isInteger(props.headingLevel) && props.headingLevel! >= 1 && props.headingLevel! <= 6
+    ? props.headingLevel
+    : undefined,
 )
 const disabledRef = computed(() => props.disabled)
 const isExpanded = computed(() => collapseCtx.expandedNames?.includes(itemName.value) ?? false)
@@ -95,7 +101,10 @@ const ParentExpandIcon = defineComponent({
     return () => collapseCtx.slots?.['expand-icon']?.(expandIconSlotProps.value)
   },
 })
-const itemClass = computed(() => classes(n(), [isExpanded.value, n('--active')], [props.disabled, n('--disabled')]))
+const mergedFlush = computed(() => props.flush ?? collapseCtx.flush ?? false)
+const itemClass = computed(() =>
+  classes(n(), [isExpanded.value, n('--active')], [props.disabled, n('--disabled')], [mergedFlush.value, n('--flush')]),
+)
 const headerClass = computed(() => classes(n('header'), n(`header--icon-${expandIconPosition.value}`)))
 
 onMounted(() => {

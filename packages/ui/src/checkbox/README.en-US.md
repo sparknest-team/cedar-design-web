@@ -331,6 +331,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-checkbox-label-text-color`            | `var(--c-sys-color-content-primary)`      | `color`                                             |
 | `--c-checkbox-label-text-color-disabled`   | `var(--c-sys-color-content-disabled)`     | `color`                                             |
 | `--c-checkbox-mark-color`                  | `var(--c-sys-color-surface-default)`      | `background-color`, `color`                         |
+| `--c-checkbox-outline-border-radius`       | `var(--c-sys-control-radius)`             | `border-radius`                                     |
+| `--c-checkbox-segment-border-radius`       | `var(--c-sys-control-radius)`             | `border-radius`                                     |
 | `--c-checkbox-status-danger-color`         | `var(--c-sys-color-status-danger)`        | `background`, `border-color`, `box-shadow`, `color` |
 | `--c-checkbox-status-danger-text-color`    | `var(--c-sys-color-content-on-danger)`    | `background-color`, `color`                         |
 | `--c-checkbox-status-default-color`        | `var(--c-sys-color-status-default)`       | `background`, `border-color`, `color`               |

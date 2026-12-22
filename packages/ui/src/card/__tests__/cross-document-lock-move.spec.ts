@@ -1,8 +1,8 @@
 import { defineComponent, h, nextTick, onUpdated, ref, Teleport } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test, vi } from 'vitest'
-import Card from '../Card.vue'
 import { acquireScrollLock } from '../../_utils/scroll-lock'
+import Card from '../Card.vue'
 
 test.each([false, true])('transfers its scroll lock between documents with another holder: %s', async (shared) => {
   const frame = document.createElement('iframe')
@@ -14,25 +14,29 @@ test.each([false, true])('transfers its scroll lock between documents with anoth
   frameDocument.body.append(frameTarget)
   const target = ref<HTMLElement>(mainTarget)
   const releaseOther = shared ? acquireScrollLock(document.body) : undefined
-  const wrapper = mount(defineComponent({
-    setup: () => () => h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0 })),
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0 })),
+    }),
+    { attachTo: root },
+  )
   try {
     await nextTick()
-    expect(document.body.style.overflow).toBe('hidden')
-    expect(frameDocument.body.style.overflow).not.toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(frameDocument.documentElement.style.overflow).not.toBe('hidden')
     target.value = frameTarget
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await new Promise((resolve) => setTimeout(resolve, 0))
     expect(mainTarget.querySelector('.c-card, .mp-card')).toBeNull()
     expect(frameTarget.querySelector('.c-card, .mp-card')).not.toBeNull()
-    expect(document.body.style.overflow).toBe(shared ? 'hidden' : '')
-    expect(frameDocument.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe(shared ? 'hidden' : '')
+    expect(frameDocument.documentElement.style.overflow).toBe('hidden')
     target.value = mainTarget
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 0))
-    expect(document.body.style.overflow).toBe('hidden')
-    expect(frameDocument.body.style.overflow).not.toBe('hidden')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(frameDocument.documentElement.style.overflow).not.toBe('hidden')
   } finally {
     wrapper.unmount()
     releaseOther?.()
@@ -41,7 +45,6 @@ test.each([false, true])('transfers its scroll lock between documents with anoth
     mainTarget.remove()
   }
 })
-
 
 test('a moved Card and the Card left behind handle Escape in their own document', async () => {
   const frame = document.createElement('iframe')
@@ -54,17 +57,43 @@ test('a moved Card and the Card left behind handle Escape in their own document'
   const target = ref<HTMLElement>(mainTarget)
   const movedEvents: boolean[] = []
   const mainEvents: boolean[] = []
-  const wrapper = mount(defineComponent({
-    setup: () => () => h('div', [
-      h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0, 'onUpdate:floating': (value: boolean) => movedEvents.push(value) }, { default: () => h('input', { 'data-moved': '' }) })),
-      h(Card, { floating: true, ripple: false, floatingDuration: 0, 'onUpdate:floating': (value: boolean) => mainEvents.push(value) }, { default: () => h('input', { 'data-main': '' }) }),
-    ]),
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h('div', [
+          h(
+            Teleport,
+            { to: target.value },
+            h(
+              Card,
+              {
+                floating: true,
+                ripple: false,
+                floatingDuration: 0,
+                'onUpdate:floating': (value: boolean) => movedEvents.push(value),
+              },
+              { default: () => h('input', { 'data-moved': '' }) },
+            ),
+          ),
+          h(
+            Card,
+            {
+              floating: true,
+              ripple: false,
+              floatingDuration: 0,
+              'onUpdate:floating': (value: boolean) => mainEvents.push(value),
+            },
+            { default: () => h('input', { 'data-main': '' }) },
+          ),
+        ]),
+    }),
+    { attachTo: root },
+  )
   try {
     await nextTick()
     target.value = frameTarget
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await new Promise((resolve) => setTimeout(resolve, 0))
     const movedInput = frameTarget.querySelector<HTMLInputElement>('[data-moved]')!
     const mainInput = root.querySelector<HTMLInputElement>('[data-main]')!
     movedInput.dispatchEvent(new frame.contentWindow!.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
@@ -83,7 +112,6 @@ test('a moved Card and the Card left behind handle Escape in their own document'
   }
 })
 
-
 test('handles Escape during the same update that moves the Card to a new document', async () => {
   const frame = document.createElement('iframe')
   const root = document.createElement('div')
@@ -95,22 +123,39 @@ test('handles Escape during the same update that moves the Card to a new documen
   const movedEvents: boolean[] = []
   let attempted = false
   let lockAtDispatch = ''
-  const wrapper = mount(defineComponent({
-    setup() {
-      onUpdated(() => {
-        if (target.value !== targetFrame || attempted) return
-        attempted = true
-        lockAtDispatch = frame.contentDocument!.body.style.overflow
-        targetFrame.querySelector<HTMLInputElement>('[data-moved]')!.dispatchEvent(
-          new frame.contentWindow!.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-        )
-      })
-      return () => h('div', [
-        h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0, 'onUpdate:floating': (value: boolean) => movedEvents.push(value) }, { default: () => h('input', { 'data-moved': '' }) })),
-        h(Card, { floating: true, ripple: false, floatingDuration: 0 }, { default: () => h('input') }),
-      ])
-    },
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup() {
+        onUpdated(() => {
+          if (target.value !== targetFrame || attempted) return
+          attempted = true
+          lockAtDispatch = frame.contentDocument!.documentElement.style.overflow
+          targetFrame
+            .querySelector<HTMLInputElement>('[data-moved]')!
+            .dispatchEvent(new frame.contentWindow!.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        })
+        return () =>
+          h('div', [
+            h(
+              Teleport,
+              { to: target.value },
+              h(
+                Card,
+                {
+                  floating: true,
+                  ripple: false,
+                  floatingDuration: 0,
+                  'onUpdate:floating': (value: boolean) => movedEvents.push(value),
+                },
+                { default: () => h('input', { 'data-moved': '' }) },
+              ),
+            ),
+            h(Card, { floating: true, ripple: false, floatingDuration: 0 }, { default: () => h('input') }),
+          ])
+      },
+    }),
+    { attachTo: root },
+  )
   try {
     await nextTick()
     target.value = targetFrame
@@ -125,7 +170,6 @@ test('handles Escape during the same update that moves the Card to a new documen
     targetMain.remove()
   }
 })
-
 
 test('transfers the reduced-motion listener when an expanded Card changes document', async () => {
   const frame = document.createElement('iframe')
@@ -145,9 +189,13 @@ test('transfers the reduced-motion listener when an expanded Card changes docume
   Object.defineProperty(mainWindow, 'matchMedia', { configurable: true, value: mainMatch })
   Object.defineProperty(frameWindow, 'matchMedia', { configurable: true, value: frameMatch })
   const target = ref<HTMLElement>(mainTarget)
-  const wrapper = mount(defineComponent({
-    setup: () => () => h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: true, floatingDuration: 0 })),
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: true, floatingDuration: 0 })),
+    }),
+    { attachTo: root },
+  )
   try {
     await nextTick()
     expect(mainMatch).toHaveBeenCalled()
@@ -155,7 +203,7 @@ test('transfers the reduced-motion listener when an expanded Card changes docume
     const mainListener = mainQuery.addEventListener.mock.calls.at(-1)?.[1]
     target.value = frameTarget
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await new Promise((resolve) => setTimeout(resolve, 0))
     expect(frameMatch).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)')
     expect(mainQuery.removeEventListener).toHaveBeenCalledWith('change', mainListener)
     await new Promise((resolve) => setTimeout(resolve, 30))
@@ -165,8 +213,10 @@ test('transfers the reduced-motion listener when an expanded Card changes docume
     const frameListeners = frameQuery.addEventListener.mock.calls.map(([, listener]) => listener)
     target.value = mainTarget
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 0))
-    expect(frameQuery.removeEventListener.mock.calls.some(([, listener]) => frameListeners.includes(listener))).toBe(true)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(frameQuery.removeEventListener.mock.calls.some(([, listener]) => frameListeners.includes(listener))).toBe(
+      true,
+    )
     expect(mainQuery.addEventListener.mock.calls.length).toBeGreaterThanOrEqual(2)
   } finally {
     wrapper.unmount()
@@ -180,7 +230,6 @@ test('transfers the reduced-motion listener when an expanded Card changes docume
   }
 })
 
-
 test('restarts a pending opening on the destination document frames after migration', async () => {
   const frameA = document.createElement('iframe')
   const frameB = document.createElement('iframe')
@@ -192,19 +241,29 @@ test('restarts a pending opening on the destination document frames after migrat
   frameB.contentDocument!.body.append(targetB)
   const callbacksA: FrameRequestCallback[] = []
   const callbacksB: FrameRequestCallback[] = []
-  const framesA = vi.spyOn(frameA.contentWindow!, 'requestAnimationFrame').mockImplementation(callback => { callbacksA.push(callback); return callbacksA.length })
-  const framesB = vi.spyOn(frameB.contentWindow!, 'requestAnimationFrame').mockImplementation(callback => { callbacksB.push(callback); return callbacksB.length })
+  const framesA = vi.spyOn(frameA.contentWindow!, 'requestAnimationFrame').mockImplementation((callback) => {
+    callbacksA.push(callback)
+    return callbacksA.length
+  })
+  const framesB = vi.spyOn(frameB.contentWindow!, 'requestAnimationFrame').mockImplementation((callback) => {
+    callbacksB.push(callback)
+    return callbacksB.length
+  })
   const cancelA = vi.spyOn(frameA.contentWindow!, 'cancelAnimationFrame')
   const target = ref<HTMLElement>(targetA)
-  const wrapper = mount(defineComponent({
-    setup: () => () => h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0 })),
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0 })),
+    }),
+    { attachTo: root },
+  )
   try {
-    await new Promise(resolve => setTimeout(resolve, 30))
+    await new Promise((resolve) => setTimeout(resolve, 30))
     expect(framesA).toHaveBeenCalledTimes(1)
     target.value = targetB
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 30))
+    await new Promise((resolve) => setTimeout(resolve, 30))
     expect(cancelA).toHaveBeenCalledWith(1)
     expect(framesB).toHaveBeenCalledTimes(1)
     callbacksA[0]!(0)
@@ -226,7 +285,6 @@ test('restarts a pending opening on the destination document frames after migrat
   }
 })
 
-
 test('ignores late non-cancellable main-document frames after moving to an iframe', async () => {
   const frame = document.createElement('iframe')
   const root = document.createElement('div')
@@ -236,18 +294,28 @@ test('ignores late non-cancellable main-document frames after moving to an ifram
   frame.contentDocument!.body.append(frameTarget)
   const mainCallbacks: FrameRequestCallback[] = []
   const frameCallbacks: FrameRequestCallback[] = []
-  const mainFrames = vi.spyOn(globalThis, 'requestAnimationFrame').mockImplementation(callback => { mainCallbacks.push(callback); return mainCallbacks.length })
-  const frameFrames = vi.spyOn(frame.contentWindow!, 'requestAnimationFrame').mockImplementation(callback => { frameCallbacks.push(callback); return frameCallbacks.length })
+  const mainFrames = vi.spyOn(globalThis, 'requestAnimationFrame').mockImplementation((callback) => {
+    mainCallbacks.push(callback)
+    return mainCallbacks.length
+  })
+  const frameFrames = vi.spyOn(frame.contentWindow!, 'requestAnimationFrame').mockImplementation((callback) => {
+    frameCallbacks.push(callback)
+    return frameCallbacks.length
+  })
   const target = ref<HTMLElement>(mainTarget)
-  const wrapper = mount(defineComponent({
-    setup: () => () => h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0 })),
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: false, floatingDuration: 0 })),
+    }),
+    { attachTo: root },
+  )
   try {
-    await new Promise(resolve => setTimeout(resolve, 30))
+    await new Promise((resolve) => setTimeout(resolve, 30))
     expect(mainFrames).toHaveBeenCalledTimes(1)
     target.value = frameTarget
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 30))
+    await new Promise((resolve) => setTimeout(resolve, 30))
     expect(frameFrames).toHaveBeenCalledTimes(1)
     mainCallbacks[0]!(0)
     expect(mainFrames).toHaveBeenCalledTimes(2)
@@ -270,7 +338,6 @@ test('ignores late non-cancellable main-document frames after moving to an ifram
   }
 })
 
-
 test('preserves the remaining ripple delay when moved before opening frames are requested', async () => {
   vi.useFakeTimers()
   const frameA = document.createElement('iframe')
@@ -283,9 +350,13 @@ test('preserves the remaining ripple delay when moved before opening frames are 
   frameB.contentDocument!.body.append(targetB)
   const framesB = vi.spyOn(frameB.contentWindow!, 'requestAnimationFrame').mockReturnValue(1)
   const target = ref<HTMLElement>(targetA)
-  const wrapper = mount(defineComponent({
-    setup: () => () => h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: true, floatingDuration: 0 })),
-  }), { attachTo: root })
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h(Teleport, { to: target.value }, h(Card, { floating: true, ripple: true, floatingDuration: 0 })),
+    }),
+    { attachTo: root },
+  )
   try {
     await nextTick()
     vi.advanceTimersByTime(300)

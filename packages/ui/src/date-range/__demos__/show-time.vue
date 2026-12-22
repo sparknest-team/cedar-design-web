@@ -7,22 +7,16 @@ const range = ref<string[]>()
 
 <template>
   <div class="show-time-example">
-    <div role="group" aria-label="范围分组">
-      <c-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >按起止</c-button
-      >
-      <c-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >按日期和时间</c-button
-      >
-    </div>
+    <c-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="范围分组"
+      :options="[
+        { label: '按起止', value: 'endpoint' },
+        { label: '按日期和时间', value: 'part' },
+      ]"
+    />
     <c-date-range
       v-model="range"
       :range-grouping="grouping"

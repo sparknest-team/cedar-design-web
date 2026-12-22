@@ -1,8 +1,8 @@
 <template>
   <component
-    :is="overlayScrollbar ? Scrollbar : 'div'"
+    :is="useCustomScrollbar ? Scrollbar : 'div'"
     v-bind="
-      overlayScrollbar
+      useCustomScrollbar
         ? { outerClass: `${prefixCls}-column`, disableHorizontal: true }
         : { class: `${prefixCls}-column` }
     "
@@ -81,10 +81,12 @@ export default defineComponent({
     },
     ariaLabel: String,
     overlayScrollbar: Boolean,
+    customScrollbar: Boolean,
   },
   emits: ['select'],
   setup(props, { emit }) {
     const { visible, value } = toRefs(props)
+    const useCustomScrollbar = computed(() => Boolean(props.overlayScrollbar || props.customScrollbar))
     const refMap = ref(new Map<TimeListItem['value'], HTMLElement>())
     const listElement = ref<HTMLElement>()
     const refWrapper = computed(() => listElement.value?.parentElement)
@@ -193,6 +195,7 @@ export default defineComponent({
     return {
       onColumnKeydown: (event: KeyboardEvent) => navigateTemporalGrid(event, '[role=option]', 1, false),
       Scrollbar,
+      useCustomScrollbar,
       listElement,
       refMap,
       onItemRef(el: any, item: TimeListItem) {

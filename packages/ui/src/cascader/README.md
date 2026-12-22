@@ -2,7 +2,7 @@
 permalink: /components/cascader/
 ---
 
-# Cascader
+# Cascader 级联选择
 
 多选时，`inline` 下拉只显示选项；已选内容、单项移除和清空由输入框承担。确认式编辑面板保留“已选／清空”，选择为草稿，确认后提交。
 

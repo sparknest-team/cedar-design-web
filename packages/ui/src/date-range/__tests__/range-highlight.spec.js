@@ -11,7 +11,6 @@ async function fixture(initial = ['2026-10-19', '2026-10-22']) {
       editMode: 'direct',
       disableConfirm: false,
       valueFormat: 'YYYY-MM-DD',
-      ...(!pc ? { panelType: 'calendar' } : {}),
     },
   })
   await wrapper.get('[aria-haspopup=dialog]').trigger('click')

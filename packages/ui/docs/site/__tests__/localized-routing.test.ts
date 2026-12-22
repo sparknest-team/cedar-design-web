@@ -56,12 +56,12 @@ test('canonical navigation and translated prefixes remain stable across repeated
   expect(zhNavBar).toContainEqual(expect.objectContaining({ text: '组件', link: '/zh-CN/components/button/' }))
   const input = [
     { text: '特色与场景', link: '/showcase/', children: ['/showcase/forms/', '/en-US/showcase/themes/', '//example.com'] },
-    { text: '组件 CSS 变量参考', link: '/zh-CN/guide/design-token-reference/' },
+    { text: 'Design Token 与 CSS 变量', link: '/zh-CN/guide/design-tokens/' },
   ]
   const translated = translateNavigation(input)
   expect(translated[0].link).toBe('/en-US/showcase/')
   expect(translated[0].children).toEqual(['/en-US/showcase/forms/', '/en-US/showcase/themes/', '//example.com'])
-  expect(translated[1].text).toBe('Component CSS Variable Reference')
+  expect(translated[1].text).toBe('Design Tokens and CSS Variables')
   expect(translateNavigation(translated)).toEqual(translated)
   expect(input[0].link).toBe('/showcase/')
 })

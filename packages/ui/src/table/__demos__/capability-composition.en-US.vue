@@ -1,12 +1,12 @@
 <template>
   <div ref="host" class="table-capability-demo">
     <div class="table-capability-demo__actions">
-      <button type="button" data-table-action="layout" @click="mode = mode === 'fixed' ? 'auto' : 'fixed'">
+      <c-button size="sm" data-table-action="layout" @click="mode = mode === 'fixed' ? 'auto' : 'fixed'">
         Toggle column layout
-      </button>
-      <button type="button" data-table-action="page" @click="page = page === 1 ? 2 : 1">Toggle current page</button>
-      <button type="button" data-table-action="direction" @click="toggleDirection">Toggle reading direction</button>
-      <button type="button" data-table-action="data" @click="changed = !changed">Replace data</button>
+      </c-button>
+      <c-button size="sm" data-table-action="page" @click="page = page === 1 ? 2 : 1">Toggle current page</c-button>
+      <c-button size="sm" data-table-action="direction" @click="toggleDirection">Toggle reading direction</c-button>
+      <c-button size="sm" data-table-action="data" @click="changed = !changed">Replace data</c-button>
     </div>
     <section data-table-case="core">
       <h4>Lightweight table</h4>

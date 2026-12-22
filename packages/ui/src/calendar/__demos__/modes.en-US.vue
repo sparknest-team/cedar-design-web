@@ -1,8 +1,14 @@
 <template>
-  <c-space wrap>
-    <c-button :status="mode === 'month' ? 'primary' : 'default'" @click="mode = 'month'">Month view</c-button>
-    <c-button :status="mode === 'year' ? 'primary' : 'default'" @click="mode = 'year'">Year view</c-button>
-  </c-space>
+  <c-radio-group
+    v-model="mode"
+    variant="enclosed"
+    size="sm"
+    aria-label="Calendar view"
+    :options="[
+      { label: 'Month view', value: 'month' },
+      { label: 'Year view', value: 'year' },
+    ]"
+  />
   <c-calendar v-model="value" class="calendar-demo" :mode="mode" :modes="['month', 'year']" />
 </template>
 

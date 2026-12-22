@@ -2,7 +2,7 @@
 permalink: /components/grid/
 ---
 
-# Grid
+# Grid 栅格
 
 CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布局使用 Row / Col。
 

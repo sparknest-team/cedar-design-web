@@ -1,12 +1,14 @@
 ---
+title: Design Token 与 CSS 变量
 permalink: /guide/design-tokens/
+lang: zh-CN
 ---
 
-# Design Token 与 CSS 变量分层
+# Design Token 与 CSS 变量
 
 Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间距、圆角、动效与层级，并与移动端组件库 Maple 保持一致的语义命名（Cedar 前缀为 `--c-`，Maple 前缀为 `--mp-`）。
 
-- 查找每个组件可覆盖的具体变量名、默认值与消费属性，请参阅 [组件 CSS 变量参考](/guide/design-token-reference/)。
+- 查找单个组件可覆盖的具体变量名、默认值／选择器条件与影响的样式属性，请查阅对应组件文档底部的 **`CSS Variables`** 章节（由组件 `style/token.less` 自动同步生成，并附带覆盖示例）。
 - 了解内置主题切换与 `ThemeProvider` 用法，请查阅 [主题定制](/themes/)。
 
 ## 四层模型
@@ -26,8 +28,9 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 ## 覆盖与选用建议
 
 1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--c-dialog-background-color`、`--c-button-border-radius`），影响边界最清晰。
-2. **切换整套品牌或明暗风格**：使用 `ThemeProvider` 切换主题预设，或在主题层覆盖 **System Token**（如 `--c-sys-color-surface-raised`）。
-3. **避免越层硬编码**：不要在业务中覆盖 `--c-internal-*` 内部变量；修改任何背景表面时，请成对检查文字、图标、边框与悬停／聚焦态的可读性。
+2. **统一改一类共享结构（所有浮层弹框、下拉选项或内部编辑面板）**：覆盖对应的 **System 共享原型变量**（如 `--c-sys-popup-radius`、`--c-sys-option-radius`、`--c-sys-color-accent`）或表单共享变量（`--c-field-*`），一行即可同时联动公开组件与内部共享子组件，无需逐个组件重复书写。
+3. **切换整套品牌或明暗风格**：使用 `ThemeProvider` 切换主题预设，或在主题层组合覆盖 **System Token**（如 `--c-sys-color-surface-raised`）。
+4. **严守私有实现边界**：禁止覆盖 `--c-internal-*` 内部状态寄存器、父子节点联动计算量及 JS 运行时测量变量（`StyleVars` 类型与主题契约门禁均会拦截）；修改任何背景表面时，请成对检查文字、图标、边框与悬停／聚焦态的可读性。
 
 ```css
 /* 定向定制单个对话框，不影响其他浮层 */
@@ -35,9 +38,11 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
   --c-dialog-background-color: #fff8ef;
 }
 
-/* 在自定义主题作用域统一调整浮层表面语义色 */
+/* 在自定义主题作用域一行统一所有浮层面板与列表选项圆角和表面色 */
 [data-theme='warm'] {
   --c-sys-color-surface-raised: #fff8ef;
+  --c-sys-popup-radius: 12px;
+  --c-sys-option-radius: 6px;
 }
 ```
 
@@ -69,7 +74,11 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | `--c-sys-color-border-subtle` | `var(--c-color-border-1)` | 弱分隔线与低强调边界。 |
 | `--c-sys-color-border-default` | `var(--c-color-border-2)` | 常规控件描边与分割线。 |
 | `--c-sys-color-border-strong` | `var(--c-color-border-4)` | 悬停或强调状态下的清晰边框。 |
-| `--c-sys-color-action-primary` | `var(--c-color-primary)` | 品牌主操作填充、激活选中态与焦点强调。 |
+| `--c-sys-color-action-primary` | `var(--c-color-primary)` | 品牌主操作按钮实心填充与主行动表面。 |
+| `--c-sys-color-accent` | `var(--c-sys-color-action-primary)` | 跨控件选中态、勾选／单选、滑块、焦点环与日期选择高亮强调色（可与主按钮操作色独立配置）。 |
+| `--c-sys-color-content-accent` | `var(--c-sys-color-accent)` | 普通表面上的交互强调文字、激活项与同色描边。 |
+| `--c-sys-color-content-on-action` | `var(--c-sys-color-content-on-dark)` | `action-primary` 实心主操作表面上的反差文字与图标。 |
+| `--c-sys-color-content-on-accent` | `var(--c-sys-color-content-on-dark)` | `accent` 实心强调表面上的反差文字与图标。 |
 | `--c-sys-color-status-info` | `var(--c-color-info)` | 信息态填充与状态强调色。 |
 | `--c-sys-color-status-success` | `var(--c-color-success)` | 成功态填充与状态强调色。 |
 | `--c-sys-color-status-warning` | `var(--c-color-warning)` | 警告态填充与状态强调色。 |
@@ -88,7 +97,31 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | 字重 | `--c-sys-font-weight-regular / medium / semibold`：`400 / 500 / 600` | 常规、中等强调与强强调字重。 |
 | 动效 | `--c-sys-motion-duration-fast / standard / slow`：`120 / 180 / 240ms`<br>`--c-sys-motion-easing-standard`：`cubic-bezier(0.4, 0, 0.2, 1)` | 状态切换与表面过渡基准；当系统开启 `prefers-reduced-motion: reduce` 时自动抑制非必要过渡与装饰动画。 |
 | 层级 | `--c-sys-layer-behind / base / raised`：`-1 / 0 / 1`<br>`--c-sys-layer-popup`：`var(--c-z-index-popup)`<br>`--c-sys-layer-modal`：`var(--c-z-index-modal)` | 组件相对层叠顺序与弹出层、模态层堆叠层级。 |
+| 描边与阴影 | `--c-sys-border-width`：`1px`<br>`--c-sys-shadow-sm / md / lg`：三档标准阴影<br>`--c-sys-backdrop-filter-popup`：`none` | 控件与浮层统一描边宽度、浮层高度投影阶梯及可选弹层背景滤镜。 |
+| 焦点环 | `--c-sys-focus-ring-width / offset`：`2px / 2px`<br>`--c-sys-focus-ring-color`：`color-mix(in srgb, var(--c-sys-color-accent) 45%, transparent)` | 键盘 `:focus-visible` 可见焦点环宽度、偏移量与颜色。 |
 | 控件高度 | `--c-sys-control-height-xs / sm / md / lg / xl`：`28 / 32 / 36 / 40 / 44px`<br>`--c-sys-control-touch-target`：`44px` | 桌面端五档标准控件高度及最小触控命中尺寸参考。 |
+
+### 共享组件原型（Archetype Tokens）
+
+除基础色阶与刻度外，System 层还提供一组**跨组件解剖结构原型变量**。无论是公开下拉／弹层组件，还是组件库内部复用的共享子面板（如多选已选项浮层、字段展示／编辑浮层），其圆角、边框、阴影和选项高亮均默认消费这组原型变量。
+
+当需要在全局或局部 `ThemeProvider` 中统一调整所有浮层外观或选项圆角时，只需覆盖以下原型变量即可全局联动，无需逐个组件重复配置：
+
+| 变量名 | 默认映射 | 联动范围与说明 |
+| --- | --- | --- |
+| `--c-sys-control-radius` | `var(--c-sys-radius-md)` | 输入框、选择器触发器与已选项标签等表单控件的基础圆角。 |
+| `--c-sys-control-border-width` | `var(--c-sys-border-width)` | 表单控件与触发器的统一描边宽度。 |
+| `--c-sys-popup-radius` | `var(--c-sys-radius-md)` | 下拉弹层、Popover、多选已选项浮层及字段展示面板的共享圆角。 |
+| `--c-sys-popup-border-color` | `var(--c-sys-color-border-subtle)` | 弹出浮层与内部共享编辑面板的描边颜色。 |
+| `--c-sys-popup-border-width` | `var(--c-sys-border-width)` | 弹出浮层的描边宽度。 |
+| `--c-sys-popup-shadow` | `var(--c-sys-shadow-md)` | 下拉面板、浮层与内部展开编辑面板的统一阴影。 |
+| `--c-sys-option-radius` | `var(--c-sys-radius-sm)` | 下拉菜单项、选择器选项、已选项列表行与日期单元格的共享圆角。 |
+| `--c-sys-option-background-hover` | `var(--c-sys-color-state-hover)` | 列表选项与内部编辑按钮的悬停反馈背景色。 |
+| `--c-sys-option-background-selected` | `var(--c-sys-color-state-selected)` | 列表选中项与激活条目的填充背景色。 |
+| `--c-sys-surface-card-radius` | `var(--c-sys-radius-md)` | Card、折叠面板等卡片容器的共享圆角。 |
+| `--c-sys-surface-card-border-color` | `var(--c-sys-color-border-default)` | 卡片容器的默认描边颜色。 |
+| `--c-sys-surface-card-border-width` | `var(--c-sys-border-width)` | 卡片容器的默认描边宽度。 |
+| `--c-sys-surface-card-shadow` | `none` | 卡片容器的默认阴影。 |
 
 ### 圆角、几何形状（`shape`）与皮肤正交分层
 
@@ -100,7 +133,9 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | 局部几何语义 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 跟随当前主题圆角变量；显式传入 `'rounded'`、`'pill'` 或 `'circle'` 可双向指定单实例几何形态（例如在胶囊主题下通过 `shape="rounded"` 局部切回圆角矩形）。 |
 | 视觉表面层级 | 组件 `variant` 属性（`default`、`standard`、`outline`、`tonal`、`text` 等） | 仅控制背景填充、描边与文字层次，与外轮廓圆角完全正交，可任意自由组合。 |
 
-## 组件 Token 命名规律
+## 组件 Token 命名与查阅
+
+每个组件的公开可覆盖变量均收录在该组件文档底部的 **`CSS Variables`** 章节（仅收录公开组件变量，不包含 `--c-internal-*` 及私有 `_components/*` 变量；变量仅在对应的 `size`、`variant`、`status` 与交互状态下生效）。
 
 公开组件 Token 按“组件 → 部位 → 变体／状态／尺寸 → 交互态 → CSS 属性职责”组织：
 

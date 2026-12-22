@@ -1,60 +1,37 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { proxyRefs as demoProxyRefs } from "vue";
+import { ref } from 'vue'
 
-const scene1 = demoProxyRefs(
-  (() => {
-    const size = ref("md");
-    return { size };
-  })(),
-);
+const size = ref<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md')
 </script>
 
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="size"
-    >
+    <section class="demo-comparison-case" data-comparison-scene="size">
       <h4>输入框尺寸</h4>
       <c-space direction="column" size="lg">
-        <c-radio-group type="button" v-model="scene1.size">
-          <c-radio value="xs">xs</c-radio>
-          <c-radio value="sm">sm</c-radio>
-          <c-radio value="md">md</c-radio>
-          <c-radio value="lg">lg</c-radio>
-          <c-radio value="xl">xl</c-radio>
-        </c-radio-group>
+        <c-radio-group
+          v-model="size"
+          variant="enclosed"
+          size="sm"
+          aria-label="输入框尺寸"
+          :options="['xs', 'sm', 'md', 'lg', 'xl']"
+        />
         <c-input-tag
-          :default-value="['one']"
-          placeholder="Please enter something"
-          :size="scene1.size"
+          :default-value="['标签一']"
+          placeholder="请输入标签"
+          aria-label="可切换尺寸的标签输入"
+          :size="size"
           clearable
         />
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="status"
-    >
+    <section class="demo-comparison-case" data-comparison-scene="status">
       <h4>输入框状态</h4>
       <c-space direction="column" size="lg">
-        <c-input-tag
-          :default-value="['test']"
-          placeholder="Please Enter"
-          disabled
-        />
-        <c-input-tag
-          :default-value="['test']"
-          placeholder="Please Enter"
-          readonly
-        />
-        <c-input-tag
-          :default-value="['test']"
-          placeholder="Please Enter"
-          error
-        />
+        <c-input-tag :default-value="['示例']" placeholder="请输入" aria-label="禁用状态" disabled />
+        <c-input-tag :default-value="['示例']" placeholder="请输入" aria-label="只读状态" readonly />
+        <c-input-tag :default-value="['示例']" placeholder="请输入" aria-label="错误状态" status="danger" />
       </c-space>
     </section>
   </div>

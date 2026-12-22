@@ -85,8 +85,10 @@ function reset() {
       </c-space>
     </c-form>
     <p role="status">结果：{{ result }}；提交次数：{{ submissions }}</p>
-    <c-button html-type="button" :aria-pressed="paused" @click="paused = !paused">暂停跨字段校验</c-button>
-    <c-button html-type="button" :disabled="!pending.length" @click="complete">返回跨字段结果</c-button>
+    <c-space wrap align="center">
+      <c-checkbox v-model="paused">暂停跨字段校验</c-checkbox>
+      <c-button html-type="button" :disabled="!pending.length" @click="complete">返回跨字段结果</c-button>
+    </c-space>
     <p class="cross-field-pending">等待：{{ pending.length }}</p>
     <ModelOutput>模型：{{ model }}</ModelOutput>
     <ModelOutput>上次提交值：{{ snapshot || '-' }}</ModelOutput>

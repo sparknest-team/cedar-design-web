@@ -2,7 +2,7 @@
 permalink: /components/map/
 ---
 
-# Map
+# Map 地图
 
 ## 基础示例
 

@@ -2,7 +2,7 @@
 permalink: /components/switch/
 ---
 
-# Switch
+# Switch 开关
 
 ## 基础示例
 

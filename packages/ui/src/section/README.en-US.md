@@ -60,6 +60,7 @@ Toggle the heading, description and body independently. Try each style and statu
 | heading-level    | HTML heading level from 1 to 6                                                                 | `4`                     |
 | show-marker      | Show the marker                                                                                | Off                     |
 | marker-placement | Marker placement (`title` or `section`)                                                        | `title`                 |
+| flush            | Removes body padding while preserving header insets for full-bleed lists or tables             | `false`                 |
 
 ### Section Slots
 

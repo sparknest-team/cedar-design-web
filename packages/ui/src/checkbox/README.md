@@ -2,7 +2,7 @@
 permalink: /components/checkbox/
 ---
 
-# Checkbox
+# Checkbox 复选框
 
 独立 Checkbox 的 modelValue 在布尔模式下表示是否选中，在数组模式下表示选中选项的集合；value 是当前选项的标识。CheckboxGroup 的 modelValue 是选中值数组。defaultValue 只初始化非受控状态，不会回写父级绑定值。
 
@@ -371,6 +371,8 @@ import type { CheckboxProps } from "@cedar-design/ui-vue";
 | `--c-checkbox-label-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-checkbox-label-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
 | `--c-checkbox-mark-color` | `var(--c-sys-color-surface-default)` | `background-color`, `color` |
+| `--c-checkbox-outline-border-radius` | `var(--c-sys-control-radius)` | `border-radius` |
+| `--c-checkbox-segment-border-radius` | `var(--c-sys-control-radius)` | `border-radius` |
 | `--c-checkbox-status-danger-color` | `var(--c-sys-color-status-danger)` | `background`, `border-color`, `box-shadow`, `color` |
 | `--c-checkbox-status-danger-text-color` | `var(--c-sys-color-content-on-danger)` | `background-color`, `color` |
 | `--c-checkbox-status-default-color` | `var(--c-sys-color-status-default)` | `background`, `border-color`, `color` |

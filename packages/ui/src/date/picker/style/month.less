@@ -6,19 +6,16 @@
   box-sizing: border-box;
   width: var(~'--c-date-picker-panel-month-width');
 
-  .c-picker-date {
-    padding: var(~'--c-date-picker-panel-cell-padding-vertical');
-  }
-
-  .c-picker-date-value {
+  .c-picker-period-columns {
+    display: flex;
+    box-sizing: border-box;
     width: 100%;
-    border-radius: var(~'--c-date-picker-panel-cell-boundary-border-radius');
-  }
 
-  .c-picker-cell:not(.c-picker-cell-selected):not(.c-picker-cell-range-start):not(
-      .c-picker-cell-range-end
-    ):not(.c-picker-cell-disabled):not(.c-picker-cell-week)
-    .c-picker-date-value:hover {
-    border-radius: var(~'--c-date-picker-panel-cell-boundary-border-radius');
+    .c-timepicker-column {
+      flex: 1 1 68px;
+      min-width: 68px;
+      width: auto;
+      height: var(--c-time-picker-column-height, 224px);
+    }
   }
 }
