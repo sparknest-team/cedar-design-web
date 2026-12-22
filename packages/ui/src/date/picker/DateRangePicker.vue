@@ -50,9 +50,16 @@ export default defineComponent({
     RangePickerPanel,
   },
   inheritAttrs: false,
-  props: { ...dateRangePickerProps, orderError: String },
+  props: {
+    ...dateRangePickerProps,
+    orderError: String,
+    showTimeNowButton: {
+      type: Boolean,
+      default: true,
+    },
+  },
   emits: {
-    'grouped-select': (_value: (CalendarValue | undefined)[], _part: 'date' | 'time') => true,
+    'grouped-select': (_value: (CalendarValue | undefined)[], _part: 'date' | 'time' | 'endpoint') => true,
     /**
      * @zh 组件值发生改变
      * @en The component value changes
@@ -296,22 +303,12 @@ export default defineComponent({
     }
 
     function onStartPanelHeaderSelect(date: Dayjs) {
-      let newStartValue = startHeaderValue.value
-      newStartValue = newStartValue.set('year', date.year())
-      if (startHeaderMode.value === 'month') {
-        newStartValue = newStartValue.set('month', date.month())
-      }
-      setHeaderValue([newStartValue, endHeaderValue.value])
+      setHeaderValue([date, endHeaderValue.value])
       startHeaderMode.value = undefined
     }
 
     function onEndPanelHeaderSelect(date: Dayjs) {
-      let newEndValue = endHeaderValue.value
-      newEndValue = newEndValue.set('year', date.year())
-      if (endHeaderMode.value === 'month') {
-        newEndValue = newEndValue.set('month', date.month())
-      }
-      setHeaderValue([startHeaderValue.value, newEndValue])
+      setHeaderValue([startHeaderValue.value, date])
       endHeaderMode.value = undefined
     }
 
@@ -538,6 +535,31 @@ export default defineComponent({
       else if (shared && !timeEdit && !disabledArray.value[0]) focusedIndex.value = 0
     }
 
+    function onEndpointDateSelect(date: Dayjs, index: 0 | 1) {
+      if (triggerDisabled.value || props.readonly || disabledArray.value[index]) return
+      setPreviewValue(undefined)
+      if (props.rangeGrouping) {
+        const base = processValue.value ?? selectedValue.value
+        const next: (Dayjs | undefined)[] = [base?.[0], base?.[1]]
+        const previous = next[index]
+        const clock = previous ?? timePickerValue.value[index]
+        next[index] = getMergedOpValue(date, clock)
+        focusedIndex.value = index
+        emit('grouped-select', getReturnRangeValue(next, returnValueFormat.value), 'endpoint')
+        return
+      }
+      const base = processValue.value ?? selectedValue.value
+      const newValue: (Dayjs | undefined)[] = [base?.[0], base?.[1]]
+      newValue[index] = getMergedOpValue(date, newValue[index] ?? timePickerValue.value[index])
+      focusedIndex.value = index
+      emitSelectEvent(newValue)
+      if (!needConfirm.value && isCompleteRangeValue(newValue)) {
+        confirm(newValue, false)
+      } else {
+        select(newValue)
+      }
+    }
+
     function onPanelCellClick(date: Dayjs) {
       if (props.rangeGrouping) return selectGrouped(date, focusedIndex.value, false)
       if (triggerDisabled.value || props.readonly) return
@@ -692,6 +714,7 @@ export default defineComponent({
         'abbreviation',
       ]),
       prefixCls,
+      showTimeNowButton: props.showTimeNowButton,
       rangeGrouping: props.rangeGrouping,
       quickTimeDisabled: props.quickTimeDisabled,
       activeIndex: focusedIndex.value,
@@ -710,8 +733,10 @@ export default defineComponent({
       startHeaderProps,
       endHeaderProps,
       disabled: disabledArray.value,
+      readonly: Boolean(props.readonly),
       visible: panelVisible.value,
       onCellClick: onPanelCellClick,
+      onEndpointDateSelect,
       onCellMouseEnter: onPanelCellMouseEnter,
       onRangeMouseLeave: clearPendingRangePreview,
       onShortcutClick: onPanelShortcutClick,

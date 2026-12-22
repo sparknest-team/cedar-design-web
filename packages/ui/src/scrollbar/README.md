@@ -2,7 +2,7 @@
 permalink: /components/scrollbar/
 ---
 
-# Scrollbar
+# Scrollbar 滚动条
 
 ## 基础示例
 

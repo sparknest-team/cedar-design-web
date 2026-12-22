@@ -2,7 +2,7 @@
 permalink: /components/dialog/
 ---
 
-# Dialog
+# Dialog 对话框
 
 `draggable` 开启时，标题中的 input、textarea、button、带 href 的链接和可编辑内容保留原生指针行为，不启动拖动；普通标题区域仍可拖动。非居中模式支持数字 `top=0`，与字符串 `0px` 一样表示距顶部零像素。
 
@@ -144,6 +144,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | ------------------------- | -------------------------------------------- | -------------------------------- | ------------ |
 | top-divider | 标题与内容之间的分割线 | `boolean` | `false` |
 | bottom-divider | 内容与底部之间的分割线 | `boolean` | `false` |
+| flush | 常规模式下取消内容区内边距（保留标题与底部操作区内边距） | `boolean` | `false` |
 | dir | 阅读方向；省略时继承来源作用域。物理 left/right 方位保持原意。 | `ReadingDirection` (`ltr` / `rtl`) | — |
 | `open` **(v-model)**      | 是否显示                                     | `boolean`                        | `-`          |
 | `default-open`            | 非受控默认显示                               | `boolean`                        | `false`      |

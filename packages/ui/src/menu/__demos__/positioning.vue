@@ -4,21 +4,34 @@ import type { MenuStrategy } from '@cedar-design/ui-vue'
 
 const strategy = ref<MenuStrategy>('fixed')
 const options = [
-  { label: '操作', children: [
-    { label: '导出', children: [
-      { label: 'CSV', value: 'csv' },
-      { label: 'JSON', value: 'json' },
-    ] },
-    { label: '复制', value: 'copy' },
-  ] },
+  {
+    label: '操作',
+    children: [
+      {
+        label: '导出',
+        children: [
+          { label: 'CSV', value: 'csv' },
+          { label: 'JSON', value: 'json' },
+        ],
+      },
+      { label: '复制', value: 'copy' },
+    ],
+  },
 ]
 </script>
 
 <template>
   <c-space direction="column">
-    <c-button @click="strategy = strategy === 'fixed' ? 'absolute' : 'fixed'">
-      切换定位：{{ strategy }}
-    </c-button>
+    <c-radio-group
+      v-model="strategy"
+      variant="enclosed"
+      size="sm"
+      aria-label="定位策略"
+      :options="[
+        { label: 'fixed', value: 'fixed' },
+        { label: 'absolute', value: 'absolute' },
+      ]"
+    />
     <c-menu :strategy="strategy" :options="options" submenu-trigger="click">
       <c-button>打开三级菜单</c-button>
       <template #footer>

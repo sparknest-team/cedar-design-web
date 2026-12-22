@@ -2,7 +2,7 @@
 permalink: /components/config-provider/
 ---
 
-# ConfigProvider
+# ConfigProvider 全局配置
 
 为子组件提供语言、尺寸、方向及公共内容配置；默认只影响子树。Maple 将语言与样式分别交给 LocaleProvider、ThemeProvider，不提供同名 ConfigProvider。
 

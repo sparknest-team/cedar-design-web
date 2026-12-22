@@ -18,7 +18,6 @@ const fieldOnly = new Set([
   'inputEditable',
   'openTriggerTarget',
   'presentation',
-  'panelType',
   'readPretty',
   'beforeCommit',
 ])
@@ -48,6 +47,5 @@ export function dateFieldPanelOptions(
       ),
     ),
     ...nestedOptions,
-    ...((options as Record<string, any>).panelType ? { presentation: (options as Record<string, any>).panelType } : {}),
   }
 }

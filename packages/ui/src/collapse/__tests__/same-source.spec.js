@@ -1,7 +1,7 @@
 import { createSSRApp, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
-import { renderToString } from 'vue/server-renderer'
 import { describe, expect, test, vi } from 'vitest'
+import { renderToString } from 'vue/server-renderer'
 import Collapse, { CollapseItem, collapseProps } from '..'
 import { createNamespace } from '../../_utils/global-config'
 
@@ -75,10 +75,15 @@ describe('Collapse same source', () => {
     const action = vi.fn()
     const wrapper = mount(Collapse, {
       slots: {
-        default: () => h(CollapseItem, { name: '1', title: 'Title', headingLevel: 2, region: false }, {
-          default: () => 'Content',
-          extra: () => h('button', { onClick: action }, 'Action'),
-        }),
+        default: () =>
+          h(
+            CollapseItem,
+            { name: '1', title: 'Title', headingLevel: 2, region: false },
+            {
+              default: () => 'Content',
+              extra: () => h('button', { onClick: action }, 'Action'),
+            },
+          ),
       },
     })
     const heading = wrapper.get('[role="heading"]')
@@ -140,10 +145,14 @@ describe('Collapse same source', () => {
   test('disabled panels do not toggle', async () => {
     const activeNames = ref(['2'])
     const wrapper = mount(() =>
-      h(Collapse, { modelValue: activeNames.value, 'onUpdate:modelValue': (value) => (activeNames.value = value) }, () => [
-        h(CollapseItem, { name: '1', title: 'One', disabled: true }, () => 'A'),
-        h(CollapseItem, { name: '2', title: 'Two' }, () => 'B'),
-      ]),
+      h(
+        Collapse,
+        { modelValue: activeNames.value, 'onUpdate:modelValue': (value) => (activeNames.value = value) },
+        () => [
+          h(CollapseItem, { name: '1', title: 'One', disabled: true }, () => 'A'),
+          h(CollapseItem, { name: '2', title: 'Two' }, () => 'B'),
+        ],
+      ),
     )
     expect(wrapper.find('.' + item.n('--disabled')).exists()).toBe(true)
     await wrapper.findAll('[role="button"]')[0].trigger('click')
@@ -233,7 +242,6 @@ describe('Collapse same source', () => {
   })
 })
 
-
 test('normalizes expanded panels immediately when accordion changes', async () => {
   const wrapper = mountCollapse({ defaultValue: ['1', 2] }, [
     { name: '1', title: 'One', content: 'A' },
@@ -263,7 +271,6 @@ test('limits controlled initial active names in accordion mode without rewriting
   wrapper.unmount()
 })
 
-
 test('updates hidden content immediately when destroyOnHide changes', async () => {
   const wrapper = mountCollapse({ defaultValue: ['1'] }, [
     { name: '1', title: 'One', content: 'Visible' },
@@ -279,12 +286,11 @@ test('updates hidden content immediately when destroyOnHide changes', async () =
   wrapper.unmount()
 })
 
-
 test('keeps keyboard activation inside extra controls from toggling the header', async () => {
   const action = vi.fn()
-  const wrapper = mountCollapse({}, [{ name: '1', title: 'One', content: 'A',
-    extra: () => h('button', { onClick: action }, 'Action'),
-  }])
+  const wrapper = mountCollapse({}, [
+    { name: '1', title: 'One', content: 'A', extra: () => h('button', { onClick: action }, 'Action') },
+  ])
   const button = wrapper.get('button')
   await button.trigger('keydown', { key: 'Enter' })
   await button.trigger('keydown', { key: ' ' })
@@ -296,15 +302,43 @@ test('keeps keyboard activation inside extra controls from toggling the header',
 })
 
 test('gives repeated names in separate collapse instances unique linked regions', () => {
-  const wrapper = mount({ render: () => h('div', [
-    h(Collapse, {}, () => h(CollapseItem, { name: '1', title: 'First' }, () => 'A')),
-    h(Collapse, {}, () => h(CollapseItem, { name: '1', title: 'Second' }, () => 'B')),
-  ]) })
+  const wrapper = mount({
+    render: () =>
+      h('div', [
+        h(Collapse, {}, () => h(CollapseItem, { name: '1', title: 'First' }, () => 'A')),
+        h(Collapse, {}, () => h(CollapseItem, { name: '1', title: 'Second' }, () => 'B')),
+      ]),
+  })
   const headers = wrapper.findAll('[aria-controls]')
   expect(headers[0].attributes('id')).not.toBe(headers[1].attributes('id'))
   for (const header of headers) {
     const region = wrapper.get(`[id="${header.attributes('aria-controls')}"]`)
     expect(region.attributes('aria-labelledby')).toBe(header.attributes('id'))
   }
+  wrapper.unmount()
+})
+
+test('propagates flush from Collapse to CollapseItem and respects explicit item overrides', async () => {
+  const groupFlush = ref(true)
+  const wrapper = mount(() =>
+    h(Collapse, { flush: groupFlush.value, defaultValue: ['1', '2', '3'] }, () => [
+      h(CollapseItem, { name: '1', title: 'Inherited' }, () => 'A'),
+      h(CollapseItem, { name: '2', title: 'OptOut', flush: false }, () => 'B'),
+      h(CollapseItem, { name: '3', title: 'OptIn', flush: true }, () => 'C'),
+    ]),
+  )
+  expect(wrapper.get('.' + n()).classes()).toContain(n('--flush'))
+  let items = wrapper.findAll('.' + item.n())
+  expect(items[0].classes()).toContain(item.n('--flush'))
+  expect(items[1].classes()).not.toContain(item.n('--flush'))
+  expect(items[2].classes()).toContain(item.n('--flush'))
+
+  groupFlush.value = false
+  await nextTick()
+  expect(wrapper.get('.' + n()).classes()).not.toContain(n('--flush'))
+  items = wrapper.findAll('.' + item.n())
+  expect(items[0].classes()).not.toContain(item.n('--flush'))
+  expect(items[1].classes()).not.toContain(item.n('--flush'))
+  expect(items[2].classes()).toContain(item.n('--flush'))
   wrapper.unmount()
 })

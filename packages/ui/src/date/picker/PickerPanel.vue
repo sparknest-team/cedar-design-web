@@ -2,70 +2,62 @@
   <div :class="classNames">
     <PanelShortcuts v-if="showShortcutsInLeft" v-bind="shortcutsProps" />
     <div :class="`${prefixCls}-panel-wrapper`">
-      <template v-if="headerMode">
-        <YearPanel
-          v-if="headerMode === 'year'"
-          :header-value="headerPanelHeaderValue"
-          :header-icons="headerIcons"
-          :header-operations="headerPanelHeaderOperations"
-          @select="onHeaderPanelSelect"
-        />
-        <MonthPanel
-          v-else-if="headerMode === 'month'"
-          :header-value="headerPanelHeaderValue"
-          :header-icons="headerIcons"
-          :header-operations="headerPanelHeaderOperations"
-          :abbreviation="abbreviation"
-          @select="onHeaderPanelSelect"
-          @header-label-click="onMonthHeaderLabelClick"
-        />
-      </template>
-      <template v-else>
-        <WeekPanel v-if="mode === 'week'" v-bind="commonPanelProps" :day-start-of-week="dayStartOfWeek" />
-        <MonthPanel v-else-if="mode === 'month'" :abbreviation="abbreviation" v-bind="commonPanelProps" />
-        <YearPanel v-else-if="mode === 'year'" v-bind="commonPanelProps" />
-        <QuarterPanel v-else-if="mode === 'quarter'" v-bind="commonPanelProps" />
-        <DatePanel
-          v-else
-          v-bind="commonPanelProps"
-          mode="date"
-          :show-time="showTime"
-          :time-picker-props="timePickerProps"
-          :day-start-of-week="dayStartOfWeek"
-          :footer-value="footerValue"
-          :time-picker-value="timePickerValue"
-          :disabled-time="disabledTime"
-          @time-picker-select="onTimePickerSelect"
-        />
-        <PanelFooter
-          :prefix-cls="prefixCls"
-          :show-today-btn="showNowButton && !(showConfirmBtn || showShortcutsInBottom)"
-          :show-confirm-btn="showConfirmBtn"
-          :confirm-btn-disabled="confirmBtnDisabled"
-          @today-btn-click="onTodayBtnClick"
-          @confirm-btn-click="onConfirmBtnClick"
-        >
-          <template v-if="extra" #extra>
-            <RenderFunction v-if="extra" :render-func="extra" />
-          </template>
-          <template v-if="showShortcutsInBottom" #btn>
-            <PanelShortcuts v-bind="shortcutsProps" />
-          </template>
-        </PanelFooter>
-      </template>
+      <WeekPanel
+        v-if="mode === 'week'"
+        v-bind="commonPanelProps"
+        :day-start-of-week="dayStartOfWeek"
+        @header-select="onHeaderPanelSelect"
+      />
+      <MonthPanel
+        v-else-if="mode === 'month'"
+        :abbreviation="abbreviation"
+        v-bind="commonPanelProps"
+        @navigate="onHeaderPanelSelect"
+      />
+      <YearPanel v-else-if="mode === 'year'" v-bind="commonPanelProps" @navigate="onHeaderPanelSelect" />
+      <QuarterPanel v-else-if="mode === 'quarter'" v-bind="commonPanelProps" @navigate="onHeaderPanelSelect" />
+      <DatePanel
+        v-else
+        v-bind="commonPanelProps"
+        mode="date"
+        :show-time="showTime"
+        :show-time-now-button="showTimeNowButton"
+        :time-picker-props="timePickerProps"
+        :day-start-of-week="dayStartOfWeek"
+        :footer-value="footerValue"
+        :time-picker-value="timePickerValue"
+        :disabled-time="disabledTime"
+        @date-input-select="onDateInputSelect"
+        @time-picker-select="onTimePickerSelect"
+        @header-select="onHeaderPanelSelect"
+      />
+      <PanelFooter
+        :prefix-cls="prefixCls"
+        :show-today-btn="showNowButton && !(showConfirmBtn || showShortcutsInBottom)"
+        :show-confirm-btn="showConfirmBtn"
+        :confirm-btn-disabled="confirmBtnDisabled"
+        @today-btn-click="onTodayBtnClick"
+        @confirm-btn-click="onConfirmBtnClick"
+      >
+        <template v-if="extra" #extra>
+          <RenderFunction v-if="extra" :render-func="extra" />
+        </template>
+        <template v-if="showShortcutsInBottom" #btn>
+          <PanelShortcuts v-bind="shortcutsProps" />
+        </template>
+      </PanelFooter>
     </div>
     <PanelShortcuts v-if="showShortcutsInRight" v-bind="shortcutsProps" />
   </div>
 </template>
 <script lang="ts">
-import { computed, defineComponent, PropType, reactive, toRefs, watch } from 'vue'
+import { computed, defineComponent, PropType, reactive, toRefs } from 'vue'
 import type { Dayjs } from 'dayjs'
 import RenderFunction, { RenderFunc } from '../../_components/render-function'
 import { getDayjsValue, getNow } from '../../_utils/date'
 import { createNamespace } from '../../_utils/global-config'
 import { isFunction } from '../../_utils/is'
 import { TimePickerProps } from '../../time/picker/types'
-import useHeaderValue from './hooks/use-header-value'
 import DatePanel from './panels/date/Index.vue'
 import PanelFooter from './panels/Footer.vue'
 import MonthPanel from './panels/month/Index.vue'
@@ -144,6 +136,10 @@ export default defineComponent({
     disabledTime: {
       type: Function as PropType<DisabledTime>,
     },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
     timePickerProps: {
       type: Object as PropType<Partial<TimePickerProps>>,
     },
@@ -159,6 +155,10 @@ export default defineComponent({
     showNowButton: {
       type: Boolean,
     },
+    showTimeNowButton: {
+      type: Boolean,
+      default: true,
+    },
     headerIcons: {
       type: Object as PropType<HeaderIcons>,
       default: () => ({}),
@@ -172,6 +172,7 @@ export default defineComponent({
   },
   emits: [
     'cell-click',
+    'date-input-select',
     'time-picker-select',
     'shortcut-click',
     'shortcut-mouse-enter',
@@ -190,25 +191,20 @@ export default defineComponent({
       format,
       value,
       disabledDate,
+      disabled,
       showNowButton,
       dateRender,
       showConfirmBtn,
       headerValue,
       headerIcons,
       headerOperations,
-      headerMode,
     } = toRefs(props)
 
     const hasShortcuts = computed(() => Boolean(shortcuts.value && shortcuts.value.length))
-
     const showShortcutsNowBtn = computed(() => showNowButton.value && showConfirmBtn.value && !hasShortcuts.value)
-
     const showShortcuts = computed(() => showShortcutsNowBtn.value || hasShortcuts.value)
-
     const showShortcutsInLeft = computed(() => showShortcuts.value && shortcutsPosition.value === 'left')
-
     const showShortcutsInRight = computed(() => showShortcuts.value && shortcutsPosition.value === 'right')
-
     const showShortcutsInBottom = computed(() => showShortcuts.value && shortcutsPosition.value === 'bottom')
 
     const classNames = computed(() => [
@@ -221,21 +217,6 @@ export default defineComponent({
     ])
 
     const footerValue = computed(() => value?.value || getNow())
-
-    const {
-      headerValue: headerPanelHeaderValue,
-      setHeaderValue: setHeaderPanelHeaderValue,
-      headerOperations: headerPanelHeaderOperations,
-    } = useHeaderValue(
-      reactive({
-        mode: headerMode,
-        format,
-      }),
-    )
-
-    watch(headerValue, (val) => {
-      setHeaderPanelHeaderValue(val)
-    })
 
     function getShortcutValue(shortcut: DateShortcut) {
       const { value } = shortcut
@@ -255,28 +236,23 @@ export default defineComponent({
     function onPanelSelect(date: Dayjs) {
       emit('cell-click', date)
     }
+    function onDateInputSelect(date: Dayjs) {
+      emit('date-input-select', date)
+    }
     function onTimePickerSelect(time: Dayjs) {
       emit('time-picker-select', time)
     }
-
     function onTodayBtnClick() {
       emit('today-btn-click', getNow())
     }
-
     function onConfirmBtnClick() {
       emit('confirm')
     }
-
     function onPanelHeaderLabelClick(type: 'year' | 'month') {
       emit('header-label-click', type)
     }
-
     function onHeaderPanelSelect(date: Dayjs) {
       emit('header-select', date)
-    }
-
-    function onMonthHeaderLabelClick() {
-      emit('month-header-click')
     }
 
     const shortcutsProps = reactive({
@@ -295,6 +271,7 @@ export default defineComponent({
       headerIcons,
       headerOperations,
       disabledDate,
+      disabled,
       dateRender,
       onSelect: onPanelSelect,
       onHeaderLabelClick: onPanelHeaderLabelClick,
@@ -310,11 +287,9 @@ export default defineComponent({
       footerValue,
       onTodayBtnClick,
       onConfirmBtnClick,
+      onDateInputSelect,
       onTimePickerSelect,
       onHeaderPanelSelect,
-      headerPanelHeaderValue,
-      headerPanelHeaderOperations,
-      onMonthHeaderLabelClick,
     }
   },
 })

@@ -66,6 +66,17 @@ Cedar separates control corner geometry into three orthogonal layers so brand th
 | Local geometric intent   | Component `shape` prop (`'default' \| 'rounded' \| 'pill' \| 'circle'` on `Button`; `'default' \| 'rounded' \| 'pill'` on `ButtonGroup`, `Tag`, and `Search`) | `'default'` follows the active theme radius token; pass `shape="pill"`, `shape="circle"`, or `shape="rounded"` for local pill actions, circular icon buttons, or rectangular overrides inside a pill-default theme. |
 | Visual surface hierarchy | Component `variant` prop (`default`, `outline`, `tonal`, `text`, etc.)                                                                                        | Controls fill, border, and foreground emphasis only, never outer corner roundness, and composes freely with any `shape`.                                                                                            |
 
+## Token Layers and Override Boundaries
+
+| Layer                          | Example                                                                                                                          | Responsibility & boundary                                                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Palette & semantic roles       | `--c-primary-1…10`, `--c-sys-color-content-primary`, `--c-sys-color-accent`                                                      | Brand ramps, text/surface roles, and shared interactive selection accent                                                                                                |
+| Shared component archetypes    | `--c-sys-popup-radius`, `--c-sys-popup-shadow`, `--c-sys-option-radius`, `--c-sys-control-radius`, `--c-sys-surface-card-radius` | **Single-line global overrides** across all popups, dropdown options, cards, and shared internal presentation sub-panels                                                |
+| Public component tokens        | `--c-button-border-radius`, `--c-dialog-background-color`, `--c-field-border-radius`                                             | Targeted customization for a single component or form field shell                                                                                                       |
+| Internal implementation tokens | `--c-internal-*` and private `_components/*` registers                                                                           | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; blocked by `StyleVars` types and theme contract gates |
+
+See [Design Tokens and CSS Variables](/en/guide/design-tokens/) for the complete System archetype catalog, and the `CSS Variables` section at the bottom of each component page for public per-component variables.
+
 ## Installation and defaults
 
 ```ts

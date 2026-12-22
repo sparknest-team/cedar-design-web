@@ -12,11 +12,15 @@
   }
 
   &-inner .c-picker-body {
-    padding-top: 0;
+    padding-top: 4px;
   }
 
   .c-picker-row-week {
     cursor: pointer;
+
+    .c-picker-date {
+      border-radius: 0;
+    }
 
     .c-picker-date-value {
       width: 100%;
@@ -25,13 +29,8 @@
   }
 
   .c-picker-cell {
-    .c-picker-date {
-      border-radius: 0;
-    }
-
-    &:nth-child(2) {
+    &:first-child {
       .c-picker-date {
-        padding-inline-start: var(~'--c-date-picker-panel-cell-padding-vertical');
         border-start-start-radius: var(~'--c-date-picker-panel-cell-boundary-border-radius');
         border-end-start-radius: var(~'--c-date-picker-panel-cell-boundary-border-radius');
 
@@ -42,9 +41,8 @@
       }
     }
 
-    &:nth-child(8) {
+    &:last-child {
       .c-picker-date {
-        padding-inline-end: var(~'--c-date-picker-panel-cell-padding-vertical');
         border-start-end-radius: var(~'--c-date-picker-panel-cell-boundary-border-radius');
         border-end-end-radius: var(~'--c-date-picker-panel-cell-boundary-border-radius');
 
@@ -57,8 +55,8 @@
   }
 
   .c-picker-row-week:hover
-    .c-picker-cell:not(.c-picker-cell-week):not(.c-picker-cell-selected):not(.c-picker-cell-range-start):not(
-      .c-picker-cell-range-end
+    .c-picker-cell:not(.c-picker-cell-selected):not(.c-picker-cell-range-start):not(.c-picker-cell-range-end):not(
+      .c-picker-cell-disabled
     ) {
     .c-picker-date-value {
       background-color: var(~'--c-date-picker-panel-cell-background-color-hover');

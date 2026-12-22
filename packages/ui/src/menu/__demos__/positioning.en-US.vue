@@ -22,9 +22,16 @@ const options = [
 
 <template>
   <c-space direction="column">
-    <c-button @click="strategy = strategy === 'fixed' ? 'absolute' : 'fixed'">
-      Toggle positioning: {{ strategy }}
-    </c-button>
+    <c-radio-group
+      v-model="strategy"
+      variant="enclosed"
+      size="sm"
+      aria-label="Positioning strategy"
+      :options="[
+        { label: 'fixed', value: 'fixed' },
+        { label: 'absolute', value: 'absolute' },
+      ]"
+    />
     <c-menu :strategy="strategy" :options="options" submenu-trigger="click">
       <c-button>Open third-level menu</c-button>
       <template #footer>

@@ -5,10 +5,16 @@
       minutes. Click to create with a default of 45 minutes. Each day in month view initially shows 2 items. Click More
       events”.</c-alert
     >
-    <c-space
-      ><c-button @click="mode = 'week'">Drag to schedule</c-button
-      ><c-button @click="mode = 'month'">View more calendar events</c-button></c-space
-    >
+    <c-radio-group
+      v-model="mode"
+      variant="enclosed"
+      size="sm"
+      aria-label="Schedule view"
+      :options="[
+        { label: 'Drag to schedule', value: 'week' },
+        { label: 'View more calendar events', value: 'month' },
+      ]"
+    />
     <c-scheduler
       v-model="events"
       v-model:mode="mode"

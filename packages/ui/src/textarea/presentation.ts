@@ -3,7 +3,6 @@ import type { WithNativeFieldAttributes } from '../input/native-attrs'
 import Base from './textarea.vue'
 
 const Presented: typeof Base = withFieldPresentation(Base, {
-  referenceClass: 'c-textarea__reference',
   inheritInputGroup: true,
   methods: ['focus', 'blur', 'select'],
   openMethods: ['select'],

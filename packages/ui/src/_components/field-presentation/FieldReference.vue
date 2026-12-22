@@ -1,40 +1,53 @@
 <template>
-  <span :class="n('reference-group')" :aria-busy="loading || undefined" :title="disabled ? undefined : hint">
+  <div
+    ref="groupEl"
+    :class="n('reference-group')"
+    :aria-busy="loading || undefined"
+    :title="mergedDisabled ? undefined : hint"
+  >
     <output
-      v-if="openTriggerTarget === 'icon' && disabled"
+      v-if="openTriggerTarget === 'icon' && mergedDisabled"
       v-bind="$attrs"
       :id="id"
-      :class="[n('reference'), n('reference--icon')]"
+      :class="[n('reference'), n('reference--icon'), !text && n('reference-placeholder')]"
       :role="typeof $attrs.role === 'string' ? $attrs.role : 'textbox'"
       :aria-readonly="!$attrs.role || $attrs.role === 'textbox' ? true : undefined"
-      :aria-disabled="unavailable ? true : ($attrs['aria-disabled'] as boolean | 'true' | 'false' | undefined)"
+      :aria-disabled="
+        unavailable || disabledByFieldset ? true : ($attrs['aria-disabled'] as boolean | 'true' | 'false' | undefined)
+      "
       :aria-describedby="describeError($attrs['aria-describedby'])"
-    >{{ text || placeholder || '—' }}</output>
-    <span v-else-if="openTriggerTarget === 'icon'" v-bind="$attrs" :class="[n('reference'), n('reference--icon')]">{{
-      text || placeholder || '—'
-    }}</span>
-    <button
+      >{{ text || placeholder || '—' }}</output
+    >
+    <div
+      v-else-if="openTriggerTarget === 'icon'"
+      v-bind="$attrs"
+      :class="[n('reference'), n('reference--icon'), !text && n('reference-placeholder')]"
+    >
+      {{ text || placeholder || '—' }}
+    </div>
+    <div
       v-else
       v-bind="$attrs"
-      ref="button"
+      ref="reference"
       :id="id"
-      type="button"
+      role="button"
+      :tabindex="mergedDisabled ? undefined : (($attrs.tabindex as number | string | undefined) ?? 0)"
+      :aria-disabled="mergedDisabled ? 'true' : undefined"
       :class="n('reference')"
-      :disabled="disabled"
       :aria-label="label"
       :aria-describedby="describeError($attrs['aria-describedby'])"
       :aria-expanded="open"
       aria-haspopup="dialog"
-      @click="editMode === 'click' && activate($event)"
-      @dblclick="editMode === 'dblclick' && activate($event)"
-      @keydown.enter.prevent="$emit('open')"
-      @keydown.f2.prevent="$emit('open')"
+      :data-field-reference="editMode || 'click'"
+      @click="editMode === 'click' && activateClick($event)"
+      @dblclick="editMode === 'dblclick' && activateDblclick($event)"
+      @keydown="onKeydown"
     >
-      <span>{{ text || placeholder || '—' }}</span>
-    </button>
+      <span :class="!text ? n('reference-placeholder') : undefined">{{ text || placeholder || '—' }}</span>
+    </div>
     <PendingFeedback :loading="loading" />
     <button
-      v-if="!disabled"
+      v-if="!mergedDisabled"
       ref="editButton"
       :id="openTriggerTarget === 'icon' ? id : undefined"
       type="button"
@@ -43,22 +56,23 @@
       :aria-labelledby="externalLabelledby ? `${editActionId} ${externalLabelledby}` : undefined"
       :aria-describedby="describeError($attrs['aria-describedby'])"
       :title="editText"
-      @click.stop="$emit('open')"
+      @click.stop="activateIcon"
       @dblclick.stop
     >
       <span v-if="externalLabelledby" :id="editActionId" :class="n('sr-only')">{{ editText }}</span>
       <IconEdit aria-hidden="true" />
     </button>
-  </span>
+  </div>
 </template>
 <script setup lang="ts">
-import PendingFeedback from '../pending-feedback/PendingFeedback.vue'
-import { useFormErrorDescription } from '../../form/error-description'
 import { computed, ref, useAttrs } from 'vue'
-import { useId } from '../../_utils/vue-compat'
 import { IconEdit } from '@cedar-design/icons-vue/icon-edit'
 import { createNamespace } from '../../_utils/global-config'
+import { fieldsetDisablesControl, useFieldsetDisabled } from '../../_utils/use-fieldset-disabled'
+import { useId } from '../../_utils/vue-compat'
+import { useFormErrorDescription } from '../../form/error-description'
 import { useI18n } from '../../locale'
+import PendingFeedback from '../pending-feedback/PendingFeedback.vue'
 import type { FieldEditMode } from './context'
 
 defineOptions({
@@ -82,24 +96,45 @@ const { n } = createNamespace('field-presentation')
 const { describe: describeError } = useFormErrorDescription()
 const attrs = useAttrs()
 const editActionId = `c-field-edit-${useId()}`
-const externalLabelledby = computed(() => typeof attrs['aria-labelledby'] === 'string' ? attrs['aria-labelledby'].trim() : '')
-const button = ref<HTMLButtonElement>()
+const externalLabelledby = computed(() =>
+  typeof attrs['aria-labelledby'] === 'string' ? attrs['aria-labelledby'].trim() : '',
+)
+const groupEl = ref<HTMLDivElement>()
+const reference = ref<HTMLDivElement>()
 const editButton = ref<HTMLButtonElement>()
+const disabledByFieldset = useFieldsetDisabled(groupEl)
+const mergedDisabled = computed(() => Boolean(props.disabled || disabledByFieldset.value))
 const { t } = useI18n()
 const editText = computed(() => t('fieldPresentation.edit'))
 const hint = computed(() =>
   t(props.editMode === 'dblclick' ? 'fieldPresentation.doubleClickEdit' : 'fieldPresentation.clickEdit'),
 )
-function activate(event: MouseEvent) {
-  const selection = (event.currentTarget as HTMLElement).ownerDocument.getSelection()
-  if (
-    event.detail < 2 &&
-    selection &&
-    !selection.isCollapsed &&
-    selection.containsNode(event.currentTarget as Node, true)
-  )
-    return
+function activateIcon() {
+  if (mergedDisabled.value || fieldsetDisablesControl(groupEl.value)) return
   emit('open')
 }
-defineExpose({ focus: () => (button.value ?? editButton.value)?.focus({ preventScroll: true }) })
+function activateClick(event: MouseEvent) {
+  if (mergedDisabled.value || fieldsetDisablesControl(groupEl.value)) return
+  const current = event.currentTarget as HTMLElement
+  const selection = current.ownerDocument.getSelection()
+  if (event.detail < 2 && selection && !selection.isCollapsed && selection.containsNode(current, true)) return
+  emit('open')
+}
+function activateDblclick(event: MouseEvent) {
+  if (mergedDisabled.value || fieldsetDisablesControl(groupEl.value)) return
+  const current = event.currentTarget as HTMLElement
+  const selection = current.ownerDocument.getSelection()
+  if (selection && !selection.isCollapsed && selection.containsNode(current, true)) {
+    selection.removeAllRanges()
+  }
+  emit('open')
+}
+function onKeydown(event: KeyboardEvent) {
+  if (event.defaultPrevented || mergedDisabled.value || fieldsetDisablesControl(groupEl.value)) return
+  if (event.key === 'Enter' || event.key === ' ' || event.key === 'F2') {
+    event.preventDefault()
+    emit('open')
+  }
+}
+defineExpose({ focus: () => (reference.value ?? editButton.value)?.focus({ preventScroll: true }) })
 </script>

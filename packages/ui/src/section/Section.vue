@@ -9,6 +9,7 @@
         n(`--size-${size}`),
         [!!status, n(`--status-${status}`)],
         [!!status, n(`--${status}`)],
+        [flush, n('--flush')],
         [!!form, n('--form')],
       )
     "

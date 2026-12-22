@@ -79,6 +79,7 @@ const bindings = computed(() => {
     },
     defaultPickerValue: undefined,
     showNowButton: false,
+    showTimeNowButton: props.options.showNowButton !== false,
     mode: props.options.type,
     format: dateDisplayFormat(props.options),
     defaultValue: undefined,
@@ -118,12 +119,12 @@ const singleValue = computed(() => (typeof calendarValue.value === 'string' ? ca
 function navigate(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
   emit('navigate', fromCalendarValue(value, props.options))
 }
-function selectGrouped(value: (Date | string | number | undefined)[], part: 'date' | 'time') {
+function selectGrouped(value: (Date | string | number | undefined)[], part: 'date' | 'time' | 'endpoint') {
   const candidate = fromCalendarValue(value, props.options, props.value)
   const locked = Array.isArray(props.options.disabled) && props.options.disabled.some(Boolean)
   emit(
     'select',
-    props.options.rangeGrouping === 'part' && !locked
+    props.options.rangeGrouping === 'part' && !locked && part !== 'endpoint'
       ? normalizeDateRange(candidate, { ...props.options, exchangeTime: props.options.exchangeTime ?? part === 'time' })
       : candidate,
   )

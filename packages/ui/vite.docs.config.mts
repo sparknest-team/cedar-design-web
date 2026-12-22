@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { version as vueVersion } from 'vue'
@@ -29,6 +30,24 @@ const projRoot = fileURLToPath(new URL('./', import.meta.url))
 const docsRoot = resolve(projRoot, 'docs')
 const siteExports = readSiteExports(resolve(projRoot, 'src'))
 const base = process.env.FX_BASE || '/'
+const localPreviewRoot = resolve(projRoot, '../../../design-ui/packages/ui-doc-preview')
+const hasLocalPreview = existsSync(resolve(localPreviewRoot, 'dist/index.js'))
+const pageFileByVirtualId = new Map<string, string>()
+
+function virtualDocPageRelativeAssets(): Plugin {
+  return {
+    name: 'cedar-virtual-doc-page-assets',
+    enforce: 'pre',
+    resolveId(id, importer) {
+      if (!importer || !id.startsWith('.')) return
+      const match = importer.match(/(\/@ds-page\/\d+\.vue)(?:$|\?)/)
+      const ownerFile = match ? pageFileByVirtualId.get(match[1]) : undefined
+      if (ownerFile) {
+        return this.resolve(id, ownerFile, { skipSelf: true })
+      }
+    },
+  }
+}
 
 if (process.argv.includes('build')) prepareCedarDocs('dist')
 
@@ -86,6 +105,7 @@ export default defineConfig({
   },
   plugins: [
     uploadMockPlugin(),
+    virtualDocPageRelativeAssets(),
     CedarStyleImports(),
     createSiteImportPlugin(resolve(projRoot, 'src'), siteExports),
     vueMarkdownDocs({
@@ -95,7 +115,20 @@ export default defineConfig({
       base,
       siteTitle: 'Cedar Design Web',
       resolvePage: (filePath, rawContent, parsed) => resolveCedarDocPage(docsRoot, filePath, rawContent, parsed),
-      extraPages: buildLocalizedFallbackPages,
+      extraPages: (discovered) => {
+        const extras = buildLocalizedFallbackPages(discovered)
+        pageFileByVirtualId.clear()
+        const allPages = [...discovered]
+        for (const extra of extras) {
+          if (extra && !allPages.some((p) => p.path === extra.path)) {
+            allPages.push(extra)
+          }
+        }
+        allPages.forEach((p, index) => {
+          if (p.filePath) pageFileByVirtualId.set(`/@ds-page/${index}.vue`, p.filePath)
+        })
+        return extras
+      },
       normalizeLink: (href) => normalizeCedarDocLink(href, base),
       components: {
         ShowcaseOverview: resolve(projRoot, 'docs/site/components/ShowcaseOverview.vue'),
@@ -132,9 +165,23 @@ export default defineConfig({
       },
     },
   },
+  optimizeDeps: hasLocalPreview
+    ? {
+        exclude: ['@sparknest/ui-doc-preview-vue'],
+      }
+    : undefined,
   resolve: {
     dedupe: ['vue', 'vue-router'],
     alias: [
+      ...(hasLocalPreview
+        ? [
+            { find: /^@sparknest\/ui-doc-preview-vue$/, replacement: resolve(localPreviewRoot, 'dist/index.js') },
+            {
+              find: /^@sparknest\/ui-doc-preview-vue\/style\.css$/,
+              replacement: resolve(localPreviewRoot, 'dist/style.css'),
+            },
+          ]
+        : []),
       { find: /^@cedar-design\/use-vue$/, replacement: resolve(projRoot, '../use/src/index.ts') },
       { find: /^@cedar-design\/ui-vue$/, replacement: resolve(projRoot, 'src/index.ts') },
       { find: /^@cedar-design\/ui-vue\/(.+)\/style$/, replacement: resolve(projRoot, 'src/$1/style') },
@@ -142,6 +189,11 @@ export default defineConfig({
   },
   server: {
     port: 9991,
+    fs: hasLocalPreview
+      ? {
+          allow: [resolve(projRoot, '../..'), localPreviewRoot],
+        }
+      : undefined,
     watch: {
       ignored: ['**/ui/es/**', '**/ui/lib/**', '**/ui/umd/**'],
     },
@@ -161,7 +213,7 @@ export default defineConfig({
           minSize: 20000,
           groups: [
             { name: 'vendor-vue', test: /node_modules\/(?:vue|@vue|vue-router)\// },
-            { name: 'vendor-docs-shell', test: /@sparknest\/ui-doc-preview-vue/ },
+            { name: 'vendor-docs-shell', test: /(?:@sparknest\/ui-doc-preview-vue|packages\/ui-doc-preview\/)/ },
             { name: 'vendor-highlight', test: /node_modules\/(?:shiki|highlight\.js|prismjs)\// },
             { name: 'vendor-icons', test: /packages\/icons\// },
             {

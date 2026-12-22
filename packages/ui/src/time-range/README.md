@@ -4,7 +4,7 @@ description: "表单时间范围字段。面板请使用 TimeRangePicker。"
 permalink: /components/time-range/
 ---
 
-# TimeRange
+# TimeRange 时间范围字段
 
 表单时间范围字段（带触发器）。内部使用 `TimeRangePicker`。
 

@@ -10,46 +10,27 @@
         },
       ]"
     >
-      <template v-for="(cell, colIndex) in row">
-        <!-- 一年中的第几周，只在 week 模式下显示 -->
-        <template v-if="isWeek && colIndex === 0">
-          <div :key="colIndex" :class="[`${prefixCls}-cell`, `${prefixCls}-cell-week`]">
-            <div :class="`${prefixCls}-date`">
-              <div :class="`${prefixCls}-date-value`">{{ cell.label }}</div>
-            </div>
+      <div
+        v-for="(cell, colIndex) in row"
+        :key="colIndex"
+        :class="getCellClassName(cell)"
+        role="button"
+        data-temporal-cell
+        :tabindex="isCellDisabled(cell) ? -1 : 0"
+        :aria-disabled="isCellDisabled(cell)"
+        :aria-selected="isCellSelected(cell)"
+        @mouseenter="() => onCellMouseEnter(cell)"
+        @click="() => onCellClick(cell)"
+        @keydown.enter.prevent="onCellClick(cell)"
+        @keydown.space.prevent="onCellClick(cell)"
+      >
+        <RenderFunction v-if="dateRender" :render-func="dateRender" :args="{ date: getDateValue(cell.value) }" />
+        <div v-else :class="`${prefixCls}-date`">
+          <div :class="`${prefixCls}-date-value`">
+            {{ cell.label }}
           </div>
-        </template>
-        <template v-else>
-          <div
-            :key="colIndex"
-            :class="getCellClassName(cell)"
-            role="button"
-            data-temporal-cell
-            :tabindex="isCellDisabled(cell) ? -1 : 0"
-            :aria-disabled="isCellDisabled(cell)"
-            :aria-selected="isCellSelected(cell)"
-            @mouseenter="
-              () => {
-                onCellMouseEnter(cell)
-              }
-            "
-            @click="
-              () => {
-                onCellClick(cell)
-              }
-            "
-            @keydown.enter.prevent="onCellClick(cell)"
-            @keydown.space.prevent="onCellClick(cell)"
-          >
-            <RenderFunction v-if="dateRender" :render-func="dateRender" :args="{ date: getDateValue(cell.value) }" />
-            <div v-else :class="`${prefixCls}-date`">
-              <div :class="`${prefixCls}-date-value`">
-                {{ cell.label }}
-              </div>
-            </div>
-          </div>
-        </template>
-      </template>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -120,11 +101,7 @@ export default defineComponent({
 
     return {
       onGridKeydown: (event: KeyboardEvent) =>
-        navigateTemporalGrid(
-          event,
-          '[data-temporal-cell]',
-          Math.max(1, (props.rows[0]?.length ?? 7) - (props.mode === 'week' ? 1 : 0)),
-        ),
+        navigateTemporalGrid(event, '[data-temporal-cell]', Math.max(1, props.rows[0]?.length ?? 7)),
       isWeek: computed(() => mode?.value === 'week'),
       getCellClassName: (cellData: Cell) => {
         const disabled = isCellDisabled(cellData)

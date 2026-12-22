@@ -4,7 +4,7 @@
 .c-picker-range-container {
   box-sizing: border-box;
   min-height: var(~'--c-date-picker-container-min-height');
-  overflow: hidden;
+  overflow: visible;
   background-color: var(~'--c-color-bg-popup');
   border: 1px solid var(~'--c-date-picker-panel-border-color');
   border-radius: var(~'--c-date-picker-container-border-radius');
@@ -23,6 +23,30 @@
         var(~'--c-date-picker-shortcuts-placement-padding-horizontal');
       overflow-x: hidden;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+
+      &:hover {
+        scrollbar-color: var(--c-color-border-2, rgba(0, 0, 0, 0.2)) transparent;
+      }
+
+      &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: transparent;
+        border-radius: 999px;
+      }
+
+      &:hover::-webkit-scrollbar-thumb {
+        background-color: var(--c-color-border-2, rgba(0, 0, 0, 0.2));
+      }
 
       > * {
         margin: var(~'--c-date-picker-shortcuts-placement-item-margin-vertical') 0;
@@ -106,6 +130,15 @@
       flex: 1 1 0;
       min-width: min(100%, var(--c-date-picker-range-panel-min-width));
     }
+
+    > .c-panel-year {
+      min-width: min(100%, 112px);
+    }
+
+    > .c-panel-month,
+    > .c-panel-quarter {
+      min-width: min(100%, 168px);
+    }
   }
 
   .c-panel-month-inner,
@@ -117,12 +150,17 @@
 
 .c-picker {
   &-header {
+    position: relative;
     display: flex;
-    padding: var(~'--c-date-picker-header-padding-vertical') var(~'--c-date-picker-header-padding-horizontal');
-    border-bottom: 1px solid var(~'--c-date-picker-panel-border-color');
+    align-items: center;
+    padding: var(~'--c-date-picker-header-padding-vertical') var(~'--c-date-picker-header-padding-horizontal') 4px;
 
     &-title {
+      position: relative;
       flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(~'--c-color-text-1');
       font-size: var(~'--c-date-picker-header-title-font-size');
       line-height: var(~'--c-date-picker-header-title-line-height');
@@ -167,6 +205,7 @@
       padding: var(~'--c-date-picker-header-label-padding');
       color: inherit;
       font: inherit;
+      font-weight: var(~'--c-font-weight-500');
       line-height: inherit;
       background: transparent;
       border: none;
@@ -177,7 +216,9 @@
       -webkit-appearance: none;
       appearance: none;
 
-      &:hover {
+      &:hover,
+      &[aria-expanded='true'],
+      &.is-open {
         background-color: var(~'--c-date-picker-panel-label-background-color-hover');
       }
     }
@@ -190,9 +231,9 @@
   &-week-list {
     display: flex;
     box-sizing: border-box;
-    width: 100%;
-    padding: var(~'--c-date-picker-body-padding-vertical') var(~'--c-date-picker-body-padding-horizontal') 0
-      var(~'--c-date-picker-body-padding-horizontal');
+    margin: 0 var(~'--c-date-picker-body-padding-horizontal');
+    padding: 2px 0 4px;
+    border-bottom: 1px solid var(~'--c-date-picker-panel-border-color');
 
     &-item {
       flex: 1;
@@ -452,6 +493,11 @@
   justify-content: flex-end;
   align-items: center;
   gap: var(--c-sys-space-2);
+  border-top: 1px solid var(--c-date-picker-panel-border-color);
+}
+
+.c-field-presentation__auxiliary .c-date-panel-actions {
+  border-top: 0;
 }
 
 // Linked range navigation only needs the outer arrows. Hidden placeholders must not squeeze month labels.
@@ -507,15 +553,47 @@
   max-height: var(--c-date-picker-popover-max-height);
   > :first-child {
     min-height: 0;
-    overflow: auto;
+    overflow: visible;
   }
   > .c-date-panel-actions {
     flex-shrink: 0;
   }
 }
 
-.c-date-panel-actions > .c-button--variant-text {
-  margin-inline-end: auto;
+.c-date-panel__layout--standalone:has(.c-panel-year) {
+  --c-date-picker-panel-preferred-width: calc(var(--c-date-picker-panel-year-width) + 2px);
+}
+.c-date-panel__layout--standalone:has(.c-panel-month),
+.c-date-panel__layout--standalone:has(.c-panel-quarter) {
+  --c-date-picker-panel-preferred-width: calc(var(--c-date-picker-panel-month-width) + 2px);
+}
+.c-date-panel__layout--standalone.c-date-panel__layout--range:has(.c-panel-year) {
+  --c-date-picker-panel-preferred-width: calc(var(--c-date-picker-panel-year-width) * 2 + 3px);
+}
+.c-date-panel__layout--standalone.c-date-panel__layout--range:has(.c-panel-month),
+.c-date-panel__layout--standalone.c-date-panel__layout--range:has(.c-panel-quarter) {
+  --c-date-picker-panel-preferred-width: calc(var(--c-date-picker-panel-month-width) * 2 + 3px);
+}
+.c-date-field-popover .c-date-field-panel:has(.c-panel-year) {
+  width: calc(var(--c-date-picker-panel-year-width) + 2px);
+}
+.c-date-field-popover .c-date-field-panel:has(.c-panel-month),
+.c-date-field-popover .c-date-field-panel:has(.c-panel-quarter) {
+  width: calc(var(--c-date-picker-panel-month-width) + 2px);
+}
+.c-date-field-popover .c-date-field-panel--range:has(.c-panel-year) {
+  width: calc(var(--c-date-picker-panel-year-width) * 2 + 3px);
+}
+.c-date-field-popover .c-date-field-panel--range:has(.c-panel-month),
+.c-date-field-popover .c-date-field-panel--range:has(.c-panel-quarter) {
+  width: calc(var(--c-date-picker-panel-month-width) * 2 + 3px);
+}
+.c-date-field-popover .c-date-field-panel--range:has(.c-date-panel__layout--endpoint .c-panel-year) {
+  width: calc(var(--c-date-picker-panel-year-width) + 2px);
+}
+.c-date-field-popover .c-date-field-panel--range:has(.c-date-panel__layout--endpoint .c-panel-month),
+.c-date-field-popover .c-date-field-panel--range:has(.c-date-panel__layout--endpoint .c-panel-quarter) {
+  width: calc(var(--c-date-picker-panel-month-width) + 2px);
 }
 
 // Shared preferred dimensions for independent and floating calendar panels.

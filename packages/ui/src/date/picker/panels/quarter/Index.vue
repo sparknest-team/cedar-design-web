@@ -1,51 +1,32 @@
 <template>
   <div :class="prefixCls">
     <div :class="`${prefixCls}-inner`">
-      <PanelHeader
-        v-bind="{
-          ...headerOperations,
-          icons: headerIcons,
-        }"
-        :prefix-cls="pickerPrefixCls"
-        :title="headerTitle"
+      <PeriodColumns
         mode="quarter"
-        :value="headerValue"
-        :on-label-click="onHeaderLabelClick"
-      />
-      <PanelBody
-        mode="quarter"
-        :prefix-cls="pickerPrefixCls"
-        :rows="rows"
+        :header-value="headerValue"
         :value="value"
         :range-values="rangeValues"
         :disabled-date="disabledDate"
-        :is-same-time="isSameTime"
-        :date-render="dateRender"
-        @cell-click="onCellClick"
-        @cell-mouse-enter="onCellMouseEnter"
+        :disabled="disabled"
+        @select="$emit('select', $event)"
+        @navigate="$emit('navigate', $event)"
       />
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { createNamespace } from '../../../../_utils/global-config'
-import { computed, defineComponent, PropType, toRefs } from 'vue'
+import { computed, defineComponent, PropType } from 'vue'
 import type { Dayjs } from 'dayjs'
-import { padStart } from '../../../../_utils/pad'
-import { getPrefixCls } from '../../../../_utils/global-config'
-import { dayjs } from '../../../../_utils/date'
-import type { Cell, DisabledDate, HeaderIcons, HeaderOperations, IsSameTime } from '../../types'
-import PanelHeader, { HeaderLabelClickFunc } from '../Header.vue'
-import PanelBody from '../Body.vue'
 import { RenderFunc } from '../../../../_components/render-function'
+import { createNamespace, getPrefixCls } from '../../../../_utils/global-config'
+import type { DisabledDate, HeaderIcons, HeaderOperations } from '../../types'
+import type { HeaderLabelClickFunc } from '../Header.vue'
+import PeriodColumns from '../PeriodColumns.vue'
 
 export default defineComponent({
   name: createNamespace('date-picker-quarter-panel').name,
-  components: {
-    PanelHeader,
-    PanelBody,
-  },
+  components: { PeriodColumns },
   props: {
     headerValue: {
       type: Object as PropType<Dayjs>,
@@ -65,6 +46,10 @@ export default defineComponent({
     disabledDate: {
       type: Function as PropType<DisabledDate>,
     },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
     rangeValues: {
       type: Array as PropType<Array<Dayjs | undefined>>,
     },
@@ -75,45 +60,10 @@ export default defineComponent({
       type: Function as PropType<HeaderLabelClickFunc>,
     },
   },
-  emits: ['select', 'cell-mouse-enter'],
-  setup(props, { emit }) {
-    const { headerValue } = toRefs(props)
+  emits: ['select', 'navigate', 'cell-mouse-enter'],
+  setup() {
     const prefixCls = computed(() => getPrefixCls('panel-quarter'))
-    const pickerPrefixCls = getPrefixCls('picker')
-
-    const headerTitle = computed(() => headerValue.value.format('YYYY'))
-
-    const rows = computed<Cell[][]>(() => {
-      const year = headerValue.value.year()
-      return [
-        [1, 2, 3, 4].map((q) => ({
-          label: `Q${q}`,
-          value: dayjs(`${year}-${padStart((q - 1) * 3 + 1, 2, '0')}-01`),
-        })),
-      ]
-    })
-
-    const isSameTime: IsSameTime = (current, target) =>
-      current.isSame(target, 'month') ||
-      (current.isSame(target, 'year') && Math.floor(current.month() / 3) === Math.floor(target.month() / 3))
-
-    function onCellClick(cellData: Cell) {
-      emit('select', cellData.value)
-    }
-
-    function onCellMouseEnter(cellData: Cell) {
-      emit('cell-mouse-enter', cellData.value)
-    }
-
-    return {
-      prefixCls,
-      pickerPrefixCls,
-      headerTitle,
-      rows,
-      isSameTime,
-      onCellClick,
-      onCellMouseEnter,
-    }
+    return { prefixCls }
   },
 })
 </script>

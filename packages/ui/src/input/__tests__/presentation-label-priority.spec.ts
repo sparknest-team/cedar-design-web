@@ -22,7 +22,7 @@ test.each(['prop', 'native'] as const)(
       },
     })
     try {
-      const reference = () => wrapper.get('button.c-field-presentation__reference')
+      const reference = () => wrapper.get('.c-field-presentation__reference[role="button"]')
       expect(reference().attributes('aria-label')).toBe('Account nickname')
       name.value = 'Login nickname'
       await nextTick()

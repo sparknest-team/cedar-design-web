@@ -8,16 +8,18 @@
         nowDisabled,
       }"
     >
-      <Button v-if="showNow" variant="text" :disabled="nowDisabled" @click="emit('select-now')">{{ nowText }}</Button>
-      <Button v-if="showConfirm" status="primary" :disabled="!canConfirm" @click="emit('confirm')">{{
+      <Button v-if="showNow" variant="outline" size="xs" :disabled="nowDisabled" @click="emit('select-now')">{{
+        nowText
+      }}</Button>
+      <Button v-if="showConfirm" status="primary" size="xs" :disabled="!canConfirm" @click="emit('confirm')">{{
         confirmText
       }}</Button>
     </slot>
   </div>
 </template>
 <script setup lang="ts">
-import Button from '../button/base'
 import { createNamespace } from '../_utils/global-config'
+import Button from '../button/base'
 import { usePanelActionsLocale } from './presentation/use-panel-actions-locale'
 
 defineOptions({ name: createNamespace('date-panel-actions').name })

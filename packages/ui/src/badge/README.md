@@ -2,7 +2,7 @@
 permalink: /components/badge/
 ---
 
-# Badge
+# Badge 徽标数
 
 ## 基础示例
 

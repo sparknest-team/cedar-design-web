@@ -2,7 +2,7 @@
 permalink: /components/table/
 ---
 
-# Table
+# Table 表格
 
 Cedar Table 支持排序、行选择和远程数据等功能；Maple Table 是轻量级原生表格展示容器，不提供相同的数据和交互 API。
 

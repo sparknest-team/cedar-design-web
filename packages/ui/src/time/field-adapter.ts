@@ -2,12 +2,15 @@ import { h, type Component } from 'vue'
 import type { FieldPresentationAdapter } from '../_components/field-presentation/with-field-presentation'
 import TimePicker from './picker/TimePicker.vue'
 import TimeRangePicker from './picker/TimeRangePicker.vue'
+import { useTimeFieldLocale } from './presentation/use-field-locale'
 import { getTimeCommitValue } from './time-commit'
 import { formatTimeValue, parseTimeValue } from './time-value'
 
 export function timeFieldAdapter(range: boolean): FieldPresentationAdapter {
   return {
     methods: ['focus', 'blur'],
+    setup: range ? undefined : () => useTimeFieldLocale(),
+    placeholder: range ? undefined : (_props, locale) => locale?.placeholder?.(false),
     text: (value, props) =>
       (Array.isArray(value) ? value : [value])
         .map((part) => formatTimeValue(part, props))
@@ -35,7 +38,6 @@ export function timeFieldAdapter(range: boolean): FieldPresentationAdapter {
               .filter((key) => key in props)
               .map((key) => [key, props[key]]),
           ),
-          presentation: props.panelType,
           hint: undefined,
           modelValue: value,
           defaultValue: undefined,

@@ -68,12 +68,8 @@ export const startSideBar: DocsSidebarItem[] = [
     link: "/zh-CN/themes/",
     children: [
       {
-        text: "Design Token 与 CSS 变量分层",
+        text: "Design Token 与 CSS 变量",
         link: "/zh-CN/guide/design-tokens/",
-      },
-      {
-        text: "组件 CSS 变量参考",
-        link: "/zh-CN/guide/design-token-reference/",
       },
       {
         text: "主题定制",
@@ -110,6 +106,10 @@ export const startSideBar: DocsSidebarItem[] = [
       {
         text: "Utility 规范",
         link: "/zh-CN/practices/utility-spec/",
+      },
+      {
+        text: "容器与表单对齐",
+        link: "/zh-CN/guide/style/alignment/",
       },
     ],
   },

@@ -18,11 +18,17 @@ function submitted(data) {
 <template>
   <section>
     <p>同一个 FormItem 切换 A/B：编辑后重置，各自回到第一次绑定时的初值。</p>
-    <c-space wrap>
-      <c-button :disabled="field === 'a'" @click="field = 'a'">绑定 A</c-button>
-      <c-button :disabled="field === 'b'" @click="field = 'b'">绑定 B</c-button>
-      <c-button :disabled="!field" @click="field = ''">取消绑定</c-button>
-    </c-space>
+    <c-radio-group
+      v-model="field"
+      variant="enclosed"
+      size="sm"
+      aria-label="绑定字段"
+      :options="[
+        { label: '绑定 A', value: 'a' },
+        { label: '绑定 B', value: 'b' },
+        { label: '取消绑定', value: '' },
+      ]"
+    />
     <c-form ref="form" :model="model" edit-mode="direct" @submit="submitted">
       <c-form-item
         :field="field"

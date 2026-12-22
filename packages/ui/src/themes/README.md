@@ -69,6 +69,17 @@ Cedar 将控件圆角拆分为三层正交职责，使品牌皮肤切换与局�
 | 局部几何形态 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 继承当前主题圆角变量；需要胶囊操作钮、纯图标圆形按钮或在胶囊主题内局部回退为圆角矩形时，显式传入 `shape="pill"`、`shape="circle"` 或 `shape="rounded"`。 |
 | 视觉填充层级 | 组件 `variant` 属性（`default`、`outline`、`tonal`、`text` 等） | 仅控制底色、描边与文字对比层级，不改变外轮廓圆角，可与任意 `shape` 和主题圆角自由组合。 |
 
+## 变量分层与覆盖边界
+
+| 层级 | 示例 | 职责与覆盖约束 |
+| --- | --- | --- |
+| 品牌与语义色阶 | `--c-primary-1…10`、`--c-sys-color-content-primary`、`--c-sys-color-accent` | 构建品牌色板、通用文字／表面语义及跨控件交互强调色 |
+| 共享组件原型 | `--c-sys-popup-radius`、`--c-sys-popup-shadow`、`--c-sys-option-radius`、`--c-sys-control-radius`、`--c-sys-surface-card-radius` | **一行全局联动**所有下拉弹层、Popover、列表选项、卡片容器及内部共享编辑面板，无需逐个组件重复书写 |
+| 公开组件变量 | `--c-button-border-radius`、`--c-dialog-background-color`、`--c-field-border-radius` | 定向定制单个组件或输入外壳外观 |
+| 内部实现变量 | `--c-internal-*` 及私有 `_components/*` 寄存器 | **严禁覆盖**：用于内部状态寄存器、父子节点联动计算与 JS 测量传参，`StyleVars` 类型与契约检查均会拦截 |
+
+完整 System 原型目录见 [Design Token 与 CSS 变量](/guide/design-tokens/)，各组件可覆盖变量清单见对应组件文档底部的 `CSS Variables` 章节。
+
 ## 安装与默认值
 
 ```ts

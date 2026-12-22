@@ -2,7 +2,7 @@
 permalink: /components/timeline/
 ---
 
-# Timeline
+# Timeline 时间轴
 
 按照时间顺序或倒序规则的展示信息内容。
 

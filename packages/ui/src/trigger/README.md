@@ -2,7 +2,7 @@
 permalink: /components/trigger/
 ---
 
-# Trigger
+# Trigger 浮层触发
 
 SSR 限制：触发插槽或 `content` 插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时，服务端渲染可能报错。触发插槽即使在浮层关闭时也可能报错；`content` 插槽在浮层打开或设置 `unmount-on-close=false` 时可能报错。服务端渲染时请移除该插槽节点上的 `v-memo`；普通 `v-for` 仍可使用。 在 Vue 3.5.45 中，这两个插槽内单独使用动态 `v-memo` 均可正常服务端渲染。普通 Vue 组件将插槽读取为 VNode 时，也会复现同节点循环的限制。
 

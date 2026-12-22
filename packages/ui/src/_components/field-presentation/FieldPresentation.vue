@@ -1,5 +1,10 @@
 <template>
-  <div v-if="readPretty" v-bind="$attrs" :class="n('read')" :aria-busy="loading || undefined">
+  <div
+    v-if="readPretty"
+    v-bind="$attrs"
+    :class="[n('read'), n(`read--size-${size ?? 'md'}`)]"
+    :aria-busy="loading || undefined"
+  >
     <slot name="read">{{ (empty ?? !text) ? (emptyText ?? '-') : text }}</slot>
     <PendingFeedback :loading="loading" />
   </div>
@@ -13,7 +18,7 @@
         :class="n(`reference--size-${size ?? 'md'}`)"
         :edit-mode="editMode"
         :label="label || placeholder"
-        :text="text"
+        :text="empty ? '' : text"
         :placeholder="placeholder"
         :open="open"
         :loading="loading || pending"

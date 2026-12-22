@@ -29,7 +29,7 @@ title: 主题与品牌
 
 用相同品牌色和亮暗配置，比较全局主题、组件覆盖与局部覆盖的入口，以及弹层是否跟随主题。主题定制是比较维度，具体差异应通过同场景操作确认。
 
-继续阅读：[主题定制](/themes/) · [Token 分层](/guide/design-tokens/) · [CSS 变量参考](/guide/design-token-reference/)
+继续阅读：[主题定制](/themes/) · [Design Token 与 CSS 变量](/guide/design-tokens/)
 
 ---
 

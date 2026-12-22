@@ -2,7 +2,7 @@
 permalink: /components/infinite-scroll/
 ---
 
-# InfiniteScroll
+# InfiniteScroll 无限滚动
 
 InfiniteScroll 负责检测接近滚动底部并驱动分页状态，不负责请求、数据拼接或列表布局。通常与 `List` 组合使用。
 

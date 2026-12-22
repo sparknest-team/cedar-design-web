@@ -87,10 +87,10 @@ function reset() {
       </c-space>
     </c-form>
     <p role="status">Result: {{ result }}; Submission count: {{ submissions }}</p>
-    <c-button html-type="button" :aria-pressed="paused" @click="paused = !paused"
-      >Pause cross-field validation</c-button
-    >
-    <c-button html-type="button" :disabled="!pending.length" @click="complete">Return cross-field result</c-button>
+    <c-space wrap align="center">
+      <c-checkbox v-model="paused">Pause cross-field validation</c-checkbox>
+      <c-button html-type="button" :disabled="!pending.length" @click="complete">Return cross-field result</c-button>
+    </c-space>
     <p class="cross-field-pending">Wait: {{ pending.length }}</p>
     <pre class="form-model-output">Model: {{ model }}</pre>
     <pre class="form-model-output">Last submitted value: {{ snapshot || '-' }}</pre>

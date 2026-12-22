@@ -2,7 +2,7 @@
 permalink: /components/empty/
 ---
 
-# Empty
+# Empty 空状态
 
 指当前场景没有对应的数据内容，呈现出的一种状态。
 

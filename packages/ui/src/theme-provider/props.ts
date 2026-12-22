@@ -1,8 +1,9 @@
-import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import type { PropType } from 'vue'
+import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 
 export type StyleVarName = `--c-${string}` | `c${Capitalize<string>}`
-export type StyleVars = Record<StyleVarName, string>
+type InternalStyleVarName = `--c-internal-${string}` | `cInternal${Capitalize<string>}`
+export type StyleVars = Record<StyleVarName, string> & Record<InternalStyleVarName, never>
 
 export type ThemeProviderMode = 'light' | 'dark'
 export type ThemeProviderTheme = ThemeProviderMode | StyleVars
@@ -12,7 +13,8 @@ export const themeProviderProps = {
   theme: {
     type: [String, Object] as PropType<ThemeProviderTheme>,
     default: undefined,
-    validator: (value: unknown) => value === 'light' || value === 'dark' || !!value && typeof value === 'object' && !Array.isArray(value),
+    validator: (value: unknown) =>
+      value === 'light' || value === 'dark' || (!!value && typeof value === 'object' && !Array.isArray(value)),
   },
   /** 局部 CSS 变量，null 清空覆盖 */
   styleVars: {

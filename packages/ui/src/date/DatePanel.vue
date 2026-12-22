@@ -51,7 +51,7 @@
       <DatePanelActions
         v-if="!hostActions"
         :show-now="showNow"
-        :show-confirm="options.disableConfirm === false || pendingNow"
+        :show-confirm="options.disableConfirm === false"
         :now-disabled="nowDisabled"
         :can-confirm="selection.canConfirm.value"
         @select-now="selectNow"
@@ -63,7 +63,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed, h, inject, onBeforeUnmount, provide, ref, useSlots, type PropType } from 'vue'
+import { computed, h, inject, onBeforeUnmount, provide, useSlots, type PropType } from 'vue'
 import { editorAuxiliaryActions } from '../_components/field-presentation/editor-actions'
 import { provideRangePanel } from '../_components/picker-field/range-field-context'
 import { useFieldValue } from '../_components/picker-field/use-field-value'
@@ -75,7 +75,6 @@ import { provideDateLocale, scopeDateOptions } from './date-locale'
 import { dateEventPayload, parseDateValue } from './date-value'
 import DatePanelActions from './DatePanelActions.vue'
 import DateShortcuts from './DateShortcuts.vue'
-import { normalizeDateRange } from './normalize-date-range'
 import type { DatePanelOptions } from './panel-state'
 import { simultaneousDateLayout } from './presentation/calendar-layout'
 import DatePanelContent from './presentation/DatePanelContent.vue'
@@ -113,8 +112,7 @@ const hostActions = inject(editorAuxiliaryActions, undefined)
 provide(simultaneousDateLayout, !hostActions)
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
-const rangeIndex = provideRangePanel()
-const pendingNow = ref(false)
+provideRangePanel()
 provideDateCurrent(() => options.value.showCurrent !== false)
 const isRange = computed(() => props.range || Boolean(options.value.range))
 const model = useFieldValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>({
@@ -136,6 +134,13 @@ const bottomShortcuts = computed(
   () => shortcutProps.value.position === 'bottom' && shortcutProps.value.shortcuts.length > 0,
 )
 const summaryShortcuts = computed(() => bottomShortcuts.value && isRange.value && options.value.showTime)
+const isPeriodRange = computed(() => isRange.value && ['year', 'month', 'quarter'].includes(String(options.value.type)))
+const allowReversedRangeDraft = computed(
+  () =>
+    options.value.rangeGrouping === 'endpoint' ||
+    isPeriodRange.value ||
+    Boolean(isRange.value && options.value.showTime),
+)
 const selection = useDateSelection({
   emptyValue: () =>
     resolveEmptyValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>(
@@ -145,7 +150,7 @@ const selection = useDateSelection({
   value: () => model.value.value,
   rules: () => options.value,
   range: () => isRange.value,
-  allowReversedDraft: () => pendingNow.value || options.value.rangeGrouping === 'endpoint',
+  allowReversedDraft: () => allowReversedRangeDraft.value,
   multiple: () => Boolean(options.value.multiple),
   blocked: () => blocked.value,
   disabledParts: () => (Array.isArray(options.value.disabled) ? options.value.disabled : []),
@@ -160,7 +165,6 @@ const selection = useDateSelection({
     emit('change', value, payload.dates, payload.texts)
   },
   onConfirm: () => {
-    pendingNow.value = false
     const value = selection.draft.value
     const payload = dateEventPayload(value, options.value)
     emit('confirm', value, payload.dates, payload.texts)
@@ -169,8 +173,7 @@ const selection = useDateSelection({
 const { t } = useI18n()
 const orderError = computed(() => {
   const draft = selection.draft.value
-  if (!isRange.value || (!pendingNow.value && options.value.rangeGrouping !== 'endpoint') || !Array.isArray(draft))
-    return ''
+  if (!isRange.value || !allowReversedRangeDraft.value || !Array.isArray(draft)) return ''
   const start = parseDateValue(draft[0], options.value)
   const end = parseDateValue(draft[1], options.value)
   return start && end && start.isAfter(end)
@@ -183,7 +186,7 @@ const tools = useDatePanelTools({
   value: () => selection.draft.value,
   blocked: () => blocked.value,
   valid: selection.valid,
-  select: (value) => selection.select(value, options.value.disableConfirm !== false && !pendingNow.value),
+  select: (value) => selection.select(value, options.value.disableConfirm !== false),
   onShortcut: (shortcut) => emit('select-shortcut', shortcut),
   onNavigate: (value) => {
     const payload = dateEventPayload(value, options.value)
@@ -193,52 +196,24 @@ const tools = useDatePanelTools({
 })
 function select(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
   tools.endPreview()
-  selection.select(value, options.value.disableConfirm !== false && !pendingNow.value)
+  selection.select(value, options.value.disableConfirm !== false)
 }
 
-const showNow = computed(() => !options.value.multiple && options.value.showNowButton !== false)
-const activeIndex = computed(() => {
-  const index = rangeIndex.value
-  const locked = options.value.disabled
-  return Array.isArray(locked) && locked[index] && !locked[1 - index] ? 1 - index : index
-})
+const showNow = computed(() => !isRange.value && !options.value.multiple && options.value.showNowButton !== false)
 function nowCandidate() {
-  const now = currentDateValue(options.value)
-  const index = activeIndex.value
-  if (!isRange.value) return { value: now, index }
-  const draft = selection.draft.value
-  const next = Array.isArray(draft) ? [draft[0], draft[1]] : [undefined, undefined]
-  next[index] = now
-  const rules = options.value
-  if (rules.rangeGrouping === 'part' && !(Array.isArray(rules.disabled) && rules.disabled.some(Boolean))) {
-    const start = parseDateValue(next[0], rules)
-    const end = parseDateValue(next[1], rules)
-    if (start && end && start.isAfter(end)) {
-      return {
-        value: normalizeDateRange(next, rules),
-        index: !rules.showTime || rules.exchangeTime !== false ? 1 - index : index,
-      }
-    }
-  }
-  return { value: next, index }
+  return currentDateValue(options.value)
 }
-function canSelectNow({ value: candidate }: ReturnType<typeof nowCandidate>) {
-  if (blocked.value) return false
-  if (!isRange.value) return selection.valid(candidate)
-  const locked = options.value.disabled
-  return !(Array.isArray(locked) && locked[activeIndex.value]) && selection.editable(candidate, true)
+function canSelectNow(candidate: ReturnType<typeof nowCandidate>) {
+  if (!showNow.value || blocked.value) return false
+  return selection.valid(candidate)
 }
-const nowDisabled = computed(() => !canSelectNow(nowCandidate()))
+const nowDisabled = computed(() => !showNow.value || !canSelectNow(nowCandidate()))
 function selectNow() {
+  if (!showNow.value) return false
   const candidate = nowCandidate()
-  if (!showNow.value || !canSelectNow(candidate)) {
-    return false
-  }
+  if (!canSelectNow(candidate)) return false
   tools.endPreview()
-  pendingNow.value = isRange.value
-  const accepted = selection.select(candidate.value, options.value.disableConfirm !== false && !pendingNow.value)
-  if (accepted && isRange.value) rangeIndex.value = candidate.index
-  return accepted
+  return selection.select(candidate, options.value.disableConfirm !== false)
 }
 // Render the same action component in the host footer instead of a second panel footer.
 const auxiliary = () =>

@@ -2,7 +2,7 @@
 permalink: /components/row/
 ---
 
-# Row
+# Row 行
 
 24 栏 Flex 栅格。Row 管理间距与对齐，Col 管理列宽、偏移、排序与响应式配置。需要 CSS Grid 折叠与后缀时使用 Grid。
 

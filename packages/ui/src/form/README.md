@@ -2,7 +2,7 @@
 permalink: /components/form/
 ---
 
-# Form
+# Form 表单
 
 具有数据收集、校验和提交功能的表单，搭配 `FormItem` 使用。标签由 `FormItem` 的 `label`（或 `#label` 插槽）负责渲染，控件本身只提供占位文案；输入与选择字段默认使用 `outline` 外观。
 

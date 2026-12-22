@@ -2,7 +2,7 @@
 permalink: /components/filter-form/
 ---
 
-# FilterForm
+# FilterForm 筛选表单
 
 列表页筛选项。FilterForm **不内置**输入组件，通过 `fields[].component` 直接传入组件（也可使用可选的 `field-map` 注册表），避免无用依赖进包。
 

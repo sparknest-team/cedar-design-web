@@ -145,6 +145,12 @@ test('index themes and style guides without ID collisions and surface corner-rad
     assert.ok(utilities.content[0].text.includes('--c-sys-radius-'))
     const button = await client.callTool({ name: 'get_component', arguments: { component: 'button', locale } })
     assert.match(button.content[0].text, /\bshape\b/)
+    const tokenGuide = await client.callTool({
+      name: 'get_component',
+      arguments: { component: 'design-tokens', locale },
+    })
+    assert.ok(tokenGuide.content[0].text.includes('--c-sys-popup-radius'))
+    assert.ok(tokenGuide.content[0].text.includes('--c-internal-'))
   }
   const snapshot = await buildSnapshot(fileURLToPath(new URL('../../packages/ui/src', import.meta.url)), '1.0.0')
   assert.ok(snapshot.byteLength > 0)

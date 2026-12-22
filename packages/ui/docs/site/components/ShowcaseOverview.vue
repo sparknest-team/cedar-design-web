@@ -1,6 +1,14 @@
 <script setup>
 import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
+import CButton from "../../../src/button";
+import "../../../src/button/style";
+import CCheckbox from "../../../src/checkbox";
+import "../../../src/checkbox/style";
+import CInput from "../../../src/input";
+import "../../../src/input/style";
+import { RadioGroup as CRadioGroup } from "../../../src/radio";
+import "../../../src/radio/style";
 import { useComponentCatalog } from "./use-component-catalog";
 const { catalog } = useComponentCatalog();
 const route = useRoute();
@@ -216,16 +224,16 @@ function restart() {
       <p>
         选一条路线，按卡片操作。体验完勾选完成，切回总览后继续下一站。进度只保存在本次浏览器会话。
       </p>
-      <div class="showcase-hub__plans" role="group" aria-label="演示时长">
-        <button
-          v-for="item in plans"
-          :key="item.id"
-          type="button"
-          :aria-pressed="plan === item.id"
-          @click="plan = item.id"
-        >
-          {{ item.label }}
-        </button>
+      <div class="showcase-hub__plans">
+        <c-radio-group
+          v-model="plan"
+          variant="enclosed"
+          size="sm"
+          aria-label="演示时长"
+          :options="
+            plans.map((item) => ({ label: item.label, value: item.id }))
+          "
+        />
       </div>
       <div class="showcase-hub__progress">
         <progress
@@ -234,7 +242,9 @@ function restart() {
           aria-label="演示进度"
         /><span role="status"
           >已体验 {{ done }} / {{ selected.length }} 个专题</span
-        ><button type="button" @click="restart">重新开始</button>
+        ><c-button size="sm" variant="outline" @click="restart"
+          >重新开始</c-button
+        >
       </div>
       <RouterLink v-if="next" :to="target(next)" class="showcase-hub__next"
         >{{ done ? "继续下一站" : "开始演示" }}：{{ next.title }} →</RouterLink
@@ -246,10 +256,11 @@ function restart() {
     <section aria-labelledby="scenario-library">
       <div class="showcase-hub__section-title">
         <h2 id="scenario-library">场景与验证</h2>
-        <label
-          >查找场景<input
+        <label class="showcase-hub__search"
+          ><span>查找场景</span
+          ><c-input
             v-model="query"
-            type="search"
+            clearable
             placeholder="例如：Popup、失败、主题、Table"
         /></label>
       </div>
@@ -262,14 +273,11 @@ function restart() {
           <div class="showcase-hub__card-top">
             <span
               >0{{ topics.indexOf(item) + 1 }} / {{ item.minutes }} 分钟</span
-            ><label
-              ><input
-                v-model="completed"
-                type="checkbox"
-                :value="item.id"
-                :aria-label="`已体验${item.title}`"
-              />
-              已体验</label
+            ><c-checkbox
+              v-model="completed"
+              :value="item.id"
+              :aria-label="`已体验${item.title}`"
+              >已体验</c-checkbox
             >
           </div>
           <h3>
@@ -380,21 +388,6 @@ function restart() {
   flex-wrap: wrap;
   gap: 8px;
 }
-.showcase-hub button {
-  min-height: 44px;
-  padding: 8px 12px;
-  cursor: pointer;
-  color: inherit;
-  border: 1px solid var(--c-color-border-2);
-  background: var(--c-color-bg-1);
-  border-radius: 8px;
-  font: inherit;
-}
-.showcase-hub button[aria-pressed="true"] {
-  color: var(--c-color-primary);
-  border-color: var(--c-color-primary);
-  background: var(--c-color-fill-1);
-}
 .showcase-hub__progress {
   display: flex;
   flex-wrap: wrap;
@@ -419,21 +412,11 @@ function restart() {
   gap: 16px;
   margin: 28px 0 16px;
 }
-.showcase-hub__section-title label {
+.showcase-hub__search {
   display: grid;
   gap: 6px;
   font-size: 13px;
-}
-.showcase-hub input[type="search"] {
   width: min(100%, 300px);
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 8px 12px;
-  color: inherit;
-  background: var(--c-color-bg-1);
-  border: 1px solid var(--c-color-border-2);
-  border-radius: 8px;
-  font: inherit;
 }
 .showcase-hub__grid {
   display: grid;
@@ -449,21 +432,11 @@ function restart() {
 .showcase-hub__card-top {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
   color: var(--c-color-text-2);
-}
-.showcase-hub__card-top label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-}
-.showcase-hub input[type="checkbox"] {
-  accent-color: var(--c-color-primary);
-  width: 18px;
-  height: 18px;
 }
 .showcase-hub h3 {
   margin: 12px 0;
@@ -487,7 +460,7 @@ function restart() {
 .showcase-hub__result p {
   margin: 6px 0 0;
 }
-.showcase-hub :is(a, button, input):focus-visible {
+.showcase-hub a:focus-visible {
   outline: 2px solid var(--c-color-primary);
   outline-offset: 3px;
 }

@@ -9,7 +9,7 @@ const positions = ['left', 'right', 'bottom'].map((value) => ({
   value,
 }))
 const types = ['date', 'month', 'year'] as const
-const shortcuts = [{ label: 'October workdays', value: '2026-10-20 09:30:00' }]
+const shortcuts = [{ label: 'October workday', value: '2026-10-20 09:30:00' }]
 const rangeShortcuts = [
   {
     label: 'October workdays',

@@ -8,9 +8,13 @@ const statuses: FormItemValidateStatus[] = ['success', 'warning', 'danger', 'val
 
 <template>
   <div class="status-demo">
-    <c-space wrap>
-      <c-button v-for="item in statuses" :key="item" @click="status = item">{{ item }}</c-button>
-    </c-space>
+    <c-radio-group
+      v-model="status"
+      variant="enclosed"
+      size="sm"
+      aria-label="Validation display state"
+      :options="statuses.map((item) => ({ label: item, value: item }))"
+    />
     <c-form layout="vertical">
       <c-form-item
         label="Display state"

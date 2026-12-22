@@ -1,18 +1,20 @@
+import type { CSSProperties, PropType } from 'vue'
 import { readingDirectionProp } from '../_utils/direction'
-import type { DrawerBeforeClose } from "./types";
+import { popupContainerProp } from '../_utils/popup-container'
 import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
-import type { CSSProperties, PropType } from "vue";
-import { popupContainerProp } from "../_utils/popup-container";
-import type { ButtonProps } from "../button";
+import type { ButtonProps } from '../button'
+import type { DrawerBeforeClose } from './types'
 
-export const DRAWER_PLACEMENTS = ["top", "right", "bottom", "left"] as const;
-export type DrawerPlacement = (typeof DRAWER_PLACEMENTS)[number];
+export const DRAWER_PLACEMENTS = ['top', 'right', 'bottom', 'left'] as const
+export type DrawerPlacement = (typeof DRAWER_PLACEMENTS)[number]
 
 export const drawerProps = {
   /** 标题与内容之间的分割线，默认关闭。 */
   topDivider: { type: Boolean, default: false },
   /** 内容与底部之间的分割线，默认关闭。 */
   bottomDivider: { type: Boolean, default: false },
+  /** 清除抽屉正文区的内边距，保留头部与底部按钮区留白。 */
+  flush: { type: Boolean, default: false },
   /** 阅读方向，省略时继承来源作用域。 */
   dir: readingDirectionProp,
   /** 抽屉是否可见。 */
@@ -23,7 +25,7 @@ export const drawerProps = {
   /** 抽屉面板在容器中的出现侧，默认 right；不是相对按钮的定位，不执行浮层避让翻转 */
   placement: {
     type: String as PropType<DrawerPlacement>,
-    default: "right",
+    default: 'right',
     validator: (value: DrawerPlacement) => DRAWER_PLACEMENTS.includes(value),
   },
   /** 标题。 */
@@ -79,7 +81,7 @@ export const drawerProps = {
   /** 路由变化时是否关闭。 */
   closeOnRouteChange: { type: Boolean, default: false },
   /** 遮罩动画名称。 */
-  overlayAnimationName: { type: String, default: "fade-drawer" },
+  overlayAnimationName: { type: String, default: 'fade-drawer' },
   /** 是否显示头部。 */
   header: { type: Boolean, default: true },
   /** 是否显示底部。 */
@@ -89,11 +91,9 @@ export const drawerProps = {
   /** 抽屉无可见标题时的可访问名称。 */
   ariaLabel: String,
   /** 关闭按钮的可访问名称。 */
-  closeButtonAriaLabel: { type: String, default: "Close drawer" },
+  closeButtonAriaLabel: { type: String, default: 'Close drawer' },
   /** 自定义层级。 */
   zIndex: Number,
-};
+}
 
-export type DrawerProps = import("../_utils/public-props").CompatiblePublicProps<
-  typeof drawerProps
->;
+export type DrawerProps = import('../_utils/public-props').CompatiblePublicProps<typeof drawerProps>
