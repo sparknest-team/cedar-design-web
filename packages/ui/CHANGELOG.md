@@ -1,5 +1,18 @@
 # @cedar-design/ui-vue
 
+## 1.12.0
+
+### Minor Changes
+
+- [#122](https://github.com/sparknest-team/cedar-design-web/pull/122) [`4329e17`](https://github.com/sparknest-team/cedar-design-web/commit/4329e17015ef5f02bc791ce37a66a15994afb470) Thanks [@sparknest-team](https://github.com/sparknest-team)! - feat(ui): standardize package on `"type": "module"` ESM-first dual format (`es/**/*.js` + `lib/**/*.cjs` + paired `.d.ts`/`.d.cts`) and expand bundler on-demand & platform compatibility docs (Vite, Rsbuild, Rspack, Webpack 5 / Vue CLI 5, Rollup, and clean Webpack 4 / Vue CLI 4 integration)
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.12.0
+  - @cedar-design/shared-vue@1.12.0
+  - @cedar-design/use-vue@1.12.0
+
 ## 1.11.0
 
 ### Minor Changes
