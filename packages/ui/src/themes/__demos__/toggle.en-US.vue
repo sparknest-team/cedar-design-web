@@ -64,5 +64,5 @@ function apply(theme: StyleVars) {
 }
 </style>
 <style lang="less">
-@import '../style/color/index.less';
+@import '../../style/color/index.less';
 </style>
