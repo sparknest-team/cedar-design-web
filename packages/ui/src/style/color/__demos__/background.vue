@@ -39,4 +39,6 @@ const data = reactive([
   },
 ])
 </script>
-<style lang="scss" scoped></style>
+<style lang="less">
+@import '../index.less';
+</style>

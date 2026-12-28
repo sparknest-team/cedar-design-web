@@ -49,4 +49,20 @@ function apply(theme: StyleVars) {
 .semantic-warning {
   color: var(--c-sys-color-status-warning);
 }
+
+.c-rounded-md {
+  border-radius: 6px;
+}
+.c-p-16 {
+  padding: 16px;
+}
+.c-mb-8 {
+  margin-bottom: 8px;
+}
+.c-mb-16 {
+  margin-bottom: 16px;
+}
+</style>
+<style lang="less">
+@import '../style/color/index.less';
 </style>

@@ -3,95 +3,29 @@
 </template>
 
 <script lang="ts" setup>
-import { h, reactive } from "vue";
-import { Message } from "@cedar-design/ui-vue";
-const columns = [
-  {
-    title: "Class",
-    dataIndex: "class",
-    render: (data) => {
-      return h(
-        "div",
-        {
-          style: {
-            cursor: "pointer",
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success("copy success");
-              })
-              .catch((err) => {
-                Message.fail("copy fail");
-              });
-          },
-        },
-        data.record.class,
-      );
-    },
-  },
-  {
-    title: "Css变量/变量效果",
-    dataIndex: "effective",
-    render: (data) => {
-      return h(
-        "div",
-        {
-          style: {
-            cursor: "pointer",
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText("var(--" + data.record.class + ")")
-              .then(() => {
-                Message.success("copy success");
-              })
-              .catch((err) => {
-                Message.fail("copy fail");
-              });
-          },
-        },
-        [
-          h("div", "--" + data.record.class),
-          h(
-            "div",
-            { class: data.record.class + " " + (data.record.bgClass || "") },
-            data.record.properties,
-          ),
-        ],
-      );
-    },
-  },
-  {
-    title: "Description",
-    dataIndex: "description",
-  },
-];
+import { reactive } from 'vue'
+import { columns } from './columns'
 
 const data = reactive([
   {
-    properties: "rgb(255, 255, 255)",
-    description: "白色字体",
-    class: "white",
-    bgClass: "bg-black",
+    properties: 'var(--c-sys-color-content-on-dark)',
+    description: '已确认深色表面上的反差浅色文字与图标',
+    class: 'c-content-on-dark',
+    previewBg: '#232324',
   },
   {
-    properties: "rgb(0, 0, 0)",
-    description: "黑色字体",
-    class: "black",
-    bgClass: "bg-white",
+    properties: 'var(--c-sys-color-content-on-bright)',
+    description: '已确认亮色表面上的深色文字与图标（暗色模式下亦保持深色）',
+    class: 'c-content-on-bright',
+    previewBg: '#ffffff',
   },
   {
-    properties: "rgb(255, 255, 255)",
-    description: "白色背景",
-    class: "bg-white",
+    properties: 'transparent',
+    description: '透明背景重置',
+    class: 'c-bg-transparent',
   },
-  {
-    properties: "transparent",
-    description: "透明背景",
-    class: "bg-transparent",
-  },
-]);
+])
 </script>
-<style lang="scss" scoped></style>
+<style lang="less">
+@import '../index.less';
+</style>

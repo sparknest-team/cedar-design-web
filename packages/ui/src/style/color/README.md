@@ -13,12 +13,12 @@ permalink: /guide/style/color/
 
 ### 类名规则
 
-| 类名                                                        | 变量                                                                                                            |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `c-content-primary` … `c-content-decorative`                | `var(--c-sys-color-content-primary)` … `var(--c-sys-color-content-decorative)`                                  |
-| `c-surface-muted` … `c-fill-strong`                         | `var(--c-sys-color-surface-muted)` … `var(--c-sys-color-fill-strong)`                                           |
-| `c-border-subtle` … `c-border-strong`                       | `var(--c-sys-color-border-subtle)` … `var(--c-sys-color-border-strong)`                                         |
-| `c-surface-default` / `c-surface-page` / `c-surface-raised` | `var(--c-sys-color-surface-default)` / `var(--c-sys-color-surface-page)` / `var(--c-sys-color-surface-default)` |
+| 类名                                                        | 变量                                                                                                           |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `c-content-primary` … `c-content-decorative`                | `var(--c-sys-color-content-primary)` … `var(--c-sys-color-content-decorative)`                                 |
+| `c-surface-muted` … `c-fill-strong`                         | `var(--c-sys-color-surface-muted)` … `var(--c-sys-color-fill-strong)`                                          |
+| `c-border-subtle` … `c-border-strong`                       | `var(--c-sys-color-border-subtle)` … `var(--c-sys-color-border-strong)`                                        |
+| `c-surface-default` / `c-surface-page` / `c-surface-raised` | `var(--c-sys-color-surface-default)` / `var(--c-sys-color-surface-page)` / `var(--c-sys-color-surface-raised)` |
 
 ## 基础示例
 

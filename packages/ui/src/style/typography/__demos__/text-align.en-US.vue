@@ -23,7 +23,7 @@ const columns = [
                 Message.success('copy success')
               })
               .catch((err) => {
-                Message.fail('copy fail')
+                Message.error('copy fail')
               })
           },
         },

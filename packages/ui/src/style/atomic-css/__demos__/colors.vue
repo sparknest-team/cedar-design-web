@@ -71,7 +71,7 @@ const textItems = [
   { cls: 'c-text-success', style: { color: 'var(--c-sys-color-status-success)' } },
   { cls: 'c-text-warning', style: { color: 'var(--c-sys-color-status-warning)' } },
   { cls: 'c-text-danger', style: { color: 'var(--c-sys-color-status-danger)' } },
-  { cls: 'c-text-disabled', style: { color: 'var(--c-sys-color-surface-disabled)' } },
+  { cls: 'c-text-disabled', style: { color: 'var(--c-sys-color-content-disabled)' } },
 ]
 
 const borderItems = [
