@@ -220,7 +220,7 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-padding-horizontal-with-title` | `var(--c-sys-space-6)` | `padding` |
 | `--c-alert-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
 | `--c-alert-padding-vertical-with-title` | `var(--c-sys-space-6)` | `padding` |
-| `--c-alert-standard-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-danger-background-color` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-danger-border` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-danger-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-danger-icon` | `var(--c-sys-color-status-danger)` | `color` |
@@ -230,17 +230,17 @@ import { Alert, type AlertProps, type AlertInstance } from '@cedar-design/ui-vue
 | `--c-alert-standard-default-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-icon` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-default-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-info-background-color` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-info-background-color` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-info-border` | `color-mix(in srgb, var(--c-sys-color-status-info) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-info-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-info-icon` | `var(--c-sys-color-status-info)` | `color` |
 | `--c-alert-standard-info-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-success-background-color` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-success-background-color` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-success-border` | `color-mix(in srgb, var(--c-sys-color-status-success) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-success-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-success-icon` | `var(--c-sys-color-status-success)` | `color` |
 | `--c-alert-standard-success-title` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-alert-standard-warning-background-color` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default))` | `background-color` |
+| `--c-alert-standard-warning-background-color` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default))` | `background-color` |
 | `--c-alert-standard-warning-border` | `color-mix(in srgb, var(--c-sys-color-status-warning) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default))` | `border-color` |
 | `--c-alert-standard-warning-content` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-alert-standard-warning-icon` | `var(--c-sys-color-status-warning)` | `color` |

@@ -33,6 +33,6 @@ const format = (value: Date) =>
 <style scoped>
 .demo-result {
   margin: 12px 0 0;
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 </style>

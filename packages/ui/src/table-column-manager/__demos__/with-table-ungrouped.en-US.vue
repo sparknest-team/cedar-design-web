@@ -133,6 +133,6 @@ const data = ref([
 
 .demo-summary {
   margin-left: auto;
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 </style>

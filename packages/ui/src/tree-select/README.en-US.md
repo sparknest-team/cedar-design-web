@@ -199,7 +199,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                         | Default / condition                          | Affected styles                                       |
 | ------------------------------------------------ | -------------------------------------------- | ----------------------------------------------------- |
 | `--c-tree-select-highlight-font-weight`          | `var(--c-sys-font-weight-medium)`            | `font-weight`                                         |
-| `--c-tree-select-option-active-background-color` | `var(--c-color-fill-2)`                      | `background`                                          |
+| `--c-tree-select-option-background-color-active` | `var(--c-sys-color-fill-subtle)`             | `background`                                          |
 | `--c-tree-select-option-border-radius`           | `var(--c-select-popup-option-border-radius)` | `border-radius`                                       |
 | `--c-tree-select-popup-padding-left`             | `var(--c-select-popup-padding-horizontal)`   | `padding-inline-start`                                |
 | `--c-tree-select-popup-padding-right`            | `var(--c-select-popup-padding-horizontal)`   | `padding-inline-end`                                  |
@@ -211,7 +211,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-tree-select-option-active-background-color: var(--c-color-fill-2);
+  --c-tree-select-option-background-color-active: var(--c-sys-color-fill-subtle);
 }
 ```
 

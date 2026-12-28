@@ -8,7 +8,7 @@ permalink: /practices/utility-spec/
 
 | | Cedar | Maple |
 |---|---|---|
-| 类名前缀 | `c-`（如 `c-text-1`、`c-mt-16`） | `mp-`（如 `mp-text-1`、`mp-mt-16`） |
+| 类名前缀 | `c-`（如 `c-content-primary`、`c-mt-16`） | `mp-`（如 `mp-text-1`、`mp-mt-16`） |
 | CSS 变量 | `--c-*` | `--mp-*` |
 
 **不做无前缀别名，不做向后兼容。**
@@ -28,10 +28,10 @@ permalink: /practices/utility-spec/
 
 | 类名 | 作用 |
 |---|---|
-| `c-text-1` … `c-text-4` | 文字层级 |
-| `c-fill-1` … `c-fill-4` | 填充 |
-| `c-color-border-1` … `c-color-border-4` | 边框色（与变量同名，避免和原子化 `c-border-*` 宽度类撞名） |
-| `c-bg-0` / `c-bg-1` / `c-bg-2` | 背景层级 |
+| `c-content-primary` … `c-content-decorative` | 文字层级 |
+| `c-surface-muted` … `c-fill-strong` | 填充 |
+| `c-border-subtle` … `c-border-strong` | 边框色（与变量同名，避免和原子化 `c-border-*` 宽度类撞名） |
+| `c-surface-default` / `c-surface-page` / `c-surface-raised` | 背景层级 |
 
 底层：`rgb(var(--{p}-primary-6))`、`var(--{p}-color-text-1)` 等。完整色阶原子不进默认工具包，见 Palette。
 

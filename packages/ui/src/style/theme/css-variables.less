@@ -15,8 +15,7 @@
   --c-info-8: var(--c-blue-8);
   --c-info-9: var(--c-blue-9);
   --c-info-10: var(--c-blue-10);
-  --c-color-body: var(--c-color-bg-1);
-  --c-color-text: var(--c-color-text-1);
+  --c-sys-color-content-primary: var(--c-sys-color-content-primary);
   --c-font-size-xs: 10px;
   --c-font-size-sm: 12px;
   --c-font-size-md: 14px;
@@ -43,14 +42,10 @@
   --c-opacity-dragged: 0.08;
   --c-color-white: #ffffff;
   --c-color-black: #000000;
-  --c-color-border: var(~'--c-gray-3');
-  --c-color-bg-popup: var(~'--c-color-bg-5');
-  --c-color-bg-1: #fff;
-  --c-color-bg-2: #fff;
-  --c-color-bg-3: #fff;
-  --c-color-bg-4: #fff;
-  --c-color-bg-5: #fff;
-  --c-color-bg-white: #fff;
+  --c-sys-color-surface-overlay: var(~'--c-sys-color-surface-overlay');
+  --c-sys-color-surface-default: #fff;
+  --c-sys-color-surface-elevated: #fff;
+  --c-sys-color-surface-default: #fff;
   --c-color-neutral-1: var(~'--c-gray-1');
   --c-color-neutral-2: var(~'--c-gray-2');
   --c-color-neutral-3: var(~'--c-gray-3');
@@ -61,18 +56,12 @@
   --c-color-neutral-8: var(~'--c-gray-8');
   --c-color-neutral-9: var(~'--c-gray-9');
   --c-color-neutral-10: var(~'--c-gray-10');
-  --c-color-text-1: var(~'--c-color-neutral-10');
-  --c-color-text-2: var(~'--c-color-neutral-8');
-  --c-color-text-3: var(~'--c-color-neutral-6');
-  --c-color-text-4: var(~'--c-color-neutral-4');
-  --c-color-border-1: var(~'--c-color-neutral-2');
-  --c-color-border-2: var(~'--c-color-neutral-3');
-  --c-color-border-3: var(~'--c-color-neutral-4');
-  --c-color-border-4: var(~'--c-color-neutral-6');
-  --c-color-fill-1: var(~'--c-color-neutral-1');
-  --c-color-fill-2: var(~'--c-color-neutral-2');
-  --c-color-fill-3: var(~'--c-color-neutral-3');
-  --c-color-fill-4: var(~'--c-color-neutral-4');
+  --c-sys-color-content-secondary: var(~'--c-color-neutral-8');
+  --c-sys-color-content-decorative: var(~'--c-color-neutral-4');
+  --c-sys-color-border-default: var(~'--c-color-neutral-3');
+  --c-sys-color-border-strong: var(~'--c-color-neutral-6');
+  --c-sys-color-fill-subtle: var(~'--c-color-neutral-2');
+  --c-sys-color-fill-strong: var(~'--c-color-neutral-4');
   --c-color-primary-light-1: var(~'--c-primary-1');
   --c-color-primary-light-2: var(~'--c-primary-2');
   --c-color-primary-light-3: var(~'--c-primary-3');
@@ -100,14 +89,9 @@
   --c-color-warning-light-4: var(~'--c-warning-4');
 
   /* functional (preset / semantic shortcuts) */
-  --c-color-primary: var(~'--c-primary-6');
-  --c-color-info: var(~'--c-blue-6');
-  --c-color-success: var(~'--c-success-6');
-  --c-color-warning: var(~'--c-warning-6');
-  --c-color-danger: var(~'--c-danger-6');
-  --c-color-disabled: var(~'--c-gray-3');
-  --c-color-text-disabled: var(~'--c-gray-5');
-
+  --c-sys-color-status-info: var(~'--c-blue-6');
+  --c-sys-color-status-warning: var(~'--c-warning-6');
+  --c-sys-color-surface-disabled: var(~'--c-gray-3');
   // radius (wired to System shape roles for unified derivation)
   --c-border-radius-none: 0;
   --c-border-radius-sm: var(--c-sys-radius-sm);
@@ -285,8 +269,7 @@
 
 :root[cedar-theme='dark'] {
   --c-color-scheme: dark;
-  --c-color-body: var(--c-color-bg-1);
-  --c-color-text: var(--c-color-text-1);
+  --c-sys-color-content-primary: var(--c-sys-color-content-primary);
   --c-font-size-xs: 10px;
   --c-font-size-sm: 12px;
   --c-font-size-md: 14px;
@@ -308,21 +291,13 @@
   --c-opacity-dragged: 0.08;
   --c-color-white: fade(#fff, 90%);
   --c-color-black: #000000;
-  --c-color-border: #333335;
-  --c-color-bg-1: #17171a;
-  --c-color-bg-2: #232324;
-  --c-color-bg-3: #2a2a2b;
-  --c-color-bg-4: #313132;
-  --c-color-bg-5: #373739;
-  --c-color-bg-white: #f6f6f6;
-  --c-color-text-1: fade(#fff, 90%);
-  --c-color-text-2: fade(#fff, 70%);
-  --c-color-text-3: fade(#fff, 50%);
-  --c-color-text-4: fade(#fff, 30%);
-  --c-color-fill-1: fade(#fff, 4%);
-  --c-color-fill-2: fade(#fff, 8%);
-  --c-color-fill-3: fade(#fff, 12%);
-  --c-color-fill-4: fade(#fff, 16%);
+  --c-sys-color-surface-page: #17171a;
+  --c-sys-color-surface-raised: #2a2a2b;
+  --c-sys-color-surface-overlay: #373739;
+  --c-sys-color-content-primary: fade(#fff, 90%);
+  --c-sys-color-content-tertiary: fade(#fff, 50%);
+  --c-sys-color-surface-muted: fade(#fff, 4%);
+  --c-sys-color-fill-default: fade(#fff, 12%);
   --c-color-primary-light-1: color-mix(in srgb, var(~'--c-primary-6') 20%, transparent);
   --c-color-primary-light-2: color-mix(in srgb, var(~'--c-primary-6') 35%, transparent);
   --c-color-primary-light-3: color-mix(in srgb, var(~'--c-primary-6') 50%, transparent);
@@ -344,13 +319,9 @@
   --c-color-warning-light-2: color-mix(in srgb, var(~'--c-warning-6') 35%, transparent);
   --c-color-warning-light-3: color-mix(in srgb, var(~'--c-warning-6') 50%, transparent);
   --c-color-warning-light-4: color-mix(in srgb, var(~'--c-warning-6') 65%, transparent);
-  --c-color-primary: var(~'--c-primary-6');
-  --c-color-info: var(~'--c-blue-6');
-  --c-color-success: var(~'--c-success-6');
-  --c-color-warning: var(~'--c-warning-6');
-  --c-color-danger: var(~'--c-danger-6');
-  --c-color-disabled: rgba(255, 255, 255, 0.08);
-  --c-color-text-disabled: rgba(255, 255, 255, 0.3);
+  --c-sys-color-status-info: var(~'--c-blue-6');
+  --c-sys-color-status-warning: var(~'--c-warning-6');
+  --c-sys-color-surface-disabled: rgba(255, 255, 255, 0.08);
   --c-color-link-light-1: color-mix(in srgb, var(~'--c-link-6') 20%, transparent);
   --c-color-link-light-2: color-mix(in srgb, var(~'--c-link-6') 35%, transparent);
   --c-color-link-light-3: color-mix(in srgb, var(~'--c-link-6') 50%, transparent);
@@ -360,6 +331,6 @@
   --c-color-loading-layer-bg: rgba(51, 51, 51, 0.6);
   --c-color-menu-dark-bg: #232324;
   --c-color-menu-light-bg: #ffffff;
-  --c-color-menu-dark-hover: var(~'--c-color-fill-2');
+  --c-color-menu-dark-hover: var(~'--c-sys-color-fill-subtle');
   --c-color-overlay-bg: rgba(@dark-gray-1, 60%);
 }

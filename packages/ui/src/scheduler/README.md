@@ -1068,10 +1068,10 @@ import {
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-scheduler-axis-cell-width` | `96px` | `min-width` |
-| `--c-scheduler-background-color` | `var(--c-color-bg-2)` | `background` |
-| `--c-scheduler-border-color` | `var(--c-color-border)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--c-scheduler-background-color` | `var(--c-sys-color-surface-default)` | `background` |
+| `--c-scheduler-border-color` | `var(--c-sys-color-border-default)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
 | `--c-scheduler-border-width` | `1px` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `height`, `width` |
-| `--c-scheduler-color` | `var(--c-color-text-1)` | `color` |
+| `--c-scheduler-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-scheduler-column-min-width` | `120px` | `grid-template-columns`, `min-width` |
 | `--c-scheduler-dependency-width` | `2px` | `stroke-width` |
 | `--c-scheduler-dragging-opacity` | `0.3` | `opacity` |
@@ -1086,7 +1086,7 @@ import {
 | `--c-scheduler-event-min-height` | `20px` | `min-height`, `min-width` |
 | `--c-scheduler-event-padding` | `4px` | `padding` |
 | `--c-scheduler-event-border-radius` | `4px` | `border-radius` |
-| `--c-scheduler-focus-color` | `var(--c-sys-color-action-primary)` | `outline` |
+| `--c-scheduler-color-focus` | `var(--c-sys-color-action-primary)` | `outline` |
 | `--c-scheduler-focus-width` | `2px` | `outline`, `outline-offset` |
 | `--c-scheduler-font-size` | `14px` | `font-size` |
 | `--c-scheduler-gap` | `12px` | `gap`, `margin-bottom`, `padding` |
@@ -1102,7 +1102,7 @@ import {
 | `--c-scheduler-min-height` | `560px` | `min-height` |
 | `--c-scheduler-mode-width` | `150px` | `width` |
 | `--c-scheduler-month-cell-height` | `124px` | `height`, `min-height` |
-| `--c-scheduler-muted-color` | `var(--c-color-text-3)` | `color` |
+| `--c-scheduler-muted-color` | `var(--c-sys-color-content-tertiary)` | `color` |
 | `--c-scheduler-now-color` | `var(--c-sys-color-content-danger)` | `border-top`, `color` |
 | `--c-scheduler-now-width` | `2px` | `border-top` |
 | `--c-scheduler-now-z-index` | `3` | `z-index` |
@@ -1115,15 +1115,15 @@ import {
 | `--c-scheduler-resize-height` | `6px` | `height`, `width` |
 | `--c-scheduler-resource-width` | `150px` | `grid-template-columns`, `min-width`, `width` |
 | `--c-scheduler-resource-z-index` | `2` | `z-index` |
-| `--c-scheduler-selected-background-color` | `var(--c-sys-color-state-selected)` | `background` |
+| `--c-scheduler-background-color-selected` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-scheduler-sidebar-width` | `220px` | `width` |
 | `--c-scheduler-slot-height` | `36px` | `height` |
 | `--c-scheduler-stack-focus-step` | `1` | `z-index` |
-| `--c-scheduler-subtle-background-color` | `var(--c-color-fill-1)` | `background` |
+| `--c-scheduler-subtle-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
 | `--c-scheduler-timeline-min-width` | `1000px` | `min-width` |
 | `--c-scheduler-today-background-color` | `var(--c-sys-color-state-selected)` | `background` |
 | `--c-scheduler-today-color` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-scheduler-unavailable-background-color` | `var(--c-color-fill-2)` | `background` |
+| `--c-scheduler-unavailable-background-color` | `var(--c-sys-color-fill-subtle)` | `background` |
 | `--c-scheduler-virtual-height` | `480px` | 组件样式 |
 | `--c-scheduler-weekday-count` | `7` | `grid-template-columns` |
 
@@ -1133,7 +1133,7 @@ import {
 
 ```css
 .component-theme {
-  --c-scheduler-background-color: var(--c-color-bg-2);
+  --c-scheduler-background-color: var(--c-sys-color-surface-default);
 }
 ```
 

@@ -62,7 +62,7 @@
   }
   &--status-default > &__surface,
   &--default > &__surface {
-    --c-internal-section-accent: var(--c-color-border-3);
+    --c-internal-section-accent: var(--c-sys-color-border-emphasis);
   }
   @status-palettes: {
     info: blue;
@@ -74,7 +74,7 @@
     &--status-@{key} > &__surface,
     &--@{key} > &__surface {
       --c-internal-section-accent: var(~'--c-sys-color-status-@{key}');
-      --c-internal-section-fill: color-mix(in srgb, var(--c-internal-section-accent) var(--c-sys-recipe-standard-bg-mix), var(--c-section-card-background-color));
+      --c-internal-section-fill: color-mix(in srgb, var(--c-internal-section-accent) var(--c-sys-recipe-standard-background-mix), var(--c-section-card-background-color));
       --c-internal-section-outline: var(--c-internal-section-accent);
     }
   });

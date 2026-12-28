@@ -3,81 +3,39 @@
 </template>
 
 <script lang="ts" setup>
-import { h, reactive } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Css Variable/Variable preview',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText('var(--' + data.record.class + ')')
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
-      )
-    },
-  },
-  {
-    title: 'Description',
-    dataIndex: 'description',
-  },
-]
+import { reactive } from 'vue'
+import { columns } from './columns'
 
 const data = reactive([
   {
-    properties: 'var(--c-color-bg-white)',
-    description: 'White top-level background',
-    class: 'c-bg-0',
+    properties: 'var(--c-sys-color-surface-page)',
+    description: 'Base page canvas background',
+    class: 'c-surface-page',
   },
   {
-    properties: 'var(--c-color-bg-1)',
-    description: 'Normal/General',
-    class: 'c-bg-1',
+    properties: 'var(--c-sys-color-surface-default)',
+    description: 'Cards, tables, and default containers',
+    class: 'c-surface-default',
   },
   {
-    properties: 'var(--c-color-bg-2)',
-    description: 'Weight/Special case',
-    class: 'c-bg-2',
+    properties: 'var(--c-sys-color-surface-raised)',
+    description: 'Raised containers such as Dialog and Drawer',
+    class: 'c-surface-raised',
+  },
+  {
+    properties: 'var(--c-sys-color-surface-elevated)',
+    description: 'Higher-elevation nested containers',
+    class: 'c-surface-elevated',
+  },
+  {
+    properties: 'var(--c-sys-color-surface-overlay)',
+    description: 'Floating dropdowns and popovers',
+    class: 'c-surface-overlay',
+  },
+  {
+    properties: 'var(--c-sys-color-surface-muted)',
+    description: 'Muted sections and filled inputs',
+    class: 'c-surface-muted',
   },
 ])
 </script>

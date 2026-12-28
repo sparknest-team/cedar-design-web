@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, test } from 'vitest'
-import { normalizeCedarDocLink, resolveCedarDocPage } from '../i18n/routes'
-import { buildLocalizedFallbackPages } from '../i18n/pages'
+import { normalizeCedarDocLink, resolveCedarDocPage } from '../i18n/routes.mts'
+import { buildLocalizedFallbackPages } from '../i18n/pages.mts'
 import { translateNavigation } from '../i18n/navigation'
 import { zhNavBar } from '../configs/navbar/zh'
 

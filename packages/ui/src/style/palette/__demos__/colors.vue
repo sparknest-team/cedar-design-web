@@ -75,7 +75,7 @@ const chromaticHues = [
 
 <style lang="less" scoped>
 .palette-demo {
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 
 .section-title {
@@ -98,7 +98,7 @@ const chromaticHues = [
 .hue-label {
   margin-bottom: 6px;
   font-size: 13px;
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 
 .swatch-row {

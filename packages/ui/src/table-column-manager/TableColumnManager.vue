@@ -23,7 +23,7 @@
     unmount-on-close
     @confirm="handleInsertConfirm"
   >
-    <div v-if="!insertableItems.length" style="color: var(--c-color-text-3)">没有可插入的列</div>
+    <div v-if="!insertableItems.length" style="color: var(--c-sys-color-content-tertiary)">没有可插入的列</div>
     <c-checkbox-group
       v-else
       :model-value="insertSelected"
@@ -53,7 +53,7 @@
           placeholder="留空表示不分组"
           clearable
         />
-        <div style="margin-top: 6px; color: var(--c-color-text-3); font-size: 12px">
+        <div style="margin-top: 6px; color: var(--c-sys-color-content-tertiary); font-size: 12px">
           相邻列的一级标题相同时会自动合并为同一分组
         </div>
       </div>

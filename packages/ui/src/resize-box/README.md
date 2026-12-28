@@ -92,8 +92,8 @@ const props: ResizeBoxProps = { width: 200, directions: [edge], 'onUpdate:width'
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-resize-box-trigger-background-color` | `var(--c-color-neutral-3)` | `background-color` |
-| `--c-resize-box-trigger-font-size-icon` | `12px` | `font-size`, `margin` |
-| `--c-resize-box-trigger-icon-color` | `var(--c-color-text-1)` | `color` |
+| `--c-resize-box-trigger-icon-font-size` | `12px` | `font-size`, `margin` |
+| `--c-resize-box-trigger-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 

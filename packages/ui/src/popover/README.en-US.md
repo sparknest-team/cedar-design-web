@@ -89,7 +89,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-popover-backdrop-filter`    | `var(--c-sys-backdrop-filter-popup)`    | `backdrop-filter`  |
 | `--c-popover-background-color`   | `var(--c-sys-color-surface-overlay)`    | `background-color` |
 | `--c-popover-border-color`       | `var(--c-sys-popup-border-color)`       | `border`           |
-| `--c-popover-border-radius`      | `var(--c-sys-popup-radius)`             | `border-radius`    |
+| `--c-popover-border-radius`      | `var(--c-sys-popup-border-radius)`      | `border-radius`    |
 | `--c-popover-border-width`       | `var(--c-sys-popup-border-width)`       | `border`           |
 | `--c-popover-box-shadow`         | `var(--c-sys-popup-shadow)`             | `box-shadow`       |
 | `--c-popover-font-size`          | `var(--c-sys-font-size-md)`             | `font-size`        |

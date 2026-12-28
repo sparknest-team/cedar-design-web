@@ -1,45 +1,45 @@
 <template>
   <div class="overview">
     <section class="block">
-      <div class="label c-text-3">Color text</div>
+      <div class="label c-content-tertiary">Color text</div>
       <div class="row c-flex c-items-center">
-        <span class="c-text-1 c-mr-16">c-text-1</span>
-        <span class="c-text-2 c-mr-16">c-text-2</span>
-        <span class="c-text-3 c-mr-16">c-text-3</span>
-        <span class="c-text-4">c-text-4</span>
+        <span class="c-content-primary c-mr-16">c-content-primary</span>
+        <span class="c-content-secondary c-mr-16">c-content-secondary</span>
+        <span class="c-content-tertiary c-mr-16">c-content-tertiary</span>
+        <span class="c-content-decorative">c-content-decorative</span>
       </div>
     </section>
 
-    <section class="block c-mt-24">
-      <div class="label c-text-3">Background</div>
+    <section class="c-mt-24 block">
+      <div class="label c-content-tertiary">Background</div>
       <div class="row c-flex c-items-center">
-        <div class="swatch c-bg-0 border-box c-p-8 c-mr-8">c-bg-0</div>
-        <div class="swatch c-bg-1 c-p-8 c-mr-8">c-bg-1</div>
-        <div class="swatch c-bg-2 c-p-8">c-bg-2</div>
+        <div class="swatch c-surface-default border-box c-p-8 c-mr-8">c-surface-default</div>
+        <div class="swatch c-surface-page c-p-8 c-mr-8">c-surface-page</div>
+        <div class="swatch c-surface-raised c-p-8">c-surface-raised</div>
       </div>
     </section>
 
-    <section class="block c-mt-24">
-      <div class="label c-text-3">Spacing</div>
-      <div class="spacing-stage c-fill-2 c-p-16">
-        <div class="box c-fill-2 c-mt-16 c-px-8">
-          <div class="inner c-bg-0">c-mt-16 c-px-8</div>
+    <section class="c-mt-24 block">
+      <div class="label c-content-tertiary">Spacing</div>
+      <div class="spacing-stage c-fill-subtle c-p-16">
+        <div class="box c-fill-subtle c-mt-16 c-px-8">
+          <div class="inner c-surface-default">c-mt-16 c-px-8</div>
         </div>
-        <div class="box c-fill-3 c-mx-16 c-py-8">
-          <div class="inner c-bg-0">c-mx-16 c-py-8</div>
+        <div class="box c-fill-default c-mx-16 c-py-8">
+          <div class="inner c-surface-default">c-mx-16 c-py-8</div>
         </div>
-        <div class="box c-fill-4 c-p-24">
-          <div class="inner c-bg-0">c-p-24</div>
+        <div class="box c-fill-strong c-p-24">
+          <div class="inner c-surface-default">c-p-24</div>
         </div>
       </div>
     </section>
 
-    <section class="block c-mt-24">
-      <div class="label c-text-3">Flex</div>
-      <div class="c-flex c-justify-between c-items-center c-fill-2 c-p-16">
-        <div class="chip c-fill-1 c-p-8">start</div>
-        <div class="chip c-fill-2 c-p-8">between</div>
-        <div class="chip c-fill-3 c-p-8">end</div>
+    <section class="c-mt-24 block">
+      <div class="label c-content-tertiary">Flex</div>
+      <div class="c-flex c-justify-between c-items-center c-fill-subtle c-p-16">
+        <div class="chip c-surface-muted c-p-8">start</div>
+        <div class="chip c-fill-subtle c-p-8">between</div>
+        <div class="chip c-fill-default c-p-8">end</div>
       </div>
     </section>
   </div>
@@ -59,11 +59,11 @@
 .swatch {
   min-width: 72px;
   text-align: center;
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
 }
 
 .border-box {
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
 }
 
 .spacing-stage {

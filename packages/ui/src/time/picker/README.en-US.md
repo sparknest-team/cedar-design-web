@@ -143,35 +143,35 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                               | Default / condition         | Affected styles                                              |
-| ------------------------------------------------------ | --------------------------- | ------------------------------------------------------------ |
-| `--c-time-picker-border-color`                         | `var(--c-color-neutral-3)`  | `border`, `border-bottom`, `border-inline-end`, `border-top` |
-| `--c-time-picker-border-radius`                        | `var(--c-border-radius-md)` | `border-radius`                                              |
-| `--c-time-picker-box-shadow`                           | `var(--c-shadow1-down)`     | `box-shadow`                                                 |
-| `--c-time-picker-cell-background-color-active`         | `var(--c-color-fill-2)`     | `background-color`                                           |
-| `--c-time-picker-cell-background-color-hover`          | `var(--c-color-fill-2)`     | `background-color`                                           |
-| `--c-time-picker-cell-font-size`                       | `var(--c-font-size-body-3)` | `font-size`                                                  |
-| `--c-time-picker-cell-font-weight`                     | `var(--c-font-weight-500)`  | `font-weight`                                                |
-| `--c-time-picker-cell-font-weight-active`              | `var(--c-font-weight-500)`  | `font-weight`                                                |
-| `--c-time-picker-cell-height`                          | `var(--c-size-6)`           | `height`, `line-height`, `padding-block`                     |
-| `--c-time-picker-cell-padding-left`                    | `var(--c-spacing-9)`        | `padding-inline-start`                                       |
-| `--c-time-picker-cell-spacing`                         | `var(--c-spacing-2)`        | `height`, `padding`, `padding-block`                         |
-| `--c-time-picker-cell-text-color`                      | `var(--c-color-text-1)`     | `color`                                                      |
-| `--c-time-picker-cell-text-color-disabled`             | `var(--c-color-text-4)`     | `color`                                                      |
-| `--c-time-picker-column-height`                        | `224px`                     | `block-size`, `height`, `padding-block`                      |
-| `--c-time-picker-column-width`                         | `var(--c-size-16)`          | `width`                                                      |
-| `--c-time-picker-footer-extra-font-size`               | `var(--c-font-size-body-1)` | `font-size`                                                  |
-| `--c-time-picker-footer-padding`                       | `var(--c-spacing-4)`        | `padding`                                                    |
-| `--c-time-picker-popover-body-reserve`                 | `128px`                     | `block-size`, `height`, `padding-block`                      |
-| `--c-time-picker-popover-column-max-height`            | `224px`                     | `block-size`, `height`, `padding-block`                      |
-| `--c-time-picker-popover-gap`                          | `32px`                      | `max-width`, `min-inline-size`                               |
-| `--c-time-picker-range-gap`                            | `var(--c-spacing-6)`        | `gap`                                                        |
-| `--c-time-picker-range-next-day-font-size`             | `var(--c-font-size-body-1)` | `font-size`                                                  |
-| `--c-time-picker-range-panel-title-gap`                | `var(--c-spacing-3)`        | Component styling                                            |
-| `--c-time-picker-range-panel-title-line-height`        | `22px`                      | `line-height`                                                |
-| `--c-time-picker-range-panel-title-padding-horizontal` | `var(--c-spacing-6)`        | `padding`                                                    |
-| `--c-time-picker-range-panel-title-padding-vertical`   | `var(--c-spacing-3)`        | `padding`                                                    |
-| `--c-time-picker-range-wrapper-padding`                | `var(--c-spacing-4)`        | `padding`                                                    |
+| Variable                                               | Default / condition                     | Affected styles                                              |
+| ------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------ |
+| `--c-time-picker-border-color`                         | `var(--c-color-neutral-3)`              | `border`, `border-bottom`, `border-inline-end`, `border-top` |
+| `--c-time-picker-border-radius`                        | `var(--c-border-radius-md)`             | `border-radius`                                              |
+| `--c-time-picker-box-shadow`                           | `var(--c-shadow1-down)`                 | `box-shadow`                                                 |
+| `--c-time-picker-cell-background-color-active`         | `var(--c-sys-color-fill-subtle)`        | `background-color`                                           |
+| `--c-time-picker-cell-background-color-hover`          | `var(--c-sys-color-fill-subtle)`        | `background-color`                                           |
+| `--c-time-picker-cell-font-size`                       | `var(--c-font-size-body-3)`             | `font-size`                                                  |
+| `--c-time-picker-cell-font-weight`                     | `var(--c-font-weight-500)`              | `font-weight`                                                |
+| `--c-time-picker-cell-font-weight-active`              | `var(--c-font-weight-500)`              | `font-weight`                                                |
+| `--c-time-picker-cell-height`                          | `var(--c-size-6)`                       | `height`, `line-height`, `padding-block`                     |
+| `--c-time-picker-cell-padding-left`                    | `var(--c-spacing-9)`                    | `padding-inline-start`                                       |
+| `--c-time-picker-cell-spacing`                         | `var(--c-spacing-2)`                    | `height`, `padding`, `padding-block`                         |
+| `--c-time-picker-cell-text-color`                      | `var(--c-sys-color-content-primary)`    | `color`                                                      |
+| `--c-time-picker-cell-text-color-disabled`             | `var(--c-sys-color-content-decorative)` | `color`                                                      |
+| `--c-time-picker-column-height`                        | `224px`                                 | `block-size`, `height`, `padding-block`                      |
+| `--c-time-picker-column-width`                         | `var(--c-size-16)`                      | `width`                                                      |
+| `--c-time-picker-footer-extra-font-size`               | `var(--c-font-size-body-1)`             | `font-size`                                                  |
+| `--c-time-picker-footer-padding`                       | `var(--c-spacing-4)`                    | `padding`                                                    |
+| `--c-time-picker-popover-body-reserve`                 | `128px`                                 | `block-size`, `height`, `padding-block`                      |
+| `--c-time-picker-popover-column-max-height`            | `224px`                                 | `block-size`, `height`, `padding-block`                      |
+| `--c-time-picker-popover-gap`                          | `32px`                                  | `max-width`, `min-inline-size`                               |
+| `--c-time-picker-range-gap`                            | `var(--c-spacing-6)`                    | `gap`                                                        |
+| `--c-time-picker-range-next-day-font-size`             | `var(--c-font-size-body-1)`             | `font-size`                                                  |
+| `--c-time-picker-range-panel-title-gap`                | `var(--c-spacing-3)`                    | Component styling                                            |
+| `--c-time-picker-range-panel-title-line-height`        | `22px`                                  | `line-height`                                                |
+| `--c-time-picker-range-panel-title-padding-horizontal` | `var(--c-spacing-6)`                    | `padding`                                                    |
+| `--c-time-picker-range-panel-title-padding-vertical`   | `var(--c-spacing-3)`                    | `padding`                                                    |
+| `--c-time-picker-range-wrapper-padding`                | `var(--c-spacing-4)`                    | `padding`                                                    |
 
 </div>
 

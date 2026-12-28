@@ -1,9 +1,6 @@
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="size"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="size">
       <h4>size</h4>
       <c-space align="center" justify="space-between">
         <c-loading size="sm" />
@@ -15,24 +12,18 @@
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="color"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="color">
       <h4>color</h4>
       <c-space align="center" justify="space-between">
-        <c-loading color="var(--c-color-info)" />
-        <c-loading type="cube" color="var(--c-color-success)" />
-        <c-loading type="wave" color="var(--c-color-warning)" />
-        <c-loading type="rect" color="var(--c-color-danger)" />
-        <c-loading type="disappear" color="var(--c-color-text-disabled)" />
+        <c-loading color="var(--c-sys-color-status-info)" />
+        <c-loading type="cube" color="var(--c-sys-color-status-success)" />
+        <c-loading type="wave" color="var(--c-sys-color-status-warning)" />
+        <c-loading type="rect" color="var(--c-sys-color-status-danger)" />
+        <c-loading type="disappear" color="var(--c-sys-color-content-disabled)" />
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--3"
-      data-comparison-scene="type"
-    >
+    <section class="demo-comparison-case demo-comparison-case--3" data-comparison-scene="type">
       <h4>type</h4>
       <c-space align="center" justify="space-between">
         <c-loading />

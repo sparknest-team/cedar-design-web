@@ -174,7 +174,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                                           | Default / condition                                         | Affected styles                             |
 | -------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
-| `--c-avatar-background-color`                      | `var(--c-color-fill-4)`                                     | `background-color`                          |
+| `--c-avatar-background-color`                      | `var(--c-sys-color-fill-strong)`                            | `background-color`                          |
 | `--c-avatar-border-color`                          | `var(--c-sys-color-surface-default)`                        | `border`                                    |
 | `--c-avatar-border-width`                          | `2px`                                                       | `border`                                    |
 | `--c-avatar-circle-border-radius`                  | `50%`                                                       | `border-radius`                             |
@@ -196,8 +196,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-avatar-square-border-radius`                  | `4px`                                                       | `border-radius`                             |
 | `--c-avatar-text-color`                            | `var(--c-sys-color-content-primary)`                        | `color`                                     |
 | `--c-avatar-text-padding-inline`                   | `4px`                                                       | `padding-inline`                            |
-| `--c-avatar-trigger-button-background-color`       | `var(--c-color-fill-2)`                                     | `background-color`                          |
-| `--c-avatar-trigger-button-background-color-hover` | `var(--c-color-fill-3)`                                     | `background-color`                          |
+| `--c-avatar-trigger-button-background-color`       | `var(--c-sys-color-fill-subtle)`                            | `background-color`                          |
+| `--c-avatar-trigger-button-background-color-hover` | `var(--c-sys-color-fill-default)`                           | `background-color`                          |
 | `--c-avatar-trigger-button-border-radius`          | `50%`                                                       | `border-radius`                             |
 | `--c-avatar-trigger-icon-button`                   | `var(--c-sys-color-content-primary)`                        | `color`                                     |
 | `--c-avatar-trigger-overlay-background-color`      | `color-mix(in srgb, var(--c-color-black) 60%, transparent)` | `background-color`                          |

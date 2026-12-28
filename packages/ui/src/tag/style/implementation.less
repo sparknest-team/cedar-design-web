@@ -137,7 +137,7 @@
   .tagStatusStandardPalette(@palette) when (@palette = primary) {
     --c-internal-tag-standard-background-color: color-mix(
       in srgb,
-      var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-bg-mix),
+      var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-background-mix),
       var(--c-sys-color-surface-default)
     );
     --c-internal-tag-standard-border-color: color-mix(
@@ -158,7 +158,7 @@
     when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
     --c-internal-tag-standard-background-color: color-mix(
       in srgb,
-      var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-bg-mix),
+      var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-background-mix),
       var(--c-sys-color-surface-default)
     );
     --c-internal-tag-standard-border-color: color-mix(

@@ -145,7 +145,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | -------------------------------------------- | ----------------------------------------------- | --------------------------------------- |
 | `--c-list-background-color`                  | `transparent`                                   | `background`                            |
 | `--c-list-border-color`                      | `var(--c-sys-surface-card-border-color)`        | `border`, `border-bottom`, `border-top` |
-| `--c-list-border-radius`                     | `var(--c-sys-surface-card-radius)`              | `border-radius`                         |
+| `--c-list-border-radius`                     | `var(--c-sys-surface-card-border-radius)`       | `border-radius`                         |
 | `--c-list-border-width`                      | `var(--c-sys-surface-card-border-width)`        | `border`, `border-bottom`, `border-top` |
 | `--c-list-box-shadow`                        | `var(--c-sys-surface-card-shadow)`              | `box-shadow`                            |
 | `--c-list-empty-color`                       | `var(--c-list-text-color)`                      | `color`                                 |
@@ -176,8 +176,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-list-size-sm-padding-vertical-footer`   | `var(--c-list-size-sm-padding-vertical-item)`   | `padding`                               |
 | `--c-list-size-sm-padding-vertical-header`   | `var(--c-sys-space-4)`                          | `padding`                               |
 | `--c-list-size-sm-padding-vertical-item`     | `9px`                                           | `padding`                               |
-| `--c-list-text-color`                        | `var(--c-color-text-1)`                         | `color`                                 |
-| `--c-list-text-color-header`                 | `var(--c-color-text-1)`                         | `color`                                 |
+| `--c-list-text-color`                        | `var(--c-sys-color-content-primary)`            | `color`                                 |
+| `--c-list-text-color-header`                 | `var(--c-sys-color-content-primary)`            | `color`                                 |
 
 </div>
 

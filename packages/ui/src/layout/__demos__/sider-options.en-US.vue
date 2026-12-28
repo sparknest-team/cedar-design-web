@@ -52,7 +52,7 @@ const zero = ref(false)
 }
 .options-layout {
   height: 300px;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
 }
 .item {
   padding: 16px;

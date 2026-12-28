@@ -191,7 +191,7 @@ overlay-style 可设置实例遮罩变量，drawer-style 可设置面板内变�
 | `--c-drawer-border-radius` | `0px` | `border-radius` |
 | `--c-drawer-border-width` | `var(--c-sys-popup-border-width)` | `border-bottom`, `border-top` |
 | `--c-drawer-box-shadow` | `var(--c-sys-shadow-lg)` | `box-shadow` |
-| `--c-drawer-close-btn-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
+| `--c-drawer-close-button-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
 | `--c-drawer-close-icon-font-size` | `var(--c-size-3)` | `font-size` |
 | `--c-drawer-content-padding-vertical` | `var(--c-sys-space-5)` | `padding` |
 | `--c-drawer-content-text-color` | `var(--c-sys-color-content-primary)` | `color` |

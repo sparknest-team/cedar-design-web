@@ -233,7 +233,7 @@ import { Search, type SearchProps, type SearchShape, type SearchInstance } from 
 | `--c-search-select-icon-spacing` | `2px` | `margin-inline-start` |
 | `--c-search-select-size-max-width` | `120px` | `max-width` |
 | `--c-search-select-size-min-width` | `96px` | `min-width` |
-| `--c-search-size-icon` | `16px` | `font-size` |
+| `--c-search-icon-size` | `16px` | `font-size` |
 | `--c-search-size-min-height` | `32px` | `min-height` |
 | `--c-search-spacing-padding` | `0` | `padding` |
 

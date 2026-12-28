@@ -7,20 +7,20 @@
   &-item {
     position: relative;
     min-height: var(~'--c-timeline-item-min-height');
-    padding-left: var(~'--c-timeline-dot-size-width');
+    padding-left: var(~'--c-timeline-dot-width');
     color: var(~'--c-timeline-content-text-color');
-    font-size: var(~'--c-timeline-font-content-size');
+    font-size: var(~'--c-timeline-content-font-size');
 
     &-label {
       color: var(~'--c-timeline-label-text-color');
-      font-size: var(~'--c-timeline-font-label-size');
+      font-size: var(~'--c-timeline-label-font-size');
       line-height: 1.667;
     }
 
     &-content {
       margin-bottom: var(~'--c-timeline-vertical-margin-content-bottom');
       color: var(~'--c-timeline-content-text-color');
-      font-size: var(~'--c-timeline-font-content-size');
+      font-size: var(~'--c-timeline-content-font-size');
       line-height: 1.5715;
 
       &-wrapper {
@@ -47,8 +47,8 @@
 
     .c-timeline-item-dot-content {
       position: relative;
-      width: var(~'--c-timeline-dot-size-width');
-      height: calc(1.5715 * var(~'--c-timeline-font-content-size'));
+      width: var(~'--c-timeline-dot-width');
+      height: calc(1.5715 * var(~'--c-timeline-content-font-size'));
       line-height: $height;
     }
   }
@@ -57,8 +57,8 @@
     position: relative;
     top: 50%;
     box-sizing: border-box;
-    width: var(~'--c-timeline-dot-size-width');
-    height: var(~'--c-timeline-dot-size-width');
+    width: var(~'--c-timeline-dot-width');
+    height: var(~'--c-timeline-dot-width');
     margin-top: -50%;
     color: var(~'--c-timeline-dot-background-color');
     border-radius: var(~'--c-timeline-dot-border-radius');
@@ -79,7 +79,7 @@
       display: inline-flex;
       box-sizing: border-box;
       color: var(~'--c-timeline-dot-background-color');
-      background-color: var(~'--c-color-bg-2');
+      background-color: var(~'--c-sys-color-surface-default');
       transform: translateX(-50%) translateY(-50%);
       transform-origin: center;
 
@@ -93,13 +93,13 @@
     // bottom: -7px;
     position: absolute;
     top: calc(
-      1.5715 * (var(~'--c-timeline-font-content-size') / 2) + (var(~'--c-timeline-dot-size-width') / 2) +
+      1.5715 * (var(~'--c-timeline-content-font-size') / 2) + (var(~'--c-timeline-dot-width') / 2) +
         var(~'--c-timeline-vertical-margin-line-top')
     );
     bottom: calc(
       -1 *
         (
-          1.5715 * (var(~'--c-timeline-font-content-size') / 2) - (var(~'--c-timeline-dot-size-width') / 2) -
+          1.5715 * (var(~'--c-timeline-content-font-size') / 2) - (var(~'--c-timeline-dot-width') / 2) -
             var(~'--c-timeline-vertical-margin-line-bottom')
         )
     );
@@ -134,8 +134,8 @@
       > .c-timeline-item-content-wrapper {
         left: 50%;
         width: 50%;
-        margin-left: calc(var(~'--c-timeline-vertical-margin-content-left') + var(~'--c-timeline-dot-size-width'));
-        padding-right: calc(var(~'--c-timeline-vertical-margin-content-left') + var(~'--c-timeline-dot-size-width'));
+        margin-left: calc(var(~'--c-timeline-vertical-margin-content-left') + var(~'--c-timeline-dot-width'));
+        padding-right: calc(var(~'--c-timeline-vertical-margin-content-left') + var(~'--c-timeline-dot-width'));
       }
     }
 
@@ -159,7 +159,7 @@
 
   &-right {
     .c-timeline-item-vertical-right {
-      padding-right: var(~'--c-timeline-dot-size-width');
+      padding-right: var(~'--c-timeline-dot-width');
 
       > .c-timeline-item-dot-wrapper {
         right: 0;
@@ -292,7 +292,7 @@
     padding-inline: 0;
 
     > .c-timeline-item-dot-wrapper {
-      left: calc(50% - var(--c-timeline-dot-size-width) / 2);
+      left: calc(50% - var(--c-timeline-dot-width) / 2);
     }
 
     > .c-timeline-item-content-wrapper {
@@ -312,13 +312,13 @@
 
   > .c-timeline-item-vertical-left > .c-timeline-item-content-wrapper {
     grid-column: 2;
-    padding-left: calc(var(--c-timeline-vertical-margin-content-left) + var(--c-timeline-dot-size-width) / 2);
+    padding-left: calc(var(--c-timeline-vertical-margin-content-left) + var(--c-timeline-dot-width) / 2);
     text-align: start;
   }
 
   > .c-timeline-item-vertical-right > .c-timeline-item-content-wrapper {
     grid-column: 1;
-    padding-right: calc(var(--c-timeline-vertical-margin-content-left) + var(--c-timeline-dot-size-width) / 2);
+    padding-right: calc(var(--c-timeline-vertical-margin-content-left) + var(--c-timeline-dot-width) / 2);
     text-align: right;
   }
 }

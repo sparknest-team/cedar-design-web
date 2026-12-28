@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { options } from "./data";
+import { options } from './data'
 </script>
 
 <style scoped>
@@ -23,7 +23,7 @@ import { options } from "./data";
   min-height: 180px;
   overflow: auto;
   resize: horizontal;
-  border-right: 1px dashed var(--c-color-border-2);
-  border-bottom: 1px dashed var(--c-color-border-2);
+  border-right: 1px dashed var(--c-sys-color-border-default);
+  border-bottom: 1px dashed var(--c-sys-color-border-default);
 }
 </style>

@@ -266,7 +266,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-tabs-focus-width`               | `2px`                                       | Component styling                                   |
 | `--c-tabs-group-padding`             | `var(--c-sys-space-2)`                      | `padding`                                           |
 | `--c-tabs-header-padding`            | `var(--c-sys-space-5)`                      | `padding-inline`                                    |
-| `--c-tabs-hover-background-color`    | `var(--c-sys-color-state-hover)`            | `background`                                        |
+| `--c-tabs-background-color-hover`    | `var(--c-sys-color-state-hover)`            | `background`                                        |
 | `--c-tabs-icon-gap`                  | `var(--c-sys-space-3)`                      | `gap`                                               |
 | `--c-tabs-indicator-border-radius`   | `1px`                                       | `border-radius`                                     |
 | `--c-tabs-indicator-size`            | `2px`                                       | `height`, `width`                                   |

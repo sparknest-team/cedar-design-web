@@ -120,7 +120,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    margin-inline-start: var(~'--c-message-close-btn-margin-left');
+    margin-inline-start: var(~'--c-message-close-button-margin-left');
     font: inherit;
     color: inherit;
     font-size: var(~'--c-message-close-icon-font-size');
@@ -194,7 +194,7 @@
 .message-standard-palette(@palette) when (@palette = primary) {
   --c-internal-message-standard-background-color: color-mix(
     in srgb,
-    var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-bg-mix),
+    var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-background-mix),
     var(--c-sys-color-surface-default)
   );
   --c-internal-message-standard-border-color: color-mix(
@@ -207,7 +207,7 @@
   when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
   --c-internal-message-standard-background-color: color-mix(
     in srgb,
-    var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-bg-mix),
+    var(~'--c-sys-color-status-@{palette}') var(--c-sys-recipe-standard-background-mix),
     var(--c-sys-color-surface-default)
   );
   --c-internal-message-standard-border-color: color-mix(

@@ -1,5 +1,5 @@
 <template>
-  <h3 :style="{ color: 'var(--c-color-text-2)' }">10000 items</h3>
+  <h3 :style="{ color: 'var(--c-sys-color-content-secondary)' }">10000 items</h3>
   <c-list
     :style="{ width: `600px` }"
     :virtualListProps="{
@@ -38,6 +38,6 @@ const list = reactive(
 <style scoped>
 .list-item-description {
   margin-top: 4px;
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 </style>

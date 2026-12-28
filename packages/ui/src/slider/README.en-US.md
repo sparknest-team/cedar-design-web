@@ -160,9 +160,9 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                              | Default / condition                    | Affected styles                                                         |
 | ------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------- |
-| `--c-slider-active-color`             | `var(--c-sys-color-accent)`            | `background`                                                            |
+| `--c-slider-color-active`             | `var(--c-sys-color-accent)`            | `background`                                                            |
 | `--c-slider-control-height`           | `var(--c-sys-control-height-md)`       | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
-| `--c-slider-disabled-color`           | `var(--c-sys-color-content-disabled)`  | `background`, `border-color`                                            |
+| `--c-slider-color-disabled`           | `var(--c-sys-color-content-disabled)`  | `background`, `border-color`                                            |
 | `--c-slider-error-color`              | `var(--c-sys-color-content-danger)`    | Component styling                                                       |
 | `--c-slider-font-size`                | `var(--c-sys-font-size-sm)`            | `font-size`                                                             |
 | `--c-slider-gap`                      | `var(--c-sys-space-4)`                 | `bottom`, `gap`, `left`, `padding`                                      |
@@ -193,7 +193,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-slider-active-color: var(--c-sys-color-accent);
+  --c-slider-color-active: var(--c-sys-color-accent);
 }
 ```
 

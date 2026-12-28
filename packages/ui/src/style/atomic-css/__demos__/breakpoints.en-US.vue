@@ -56,7 +56,7 @@ const rows = [
 <style scoped lang="scss">
 .hint {
   font-size: 13px;
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 
 .box {
@@ -65,7 +65,7 @@ const rows = [
   gap: 8px;
   padding: 12px 16px;
   border-radius: 4px;
-  background: var(--c-color-primary);
+  background: var(--c-sys-color-action-primary);
   color: #fff;
 }
 

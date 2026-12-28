@@ -447,27 +447,27 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-preview-border-radius-action` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-image-preview-border-radius-loading` | `var(--c-sys-radius-md)` | `border-radius` |
 | `--c-image-preview-border-radius-toolbar` | `var(--c-sys-radius-md)` | `border-radius` |
-| `--c-image-preview-color-action-background-color` | `transparent` | `background-color` |
-| `--c-image-preview-color-action-disabled-background-color` | `transparent` | `background-color` |
-| `--c-image-preview-color-action-disabled-text` | `var(--c-color-text-4)` | `color` |
-| `--c-image-preview-color-action-hover-background-color` | `var(--c-color-neutral-2)` | `background-color` |
+| `--c-image-preview-action-background-color` | `transparent` | `background-color` |
+| `--c-image-preview-action-background-color-disabled` | `transparent` | `background-color` |
+| `--c-image-preview-color-action-disabled-text` | `var(--c-sys-color-content-decorative)` | `color` |
+| `--c-image-preview-action-background-color-hover` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-image-preview-color-action-hover-text` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-preview-color-action-text` | `var(--c-color-neutral-8)` | `color` |
-| `--c-image-preview-color-close-btn-background-color` | `rgba(0, 0, 0, 0.5)` | `background` |
-| `--c-image-preview-color-close-btn-text` | `var(--c-color-white)` | `color` |
-| `--c-image-preview-color-loading-background-color` | `#232324` | `background-color` |
+| `--c-image-preview-close-button-background-color` | `rgba(0, 0, 0, 0.5)` | `background` |
+| `--c-image-preview-close-button-text-color` | `var(--c-color-white)` | `color` |
+| `--c-image-preview-loading-background-color` | `#232324` | `background-color` |
 | `--c-image-preview-color-loading-text` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-image-preview-color-scale-value-text` | `var(--c-color-white)` | `color` |
-| `--c-image-preview-color-toolbar-background-color` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-image-preview-toolbar-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-image-preview-font-size-action` | `14px` | `font-size` |
 | `--c-image-preview-font-size-loading` | `18px` | `font-size` |
 | `--c-image-preview-margin-action-right` | `var(--c-spacing-none)` | `margin-inline-end` |
 | `--c-image-preview-overlay-background-color` | `var(--c-color-overlay-bg)` | `background-color` |
 | `--c-image-preview-padding-action-content` | `13px` | `padding` |
-| `--c-image-preview-position-close-btn-right` | `36px` | `inset-inline-end` |
-| `--c-image-preview-position-close-btn-top` | `36px` | `top` |
+| `--c-image-preview-close-button-right` | `36px` | `inset-inline-end` |
+| `--c-image-preview-close-button-top` | `36px` | `top` |
 | `--c-image-preview-position-toolbar-bottom` | `46px` | `bottom` |
-| `--c-image-preview-size-close-btn-width` | `32px` | `height`, `line-height`, `width` |
+| `--c-image-preview-close-button-width` | `32px` | `height`, `line-height`, `width` |
 | `--c-image-preview-size-close-icon` | `14px` | `font-size` |
 | `--c-image-preview-size-loading-height` | `48px` | `height` |
 | `--c-image-preview-size-loading-width` | `48px` | `width` |
@@ -478,7 +478,7 @@ import { imagePreview } from "@cedar-design/ui-vue";
 | `--c-image-spacing-error-padding` | `var(--c-sys-space-6)` | `padding` |
 | `--c-image-spacing-footer-top` | `var(--c-sys-space-2)` | `margin-top` |
 | `--c-image-title-text-color-footer-inner` | `var(--c-color-white)` | `color` |
-| `--c-image-title-text-color-footer-outer` | `var(--c-color-text-1)` | `color` |
+| `--c-image-title-text-color-footer-outer` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 

@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { expect, test } from 'vitest'
-import { flattenStyleImports } from '../style-imports'
+import { flattenStyleImports } from '../style-imports.mts'
 
 test('only import-only style facades flatten in order and facade edits update their real callers', async () => {
   const root = await mkdtemp(resolve(tmpdir(), 'cedar-style-facades-'))

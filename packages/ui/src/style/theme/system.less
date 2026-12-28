@@ -2,120 +2,261 @@
 // Auto-generated from W3C DTCG 2025.10 Single Source of Truth (@sparknest/design-tokens).
 // Do not edit manually.
 :root {
+  /* Global root font family override; defaults to initial so host page typography is inherited unless customized. */
   --c-sys-font-family: initial;
+  /* High-contrast dark surface for tooltips in both light and dark modes (paired with content-on-dark). */
   --c-sys-color-surface-tooltip: #373739;
+  /* Semi-transparent backdrop overlay behind modals, dialogs, and drawers. */
   --c-sys-color-scrim: rgba(0, 0, 0, 0.6);
-  --c-sys-color-surface-page: var(--c-color-bg-1);
-  --c-sys-color-surface-default: var(--c-color-bg-2);
-  --c-sys-color-surface-raised: var(--c-color-bg-3);
-  --c-sys-color-surface-overlay: var(--c-color-bg-5);
-  --c-sys-color-surface-muted: var(--c-color-fill-1);
-  --c-sys-color-content-primary: var(--c-color-text-1);
-  --c-sys-color-content-secondary: var(--c-color-text-2);
-  --c-sys-color-content-tertiary: var(--c-color-text-3);
-  --c-sys-color-content-decorative: var(--c-color-text-4);
-  --c-sys-color-content-disabled: var(--c-color-text-disabled);
+  /* Base application page canvas background (not for floating panels). */
+  --c-sys-color-surface-page: #ffffff;
+  /* Default container surface for cards, tables, navigation bars, and standard content areas. */
+  --c-sys-color-surface-default: #ffffff;
+  /* Elevated surface above default containers, such as dialogs, drawers, and secondary panels. */
+  --c-sys-color-surface-raised: #ffffff;
+  /* Higher-elevation surface tier above raised containers for nested panels and dark-mode depth. */
+  --c-sys-color-surface-elevated: #ffffff;
+  /* Floating overlay surface for dropdown menus, popovers, and select popups (not modal scrim). */
+  --c-sys-color-surface-overlay: #ffffff;
+  /* Subtle muted surface for filled inputs, table headers, and low-emphasis sections. */
+  --c-sys-color-surface-muted: var(--c-gray-1);
+  /* Background surface for disabled controls and non-interactive regions. */
+  --c-sys-color-surface-disabled: var(--c-gray-3);
+  /* Subtle neutral fill for light hover states, secondary chips, and soft dividers. */
+  --c-sys-color-fill-subtle: var(--c-gray-2);
+  /* Standard neutral fill for tracks, skeleton blocks, and default interactive fills. */
+  --c-sys-color-fill-default: var(--c-gray-3);
+  /* Strong neutral fill for high-emphasis neutral badges, avatar placeholders, and active tracks. */
+  --c-sys-color-fill-strong: var(--c-gray-4);
+  /* Primary text and icon foreground for headings, body copy, and key controls. */
+  --c-sys-color-content-primary: var(--c-gray-10);
+  /* Secondary text and icon foreground for labels, subtitles, and supporting descriptions. */
+  --c-sys-color-content-secondary: var(--c-gray-8);
+  /* Tertiary foreground for placeholders, timestamps, and low-emphasis captions. */
+  --c-sys-color-content-tertiary: var(--c-gray-6);
+  /* Non-reading decorative foreground for empty-state illustrations and ornamental strokes. */
+  --c-sys-color-content-decorative: var(--c-gray-4);
+  /* Disabled text and icon foreground for inactive controls. */
+  --c-sys-color-content-disabled: var(--c-gray-5);
+  /* High-contrast light text and icon foreground on confirmed dark surfaces. */
   --c-sys-color-content-on-dark: var(--c-color-white);
+  /* High-contrast dark text and icon foreground on confirmed bright surfaces (stays dark in dark mode). */
   --c-sys-color-content-on-bright: var(--c-color-black);
-  --c-sys-color-border-subtle: var(--c-color-border-1);
-  --c-sys-color-border-default: var(--c-color-border-2);
-  --c-sys-color-border-strong: var(--c-color-border-4);
-  --c-sys-color-action-primary: var(--c-color-primary);
+  /* Subtle divider and hairline border for low-emphasis separation and popups. */
+  --c-sys-color-border-subtle: var(--c-gray-2);
+  /* Default border color for form controls, cards, and standard dividers. */
+  --c-sys-color-border-default: var(--c-gray-3);
+  /* Emphasized border color for hovered controls and medium-contrast boundaries. */
+  --c-sys-color-border-emphasis: var(--c-gray-4);
+  /* Strong border color for active, focused, or high-contrast outlines. */
+  --c-sys-color-border-strong: var(--c-gray-6);
+  /* Primary brand action color for solid CTA buttons and primary interactive fills. */
+  --c-sys-color-action-primary: var(--c-primary-6);
+  /* Cross-component accent color for checked/selected states, sliders, focus rings, and active dates. */
   --c-sys-color-accent: var(--c-sys-color-action-primary);
+  /* Neutral default status solid fill color. */
   --c-sys-color-status-default: var(--c-color-black);
+  /* Neutral secondary status solid fill color. */
   --c-sys-color-status-secondary: var(--c-gray-7);
+  /* Neutral tertiary status solid fill color. */
   --c-sys-color-status-tertiary: var(--c-gray-6);
-  --c-sys-color-status-info: var(--c-color-info);
-  --c-sys-color-status-success: var(--c-color-success);
-  --c-sys-color-status-warning: var(--c-color-warning);
-  --c-sys-color-status-danger: var(--c-color-danger);
+  /* Informational status solid fill and highlight color. */
+  --c-sys-color-status-info: var(--c-info-6);
+  /* Success status solid fill and highlight color. */
+  --c-sys-color-status-success: var(--c-success-6);
+  /* Warning status solid fill and highlight color. */
+  --c-sys-color-status-warning: var(--c-warning-6);
+  /* Danger/error status solid fill and highlight color. */
+  --c-sys-color-status-danger: var(--c-danger-6);
+  /* Brand-tinted text, icons, and matching strokes on regular surfaces. */
   --c-sys-color-content-brand: var(--c-sys-color-action-primary);
+  /* Accent-tinted text, active items, and interactive highlights on regular surfaces. */
   --c-sys-color-content-accent: var(--c-sys-color-accent);
+  /* Informational status text, icons, and matching strokes on regular surfaces. */
   --c-sys-color-content-info: var(--c-sys-color-status-info);
+  /* Success status text, icons, and matching strokes on regular surfaces. */
   --c-sys-color-content-success: var(--c-sys-color-status-success);
+  /* Warning status text, icons, and matching strokes on regular surfaces. */
   --c-sys-color-content-warning: var(--c-sys-color-status-warning);
+  /* Danger/error status text, icons, and matching strokes on regular surfaces. */
   --c-sys-color-content-danger: var(--c-sys-color-status-danger);
+  /* Auto-contrast text and icon foreground on solid action-primary fills. */
   --c-sys-color-content-on-action: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid accent fills. */
   --c-sys-color-content-on-accent: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-default fills. */
   --c-sys-color-content-on-default: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-secondary fills. */
   --c-sys-color-content-on-secondary: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-tertiary fills. */
   --c-sys-color-content-on-tertiary: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-info fills. */
   --c-sys-color-content-on-info: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-success fills. */
   --c-sys-color-content-on-success: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-warning fills. */
   --c-sys-color-content-on-warning: var(--c-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-danger fills. */
   --c-sys-color-content-on-danger: var(--c-sys-color-content-on-dark);
-  --c-sys-color-state-hover: var(--c-color-fill-2);
+  /* Neutral hover background feedback for list items, menu options, and subtle controls. */
+  --c-sys-color-state-hover: var(--c-sys-color-fill-subtle);
+  /* Selected item highlight background tinted with the accent color. */
   --c-sys-color-state-selected: color-mix(in srgb, var(--c-sys-color-accent) 12%, var(--c-sys-color-surface-default));
+  /* Color-mix percentage for tonal variant status fills. */
   --c-sys-recipe-tonal-mix: 12%;
+  /* Color-mix percentage for tonal default neutral fills. */
   --c-sys-recipe-tonal-neutral-default: 8%;
+  /* Color-mix percentage for tonal secondary neutral fills. */
   --c-sys-recipe-tonal-neutral-secondary: 7%;
+  /* Color-mix percentage for tonal tertiary neutral fills. */
   --c-sys-recipe-tonal-neutral-tertiary: 5%;
-  --c-sys-recipe-standard-bg-mix: 8%;
+  /* Color-mix percentage for standard variant soft background fills. */
+  --c-sys-recipe-standard-background-mix: 8%;
+  /* Color-mix percentage for standard variant tinted borders. */
   --c-sys-recipe-standard-border-mix: 30%;
+  /* Opacity delta applied to hover state overlays. */
   --c-sys-state-opacity-hover: 0.08;
+  /* Opacity delta applied to active/pressed state overlays. */
   --c-sys-state-opacity-active: 0.12;
+  /* Opacity multiplier for plain/text variant hover feedback. */
   --c-sys-state-plain-opacity-hover: 0.5;
+  /* Opacity multiplier for plain/text variant active feedback. */
   --c-sys-state-plain-opacity-active: 1;
+  /* Spacing scale step 1 (2px) for micro gaps and hairline offsets. */
   --c-sys-space-1: 2px;
+  /* Spacing scale step 2 (4px) for tight inline icon and badge gaps. */
   --c-sys-space-2: 4px;
+  /* Spacing scale step 3 (6px) for compact control padding and small gaps. */
   --c-sys-space-3: 6px;
+  /* Spacing scale step 4 (8px) for standard element spacing. */
   --c-sys-space-4: 8px;
+  /* Spacing scale step 5 (12px) for medium control padding and group spacing. */
   --c-sys-space-5: 12px;
+  /* Spacing scale step 6 (16px) for card padding and section gutters. */
   --c-sys-space-6: 16px;
+  /* Spacing scale step 7 (20px) for generous container padding. */
   --c-sys-space-7: 20px;
+  /* Spacing scale step 8 (24px) for modal padding and major layout sections. */
   --c-sys-space-8: 24px;
+  /* Small border radius (2px) for compact tags, checkboxes, and list options. */
   --c-sys-radius-sm: 2px;
+  /* Medium border radius (4px) for standard inputs, buttons, cards, and popups. */
   --c-sys-radius-md: 4px;
+  /* Large border radius (8px) for dialogs, sheets, and prominent containers. */
   --c-sys-radius-lg: 8px;
+  /* Full pill border radius (999px) for rounded buttons, badges, and switches. */
   --c-sys-radius-pill: 999px;
+  /* Base border width (1px) shared across controls and containers. */
   --c-sys-border-width: 1px;
+  /* Small elevation shadow for subtle raised elements. */
   --c-sys-shadow-sm:
     0 2px 1px -1px rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  /* Medium elevation shadow for dropdowns, popovers, and floating panels. */
   --c-sys-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  /* Large elevation shadow for dialogs, drawers, and high-elevation overlays. */
   --c-sys-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  /* Optional backdrop-filter (e.g., blur) applied to floating popup panels. */
   --c-sys-backdrop-filter-popup: none;
+  /* Keyboard :focus-visible outline ring width. */
   --c-sys-focus-ring-width: 2px;
+  /* Offset gap between a focused control and its :focus-visible ring. */
   --c-sys-focus-ring-offset: 2px;
+  /* Keyboard :focus-visible ring color derived from the system accent. */
   --c-sys-focus-ring-color: color-mix(in srgb, var(--c-sys-color-accent) 45%, transparent);
+  /* Extra-small font size (12px) for captions, badges, and helper text. */
   --c-sys-font-size-xs: 12px;
+  /* Small font size (13px) for compact controls and secondary labels. */
   --c-sys-font-size-sm: 13px;
+  /* Medium base font size (14px) for body copy and default controls. */
   --c-sys-font-size-md: 14px;
+  /* Large font size (16px) for subheadings and prominent controls. */
   --c-sys-font-size-lg: 16px;
+  /* Extra-large font size (18px) for titles and dialog headers. */
   --c-sys-font-size-xl: 18px;
+  /* Regular font weight (400) for standard body text. */
   --c-sys-font-weight-regular: 400;
+  /* Medium font weight (500) for emphasized labels and active items. */
   --c-sys-font-weight-medium: 500;
+  /* Semibold font weight (600) for headings, titles, and strong emphasis. */
   --c-sys-font-weight-semibold: 600;
+  /* Fast transition duration (120ms) for micro-interactions like hover and press. */
   --c-sys-motion-duration-fast: 120ms;
+  /* Standard transition duration (180ms) for state changes and surface transitions. */
   --c-sys-motion-duration-standard: 180ms;
+  /* Slow transition duration (240ms) for larger panel enter/leave animations. */
   --c-sys-motion-duration-slow: 240ms;
+  /* Standard cubic-bezier easing curve for smooth UI transitions. */
   --c-sys-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Z-index layer (-1) for elements placed behind normal content. */
   --c-sys-layer-behind: -1;
+  /* Base z-index layer (0) for normal document flow. */
   --c-sys-layer-base: 0;
+  /* Raised z-index layer (1) for locally elevated elements like sticky headers or active borders. */
   --c-sys-layer-raised: 1;
+  /* Z-index layer for floating popups, dropdowns, and popovers. */
   --c-sys-layer-popup: var(--c-z-index-popup);
+  /* Z-index layer for modal dialogs, drawers, and blocking overlays. */
   --c-sys-layer-modal: var(--c-z-index-modal);
+  /* Extra-small control height (Cedar 28px / Maple 44px). */
   --c-sys-control-height-xs: 28px;
+  /* Small control height (Cedar 32px / Maple 48px). */
   --c-sys-control-height-sm: 32px;
+  /* Medium default control height (Cedar 36px / Maple 52px). */
   --c-sys-control-height-md: 36px;
+  /* Large control height (Cedar 40px / Maple 56px). */
   --c-sys-control-height-lg: 40px;
+  /* Extra-large control height (Cedar 44px / Maple 60px). */
   --c-sys-control-height-xl: 44px;
+  /* Minimum accessible touch target size (44px). */
   --c-sys-control-touch-target: 44px;
-  --c-sys-control-radius: var(--c-sys-radius-md);
+  /* Shared border radius for form controls, inputs, triggers, and selected tags. */
+  --c-sys-control-border-radius: var(--c-sys-radius-md);
+  /* Shared border width for form controls and triggers. */
   --c-sys-control-border-width: var(--c-sys-border-width);
-  --c-sys-popup-radius: var(--c-sys-radius-md);
+  /* Shared border radius for dropdown popups, popovers, and floating panels. */
+  --c-sys-popup-border-radius: var(--c-sys-radius-md);
+  /* Shared border color for floating popups and shared edit panels. */
   --c-sys-popup-border-color: var(--c-sys-color-border-subtle);
+  /* Shared border width for floating popups. */
   --c-sys-popup-border-width: var(--c-sys-border-width);
+  /* Shared elevation shadow for dropdowns, popovers, and floating panels. */
   --c-sys-popup-shadow: var(--c-sys-shadow-md);
-  --c-sys-option-radius: var(--c-sys-radius-sm);
-  --c-sys-option-background-hover: var(--c-sys-color-state-hover);
-  --c-sys-option-background-selected: var(--c-sys-color-state-selected);
-  --c-sys-surface-card-radius: var(--c-sys-radius-md);
+  /* Shared border radius for menu items, select options, and calendar cells. */
+  --c-sys-option-border-radius: var(--c-sys-radius-sm);
+  /* Shared hover background color for list options and menu items. */
+  --c-sys-option-background-color-hover: var(--c-sys-color-state-hover);
+  /* Shared selected background color for active list options and menu items. */
+  --c-sys-option-background-color-selected: var(--c-sys-color-state-selected);
+  /* Shared border radius for card containers. */
+  --c-sys-surface-card-border-radius: var(--c-sys-radius-md);
+  /* Shared border color for card containers. */
   --c-sys-surface-card-border-color: var(--c-sys-color-border-default);
+  /* Shared border width for card containers. */
   --c-sys-surface-card-border-width: var(--c-sys-border-width);
+  /* Shared elevation shadow for card containers. */
   --c-sys-surface-card-shadow: none;
 }
 
 :root[cedar-theme='dark'] {
+  --c-sys-color-surface-page: #17171a;
+  --c-sys-color-surface-default: #232324;
+  --c-sys-color-surface-raised: #2a2a2b;
+  --c-sys-color-surface-elevated: #313132;
+  --c-sys-color-surface-overlay: #373739;
+  --c-sys-color-surface-muted: rgba(255, 255, 255, 0.04);
+  --c-sys-color-surface-disabled: rgba(255, 255, 255, 0.08);
+  --c-sys-color-fill-subtle: rgba(255, 255, 255, 0.08);
+  --c-sys-color-fill-default: rgba(255, 255, 255, 0.12);
+  --c-sys-color-fill-strong: rgba(255, 255, 255, 0.16);
+  --c-sys-color-content-primary: rgba(255, 255, 255, 0.9);
+  --c-sys-color-content-secondary: rgba(255, 255, 255, 0.7);
+  --c-sys-color-content-tertiary: rgba(255, 255, 255, 0.5);
+  --c-sys-color-content-decorative: rgba(255, 255, 255, 0.3);
+  --c-sys-color-content-disabled: rgba(255, 255, 255, 0.3);
+  --c-sys-color-border-subtle: rgba(255, 255, 255, 0.08);
+  --c-sys-color-border-default: rgba(255, 255, 255, 0.12);
+  --c-sys-color-border-emphasis: rgba(255, 255, 255, 0.2);
+  --c-sys-color-border-strong: rgba(255, 255, 255, 0.3);
   --c-sys-color-status-default: var(--c-gray-9);
   --c-sys-color-status-secondary: var(--c-gray-4);
   --c-sys-color-status-tertiary: var(--c-gray-2);
@@ -126,6 +267,6 @@
   --c-sys-recipe-tonal-neutral-default: 12%;
   --c-sys-recipe-tonal-neutral-secondary: 8%;
   --c-sys-recipe-tonal-neutral-tertiary: 4%;
-  --c-sys-recipe-standard-bg-mix: 14%;
+  --c-sys-recipe-standard-background-mix: 14%;
   --c-sys-recipe-standard-border-mix: 38%;
 }

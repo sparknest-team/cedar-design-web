@@ -74,9 +74,9 @@ import { Split, type SplitProps, type SplitInstance } from '@cedar-design/ui-vue
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-split-trigger-background-color` | `var(--c-color-neutral-3)` | `background-color` |
-| `--c-split-trigger-font-size-icon` | `12px` | `font-size`, `margin` |
-| `--c-split-trigger-icon-color` | `var(--c-color-text-1)` | `color` |
-| `--c-split-trigger-size-icon-wrapper` | `6px` | `height`, `width` |
+| `--c-split-trigger-icon-font-size` | `12px` | `font-size`, `margin` |
+| `--c-split-trigger-icon-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-split-trigger-icon-wrapper-size` | `6px` | `height`, `width` |
 
 </div>
 
@@ -84,7 +84,7 @@ import { Split, type SplitProps, type SplitInstance } from '@cedar-design/ui-vue
 
 ```css
 .component-theme {
-  --c-split-trigger-font-size-icon: 12px;
+  --c-split-trigger-icon-font-size: 12px;
 }
 ```
 

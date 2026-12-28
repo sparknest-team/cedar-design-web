@@ -5,7 +5,7 @@
     --c-tree-title-text-color-active: var(--c-select-popup-option-text-color-selected);
     box-sizing: border-box;
     padding: var(~'--c-tree-select-popup-padding-vertical') 0;
-    background-color: var(~'--c-color-bg-popup');
+    background-color: var(~'--c-sys-color-surface-overlay');
     border: var(--c-select-popup-border-width) solid var(~'--c-select-popup-border-color');
     border-radius: var(~'--c-select-popup-border-radius');
     box-shadow: var(~'--c-select-popup-box-shadow');
@@ -45,7 +45,7 @@
 
     .c-tree-node:hover
       .c-tree-select-option:not(.c-tree-select-option-selected):not(.c-tree-select-option-disabled)::before {
-      background: var(--c-tree-select-option-active-background-color);
+      background: var(--c-tree-select-option-background-color-active);
     }
 
     .c-tree-node:hover .c-tree-select-option-selected:not(.c-tree-select-option-disabled)::before {
@@ -96,7 +96,7 @@
   }
 
   &-active:not(&-selected):not(&-disabled)::before {
-    background: var(--c-tree-select-option-active-background-color);
+    background: var(--c-tree-select-option-background-color-active);
   }
 
   &-selected:not(&-disabled) {

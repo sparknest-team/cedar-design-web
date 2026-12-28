@@ -96,8 +96,8 @@ import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@ceda
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-page-header-back-color` | `var(--c-color-text-2)` | `color` |
-| `--c-page-header-back-hover-background-color` | `var(--c-sys-color-state-hover)` | `background` |
+| `--c-page-header-back-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-page-header-back-background-color-hover` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-page-header-back-hover-size` | `30px` | `height`, `width` |
 | `--c-page-header-back-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-page-header-content-margin-top` | `var(--c-sys-space-7)` | `margin-top` |
@@ -105,8 +105,8 @@ import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@ceda
 | `--c-page-header-footer-margin-top` | `var(--c-sys-space-7)` | `margin-top` |
 | `--c-page-header-item-gap` | `var(--c-sys-space-5)` | `margin-inline-start` |
 | `--c-page-header-row-gap` | `var(--c-sys-space-5)` | `margin-bottom` |
-| `--c-page-header-subtitle-color` | `var(--c-color-text-3)` | `color` |
-| `--c-page-header-title-color` | `var(--c-color-text-1)` | `color` |
+| `--c-page-header-subtitle-color` | `var(--c-sys-color-content-tertiary)` | `color` |
+| `--c-page-header-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-page-header-title-font-size` | `var(--c-font-size-title-2)` | `font-size` |
 | `--c-page-header-title-font-weight` | `600` | `font-weight` |
 
@@ -116,7 +116,7 @@ import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@ceda
 
 ```css
 .component-theme {
-  --c-page-header-back-color: var(--c-color-text-2);
+  --c-page-header-back-color: var(--c-sys-color-content-secondary);
 }
 ```
 

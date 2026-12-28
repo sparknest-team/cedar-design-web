@@ -16,15 +16,15 @@ import sharedPackage from '../shared/package.json' with { type: 'json' }
 import usePackage from '../use/package.json' with { type: 'json' }
 import iconPackage from '../icons/package.json' with { type: 'json' }
 import { prepareCedarDocs } from './scripts/prepare-docs.mjs'
-import { resolveCedarDocPage, normalizeCedarDocLink } from './docs/site/i18n/routes'
-import { buildLocalizedFallbackPages } from './docs/site/i18n/pages'
+import { resolveCedarDocPage, normalizeCedarDocLink } from './docs/site/i18n/routes.mts'
+import { buildLocalizedFallbackPages } from './docs/site/i18n/pages.mts'
 import {
   createSiteImportPlugin,
   createSiteResolver,
   getSiteComponentExcludes,
   readSiteExports,
-} from './docs/site/site-imports'
-import { flattenStyleImports } from './docs/site/style-imports'
+} from './docs/site/site-imports.mts'
+import { flattenStyleImports } from './docs/site/style-imports.mts'
 
 const projRoot = fileURLToPath(new URL('./', import.meta.url))
 const docsRoot = resolve(projRoot, 'docs')

@@ -151,14 +151,14 @@ Timeline 继承容器阅读方向，横向时间轴的节点和连接线随 LTR/
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-timeline-alternate-horizontal-min-height` | `var(--c-size-50)` | `min-height` |
-| `--c-timeline-content-text-color` | `var(--c-color-text-1)` | `color` |
+| `--c-timeline-content-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-timeline-dot-background-color` | `var(--c-primary-6)` | `background-color`, `border`, `color` |
-| `--c-timeline-dot-background-color-hollow` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-timeline-dot-background-color-hollow` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-timeline-dot-border-radius` | `50%` | `border-radius` |
 | `--c-timeline-dot-border-width-hollow` | `var(--c-border-width-2)` | `border` |
-| `--c-timeline-dot-size-width` | `var(--c-sys-space-3)` | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
-| `--c-timeline-font-content-size` | `var(--c-sys-font-size-md)` | `bottom`, `font-size`, `height`, `line-height`, `top` |
-| `--c-timeline-font-label-size` | `var(--c-sys-font-size-xs)` | `font-size` |
+| `--c-timeline-dot-width` | `var(--c-sys-space-3)` | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
+| `--c-timeline-content-font-size` | `var(--c-sys-font-size-md)` | `bottom`, `font-size`, `height`, `line-height`, `top` |
+| `--c-timeline-label-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-timeline-horizontal-dot-content-height` | `var(--c-sys-space-3)` | `height`, `line-height` |
 | `--c-timeline-horizontal-margin-content-spacing` | `var(--c-sys-space-6)` | `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top` |
 | `--c-timeline-horizontal-margin-line-left` | `var(--c-sys-space-3)` | `inset-inline-start` |
@@ -167,7 +167,7 @@ Timeline 继承容器阅读方向，横向时间轴的节点和连接线随 LTR/
 | `--c-timeline-label-relative-horizontal-margin` | `var(--c-size-13)` | `margin-bottom`, `margin-top` |
 | `--c-timeline-label-relative-margin` | `var(--c-size-25)` | `margin-left`, `margin-right` |
 | `--c-timeline-label-relative-max-width` | `var(--c-size-25)` | `max-width` |
-| `--c-timeline-label-text-color` | `var(--c-color-text-3)` | `color` |
+| `--c-timeline-label-text-color` | `var(--c-sys-color-content-tertiary)` | `color` |
 | `--c-timeline-line-background-color` | `var(--c-color-neutral-3)` | `border-color` |
 | `--c-timeline-size-line-width` | `var(--c-sys-border-width)` | `border-left-width`, `border-top-width`, `height`, `width` |
 | `--c-timeline-vertical-margin-content-bottom` | `var(--c-sys-space-2)` | `margin-bottom` |
@@ -181,7 +181,7 @@ Timeline 继承容器阅读方向，横向时间轴的节点和连接线随 LTR/
 
 ```css
 .component-theme {
-  --c-timeline-content-text-color: var(--c-color-text-1);
+  --c-timeline-content-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

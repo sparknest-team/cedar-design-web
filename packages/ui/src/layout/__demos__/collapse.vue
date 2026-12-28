@@ -15,11 +15,21 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+
 const collapsed = ref(false)
 </script>
 
 <style scoped>
-.collapse-layout { height: 300px; background: var(--c-color-bg-2); }
-.sider-content, .header, .content { padding: 16px; }
-.header { background: var(--c-color-bg-3); }
+.collapse-layout {
+  height: 300px;
+  background: var(--c-sys-color-surface-default);
+}
+.sider-content,
+.header,
+.content {
+  padding: 16px;
+}
+.header {
+  background: var(--c-sys-color-surface-raised);
+}
 </style>

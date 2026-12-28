@@ -122,7 +122,7 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-notification-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-notification-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-notification-border-radius` | `var(--c-sys-popup-border-radius)` | `border-radius` |
 | `--c-notification-border-style` | `solid` | `border` |
 | `--c-notification-border-width` | `var(--c-sys-popup-border-width)` | `border` |
 | `--c-notification-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
@@ -198,7 +198,7 @@ wrapper-* 控制列表位置／留白；padding-*、margin-* 控制面板布局�
 
 ```css
 .component-theme {
-  --c-notification-border-radius: var(--c-sys-popup-radius);
+  --c-notification-border-radius: var(--c-sys-popup-border-radius);
 }
 ```
 

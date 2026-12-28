@@ -109,18 +109,18 @@ import { Calendar, type CalendarProps, type CalendarInstance } from '@cedar-desi
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-calendar-background-color-cell-disabled` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-calendar-background-color-cell-disabled` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-calendar-background-color-cell-hover-in-range` | `var(--c-sys-color-state-selected)` | `background-color` |
 | `--c-calendar-background-color-cell-hover-range-boundary` | `var(--c-color-primary-light-2)` | `background-color` |
 | `--c-calendar-background-color-cell-in-range` | `var(--c-sys-color-state-selected)` | `background-color` |
 | `--c-calendar-background-color-cell-range-boundary` | `var(--c-primary-6)` | `background-color` |
 | `--c-calendar-background-color-circle-selected` | `var(--c-primary-6)` | `background-color`, `border` |
-| `--c-calendar-background-color-switch-icon` | `var(--c-color-bg-5)` | `background-color` |
-| `--c-calendar-background-color-switch-icon-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-calendar-background-color-switch-icon` | `var(--c-sys-color-surface-overlay)` | `background-color` |
+| `--c-calendar-background-color-switch-icon-hover` | `var(--c-sys-color-fill-default)` | `background-color` |
 | `--c-calendar-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top` |
 | `--c-calendar-box-shadow` | `var(--c-color-primary-light-3)` | 组件样式 |
-| `--c-calendar-cell-text-in-view` | `var(--c-color-text-1)` | `color` |
-| `--c-calendar-cell-text-not-in-view` | `var(--c-color-text-4)` | `color` |
+| `--c-calendar-cell-text-in-view` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-calendar-cell-text-not-in-view` | `var(--c-sys-color-content-decorative)` | `color` |
 | `--c-calendar-cell-text-selected` | `var(--c-color-white)` | `color` |
 | `--c-calendar-cell-today-border-color` | `var(--c-sys-color-action-primary)` | `border` |
 | `--c-calendar-date-circle-border-radius` | `50%` | `border-radius` |
@@ -184,10 +184,10 @@ import { Calendar, type CalendarProps, type CalendarInstance } from '@cedar-desi
 | `--c-calendar-panel-year-cell-padding-vertical` | `var(--c-sys-space-2)` | `padding` |
 | `--c-calendar-panel-year-date-value-border-radius` | `var(--c-sys-space-5)` | `border-radius` |
 | `--c-calendar-panel-year-mode-cell-padding-vertical` | `var(--c-sys-space-2)` | `padding` |
-| `--c-calendar-switch-icon` | `var(--c-color-text-2)` | `color` |
-| `--c-calendar-text-color-cell-hover-range-boundary` | `var(--c-color-text-1)` | `color` |
+| `--c-calendar-switch-icon` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-calendar-text-color-cell-hover-range-boundary` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-calendar-text-color-cell-range-boundary` | `var(--c-color-white)` | `color` |
-| `--c-calendar-text-title-color` | `var(--c-color-text-1)` | `color` |
+| `--c-calendar-text-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-calendar-week-list-item-padding-horizontal` | `var(--c-sys-space-6)` | `padding` |
 | `--c-calendar-week-list-item-padding-vertical` | `var(--c-sys-space-7)` | `padding` |
 | `--c-calendar-week-list-text-color` | `#7d7d7f` | `color` |

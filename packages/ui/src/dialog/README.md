@@ -302,7 +302,7 @@ Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background-color` 表
 | `--c-dialog-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--c-dialog-background-color` | `var(--c-sys-color-surface-raised)` | `background-color` |
 | `--c-dialog-border-color` | `var(--c-sys-popup-border-color)` | `border-bottom`, `border-top` |
-| `--c-dialog-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-dialog-border-radius` | `var(--c-sys-popup-border-radius)` | `border-radius` |
 | `--c-dialog-border-width` | `var(--c-sys-popup-border-width)` | `border-bottom`, `border-top` |
 | `--c-dialog-box-shadow` | `var(--c-sys-shadow-lg)` | `box-shadow` |
 | `--c-dialog-close-button-color` | `var(--c-sys-color-content-secondary)` | `color` |
@@ -319,7 +319,7 @@ Dialog 的公开颜色变量与 Maple 同义：`--c-dialog-background-color` 表
 | `--c-dialog-max-height` | `90vh`<br>`90dvh` | `max-height` |
 | `--c-dialog-overlay-background-color` | `var(--c-sys-color-scrim)` | `background-color` |
 | `--c-dialog-simple-actions-gap` | `32px` | `margin-top` |
-| `--c-dialog-simple-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-dialog-simple-border-radius` | `var(--c-sys-popup-border-radius)` | `border-radius` |
 | `--c-dialog-simple-content-gap` | `28px` | `margin-bottom` |
 | `--c-dialog-simple-padding` | `28px 32px 32px` | `padding` |
 | `--c-dialog-simple-width` | `400px` | `width` |

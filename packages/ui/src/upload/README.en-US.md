@@ -284,7 +284,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                  | Default / condition                         | Affected styles                 |
 | ----------------------------------------- | ------------------------------------------- | ------------------------------- |
 | `--c-upload-action-size`                  | `var(--c-sys-control-touch-target)`         | `height`, `width`               |
-| `--c-upload-active-color`                 | `var(--c-sys-color-action-primary)`         | `accent-color`, `border-color`  |
+| `--c-upload-color-active`                 | `var(--c-sys-color-action-primary)`         | `accent-color`, `border-color`  |
 | `--c-upload-background-color`             | `var(--c-sys-color-surface-default)`        | `background`                    |
 | `--c-upload-border-color`                 | `var(--c-sys-color-border-default)`         | `border`                        |
 | `--c-upload-border-radius`                | `var(--c-sys-radius-md)`                    | `border-radius`                 |
@@ -298,7 +298,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-upload-error-color`                  | `var(--c-sys-color-content-danger)`         | `color`                         |
 | `--c-upload-font-size`                    | `var(--c-sys-font-size-md)`                 | `font-size`                     |
 | `--c-upload-gap`                          | `var(--c-sys-space-4)`                      | `gap`                           |
-| `--c-upload-hover-background-color`       | `var(--c-sys-color-state-hover)`            | `background`                    |
+| `--c-upload-background-color-hover`       | `var(--c-sys-color-state-hover)`            | `background`                    |
 | `--c-upload-item-min-height`              | `var(--c-sys-control-height-md)`            | `min-height`                    |
 | `--c-upload-item-padding`                 | `var(--c-sys-space-4)`                      | `padding`                       |
 | `--c-upload-progress-height`              | `var(--c-sys-space-2)`                      | `height`                        |

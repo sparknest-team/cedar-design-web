@@ -4,8 +4,8 @@ import { fromSeed } from './from-seed'
 
 const defaultLight: StyleVars = {
   '--c-color-scheme': 'light',
-  '--c-color-body': 'var(--c-color-bg-1)',
-  '--c-color-text': 'var(--c-color-text-1)',
+  '--c-sys-color-surface-page': 'var(--c-sys-color-surface-page)',
+  '--c-sys-color-content-primary': 'var(--c-sys-color-content-primary)',
   '--c-brand-1': '#e8fffb',
   '--c-brand-2': '#b0f2e9',
   '--c-brand-3': '#7de5db',

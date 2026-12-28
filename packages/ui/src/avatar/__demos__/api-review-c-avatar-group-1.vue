@@ -30,7 +30,7 @@ import __apiReviewRawConfig from './api-review-c-avatar-group-1.config.json'
 
 <style scoped>
 .label {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
   font-size: var(--c-font-size-sm);
 }
 </style>

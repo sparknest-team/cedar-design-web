@@ -175,7 +175,7 @@ import { Tag, type TagProps, type TagShape, type TagInstance } from '@cedar-desi
 | `--c-tag-cyan-icon-color` | `var(--c-cyan-6)` | `color` |
 | `--c-tag-cyan-text-color` | `var(--c-cyan-6)` | `background-color`, `border`, `border-color`, `color` |
 | `--c-tag-default-background-color` | `color-mix(in srgb, var(--c-sys-color-content-primary) var(--c-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
-| `--c-tag-default-background-color-hover` | `var(--c-color-fill-3)` | `background-color` |
+| `--c-tag-default-background-color-hover` | `var(--c-sys-color-fill-default)` | `background-color` |
 | `--c-tag-default-border-color` | `transparent` | `border-color` |
 | `--c-tag-default-border-color-hover` | `transparent` | `border-color` |
 | `--c-tag-default-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |

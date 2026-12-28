@@ -5,7 +5,7 @@
       style="
         width: 100%;
         height: 300px;
-        background-color: var(--c-color-bg-white);
+        background-color: var(--c-sys-color-surface-default);
         position: relative;
         overflow: hidden;
         line-height: 300px;
@@ -26,6 +26,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+
 const visible = ref(false)
 
 const handleClick = () => {

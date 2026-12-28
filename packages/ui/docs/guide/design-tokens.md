@@ -15,7 +15,7 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 层级 | 命名格式 | 职责 | 业务使用建议 |
 | --- | --- | --- | --- |
-| Foundation / Reference | `--c-color-*`、`--c-primary-*` 等 | 原始色板、灰阶与基础刻度，定义“基础值是什么” | 仅供主题底层映射，不建议业务样式直接依赖 |
+| Foundation / Reference | `--c-gray-*`、`--c-primary-*` 等 | 原始色板、灰阶与基础刻度，定义“基础值是什么” | 仅供主题底层映射，不建议业务样式直接依赖 |
 | System | `--c-sys-{category}-{role}` | 跨组件的稳定语义角色，定义“用于什么场景” | 全局主题或区域级语义定制时覆盖 |
 | Component | `--c-{component}-...` | 单个组件对外开放的样式定制入口 | **业务定制单个组件外观的首选入口** |
 | Internal | `--c-internal-{component}-...` | 组件内部节点协作、运行时测量等私有实现变量 | 属于私有实现细节，禁止外部覆盖或依赖 |
@@ -28,7 +28,7 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 ## 覆盖与选用建议
 
 1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--c-dialog-background-color`、`--c-button-border-radius`），影响边界最清晰。
-2. **统一改一类共享结构（所有浮层弹框、下拉选项或内部编辑面板）**：覆盖对应的 **System 共享原型变量**（如 `--c-sys-popup-radius`、`--c-sys-option-radius`、`--c-sys-color-accent`）或表单共享变量（`--c-field-*`），一行即可同时联动公开组件与内部共享子组件，无需逐个组件重复书写。
+2. **统一改一类共享结构（所有浮层弹框、下拉选项或内部编辑面板）**：覆盖对应的 **System 共享原型变量**（如 `--c-sys-popup-border-radius`、`--c-sys-option-border-radius`、`--c-sys-color-accent`）或表单共享变量（`--c-field-*`），一行即可同时联动公开组件与内部共享子组件，无需逐个组件重复书写。
 3. **切换整套品牌或明暗风格**：使用 `ThemeProvider` 切换主题预设，或在主题层组合覆盖 **System Token**（如 `--c-sys-color-surface-raised`）。
 4. **严守私有实现边界**：禁止覆盖 `--c-internal-*` 内部状态寄存器、父子节点联动计算量及 JS 运行时测量变量（`StyleVars` 类型与主题契约门禁均会拦截）；修改任何背景表面时，请成对检查文字、图标、边框与悬停／聚焦态的可读性。
 
@@ -41,8 +41,8 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 /* 在自定义主题作用域一行统一所有浮层面板与列表选项圆角和表面色 */
 [data-theme='warm'] {
   --c-sys-color-surface-raised: #fff8ef;
-  --c-sys-popup-radius: 12px;
-  --c-sys-option-radius: 6px;
+  --c-sys-popup-border-radius: 12px;
+  --c-sys-option-border-radius: 6px;
 }
 ```
 
@@ -52,18 +52,23 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 变量名 | 默认映射 | 适用场景与说明 |
 | --- | --- | --- |
-| `--c-sys-color-surface-page` | `var(--c-color-bg-1)` | 应用页面底色，不用于弹窗面板。 |
-| `--c-sys-color-surface-default` | `var(--c-color-bg-2)` | 卡片、普通容器及展开后的常规内容表面。 |
-| `--c-sys-color-surface-raised` | `var(--c-color-bg-3)` | 高于普通内容的浮层表面，如 Dialog、Drawer。 |
-| `--c-sys-color-surface-overlay` | `var(--c-color-bg-5)` | 下拉菜单、Popover 等弹出内容表面（非遮罩）。 |
-| `--c-sys-color-surface-muted` | `var(--c-color-fill-1)` | 弱化填充区域及 `filled` 表单控件默认底色。 |
+| `--c-sys-color-surface-page` | `#ffffff / dark: #17171a` | 应用页面底色，不用于弹窗面板。 |
+| `--c-sys-color-surface-default` | `#ffffff / dark: #232324` | 卡片、普通容器及展开后的常规内容表面。 |
+| `--c-sys-color-surface-raised` | `#ffffff / dark: #2a2a2b` | 高于普通内容的浮层表面，如 Dialog、Drawer。 |
+| `--c-sys-color-surface-elevated` | `#ffffff / dark: #313132` | 高于 `surface-raised` 的次级抬升表面，用于嵌套容器与暗色模式层级区分。 |
+| `--c-sys-color-surface-overlay` | `#ffffff / dark: #373739` | 下拉菜单、Popover 等弹出内容表面（非遮罩）。 |
+| `--c-sys-color-surface-muted` | `var(--c-gray-1) / dark: rgba(255, 255, 255, 0.04)` | 弱化填充区域及 `filled` 表单控件默认底色。 |
+| `--c-sys-color-surface-disabled` | `var(--c-gray-3) / dark: rgba(255, 255, 255, 0.08)` | 禁用态控件与不可交互区域的背景表面。 |
+| `--c-sys-color-fill-subtle` | `var(--c-gray-2) / dark: rgba(255, 255, 255, 0.08)` | 浅中性填充，用于轻悬停底色、次要标签及柔和块面。 |
+| `--c-sys-color-fill-default` | `var(--c-gray-3) / dark: rgba(255, 255, 255, 0.12)` | 常规中性填充，用于轨道底槽、骨架屏与常规交互填充。 |
+| `--c-sys-color-fill-strong` | `var(--c-gray-4) / dark: rgba(255, 255, 255, 0.16)` | 强中性填充，用于高强调中性徽标、头像占位底色等。 |
 | `--c-sys-color-surface-tooltip` | `#373739` | 明暗主题下均保持深色的提示表面，与 `content-on-dark` 成对使用。 |
 | `--c-sys-color-scrim` | `rgba(0, 0, 0, 0.6)` | Dialog、Drawer 等模态层背后的半透明压暗遮罩。 |
-| `--c-sys-color-content-primary` | `var(--c-color-text-1)` | 标题、主要正文及普通表面上的主图标。 |
-| `--c-sys-color-content-secondary` | `var(--c-color-text-2)` | 辅助说明、次要操作文字与 Divider 标签。 |
-| `--c-sys-color-content-tertiary` | `var(--c-color-text-3)` | 占位文本与低强调说明。 |
-| `--c-sys-color-content-decorative` | `var(--c-color-text-4)` | 空状态图形等非阅读类装饰元素，不用于需要阅读的文字。 |
-| `--c-sys-color-content-disabled` | `var(--c-color-text-disabled)` | 禁用态文字与图标。 |
+| `--c-sys-color-content-primary` | `var(--c-gray-10) / dark: rgba(255, 255, 255, 0.9)` | 标题、主要正文及普通表面上的主图标。 |
+| `--c-sys-color-content-secondary` | `var(--c-gray-8) / dark: rgba(255, 255, 255, 0.7)` | 辅助说明、次要操作文字与 Divider 标签。 |
+| `--c-sys-color-content-tertiary` | `var(--c-gray-6) / dark: rgba(255, 255, 255, 0.5)` | 占位文本与低强调说明。 |
+| `--c-sys-color-content-decorative` | `var(--c-gray-4) / dark: rgba(255, 255, 255, 0.3)` | 空状态图形等非阅读类装饰元素，不用于需要阅读的文字。 |
+| `--c-sys-color-content-disabled` | `var(--c-gray-5) / dark: rgba(255, 255, 255, 0.3)` | 禁用态文字与图标。 |
 | `--c-sys-color-content-on-dark` | `var(--c-color-white)` | **已确认深色表面**上的反差文字与图标。 |
 | `--c-sys-color-content-on-bright` | `var(--c-color-black)` | **已确认亮色表面**上的深色文字与图标，在暗色模式下也保持深色。 |
 | `--c-sys-color-content-brand` | `var(--c-sys-color-action-primary)` | 普通表面上的品牌色文字、图标及同色描边。 |
@@ -71,19 +76,20 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | `--c-sys-color-content-success` | `var(--c-sys-color-status-success)` | 普通表面上的成功态文字、图标及同色描边。 |
 | `--c-sys-color-content-warning` | `var(--c-sys-color-status-warning)` | 普通表面上的警告态文字、图标及同色描边。 |
 | `--c-sys-color-content-danger` | `var(--c-sys-color-status-danger)` | 普通表面上的危险态文字、图标及同色描边。 |
-| `--c-sys-color-border-subtle` | `var(--c-color-border-1)` | 弱分隔线与低强调边界。 |
-| `--c-sys-color-border-default` | `var(--c-color-border-2)` | 常规控件描边与分割线。 |
-| `--c-sys-color-border-strong` | `var(--c-color-border-4)` | 悬停或强调状态下的清晰边框。 |
-| `--c-sys-color-action-primary` | `var(--c-color-primary)` | 品牌主操作按钮实心填充与主行动表面。 |
+| `--c-sys-color-border-subtle` | `var(--c-gray-2) / dark: rgba(255, 255, 255, 0.08)` | 弱分隔线与低强调边界。 |
+| `--c-sys-color-border-default` | `var(--c-gray-3) / dark: rgba(255, 255, 255, 0.12)` | 常规控件描边与分割线。 |
+| `--c-sys-color-border-emphasis` | `var(--c-gray-4) / dark: rgba(255, 255, 255, 0.2)` | 悬停或中等强调状态下的控件描边与边界线。 |
+| `--c-sys-color-border-strong` | `var(--c-gray-6) / dark: rgba(255, 255, 255, 0.3)` | 悬停或强调状态下的清晰边框。 |
+| `--c-sys-color-action-primary` | `var(--c-primary-6)` | 品牌主操作按钮实心填充与主行动表面。 |
 | `--c-sys-color-accent` | `var(--c-sys-color-action-primary)` | 跨控件选中态、勾选／单选、滑块、焦点环与日期选择高亮强调色（可与主按钮操作色独立配置）。 |
 | `--c-sys-color-content-accent` | `var(--c-sys-color-accent)` | 普通表面上的交互强调文字、激活项与同色描边。 |
 | `--c-sys-color-content-on-action` | `var(--c-sys-color-content-on-dark)` | `action-primary` 实心主操作表面上的反差文字与图标。 |
 | `--c-sys-color-content-on-accent` | `var(--c-sys-color-content-on-dark)` | `accent` 实心强调表面上的反差文字与图标。 |
-| `--c-sys-color-status-info` | `var(--c-color-info)` | 信息态填充与状态强调色。 |
-| `--c-sys-color-status-success` | `var(--c-color-success)` | 成功态填充与状态强调色。 |
-| `--c-sys-color-status-warning` | `var(--c-color-warning)` | 警告态填充与状态强调色。 |
-| `--c-sys-color-status-danger` | `var(--c-color-danger)` | 危险态填充与状态强调色。 |
-| `--c-sys-color-state-hover` | `var(--c-color-fill-2)` | 中性控件的悬停反馈表面。 |
+| `--c-sys-color-status-info` | `var(--c-info-6)` | 信息态填充与状态强调色。 |
+| `--c-sys-color-status-success` | `var(--c-success-6)` | 成功态填充与状态强调色。 |
+| `--c-sys-color-status-warning` | `var(--c-warning-6)` | 警告态填充与状态强调色。 |
+| `--c-sys-color-status-danger` | `var(--c-danger-6)` | 危险态填充与状态强调色。 |
+| `--c-sys-color-state-hover` | `var(--c-sys-color-fill-subtle)` | 中性控件的悬停反馈表面。 |
 | `--c-sys-color-state-selected` | `var(--c-color-primary-light-1)` | 选中项的浅品牌色填充表面。 |
 
 ### 间距、圆角、排版、动效、层级与控件高度
@@ -109,16 +115,16 @@ Cedar 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 变量名 | 默认映射 | 联动范围与说明 |
 | --- | --- | --- |
-| `--c-sys-control-radius` | `var(--c-sys-radius-md)` | 输入框、选择器触发器与已选项标签等表单控件的基础圆角。 |
+| `--c-sys-control-border-radius` | `var(--c-sys-radius-md)` | 输入框、选择器触发器与已选项标签等表单控件的基础圆角。 |
 | `--c-sys-control-border-width` | `var(--c-sys-border-width)` | 表单控件与触发器的统一描边宽度。 |
-| `--c-sys-popup-radius` | `var(--c-sys-radius-md)` | 下拉弹层、Popover、多选已选项浮层及字段展示面板的共享圆角。 |
+| `--c-sys-popup-border-radius` | `var(--c-sys-radius-md)` | 下拉弹层、Popover、多选已选项浮层及字段展示面板的共享圆角。 |
 | `--c-sys-popup-border-color` | `var(--c-sys-color-border-subtle)` | 弹出浮层与内部共享编辑面板的描边颜色。 |
 | `--c-sys-popup-border-width` | `var(--c-sys-border-width)` | 弹出浮层的描边宽度。 |
 | `--c-sys-popup-shadow` | `var(--c-sys-shadow-md)` | 下拉面板、浮层与内部展开编辑面板的统一阴影。 |
-| `--c-sys-option-radius` | `var(--c-sys-radius-sm)` | 下拉菜单项、选择器选项、已选项列表行与日期单元格的共享圆角。 |
-| `--c-sys-option-background-hover` | `var(--c-sys-color-state-hover)` | 列表选项与内部编辑按钮的悬停反馈背景色。 |
-| `--c-sys-option-background-selected` | `var(--c-sys-color-state-selected)` | 列表选中项与激活条目的填充背景色。 |
-| `--c-sys-surface-card-radius` | `var(--c-sys-radius-md)` | Card、折叠面板等卡片容器的共享圆角。 |
+| `--c-sys-option-border-radius` | `var(--c-sys-radius-sm)` | 下拉菜单项、选择器选项、已选项列表行与日期单元格的共享圆角。 |
+| `--c-sys-option-background-color-hover` | `var(--c-sys-color-state-hover)` | 列表选项与内部编辑按钮的悬停反馈背景色。 |
+| `--c-sys-option-background-color-selected` | `var(--c-sys-color-state-selected)` | 列表选中项与激活条目的填充背景色。 |
+| `--c-sys-surface-card-border-radius` | `var(--c-sys-radius-md)` | Card、折叠面板等卡片容器的共享圆角。 |
 | `--c-sys-surface-card-border-color` | `var(--c-sys-color-border-default)` | 卡片容器的默认描边颜色。 |
 | `--c-sys-surface-card-border-width` | `var(--c-sys-border-width)` | 卡片容器的默认描边宽度。 |
 | `--c-sys-surface-card-shadow` | `none` | 卡片容器的默认阴影。 |

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import { readFileSync, readdirSync } from 'node:fs'
-import { createSiteImportPlugin, createSiteResolver, getSiteComponentExcludes, readSiteExports } from './site-imports'
+import { createSiteImportPlugin, createSiteResolver, getSiteComponentExcludes, readSiteExports } from './site-imports.mts'
 
 const sourceDir = fileURLToPath(new URL('../../src', import.meta.url))
 test('nested documented panels and style examples retain automatic imports without admitting runtime files', () => {

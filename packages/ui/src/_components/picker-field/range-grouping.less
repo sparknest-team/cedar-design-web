@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-inline: var(--c-spacing-4);
-  border-bottom: 1px solid var(--c-color-border-2);
+  border-bottom: 1px solid var(--c-sys-color-border-default);
 
   button {
     position: relative;
@@ -12,7 +12,7 @@
     padding: var(--c-spacing-6) var(--c-spacing-2) var(--c-spacing-4);
     border: 0;
     background: transparent;
-    color: var(--c-color-text-2);
+    color: var(--c-sys-color-content-secondary);
     font: inherit;
     font-variant-numeric: tabular-nums;
     line-height: 1.35;
@@ -24,7 +24,7 @@
     }
 
     &[aria-pressed='true'] {
-      color: var(--c-color-primary);
+      color: var(--c-sys-color-action-primary);
       &::after {
         position: absolute;
         inset-inline: var(--c-spacing-4);
@@ -42,7 +42,7 @@
     }
 
     &:disabled {
-      color: var(--c-color-text-4);
+      color: var(--c-sys-color-content-decorative);
       cursor: default;
     }
   }

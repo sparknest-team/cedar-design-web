@@ -131,32 +131,32 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                         | Default / condition         | Affected styles                                                                                                                                                 |
-| ------------------------------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--c-timeline-alternate-horizontal-min-height`   | `var(--c-size-50)`          | `min-height`                                                                                                                                                    |
-| `--c-timeline-content-text-color`                | `var(--c-color-text-1)`     | `color`                                                                                                                                                         |
-| `--c-timeline-dot-background-color`              | `var(--c-primary-6)`        | `background-color`, `border`, `color`                                                                                                                           |
-| `--c-timeline-dot-background-color-hollow`       | `var(--c-color-bg-2)`       | `background-color`                                                                                                                                              |
-| `--c-timeline-dot-border-radius`                 | `50%`                       | `border-radius`                                                                                                                                                 |
-| `--c-timeline-dot-border-width-hollow`           | `var(--c-border-width-2)`   | `border`                                                                                                                                                        |
-| `--c-timeline-dot-size-width`                    | `var(--c-sys-space-3)`      | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
-| `--c-timeline-font-content-size`                 | `var(--c-sys-font-size-md)` | `bottom`, `font-size`, `height`, `line-height`, `top`                                                                                                           |
-| `--c-timeline-font-label-size`                   | `var(--c-sys-font-size-xs)` | `font-size`                                                                                                                                                     |
-| `--c-timeline-horizontal-dot-content-height`     | `var(--c-sys-space-3)`      | `height`, `line-height`                                                                                                                                         |
-| `--c-timeline-horizontal-margin-content-spacing` | `var(--c-sys-space-6)`      | `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top`                                                                                                  |
-| `--c-timeline-horizontal-margin-line-left`       | `var(--c-sys-space-3)`      | `inset-inline-start`                                                                                                                                            |
-| `--c-timeline-horizontal-margin-line-right`      | `var(--c-sys-space-2)`      | `inset-inline-end`                                                                                                                                              |
-| `--c-timeline-item-min-height`                   | `78px`                      | `min-height`                                                                                                                                                    |
-| `--c-timeline-label-relative-horizontal-margin`  | `var(--c-size-13)`          | `margin-bottom`, `margin-top`                                                                                                                                   |
-| `--c-timeline-label-relative-margin`             | `var(--c-size-25)`          | `margin-left`, `margin-right`                                                                                                                                   |
-| `--c-timeline-label-relative-max-width`          | `var(--c-size-25)`          | `max-width`                                                                                                                                                     |
-| `--c-timeline-label-text-color`                  | `var(--c-color-text-3)`     | `color`                                                                                                                                                         |
-| `--c-timeline-line-background-color`             | `var(--c-color-neutral-3)`  | `border-color`                                                                                                                                                  |
-| `--c-timeline-size-line-width`                   | `var(--c-sys-border-width)` | `border-left-width`, `border-top-width`, `height`, `width`                                                                                                      |
-| `--c-timeline-vertical-margin-content-bottom`    | `var(--c-sys-space-2)`      | `margin-bottom`                                                                                                                                                 |
-| `--c-timeline-vertical-margin-content-left`      | `var(--c-sys-space-6)`      | `margin-left`, `margin-right`, `padding-left`, `padding-right`                                                                                                  |
-| `--c-timeline-vertical-margin-line-bottom`       | `var(--c-sys-space-2)`      | `bottom`                                                                                                                                                        |
-| `--c-timeline-vertical-margin-line-top`          | `var(--c-sys-space-2)`      | `top`                                                                                                                                                           |
+| Variable                                         | Default / condition                   | Affected styles                                                                                                                                                 |
+| ------------------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--c-timeline-alternate-horizontal-min-height`   | `var(--c-size-50)`                    | `min-height`                                                                                                                                                    |
+| `--c-timeline-content-text-color`                | `var(--c-sys-color-content-primary)`  | `color`                                                                                                                                                         |
+| `--c-timeline-dot-background-color`              | `var(--c-primary-6)`                  | `background-color`, `border`, `color`                                                                                                                           |
+| `--c-timeline-dot-background-color-hollow`       | `var(--c-sys-color-surface-default)`  | `background-color`                                                                                                                                              |
+| `--c-timeline-dot-border-radius`                 | `50%`                                 | `border-radius`                                                                                                                                                 |
+| `--c-timeline-dot-border-width-hollow`           | `var(--c-border-width-2)`             | `border`                                                                                                                                                        |
+| `--c-timeline-dot-width`                         | `var(--c-sys-space-3)`                | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
+| `--c-timeline-content-font-size`                 | `var(--c-sys-font-size-md)`           | `bottom`, `font-size`, `height`, `line-height`, `top`                                                                                                           |
+| `--c-timeline-label-font-size`                   | `var(--c-sys-font-size-xs)`           | `font-size`                                                                                                                                                     |
+| `--c-timeline-horizontal-dot-content-height`     | `var(--c-sys-space-3)`                | `height`, `line-height`                                                                                                                                         |
+| `--c-timeline-horizontal-margin-content-spacing` | `var(--c-sys-space-6)`                | `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top`                                                                                                  |
+| `--c-timeline-horizontal-margin-line-left`       | `var(--c-sys-space-3)`                | `inset-inline-start`                                                                                                                                            |
+| `--c-timeline-horizontal-margin-line-right`      | `var(--c-sys-space-2)`                | `inset-inline-end`                                                                                                                                              |
+| `--c-timeline-item-min-height`                   | `78px`                                | `min-height`                                                                                                                                                    |
+| `--c-timeline-label-relative-horizontal-margin`  | `var(--c-size-13)`                    | `margin-bottom`, `margin-top`                                                                                                                                   |
+| `--c-timeline-label-relative-margin`             | `var(--c-size-25)`                    | `margin-left`, `margin-right`                                                                                                                                   |
+| `--c-timeline-label-relative-max-width`          | `var(--c-size-25)`                    | `max-width`                                                                                                                                                     |
+| `--c-timeline-label-text-color`                  | `var(--c-sys-color-content-tertiary)` | `color`                                                                                                                                                         |
+| `--c-timeline-line-background-color`             | `var(--c-color-neutral-3)`            | `border-color`                                                                                                                                                  |
+| `--c-timeline-size-line-width`                   | `var(--c-sys-border-width)`           | `border-left-width`, `border-top-width`, `height`, `width`                                                                                                      |
+| `--c-timeline-vertical-margin-content-bottom`    | `var(--c-sys-space-2)`                | `margin-bottom`                                                                                                                                                 |
+| `--c-timeline-vertical-margin-content-left`      | `var(--c-sys-space-6)`                | `margin-left`, `margin-right`, `padding-left`, `padding-right`                                                                                                  |
+| `--c-timeline-vertical-margin-line-bottom`       | `var(--c-sys-space-2)`                | `bottom`                                                                                                                                                        |
+| `--c-timeline-vertical-margin-line-top`          | `var(--c-sys-space-2)`                | `top`                                                                                                                                                           |
 
 </div>
 
@@ -164,7 +164,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-timeline-content-text-color: var(--c-color-text-1);
+  --c-timeline-content-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

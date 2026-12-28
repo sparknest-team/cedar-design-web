@@ -71,11 +71,11 @@ function getColors(options: PresetCedarOptions = {}) {
   if (!colors) return
 
   const defaults: Omit<PresetCedarColors, 'body' | 'disabled'> = {
-    primary: 'var(--c-color-primary)',
-    info: 'var(--c-color-info)',
-    warning: 'var(--c-color-warning)',
-    danger: 'var(--c-color-danger)',
-    success: 'var(--c-color-success)',
+    primary: 'var(--c-sys-color-action-primary)',
+    info: 'var(--c-sys-color-status-info)',
+    warning: 'var(--c-sys-color-status-warning)',
+    danger: 'var(--c-sys-color-status-danger)',
+    success: 'var(--c-sys-color-status-success)',
     accent: 'var(--c-sys-color-accent)',
     surface: 'var(--c-sys-color-surface-default)',
     'surface-raised': 'var(--c-sys-color-surface-raised)',
@@ -94,13 +94,15 @@ function getColors(options: PresetCedarOptions = {}) {
 function getDisabled(options: PresetCedarOptions = {}) {
   const { colors = true } = options
   if (!colors) return
-  return colors === true ? 'var(--c-color-disabled)' : (colors.disabled ?? 'var(--c-color-disabled)')
+  return colors === true
+    ? 'var(--c-sys-color-surface-disabled)'
+    : (colors.disabled ?? 'var(--c-sys-color-surface-disabled)')
 }
 
 function getBody(options: PresetCedarOptions = {}) {
   const { colors = true } = options
   if (!colors) return
-  return colors === true ? 'var(--c-color-body)' : (colors.body ?? 'var(--c-color-body)')
+  return colors === true ? 'var(--c-sys-color-surface-page)' : (colors.body ?? 'var(--c-sys-color-surface-page)')
 }
 
 export function presetCedar(options: PresetCedarOptions = {}): Preset[] {
@@ -129,9 +131,9 @@ export function presetCedar(options: PresetCedarOptions = {}): Preset[] {
           md: 'var(--c-sys-radius-md)',
           lg: 'var(--c-sys-radius-lg)',
           pill: 'var(--c-sys-radius-pill)',
-          control: 'var(--c-sys-control-radius)',
-          popup: 'var(--c-sys-popup-radius)',
-          card: 'var(--c-sys-surface-card-radius)',
+          control: 'var(--c-sys-control-border-radius)',
+          popup: 'var(--c-sys-popup-border-radius)',
+          card: 'var(--c-sys-surface-card-border-radius)',
         },
       },
       rules,

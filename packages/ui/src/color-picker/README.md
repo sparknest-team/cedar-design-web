@@ -119,7 +119,7 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 | `--c-color-picker-control-bar-height` | `14px` | `height` |
 | `--c-color-picker-control-bar-width` | `182px` | `width` |
 | `--c-color-picker-error-color` | `var(--c-sys-color-status-danger)` | 组件样式 |
-| `--c-color-picker-input-background-color` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-color-picker-input-background-color` | `var(--c-sys-color-fill-subtle)` | `background-color` |
 | `--c-color-picker-input-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-color-picker-input-size-lg-padding` | `calc((var(--c-field-size-lg-height) - var(--c-color-picker-preview-size-lg)) / 2) var(--c-sys-space-3)` | `padding` |
 | `--c-color-picker-input-size-md-padding` | `calc((var(--c-field-size-md-height) - var(--c-color-picker-preview-size-md)) / 2) var(--c-sys-space-2)` | `padding` |
@@ -131,15 +131,15 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 | `--c-color-picker-palette-height` | `178px` | `height` |
 | `--c-color-picker-panel-affix-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-color-picker-panel-alpha-input-width` | `52px` | `width` |
-| `--c-color-picker-panel-background-color` | `var(--c-color-bg-1)` | `background-color` |
+| `--c-color-picker-panel-background-color` | `var(--c-sys-color-surface-page)` | `background-color` |
 | `--c-color-picker-panel-block-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-color-picker-panel-block-margin` | `var(--c-sys-space-5)` | `margin` |
 | `--c-color-picker-panel-block-size` | `var(--c-size-4)` | `height`, `width` |
-| `--c-color-picker-panel-border-color` | `var(--c-color-border-2)` | `border`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--c-color-picker-panel-border-color` | `var(--c-sys-color-border-default)` | `border`, `border-inline-end`, `border-inline-start`, `border-top` |
 | `--c-color-picker-panel-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-color-picker-panel-box-shadow` | `var(--c-sys-shadow-md)` | `box-shadow` |
 | `--c-color-picker-panel-checker-size` | `var(--c-sys-space-4)` | `background-size` |
-| `--c-color-picker-panel-colors-empty-margin-y` | `var(--c-sys-space-8)` | `margin` |
+| `--c-color-picker-panel-colors-empty-margin-vertical` | `var(--c-sys-space-8)` | `margin` |
 | `--c-color-picker-panel-colors-list-margin` | `calc(-1 * var(--c-sys-space-4)) calc(-1 * var(--c-sys-space-2)) 0` | `margin` |
 | `--c-color-picker-panel-colors-section-margin-top` | `var(--c-sys-space-8)` | `margin-top` |
 | `--c-color-picker-panel-colors-wrapper-margin-top` | `var(--c-sys-space-6)` | `margin-top` |
@@ -154,7 +154,7 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 | `--c-color-picker-panel-section-title-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-color-picker-panel-section-title-font-weight` | `var(--c-sys-font-weight-regular)` | `font-weight` |
 | `--c-color-picker-panel-width` | `260px` | `width` |
-| `--c-color-picker-preview-border-color` | `var(--c-color-border-2)` | `border` |
+| `--c-color-picker-preview-border-color` | `var(--c-sys-color-border-default)` | `border` |
 | `--c-color-picker-preview-border-size` | `var(--c-sys-border-width)` | `border` |
 | `--c-color-picker-preview-size-lg` | `26px` | `height`, `padding`, `width` |
 | `--c-color-picker-preview-size-md` | `var(--c-size-6)` | `height`, `padding`, `width` |
@@ -168,8 +168,8 @@ import { ColorPicker, type ColorPickerProps, type ColorPickerInstance } from '@c
 | `--c-color-picker-status-success-color` | `var(--c-sys-color-status-success)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
 | `--c-color-picker-status-tertiary-color` | `var(--c-sys-color-content-tertiary)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
 | `--c-color-picker-status-warning-color` | `var(--c-sys-color-status-warning)` | `background-color`, `border-bottom`, `border-color`, `box-shadow` |
-| `--c-color-picker-value-font-color` | `var(--c-color-text-1)` | `color` |
-| `--c-color-picker-value-font-color-disabled` | `var(--c-color-text-4)` | `color` |
+| `--c-color-picker-value-font-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-color-picker-value-font-color-disabled` | `var(--c-sys-color-content-decorative)` | `color` |
 | `--c-color-picker-value-font-size` | `var(--c-field-size-md-font-size)` | `font-size` |
 | `--c-color-picker-value-margin-left` | `var(--c-sys-space-2)` | `margin-inline-start` |
 

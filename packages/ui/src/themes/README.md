@@ -74,7 +74,7 @@ Cedar 将控件圆角拆分为三层正交职责，使品牌皮肤切换与局�
 | 层级 | 示例 | 职责与覆盖约束 |
 | --- | --- | --- |
 | 品牌与语义色阶 | `--c-primary-1…10`、`--c-sys-color-content-primary`、`--c-sys-color-accent` | 构建品牌色板、通用文字／表面语义及跨控件交互强调色 |
-| 共享组件原型 | `--c-sys-popup-radius`、`--c-sys-popup-shadow`、`--c-sys-option-radius`、`--c-sys-control-radius`、`--c-sys-surface-card-radius` | **一行全局联动**所有下拉弹层、Popover、列表选项、卡片容器及内部共享编辑面板，无需逐个组件重复书写 |
+| 共享组件原型 | `--c-sys-popup-border-radius`、`--c-sys-popup-shadow`、`--c-sys-option-border-radius`、`--c-sys-control-border-radius`、`--c-sys-surface-card-border-radius` | **一行全局联动**所有下拉弹层、Popover、列表选项、卡片容器及内部共享编辑面板，无需逐个组件重复书写 |
 | 公开组件变量 | `--c-button-border-radius`、`--c-dialog-background-color`、`--c-field-border-radius` | 定向定制单个组件或输入外壳外观 |
 | 内部实现变量 | `--c-internal-*` 及私有 `_components/*` 寄存器 | **严禁覆盖**：用于内部状态寄存器、父子节点联动计算与 JS 测量传参，`StyleVars` 类型与契约检查均会拦截 |
 
@@ -118,11 +118,11 @@ import { Themes } from '@cedar-design/ui-vue'
 | `--c-brand-1` … `--c-brand-10` | Brand 色阶 |
 | `--c-success-*` / `--c-danger-*` / `--c-warning-*` / `--c-link-*` | 功能色阶 |
 | `--c-gray-1` … `--c-gray-10` | 中性色阶 |
-| `--c-color-text-1` … `--c-color-text-4` | 文本语义（`c-text-1` … `c-text-4`） |
-| `--c-color-bg-1` … `--c-color-bg-5` | 背景语义 |
-| `--c-color-fill-1` … `--c-color-fill-4` | 填充语义 |
-| `--c-color-border-1` … `--c-color-border-4` | 边框语义 |
-| `--c-color-scheme` / `--c-color-body` / `--c-color-text` | 主题切换 / body |
+| `--c-sys-color-content-primary` … `--c-sys-color-content-decorative` | 文本语义（`c-content-primary` … `c-content-decorative`） |
+| `--c-sys-color-surface-page` … `--c-sys-color-surface-overlay` | 背景语义 |
+| `--c-sys-color-surface-muted` … `--c-sys-color-fill-strong` | 填充语义 |
+| `--c-sys-color-border-subtle` … `--c-sys-color-border-strong` | 边框语义 |
+| `--c-color-scheme` / `--c-sys-color-surface-page` / `--c-sys-color-content-primary` | 主题切换 / body |
 
 完整色阶见 [色板 Palette](/guide/style/palette/)，语义工具类见 [颜色 Color](/guide/style/color/)。
 

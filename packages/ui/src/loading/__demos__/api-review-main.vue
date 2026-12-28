@@ -7,7 +7,7 @@ import __apiReviewRawConfig from './api-review.config.json'
 <template>
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
     <c-space align="center" justify="space-between">
-      <c-loading color="var(--c-color-info)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <c-loading color="var(--c-sys-color-status-info)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -22,7 +22,11 @@ import __apiReviewRawConfig from './api-review.config.json'
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></c-loading>
-      <c-loading type="cube" color="var(--c-color-success)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <c-loading
+        type="cube"
+        color="var(--c-sys-color-status-success)"
+        v-bind="__apiReview.bindings"
+        v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -37,7 +41,11 @@ import __apiReviewRawConfig from './api-review.config.json'
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></c-loading>
-      <c-loading type="wave" color="var(--c-color-warning)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <c-loading
+        type="wave"
+        color="var(--c-sys-color-status-warning)"
+        v-bind="__apiReview.bindings"
+        v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -52,7 +60,11 @@ import __apiReviewRawConfig from './api-review.config.json'
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></c-loading>
-      <c-loading type="rect" color="var(--c-color-danger)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <c-loading
+        type="rect"
+        color="var(--c-sys-color-status-danger)"
+        v-bind="__apiReview.bindings"
+        v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -69,7 +81,7 @@ import __apiReviewRawConfig from './api-review.config.json'
       ></c-loading>
       <c-loading
         type="disappear"
-        color="var(--c-color-text-disabled)"
+        color="var(--c-sys-color-content-disabled)"
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"

@@ -1,9 +1,6 @@
 <template>
   <div class="demo-comparison">
-    <section
-      class="demo-comparison-case demo-comparison-case--1"
-      data-comparison-scene="group"
-    >
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="group">
       <h4>头像组</h4>
       <c-space direction="column" :size="24">
         <c-space direction="column" :size="8">
@@ -55,10 +52,7 @@
       </c-space>
     </section>
 
-    <section
-      class="demo-comparison-case demo-comparison-case--2"
-      data-comparison-scene="group-vertical"
-    >
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="group-vertical">
       <h4>纵向头像组</h4>
       <c-space align="flex-end" :size="32" wrap>
         <c-space direction="column" :size="8">
@@ -101,13 +95,13 @@
 
 .demo-comparison-case--1 {
   .label {
-    color: var(--c-color-text-3);
+    color: var(--c-sys-color-content-tertiary);
     font-size: var(--c-font-size-sm);
   }
 }
 .demo-comparison-case--2 {
   .label {
-    color: var(--c-color-text-3);
+    color: var(--c-sys-color-content-tertiary);
     font-size: var(--c-font-size-sm);
   }
 }

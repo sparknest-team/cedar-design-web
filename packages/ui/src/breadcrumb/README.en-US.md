@@ -150,24 +150,24 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                     | Default / condition                                 | Affected styles                          |
 | -------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
 | `--c-breadcrumb-background-color`            | `transparent`                                       | `background-color`                       |
-| `--c-breadcrumb-background-color-hover`      | `var(--c-color-fill-2)`                             | `background-color`                       |
-| `--c-breadcrumb-dropdown-icon`               | `var(--c-color-text-2)`                             | `color`                                  |
+| `--c-breadcrumb-background-color-hover`      | `var(--c-sys-color-fill-subtle)`                    | `background-color`                       |
+| `--c-breadcrumb-dropdown-icon`               | `var(--c-sys-color-content-secondary)`              | `color`                                  |
 | `--c-breadcrumb-font-weight-active`          | `var(--c-sys-font-weight-regular)`                  | `font-weight`                            |
-| `--c-breadcrumb-icon-color`                  | `var(--c-color-text-3)`                             | `color`                                  |
+| `--c-breadcrumb-icon-color`                  | `var(--c-sys-color-content-tertiary)`               | `color`                                  |
 | `--c-breadcrumb-link-text-color`             | `var(--c-sys-color-content-brand)`                  | `color`                                  |
 | `--c-breadcrumb-link-text-color-hover`       | `var(--c-sys-color-content-brand)`                  | `color`                                  |
 | `--c-breadcrumb-margin-dropdown-icon-left`   | `var(--c-sys-space-2)`                              | `margin-inline-start`                    |
 | `--c-breadcrumb-margin-separator-horizontal` | `var(--c-sys-space-2)`                              | `margin`                                 |
 | `--c-breadcrumb-padding-text-horizontal`     | `var(--c-sys-space-4)`                              | `margin`, `margin-inline-end`, `padding` |
-| `--c-breadcrumb-separator-color`             | `var(--c-color-text-4)`                             | `color`                                  |
+| `--c-breadcrumb-separator-color`             | `var(--c-sys-color-content-decorative)`             | `color`                                  |
 | `--c-breadcrumb-separator-font-size`         | `inherit`                                           | `font-size`                              |
 | `--c-breadcrumb-separator-margin`            | `0 var(--c-breadcrumb-margin-separator-horizontal)` | `margin`                                 |
 | `--c-breadcrumb-size-dropdown-icon`          | `var(--c-size-3)`                                   | `font-size`                              |
-| `--c-breadcrumb-size-font-size`              | `var(--c-sys-font-size-md)`                         | `font-size`                              |
+| `--c-breadcrumb-font-size`                   | `var(--c-sys-font-size-md)`                         | `font-size`                              |
 | `--c-breadcrumb-size-text-height`            | `var(--c-size-6)`                                   | `line-height`                            |
 | `--c-breadcrumb-text-border-radius-hover`    | `var(--c-sys-radius-sm)`                            | `border-radius`                          |
-| `--c-breadcrumb-text-color`                  | `var(--c-color-text-2)`                             | `color`                                  |
-| `--c-breadcrumb-text-color-active`           | `var(--c-color-text-1)`                             | `color`                                  |
+| `--c-breadcrumb-text-color`                  | `var(--c-sys-color-content-secondary)`              | `color`                                  |
+| `--c-breadcrumb-text-color-active`           | `var(--c-sys-color-content-primary)`                | `color`                                  |
 | `--c-breadcrumb-touch-target-size`           | `44px`                                              | `min-height`, `min-width`                |
 
 </div>
@@ -176,7 +176,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-breadcrumb-icon-color: var(--c-color-text-3);
+  --c-breadcrumb-icon-color: var(--c-sys-color-content-tertiary);
 }
 ```
 

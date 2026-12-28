@@ -32,7 +32,7 @@
       border-style: dashed;
     }
     &--dragover {
-      border-color: var(--c-upload-active-color);
+      border-color: var(--c-upload-color-active);
     }
     &[aria-disabled='true'] {
       opacity: var(--c-upload-disabled-opacity);
@@ -48,7 +48,7 @@
     gap: var(--c-upload-gap);
     border-radius: var(--c-upload-border-radius);
     &:hover {
-      background: var(--c-upload-hover-background-color);
+      background: var(--c-upload-background-color-hover);
     }
     &--error {
       color: var(--c-upload-error-color);
@@ -110,7 +110,7 @@
   &__progress {
     width: 100%;
     height: var(--c-upload-progress-height);
-    accent-color: var(--c-upload-active-color);
+    accent-color: var(--c-upload-color-active);
   }
   &--picture-card &__content {
     flex-direction: row;

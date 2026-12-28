@@ -15,7 +15,7 @@ const value = ref(new Date())
 <style scoped>
 .custom-title {
   margin: 0 8px;
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
   font-weight: 600;
 }
 </style>

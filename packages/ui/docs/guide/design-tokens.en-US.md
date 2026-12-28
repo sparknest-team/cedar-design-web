@@ -15,7 +15,7 @@ Cedar organizes colors, typography, spacing, border radius, motion, and z-index 
 
 | Layer | Naming pattern | Responsibility | Application guidance |
 | --- | --- | --- | --- |
-| Foundation / Reference | `--c-color-*`, `--c-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
+| Foundation / Reference | `--c-gray-*`, `--c-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
 | System | `--c-sys-{category}-{role}` | Cross-component semantic roles ("where and why it is used") | Override when customizing global or scoped themes |
 | Component | `--c-{component}-...` | Public customization entry points for a single component | **Preferred entry point for component-level styling** |
 | Internal | `--c-internal-{component}-...` | Private node coordination, runtime measurements, and implementation details | Private implementation details; external reliance is unsupported |
@@ -28,7 +28,7 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 ## Selection & Override Guidelines
 
 1. **Customize a single component or local section**: Override the public **Component Token** (such as `--c-dialog-background-color` or `--c-button-border-radius`) for a well-bounded change.
-2. **Customize a shared structural family (all floating popups, dropdown options, or internal editing panels)**: Override the corresponding **System Archetype Token** (such as `--c-sys-popup-radius`, `--c-sys-option-radius`, or `--c-sys-color-accent`) or shared `--c-field-*` token so public components and shared internal sub-panels update together in a single line.
+2. **Customize a shared structural family (all floating popups, dropdown options, or internal editing panels)**: Override the corresponding **System Archetype Token** (such as `--c-sys-popup-border-radius`, `--c-sys-option-border-radius`, or `--c-sys-color-accent`) or shared `--c-field-*` token so public components and shared internal sub-panels update together in a single line.
 3. **Switch brand presets or light/dark mode**: Wrap the app or subtree with `ThemeProvider`, or override **System Tokens** (such as `--c-sys-color-surface-raised`) at the theme level.
 4. **Respect internal implementation boundaries & paired contrast**: Never override `--c-internal-*` state registers, parent–child layout math, or JS measurement channels (rejected by both `StyleVars` TypeScript types and theme contract gates). Whenever you customize a surface background, verify text, icon, border, and hover/focus state contrast together.
 
@@ -41,8 +41,8 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 /* Update floating panels and option corners globally in a custom theme scope */
 [data-theme='warm'] {
   --c-sys-color-surface-raised: #fff8ef;
-  --c-sys-popup-radius: 12px;
-  --c-sys-option-radius: 6px;
+  --c-sys-popup-border-radius: 12px;
+  --c-sys-option-border-radius: 6px;
 }
 ```
 
@@ -52,18 +52,23 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 
 | Variable | Default mapping | Intended use |
 | --- | --- | --- |
-| `--c-sys-color-surface-page` | `var(--c-color-bg-1)` | Application page background; not used for modal panels. |
-| `--c-sys-color-surface-default` | `var(--c-color-bg-2)` | Cards, standard containers, and ordinary content surfaces. |
-| `--c-sys-color-surface-raised` | `var(--c-color-bg-3)` | Elevated panels above page content, such as Dialog and Drawer. |
-| `--c-sys-color-surface-overlay` | `var(--c-color-bg-5)` | Floating dropdown menus and Popover surfaces (not backdrops). |
-| `--c-sys-color-surface-muted` | `var(--c-color-fill-1)` | Subtle filled containers and default `filled` form controls. |
+| `--c-sys-color-surface-page` | `#ffffff / dark: #17171a` | Application page background; not used for modal panels. |
+| `--c-sys-color-surface-default` | `#ffffff / dark: #232324` | Cards, standard containers, and ordinary content surfaces. |
+| `--c-sys-color-surface-raised` | `#ffffff / dark: #2a2a2b` | Elevated panels above page content, such as Dialog and Drawer. |
+| `--c-sys-color-surface-elevated` | `#ffffff / dark: #313132` | Higher-elevation surface tier above raised containers for nested panels and dark-mode depth. |
+| `--c-sys-color-surface-overlay` | `#ffffff / dark: #373739` | Floating dropdown menus and Popover surfaces (not backdrops). |
+| `--c-sys-color-surface-muted` | `var(--c-gray-1) / dark: rgba(255, 255, 255, 0.04)` | Subtle filled containers and default `filled` form controls. |
+| `--c-sys-color-surface-disabled` | `var(--c-gray-3) / dark: rgba(255, 255, 255, 0.08)` | Background surface for disabled controls and non-interactive regions. |
+| `--c-sys-color-fill-subtle` | `var(--c-gray-2) / dark: rgba(255, 255, 255, 0.08)` | Subtle neutral fill for light hover states, secondary chips, and soft blocks. |
+| `--c-sys-color-fill-default` | `var(--c-gray-3) / dark: rgba(255, 255, 255, 0.12)` | Standard neutral fill for tracks, skeleton blocks, and default interactive fills. |
+| `--c-sys-color-fill-strong` | `var(--c-gray-4) / dark: rgba(255, 255, 255, 0.16)` | Strong neutral fill for high-emphasis neutral badges and avatar placeholders. |
 | `--c-sys-color-surface-tooltip` | `#373739` | Dark compact tooltip surface across both light and dark modes; pair with `content-on-dark`. |
 | `--c-sys-color-scrim` | `rgba(0, 0, 0, 0.6)` | Translucent backdrop behind Dialog, Drawer, and other modals. |
-| `--c-sys-color-content-primary` | `var(--c-color-text-1)` | Headings, primary body text, and primary icons on ordinary surfaces. |
-| `--c-sys-color-content-secondary` | `var(--c-color-text-2)` | Supporting descriptions, secondary actions, and Divider labels. |
-| `--c-sys-color-content-tertiary` | `var(--c-color-text-3)` | Placeholders and low-emphasis helper copy. |
-| `--c-sys-color-content-decorative` | `var(--c-color-text-4)` | Non-text decorative graphics such as Empty illustrations; never for readable copy. |
-| `--c-sys-color-content-disabled` | `var(--c-color-text-disabled)` | Disabled text and icons. |
+| `--c-sys-color-content-primary` | `var(--c-gray-10) / dark: rgba(255, 255, 255, 0.9)` | Headings, primary body text, and primary icons on ordinary surfaces. |
+| `--c-sys-color-content-secondary` | `var(--c-gray-8) / dark: rgba(255, 255, 255, 0.7)` | Supporting descriptions, secondary actions, and Divider labels. |
+| `--c-sys-color-content-tertiary` | `var(--c-gray-6) / dark: rgba(255, 255, 255, 0.5)` | Placeholders and low-emphasis helper copy. |
+| `--c-sys-color-content-decorative` | `var(--c-gray-4) / dark: rgba(255, 255, 255, 0.3)` | Non-text decorative graphics such as Empty illustrations; never for readable copy. |
+| `--c-sys-color-content-disabled` | `var(--c-gray-5) / dark: rgba(255, 255, 255, 0.3)` | Disabled text and icons. |
 | `--c-sys-color-content-on-dark` | `var(--c-color-white)` | High-contrast light foreground on **known dark surfaces**. |
 | `--c-sys-color-content-on-bright` | `var(--c-color-black)` | Dark foreground on **known bright surfaces**, remaining dark in dark mode. |
 | `--c-sys-color-content-brand` | `var(--c-sys-color-action-primary)` | Brand-colored text, icons, and matching outlines on neutral surfaces. |
@@ -71,19 +76,20 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 | `--c-sys-color-content-success` | `var(--c-sys-color-status-success)` | Success text, icons, and matching outlines on neutral surfaces. |
 | `--c-sys-color-content-warning` | `var(--c-sys-color-status-warning)` | Warning text, icons, and matching outlines on neutral surfaces. |
 | `--c-sys-color-content-danger` | `var(--c-sys-color-status-danger)` | Danger text, icons, and matching outlines on neutral surfaces. |
-| `--c-sys-color-border-subtle` | `var(--c-color-border-1)` | Subtle dividers and low-emphasis boundaries. |
-| `--c-sys-color-border-default` | `var(--c-color-border-2)` | Standard control borders and dividers. |
-| `--c-sys-color-border-strong` | `var(--c-color-border-4)` | Hover or emphasized control borders. |
-| `--c-sys-color-action-primary` | `var(--c-color-primary)` | Primary action button fills and primary CTA surfaces. |
+| `--c-sys-color-border-subtle` | `var(--c-gray-2) / dark: rgba(255, 255, 255, 0.08)` | Subtle dividers and low-emphasis boundaries. |
+| `--c-sys-color-border-default` | `var(--c-gray-3) / dark: rgba(255, 255, 255, 0.12)` | Standard control borders and dividers. |
+| `--c-sys-color-border-emphasis` | `var(--c-gray-4) / dark: rgba(255, 255, 255, 0.2)` | Emphasized border color for hovered controls and medium-contrast boundaries. |
+| `--c-sys-color-border-strong` | `var(--c-gray-6) / dark: rgba(255, 255, 255, 0.3)` | Hover or emphasized control borders. |
+| `--c-sys-color-action-primary` | `var(--c-primary-6)` | Primary action button fills and primary CTA surfaces. |
 | `--c-sys-color-accent` | `var(--c-sys-color-action-primary)` | Shared interactive selection, checkbox/radio, slider, focus-ring, and temporal active accent (can be decoupled from primary CTA fills). |
 | `--c-sys-color-content-accent` | `var(--c-sys-color-accent)` | Accent-colored foreground text, active items, and matching borders on neutral surfaces. |
 | `--c-sys-color-content-on-action` | `var(--c-sys-color-content-on-dark)` | Contrasting foreground on `action-primary` solid surfaces. |
 | `--c-sys-color-content-on-accent` | `var(--c-sys-color-content-on-dark)` | Contrasting foreground on `accent` solid surfaces. |
-| `--c-sys-color-status-info` | `var(--c-color-info)` | Info solid fills and status emphasis. |
-| `--c-sys-color-status-success` | `var(--c-color-success)` | Success solid fills and status emphasis. |
-| `--c-sys-color-status-warning` | `var(--c-color-warning)` | Warning solid fills and status emphasis. |
-| `--c-sys-color-status-danger` | `var(--c-color-danger)` | Danger solid fills and status emphasis. |
-| `--c-sys-color-state-hover` | `var(--c-color-fill-2)` | Neutral control hover feedback surface. |
+| `--c-sys-color-status-info` | `var(--c-info-6)` | Info solid fills and status emphasis. |
+| `--c-sys-color-status-success` | `var(--c-success-6)` | Success solid fills and status emphasis. |
+| `--c-sys-color-status-warning` | `var(--c-warning-6)` | Warning solid fills and status emphasis. |
+| `--c-sys-color-status-danger` | `var(--c-danger-6)` | Danger solid fills and status emphasis. |
+| `--c-sys-color-state-hover` | `var(--c-sys-color-fill-subtle)` | Neutral control hover feedback surface. |
 | `--c-sys-color-state-selected` | `var(--c-color-primary-light-1)` | Brand-tinted selected item surface. |
 
 ### Spacing, Radius, Typography, Motion, Layering & Control Height
@@ -109,16 +115,16 @@ Override a single archetype token on `ThemeProvider` to restyle an entire struct
 
 | Variable | Default mapping | Linked surfaces & purpose |
 | --- | --- | --- |
-| `--c-sys-control-radius` | `var(--c-sys-radius-md)` | Base corner radius for inputs, field triggers, and selection tags. |
+| `--c-sys-control-border-radius` | `var(--c-sys-radius-md)` | Base corner radius for inputs, field triggers, and selection tags. |
 | `--c-sys-control-border-width` | `var(--c-sys-border-width)` | Default border thickness for form controls and triggers. |
-| `--c-sys-popup-radius` | `var(--c-sys-radius-md)` | Shared corner radius for dropdown panels, Popover, multi-select selected-options popups, and field presentation panels. |
+| `--c-sys-popup-border-radius` | `var(--c-sys-radius-md)` | Shared corner radius for dropdown panels, Popover, multi-select selected-options popups, and field presentation panels. |
 | `--c-sys-popup-border-color` | `var(--c-sys-color-border-subtle)` | Shared border color for floating popups and internal editing panels. |
 | `--c-sys-popup-border-width` | `var(--c-sys-border-width)` | Shared border width for popup panels. |
 | `--c-sys-popup-shadow` | `var(--c-sys-shadow-md)` | Shared box-shadow for dropdown panels, popups, and expanded editing panels. |
-| `--c-sys-option-radius` | `var(--c-sys-radius-sm)` | Shared corner radius for dropdown items, select options, selected-option rows, and calendar cells. |
-| `--c-sys-option-background-hover` | `var(--c-sys-color-state-hover)` | Shared hover feedback background for list options and internal action buttons. |
-| `--c-sys-option-background-selected` | `var(--c-sys-color-state-selected)` | Shared selected fill for active list options and items. |
-| `--c-sys-surface-card-radius` | `var(--c-sys-radius-md)` | Shared corner radius for Card, Collapse, and card-like containers. |
+| `--c-sys-option-border-radius` | `var(--c-sys-radius-sm)` | Shared corner radius for dropdown items, select options, selected-option rows, and calendar cells. |
+| `--c-sys-option-background-color-hover` | `var(--c-sys-color-state-hover)` | Shared hover feedback background for list options and internal action buttons. |
+| `--c-sys-option-background-color-selected` | `var(--c-sys-color-state-selected)` | Shared selected fill for active list options and items. |
+| `--c-sys-surface-card-border-radius` | `var(--c-sys-radius-md)` | Shared corner radius for Card, Collapse, and card-like containers. |
 | `--c-sys-surface-card-border-color` | `var(--c-sys-color-border-default)` | Default border color for card containers. |
 | `--c-sys-surface-card-border-width` | `var(--c-sys-border-width)` | Default border width for card containers. |
 | `--c-sys-surface-card-shadow` | `none` | Default shadow for card containers. |

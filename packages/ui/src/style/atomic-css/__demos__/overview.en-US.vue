@@ -32,7 +32,7 @@ const data = [
   },
   {
     kind: 'Fixed Utilities',
-    example: 'c-text-1 / c-fill-1',
+    example: 'c-content-primary / c-surface-muted',
     note: 'utilities Semantic color without Uno/TW',
   },
 ]

@@ -59,15 +59,15 @@ UnoCSS 和 Tailwind **二选一配置**，但组件里的类名完全相同。�
 
 主题色 key 使用无前缀语义名，最终生成的 utility 统一带 `c-` 前缀。
 
-| Theme key  | CSS 变量             | 背景            | 文字              | 边框颜色           |
-| ---------- | -------------------- | --------------- | ----------------- | ------------------ |
-| `body`     | `--c-color-body`     | `c-bg-body`     | —                 | —                  |
-| `primary`  | `--c-color-primary`  | `c-bg-primary`  | `c-text-primary`  | `c-border-primary` |
-| `info`     | `--c-color-info`     | `c-bg-info`     | `c-text-info`     | `c-border-info`    |
-| `success`  | `--c-color-success`  | `c-bg-success`  | `c-text-success`  | `c-border-success` |
-| `warning`  | `--c-color-warning`  | `c-bg-warning`  | `c-text-warning`  | `c-border-warning` |
-| `danger`   | `--c-color-danger`   | `c-bg-danger`   | `c-text-danger`   | `c-border-danger`  |
-| `disabled` | `--c-color-disabled` | `c-bg-disabled` | `c-text-disabled` | —                  |
+| Theme key  | CSS 变量                         | 背景            | 文字              | 边框颜色           |
+| ---------- | -------------------------------- | --------------- | ----------------- | ------------------ |
+| `body`     | `--c-sys-color-surface-page`     | `c-bg-body`     | —                 | —                  |
+| `primary`  | `--c-sys-color-action-primary`   | `c-bg-primary`  | `c-text-primary`  | `c-border-primary` |
+| `info`     | `--c-sys-color-status-info`      | `c-bg-info`     | `c-text-info`     | `c-border-info`    |
+| `success`  | `--c-sys-color-status-success`   | `c-bg-success`  | `c-text-success`  | `c-border-success` |
+| `warning`  | `--c-sys-color-status-warning`   | `c-bg-warning`  | `c-text-warning`  | `c-border-warning` |
+| `danger`   | `--c-sys-color-status-danger`    | `c-bg-danger`   | `c-text-danger`   | `c-border-danger`  |
+| `disabled` | `--c-sys-color-surface-disabled` | `c-bg-disabled` | `c-text-disabled` | —                  |
 
 颜色类只设置对应的颜色属性。比如 `c-border-primary` 只设置 `border-color`，需要和边框宽度类一起使用：
 
@@ -102,7 +102,7 @@ UnoCSS / Tailwind 只扫描源码中完整出现的类名。不要用 `c-bg-${st
 | md   | `--c-font-size-md` | `c-text-md`         |
 | lg   | `--c-font-size-lg` | `c-text-lg`         |
 
-> 两套引擎使用同一套类名。不要与固定工具类语义色 `c-text-1…4` 混淆。
+> 两套引擎使用同一套类名。不要与固定工具类语义色 `c-content-primary…4` 混淆。
 
 <demo src="./__demos__/font-size.vue"></demo>
 

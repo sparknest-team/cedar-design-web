@@ -1,18 +1,14 @@
 <template>
   <div class="starter-card">
     <div class="starter-title">第一张原子化卡片</div>
-    <div class="starter-description">
-      组合小类完成布局，不需要另外写组件样式。
-    </div>
+    <div class="starter-description">组合小类完成布局，不需要另外写组件样式。</div>
 
     <div class="starter-row">
       <span class="starter-tag">c-flex c-items-center c-gap-8</span>
       <span class="starter-status">Success</span>
     </div>
 
-    <c-button class="starter-button"
-      >c-bg-primary · hover:c-opacity-80</c-button
-    >
+    <c-button class="starter-button">c-bg-primary · hover:c-opacity-80</c-button>
   </div>
 </template>
 
@@ -24,19 +20,19 @@
   gap: 12px;
   max-width: 420px;
   padding: 16px;
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
   border-radius: 8px;
-  background: var(--c-color-body);
+  background: var(--c-sys-color-surface-page);
 }
 
 .starter-title {
-  color: var(--c-color-primary);
+  color: var(--c-sys-color-action-primary);
   font-size: var(--c-font-size-lg);
   font-weight: 600;
 }
 
 .starter-description {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 
 .starter-row {
@@ -46,17 +42,17 @@
   gap: 8px;
   padding: 12px;
   border-radius: 6px;
-  background: var(--c-color-fill-2);
+  background: var(--c-sys-color-fill-subtle);
 }
 
 .starter-tag {
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
   font-family: monospace;
   font-size: 12px;
 }
 
 .starter-status {
-  color: var(--c-color-success);
+  color: var(--c-sys-color-status-success);
 }
 
 .starter-button {
@@ -64,7 +60,7 @@
   border: 0;
   border-radius: 6px;
   color: #fff;
-  background: var(--c-color-primary);
+  background: var(--c-sys-color-action-primary);
   cursor: pointer;
   transition: opacity 0.2s;
 }

@@ -251,7 +251,7 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-input-tag-default-text-color` | `var(--c-sys-color-content-primary)` | `color` |
-| `--c-input-tag-disabled-text-color` | `var(--c-sys-color-content-disabled)` | `color` |
+| `--c-input-tag-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `color` |
 | `--c-input-tag-padding-horizontal` | `4px` | `padding-inline-end`, `padding-inline-start` |
 | `--c-input-tag-size-lg-font-size` | `14px` | `font-size` |
 | `--c-input-tag-size-lg-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
@@ -269,14 +269,14 @@ Cedar 使用 edit-mode="click" / "dblclick" 在字段附近打开编辑浮层，
 | `--c-input-tag-size-xs-padding-vertical` | `0px` | `padding-bottom`, `padding-top` |
 | `--c-input-tag-size-xs-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
 | `--c-input-tag-tag-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
-| `--c-input-tag-tag-disabled-background-color` | `var(--c-sys-color-state-hover)` | `background-color` |
-| `--c-input-tag-tag-focus-background-color` | `var(--c-sys-color-state-hover)` | 组件样式 |
-| `--c-input-tag-tag-border-color` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-disabled-border-color` | `var(--c-color-fill-3)` | `border-color` |
-| `--c-input-tag-tag-focus-border-color` | `var(--c-sys-color-state-hover)` | 组件样式 |
+| `--c-input-tag-tag-background-color-disabled` | `var(--c-sys-color-state-hover)` | `background-color` |
+| `--c-input-tag-tag-background-color-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
+| `--c-input-tag-tag-border-color` | `var(--c-sys-color-fill-default)` | `border-color` |
+| `--c-input-tag-tag-border-color-disabled` | `var(--c-sys-color-fill-default)` | `border-color` |
+| `--c-input-tag-tag-border-color-focus` | `var(--c-sys-color-state-hover)` | 组件样式 |
 | `--c-input-tag-tag-font-size` | `12px` | `font-size` |
 | `--c-input-tag-tag-margin-right` | `4px` | `margin-inline-end` |
-| `--c-input-tag-tag-margin-y` | `2px` | `margin-bottom`, `margin-top`, `max-height` |
+| `--c-input-tag-tag-margin-vertical` | `2px` | `margin-bottom`, `margin-top`, `max-height` |
 
 </div>
 

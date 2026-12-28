@@ -22,7 +22,7 @@
       .c-steps-item-content {
         .c-steps-item-title,
         .c-steps-item-description {
-          color: var(~'--c-steps-changeable-hover-text-color');
+          color: var(~'--c-steps-changeable-text-color-hover');
         }
       }
     }
@@ -30,7 +30,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-steps-item-title, .c-steps-item-description { transition: none !important; }
+  .c-steps-item-title,
+  .c-steps-item-description {
+    transition: none !important;
+  }
 }
 
 // Line Less
@@ -82,6 +85,10 @@
 
 // Only directional geometry is mirrored; titles, numbers and custom icons stay readable.
 .c-steps:dir(rtl) {
-  &.c-steps-mode-dot.c-steps-vertical .c-steps-item-tail { transform: translateX(50%); }
-  &.c-steps-mode-navigation .c-steps-item-content::after { transform: rotate(-45deg); }
+  &.c-steps-mode-dot.c-steps-vertical .c-steps-item-tail {
+    transform: translateX(50%);
+  }
+  &.c-steps-mode-navigation .c-steps-item-content::after {
+    transform: rotate(-45deg);
+  }
 }

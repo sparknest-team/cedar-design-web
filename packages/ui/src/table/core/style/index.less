@@ -4,7 +4,7 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  color: var(--c-table-body-cell-text-color, var(--c-color-text-1));
+  color: var(--c-table-body-cell-text-color, var(--c-sys-color-content-primary));
   font-size: var(--c-table-size-md-font-size, var(--c-font-size-body-3));
   &,
   * {
@@ -26,7 +26,7 @@
     padding: var(--c-table-size-md-padding-vertical, var(--c-spacing-3))
       var(--c-table-size-md-padding-horizontal, var(--c-spacing-7));
     text-align: start;
-    background: var(--c-table-body-background-color, var(--c-color-bg-2));
+    background: var(--c-table-body-background-color, var(--c-sys-color-surface-default));
     border-bottom: var(--c-table-border-width, var(--c-border-width-1)) solid
       var(--c-table-border-color, var(--c-color-neutral-3));
   }
@@ -91,10 +91,10 @@
     border-radius: var(--c-table-border-radius, var(--c-border-radius-md));
   }
   &-stripe tbody tr:nth-child(even) td {
-    background: var(--c-table-body-stripe-row-background-color, var(--c-color-fill-1));
+    background: var(--c-table-body-stripe-row-background-color, var(--c-sys-color-surface-muted));
   }
   &-hover tbody tr:hover td {
-    background: var(--c-table-body-row-hover-background-color, var(--c-color-fill-2));
+    background: var(--c-table-body-row-background-color-hover, var(--c-sys-color-fill-subtle));
   }
   &-size-xs {
     font-size: var(--c-table-size-xs-font-size, var(--c-font-size-body-1));
@@ -117,7 +117,7 @@
   &-empty td {
     text-align: center;
     padding: var(--c-spacing-7);
-    color: var(--c-color-text-3);
+    color: var(--c-sys-color-content-tertiary);
   }
   &-footer {
     padding-block: var(--c-spacing-3);

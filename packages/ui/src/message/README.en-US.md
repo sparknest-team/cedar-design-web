@@ -181,11 +181,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                       | Default / condition                                                                                             | Affected styles                            |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | `--c-message-backdrop-filter`                  | `var(--c-sys-backdrop-filter-popup)`                                                                            | `backdrop-filter`                          |
-| `--c-message-border-radius`                    | `var(--c-sys-popup-radius)`                                                                                     | `border-radius`                            |
+| `--c-message-border-radius`                    | `var(--c-sys-popup-border-radius)`                                                                              | `border-radius`                            |
 | `--c-message-border-style`                     | `solid`                                                                                                         | `border`                                   |
 | `--c-message-border-width`                     | `var(--c-sys-popup-border-width)`                                                                               | `border`                                   |
 | `--c-message-box-shadow`                       | `var(--c-sys-popup-shadow)`                                                                                     | `box-shadow`                               |
-| `--c-message-close-btn-margin-left`            | `var(--c-sys-space-4)`                                                                                          | `margin-inline-start`                      |
+| `--c-message-close-button-margin-left`         | `var(--c-sys-space-4)`                                                                                          | `margin-inline-start`                      |
 | `--c-message-close-icon-font-size`             | `12px`                                                                                                          | `font-size`                                |
 | `--c-message-close-icon-hover-opacity`         | `0.08`                                                                                                          | `opacity`                                  |
 | `--c-message-close-icon-hover-size`            | `20px`                                                                                                          | `height`, `width`                          |
@@ -302,7 +302,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-message-border-radius: var(--c-sys-popup-radius);
+  --c-message-border-radius: var(--c-sys-popup-border-radius);
 }
 ```
 

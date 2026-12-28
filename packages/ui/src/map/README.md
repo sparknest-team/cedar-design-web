@@ -176,14 +176,14 @@ import type { MapProps } from '@cedar-design/ui-vue'
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-map-locate-me-background-color` | `var(--c-color-bg-white)` | `background` |
+| `--c-map-locate-me-background-color` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-map-locate-me-bottom` | `var(--c-spacing-10)` | `bottom` |
 | `--c-map-locate-me-icon-size` | `18px` | `height`, `width` |
 | `--c-map-locate-me-left` | `var(--c-sys-space-5)` | `left` |
 | `--c-map-locate-me-shadow-blur` | `var(--c-sys-space-2)` | `box-shadow` |
 | `--c-map-locate-me-shadow-color` | `var(--c-gray-10)` | `box-shadow` |
 | `--c-map-locate-me-size` | `var(--c-size-6)` | `height`, `width` |
-| `--c-map-poi-address-color` | `var(--c-color-text-3)` | `color`, `stroke` |
+| `--c-map-poi-address-color` | `var(--c-sys-color-content-tertiary)` | `color`, `stroke` |
 | `--c-map-poi-address-font-size` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-map-poi-background-color` | `var(--c-gray-10)` | `background-color` |
 | `--c-map-poi-border-radius` | `var(--c-size-25)` | `border-radius` |
@@ -202,14 +202,14 @@ import type { MapProps } from '@cedar-design/ui-vue'
 | `--c-map-search-box-padding-horizontal` | `var(--c-sys-space-5)` | `padding` |
 | `--c-map-search-box-padding-vertical` | `7px` | `padding` |
 | `--c-map-search-empty-padding` | `var(--c-sys-space-7)` | `padding` |
-| `--c-map-search-item-address-color` | `var(--c-color-text-3)` | `color` |
-| `--c-map-search-item-name-color` | `var(--c-color-text-1)` | `color` |
+| `--c-map-search-item-address-color` | `var(--c-sys-color-content-tertiary)` | `color` |
+| `--c-map-search-item-name-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-map-search-item-padding-horizontal` | `var(--c-sys-space-5)` | `padding` |
 | `--c-map-search-item-padding-vertical` | `var(--c-sys-space-4)` | `padding` |
-| `--c-map-search-item-selected-background-color` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-map-search-item-background-color-selected` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-map-search-margin` | `var(--c-sys-space-8)` | `margin` |
 | `--c-map-search-width` | `230px` | `width` |
-| `--c-map-tips-color` | `var(--c-color-text-3)` | `color` |
+| `--c-map-tips-color` | `var(--c-sys-color-content-tertiary)` | `color` |
 | `--c-map-tips-padding-vertical` | `var(--c-spacing-5)` | `padding` |
 
 </div>

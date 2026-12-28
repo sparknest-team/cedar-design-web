@@ -16,7 +16,7 @@
     "docs/site/playground-styles.ts",
     "docs/site/configs/**/*.ts",
     "docs/site/i18n/navigation.ts",
-    "docs/site/i18n/routes.ts",
+    "docs/site/i18n/routes.mts",
     "docs/site/auto-imports.d.ts"
   ],
   "exclude": ["docs/site/**/*.spec.ts", "docs/site/**/*.test.ts"]

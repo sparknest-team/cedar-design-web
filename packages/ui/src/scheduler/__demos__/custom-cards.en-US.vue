@@ -58,10 +58,10 @@ const cards: SchedulerEventTemplate[] = [
   gap: 8px;
   padding: 12px;
   text-align: left;
-  border: 1px solid var(--c-color-border);
+  border: 1px solid var(--c-sys-color-border-default);
   border-radius: 8px;
-  color: var(--c-color-text-1);
-  background: var(--c-color-bg-2);
+  color: var(--c-sys-color-content-primary);
+  background: var(--c-sys-color-surface-default);
   cursor: grab;
 }
 .scheduler-template-card:disabled {
@@ -69,6 +69,6 @@ const cards: SchedulerEventTemplate[] = [
   opacity: 0.5;
 }
 .scheduler-template-card span {
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 </style>
