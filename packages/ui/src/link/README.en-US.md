@@ -113,10 +113,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                               | Default / condition                    | Affected styles     |
 | -------------------------------------- | -------------------------------------- | ------------------- |
-| `--c-link-background-color-active`     | `var(--c-color-fill-3)`                | `background-color`  |
-| `--c-link-background-color-hover`      | `var(--c-color-fill-2)`                | `background-color`  |
+| `--c-link-background-color-active`     | `var(--c-sys-color-fill-default)`      | `background-color`  |
+| `--c-link-background-color-hover`      | `var(--c-sys-color-fill-subtle)`       | `background-color`  |
 | `--c-link-border-radius`               | `var(--c-sys-radius-sm)`               | `border-radius`     |
-| `--c-link-focus-color`                 | `currentColor`                         | Component styling   |
+| `--c-link-color-focus`                 | `currentColor`                         | Component styling   |
 | `--c-link-focus-offset`                | `2px`                                  | Component styling   |
 | `--c-link-focus-opacity`               | `0.8`                                  | Component styling   |
 | `--c-link-focus-width`                 | `2px`                                  | Component styling   |
@@ -125,7 +125,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-link-margin-icon-right`           | `var(--c-sys-space-3)`                 | `margin-inline-end` |
 | `--c-link-padding-horizontal`          | `var(--c-sys-space-2)`                 | `padding`           |
 | `--c-link-padding-vertical`            | `1px`                                  | `padding`           |
-| `--c-link-size-icon`                   | `1em`                                  | `font-size`         |
+| `--c-link-icon-size`                   | `1em`                                  | `font-size`         |
 | `--c-link-size-lg-font-size`           | `var(--c-sys-font-size-lg)`            | `font-size`         |
 | `--c-link-size-md-font-size`           | `var(--c-link-font-size)`              | `font-size`         |
 | `--c-link-size-sm-font-size`           | `var(--c-sys-font-size-sm)`            | `font-size`         |
@@ -175,7 +175,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 ### Custom styling
 
-Customize appearance through `--c-link-*` CSS variables. Keyboard focus supports `--c-link-focus-width` (2px), `--c-link-focus-offset` (2px), `--c-link-focus-color` (currentColor) and `--c-link-focus-opacity` (0.8). Reduced motion disables loading rotation and transitions.
+Customize appearance through `--c-link-*` CSS variables. Keyboard focus supports `--c-link-focus-width` (2px), `--c-link-focus-offset` (2px), `--c-link-color-focus` (currentColor) and `--c-link-focus-opacity` (0.8). Reduced motion disables loading rotation and transitions.
 
 Text colors match Button text variants: default uses content-primary; secondary/tertiary use content-secondary; colored statuses use their semantic content colors; disabled/loading use content-disabled. Both brands inherit these in light/dark modes.
 

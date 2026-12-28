@@ -7,18 +7,18 @@ permalink: /guide/style/color/
 语义色工具类带库前缀：Cedar `c-*`，Maple `mp-*`（变量 `--c-*` / `--mp-*`）。
 完整色阶与语义变量见 [色板 Palette](/guide/style/palette/)。
 
-- 业务页用类名（`c-text-1`）；主题覆盖 / 组件 token 用变量（`--c-color-text-1`）
+- 业务页用类名（`c-content-primary`）；主题覆盖 / 组件 token 用变量（`--c-sys-color-content-primary`）
 - 点击 Class 可快捷复制
 - 不做无前缀别名、不做向后兼容
 
 ### 类名规则
 
-| 类名                                    | 变量                                                                      |
-| --------------------------------------- | ------------------------------------------------------------------------- |
-| `c-text-1` … `c-text-4`                 | `var(--c-color-text-1)` … `var(--c-color-text-4)`                         |
-| `c-fill-1` … `c-fill-4`                 | `var(--c-color-fill-1)` … `var(--c-color-fill-4)`                         |
-| `c-color-border-1` … `c-color-border-4` | `var(--c-color-border-1)` … `var(--c-color-border-4)`                     |
-| `c-bg-0` / `c-bg-1` / `c-bg-2`          | `var(--c-color-bg-white)` / `var(--c-color-bg-1)` / `var(--c-color-bg-2)` |
+| 类名                                                        | 变量                                                                                                           |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `c-content-primary` … `c-content-decorative`                | `var(--c-sys-color-content-primary)` … `var(--c-sys-color-content-decorative)`                                 |
+| `c-surface-muted` … `c-fill-strong`                         | `var(--c-sys-color-surface-muted)` … `var(--c-sys-color-fill-strong)`                                          |
+| `c-border-subtle` … `c-border-strong`                       | `var(--c-sys-color-border-subtle)` … `var(--c-sys-color-border-strong)`                                        |
+| `c-surface-default` / `c-surface-page` / `c-surface-raised` | `var(--c-sys-color-surface-default)` / `var(--c-sys-color-surface-page)` / `var(--c-sys-color-surface-raised)` |
 
 ## 基础示例
 

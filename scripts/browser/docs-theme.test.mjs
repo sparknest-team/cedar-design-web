@@ -70,7 +70,7 @@ async function themeState(page, theme) {
       pageBackground: getComputedStyle(document.body).backgroundColor,
       demoBackground: getComputedStyle(example).backgroundColor,
       cardBackground: getComputedStyle(card).backgroundColor,
-      demoToken: html.getPropertyValue('--c-color-bg-1').trim(),
+      demoToken: html.getPropertyValue('--c-sys-color-surface-page').trim(),
       codeBackground: source && getComputedStyle(source).backgroundColor,
       viewport: innerWidth,
       documentWidth: document.documentElement.scrollWidth,

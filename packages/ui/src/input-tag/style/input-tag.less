@@ -101,9 +101,9 @@
 
   &.c-field-decorator--disabled {
     .@{cls}__tag.c-tag--status-default.c-tag--variant-default:not(.c-tag--custom-color) {
-      color: var(~'--c-input-tag-disabled-text-color');
-      background-color: var(~'--c-input-tag-tag-disabled-background-color');
-      border-color: var(~'--c-input-tag-tag-disabled-border-color');
+      color: var(~'--c-input-tag-text-color-disabled');
+      background-color: var(~'--c-input-tag-tag-background-color-disabled');
+      border-color: var(~'--c-input-tag-tag-border-color-disabled');
     }
   }
 
@@ -116,7 +116,7 @@
     &.c-field-decorator--size-@{size} {
       @font-size: var(~'--c-input-tag-size-@{size}-font-size');
       @tag-height: var(~'--c-input-tag-size-@{size}-tag-height');
-      @margin-vertical: var(~'--c-input-tag-tag-margin-y');
+      @margin-vertical: var(~'--c-input-tag-tag-margin-vertical');
 
       font-size: @font-size;
 

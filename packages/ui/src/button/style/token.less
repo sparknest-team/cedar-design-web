@@ -1,10 +1,10 @@
 @import '../../style/theme/local-scope.less';
 // Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  --c-button-border-radius: var(--c-sys-control-radius);
+  --c-button-border-radius: var(--c-sys-control-border-radius);
   --c-button-content-gap: var(--c-sys-space-3);
   --c-button-danger-color: var(--c-sys-color-status-danger);
-  --c-button-danger-disabled-color: color-mix(
+  --c-button-danger-color-disabled: color-mix(
     in srgb,
     var(--c-button-danger-color) 42%,
     var(--c-sys-color-surface-default)
@@ -26,15 +26,15 @@
     var(--c-button-default-foreground-color) var(--c-sys-recipe-tonal-neutral-default),
     transparent
   );
-  --c-button-disabled-color: var(--c-color-fill-2);
+  --c-button-color-disabled: var(--c-sys-color-fill-subtle);
   --c-button-disabled-solid-text-color: var(--c-sys-color-content-on-dark);
-  --c-button-disabled-text-color: var(--c-sys-color-content-disabled);
-  --c-button-focus-color: var(--c-sys-color-accent);
+  --c-button-text-color-disabled: var(--c-sys-color-content-disabled);
+  --c-button-color-focus: var(--c-sys-color-accent);
   --c-button-focus-ring-color: var(--c-sys-focus-ring-color);
   --c-button-focus-ring-offset: var(--c-sys-focus-ring-offset);
   --c-button-focus-ring-width: var(--c-sys-focus-ring-width);
   --c-button-info-color: var(--c-sys-color-status-info);
-  --c-button-info-disabled-color: color-mix(
+  --c-button-info-color-disabled: color-mix(
     in srgb,
     var(--c-button-info-color) 42%,
     var(--c-sys-color-surface-default)
@@ -55,7 +55,7 @@
   --c-button-plain-state-opacity-active: var(--c-sys-state-plain-opacity-active);
   --c-button-plain-state-opacity-hover: var(--c-sys-state-plain-opacity-hover);
   --c-button-primary-color: var(--c-sys-color-action-primary);
-  --c-button-primary-disabled-color: color-mix(
+  --c-button-primary-color-disabled: color-mix(
     in srgb,
     var(--c-button-primary-color) 42%,
     var(--c-sys-color-surface-default)
@@ -85,7 +85,7 @@
   --c-button-state-opacity-active: var(--c-sys-state-opacity-active);
   --c-button-state-opacity-hover: var(--c-sys-state-opacity-hover);
   --c-button-success-color: var(--c-sys-color-status-success);
-  --c-button-success-disabled-color: color-mix(
+  --c-button-success-color-disabled: color-mix(
     in srgb,
     var(--c-button-success-color) 42%,
     var(--c-sys-color-surface-default)
@@ -108,7 +108,7 @@
     transparent
   );
   --c-button-warning-color: var(--c-sys-color-status-warning);
-  --c-button-warning-disabled-color: color-mix(
+  --c-button-warning-color-disabled: color-mix(
     in srgb,
     var(--c-button-warning-color) 42%,
     var(--c-sys-color-surface-default)

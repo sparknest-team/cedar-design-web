@@ -9,13 +9,13 @@ Cedar / Maple 语义与结构一致，**类名必须带库前缀**（`c-` / `mp-
 
 |               | Cedar                                                                      | Maple                                                                      |
 | ------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 类名          | `c-text-1`、`c-mt-16`                                                      | `mp-text-1`、`mp-mt-16`                                                    |
+| 类名          | `c-content-primary`、`c-mt-16`                                             | `mp-content-primary`、`mp-mt-16`                                           |
 | 形态          | 固定 Utilities + Uno/TW preset                                             | 独立 Utilities + Uno/TW preset                                             |
 | Token         | `--c-*`                                                                    | `--mp-*`                                                                   |
 | 暗色          | 只改 token，类名不变                                                       | 同左                                                                       |
 | 原子化 preset | `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` | `@maple-design/preset-unocss-vue` / `@maple-design/preset-tailwindcss-vue` |
 
-完整规范见 [Utility 工具类规范](/practices/utility-spec/)。色阶变量（`--c-red-1…10` 等）见 [Palette](/guide/style/palette/)，不进默认工具包。
+色阶变量（`--c-red-1…10` 等）见 [色板 Palette](/guide/style/palette/)，不进默认工具包；间距、尺寸与溢出省略仅由 UnoCSS / Tailwind preset 生成，禁止无前缀工具类与无前缀变量。
 
 ## 圆角与组件几何职责边界
 

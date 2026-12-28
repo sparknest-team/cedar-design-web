@@ -5,7 +5,7 @@
   overflow: auto;
 
   &__link-background {
-    background-color: var(~'--c-anchor-title-hover-background-color');
+    background-color: var(~'--c-anchor-title-background-color-hover');
     position: absolute;
     inset-inline-start: calc(var(~'--c-anchor-line-width') / 2);
     width: calc(100% - var(~'--c-anchor-line-width'));
@@ -28,7 +28,7 @@
       z-index: var(--c-z-index-local-raised);
       width: var(~'--c-anchor-line-width');
       height: var(~'--c-anchor-line-slider-height');
-      background-color: var(~'--c-anchor-line-active-background-color');
+      background-color: var(~'--c-anchor-line-background-color-active');
       transition: top var(~'--c-transition-duration-2') var(~'--c-transition-timing-function-standard');
     }
   }
@@ -59,7 +59,7 @@
       margin-bottom: var(~'--c-anchor-title-margin-bottom');
       padding: var(~'--c-anchor-title-padding-vertical') 0;
       overflow: hidden;
-      color: var(~'--c-anchor-color-title');
+      color: var(~'--c-anchor-title-text-color');
       font-size: var(~'--c-anchor-font-size-title');
       line-height: var(~'--c-line-height');
       white-space: nowrap;
@@ -72,7 +72,7 @@
   &__link:not(&--link-active) {
     > .c-anchor__link-title {
       &:hover {
-        color: var(~'--c-anchor-color-title-hover');
+        color: var(~'--c-anchor-title-text-color-hover');
         font-weight: var(~'--c-anchor-font-weight-title-hover');
       }
     }
@@ -80,7 +80,7 @@
 
   &__link&--link-active {
     > .c-anchor__link-title {
-      color: var(~'--c-anchor-color-title-active');
+      color: var(~'--c-anchor-title-text-color-active');
       font-weight: var(~'--c-anchor-font-weight-title-active');
       transition: all var(~'--c-transition-duration-1') var(~'--c-transition-timing-function-linear');
     }

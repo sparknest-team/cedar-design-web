@@ -22,7 +22,7 @@ const collapsed = ref(false)
 <style scoped>
 .collapse-layout {
   height: 300px;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
 }
 .sider-content,
 .header,
@@ -30,6 +30,6 @@ const collapsed = ref(false)
   padding: 16px;
 }
 .header {
-  background: var(--c-color-bg-3);
+  background: var(--c-sys-color-surface-raised);
 }
 </style>

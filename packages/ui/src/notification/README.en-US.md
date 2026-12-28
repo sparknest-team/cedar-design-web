@@ -127,7 +127,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                                            | Default / condition                                                                                                                                                                 | Affected styles      |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | `--c-notification-backdrop-filter`                  | `var(--c-sys-backdrop-filter-popup)`                                                                                                                                                | `backdrop-filter`    |
-| `--c-notification-border-radius`                    | `var(--c-sys-popup-radius)`                                                                                                                                                         | `border-radius`      |
+| `--c-notification-border-radius`                    | `var(--c-sys-popup-border-radius)`                                                                                                                                                  | `border-radius`      |
 | `--c-notification-border-style`                     | `solid`                                                                                                                                                                             | `border`             |
 | `--c-notification-border-width`                     | `var(--c-sys-popup-border-width)`                                                                                                                                                   | `border`             |
 | `--c-notification-box-shadow`                       | `var(--c-sys-popup-shadow)`                                                                                                                                                         | `box-shadow`         |
@@ -203,7 +203,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-notification-border-radius: var(--c-sys-popup-radius);
+  --c-notification-border-radius: var(--c-sys-popup-border-radius);
 }
 ```
 

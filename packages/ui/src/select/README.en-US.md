@@ -390,7 +390,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-select-popup-backdrop-filter`                        | `var(--c-sys-backdrop-filter-popup)`              | `backdrop-filter`                                                      |
 | `--c-select-popup-background-color`                       | `var(--c-sys-color-surface-overlay)`              | `background-color`                                                     |
 | `--c-select-popup-border-color`                           | `var(--c-sys-popup-border-color)`                 | `border`, `border-bottom`, `border-top`                                |
-| `--c-select-popup-border-radius`                          | `var(--c-sys-popup-radius)`                       | `border-radius`                                                        |
+| `--c-select-popup-border-radius`                          | `var(--c-sys-popup-border-radius)`                | `border-radius`                                                        |
 | `--c-select-popup-border-width`                           | `var(--c-sys-popup-border-width)`                 | `border`                                                               |
 | `--c-select-popup-box-shadow`                             | `var(--c-sys-popup-shadow)`                       | `box-shadow`                                                           |
 | `--c-select-popup-font-size`                              | `var(--c-sys-font-size-md)`                       | `font-size`                                                            |
@@ -403,10 +403,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-select-popup-max-height`                             | `200px`                                           | `max-height`                                                           |
 | `--c-select-popup-option-background-color`                | `transparent`                                     | `background-color`                                                     |
 | `--c-select-popup-option-background-color-disabled`       | `transparent`                                     | `background-color`                                                     |
-| `--c-select-popup-option-background-color-hover`          | `var(--c-sys-option-background-hover)`            | `background-color`                                                     |
-| `--c-select-popup-option-background-color-selected`       | `var(--c-sys-option-background-selected)`         | `background`, `background-color`                                       |
-| `--c-select-popup-option-background-color-selected-hover` | `var(--c-sys-option-background-selected)`         | `background`, `background-color`                                       |
-| `--c-select-popup-option-border-radius`                   | `var(--c-sys-option-radius)`                      | `border-radius`                                                        |
+| `--c-select-popup-option-background-color-hover`          | `var(--c-sys-option-background-color-hover)`      | `background-color`                                                     |
+| `--c-select-popup-option-background-color-selected`       | `var(--c-sys-option-background-color-selected)`   | `background`, `background-color`                                       |
+| `--c-select-popup-option-background-color-selected-hover` | `var(--c-sys-option-background-color-selected)`   | `background`, `background-color`                                       |
+| `--c-select-popup-option-border-radius`                   | `var(--c-sys-option-border-radius)`               | `border-radius`                                                        |
 | `--c-select-popup-option-check-color`                     | `var(--c-sys-color-content-accent)`               | `color`                                                                |
 | `--c-select-popup-option-check-gap`                       | `var(--c-sys-space-4)`                            | `margin-inline-start`                                                  |
 | `--c-select-popup-option-check-size`                      | `var(--c-sys-font-size-md)`                       | `height`, `width`                                                      |

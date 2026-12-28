@@ -3,87 +3,37 @@
 </template>
 
 <script lang="ts" setup>
-import { h, reactive } from 'vue'
-import { Message } from '@cedar-design/ui-vue'
-
-const columns = [
-  {
-    title: 'Class',
-    dataIndex: 'class',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        data.record.class,
-      )
-    },
-  },
-  {
-    title: 'Css Variable/Variable preview',
-    dataIndex: 'effective',
-    render: (data) => {
-      return h(
-        'div',
-        {
-          style: {
-            cursor: 'pointer',
-          },
-          onClick: () => {
-            navigator.clipboard
-              .writeText('var(--' + data.record.class + ')')
-              .then(() => {
-                Message.success('copy success')
-              })
-              .catch((err) => {
-                Message.fail('copy fail')
-              })
-          },
-        },
-        [h('div', '--' + data.record.class), h('div', { class: data.record.class }, data.record.properties)],
-      )
-    },
-  },
-  {
-    title: 'Description',
-    dataIndex: 'description',
-  },
-]
+import { reactive } from 'vue'
+import { columns } from './columns'
 
 const data = reactive([
   {
-    properties: 'var(--c-color-text-1)',
-    description: 'Emphasis/Headings and primary text',
-    class: 'c-text-1',
+    properties: 'var(--c-sys-color-content-primary)',
+    description: 'Headings, primary body text, and icons',
+    class: 'c-content-primary',
   },
   {
-    properties: 'var(--c-color-text-2)',
-    description: 'Secondary emphasis/Headings and secondary text Icon',
-    class: 'c-text-2',
+    properties: 'var(--c-sys-color-content-secondary)',
+    description: 'Secondary text, labels, and descriptions',
+    class: 'c-content-secondary',
   },
   {
-    properties: 'var(--c-color-text-3)',
-    description: 'Secondary information and tertiary text',
-    class: 'c-text-3',
+    properties: 'var(--c-sys-color-content-tertiary)',
+    description: 'Muted captions, timestamps, and placeholders',
+    class: 'c-content-tertiary',
   },
   {
-    properties: 'var(--c-color-text-4)',
-    description: 'Disabled appearance / Placeholder',
-    class: 'c-text-4',
+    properties: 'var(--c-sys-color-content-decorative)',
+    description: 'Decorative non-reading elements',
+    class: 'c-content-decorative',
+  },
+  {
+    properties: 'var(--c-sys-color-content-disabled)',
+    description: 'Disabled text and icons',
+    class: 'c-content-disabled',
   },
 ])
 </script>
-<style lang="scss" scoped></style>
+<style lang="less">
+@import '../index.less';
+</style>

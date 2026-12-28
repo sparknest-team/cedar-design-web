@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { expect, test } from 'vitest'
-import { buildLocalizedFallbackPages } from '../i18n/pages'
+import { buildLocalizedFallbackPages } from '../i18n/pages.mts'
 
 test('builds English fallback pages in source order and retains authored translations', async () => {
   const folder = await mkdtemp(join(tmpdir(), 'cedar-locale-test-'))

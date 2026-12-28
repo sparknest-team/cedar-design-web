@@ -172,13 +172,13 @@ const sider: LayoutSiderProps = { resizeDirections: ['right'], onCollapse: (coll
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-layout-border-color` | `var(--c-color-border-2)` | `border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--c-layout-focus-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
-| `--c-layout-font-color` | `var(--c-color-text-1)` | `color` |
-| `--c-layout-sider-background-color-light` | `var(--c-color-bg-2)` | `background` |
+| `--c-layout-border-color` | `var(--c-sys-color-border-default)` | `border-bottom`, `border-left`, `border-right`, `border-top` |
+| `--c-layout-color-focus` | `var(--c-sys-color-action-primary)` | 组件样式 |
+| `--c-layout-font-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-layout-sider-background-color-light` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-layout-sider-light-box-shadow` | `0 2px 5px 0 rgba(0, 0, 0, 0.08)` | `box-shadow` |
 | `--c-layout-trigger-height` | `var(--c-size-12)` | `height`, `padding-bottom`, `width` |
-| `--c-layout-trigger-light-border-color` | `var(--c-color-bg-5)` | `border-top` |
+| `--c-layout-trigger-light-border-color` | `var(--c-sys-color-surface-overlay)` | `border-top` |
 
 </div>
 
@@ -186,7 +186,7 @@ const sider: LayoutSiderProps = { resizeDirections: ['right'], onCollapse: (coll
 
 ```css
 .component-theme {
-  --c-layout-border-color: var(--c-color-border-2);
+  --c-layout-border-color: var(--c-sys-color-border-default);
 }
 ```
 

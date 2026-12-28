@@ -3,8 +3,8 @@ import type { StyleVars } from '../../theme-provider'
 /** 暗色：同步 `html[cedar-theme=dark]`，色阶/语义由 CSS `:root[cedar-theme=dark]` 覆盖 */
 const dark: StyleVars = {
   '--c-color-scheme': 'dark',
-  '--c-color-body': 'var(--c-color-bg-1)',
-  '--c-color-text': 'var(--c-color-text-1)',
+  '--c-sys-color-surface-page': 'var(--c-sys-color-surface-page)',
+  '--c-sys-color-content-primary': 'var(--c-sys-color-content-primary)',
   '--c-brand-1': '#00424d',
   '--c-brand-2': '#045e69',
   '--c-brand-3': '#0b7d85',

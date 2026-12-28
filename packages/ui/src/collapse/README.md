@@ -213,7 +213,7 @@ import type { CollapseInstance, CollapseToggleAllOptions, CollapseExpandIconPosi
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-collapse-border-color` | `var(--c-sys-surface-card-border-color)` | `border` |
-| `--c-collapse-border-radius` | `var(--c-sys-surface-card-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--c-collapse-border-radius` | `var(--c-sys-surface-card-border-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--c-collapse-border-width` | `var(--c-sys-surface-card-border-width)` | `border`, `margin-top` |
 | `--c-collapse-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-collapse-content-background-color` | `var(--c-sys-color-surface-muted)` | `background-color` |
@@ -228,7 +228,7 @@ import type { CollapseInstance, CollapseToggleAllOptions, CollapseExpandIconPosi
 | `--c-collapse-expand-icon-size` | `14px` | `font-size` |
 | `--c-collapse-expand-icon-spacing-text` | `5px` | `gap` |
 | `--c-collapse-expand-icon-transform` | `rotate(0deg)` | `transform` |
-| `--c-collapse-focus-color` | `currentColor` | 组件样式 |
+| `--c-collapse-color-focus` | `currentColor` | 组件样式 |
 | `--c-collapse-focus-offset` | `-2px` | 组件样式 |
 | `--c-collapse-focus-width` | `2px` | 组件样式 |
 | `--c-collapse-item-border-color` | `var(--c-sys-color-border-default)` | `border-bottom` |

@@ -32,61 +32,61 @@ const bgItems = [
   {
     cls: 'c-bg-body',
     style: {
-      background: 'var(--c-color-body)',
-      color: 'var(--c-color-text-1)',
+      background: 'var(--c-sys-color-surface-page)',
+      color: 'var(--c-sys-color-content-primary)',
     },
   },
   {
     cls: 'c-bg-primary',
-    style: { background: 'var(--c-color-primary)', color: '#fff' },
+    style: { background: 'var(--c-sys-color-action-primary)', color: '#fff' },
   },
   {
     cls: 'c-bg-info',
-    style: { background: 'var(--c-color-info)', color: '#fff' },
+    style: { background: 'var(--c-sys-color-status-info)', color: '#fff' },
   },
   {
     cls: 'c-bg-success',
-    style: { background: 'var(--c-color-success)', color: '#fff' },
+    style: { background: 'var(--c-sys-color-status-success)', color: '#fff' },
   },
   {
     cls: 'c-bg-warning',
-    style: { background: 'var(--c-color-warning)', color: '#fff' },
+    style: { background: 'var(--c-sys-color-status-warning)', color: '#fff' },
   },
   {
     cls: 'c-bg-danger',
-    style: { background: 'var(--c-color-danger)', color: '#fff' },
+    style: { background: 'var(--c-sys-color-status-danger)', color: '#fff' },
   },
   {
     cls: 'c-bg-disabled',
     style: {
-      background: 'var(--c-color-disabled)',
-      color: 'var(--c-color-text-1)',
+      background: 'var(--c-sys-color-surface-disabled)',
+      color: 'var(--c-sys-color-content-primary)',
     },
   },
 ]
 
 const textItems = [
-  { cls: 'c-text-primary', style: { color: 'var(--c-color-primary)' } },
-  { cls: 'c-text-info', style: { color: 'var(--c-color-info)' } },
-  { cls: 'c-text-success', style: { color: 'var(--c-color-success)' } },
-  { cls: 'c-text-warning', style: { color: 'var(--c-color-warning)' } },
-  { cls: 'c-text-danger', style: { color: 'var(--c-color-danger)' } },
-  { cls: 'c-text-disabled', style: { color: 'var(--c-color-disabled)' } },
+  { cls: 'c-text-primary', style: { color: 'var(--c-sys-color-action-primary)' } },
+  { cls: 'c-text-info', style: { color: 'var(--c-sys-color-status-info)' } },
+  { cls: 'c-text-success', style: { color: 'var(--c-sys-color-status-success)' } },
+  { cls: 'c-text-warning', style: { color: 'var(--c-sys-color-status-warning)' } },
+  { cls: 'c-text-danger', style: { color: 'var(--c-sys-color-status-danger)' } },
+  { cls: 'c-text-disabled', style: { color: 'var(--c-sys-color-content-disabled)' } },
 ]
 
 const borderItems = [
-  { cls: 'c-border-primary', style: { borderColor: 'var(--c-color-primary)' } },
-  { cls: 'c-border-info', style: { borderColor: 'var(--c-color-info)' } },
-  { cls: 'c-border-success', style: { borderColor: 'var(--c-color-success)' } },
-  { cls: 'c-border-warning', style: { borderColor: 'var(--c-color-warning)' } },
-  { cls: 'c-border-danger', style: { borderColor: 'var(--c-color-danger)' } },
+  { cls: 'c-border-primary', style: { borderColor: 'var(--c-sys-color-action-primary)' } },
+  { cls: 'c-border-info', style: { borderColor: 'var(--c-sys-color-status-info)' } },
+  { cls: 'c-border-success', style: { borderColor: 'var(--c-sys-color-status-success)' } },
+  { cls: 'c-border-warning', style: { borderColor: 'var(--c-sys-color-status-warning)' } },
+  { cls: 'c-border-danger', style: { borderColor: 'var(--c-sys-color-status-danger)' } },
 ]
 </script>
 
 <style scoped lang="scss">
 .label {
   margin-bottom: 8px;
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 
 .row {
@@ -99,7 +99,7 @@ const borderItems = [
   min-width: 110px;
   padding: 10px 12px;
   border-radius: 4px;
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
   font-size: 12px;
   text-align: center;
 }

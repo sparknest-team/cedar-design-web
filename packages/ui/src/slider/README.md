@@ -158,9 +158,9 @@ import { Slider, type SliderProps, type SliderInstance } from '@cedar-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-slider-active-color` | `var(--c-sys-color-accent)` | `background` |
+| `--c-slider-color-active` | `var(--c-sys-color-accent)` | `background` |
 | `--c-slider-control-height` | `var(--c-sys-control-height-md)` | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
-| `--c-slider-disabled-color` | `var(--c-sys-color-content-disabled)` | `background`, `border-color` |
+| `--c-slider-color-disabled` | `var(--c-sys-color-content-disabled)` | `background`, `border-color` |
 | `--c-slider-error-color` | `var(--c-sys-color-content-danger)` | 组件样式 |
 | `--c-slider-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
 | `--c-slider-gap` | `var(--c-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
@@ -191,7 +191,7 @@ import { Slider, type SliderProps, type SliderInstance } from '@cedar-design/ui-
 
 ```css
 .component-theme {
-  --c-slider-active-color: var(--c-sys-color-accent);
+  --c-slider-color-active: var(--c-sys-color-accent);
 }
 ```
 

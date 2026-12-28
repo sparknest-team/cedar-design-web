@@ -95,13 +95,13 @@
 
 .demo-comparison-case--1 {
   .label {
-    color: var(--c-color-text-3);
+    color: var(--c-sys-color-content-tertiary);
     font-size: var(--c-font-size-sm);
   }
 }
 .demo-comparison-case--2 {
   .label {
-    color: var(--c-color-text-3);
+    color: var(--c-sys-color-content-tertiary);
     font-size: var(--c-font-size-sm);
   }
 }

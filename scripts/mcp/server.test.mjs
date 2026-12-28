@@ -149,7 +149,7 @@ test('index themes and style guides without ID collisions and surface corner-rad
       name: 'get_component',
       arguments: { component: 'design-tokens', locale },
     })
-    assert.ok(tokenGuide.content[0].text.includes('--c-sys-popup-radius'))
+    assert.ok(tokenGuide.content[0].text.includes('--c-sys-popup-border-radius'))
     assert.ok(tokenGuide.content[0].text.includes('--c-internal-'))
   }
   const snapshot = await buildSnapshot(fileURLToPath(new URL('../../packages/ui/src', import.meta.url)), '1.0.0')

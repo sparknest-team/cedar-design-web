@@ -12,7 +12,7 @@
 --c-<category>-<name>
 ```
 
-常见 category：`size`、`spacing`、`border-width`、`border-radius`、`font-size`、`font-weight`、`transition-*`、`z-index`、`shadow`，以及色板/语义色 `color` / `c-text-1` 等。
+常见 category：`size`、`spacing`、`border-width`、`border-radius`、`font-size`、`font-weight`、`transition-*`、`z-index`、`shadow`，以及色板/语义色 `color` / `c-content-primary` 等。
 
 Less 仅负责组织和编译样式，不再维护 `@__size-*` 原始值或 `@size-*` 映射层。组件应直接消费 `--c-*`，默认值只在 `css-variables.less` 中声明一次。
 

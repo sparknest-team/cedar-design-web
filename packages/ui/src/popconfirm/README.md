@@ -126,12 +126,12 @@ import { Popconfirm, type PopconfirmProps, type PopconfirmInstance } from '@ceda
 | --- | --- | --- |
 | `--c-popconfirm-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--c-popconfirm-border-color` | `var(--c-color-neutral-3)` | `border` |
-| `--c-popconfirm-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-popconfirm-border-radius` | `var(--c-sys-popup-border-radius)` | `border-radius` |
 | `--c-popconfirm-border-width` | `var(--c-sys-popup-border-width)` | `border` |
 | `--c-popconfirm-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
 | `--c-popconfirm-button-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
 | `--c-popconfirm-content-background-color` | `var(--c-sys-color-surface-overlay)` | `background-color` |
-| `--c-popconfirm-content-text-color` | `var(--c-color-text-2)` | `color` |
+| `--c-popconfirm-content-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-popconfirm-font-size` | `var(--c-sys-font-size-md)` | `font-size` |
 | `--c-popconfirm-icon-margin-right` | `var(--c-sys-space-4)` | `margin-inline-end` |
 | `--c-popconfirm-line-height` | `var(--c-line-height)` | `height`, `line-height` |
@@ -144,7 +144,7 @@ import { Popconfirm, type PopconfirmProps, type PopconfirmInstance } from '@ceda
 | `--c-popconfirm-title-icon-color` | `var(--c-sys-color-content-warning)` | `color` |
 | `--c-popconfirm-title-icon-size` | `18px` | `font-size` |
 | `--c-popconfirm-title-margin-bottom` | `var(--c-sys-space-6)` | `margin-bottom` |
-| `--c-popconfirm-title-text-color` | `var(--c-color-text-1)` | `color` |
+| `--c-popconfirm-title-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 

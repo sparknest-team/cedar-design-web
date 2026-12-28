@@ -17,6 +17,6 @@
   height: 220px;
   padding: 16px;
   overflow: hidden;
-  background: var(--c-color-fill-2);
+  background: var(--c-sys-color-fill-subtle);
 }
 </style>

@@ -57,8 +57,8 @@ function reset() {
   width: 100%;
   padding: 12px;
   border-radius: 8px;
-  background: var(--c-color-fill-1);
-  color: var(--c-color-text-1);
+  background: var(--c-sys-color-surface-muted);
+  color: var(--c-sys-color-content-primary);
 }
 .platform-presentation-demo__model output {
   display: block;

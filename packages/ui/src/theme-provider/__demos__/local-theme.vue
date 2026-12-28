@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-const theme = ref<"light" | "dark">("dark");
+const theme = ref<'light' | 'dark'>('dark')
 </script>
 <template>
   <div>
@@ -10,10 +10,7 @@ const theme = ref<"light" | "dark">("dark");
       <p>外层主题 {{ theme }}</p>
       <c-button status="primary">主题按钮</c-button>
       <c-form-item layout="vertical" hide-label>
-        <c-select
-          :options="[{ label: 'Body popup inherits theme', value: 1 }]"
-          placeholder="打开弹层"
-        />
+        <c-select :options="[{ label: 'Body popup inherits theme', value: 1 }]" placeholder="打开弹层" />
       </c-form-item>
       <c-theme-provider theme="light" class="theme-region">
         <p>嵌套亮色</p>
@@ -27,8 +24,8 @@ const theme = ref<"light" | "dark">("dark");
 .theme-region {
   margin-top: 16px;
   padding: 16px;
-  color: var(--c-color-text-1);
-  background: var(--c-color-bg-2);
-  border: 1px solid var(--c-color-border-2);
+  color: var(--c-sys-color-content-primary);
+  background: var(--c-sys-color-surface-default);
+  border: 1px solid var(--c-sys-color-border-default);
 }
 </style>

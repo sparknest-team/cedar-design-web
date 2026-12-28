@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import groups from '@sparknest/ui-doc-preview-vue/demo-groups.json' with { type: 'json' }
 import type { VueMarkdownDocsPageSpec } from '@sparknest/ui-doc-preview-vue/vite'
-import { publicPath } from './public-path'
+import { publicPath } from './public-path.mts'
 
 const labels = new Map(
   Object.values(groups).flatMap((entries) => entries.map((group) => [group.title, group.en] as const)),

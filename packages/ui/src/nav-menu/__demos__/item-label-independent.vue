@@ -15,12 +15,8 @@ const regions: NavMenuOption[] = [
 
 const category = ref<NavMenuKey | null>('design')
 const region = ref<NavMenuKey | null>('east')
-const categoryLabel = computed(
-  () => categories.find(option => option.key === category.value)?.label ?? '未选择',
-)
-const regionLabel = computed(
-  () => regions.find(option => option.key === region.value)?.label ?? '未选择',
-)
+const categoryLabel = computed(() => categories.find((option) => option.key === category.value)?.label ?? '未选择')
+const regionLabel = computed(() => regions.find((option) => option.key === region.value)?.label ?? '未选择')
 </script>
 
 <template>
@@ -65,6 +61,6 @@ const regionLabel = computed(
 }
 
 .item-label-independent-demo__tip {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 </style>

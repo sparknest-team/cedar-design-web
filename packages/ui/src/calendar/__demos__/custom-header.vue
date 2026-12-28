@@ -7,15 +7,15 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
+import { ref } from 'vue'
 
-const value = ref(new Date());
+const value = ref(new Date())
 </script>
 
 <style scoped>
 .custom-title {
   margin: 0 8px;
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
   font-weight: 600;
 }
 </style>

@@ -51,7 +51,7 @@ import __apiReviewRawConfig from './api-review-c-statistic-2.config.json'
         v-on="__apiReview.listeners"
       >
         <template v-if="__apiReview.slotEnabled['extra'] !== false" #extra>
-          <span style="color: var(--c-color-success)">较上周 +8.4%</span>
+          <span style="color: var(--c-sys-color-status-success)">较上周 +8.4%</span>
         </template>
         <template v-if="__apiReview.slotEnabled['title']" #title="__reviewSlot"
           ><DemoReviewSlot

@@ -87,6 +87,6 @@ function reset() {
 }
 
 .item-label-demo__tip {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 </style>

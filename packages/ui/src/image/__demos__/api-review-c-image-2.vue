@@ -101,6 +101,6 @@ import __apiReviewRawConfig from './api-review-c-image-2.config.json'
 
 .extra--outer {
   color: currentColor;
-  background: var(--c-color-fill-2);
+  background: var(--c-sys-color-fill-subtle);
 }
 </style>

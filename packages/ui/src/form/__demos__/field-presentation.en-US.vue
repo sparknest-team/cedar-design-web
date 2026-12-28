@@ -98,8 +98,8 @@ const presentationHint = computed(() =>
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: 6px;
-  background: var(--c-color-fill-1);
-  color: var(--c-color-text-2);
+  background: var(--c-sys-color-surface-muted);
+  color: var(--c-sys-color-content-secondary);
   font-size: 12px;
   line-height: 1.6;
 }

@@ -5,10 +5,10 @@
   --c-switch-local-width: var(--c-switch-width);
   --c-switch-local-height: var(--c-switch-height);
   --c-switch-local-handle: var(--c-switch-handle-size);
-  --c-internal-switch-active-color: var(--c-switch-track-active-background-color);
+  --c-internal-switch-color-active: var(--c-switch-track-background-color-active);
   --c-internal-switch-solid-handle-background-color: var(--c-switch-handle-background-color);
   --c-internal-switch-solid-handle-foreground-color: var(--c-switch-handle-color);
-  --c-internal-switch-solid-text-color: var(--c-switch-checked-text-color);
+  --c-internal-switch-solid-text-color: var(--c-switch-text-color-checked);
   --c-internal-switch-accent-handle-foreground-color: var(--c-switch-handle-background-color);
   --c-internal-switch-accent-text-color: var(--c-sys-color-content-brand);
   position: relative;
@@ -56,7 +56,7 @@
     pointer-events: none;
   }
   &--checked &__track {
-    background: var(--c-switch-current-track, var(--c-internal-switch-active-color));
+    background: var(--c-switch-current-track, var(--c-internal-switch-color-active));
   }
   &__handle {
     position: absolute;
@@ -95,7 +95,7 @@
   }
   .status(@status) {
     &--status-@{status} {
-      --c-internal-switch-active-color: var(~'--c-switch-status-@{status}-color');
+      --c-internal-switch-color-active: var(~'--c-switch-status-@{status}-color');
       --c-internal-switch-solid-handle-background-color: var(~'--c-switch-status-@{status}-handle-background-color');
       --c-internal-switch-solid-handle-foreground-color: var(~'--c-switch-status-@{status}-handle-color');
       --c-internal-switch-solid-text-color: var(~'--c-switch-status-@{status}-text-color');
@@ -154,11 +154,11 @@
     .c-switch__track {
       background: var(
         --c-switch-current-track,
-        color-mix(in srgb, var(--c-internal-switch-active-color) 18%, transparent)
+        color-mix(in srgb, var(--c-internal-switch-color-active) 18%, transparent)
       );
     }
     .c-switch__handle {
-      background: var(--c-internal-switch-active-color);
+      background: var(--c-internal-switch-color-active);
       color: var(--c-internal-switch-accent-handle-foreground-color);
     }
     .c-switch__text {
@@ -181,10 +181,10 @@
   &--variant-outline.c-switch--checked {
     .c-switch__track {
       background: transparent;
-      border-color: var(--c-switch-current-track, var(--c-internal-switch-active-color));
+      border-color: var(--c-switch-current-track, var(--c-internal-switch-color-active));
     }
     .c-switch__handle {
-      background: var(--c-internal-switch-active-color);
+      background: var(--c-internal-switch-color-active);
       color: var(--c-internal-switch-accent-handle-foreground-color);
     }
     .c-switch__text {

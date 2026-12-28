@@ -175,7 +175,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-switch-border-radius` | `var(--c-sys-radius-pill)` | `border-radius` |
-| `--c-switch-checked-text-color` | `var(--c-switch-text-color)` | `color` |
+| `--c-switch-text-color-checked` | `var(--c-switch-text-color)` | `color` |
 | `--c-switch-disabled-opacity` | `0.5` | `opacity` |
 | `--c-switch-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
 | `--c-switch-focus-width` | `2px` | 组件样式 |
@@ -233,7 +233,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@cedar-design/ui-
 | `--c-switch-tonal-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-switch-tonal-track-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
 | `--c-switch-tonal-unchecked-handle-background-color` | `var(--c-sys-color-content-secondary)` | `background` |
-| `--c-switch-track-active-background-color` | `var(--c-sys-color-accent)` | `background`, `border-color` |
+| `--c-switch-track-background-color-active` | `var(--c-sys-color-accent)` | `background`, `border-color` |
 | `--c-switch-track-background-color` | `var(--c-sys-color-content-secondary)` | `background` |
 | `--c-switch-track-error-background-color` | `var(--c-sys-color-content-danger)` | `background`, `border-color` |
 | `--c-switch-width` | `40px` | `min-width` |

@@ -1,62 +1,69 @@
-import { h } from "vue";
-import { Message } from "@cedar-design/ui-vue";
+import { h } from 'vue'
+import { Message } from '@cedar-design/ui-vue'
 
 export const columns = [
   {
-    title: "Class",
-    dataIndex: "class",
-    render: (data) => {
+    title: 'Class',
+    dataIndex: 'class',
+    render: (data: any) => {
+      const cls = data.record.class
       return h(
-        "div",
+        'code',
         {
-          style: {
-            cursor: "pointer",
-          },
+          style: { cursor: 'pointer' },
           onClick: () => {
             navigator.clipboard
-              .writeText(data.record.class)
-              .then(() => {
-                Message.success("copy success");
-              })
-              .catch((err) => {
-                Message.fail("copy fail");
-              });
+              .writeText(cls)
+              .then(() => Message.success('Copied: ' + cls))
+              .catch(() => Message.error('Copy failed'))
           },
         },
-        data.record.class,
-      );
+        cls,
+      )
     },
   },
   {
-    title: "Css变量/变量效果",
-    dataIndex: "effective",
-    render: (data) => {
+    title: 'CSS 变量 / 实时效果',
+    dataIndex: 'effective',
+    render: (data: any) => {
+      const cls: string = data.record.class
+      const prop: string = data.record.properties
+      const isBorder = cls.includes('-border-')
+      const isSurfaceOrFill = cls.includes('-surface-') || cls.includes('-fill-') || cls.includes('-bg-')
+      const previewStyle: Record<string, string> = {
+        display: 'inline-flex',
+        alignItems: 'center',
+        padding: '4px 10px',
+        borderRadius: '4px',
+        marginTop: '4px',
+        fontSize: '12px',
+      }
+      if (isBorder) {
+        previewStyle.borderWidth = '2px'
+        previewStyle.borderStyle = 'solid'
+      } else if (isSurfaceOrFill) {
+        previewStyle.border = '1px solid var(--c-sys-color-border-subtle)'
+      }
+      if (data.record.previewBg) {
+        previewStyle.background = data.record.previewBg
+      }
       return h(
-        "div",
+        'div',
         {
-          style: {
-            cursor: "pointer",
-          },
+          style: { cursor: 'pointer' },
           onClick: () => {
             navigator.clipboard
-              .writeText("var(--" + data.record.class + ")")
-              .then(() => {
-                Message.success("copy success");
-              })
-              .catch((err) => {
-                Message.fail("copy fail");
-              });
+              .writeText(prop)
+              .then(() => Message.success('Copied: ' + prop))
+              .catch(() => Message.error('Copy failed'))
           },
         },
-        [
-          h("div", "--" + data.record.class),
-          h("div", { class: data.record.class }, data.record.properties),
-        ],
-      );
+        [h('div', { class: cls, style: previewStyle }, prop)],
+      )
     },
   },
   {
-    title: "Description",
-    dataIndex: "description",
+    title: '说明',
+    dataIndex: 'description',
   },
-];
+]

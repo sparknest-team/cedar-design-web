@@ -1,11 +1,6 @@
 <template>
   <c-space class="elevation-demo" :size="[24, 24]" wrap>
-    <div
-      v-for="level in 25"
-      :key="level"
-      class="elevation-item"
-      :class="`c-elevation--${level - 1}`"
-    >
+    <div v-for="level in 25" :key="level" class="elevation-item" :class="`c-elevation--${level - 1}`">
       {{ level - 1 }}
     </div>
   </c-space>
@@ -23,6 +18,6 @@
   width: 72px;
   height: 72px;
   border-radius: 4px;
-  background: var(--c-color-bg-1);
+  background: var(--c-sys-color-surface-page);
 }
 </style>

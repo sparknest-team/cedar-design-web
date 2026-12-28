@@ -1344,7 +1344,7 @@ watch(query, () => {
   flex: 0 0 88px;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--c-color-border);
+  border: 1px solid var(--c-sys-color-border-default);
 }
 .task-calendar-workbench {
   min-width: 0;
@@ -1377,7 +1377,7 @@ watch(query, () => {
   gap: 12px;
 }
 .source-panel {
-  border-right: 1px solid var(--c-color-border);
+  border-right: 1px solid var(--c-sys-color-border-default);
 }
 .panel-scroll {
   min-height: 0;
@@ -1386,7 +1386,7 @@ watch(query, () => {
   overflow-x: hidden;
 }
 .source-object {
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
   position: relative;
   display: block;
   white-space: nowrap;
@@ -1394,7 +1394,7 @@ watch(query, () => {
 .source-object small {
   display: block;
   font-size: 11px;
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 .quick-actions {
   display: none;
@@ -1402,7 +1402,7 @@ watch(query, () => {
   right: 0;
   bottom: 100%;
   z-index: 5;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
   box-shadow: 0 2px 8px #0002;
 }
 .source-object:hover .quick-actions,
@@ -1429,7 +1429,7 @@ watch(query, () => {
   --c-checkbox-control-color-checked: #458c98;
 }
 .pending-task {
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
   display: flex;
   flex-direction: column;
   white-space: normal;
@@ -1520,7 +1520,7 @@ watch(query, () => {
 }
 .detail-task {
   padding: 8px 0;
-  border-bottom: 1px solid var(--c-color-border);
+  border-bottom: 1px solid var(--c-sys-color-border-default);
 }
 .workbench-test-controls,
 .workbench-notice {
@@ -1544,21 +1544,21 @@ watch(query, () => {
 .panel-title {
   font-size: 13px;
   font-weight: 600;
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 .panel-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--c-color-border) transparent;
+  scrollbar-color: var(--c-sys-color-border-default) transparent;
 }
 .source-scroll :deep(.c-tree-node-title-text),
 .pending-panel :deep(.c-tree-node-title-text) {
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 .pending-task {
-  border-bottom: 1px solid var(--c-color-border);
+  border-bottom: 1px solid var(--c-sys-color-border-default);
 }
 .pending-task > small {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 .pending-task:active {
   cursor: grabbing;
@@ -1570,13 +1570,13 @@ watch(query, () => {
   opacity: 0.85;
 }
 .quick-actions {
-  border: 1px solid var(--c-color-border);
+  border: 1px solid var(--c-sys-color-border-default);
   border-radius: 6px;
   padding: 4px;
 }
 .workbench-test-controls {
   padding: 12px 16px;
-  background: var(--c-color-fill-1);
+  background: var(--c-sys-color-surface-muted);
   border-radius: 8px;
 }
 </style>

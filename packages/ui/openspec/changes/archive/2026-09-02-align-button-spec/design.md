@@ -69,7 +69,7 @@
 ## Risks / Trade-offs
 
 - [移动端调用方面破坏面广] → 提供 codemod 草案（在 `tasks.md` 列出）+ `CHANGELOG.md` BREAKING 段落清单。
-- [PC `--c-button-status-default-*` 补齐可能与现有视觉有出入] → 先 grep 现有视觉是否依赖 fallback；如有依赖，token 值取 fallback 真实生效色（设计 token `--c-color-text-1` / `--c-color-fill-2`）。
+- [PC `--c-button-status-default-*` 补齐可能与现有视觉有出入] → 先 grep 现有视觉是否依赖 fallback；如有依赖，token 值取 fallback 真实生效色（设计 token `--c-sys-color-content-primary` / `--c-sys-color-fill-subtle`）。
 - [测试快照大批失效] → 计划在 tasks 末尾统一 `vitest -u` 一次刷快照，并 diff review。
 - [icon name 体系两端差异] → 本次不动 icon 命名，两端各自保留默认 icon 映射。
 

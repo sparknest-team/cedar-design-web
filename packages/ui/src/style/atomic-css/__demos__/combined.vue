@@ -10,10 +10,7 @@
       <div class="banner">
         <div class="banner-inner">
           c-bg-primary · Uno / TW <code>c-text-lg</code>
-          <div class="sub">
-            叠加：sm:c-bg-info → md:c-bg-warning → lg:c-bg-danger →
-            xl:c-bg-success
-          </div>
+          <div class="sub">叠加：sm:c-bg-info → md:c-bg-warning → lg:c-bg-danger → xl:c-bg-success</div>
         </div>
       </div>
     </div>
@@ -28,12 +25,12 @@
 .card {
   padding: 16px;
   border-radius: 8px;
-  border: 1px solid var(--c-color-border-2);
+  border: 1px solid var(--c-sys-color-border-default);
 }
 
 .body {
-  background: var(--c-color-body);
-  color: var(--c-color-text-1);
+  background: var(--c-sys-color-surface-page);
+  color: var(--c-sys-color-content-primary);
 }
 
 .title {
@@ -49,38 +46,38 @@
 }
 
 .primary {
-  color: var(--c-color-primary);
+  color: var(--c-sys-color-action-primary);
 }
 
 .success {
-  color: var(--c-color-success);
+  color: var(--c-sys-color-status-success);
 }
 
 .danger {
-  color: var(--c-color-danger);
+  color: var(--c-sys-color-status-danger);
 }
 
 .banner {
   padding: 16px;
   border-radius: 4px;
-  background: var(--c-color-primary);
+  background: var(--c-sys-color-action-primary);
   color: #fff;
   font-size: var(--c-font-size-lg);
 
   @media (min-width: 768px) {
-    background: var(--c-color-info);
+    background: var(--c-sys-color-status-info);
   }
 
   @media (min-width: 992px) {
-    background: var(--c-color-warning);
+    background: var(--c-sys-color-status-warning);
   }
 
   @media (min-width: 1200px) {
-    background: var(--c-color-danger);
+    background: var(--c-sys-color-status-danger);
   }
 
   @media (min-width: 1920px) {
-    background: var(--c-color-success);
+    background: var(--c-sys-color-status-success);
   }
 }
 

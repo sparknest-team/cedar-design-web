@@ -95,11 +95,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| Variable                                  | Default / condition        | Affected styles       |
-| ----------------------------------------- | -------------------------- | --------------------- |
-| `--c-resize-box-trigger-background-color` | `var(--c-color-neutral-3)` | `background-color`    |
-| `--c-resize-box-trigger-font-size-icon`   | `12px`                     | `font-size`, `margin` |
-| `--c-resize-box-trigger-icon-color`       | `var(--c-color-text-1)`    | `color`               |
+| Variable                                  | Default / condition                  | Affected styles       |
+| ----------------------------------------- | ------------------------------------ | --------------------- |
+| `--c-resize-box-trigger-background-color` | `var(--c-color-neutral-3)`           | `background-color`    |
+| `--c-resize-box-trigger-icon-font-size`   | `12px`                               | `font-size`, `margin` |
+| `--c-resize-box-trigger-icon-color`       | `var(--c-sys-color-content-primary)` | `color`               |
 
 </div>
 

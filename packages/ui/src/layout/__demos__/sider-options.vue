@@ -1,17 +1,13 @@
 <template>
   <div class="controls">
     <c-radio-group v-model="placement"
-      ><c-radio value="left">左侧</c-radio
-      ><c-radio value="right">右侧</c-radio></c-radio-group
+      ><c-radio value="left">左侧</c-radio><c-radio value="right">右侧</c-radio></c-radio-group
     >
     <c-radio-group v-model="mode"
-      ><c-radio value="width">宽度折叠</c-radio
-      ><c-radio value="transform">位移折叠</c-radio></c-radio-group
+      ><c-radio value="width">宽度折叠</c-radio><c-radio value="transform">位移折叠</c-radio></c-radio-group
     >
     <label>完全收起 <c-switch v-model="zero" /></label>
-    <c-button size="sm" @click="collapsed = !collapsed">{{
-      collapsed ? "展开" : "收起"
-    }}</c-button>
+    <c-button size="sm" @click="collapsed = !collapsed">{{ collapsed ? '展开' : '收起' }}</c-button>
   </div>
   <c-layout has-sider class="options-layout">
     <c-layout-sider
@@ -23,9 +19,7 @@
       bordered
       collapsible
     >
-      <div v-for="item in 12" :key="item" class="item">
-        {{ item }} · 项目导航和工作空间
-      </div>
+      <div v-for="item in 12" :key="item" class="item">{{ item }} · 项目导航和工作空间</div>
     </c-layout-sider>
     <c-layout-content scrollable class="content">
       <h4>内容区域</h4>
@@ -35,11 +29,12 @@
   </c-layout>
 </template>
 <script setup lang="ts">
-import { ref } from "vue";
-const placement = ref<"left" | "right">("left");
-const mode = ref<"width" | "transform">("width");
-const collapsed = ref(false);
-const zero = ref(false);
+import { ref } from 'vue'
+
+const placement = ref<'left' | 'right'>('left')
+const mode = ref<'width' | 'transform'>('width')
+const collapsed = ref(false)
+const zero = ref(false)
 </script>
 <style scoped>
 .controls {
@@ -56,7 +51,7 @@ const zero = ref(false);
 }
 .options-layout {
   height: 300px;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
 }
 .item {
   padding: 16px;

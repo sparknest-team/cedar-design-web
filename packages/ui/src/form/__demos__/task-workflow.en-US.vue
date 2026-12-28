@@ -152,10 +152,10 @@ function fill() {
 .workflow-demo__steps li {
   padding: 8px 12px;
   border-radius: 8px;
-  background: var(--c-color-fill-1);
+  background: var(--c-sys-color-surface-muted);
 }
 .workflow-demo__steps [aria-current] {
-  color: var(--c-color-primary);
+  color: var(--c-sys-color-action-primary);
   font-weight: 700;
 }
 .workflow-demo dl {
@@ -174,6 +174,6 @@ function fill() {
 .workflow-demo small {
   display: block;
   margin-top: 12px;
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 </style>

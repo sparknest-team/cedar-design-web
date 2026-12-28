@@ -240,8 +240,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | ------------------------------------------------- | ------------------------------------------------ | ------------------------------------------ |
 | `--c-menu-backdrop-filter`                        | `var(--c-sys-backdrop-filter-popup)`             | `backdrop-filter`                          |
 | `--c-menu-background-color`                       | `var(--c-sys-color-surface-overlay)`             | `background-color`                         |
-| `--c-menu-border-color`                           | `var(--c-color-fill-3)`                          | `background-color`, `border`, `border-top` |
-| `--c-menu-border-radius`                          | `var(--c-sys-popup-radius)`                      | `border-radius`                            |
+| `--c-menu-border-color`                           | `var(--c-sys-color-fill-default)`                | `background-color`, `border`, `border-top` |
+| `--c-menu-border-radius`                          | `var(--c-sys-popup-border-radius)`               | `border-radius`                            |
 | `--c-menu-border-width`                           | `var(--c-sys-popup-border-width)`                | `border`                                   |
 | `--c-menu-box-shadow`                             | `var(--c-sys-popup-shadow)`                      | `box-shadow`                               |
 | `--c-menu-font-size`                              | `var(--c-sys-font-size-md)`                      | `font-size`                                |
@@ -249,22 +249,22 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-menu-group-title-height`                     | `var(--c-size-5)`                                | `line-height`                              |
 | `--c-menu-group-title-margin-top`                 | `var(--c-sys-space-4)`                           | `margin-top`                               |
 | `--c-menu-group-title-padding-horizontal`         | `var(--c-sys-space-5)`                           | `padding`                                  |
-| `--c-menu-group-title-text-color`                 | `var(--c-color-text-3)`                          | `color`                                    |
+| `--c-menu-group-title-text-color`                 | `var(--c-sys-color-content-tertiary)`            | `color`                                    |
 | `--c-menu-max-height`                             | `var(--c-size-50)`                               | `max-height`                               |
 | `--c-menu-option-background-color`                | `transparent`                                    | `background-color`                         |
 | `--c-menu-option-background-color-disabled`       | `transparent`                                    | `background-color`                         |
-| `--c-menu-option-background-color-hover`          | `var(--c-color-fill-2)`                          | `background-color`                         |
-| `--c-menu-option-background-color-selected`       | `var(--c-color-fill-2)`                          | `background-color`                         |
+| `--c-menu-option-background-color-hover`          | `var(--c-sys-color-fill-subtle)`                 | `background-color`                         |
+| `--c-menu-option-background-color-selected`       | `var(--c-sys-color-fill-subtle)`                 | `background-color`                         |
 | `--c-menu-option-background-color-selected-hover` | `var(--c-menu-option-background-color-selected)` | `background-color`                         |
 | `--c-menu-option-font-weight-selected`            | `var(--c-sys-font-weight-medium)`                | `font-weight`                              |
 | `--c-menu-option-height`                          | `var(--c-size-9)`                                | `line-height`                              |
 | `--c-menu-option-icon-margin-right`               | `var(--c-sys-space-4)`                           | `margin-inline-end`                        |
 | `--c-menu-option-padding-horizontal`              | `var(--c-sys-space-5)`                           | `padding`                                  |
 | `--c-menu-option-suffix-icon-margin-left`         | `var(--c-sys-space-5)`                           | `margin-inline-start`                      |
-| `--c-menu-option-text-color`                      | `var(--c-color-text-2)`                          | `color`                                    |
-| `--c-menu-option-text-color-disabled`             | `var(--c-color-text-4)`                          | `color`                                    |
-| `--c-menu-option-text-color-hover`                | `var(--c-color-text-1)`                          | `color`                                    |
-| `--c-menu-option-text-color-selected`             | `var(--c-color-text-1)`                          | `color`                                    |
+| `--c-menu-option-text-color`                      | `var(--c-sys-color-content-secondary)`           | `color`                                    |
+| `--c-menu-option-text-color-disabled`             | `var(--c-sys-color-content-decorative)`          | `color`                                    |
+| `--c-menu-option-text-color-hover`                | `var(--c-sys-color-content-primary)`             | `color`                                    |
+| `--c-menu-option-text-color-selected`             | `var(--c-sys-color-content-primary)`             | `color`                                    |
 | `--c-menu-padding-vertical`                       | `var(--c-sys-space-2)`                           | `margin`, `margin-top`, `padding`          |
 
 </div>
@@ -273,7 +273,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-menu-border-color: var(--c-color-fill-3);
+  --c-menu-border-color: var(--c-sys-color-fill-default);
 }
 ```
 

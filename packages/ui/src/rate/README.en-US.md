@@ -166,12 +166,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable                              | Default / condition                            | Affected styles           |
 | ------------------------------------- | ---------------------------------------------- | ------------------------- |
 | `--c-rate-action-padding`             | `0px`                                          | `padding`                 |
-| `--c-rate-active-color`               | `var(--c-gold-6)`                              | `color`                   |
+| `--c-rate-color-active`               | `var(--c-gold-6)`                              | `color`                   |
 | `--c-rate-active-scale`               | `1.2`                                          | `transform`               |
-| `--c-rate-disabled-color`             | `var(--c-sys-color-content-disabled)`          | `color`                   |
-| `--c-rate-empty-color`                | `var(--c-color-fill-3)`                        | `color`                   |
+| `--c-rate-color-disabled`             | `var(--c-sys-color-content-disabled)`          | `color`                   |
+| `--c-rate-empty-color`                | `var(--c-sys-color-fill-default)`              | `color`                   |
 | `--c-rate-error-color`                | `var(--c-sys-color-content-danger)`            | `color`                   |
-| `--c-rate-focus-color`                | `var(--c-sys-color-action-primary)`            | Component styling         |
+| `--c-rate-color-focus`                | `var(--c-sys-color-action-primary)`            | Component styling         |
 | `--c-rate-focus-offset`               | `2px`                                          | Component styling         |
 | `--c-rate-focus-width`                | `2px`                                          | Component styling         |
 | `--c-rate-gap`                        | `var(--c-sys-space-4)`                         | `margin-inline-end`       |

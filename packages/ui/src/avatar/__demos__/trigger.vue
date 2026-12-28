@@ -10,7 +10,8 @@
     <c-space direction="column" align="center" :size="8">
       <c-avatar
         image-url="/cat2.jpg"
-        alt="头像" trigger-aria-label="更换头像"
+        alt="头像"
+        trigger-aria-label="更换头像"
         :size="56"
         trigger-type="overlay"
         @click="onClick('overlay')"
@@ -34,7 +35,7 @@ function onClick(type: string) {
 
 <style scoped>
 .label {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
   font-size: var(--c-font-size-sm);
 }
 </style>

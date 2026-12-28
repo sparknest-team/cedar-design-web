@@ -79,7 +79,7 @@ Awaited before-* hooks show loading feedback and aria-busy. Rejection or failure
 | `--c-drawer-line-height`                | `var(--c-line-height)`                         |
 | `--c-drawer-z-index`                    | `var(--c-z-index-drawer)`                      |
 | `--c-drawer-close-icon-font-size`       | `var(--c-size-3)`                              |
-| `--c-drawer-close-btn-margin-left`      | `var(--c-spacing-4)`                           |
+| `--c-drawer-close-button-margin-left`   | `var(--c-spacing-4)`                           |
 | `--c-drawer-transition-duration`        | `var(--c-transition-duration-3)`               |
 | `--c-drawer-transition-timing-function` | `var(--c-transition-timing-function-standard)` |
 
@@ -197,7 +197,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-drawer-border-radius`              | `0px`                                          | `border-radius`               |
 | `--c-drawer-border-width`               | `var(--c-sys-popup-border-width)`              | `border-bottom`, `border-top` |
 | `--c-drawer-box-shadow`                 | `var(--c-sys-shadow-lg)`                       | `box-shadow`                  |
-| `--c-drawer-close-btn-margin-left`      | `var(--c-sys-space-4)`                         | `margin-inline-start`         |
+| `--c-drawer-close-button-margin-left`   | `var(--c-sys-space-4)`                         | `margin-inline-start`         |
 | `--c-drawer-close-icon-font-size`       | `var(--c-size-3)`                              | `font-size`                   |
 | `--c-drawer-content-padding-vertical`   | `var(--c-sys-space-5)`                         | `padding`                     |
 | `--c-drawer-content-text-color`         | `var(--c-sys-color-content-primary)`           | `color`                       |

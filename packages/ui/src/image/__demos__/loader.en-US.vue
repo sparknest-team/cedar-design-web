@@ -31,7 +31,12 @@ function reload() {
 .loader-animate {
   width: 100%;
   height: 100%;
-  background: linear-gradient(-60deg, var(--c-color-fill-2) 25%, var(--c-color-fill-3) 40%, var(--c-color-fill-2) 55%);
+  background: linear-gradient(
+    -60deg,
+    var(--c-sys-color-fill-subtle) 25%,
+    var(--c-sys-color-fill-default) 40%,
+    var(--c-sys-color-fill-subtle) 55%
+  );
   background-size: 400% 100%;
   animation: loop-circle 1.5s cubic-bezier(0.34, 0.69, 0.1, 1) infinite;
 }

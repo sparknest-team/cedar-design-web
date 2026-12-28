@@ -41,7 +41,7 @@
   justify-content: center;
   align-items: center;
   background-color: var(--c-color-primary-light-3);
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 
 .layout-content {
@@ -50,18 +50,18 @@
   justify-content: center;
   align-items: center;
   background-color: var(--c-color-primary-light-4);
-  color: var(--c-color-text-1);
+  color: var(--c-sys-color-content-primary);
 }
 
 .layout-sider {
   min-height: 100px;
-  background-color: var(--c-color-primary);
+  background-color: var(--c-sys-color-action-primary);
 
   :deep(.c-layout-sider-children) {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--c-color-text-1);
+    color: var(--c-sys-color-content-primary);
   }
 }
 
@@ -70,7 +70,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--c-color-primary);
-  color: var(--c-color-text-1);
+  background-color: var(--c-sys-color-action-primary);
+  color: var(--c-sys-color-content-primary);
 }
 </style>

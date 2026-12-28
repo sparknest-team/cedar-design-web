@@ -143,10 +143,10 @@
     var(--c-button-outline-border-color),
     color-mix(in srgb, var(--c-sys-color-content-primary) 5%, var(--c-sys-color-surface-default)),
     var(--c-sys-color-border-default),
-    var(--c-button-disabled-text-color),
-    var(--c-button-disabled-color),
-    var(--c-button-disabled-text-color),
-    var(--c-button-disabled-color),
+    var(--c-button-text-color-disabled),
+    var(--c-button-color-disabled),
+    var(--c-button-text-color-disabled),
+    var(--c-button-color-disabled),
     var(--c-sys-color-border-default)
   );
   .status-register(
@@ -154,12 +154,12 @@
     solid-text-color,
     solid-state-layer-color,
     var(--c-button-outline-border-color),
-    color-mix(in srgb, var(--c-sys-color-status-secondary) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default)),
+    color-mix(in srgb, var(--c-sys-color-status-secondary) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default)),
     var(--c-sys-color-border-default),
-    var(--c-button-disabled-text-color),
-    var(--c-button-disabled-color),
-    var(--c-button-disabled-text-color),
-    var(--c-button-disabled-color),
+    var(--c-button-text-color-disabled),
+    var(--c-button-color-disabled),
+    var(--c-button-text-color-disabled),
+    var(--c-button-color-disabled),
     var(--c-sys-color-border-default)
   );
   .status-register(
@@ -167,12 +167,12 @@
     tertiary-text-color,
     tertiary-state-layer-color,
     var(--c-button-outline-border-color),
-    color-mix(in srgb, var(--c-sys-color-status-secondary) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default)),
+    color-mix(in srgb, var(--c-sys-color-status-secondary) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default)),
     var(--c-sys-color-border-default),
-    var(--c-button-disabled-text-color),
-    var(--c-button-disabled-color),
-    var(--c-button-disabled-text-color),
-    var(--c-button-disabled-color),
+    var(--c-button-text-color-disabled),
+    var(--c-button-color-disabled),
+    var(--c-button-text-color-disabled),
+    var(--c-button-color-disabled),
     var(--c-sys-color-border-default)
   );
   .status-register(
@@ -180,13 +180,13 @@
     solid-text-color,
     primary-state-layer-color,
     currentColor,
-    color-mix(in srgb, var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default)),
+    color-mix(in srgb, var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default)),
     color-mix(in srgb, var(--c-sys-color-action-primary) var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default)),
-    var(--c-button-primary-disabled-color),
-    var(--c-button-primary-disabled-color),
+    var(--c-button-primary-color-disabled),
+    var(--c-button-primary-color-disabled),
     var(--c-button-disabled-solid-text-color),
     var(--c-button-primary-tonal-color),
-    var(--c-button-primary-disabled-color)
+    var(--c-button-primary-color-disabled)
   );
   .semantic-status-register(@status) {
     .status-register(
@@ -194,7 +194,7 @@
       solid-text-color,
       solid-state-layer-color,
       currentColor,
-      color-mix(in srgb, var(~'--c-sys-color-status-@{status}') var(--c-sys-recipe-standard-bg-mix), var(--c-sys-color-surface-default)),
+      color-mix(in srgb, var(~'--c-sys-color-status-@{status}') var(--c-sys-recipe-standard-background-mix), var(--c-sys-color-surface-default)),
       color-mix(in srgb, var(~'--c-sys-color-status-@{status}') var(--c-sys-recipe-standard-border-mix), var(--c-sys-color-surface-default)),
       var(~'--c-button-@{status}-disabled-color'),
       var(~'--c-button-@{status}-disabled-color'),

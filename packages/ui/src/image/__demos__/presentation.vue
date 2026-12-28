@@ -17,7 +17,7 @@
 
 <style scoped>
 .label {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
   font-size: 12px;
 }
 </style>

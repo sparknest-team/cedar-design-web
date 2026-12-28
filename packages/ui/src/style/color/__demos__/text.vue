@@ -3,30 +3,37 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from "vue";
-import { columns } from "./columns";
+import { reactive } from 'vue'
+import { columns } from './columns'
 
 const data = reactive([
   {
-    properties: "var(--c-color-text-1)",
-    description: "强调/正文标题、一级文字",
-    class: "c-text-1",
+    properties: 'var(--c-sys-color-content-primary)',
+    description: '标题、主要正文及主图标',
+    class: 'c-content-primary',
   },
   {
-    properties: "var(--c-color-text-2)",
-    description: "次强调/正文标题、二级文字 图标",
-    class: "c-text-2",
+    properties: 'var(--c-sys-color-content-secondary)',
+    description: '次要正文、表单标签与辅助说明',
+    class: 'c-content-secondary',
   },
   {
-    properties: "var(--c-color-text-3)",
-    description: "次要信息、三级文字",
-    class: "c-text-3",
+    properties: 'var(--c-sys-color-content-tertiary)',
+    description: '弱提示、时间戳与占位说明',
+    class: 'c-content-tertiary',
   },
   {
-    properties: "var(--c-color-text-4)",
-    description: "置灰禁用 / 占位",
-    class: "c-text-4",
+    properties: 'var(--c-sys-color-content-decorative)',
+    description: '非阅读类装饰图形元素',
+    class: 'c-content-decorative',
   },
-]);
+  {
+    properties: 'var(--c-sys-color-content-disabled)',
+    description: '禁用态文字与图标',
+    class: 'c-content-disabled',
+  },
+])
 </script>
-<style lang="scss" scoped></style>
+<style lang="less">
+@import '../index.less';
+</style>

@@ -43,7 +43,7 @@ import __apiReviewRawConfig from './api-review-c-resize-box-1.config.json'
   justify-content: center;
   width: 100%;
   height: 100%;
-  background-color: var(--c-color-bg-white);
+  background-color: var(--c-sys-color-surface-default);
 }
 
 .resizebox-demo::before,

@@ -284,7 +284,7 @@ import {
 | `--c-carousel-card-opacity` | `0.6` | `opacity` |
 | `--c-carousel-card-scale` | `0.85` | `transform` |
 | `--c-carousel-fade-duration` | `var(--c-sys-motion-duration-standard)` | `transition` |
-| `--c-carousel-focus-color` | `var(--c-sys-color-action-primary)` | 组件样式 |
+| `--c-carousel-color-focus` | `var(--c-sys-color-action-primary)` | 组件样式 |
 | `--c-carousel-focus-offset` | `2px` | 组件样式 |
 | `--c-carousel-focus-width` | `2px` | 组件样式 |
 | `--c-carousel-indicator-color-active` | `var(--c-sys-color-content-on-dark)` | `background` |

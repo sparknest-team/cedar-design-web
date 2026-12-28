@@ -38,7 +38,7 @@ import __apiReviewRawConfig from './api-review-c-col-1.config.json'
   padding: 12px;
   min-width: 0;
   border-radius: 4px;
-  background: var(--c-color-primary);
+  background: var(--c-sys-color-action-primary);
   color: var(--c-color-white);
   text-align: center;
   overflow-wrap: anywhere;

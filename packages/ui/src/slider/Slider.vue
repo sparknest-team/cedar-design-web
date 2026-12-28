@@ -198,7 +198,7 @@ const markList = computed(() =>
     .filter((mark) => Number.isFinite(mark.value) && mark.value >= bounds.value.min && mark.value <= bounds.value.max),
 )
 const customStyle = computed(() => ({
-  '--c-slider-active-color': props.activeColor,
+  '--c-slider-color-active': props.activeColor,
   '--c-slider-track-color': props.trackColor,
   '--c-slider-thumb-color': props.thumbColor,
   '--c-slider-tooltip-background-color': props.labelColor,

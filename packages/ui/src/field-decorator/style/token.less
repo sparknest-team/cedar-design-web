@@ -2,7 +2,7 @@
 // Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
   --c-field-blur-color: var(--c-sys-color-content-tertiary);
-  --c-field-border-radius: var(--c-sys-control-radius);
+  --c-field-border-radius: var(--c-sys-control-border-radius);
   --c-field-border-width: var(--c-sys-control-border-width);
   --c-field-caret-color: currentColor;
   --c-field-clear-icon-color: var(--c-sys-color-content-secondary);
@@ -15,13 +15,13 @@
   --c-field-control-text-color: var(--c-sys-color-content-primary);
   --c-field-control-text-color-disabled: var(--c-sys-color-content-disabled);
   --c-field-error-color: var(--c-sys-color-status-danger);
-  --c-field-focus-color: var(--c-sys-color-accent);
+  --c-field-color-focus: var(--c-sys-color-accent);
   --c-field-hint-duration: 0.2s;
   --c-field-hint-scale: 0.75;
   --c-field-hint-space: 4px;
   --c-field-icon-size: 14px;
   --c-field-line-height: 1.5;
-  --c-field-loading-color: var(--c-field-focus-color);
+  --c-field-loading-color: var(--c-field-color-focus);
   --c-field-loading-duration: 1s;
   --c-field-loading-line-size: 2px;
   --c-field-padding-horizontal: 12px;
@@ -81,13 +81,13 @@
   --c-field-status-warning-color: var(--c-sys-color-status-warning);
   --c-field-suffix-text-color: var(--c-sys-color-content-secondary);
   --c-field-variant-filled-background-color: var(--c-sys-color-surface-muted);
-  --c-field-variant-filled-background-color-disabled: var(--c-color-fill-2);
+  --c-field-variant-filled-background-color-disabled: var(--c-sys-color-fill-subtle);
   --c-field-variant-filled-background-color-error: color-mix(
     in srgb,
     var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix),
     var(--c-sys-color-surface-default)
   );
-  --c-field-variant-filled-background-color-focus: var(--c-color-fill-3);
+  --c-field-variant-filled-background-color-focus: var(--c-sys-color-fill-default);
   --c-field-variant-filled-background-color-hover: var(--c-sys-color-state-hover);
   --c-field-variant-filled-line-color: transparent;
   --c-field-variant-filled-line-size: 1px;
@@ -104,7 +104,7 @@
   --c-field-variant-standard-line-color: var(--c-field-blur-color);
   --c-field-variant-standard-line-color-disabled: var(--c-sys-color-border-subtle);
   --c-field-variant-standard-line-color-error: var(--c-field-error-color);
-  --c-field-variant-standard-line-color-focus: var(--c-field-focus-color);
+  --c-field-variant-standard-line-color-focus: var(--c-field-color-focus);
   --c-field-variant-standard-line-size: 1px;
   --c-field-variant-standard-line-size-focus: 2px;
   --c-field-box-shadow: none;
@@ -112,5 +112,5 @@
 
 :root {
   --c-search-icon-color: var(--c-sys-color-content-secondary);
-  --c-search-size-icon: 14px;
+  --c-search-icon-size: 14px;
 }

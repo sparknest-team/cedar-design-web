@@ -318,7 +318,7 @@ Tree 继承容器阅读方向，缩进、连接线和展开箭头随方向显示
 | `--c-tree-showline-line-spacing-vertical` | `var(--c-sys-space-2)` | `bottom`, `top` |
 | `--c-tree-showline-line-style` | `solid` | `border-left` |
 | `--c-tree-showline-line-width` | `var(--c-sys-border-width)` | `border-left`, `width` |
-| `--c-tree-showline-plus-icon-background-color` | `var(--c-color-fill-2)` | `background` |
+| `--c-tree-showline-plus-icon-background-color` | `var(--c-sys-color-fill-subtle)` | `background` |
 | `--c-tree-showline-plus-icon-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-tree-showline-plus-icon-stroke` | `2px` | `height`, `margin-left`, `margin-top`, `width` |
 | `--c-tree-showline-plus-icon-width` | `6px` | `height`, `margin-left`, `margin-top`, `width` |
@@ -344,19 +344,19 @@ Tree 继承容器阅读方向，缩进、连接线和展开箭头随方向显示
 | `--c-tree-size-xs-icon-size` | `var(--c-size-3)` | `font-size`, `padding-inline-start`, `width` |
 | `--c-tree-size-xs-line-height` | `var(--c-size-xs)` | `bottom`, `height`, `line-height`, `top` |
 | `--c-tree-size-xs-title-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
-| `--c-tree-switcher-icon-color` | `var(--c-color-text-2)` | `background-color`, `color` |
+| `--c-tree-switcher-icon-color` | `var(--c-sys-color-content-secondary)` | `background-color`, `color` |
 | `--c-tree-switcher-icon-margin-right` | `var(--c-spacing-5)` | `margin-inline-end` |
-| `--c-tree-title-background-color-dragging` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-tree-title-background-color-dragging` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-tree-title-background-color-highlight` | `var(--c-sys-color-state-selected)` | `background-color` |
-| `--c-tree-title-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-tree-title-background-color-hover` | `var(--c-sys-color-fill-subtle)` | `background-color` |
 | `--c-tree-title-padding-horizontal` | `var(--c-sys-space-2)` | `margin-inline-start`, `padding-inline-end`, `padding-inline-start` |
-| `--c-tree-title-text-color` | `var(--c-color-text-1)` | `color` |
+| `--c-tree-title-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-tree-title-text-color-active` | `var(--c-sys-color-action-primary)` | `color` |
 | `--c-tree-title-text-color-active-disabled` | `var(--c-color-primary-light-3)` | `color` |
-| `--c-tree-title-text-color-disabled` | `var(--c-color-text-4)` | `color` |
-| `--c-tree-title-text-color-dragging` | `var(--c-color-text-4)` | `color` |
-| `--c-tree-title-text-color-highlight` | `var(--c-color-text-1)` | `color` |
-| `--c-tree-title-text-color-hover` | `var(--c-color-text-1)` | `color` |
+| `--c-tree-title-text-color-disabled` | `var(--c-sys-color-content-decorative)` | `color` |
+| `--c-tree-title-text-color-dragging` | `var(--c-sys-color-content-decorative)` | `color` |
+| `--c-tree-title-text-color-highlight` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-tree-title-text-color-hover` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 

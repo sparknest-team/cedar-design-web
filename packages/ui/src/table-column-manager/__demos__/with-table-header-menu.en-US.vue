@@ -11,7 +11,9 @@
       <c-link @click="resetToDefault">Reset</c-link>
       <c-switch v-model="fit" checked-text="fit" unchecked-text="fit" size="sm" />
       <c-switch v-model="isFixedLayout" checked-text="fixed" unchecked-text="auto" size="sm" />
-      <span style="color: var(--c-color-text-3); margin-left: 8px"> Active columns: {{ leafColumns.length }} </span>
+      <span style="color: var(--c-sys-color-content-tertiary); margin-left: 8px">
+        Active columns: {{ leafColumns.length }}
+      </span>
     </c-space>
 
     <c-space wrap size="8px" align="center">

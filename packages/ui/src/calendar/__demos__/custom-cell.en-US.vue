@@ -44,7 +44,7 @@ const items: Record<string, Array<{ label: string; color: string }>> = {
 }
 .cell-item {
   overflow: hidden;
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
   font-size: 12px;
   line-height: 20px;
   text-overflow: ellipsis;

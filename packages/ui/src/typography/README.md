@@ -253,18 +253,18 @@ CSS 省略只裁剪文本内容；复制和编辑按钮仍显示在裁剪区域�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-typography-blockquote-background-color` | `var(--c-color-bg-2)` | `background-color` |
+| `--c-typography-blockquote-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-typography-blockquote-border-left-color` | `var(--c-color-neutral-6)` | `border-inline-start` |
 | `--c-typography-blockquote-border-width` | `var(--c-border-width-2)` | `border-inline-start` |
 | `--c-typography-blockquote-padding-left` | `var(--c-sys-space-4)` | `padding-inline-start` |
 | `--c-typography-code-background-color` | `var(--c-color-neutral-2)` | `background-color` |
 | `--c-typography-code-border-color` | `var(--c-color-neutral-3)` | `border` |
 | `--c-typography-code-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-typography-code-text-color` | `var(--c-color-text-2)` | `color` |
+| `--c-typography-code-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-typography-edit-border-width` | `var(--c-sys-border-width)` | `inset-inline-start`, `margin-bottom`, `margin-inline-end`, `margin-top` |
 | `--c-typography-edit-padding-horizontal` | `var(--c-sys-space-5)` | `inset-inline-start`, `margin-inline-end` |
 | `--c-typography-edit-padding-vertical` | `var(--c-sys-space-2)` | `margin-bottom`, `margin-top` |
-| `--c-typography-expand-margin-x` | `var(--c-sys-space-2)` | `margin` |
+| `--c-typography-expand-margin-horizontal` | `var(--c-sys-space-2)` | `margin` |
 | `--c-typography-expand-text-color` | `var(--c-sys-color-content-brand)` | `color` |
 | `--c-typography-expand-text-color-hover` | `var(--c-primary-5)` | `color` |
 | `--c-typography-font-size-h1` | `var(--c-font-size-display-1)` | `font-size` |
@@ -277,14 +277,14 @@ CSS 省略只裁剪文本内容；复制和编辑按钮仍显示在裁剪区域�
 | `--c-typography-heading-margin-bottom` | `0` | `margin-bottom` |
 | `--c-typography-heading-margin-top` | `0` | `margin-top` |
 | `--c-typography-icon-copy-background-color` | `transparent` | `background-color` |
-| `--c-typography-icon-copy-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-typography-icon-copy-color` | `var(--c-color-text-2)` | `color` |
+| `--c-typography-icon-copy-background-color-hover` | `var(--c-sys-color-fill-subtle)` | `background-color` |
+| `--c-typography-icon-copy-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-typography-icon-copy-color-copied` | `var(--c-sys-color-content-success)` | `color` |
-| `--c-typography-icon-copy-color-hover` | `var(--c-color-text-2)` | `color` |
+| `--c-typography-icon-copy-color-hover` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-typography-icon-edit-background-color` | `transparent` | `background-color` |
-| `--c-typography-icon-edit-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
-| `--c-typography-icon-edit-color` | `var(--c-color-text-2)` | `color` |
-| `--c-typography-icon-edit-color-hover` | `var(--c-color-text-2)` | `color` |
+| `--c-typography-icon-edit-background-color-hover` | `var(--c-sys-color-fill-subtle)` | `background-color` |
+| `--c-typography-icon-edit-color` | `var(--c-sys-color-content-secondary)` | `color` |
+| `--c-typography-icon-edit-color-hover` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-typography-list-item-margin-left` | `var(--c-sys-space-7)` | `margin-inline-start` |
 | `--c-typography-operation-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
 | `--c-typography-operation-margin-left` | `var(--c-sys-space-1)` | `margin-inline-start` |
@@ -292,12 +292,12 @@ CSS 省略只裁剪文本内容；复制和编辑按钮仍显示在裁剪区域�
 | `--c-typography-paragraph-line-height` | `var(--c-line-height)` | `line-height` |
 | `--c-typography-paragraph-line-height-close` | `1.3` | `line-height` |
 | `--c-typography-text-background-color-mark` | `var(--c-yellow-4)` | `background-color` |
-| `--c-typography-text-color` | `var(--c-color-text-1)` | `color` |
-| `--c-typography-text-color-disabled` | `var(--c-color-text-4)` | `color` |
+| `--c-typography-text-color` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-typography-text-color-disabled` | `var(--c-sys-color-content-decorative)` | `color` |
 | `--c-typography-text-color-error` | `var(--c-sys-color-content-danger)` | `color` |
 | `--c-typography-text-color-info` | `var(--c-sys-color-content-info)` | `color` |
 | `--c-typography-text-color-primary` | `var(--c-sys-color-content-brand)` | `color` |
-| `--c-typography-text-color-secondary` | `var(--c-color-text-2)` | `color` |
+| `--c-typography-text-color-secondary` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-typography-text-color-success` | `var(--c-sys-color-content-success)` | `color` |
 | `--c-typography-text-color-tertiary` | `var(--c-sys-color-content-tertiary)` | `color` |
 | `--c-typography-text-color-warning` | `var(--c-sys-color-content-warning)` | `color` |

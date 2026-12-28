@@ -307,7 +307,7 @@ function previewStyle(event: SchedulerEvent) {
   overflow: auto;
   padding: 12px;
   border-radius: 8px;
-  background: var(--c-color-fill-1);
+  background: var(--c-sys-color-surface-muted);
   font-size: 12px;
 }
 </style>

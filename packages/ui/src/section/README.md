@@ -98,7 +98,7 @@ import { Section, type SectionProps, type SectionInstance } from '@cedar-design/
 | `--c-section-card-background-color` | `var(--c-sys-color-surface-default)` | `background-color` |
 | `--c-section-card-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-section-card-padding` | `16px` | `padding` |
-| `--c-section-card-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
+| `--c-section-card-border-radius` | `var(--c-sys-surface-card-border-radius)` | `border-radius` |
 | `--c-section-content-size` | `14px` | `font-size` |
 | `--c-section-description-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-section-description-gap` | `4px` | `margin-block-start` |

@@ -28,24 +28,24 @@
     justify-content: center;
     height: 100%;
     color: var(~'--c-split-trigger-icon-color');
-    font-size: var(~'--c-split-trigger-font-size-icon');
+    font-size: var(~'--c-split-trigger-icon-font-size');
     line-height: 1;
     background-color: var(~'--c-split-trigger-background-color');
   }
 
   &-icon {
     display: inline-block;
-    margin: calc(var(~'--c-split-trigger-font-size-icon') / -4);
+    margin: calc(var(~'--c-split-trigger-icon-font-size') / -4);
   }
 
   &-vertical {
-    width: var(--c-split-trigger-size-icon-wrapper);
+    width: var(--c-split-trigger-icon-wrapper-size);
     height: 100%;
     cursor: col-resize;
   }
 
   &-horizontal {
-    height: var(--c-split-trigger-size-icon-wrapper);
+    height: var(--c-split-trigger-icon-wrapper-size);
     width: 100%;
     cursor: row-resize;
   }

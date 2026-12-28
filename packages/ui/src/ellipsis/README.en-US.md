@@ -95,7 +95,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable                    | Default / condition                 | Affected styles   |
 | --------------------------- | ----------------------------------- | ----------------- |
-| `--c-ellipsis-focus-color`  | `var(--c-sys-color-action-primary)` | Component styling |
+| `--c-ellipsis-color-focus`  | `var(--c-sys-color-action-primary)` | Component styling |
 | `--c-ellipsis-focus-offset` | `2px`                               | Component styling |
 | `--c-ellipsis-focus-width`  | `2px`                               | Component styling |
 
@@ -105,7 +105,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --c-ellipsis-focus-color: var(--c-sys-color-action-primary);
+  --c-ellipsis-color-focus: var(--c-sys-color-action-primary);
 }
 ```
 

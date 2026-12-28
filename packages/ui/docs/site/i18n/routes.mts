@@ -1,5 +1,5 @@
 import { relative } from 'node:path'
-import { publicPath } from './public-path'
+import { publicPath } from './public-path.mts'
 
 function normalizeFrontmatterValue(value: unknown): unknown {
   if (typeof value === 'string') return value.startsWith('/') ? publicPath(value) : value

@@ -112,11 +112,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--c-back-top-bottom`                 | `40px`                              | `bottom`          |
 | `--c-back-top-button-border-radius`   | `50%`                               | `border-radius`   |
 | `--c-back-top-button-size`            | `var(--c-sys-control-touch-target)` | `height`, `width` |
-| `--c-back-top-focus-color`            | `var(--c-sys-color-action-primary)` | Component styling |
+| `--c-back-top-color-focus`            | `var(--c-sys-color-action-primary)` | Component styling |
 | `--c-back-top-focus-offset`           | `2px`                               | Component styling |
 | `--c-back-top-focus-width`            | `2px`                               | Component styling |
 | `--c-back-top-font-size`              | `var(--c-sys-font-size-md)`         | `font-size`       |
-| `--c-back-top-hover-background-color` | `var(--c-sys-color-state-hover)`    | `background`      |
+| `--c-back-top-background-color-hover` | `var(--c-sys-color-state-hover)`    | `background`      |
 | `--c-back-top-icon-size`              | `20px`                              | `height`, `width` |
 | `--c-back-top-right`                  | `40px`                              | `right`           |
 | `--c-back-top-text-color`             | `var(--c-sys-color-content-brand)`  | `color`           |

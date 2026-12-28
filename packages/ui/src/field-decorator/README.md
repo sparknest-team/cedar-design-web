@@ -110,7 +110,7 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-field-blur-color` | `var(--c-sys-color-content-tertiary)` | `border-bottom`, `color` |
-| `--c-field-border-radius` | `var(--c-sys-control-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--c-field-border-radius` | `var(--c-sys-control-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--c-field-border-width` | `var(--c-sys-control-border-width)` | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `outline`, `padding-inline-start` |
 | `--c-field-box-shadow` | `none` | `box-shadow` |
 | `--c-field-caret-color` | `currentColor` | `caret-color` |
@@ -124,13 +124,13 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-control-text-color` | `var(--c-sys-color-content-primary)` | `color` |
 | `--c-field-control-text-color-disabled` | `var(--c-sys-color-content-disabled)` | `-webkit-text-fill-color`, `color` |
 | `--c-field-error-color` | `var(--c-sys-color-status-danger)` | 组件样式 |
-| `--c-field-focus-color` | `var(--c-sys-color-accent)` | `border-bottom`, `border-bottom-color`, `color`, `outline` |
+| `--c-field-color-focus` | `var(--c-sys-color-accent)` | `border-bottom`, `border-bottom-color`, `color`, `outline` |
 | `--c-field-hint-duration` | `0.2s` | `transition` |
 | `--c-field-hint-scale` | `0.75` | `font-size`, `top`, `transform` |
 | `--c-field-hint-space` | `4px` | `padding`, `padding-inline-start` |
 | `--c-field-icon-size` | `14px` | `font-size` |
 | `--c-field-line-height` | `1.5` | `line-height`, `top` |
-| `--c-field-loading-color` | `var(--c-field-focus-color)` | `color` |
+| `--c-field-loading-color` | `var(--c-field-color-focus)` | `color` |
 | `--c-field-loading-duration` | `1s` | `animation` |
 | `--c-field-loading-line-size` | `2px` | `height` |
 | `--c-field-padding-horizontal` | `12px` | `inset-inline-start`, `margin-inline-end`, `margin-inline-start`, `max-width`, `padding`, `padding-inline-end`, `padding-inline-start`, `width` |
@@ -162,9 +162,9 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-status-warning-color` | `var(--c-sys-color-status-warning)` | `background`, `border-bottom-color`, `border-color`, `color` |
 | `--c-field-suffix-text-color` | `var(--c-sys-color-content-secondary)` | `color` |
 | `--c-field-variant-filled-background-color` | `var(--c-sys-color-surface-muted)` | `background` |
-| `--c-field-variant-filled-background-color-disabled` | `var(--c-color-fill-2)` | `background` |
+| `--c-field-variant-filled-background-color-disabled` | `var(--c-sys-color-fill-subtle)` | `background` |
 | `--c-field-variant-filled-background-color-error` | `color-mix(in srgb, var(--c-sys-color-status-danger) var(--c-sys-recipe-tonal-mix), var(--c-sys-color-surface-default))` | 组件样式 |
-| `--c-field-variant-filled-background-color-focus` | `var(--c-color-fill-3)` | `background`, `background-color` |
+| `--c-field-variant-filled-background-color-focus` | `var(--c-sys-color-fill-default)` | `background`, `background-color` |
 | `--c-field-variant-filled-background-color-hover` | `var(--c-sys-color-state-hover)` | `background` |
 | `--c-field-variant-filled-line-color` | `transparent` | `border-bottom` |
 | `--c-field-variant-filled-line-size` | `1px` | `border-bottom` |
@@ -177,11 +177,11 @@ import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance }
 | `--c-field-variant-standard-line-color` | `var(--c-field-blur-color)` | `border-bottom` |
 | `--c-field-variant-standard-line-color-disabled` | `var(--c-sys-color-border-subtle)` | `border-bottom-color` |
 | `--c-field-variant-standard-line-color-error` | `var(--c-field-error-color)` | 组件样式 |
-| `--c-field-variant-standard-line-color-focus` | `var(--c-field-focus-color)` | `border-bottom`, `border-bottom-color` |
+| `--c-field-variant-standard-line-color-focus` | `var(--c-field-color-focus)` | `border-bottom`, `border-bottom-color` |
 | `--c-field-variant-standard-line-size` | `1px` | `border-bottom` |
 | `--c-field-variant-standard-line-size-focus` | `2px` | `border-bottom`, `border-bottom-width` |
 | `--c-search-icon-color` | `var(--c-sys-color-content-secondary)` | `color` |
-| `--c-search-size-icon` | `14px` | `font-size` |
+| `--c-search-icon-size` | `14px` | `font-size` |
 
 </div>
 

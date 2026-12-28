@@ -13,7 +13,7 @@
   scrollbar-color: transparent transparent;
 
   &:hover {
-    scrollbar-color: var(--c-color-border-2, rgba(0, 0, 0, 0.2)) transparent;
+    scrollbar-color: var(--c-sys-color-border-default, rgba(0, 0, 0, 0.2)) transparent;
   }
 
   &::-webkit-scrollbar {
@@ -31,7 +31,7 @@
   }
 
   &:hover::-webkit-scrollbar-thumb {
-    background-color: var(--c-color-border-2, rgba(0, 0, 0, 0.2));
+    background-color: var(--c-sys-color-border-default, rgba(0, 0, 0, 0.2));
   }
 
   > li {
@@ -42,7 +42,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(~'--c-date-picker-shortcuts-active-text-color');
+      color: var(~'--c-date-picker-shortcuts-text-color-active');
     }
   }
 }

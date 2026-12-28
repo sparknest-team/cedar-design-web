@@ -100,16 +100,16 @@ function reset() {
 }
 .task-workbench__metrics > span {
   padding: 12px 16px;
-  background: var(--c-color-fill-1);
+  background: var(--c-sys-color-surface-muted);
   border-radius: 8px;
 }
 .task-workbench__metrics strong {
   margin-left: 8px;
-  color: var(--c-color-primary);
+  color: var(--c-sys-color-action-primary);
 }
 .task-workbench small {
   display: block;
   margin-top: 8px;
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 </style>

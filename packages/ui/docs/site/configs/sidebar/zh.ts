@@ -61,14 +61,15 @@ export const startSideBar: DocsSidebarItem[] = [
       { text: "受控与非受控", link: "/zh-CN/guide/controlled-uncontrolled/" },
       { text: "空值与阅读空文案", link: "/zh-CN/guide/empty-values/" },
       { text: "国际化", link: "/zh-CN/guide/i18n/" },
+      { text: "容器与表单对齐", link: "/zh-CN/guide/style/alignment/" },
     ],
   },
   {
-    text: "样式",
-    link: "/zh-CN/themes/",
+    text: "主题与设计基础",
+    link: "/zh-CN/guide/design-tokens/",
     children: [
       {
-        text: "Design Token 与 CSS 变量",
+        text: "设计变量",
         link: "/zh-CN/guide/design-tokens/",
       },
       {
@@ -76,40 +77,38 @@ export const startSideBar: DocsSidebarItem[] = [
         link: "/zh-CN/themes/",
       },
       {
-        text: "色板 Palette",
+        text: "色板",
         link: "/zh-CN/guide/style/palette/",
       },
       {
-        text: "颜色 Color",
-        link: "/zh-CN/guide/style/color/",
-      },
-      {
-        text: "总览 Utilities",
-        link: "/zh-CN/guide/style/utilities/",
-      },
-      {
-        text: "海拔 Elevation",
-        link: "/zh-CN/guide/style/elevation/",
-      },
-      {
-        text: "字体排版 Typography",
+        text: "字体排版",
         link: "/zh-CN/guide/style/typography/",
       },
       {
-        text: "原子化 CSS",
+        text: "阴影与层级",
+        link: "/zh-CN/guide/style/elevation/",
+      },
+    ],
+  },
+  {
+    text: "原子化与工具类",
+    link: "/zh-CN/guide/style/utilities/",
+    children: [
+      {
+        text: "工具类总览",
+        link: "/zh-CN/guide/style/utilities/",
+      },
+      {
+        text: "颜色工具类",
+        link: "/zh-CN/guide/style/color/",
+      },
+      {
+        text: "原子化配置",
         link: "/zh-CN/guide/style/atomic-css/",
       },
       {
         text: "常用写法",
         link: "/zh-CN/guide/style/atomic-usage/",
-      },
-      {
-        text: "Utility 规范",
-        link: "/zh-CN/practices/utility-spec/",
-      },
-      {
-        text: "容器与表单对齐",
-        link: "/zh-CN/guide/style/alignment/",
       },
     ],
   },

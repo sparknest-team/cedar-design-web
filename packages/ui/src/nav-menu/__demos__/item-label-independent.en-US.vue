@@ -63,6 +63,6 @@ const regionLabel = computed(() => regions.find((option) => option.key === regio
 }
 
 .item-label-independent-demo__tip {
-  color: var(--c-color-text-3);
+  color: var(--c-sys-color-content-tertiary);
 }
 </style>

@@ -193,7 +193,7 @@ import { Card, type CardProps, type CardInstance } from '@cedar-design/ui-vue'
 | `--c-card-animation-easing` | `var(--c-sys-motion-easing-standard)` | `transition-timing-function` |
 | `--c-card-background-color` | `var(--c-sys-color-surface-default)` | `background` |
 | `--c-card-border-color` | `var(--c-sys-surface-card-border-color)` | `border` |
-| `--c-card-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
+| `--c-card-border-radius` | `var(--c-sys-surface-card-border-radius)` | `border-radius` |
 | `--c-card-border-width` | `var(--c-sys-surface-card-border-width)` | `border` |
 | `--c-card-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
 | `--c-card-close-button-background-color` | `#212121` | `background-color` |

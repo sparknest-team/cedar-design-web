@@ -23,7 +23,7 @@ const onScroll = (event: Event) => {
 <style scoped>
 .scroll-layout {
   height: 320px;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
 }
 .bar {
   padding: 12px 16px;
@@ -33,6 +33,6 @@ const onScroll = (event: Event) => {
 }
 .row {
   padding: 16px;
-  border-bottom: 1px solid var(--c-color-border-2);
+  border-bottom: 1px solid var(--c-sys-color-border-default);
 }
 </style>

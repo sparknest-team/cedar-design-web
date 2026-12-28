@@ -14,7 +14,7 @@ const open = ref(false)
 <style scoped>
 .overlay-demo-content {
   padding: 24px;
-  background: var(--c-color-bg-2);
+  background: var(--c-sys-color-surface-default);
   border-radius: var(--c-border-radius-md);
 }
 </style>

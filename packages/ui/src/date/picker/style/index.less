@@ -5,7 +5,7 @@
   box-sizing: border-box;
   min-height: var(~'--c-date-picker-container-min-height');
   overflow: visible;
-  background-color: var(~'--c-color-bg-popup');
+  background-color: var(~'--c-sys-color-surface-overlay');
   border: 1px solid var(~'--c-date-picker-panel-border-color');
   border-radius: var(~'--c-date-picker-container-border-radius');
   box-shadow: var(~'--c-date-picker-box-shadow');
@@ -27,7 +27,7 @@
       scrollbar-color: transparent transparent;
 
       &:hover {
-        scrollbar-color: var(--c-color-border-2, rgba(0, 0, 0, 0.2)) transparent;
+        scrollbar-color: var(--c-sys-color-border-default, rgba(0, 0, 0, 0.2)) transparent;
       }
 
       &::-webkit-scrollbar {
@@ -45,7 +45,7 @@
       }
 
       &:hover::-webkit-scrollbar-thumb {
-        background-color: var(--c-color-border-2, rgba(0, 0, 0, 0.2));
+        background-color: var(--c-sys-color-border-default, rgba(0, 0, 0, 0.2));
       }
 
       > * {
@@ -161,7 +161,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(~'--c-color-text-1');
+      color: var(~'--c-sys-color-content-primary');
       font-size: var(~'--c-date-picker-header-title-font-size');
       line-height: var(~'--c-date-picker-header-title-line-height');
       text-align: center;
@@ -384,8 +384,8 @@
       align-items: center;
       justify-content: space-between;
       box-sizing: border-box;
-      padding: var(~'--c-date-picker-footer-btn-wrapper-padding-vertical')
-        var(~'--c-date-picker-footer-btn-wrapper-padding-horizontal');
+      padding: var(~'--c-date-picker-footer-button-wrapper-padding-vertical')
+        var(~'--c-date-picker-footer-button-wrapper-padding-horizontal');
       border-top: 1px solid var(~'--c-date-picker-panel-border-color');
 
       & :only-child {
@@ -397,7 +397,7 @@
       box-sizing: border-box;
       padding: var(~'--c-date-picker-footer-extra-padding-vertical')
         var(~'--c-date-picker-footer-extra-padding-horizontal');
-      color: var(~'--c-color-text-1');
+      color: var(~'--c-sys-color-content-primary');
       font-size: var(~'--c-date-picker-footer-extra-font-size');
       border-top: 1px solid var(~'--c-date-picker-panel-border-color');
     }
@@ -412,7 +412,7 @@
   }
 
   &-btn-confirm {
-    margin: var(~'--c-date-picker-btn-confirm-margin-vertical') 0;
+    margin: var(~'--c-date-picker-button-confirm-margin-vertical') 0;
   }
 
   &-shortcuts {
@@ -437,7 +437,7 @@
   display: flex;
   justify-content: flex-end;
   padding: var(--c-date-picker-actions-padding);
-  background: var(--c-color-bg-popup);
+  background: var(--c-sys-color-surface-overlay);
 }
 
 .c-date-panel__layout {
@@ -661,7 +661,7 @@
     margin-inline-end: var(--c-spacing-6);
     min-width: 0;
     overflow-y: auto;
-    background: var(--c-color-fill-1);
+    background: var(--c-sys-color-surface-muted);
     border-radius: var(--c-border-radius-lg);
     scrollbar-width: thin;
     // TimeColumn scrolls to the option offset within the list. The spacers keep it centered.
@@ -685,11 +685,11 @@
       font-variant-numeric: tabular-nums;
     }
     .c-timepicker-cell:not(.c-timepicker-cell-disabled) {
-      color: var(--c-color-text-2);
+      color: var(--c-sys-color-content-secondary);
     }
     .c-timepicker-cell-selected .c-timepicker-cell-inner {
       background: var(--c-color-primary-light-1);
-      color: var(--c-color-text-1);
+      color: var(--c-sys-color-content-primary);
       font-weight: var(--c-font-weight-600);
     }
   }

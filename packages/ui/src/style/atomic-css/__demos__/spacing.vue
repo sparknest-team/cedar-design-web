@@ -37,14 +37,14 @@
 }
 
 .spacing-stage {
-  background: var(--c-color-fill-2);
+  background: var(--c-sys-color-fill-subtle);
   border-radius: 4px;
 }
 
 .spacing-box {
   width: fit-content;
   color: #fff;
-  background: var(--c-color-primary);
+  background: var(--c-sys-color-action-primary);
 }
 
 /* 文档站未接入 preset 时的等价预览，业务项目由 Uno / Tailwind 生成。 */

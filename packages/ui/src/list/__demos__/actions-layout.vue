@@ -45,7 +45,7 @@ const dataSource = names.map((title, index) => ({
 
 .list-item-description {
   margin-top: 4px;
-  color: var(--c-color-text-2);
+  color: var(--c-sys-color-content-secondary);
 }
 
 .list-demo-cover {

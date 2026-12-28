@@ -132,10 +132,10 @@ import { Link, type LinkProps, type LinkInstance } from '@cedar-design/ui-vue'
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-link-background-color-active` | `var(--c-color-fill-3)` | `background-color` |
-| `--c-link-background-color-hover` | `var(--c-color-fill-2)` | `background-color` |
+| `--c-link-background-color-active` | `var(--c-sys-color-fill-default)` | `background-color` |
+| `--c-link-background-color-hover` | `var(--c-sys-color-fill-subtle)` | `background-color` |
 | `--c-link-border-radius` | `var(--c-sys-radius-sm)` | `border-radius` |
-| `--c-link-focus-color` | `currentColor` | 组件样式 |
+| `--c-link-color-focus` | `currentColor` | 组件样式 |
 | `--c-link-focus-offset` | `2px` | 组件样式 |
 | `--c-link-focus-opacity` | `0.8` | 组件样式 |
 | `--c-link-focus-width` | `2px` | 组件样式 |
@@ -144,7 +144,7 @@ import { Link, type LinkProps, type LinkInstance } from '@cedar-design/ui-vue'
 | `--c-link-margin-icon-right` | `var(--c-sys-space-3)` | `margin-inline-end` |
 | `--c-link-padding-horizontal` | `var(--c-sys-space-2)` | `padding` |
 | `--c-link-padding-vertical` | `1px` | `padding` |
-| `--c-link-size-icon` | `1em` | `font-size` |
+| `--c-link-icon-size` | `1em` | `font-size` |
 | `--c-link-size-lg-font-size` | `var(--c-sys-font-size-lg)` | `font-size` |
 | `--c-link-size-md-font-size` | `var(--c-link-font-size)` | `font-size` |
 | `--c-link-size-sm-font-size` | `var(--c-sys-font-size-sm)` | `font-size` |
@@ -194,7 +194,7 @@ import { Link, type LinkProps, type LinkInstance } from '@cedar-design/ui-vue'
 
 ### 样式定制
 
-优先通过 `--c-link-*` CSS 变量定制外观。键盘焦点支持 `--c-link-focus-width`（2px）、`--c-link-focus-offset`（2px）、`--c-link-focus-color`（currentColor）和 `--c-link-focus-opacity`（0.8）。启用减少动态效果时，关闭加载旋转和过渡。
+优先通过 `--c-link-*` CSS 变量定制外观。键盘焦点支持 `--c-link-focus-width`（2px）、`--c-link-focus-offset`（2px）、`--c-link-color-focus`（currentColor）和 `--c-link-focus-opacity`（0.8）。启用减少动态效果时，关闭加载旋转和过渡。
 
 文字配色与 Button 的 text 变体一致：default 使用 content-primary，secondary / tertiary 使用 content-secondary，彩色状态使用对应 content 语义色，禁用和加载使用 content-disabled。两品牌明暗模式均继承这些规则。
 

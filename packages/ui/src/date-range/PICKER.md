@@ -130,10 +130,10 @@ import { DateRangePicker, type DateRangePickerProps } from '@cedar-design/ui-vue
 
 | 变量                                                         | 默认值／条件                                            | 影响的样式         |
 | ------------------------------------------------------------ | ------------------------------------------------------- | ------------------ |
-| `--c-date-picker-cell-background-color-hover-in-range`       | `var(--c-color-fill-2)`                                 | `background-color` |
+| `--c-date-picker-cell-background-color-hover-in-range`       | `var(--c-sys-color-fill-subtle)`                        | `background-color` |
 | `--c-date-picker-cell-background-color-in-range`             | `var(--c-color-primary-light-1)`                        | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-background-color` | `var(--c-color-fill-2)`                                 | `background-color` |
-| `--c-date-picker-cell-hover-range-boundary-text-color`       | `var(--c-color-text-1)`                                 | `color`            |
+| `--c-date-picker-cell-hover-range-boundary-background-color` | `var(--c-sys-color-fill-subtle)`                        | `background-color` |
+| `--c-date-picker-cell-hover-range-boundary-text-color`       | `var(--c-sys-color-content-primary)`                    | `color`            |
 | `--c-date-picker-cell-range-boundary-background-color`       | `var(--c-primary-6)`                                    | `background-color` |
 | `--c-date-picker-cell-range-boundary-text-color`             | `var(--c-color-white)`                                  | `color`            |
 | `--c-date-picker-range-panel-min-width`                      | `224px`                                                 | `min-width`        |
@@ -146,7 +146,7 @@ import { DateRangePicker, type DateRangePickerProps } from '@cedar-design/ui-vue
 
 ```css
 .component-theme {
-  --c-date-picker-cell-hover-range-boundary-text-color: var(--c-color-text-1);
+  --c-date-picker-cell-hover-range-boundary-text-color: var(--c-sys-color-content-primary);
 }
 ```
 

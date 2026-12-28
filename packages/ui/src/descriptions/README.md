@@ -128,7 +128,7 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--c-descriptions-border-background-color-label` | `var(--c-color-fill-1)` | `background-color` |
+| `--c-descriptions-border-background-color-label` | `var(--c-sys-color-surface-muted)` | `background-color` |
 | `--c-descriptions-border-color` | `var(--c-color-neutral-3)` | `border`, `border-bottom`, `border-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-lg-padding-vertical` | `9px` | `padding` |
@@ -140,7 +140,7 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 | `--c-descriptions-border-item-size-xl-padding-vertical` | `var(--c-sys-space-5)` | `padding` |
 | `--c-descriptions-border-item-size-xs-padding-horizontal` | `var(--c-sys-space-7)` | `padding`, `padding-inline-end` |
 | `--c-descriptions-border-item-size-xs-padding-vertical` | `3px` | `padding` |
-| `--c-descriptions-border-radius` | `var(--c-sys-surface-card-radius)` | `border-radius` |
+| `--c-descriptions-border-radius` | `var(--c-sys-surface-card-border-radius)` | `border-radius` |
 | `--c-descriptions-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end` |
 | `--c-descriptions-border-width` | `var(--c-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-inline-end` |
 | `--c-descriptions-box-shadow` | `var(--c-sys-surface-card-shadow)` | `box-shadow` |
@@ -167,9 +167,9 @@ import type { DescriptionsProps } from "@cedar-design/ui-vue";
 | `--c-descriptions-size-xl-title-margin-bottom` | `var(--c-sys-space-7)` | `margin-bottom` |
 | `--c-descriptions-size-xs-font-size-text` | `var(--c-sys-font-size-xs)` | `font-size` |
 | `--c-descriptions-size-xs-title-margin-bottom` | `var(--c-sys-space-3)` | `margin-bottom` |
-| `--c-descriptions-text-color-label` | `var(--c-color-text-3)` | `color` |
-| `--c-descriptions-text-color-value` | `var(--c-color-text-1)` | `color` |
-| `--c-descriptions-title-color` | `var(--c-color-text-1)` | `color` |
+| `--c-descriptions-text-color-label` | `var(--c-sys-color-content-tertiary)` | `color` |
+| `--c-descriptions-text-color-value` | `var(--c-sys-color-content-primary)` | `color` |
+| `--c-descriptions-title-color` | `var(--c-sys-color-content-primary)` | `color` |
 
 </div>
 

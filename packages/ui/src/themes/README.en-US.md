@@ -68,12 +68,12 @@ Cedar separates control corner geometry into three orthogonal layers so brand th
 
 ## Token Layers and Override Boundaries
 
-| Layer                          | Example                                                                                                                          | Responsibility & boundary                                                                                                                                               |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Palette & semantic roles       | `--c-primary-1…10`, `--c-sys-color-content-primary`, `--c-sys-color-accent`                                                      | Brand ramps, text/surface roles, and shared interactive selection accent                                                                                                |
-| Shared component archetypes    | `--c-sys-popup-radius`, `--c-sys-popup-shadow`, `--c-sys-option-radius`, `--c-sys-control-radius`, `--c-sys-surface-card-radius` | **Single-line global overrides** across all popups, dropdown options, cards, and shared internal presentation sub-panels                                                |
-| Public component tokens        | `--c-button-border-radius`, `--c-dialog-background-color`, `--c-field-border-radius`                                             | Targeted customization for a single component or form field shell                                                                                                       |
-| Internal implementation tokens | `--c-internal-*` and private `_components/*` registers                                                                           | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; blocked by `StyleVars` types and theme contract gates |
+| Layer                          | Example                                                                                                                                                      | Responsibility & boundary                                                                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Palette & semantic roles       | `--c-primary-1…10`, `--c-sys-color-content-primary`, `--c-sys-color-accent`                                                                                  | Brand ramps, text/surface roles, and shared interactive selection accent                                                                                                |
+| Shared component archetypes    | `--c-sys-popup-border-radius`, `--c-sys-popup-shadow`, `--c-sys-option-border-radius`, `--c-sys-control-border-radius`, `--c-sys-surface-card-border-radius` | **Single-line global overrides** across all popups, dropdown options, cards, and shared internal presentation sub-panels                                                |
+| Public component tokens        | `--c-button-border-radius`, `--c-dialog-background-color`, `--c-field-border-radius`                                                                         | Targeted customization for a single component or form field shell                                                                                                       |
+| Internal implementation tokens | `--c-internal-*` and private `_components/*` registers                                                                                                       | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; blocked by `StyleVars` types and theme contract gates |
 
 See [Design Tokens and CSS Variables](/en/guide/design-tokens/) for the complete System archetype catalog, and the `CSS Variables` section at the bottom of each component page for public per-component variables.
 
@@ -110,17 +110,17 @@ Exports ThemeProvider, themeProviderProps, ThemeProviderProps, ThemeProviderInst
 
 ## CSS Variables
 
-| Variable                                                          | Description                              |
-| ----------------------------------------------------------------- | ---------------------------------------- |
-| `--c-primary-1` … `--c-primary-10`                                | Primary palette (mapped to brand)        |
-| `--c-brand-1` … `--c-brand-10`                                    | Brand palette                            |
-| `--c-success-*` / `--c-danger-*` / `--c-warning-*` / `--c-link-*` | Semantic palettes                        |
-| `--c-gray-1` … `--c-gray-10`                                      | Neutral palette                          |
-| `--c-color-text-1` … `--c-color-text-4`                           | Text semantics (`c-text-1` … `c-text-4`) |
-| `--c-color-bg-1` … `--c-color-bg-5`                               | Background semantics                     |
-| `--c-color-fill-1` … `--c-color-fill-4`                           | Fill semantics                           |
-| `--c-color-border-1` … `--c-color-border-4`                       | Border semantics                         |
-| `--c-color-scheme` / `--c-color-body` / `--c-color-text`          | Theme switching / body                   |
+| Variable                                                                            | Description                                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `--c-primary-1` … `--c-primary-10`                                                  | Primary palette (mapped to brand)                             |
+| `--c-brand-1` … `--c-brand-10`                                                      | Brand palette                                                 |
+| `--c-success-*` / `--c-danger-*` / `--c-warning-*` / `--c-link-*`                   | Semantic palettes                                             |
+| `--c-gray-1` … `--c-gray-10`                                                        | Neutral palette                                               |
+| `--c-sys-color-content-primary` … `--c-sys-color-content-decorative`                | Text semantics (`c-content-primary` … `c-content-decorative`) |
+| `--c-sys-color-surface-page` … `--c-sys-color-surface-overlay`                      | Background semantics                                          |
+| `--c-sys-color-surface-muted` … `--c-sys-color-fill-strong`                         | Fill semantics                                                |
+| `--c-sys-color-border-subtle` … `--c-sys-color-border-strong`                       | Border semantics                                              |
+| `--c-color-scheme` / `--c-sys-color-surface-page` / `--c-sys-color-content-primary` | Theme switching / body                                        |
 
 See [Palette](/en/guide/style/palette/) for the complete palettes and [Color](/en/guide/style/color/) for semantic utility classes.
 

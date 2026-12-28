@@ -200,11 +200,11 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--c-message-backdrop-filter` | `var(--c-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--c-message-border-radius` | `var(--c-sys-popup-radius)` | `border-radius` |
+| `--c-message-border-radius` | `var(--c-sys-popup-border-radius)` | `border-radius` |
 | `--c-message-border-style` | `solid` | `border` |
 | `--c-message-border-width` | `var(--c-sys-popup-border-width)` | `border` |
 | `--c-message-box-shadow` | `var(--c-sys-popup-shadow)` | `box-shadow` |
-| `--c-message-close-btn-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
+| `--c-message-close-button-margin-left` | `var(--c-sys-space-4)` | `margin-inline-start` |
 | `--c-message-close-icon-font-size` | `12px` | `font-size` |
 | `--c-message-close-icon-hover-opacity` | `0.08` | `opacity` |
 | `--c-message-close-icon-hover-size` | `20px` | `height`, `width` |
@@ -321,7 +321,7 @@ import { Message, type MessageProps, type MessageInstance } from '@cedar-design/
 
 ```css
 .component-theme {
-  --c-message-border-radius: var(--c-sys-popup-radius);
+  --c-message-border-radius: var(--c-sys-popup-border-radius);
 }
 ```
 
