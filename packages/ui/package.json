@@ -10,14 +10,22 @@
     "src/**/style/*",
     "es/**/style/*",
     "lib/**/style/*",
+    "es/style.js",
+    "lib/style.cjs",
     "*.css",
     "*.less"
   ],
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "import": "./es/index.mjs",
-      "require": "./lib/index.js"
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./es/index.js"
+      },
+      "require": {
+        "types": "./types/index.d.cts",
+        "default": "./lib/index.cjs"
+      }
     },
     "./style": {
       "types": "./reset/index.d.ts",
@@ -25,59 +33,105 @@
     },
     "./package.json": "./package.json",
     "./*/style": {
-      "import": "./es/*/style/index.mjs",
-      "require": "./lib/*/style/index.js"
+      "import": {
+        "types": "./es/*/style/index.d.ts",
+        "default": "./es/*/style/index.js"
+      },
+      "require": {
+        "types": "./lib/*/style/index.d.cts",
+        "default": "./lib/*/style/index.cjs"
+      }
     },
     "./*": {
-      "types": "./types/*/index.d.ts",
-      "import": "./es/*/index.mjs",
-      "require": "./lib/*/index.js"
+      "import": {
+        "types": "./types/*/index.d.ts",
+        "default": "./es/*/index.js"
+      },
+      "require": {
+        "types": "./types/*/index.d.cts",
+        "default": "./lib/*/index.cjs"
+      }
     },
     "./scheduler/core": {
-      "types": "./types/scheduler/core/index.d.ts",
-      "import": "./es/scheduler/core/index.mjs",
-      "require": "./lib/scheduler/core/index.js"
+      "import": {
+        "types": "./types/scheduler/core/index.d.ts",
+        "default": "./es/scheduler/core/index.js"
+      },
+      "require": {
+        "types": "./types/scheduler/core/index.d.cts",
+        "default": "./lib/scheduler/core/index.cjs"
+      }
     },
     "./reset.css": {
       "types": "./reset/index.d.ts",
       "default": "./reset/index.css"
     },
     "./table/core": {
-      "types": "./types/table/core/index.d.ts",
-      "import": "./es/table/core/index.mjs",
-      "require": "./lib/table/core/index.js"
+      "import": {
+        "types": "./types/table/core/index.d.ts",
+        "default": "./es/table/core/index.js"
+      },
+      "require": {
+        "types": "./types/table/core/index.d.cts",
+        "default": "./lib/table/core/index.cjs"
+      }
     },
     "./table/features/filter": {
-      "types": "./types/table/features/filter/index.d.ts",
-      "import": "./es/table/features/filter/index.mjs",
-      "require": "./lib/table/features/filter/index.js"
+      "import": {
+        "types": "./types/table/features/filter/index.d.ts",
+        "default": "./es/table/features/filter/index.js"
+      },
+      "require": {
+        "types": "./types/table/features/filter/index.d.cts",
+        "default": "./lib/table/features/filter/index.cjs"
+      }
     },
     "./table/features/filter/client": {
-      "types": "./types/table/features/filter/client/index.d.ts",
-      "import": "./es/table/features/filter/client/index.mjs",
-      "require": "./lib/table/features/filter/client/index.js"
+      "import": {
+        "types": "./types/table/features/filter/client/index.d.ts",
+        "default": "./es/table/features/filter/client/index.js"
+      },
+      "require": {
+        "types": "./types/table/features/filter/client/index.d.cts",
+        "default": "./lib/table/features/filter/client/index.cjs"
+      }
     },
     "./table/features/sort": {
-      "types": "./types/table/features/sort/index.d.ts",
-      "import": "./es/table/features/sort/index.mjs",
-      "require": "./lib/table/features/sort/index.js"
+      "import": {
+        "types": "./types/table/features/sort/index.d.ts",
+        "default": "./es/table/features/sort/index.js"
+      },
+      "require": {
+        "types": "./types/table/features/sort/index.d.cts",
+        "default": "./lib/table/features/sort/index.cjs"
+      }
     },
     "./table/features/sort/client": {
-      "types": "./types/table/features/sort/client/index.d.ts",
-      "import": "./es/table/features/sort/client/index.mjs",
-      "require": "./lib/table/features/sort/client/index.js"
+      "import": {
+        "types": "./types/table/features/sort/client/index.d.ts",
+        "default": "./es/table/features/sort/client/index.js"
+      },
+      "require": {
+        "types": "./types/table/features/sort/client/index.d.cts",
+        "default": "./lib/table/features/sort/client/index.cjs"
+      }
     },
     "./table/core/style": {
-      "types": "./reset/index.d.ts",
-      "import": "./es/table/core/style/index.mjs",
-      "require": "./lib/table/core/style/index.js"
+      "import": {
+        "types": "./es/table/core/style/index.d.ts",
+        "default": "./es/table/core/style/index.js"
+      },
+      "require": {
+        "types": "./lib/table/core/style/index.d.cts",
+        "default": "./lib/table/core/style/index.cjs"
+      }
     }
   },
-  "main": "lib/index.js",
+  "main": "./lib/index.cjs",
   "jsdelivr": "umd/cedar.js",
   "unpkg": "umd/cedar.js",
-  "module": "es/index.mjs",
-  "types": "types/index.d.ts",
+  "module": "./es/index.js",
+  "types": "./types/index.d.ts",
   "style": "es/cedar.css",
   "files": [
     "es",
@@ -147,7 +201,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@mdit-vue/shared": "^4.0.0",
-    "@sparknest/ui-doc-preview-vue": "^1.18.0",
+    "@sparknest/ui-doc-preview-vue": "^1.19.1",
     "@types/fs-extra": "^11.0.4",
     "@types/lodash-es": "^4.17.12",
     "@types/markdown-it": "^14.2.0",
