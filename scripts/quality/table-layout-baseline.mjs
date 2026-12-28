@@ -155,7 +155,14 @@ function describeProp(prop) {
 }
 
 async function runtimeContract(format) {
-  const entry = resolve(snapshot, format === 'esm' ? 'es/table/index.mjs' : 'lib/table/index.js')
+  const entry =
+    format === 'esm'
+      ? existsSync(resolve(snapshot, 'es/table/index.js'))
+        ? resolve(snapshot, 'es/table/index.js')
+        : resolve(snapshot, 'es/table/index.mjs')
+      : existsSync(resolve(snapshot, 'lib/table/index.cjs'))
+        ? resolve(snapshot, 'lib/table/index.cjs')
+        : resolve(snapshot, 'lib/table/index.js')
   const api =
     format === 'esm' ? await import(pathToFileURL(entry).href) : createRequire(resolve(snapshot, 'package.json'))(entry)
   const component = api.default
@@ -385,8 +392,16 @@ try {
     )
     const coreRuntime = {}
     for (const [format, entry] of [
-      ['esm', 'es/table/core/index.mjs'],
-      ['cjs', 'lib/table/core/index.js'],
+      [
+        'esm',
+        existsSync(resolve(snapshot, 'es/table/core/index.js')) ? 'es/table/core/index.js' : 'es/table/core/index.mjs',
+      ],
+      [
+        'cjs',
+        existsSync(resolve(snapshot, 'lib/table/core/index.cjs'))
+          ? 'lib/table/core/index.cjs'
+          : 'lib/table/core/index.js',
+      ],
     ]) {
       const api =
         format === 'esm'

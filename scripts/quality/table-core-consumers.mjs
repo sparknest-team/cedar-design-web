@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -86,8 +87,14 @@ void [Table, TableCore, legacy, core, row, desktopCore, featureColumn]
     ['sort', 'useTableSorting'],
     ['sort/client', 'sortTableData'],
   ]) {
-    const esm = await import(pathToFileURL(resolve(snapshot, `es/table/features/${entry}/index.mjs`)))
-    const common = cjs(resolve(snapshot, `lib/table/features/${entry}/index.js`))
+    const esmPath = existsSync(resolve(snapshot, `es/table/features/${entry}/index.js`))
+      ? resolve(snapshot, `es/table/features/${entry}/index.js`)
+      : resolve(snapshot, `es/table/features/${entry}/index.mjs`)
+    const cjsPath = existsSync(resolve(snapshot, `lib/table/features/${entry}/index.cjs`))
+      ? resolve(snapshot, `lib/table/features/${entry}/index.cjs`)
+      : resolve(snapshot, `lib/table/features/${entry}/index.js`)
+    const esm = await import(pathToFileURL(esmPath))
+    const common = cjs(cjsPath)
     assert.deepEqual(Object.keys(esm).sort(), Object.keys(common).sort())
     assert.equal(typeof esm[name], 'function')
     assert.equal(typeof common[name], 'function')
@@ -99,7 +106,10 @@ void [Table, TableCore, legacy, core, row, desktopCore, featureColumn]
   if (!browser) return
   const directory = resolve(output, 'browser')
   await mkdir(directory, { recursive: true })
-  const coreApi = await import(pathToFileURL(resolve(snapshot, 'es/table/core/index.mjs')))
+  const coreEsmPath = existsSync(resolve(snapshot, 'es/table/core/index.js'))
+    ? resolve(snapshot, 'es/table/core/index.js')
+    : resolve(snapshot, 'es/table/core/index.mjs')
+  const coreApi = await import(pathToFileURL(coreEsmPath))
   const hydrateProps = {
     columns: [{ title: 'Hydrated', dataIndex: 'name', width: 150 }],
     data: [{ key: 'h', name: 'Hydration row' }],

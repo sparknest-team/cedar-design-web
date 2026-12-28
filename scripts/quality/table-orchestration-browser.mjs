@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -7,17 +8,30 @@ export async function buildTableOrchestrationBrowser({ snapshot, require, build,
   const consumer = resolve(snapshot, 'consumer')
   const directory = resolve(output, 'browser')
   await mkdir(directory, { recursive: true })
-  const api = await import(pathToFileURL(resolve(snapshot, 'es/table/index.mjs')))
+  const tableEsm = existsSync(resolve(snapshot, 'es/table/index.js'))
+    ? resolve(snapshot, 'es/table/index.js')
+    : resolve(snapshot, 'es/table/index.mjs')
+  const api = await import(pathToFileURL(tableEsm))
   const hydrationProps = {
-    columns: [{ dataIndex: 'name', title: 'Name' }, { dataIndex: 'amount', title: 'Amount' }],
-    data: [{ key: 'a', name: 'Alpha', amount: 2 }, { key: 'b', name: 'Beta', amount: 3 }],
-    pagination: false, summary: true, virtualListProps: { height: 120, estimatedSize: 35 },
+    columns: [
+      { dataIndex: 'name', title: 'Name' },
+      { dataIndex: 'amount', title: 'Amount' },
+    ],
+    data: [
+      { key: 'a', name: 'Alpha', amount: 2 },
+      { key: 'b', name: 'Beta', amount: 3 },
+    ],
+    pagination: false,
+    summary: true,
+    virtualListProps: { height: 120, estimatedSize: 35 },
   }
   const ssr = require('vue').createSSRApp(api.default, hydrationProps)
   ssr.config.idPrefix = 'orchestration-hydration'
   const html = await require('@vue/server-renderer').renderToString(ssr)
   const entry = resolve(consumer, 'orchestration-browser.mjs')
-  await writeFile(entry, `
+  await writeFile(
+    entry,
+    `
 import { createApp, createSSRApp, h, ref } from 'vue'
 import Table from '@cedar-design/ui-vue/table'
 import '@cedar-design/ui-vue/table/style'
@@ -43,8 +57,24 @@ const app = createApp({setup() {
 }})
 app.config.warnHandler = message => window.fixtureWarnings.push(message)
 app.mount('#app')
-`)
-  await build({ root: consumer, configFile: false, logLevel: 'warn', define: { 'process.env.NODE_ENV': JSON.stringify('production') },
-    build: { outDir: directory, emptyOutDir: false, copyPublicDir: false, minify: 'esbuild', lib: { entry, formats: ['es'], fileName: () => 'fixture.mjs' }, rollupOptions: { output: { assetFileNames: 'fixture.[ext]' } } } })
-  await writeFile(resolve(directory, 'index.html'), `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="fixture.css"><style>body{font-family:system-ui;margin:16px}button{margin:4px}section{margin-block:16px}</style></head><body><div id="app"></div><div id="hydrate">${html}</div><script type="module" src="fixture.mjs"></script></body></html>`)
+`,
+  )
+  await build({
+    root: consumer,
+    configFile: false,
+    logLevel: 'warn',
+    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    build: {
+      outDir: directory,
+      emptyOutDir: false,
+      copyPublicDir: false,
+      minify: 'esbuild',
+      lib: { entry, formats: ['es'], fileName: () => 'fixture.mjs' },
+      rollupOptions: { output: { assetFileNames: 'fixture.[ext]' } },
+    },
+  })
+  await writeFile(
+    resolve(directory, 'index.html'),
+    `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="fixture.css"><style>body{font-family:system-ui;margin:16px}button{margin:4px}section{margin-block:16px}</style></head><body><div id="app"></div><div id="hydrate">${html}</div><script type="module" src="fixture.mjs"></script></body></html>`,
+  )
 }

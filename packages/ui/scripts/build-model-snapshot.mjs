@@ -22,7 +22,7 @@ await build({
     lib: {
       entry: resolve(root, 'src/_utils/model-snapshot.ts'),
       formats: ['cjs'],
-      fileName: () => 'model-snapshot.js',
+      fileName: () => 'model-snapshot.cjs',
     },
     rolldownOptions: { output: { banner: '/*!\n' + license + '\n*/' } },
   },
