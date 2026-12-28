@@ -1,5 +1,13 @@
 # @cedar-design/use-vue
 
+## 1.11.0
+
+### Patch Changes
+
+- [#119](https://github.com/sparknest-team/cedar-design-web/pull/119) [`1df5505`](https://github.com/sparknest-team/cedar-design-web/commit/1df5505fbf9900b7d7e27f2b994e6496145ac6ef) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade `@sparknest/*-vue` to `^1.18.0`, remove legacy `--c-color-*` pseudo-semantic CSS variable aliases in favor of canonical `--c-sys-color-*` tokens, standardize component & internal CSS variables to zero-abbreviation and property-before-state suffix ordering, emit W3C DTCG `$description` comments in `system.less`, and reorganize documentation sidebar navigation into "Themes and Foundations" and "Utilities and Atomic CSS".
+- Updated dependencies []:
+  - @cedar-design/shared-vue@1.11.0
+
 ## 1.10.2
 
 ### Patch Changes
