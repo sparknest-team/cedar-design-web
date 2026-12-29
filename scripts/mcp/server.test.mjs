@@ -24,6 +24,7 @@ test('discover tools and read real Chinese and English Select examples over stdi
   const client = await connect(t)
   const tools = await client.listTools()
   assert.deepEqual(tools.tools.map((tool) => tool.name).sort(), [
+    'generate_theme_from_seed',
     'get_component',
     'get_demo',
     'get_practice',
@@ -152,6 +153,13 @@ test('index themes and style guides without ID collisions and surface corner-rad
     assert.ok(tokenGuide.content[0].text.includes('--c-sys-popup-border-radius'))
     assert.ok(tokenGuide.content[0].text.includes('--c-internal-'))
   }
+  const generated = JSON.parse(
+    (await client.callTool({ name: 'generate_theme_from_seed', arguments: { primary: '#2563eb' } })).content[0].text,
+  )
+  assert.ok('--c-sys-color-surface-elevated' in generated)
+  assert.ok('--c-sys-recipe-standard-background-mix' in generated)
+  assert.ok(!('--c-color-bg-1' in generated))
+
   const snapshot = await buildSnapshot(fileURLToPath(new URL('../../packages/ui/src', import.meta.url)), '1.0.0')
   assert.ok(snapshot.byteLength > 0)
 })

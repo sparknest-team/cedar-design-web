@@ -75,7 +75,20 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
   )
   assert.equal((await call('get_component', { version: '0.9.0', component: 'select' })).content[0].text, 'old API')
   assert.match((await call('search_practices', { version: '0.9.0' })).content[0].text, /predates/)
+  const theme = JSON.parse(
+    (await call('generate_theme_from_seed', { primary: '#eaff68', radius: 'pill' })).content[0].text,
+  )
+  assert.equal(theme['--c-sys-color-action-primary'], '#eaff68')
   assert.equal((await call('get_component', { component: 'select', version: '9.9.9' })).isError, true)
   assert.equal((await call('get_component', { component: 'select', version: '../src' })).isError, true)
   assert.equal((await fetch(url, { method: 'POST', headers: { origin: 'https://unrelated.example' } })).status, 403)
+  for (const origin of ['https://cedar.show', 'https://www.cedar.show']) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { origin, 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+    })
+    assert.equal(response.status, 200)
+    assert.equal((await response.json()).result.tools.length, 7)
+  }
 })

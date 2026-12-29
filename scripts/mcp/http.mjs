@@ -7,6 +7,8 @@ import { z } from 'zod'
 import { loadSnapshot, suffix, versionPattern } from './snapshots.mjs'
 import { registerTools } from './tools.mjs'
 
+const allowedOrigins = new Set(['https://cedar.show', 'https://www.cedar.show'])
+
 export function createHttpApp(directory) {
   const app = createMcpExpressApp({ allowedHosts: ['cedar.show', 'www.cedar.show', 'localhost', '127.0.0.1', '[::1]'] })
   // Snapshots are immutable. Keep one parsed version in memory across requests.
@@ -23,13 +25,17 @@ export function createHttpApp(directory) {
     }
   }
   app.post('/vue/mcp', async (req, res) => {
-    if (req.headers.origin && req.headers.origin !== 'https://cedar.show') return res.sendStatus(403)
+    if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) return res.sendStatus(403)
     const server = new McpServer({ name: 'cedar-vue', version: '1.0.0' })
     server.registerTool(
       'list_versions',
       { description: 'List available Cedar Vue documentation snapshots.' },
       async () => {
-        const versions = (await readdir(directory))
+        const names = await readdir(directory).catch((error) => {
+          if (error.code === 'ENOENT') return []
+          throw error
+        })
+        const versions = names
           .filter((name) => name.endsWith(suffix))
           .map((name) => name.slice(0, -suffix.length))
           .filter((name) => versionPattern.test(name))

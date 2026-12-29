@@ -6,7 +6,7 @@ lang: en-US
 
 # MCP setup
 
-Add a remote MCP server to your coding assistant with the URL `https://cedar.show/vue/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs and Vue examples in Chinese and English for the available releases.
+Add a remote MCP server to your coding assistant with the URL `https://cedar.show/vue/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs, Vue examples and 11 business scenarios in Chinese and English for available releases. You can also browse [LLM documentation](/en/guide/llms/) and [business scenarios](/en/practices/).
 
 ## Configure your client
 
@@ -48,13 +48,14 @@ Ask your assistant to read the exact installed version of `@cedar-design/ui-vue`
 | `search_components` | Find component ids by name or documentation keyword |
 | `get_component` | Read the component Markdown, API tables and demo references |
 | `get_demo` | Read the complete Vue source using the page's exact `src` |
+| `generate_theme_from_seed` | Generate a contrast-safe W3C DTCG / OKLCH `StyleVars` theme object from brand and visual seeds |
 
-Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+Pass the same `version` and `locale` to all versioned lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
 
-Older snapshots still serve component queries. Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](/en/guide/ai/) for project instructions.
+Older snapshots still serve component queries. Practice tools return authored scenarios in the requested release and language. Pass `locale: "en-US"` for the 11 English business scenario guides and complete Vue sources in releases that include them. See [AI quick start](/en/guide/ai/) for project instructions.
 
 ## Verify the connection and version
 
-- **No tools or an HTML response**: Check that the client uses remote HTTP and the URL ends in `/vue/mcp`. A connected client lists the six tools above.
+- **No tools or an HTML response**: Check that the client uses remote HTTP (Streamable HTTP) and the URL ends in `/vue/mcp`. A connected client lists the tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error. Maintainers can backfill a release from its original tag.
 - **A recently edited demo still shows old code**: Query the new release after publication and sync. Library contributors can use the repository's local stdio server to read working-tree edits immediately.
