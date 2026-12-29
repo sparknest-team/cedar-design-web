@@ -67,12 +67,13 @@ src/<component>/
 
 构建环境、发布产物消费行为与 CI 工具链遵守 `design-ui/standards/build-and-ci.md`；不能用自定义 NODE_ENV 编译发布包，也不能把入口版本当成子进程版本的证明。
 
-## 与移动端（Maple Design Mobile）的关系
+## 与其他三端组件库的全量一致性铁律
 
-公共 API（如 `Space` 的 `size` 枚举、`Button` 的 `variant` 等）应**两端同步**，以本仓库（PC）为准。
-移动端见 `/Users/shuaimeng/Workspace/maple-design-mobile/AGENTS.md`。
+本仓库（桌面端 Vue）与同级 `maple-design-mobile`（移动端 Vue）、`cedar-design-web-react`（桌面端 React）、`maple-design-mobile-react`（移动端 React）属于**同一套设计系统的四端同构实现**，**组件库内的所有内容（组件、API、Token、工具类、Preset、示例与全部中英文指南/组件文档章节结构）都必须对齐**。
 
-正式发布前处于 API 收敛期：组件改造确定最终 API 后，应同步迁移两端源码、调用方、Demo、文档、类型和测试并直接删除旧 API；不要保留 deprecated alias、双写或运行时兼容分支。正式发布后再恢复 SemVer 弃用周期，具体以 `design-ui/standards/release-and-compatibility.md` 为准。
+- **新增或修改前强制评估四库一致性**：任何新增功能、API 变更、样式/Token 调整或文档/指南修改，动手前必须先盘点四库现状并向开发者说明一致性评估（哪些需四库全量同步、哪些属合理平台边界；不确定时主动请开发者确认，严禁只改单库或单语言）。
+- **四库公共文档同步**：公共指南页（如 `guide/*`、`src/style/{utilities,color,atomic-css,atomic-usage,palette,typography,elevation}`）修改时必须对照仓库根 [`../../AGENTS.md`](../../AGENTS.md) 的路径映射表同步四库中英双语（共 8 份），保持章节大纲与表格结构一致。
+- 正式发布前处于 API 收敛期：确定最终 API 后同步迁移四端源码、调用方、Demo、文档、类型和测试并直接删除旧 API，不保留 deprecated alias 或双写兼容分支（以同级 `design-ui/standards/release-and-compatibility.md` 为准）。
 
 ## 反模式速查
 
