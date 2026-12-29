@@ -18,9 +18,11 @@ Try this request:
 
 ## Find a best practice for a business page
 
-Cedar's business scenarios are its official best practices. For a creation flow with draft recovery, call `search_practices` with a short workflow keyword or the id `form`, then call `get_practice` for that id. Read the workflow, Vue entry and local data and navigation modules. Preserve the paths and use the project's Cedar registration and Vue Router setup. For navigation after submission, retrieve the linked `detail` scenario from the same release.
+Cedar's business scenarios are its official best practices, covering 6 core base patterns (operations dashboard, query list, resource cards, business detail, step form, and results & recovery) plus 5 domain workflows (alarms & incident ops, approvals & workflow, warehouse & asset flow, hierarchy & strategy, and inspection scheduling). [Browse all 11 business scenarios](/en/practices/)
 
-Pass `locale: "en-US"` for the English dashboard, list, cards, details, multi-step form and results examples. Each English demo can be copied as a single Vue file. For example, search for “draft recovery”, then retrieve the [multi-step project form](/en/practices/form/).
+For a creation flow with draft recovery and retryable submission, call `search_practices` with a short workflow keyword or the id `form`, then call `get_practice` for that id ([view Step Form](/en/practices/form/)). Read the workflow, Vue entry and local data and navigation modules. Preserve the paths and use the project's Cedar registration and Vue Router setup. For post-submission receipts or detail views, retrieve `result` or `detail` from the same release.
+
+Pass `locale: "en-US"` for English scenario guides and complete single-file Vue examples across all 11 business scenarios.
 
 ### Instructions for a project's AGENTS.md
 

@@ -4,12 +4,11 @@ permalink: /guide/style/color/
 
 # 颜色 Color
 
-语义色工具类带库前缀：Cedar `c-*`，Maple `mp-*`（变量 `--c-*` / `--mp-*`）。
-完整色阶与语义变量见 [色板 Palette](/guide/style/palette/)。
+内置语义色工具类带库前缀 `c-*`（Maple 为 `mp-*`），与 `--c-sys-color-*` 语义变量一一对应，无需接入 UnoCSS / Tailwind 即可使用。完整色阶与语义变量见 [色板 Palette](/guide/style/palette/)。
 
-- 业务页用类名（`c-content-primary`）；主题覆盖 / 组件 token 用变量（`--c-sys-color-content-primary`）
-- 点击 Class 可快捷复制
-- 不做无前缀别名、不做向后兼容
+- **自动随基础样式加载**：全量引入 `@cedar-design/ui-vue/style` 或通过 `CedarResolver` 按需加载任意组件样式时均已自动包含，无需额外导入独立样式包
+- **职责分工**：业务模板直接写语义类名（`c-content-primary`）；主题覆盖或组件定制使用 CSS 变量（`--c-sys-color-content-primary`）
+- 点击下方表格中的 Class 可快捷复制；不提供无前缀别名
 
 ### 类名规则
 

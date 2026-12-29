@@ -4,14 +4,14 @@ permalink: /guide/style/palette/
 
 # 色板 Palette
 
-Cedar 色阶以 CSS 变量提供，前缀一律 `--c-*`（与 Maple 的 `--mp-*` 同构）。
-业务页优先用 [颜色 Color](/guide/style/color/) 语义工具类（如 `c-content-primary` / `c-fill-subtle`）；需要精细色阶或主题覆盖时再直接引用色阶变量。
+Cedar 色阶以标准 CSS 颜色变量形式提供，前缀统一为 `--c-*`（与 Maple 的 `--mp-*` 同构）。
+业务页优先使用 [颜色 Color](/guide/style/color/) 中的语义工具类（如 `c-content-primary`、`c-fill-subtle`）；需要精细色阶或自定义品牌覆盖时再直接引用色阶变量，完整分层说明见 [Design Token 分层](/guide/design-tokens/)。
 
-完整色阶见 `style/color/css-variables.less`，语义见 `style/theme/css-variables.less`；暗色由 `:root[cedar-theme=dark]` 覆盖。
+暗色模式下色阶会随 `:root[cedar-theme=dark]` 或 `<c-theme-provider>` 自动翻转映射。
 
 ### 功能色阶（1–10）
 
-通道值为 `R, G, B`，使用时包一层 `rgb()` / `rgba()`：
+每个色阶变量均保存完整的 CSS 颜色值（非裸 RGB 通道），可直接赋给 CSS 属性或配合 `color-mix()` 计算半透明态：
 
 ```css
 color: var(--c-primary-6);
@@ -23,17 +23,13 @@ background: color-mix(in srgb, var(--c-primary-6) 12%, transparent);
 <div style="background: var(--c-success-6); color: #fff">success-6</div>
 ```
 
-定制主色示例：
+定制品牌主色建议通过 `Themes.fromSeed` 生成亮暗色阶并注入 `ThemeProvider`（`--c-primary-*` 映射自 `--c-brand-*`，详见 [主题定制](/themes/)）：
 
-```css
-:root {
-  --c-brand-6: 0, 190, 190;
-  --c-brand-5: 55, 209, 204;
-  --c-brand-7: 14, 153, 158;
-}
+```ts
+import { Themes } from '@cedar-design/ui-vue'
+
+const customTheme = Themes.fromSeed({ primary: '#00bebe' })
 ```
-
-`--c-primary-*` 映射到 `--c-brand-*`，覆盖 brand 色阶即可联动主色。更多见 [主题定制](/guide/theme/)。
 
 ## 基础示例
 
