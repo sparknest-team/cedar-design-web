@@ -4,18 +4,121 @@ permalink: /guide/style/atomic-css/
 
 # 原子化 CSS
 
-Cedar 提供两套能力：
+Cedar 提供官方的 **UnoCSS** 与 **Tailwind CSS** 预设（Preset），将通用布局、数值间距（`1 = 1px`）、圆角、字号和响应式断点统一挂载到 `c-` 前缀与 `--c-*` 主题 CSS 变量上。
 
-| 能力             | 包 / 入口                                                                  | 何时用                           |
-| ---------------- | -------------------------------------------------------------------------- | -------------------------------- |
-| 固定工具类 `c-*` | `@cedar-design/ui-vue` 的 `style/utilities/index.less`                     | 不接 Uno/TW 时使用               |
-| Uno / TW preset  | `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` | 使用带 `c-` 前缀的完整原子化体系 |
+- **二选一接入**：UnoCSS 与 Tailwind CSS 生成相同的类名（如 `c-flex`、`c-p-16`、`c-gap-8`、`c-bg-primary`），项目中任选其一即可。
+- **自动跟随主题**：暗色模式与 `ThemeProvider` 切换只改 `--c-*` CSS 变量，模板类名无需变动。
+- **与内置语义工具类的分工**：若项目不接入 UnoCSS / Tailwind，组件库基础样式已内置语义文字、容器表面、填充、描边、排版与海拔等固定语义工具类（如 `c-content-primary`、`c-surface-muted`、`c-elevation--2`），详见 [Utilities 工具类总览](/guide/style/utilities/)。
 
-Preset **不是组件**，是构建期配置：装好后即可写 `c-flex`、`c-p-16`、`c-bg-primary`、`c-text-md` 等。主题切换（暗色 / ThemeProvider）只改 CSS 变量，类名不变。日常分类速查见 [常用写法](/guide/style/atomic-usage/)。
+日常类名分类速查见 [常用写法](/guide/style/atomic-usage/)。
 
-Maple 也提供 UnoCSS / Tailwind CSS preset。`mp-` 是否生效取决于生成器配置，详见下方“Maple 对应配置”。
+> 下方 Demo 用与 Preset 等价的 CSS（`var(--c-*)`）做视觉预览；真实项目中这些布局与原子类由 UnoCSS / Tailwind 在构建期生成。
 
-> 下方 Demo 用与 Preset 等价的 CSS（`var(--c-*)`）做视觉预览；真实项目中这些类由 Uno / Tailwind 生成。
+## UnoCSS（Vite 项目推荐）
+
+### 1. 安装依赖
+
+```shell
+pnpm add -D unocss @cedar-design/preset-unocss-vue
+```
+
+### 2. 构建配置
+
+新建 `uno.config.ts` 并在 `vite.config.ts` 中注册插件：
+
+```ts
+// uno.config.ts
+import { presetCedar } from '@cedar-design/preset-unocss-vue'
+import { defineConfig } from 'unocss'
+
+export default defineConfig({
+  presets: [presetCedar()],
+})
+```
+
+```ts
+// vite.config.ts
+import vue from '@vitejs/plugin-vue'
+import UnoCSS from 'unocss/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [vue(), UnoCSS()],
+})
+```
+
+可选参数：`presetCedar({ colors, fontSize, breakpoints })`，设为 `false` 可关闭对应映射。
+
+### 3. 入口引入样式
+
+在 `main.ts` 中确保已加载 Cedar 主题变量，并引入 UnoCSS 虚拟样式表：
+
+```ts
+// main.ts
+// 1. 加载 --c-* 主题变量与内置语义工具类
+//    （若使用 CedarResolver 按需引入且页面已渲染 Cedar 组件，组件样式也会自动带入基础变量）
+import '@cedar-design/ui-vue/style'
+// 2. 加载 UnoCSS 生成的原子类样式（c-flex / c-p-16 等由此生效）
+import 'virtual:uno.css'
+```
+
+---
+
+## Tailwind CSS
+
+### 1. 安装依赖
+
+```shell
+pnpm add -D tailwindcss @cedar-design/preset-tailwindcss-vue
+```
+
+### 2. 配置与样式入口（Tailwind v3）
+
+```js
+// tailwind.config.js
+import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
+
+export default {
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+  presets: [presetCedar()],
+}
+```
+
+在全局样式文件（如 `src/style.css`）中添加 Tailwind 指令，并在 `main.ts` 中与 Cedar 样式一同引入：
+
+```css
+/* src/style.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+```ts
+// main.ts
+import '@cedar-design/ui-vue/style'
+import './style.css'
+```
+
+### 2. 配置与样式入口（Tailwind v4）
+
+```js
+// tailwind.config.js
+import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
+
+export default {
+  presets: [presetCedar({ tailwindVersion: 4 })],
+}
+```
+
+```css
+/* src/style.css */
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+```
+
+在 `main.ts` 中同样引入 `@cedar-design/ui-vue/style` 与 `./style.css`。Tailwind v4 的前缀为变体写法，如 `c:p-4`、`c:bg-primary` 和 `c:sm:p-4`。
+
+---
 
 ## 基础示例
 
@@ -54,6 +157,8 @@ UnoCSS 和 Tailwind **二选一配置**，但组件里的类名完全相同。�
 ---
 
 ## 颜色、文字与间距
+
+完整分类（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](/guide/style/atomic-usage/)。下面列出 Preset 挂载到 Cedar Token 的部分。
 
 ### 颜色 Color
 
@@ -102,7 +207,7 @@ UnoCSS / Tailwind 只扫描源码中完整出现的类名。不要用 `c-bg-${st
 | md   | `--c-font-size-md` | `c-text-md`         |
 | lg   | `--c-font-size-lg` | `c-text-lg`         |
 
-> 两套引擎使用同一套类名。不要与固定工具类语义色 `c-content-primary…4` 混淆。
+> 两套引擎使用同一套类名。不要与内置语义文字前景类（`c-content-primary` … `c-content-decorative`）混淆。
 
 <demo src="./__demos__/font-size.vue"></demo>
 
@@ -153,81 +258,6 @@ UnoCSS / Tailwind 只扫描源码中完整出现的类名。不要用 `c-bg-${st
 
 ---
 
-## UnoCSS
-
-### 安装
-
-```shell
-pnpm add -D @cedar-design/preset-unocss-vue unocss
-```
-
-### 配置
-
-```js
-// uno.config.ts
-import { presetCedar } from '@cedar-design/preset-unocss-vue'
-import { defineConfig } from 'unocss'
-
-export default defineConfig({
-  presets: [presetCedar()],
-})
-```
-
-可选参数：`presetCedar({ colors, fontSize, breakpoints })`，设为 `false` 可关闭某一块。
-
-### 需已加载主题变量
-
-```js
-import '@cedar-design/ui-vue/style'
-
-// 或自行引入含 --c-* 的主题样式
-```
-
----
-
-## Tailwind CSS
-
-### 安装
-
-```shell
-pnpm add -D @cedar-design/preset-tailwindcss-vue tailwindcss
-```
-
-### Tailwind v3
-
-```js
-// tailwind.config.js
-import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
-
-export default {
-  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
-  presets: [presetCedar()],
-}
-```
-
-### Tailwind v4
-
-```js
-// tailwind.config.js
-import { presetCedar } from '@cedar-design/preset-tailwindcss-vue'
-
-export default {
-  presets: [presetCedar({ tailwindVersion: 4 })],
-}
-```
-
-```css
-/* src/style.css */
-@import 'tailwindcss';
-@config '../tailwind.config.js';
-```
-
-v4 的写法是 `c:p-4`、`c:bg-primary` 和 `c:sm:p-4`。前缀由预设设置，CSS 入口按上例导入。
-
----
-
-完整分类（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](/guide/style/atomic-usage/)。下面只列 preset 挂到 Cedar token 上的那几项。
-
 ## 可选配置
 
 ```js
@@ -261,28 +291,8 @@ presetCedar({
 
 ---
 
-## Maple 对应配置
+## 注意事项与跨端说明
 
-Maple 的 UnoCSS preset 已内置带 `mp-` 前缀的 `presetUno`：
-
-```js
-import { presetMaple } from '@maple-design/preset-unocss-vue'
-import { defineConfig } from 'unocss'
-
-export default defineConfig({
-  presets: [presetMaple()],
-})
-```
-
-UnoCSS 和 Tailwind CSS 两套 Maple preset 均生成 `mp-bg-primary`、`mp-text-primary`、`mp-border mp-border-primary` 等类，不提供无前缀别名。
-
-Tailwind 的 `prefix` 是全局配置，同一个 Tailwind 实例不适合同时加载使用不同前缀的 Cedar 与 Maple preset。
-
----
-
-## 注意
-
-- Preset 包含框架提供的完整原子类，全部使用 `c-` 前缀，如 `c-flex`、`c-p-16`。
-- 类名必须以 `c-` 开头（如 `c-bg-primary`），不提供无前缀别名。
-- UnoCSS 与 Tailwind CSS 二选一，不要在同一应用中同时启用两套生成器。
-- Cedar 与 Maple 使用了同名 theme key。即使 UnoCSS 可配置不同 utility 前缀，也应避免在同一个配置中直接合并两套 theme；否则同名颜色可能按 preset 顺序相互覆盖。
+- **统一前缀**：Preset 包含的完整原子类全部使用 `c-` 前缀（如 `c-flex`、`c-p-16`、`c-bg-primary`），不提供无前缀别名。
+- **单一生成器**：UnoCSS 与 Tailwind CSS 二选一，不要在同一应用中同时启用两套生成器。
+- **与 Maple（移动端）的关系**：Maple 对应预设包为 `@maple-design/preset-unocss-vue` 与 `@maple-design/preset-tailwindcss-vue`（前缀 `mp-`）。由于 Tailwind 的 `prefix` 是全局配置且两端共用同名 theme key，请按当前应用只加载对应端的一个 Preset，不要在同一个 UnoCSS / Tailwind 实例中混装两套 Preset。

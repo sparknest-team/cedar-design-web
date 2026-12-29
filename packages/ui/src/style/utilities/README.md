@@ -4,18 +4,16 @@ permalink: /guide/style/utilities/
 
 # Utilities 工具类总览
 
-Cedar / Maple 语义与结构一致，**类名必须带库前缀**（`c-` / `mp-`），变量分别为 `--c-*` / `--mp-*`，避免两端混用撞名。\
-不做无前缀别名，不做向后兼容。
+Cedar 与 Maple 遵循统一的工具类设计规范：**所有类名均带库前缀**（Cedar 为 `c-`，Maple 为 `mp-`），分别消费 `--c-*` 与 `--mp-*` CSS 变量，避免与其他样式库冲突，不提供无前缀别名。
 
-|               | Cedar                                                                      | Maple                                                                      |
-| ------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 类名          | `c-content-primary`、`c-mt-16`                                             | `mp-content-primary`、`mp-mt-16`                                           |
-| 形态          | 固定 Utilities + Uno/TW preset                                             | 独立 Utilities + Uno/TW preset                                             |
-| Token         | `--c-*`                                                                    | `--mp-*`                                                                   |
-| 暗色          | 只改 token，类名不变                                                       | 同左                                                                       |
-| 原子化 preset | `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` | `@maple-design/preset-unocss-vue` / `@maple-design/preset-tailwindcss-vue` |
+按项目是否接入原子化引擎，分两层使用：
 
-色阶变量（`--c-red-1…10` 等）见 [色板 Palette](/guide/style/palette/)，不进默认工具包；间距、尺寸与溢出省略仅由 UnoCSS / Tailwind preset 生成，禁止无前缀工具类与无前缀变量。
+| 层级                         | 包 / 样式入口                                                                           | 包含内容                                                                                                                                                              | 适用场景                                                                    |
+| ---------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **内置语义工具类**           | `@cedar-design/ui-vue/style`（使用 `CedarResolver` 按需加载任意组件样式时也会自动带入） | 语义文字前景（`c-content-*`）、容器表面（`c-surface-*`）、中性填充（`c-fill-*`）、语义描边（`c-border-*`）、排版字阶、海拔阴影（`c-elevation--*`）及 `--c-*` 主题变量 | 不接 UnoCSS / Tailwind 时直接使用，也可与原子化引擎配合使用                 |
+| **UnoCSS / Tailwind Preset** | `@cedar-design/preset-unocss-vue` 或 `@cedar-design/preset-tailwindcss-vue`             | 完整布局（`c-flex` / `c-grid`）、数值间距与尺寸（`c-p-16`、`1 = 1px`）、圆角、字号与响应式断点                                                                        | 需要完整原子化布局体系的项目（详见 [原子化 CSS](/guide/style/atomic-css/)） |
+
+色阶变量（`--c-red-1…10` 等）见 [色板 Palette](/guide/style/palette/)，不进入默认工具包；间距、尺寸与溢出省略由 UnoCSS / Tailwind Preset 在构建期按需生成。
 
 ## 圆角与组件几何职责边界
 
@@ -31,10 +29,10 @@ Cedar / Maple 语义与结构一致，**类名必须带库前缀**（`c-` / `mp-
 
 ### 分册
 
-| 页面                                            | 内容                                         |
-| ----------------------------------------------- | -------------------------------------------- |
-| [颜色 Color](/guide/style/color/)               | 文字 / 填充 / 边框 / 背景层级                |
-| [常用写法](/guide/style/atomic-usage/)          | Flex / 间距 / 尺寸 / 溢出 / 圆角等日常原子类 |
-| [海拔 Elevation](/guide/style/elevation/)       | `c-elevation--0` … `--24`                    |
-| [字体排版 Typography](/guide/style/typography/) | PC 排版工具包                                |
-| [原子化 CSS](/guide/style/atomic-css/)          | Uno / TW 安装与配置                          |
+| 页面                                            | 内容                                               |
+| ----------------------------------------------- | -------------------------------------------------- |
+| [颜色 Color](/guide/style/color/)               | 内置语义文字、填充、边框与容器表面层级             |
+| [原子化 CSS](/guide/style/atomic-css/)          | UnoCSS / Tailwind CSS 标准三步安装、配置与入口引入 |
+| [常用写法](/guide/style/atomic-usage/)          | Flex / 间距 / 尺寸 / 溢出 / 圆角等日常原子类速查   |
+| [海拔 Elevation](/guide/style/elevation/)       | 海拔阴影 `c-elevation--0` … `c-elevation--24`      |
+| [字体排版 Typography](/guide/style/typography/) | PC 端内置排版字阶工具类                            |
