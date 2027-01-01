@@ -1,5 +1,18 @@
 # @cedar-design/ui-vue
 
+## 1.13.0
+
+### Minor Changes
+
+- [#125](https://github.com/sparknest-team/cedar-design-web/pull/125) [`80a31de`](https://github.com/sparknest-team/cedar-design-web/commit/80a31de74fce36180e717f66255ff231425960cf) Thanks [@sparknest-team](https://github.com/sparknest-team)! - feat(ui): integrate `@sparknest/map-core` Map engine, add 6 built-in locales, align `Themes.firefly` & 16-option `Themes.fromSeed`, and standardize `0`-based `index`, `before*` async guards, `resolveUrl`, and `Upload` `request` contracts
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cedar-design/icons-vue@1.13.0
+  - @cedar-design/shared-vue@1.13.0
+  - @cedar-design/use-vue@1.13.0
+
 ## 1.12.0
 
 ### Minor Changes
