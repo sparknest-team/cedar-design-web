@@ -1,12 +1,15 @@
 import { defineComponent, ref, type PropType } from 'vue'
 import { IconEdit } from '@cedar-design/icons-vue'
+import { createNamespace } from '../../_utils/global-config'
 import { popupContainerProp } from '../../_utils/popup-container'
 import Loading from '../../loading/Loading.vue'
 import Popconfirm from '../../popconfirm'
 import Textarea from '../../textarea'
 
+const { name } = createNamespace('map-poi-card')
+
 export default defineComponent({
-  name: 'CMapPoiCard',
+  name,
   props: {
     n: { type: Function as PropType<(suffix?: string) => string>, required: true },
     classes: { type: Function as PropType<(...args: any[]) => any>, required: true },

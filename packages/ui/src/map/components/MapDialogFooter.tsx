@@ -1,8 +1,11 @@
 import { defineComponent, type PropType } from 'vue'
+import { createNamespace } from '../../_utils/global-config'
 import Button from '../../button'
 
+const { name } = createNamespace('map-dialog-footer')
+
 export default defineComponent({
-  name: 'CMapDialogFooter',
+  name,
   props: {
     n: { type: Function as PropType<(suffix?: string) => string>, required: true },
     clearText: { type: String, required: true },

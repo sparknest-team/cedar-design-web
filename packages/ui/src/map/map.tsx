@@ -44,6 +44,20 @@ import { mapEmits } from './emits'
 import { mapProps } from './props'
 import type { MapValue, MapVendor } from './types'
 
+const MAP_CONTROL_THEME_VARS: Record<string, string> = {
+  '--sparknest-map-control-bg': 'color-mix(in srgb, var(--c-sys-color-surface-overlay) 86%, transparent)',
+  '--sparknest-map-control-color': 'var(--c-sys-color-content-primary)',
+  '--sparknest-map-control-border': 'color-mix(in srgb, var(--c-sys-color-border-default) 80%, transparent)',
+  '--sparknest-map-control-border-width': 'var(--c-sys-border-width)',
+  '--sparknest-map-control-radius': 'var(--c-sys-radius-pill)',
+  '--sparknest-map-control-hover-bg': 'var(--c-sys-color-state-hover)',
+  '--sparknest-map-control-accent': 'var(--c-sys-color-action-primary)',
+  '--sparknest-map-control-focus-ring': 'var(--c-sys-focus-ring-color, var(--c-sys-color-action-primary))',
+  '--sparknest-map-control-danger': 'var(--c-sys-color-content-danger, #ef4444)',
+  '--sparknest-map-control-shadow': 'var(--c-sys-shadow-md)',
+  '--sparknest-map-control-font-family': 'var(--c-sys-font-family)',
+}
+
 const { name, n, classes } = createNamespace('map')
 
 export default defineComponent({
@@ -314,7 +328,7 @@ export default defineComponent({
             ),
             rootClass,
           ]}
-          style={rootStyle as any}
+          style={[MAP_CONTROL_THEME_VARS, rootStyle] as any}
         >
           {p('showTips') ? <div class={n('tips')}>{t('map.dragAndSelectTips')}</div> : null}
           <div class={n('viewport')}>

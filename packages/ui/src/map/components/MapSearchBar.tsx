@@ -1,10 +1,13 @@
 import { defineComponent, h, type PropType } from 'vue'
 import { IconSearch } from '@cedar-design/icons-vue'
+import { createNamespace } from '../../_utils/global-config'
 import Input from '../../input'
 import type { MapSuggestion } from '../types'
 
+const { name } = createNamespace('map-search-bar')
+
 export default defineComponent({
-  name: 'CMapSearchBar',
+  name,
   props: {
     n: { type: Function as PropType<(suffix?: string) => string>, required: true },
     classes: { type: Function as PropType<(...args: any[]) => any>, required: true },
