@@ -186,14 +186,14 @@ ThemeProvider.setPropsDefaults({ theme: 'light', tag: 'section', styleVars: () =
 | `success` | 成功语义状态色种子（自动派生 `--c-success-1…10` 及可读前景／反差色） | `string` | `'#00b42a'` |
 | `warning` | 警告语义状态色种子（自动派生 `--c-warning-1…10` 及可读前景／反差色） | `string` | `'#ff7d00'` |
 | `danger` | 危险／错误语义状态色种子（自动派生 `--c-danger-1…10` 及可读前景／反差色） | `string` | `'#f53f3f'` |
-| `radius` | 全局圆角预设档位或四档分项配置（省略时保持系统默认 `sm: 2px, md: 4px, lg: 8px, pill: 999px`） | `ThemeRadiusPreset \| { sm?: string; md?: string; lg?: string; pill?: string }` | — |
+| `radius` | 全局圆角预设档位或四档分项配置（省略时保持系统默认 `sm: 2px, md: 4px, lg: 8px, pill: 999px`） | `'none' \| 'sharp' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'pill' \| { sm?: string; md?: string; lg?: string; pill?: string }` | — |
 | `borderWidth` | 全局控件与浮层统一描边宽度（映射 `--c-sys-border-width`，需带 CSS 单位，如 `'1.5px'`） | `string` | —（系统默认 `'1px'`） |
-| `shadow` | 浮层与卡片阴影风格预设或三档分项配置（映射 `--c-sys-shadow-sm / md / lg`） | `ThemeShadowPreset \| { sm?: string; md?: string; lg?: string }` | — |
-| `backdropBlur` | 弹层毛玻璃模糊预设或自定义滤镜长度（如 `'12px'` / `'blur(12px)'`；启用非零模糊时自动将 `raised` / `overlay` 浮层转为半透明磨砂表面） | `ThemeBlurPreset \| string` | — |
-| `density` | 五档交互控件高度密度预设或分档高度覆盖（映射 `--c-sys-control-height-xs…xl`） | `ThemeDensityPreset \| Partial<Record<'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl', string>>` | — |
+| `shadow` | 浮层与卡片阴影风格预设或三档分项配置（映射 `--c-sys-shadow-sm / md / lg`） | `'none' \| 'flat' \| 'crisp' \| 'soft' \| 'brutal' \| { sm?: string; md?: string; lg?: string }` | — |
+| `backdropBlur` | 弹层毛玻璃模糊预设或自定义滤镜长度（如 `'12px'` / `'blur(12px)'`；启用非零模糊时自动将 `raised` / `overlay` 浮层转为半透明磨砂表面） | `'none' \| 'sm' \| 'md' \| 'lg' \| (string & {})` | — |
+| `density` | 五档交互控件高度密度预设或分档高度覆盖（映射 `--c-sys-control-height-xs…xl`） | `'compact' \| 'default' \| 'comfortable' \| Partial<Record<'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl', string>>` | — |
 | `fontFamily` | 主题作用域字体族（映射 `--c-sys-font-family`） | `string` | — |
-| `recipe` | 柔和填充混色比例与交互状态透明度微调配方 | `ThemeSeedRecipe` | 见下方配方表 |
-| `options.prefix` | 第二个可选参数 `options` 中的变量前缀（同时决定默认采用桌面 `'c'` 或移动 `'mp'` 控件密度表） | `'c' \| 'mp' \| string` | `'c'` |
+| `recipe` | 柔和填充混色比例与交互状态透明度微调配方 | `ThemeSeed['recipe']` | 见下方配方表 |
+| `options.prefix` | 第二个可选参数 `options` 中的变量前缀（同时决定默认采用桌面 `'c'` 或移动 `'mp'` 控件密度表） | `'c' \| 'mp' \| (string & {})` | `'c'` |
 
 #### radius 圆角预设档位对照
 
@@ -224,7 +224,7 @@ ThemeProvider.setPropsDefaults({ theme: 'light', tag: 'section', styleVars: () =
 | `density` | `'default'` | `--c-sys-control-height-xs…xl` 桌面端依次为 `28px / 32px / 36px / 40px / 44px`（`prefix: 'mp'` 移动端为 `44px / 48px / 52px / 56px / 60px`） |
 | `density` | `'comfortable'` | `--c-sys-control-height-xs…xl` 桌面端依次为 `32px / 36px / 40px / 44px / 50px`（`prefix: 'mp'` 移动端为 `48px / 52px / 56px / 60px / 66px`） |
 
-#### recipe 混色与交互透明度子字段（ThemeSeedRecipe）
+#### recipe 混色与交互透明度子字段（ThemeSeed['recipe']）
 
 | 子字段 | 映射变量 | 说明 | 默认值 |
 | --- | --- | --- | --- |
@@ -240,7 +240,7 @@ ThemeProvider.setPropsDefaults({ theme: 'light', tag: 'section', styleVars: () =
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `theme` | 亮暗模式（`'light' \| 'dark'`）或主题变量映射表，省略时继承外层 `ThemeProvider` | `ThemeProviderTheme` | — |
+| `theme` | 亮暗模式（`'light' \| 'dark'`）或主题变量映射表，省略时继承外层 `ThemeProvider` | `'light' \| 'dark' \| StyleVars` | — |
 | `style-vars` | 在主题预设之上叠加本层公开 CSS 变量，传 `null` 清空本层覆盖 | `StyleVars \| null` | `{}` |
 | `tag` | 包裹元素 HTML 标签名 | `string` | `'div'` |
 
@@ -253,22 +253,14 @@ import {
   Themes,
   fromSeed,
   ThemeProvider,
-  themeProviderProps,
   type ThemeSeed,
-  type ThemeSeedRecipe,
-  type FromSeedOptions,
-  type ThemeRadiusPreset,
-  type ThemeShadowPreset,
-  type ThemeDensityPreset,
-  type ThemeBlurPreset,
+  type StyleVars,
   type ThemeProviderProps,
   type ThemeProviderInstance,
-  type ThemeProviderDefaults,
-  type ThemeProviderTheme,
-  type StyleVarName,
-  type StyleVars,
 } from '@cedar-design/ui-vue'
 ```
+
+细粒度字段类型请直接使用 TypeScript 标准属性索引取型，如 `ThemeProviderProps['theme']`、`ThemeSeed['radius']`、`NonNullable<ThemeSeed['recipe']>`、`Parameters<typeof Themes.fromSeed>[1]`。
 
 `StyleVars` 支持完整 `--c-*` 变量名及 `c*` 驼峰键名；值为标准 CSS 字符串，尺寸需带单位。
 

@@ -1,6 +1,8 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
 import { formatStyleVars } from '../_utils/maple/elements'
-import type { ThemeProviderProps, ThemeProviderMode } from './props'
+import type { ThemeProviderProps } from './props'
+
+type ThemeProviderMode = 'light' | 'dark'
 
 interface ThemeScope {
   theme: ThemeProviderMode | undefined
@@ -15,12 +17,19 @@ export function provideThemeScope(props: Readonly<ThemeProviderProps>) {
   const parent = inject(themeScopeKey, undefined)
   const scope = computed<ThemeScope>(() => {
     const inherited = parent?.value
-    const preset = props.theme === undefined
-      ? inherited?.preset ?? {}
-      : typeof props.theme === 'object' ? formatStyleVars(props.theme) : {}
+    const preset =
+      props.theme === undefined
+        ? (inherited?.preset ?? {})
+        : typeof props.theme === 'object'
+          ? formatStyleVars(props.theme)
+          : {}
     const scheme = preset['--c-color-scheme']
-    const theme = typeof props.theme === 'string' ? props.theme
-      : scheme === 'light' || scheme === 'dark' ? scheme : inherited?.theme ?? (props.theme === undefined ? undefined : 'light')
+    const theme =
+      typeof props.theme === 'string'
+        ? props.theme
+        : scheme === 'light' || scheme === 'dark'
+          ? scheme
+          : (inherited?.theme ?? (props.theme === undefined ? undefined : 'light'))
     const overrides = { ...inherited?.overrides, ...formatStyleVars(props.styleVars ?? null) }
     return { theme, preset, overrides, vars: { ...preset, ...overrides } }
   })
@@ -34,8 +43,12 @@ export function provideThemeScope(props: Readonly<ThemeProviderProps>) {
 /** Apply on the actual teleported root, regardless of its destination. */
 export function useThemeScope() {
   const scope = inject(themeScopeKey, undefined)
-  return computed(() => scope ? {
-    'data-c-theme': scope.value.theme,
-    style: scope.value.vars,
-  } : {})
+  return computed(() =>
+    scope
+      ? {
+          'data-c-theme': scope.value.theme,
+          style: scope.value.vars,
+        }
+      : {},
+  )
 }

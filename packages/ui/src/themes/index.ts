@@ -37,14 +37,6 @@ const Themes = {
 }
 
 export type { StyleVars } from '../theme-provider'
-export type {
-  FromSeedOptions,
-  ThemeBlurPreset,
-  ThemeDensityPreset,
-  ThemeRadiusPreset,
-  ThemeSeed,
-  ThemeSeedRecipe,
-  ThemeShadowPreset,
-} from './from-seed'
+export type { ThemeSeed } from './from-seed'
 export { fromSeed, Themes }
 export default Themes
