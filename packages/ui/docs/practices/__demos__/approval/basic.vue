@@ -14,7 +14,7 @@ const orders = ref([
     dept: '场站运营组',
     amount: '0.45 → 0.38 元/kWh',
     status: '待审批',
-    step: 2,
+    step: 1,
     remark: '',
   },
   {
@@ -24,7 +24,7 @@ const orders = ref([
     dept: '现场排障组',
     amount: '4 套液冷枪线组件',
     status: '待审批',
-    step: 2,
+    step: 1,
     remark: '',
   },
   {
@@ -34,7 +34,7 @@ const orders = ref([
     dept: '平台架构组',
     amount: '角色：occ:viewer',
     status: '已通过',
-    step: 3,
+    step: 2,
     remark: '符合最小权限原则，予以开通',
   },
 ])
@@ -51,7 +51,7 @@ function decide(approved) {
     return Message.warning('驳回单据时请填写明确的驳回意见')
   }
   current.value.status = approved ? '已通过' : '已驳回'
-  current.value.step = approved ? 3 : 2
+  current.value.step = approved ? 2 : 1
   current.value.remark = comment.value.trim() || (approved ? '同意按计划执行' : '')
   Message.success(`${current.value.id} ${current.value.status}`)
   comment.value = ''

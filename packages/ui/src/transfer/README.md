@@ -96,7 +96,7 @@ const value = ref([
 | source-filterable         | 是否显示源列表搜索框             | `boolean`                                                   |        `false`         |
 | target-filterable         | 是否显示目标列表搜索框           | `boolean`                                                   |        `false`         |
 | show-search               | 是否同时显示两侧搜索框           | `boolean`                                                   |        `false`         |
-| filter                    | 自定义过滤函数                   | `TransferFilter`                                            |   标签忽略大小写匹配   |
+| filter                    | 自定义过滤函数                   | `(query: string, item: TransferItem) => boolean`                                            |   标签忽略大小写匹配   |
 | source-filter-placeholder | 源列表搜索框占位文本             | `string`                                                    |          `-`           |
 | target-filter-placeholder | 目标列表搜索框占位文本           | `string`                                                    |          `-`           |
 | show-selected             | 是否在源列表保留已选项           | `boolean`                                                   |         `true`         |

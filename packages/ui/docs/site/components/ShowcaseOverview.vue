@@ -19,7 +19,7 @@ const english = computed(
 const language = computed(() => (english.value ? "en-US" : "zh-CN"));
 const mobileURL = computed(() => {
   const origin = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? 'http://localhost:8080' : 'https://maple.show/vue'
+    ? 'http://localhost:9992' : 'https://maple.show/vue'
   return `${origin}/${language.value}/showcase/`
 });
 const link = (id) =>

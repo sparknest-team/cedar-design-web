@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { ImagePreviewAction as CImagePreviewAction } from '@cedar-design/ui-vue/image'
 
 const open = ref(false)
-const current = ref(1)
+const current = ref(0)
 const images = ['/cat.jpg', '/cat2.jpg']
 
 function onAction() {
@@ -18,8 +18,8 @@ function onAction() {
       <template #close-icon>
         <span class="close-icon">×</span>
       </template>
-      <template #indicator="{ imageNumber, length }">
-        <span class="indicator">{{ imageNumber }} / {{ length }}</span>
+      <template #indicator="{ index, length }">
+        <span class="indicator">{{ index + 1 }} / {{ length }}</span>
       </template>
       <template #actions>
         <c-image-preview-action name="Toggle" @click="onAction">+</c-image-preview-action>

@@ -141,7 +141,8 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import Checkbox from '../checkbox'
 import Empty from '../empty'
 import List from '../list'
-import { useI18n } from '../locale'
+import { transferDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import Scrollbar from '../scrollbar'
 import Search from '../search'
 import { transferInjectionKey } from './context'
@@ -201,7 +202,7 @@ export default defineComponent({
   },
   emits: ['search'],
   setup(props, { emit }) {
-    const { t } = useI18n()
+    const { t } = useI18n(transferDefaultLocale)
     const prefixCls = getPrefixCls('transfer-view')
     const itemPrefixCls = getPrefixCls('transfer-list-item')
     const filter = ref('')

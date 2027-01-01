@@ -248,6 +248,12 @@
       "route": "/components/people-select/"
     },
     {
+      "id": "map",
+      "name": "Map 地图",
+      "group": "entry",
+      "route": "/components/map/"
+    },
+    {
       "id": "tree-select",
       "name": "TreeSelect 树选择",
       "group": "entry",
@@ -474,12 +480,6 @@
       "name": "Scheduler 日程调度",
       "group": "display",
       "route": "/components/scheduler/"
-    },
-    {
-      "id": "map",
-      "name": "Map 地图",
-      "group": "display",
-      "route": "/components/map/"
     },
     {
       "id": "timeline",

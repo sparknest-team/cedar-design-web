@@ -1,16 +1,16 @@
-import { useDirection } from '../_utils/direction'
-import { calendarProps } from './props'
-import { defineComponent, computed, toRefs, PropType, ref, provide, nextTick, watch } from 'vue'
+import { computed, defineComponent, nextTick, PropType, provide, ref, toRefs, watch } from 'vue'
 import type { Dayjs, UnitType } from 'dayjs'
-import Month, { getAllDaysByTime } from './month'
-import Year from './year'
-import Header from './header'
 import { getDayjsValue, getNow, methods, pickDataAttributes } from '../_utils/date'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import { useI18n } from '../locale'
+import { resolveDirection, useDirection } from '../_utils/direction'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { positiveLength } from '../_utils/size-length'
-import { resolveDirection } from '../_utils/direction'
+import { calendarDefaultLocale } from '../locale/defaults/calendar'
+import { useI18n } from '../locale/runtime'
+import Header from './header'
 import { calendarKeyboardKey } from './keyboard'
+import Month, { getAllDaysByTime } from './month'
+import { calendarProps } from './props'
+import Year from './year'
 
 function getFormat(mode: 'day' | 'week' | 'month' | 'year', panel?: boolean) {
   return mode === 'month' || (mode === 'year' && !panel) ? 'YYYY-MM-DD' : 'YYYY-MM'
@@ -23,7 +23,6 @@ function getFormat(mode: 'day' | 'week' | 'month' | 'year', panel?: boolean) {
 //   headerType: 'button',
 //   modes: ['month', 'year'],
 // };
-
 
 const { name } = createNamespace('calendar')
 
@@ -44,7 +43,7 @@ export default defineComponent({
      * @en Emitted when the displayed date changes
      * @property {Date} date
      */
-    "panel-change": (date: Date) => true,
+    'panel-change': (date: Date) => true,
   },
   /**
    * @zh 自定义单元格内容
@@ -66,7 +65,7 @@ export default defineComponent({
     const { dayStartOfWeek, isWeek } = toRefs(props)
     const prefixCls = getPrefixCls('calendar')
     const _mode = ref(props.defaultMode)
-    const { t } = useI18n()
+    const { t } = useI18n(calendarDefaultLocale)
     const computedMode = computed(() => {
       if (props.mode) {
         return props.mode
@@ -84,12 +83,21 @@ export default defineComponent({
     })
 
     const pageShowDate = ref(computedValue.value || getNow())
-    watch(() => props.modelValue?.getTime(), value => {
-      if (value !== undefined && Number.isFinite(value)) pageShowDate.value = getDayjsValue(value, format.value)
-    })
+    watch(
+      () => props.modelValue?.getTime(),
+      (value) => {
+        if (value !== undefined && Number.isFinite(value)) pageShowDate.value = getDayjsValue(value, format.value)
+      },
+    )
     const root = ref<HTMLElement>()
     const focusedDate = ref(pageShowDate.value)
-    watch(pageShowDate, value => { focusedDate.value = value }, { flush: 'sync' })
+    watch(
+      pageShowDate,
+      (value) => {
+        focusedDate.value = value
+      },
+      { flush: 'sync' },
+    )
 
     provide(calendarKeyboardKey, {
       cell(time, unit, current = true) {
@@ -102,23 +110,51 @@ export default defineComponent({
           'data-calendar-cell': value,
           'data-calendar-current': current ? '' : undefined,
           tabindex: current && focusedDate.value.format(pattern) === value ? 0 : -1,
-          onFocus: () => { focusedDate.value = time },
+          onFocus: () => {
+            focusedDate.value = time
+          },
           onKeydown: (event: KeyboardEvent) => {
-            if (event.defaultPrevented || event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.keyCode === 229) return
+            if (
+              event.defaultPrevented ||
+              event.target !== event.currentTarget ||
+              event.altKey ||
+              event.ctrlKey ||
+              event.metaKey ||
+              event.isComposing ||
+              event.keyCode === 229
+            )
+              return
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault()
               if (props.allowSelect) (event.currentTarget as HTMLElement).click()
               return
             }
             const horizontal = resolveDirection(event.currentTarget as HTMLElement) === 'rtl' ? -1 : 1
-            const step = event.key === 'ArrowRight' ? horizontal : event.key === 'ArrowLeft' ? -horizontal : event.key === 'ArrowDown' ? (unit === 'day' ? 7 : 3) : event.key === 'ArrowUp' ? (unit === 'day' ? -7 : -3) : 0
+            const step =
+              event.key === 'ArrowRight'
+                ? horizontal
+                : event.key === 'ArrowLeft'
+                  ? -horizontal
+                  : event.key === 'ArrowDown'
+                    ? unit === 'day'
+                      ? 7
+                      : 3
+                    : event.key === 'ArrowUp'
+                      ? unit === 'day'
+                        ? -7
+                        : -3
+                      : 0
             if (!step) return
             event.preventDefault()
             const next = methods.add(time, step, unit)
             focusedDate.value = next
             const viewUnit = computedMode.value === 'month' ? 'month' : 'year'
             if (!next.isSame(pageShowDate.value, viewUnit)) onChangePageDate(next)
-            nextTick(() => root.value?.querySelector<HTMLElement>(`[data-calendar-cell="${next.format(pattern)}"][data-calendar-current]`)?.focus())
+            nextTick(() =>
+              root.value
+                ?.querySelector<HTMLElement>(`[data-calendar-cell="${next.format(pattern)}"][data-calendar-current]`)
+                ?.focus(),
+            )
           },
         }
       },
@@ -152,7 +188,9 @@ export default defineComponent({
       }
     }
 
-    const headerValueFormat = computed(() => t(computedMode.value === 'month' ? 'calendar.formatMonth' : 'calendar.formatYear'))
+    const headerValueFormat = computed(() =>
+      t(computedMode.value === 'month' ? 'calendar.formatMonth' : 'calendar.formatYear'),
+    )
 
     function changePageShowDate(type: 'prev' | 'next', unit: UnitType) {
       if (type === 'prev') {
@@ -190,7 +228,9 @@ export default defineComponent({
       },
     ])
 
-    const baseStyle = computed(() => props.panel && props.panelWidth !== undefined ? { width: positiveLength(props.panelWidth, '') } : {})
+    const baseStyle = computed(() =>
+      props.panel && props.panelWidth !== undefined ? { width: positiveLength(props.panelWidth, '') } : {},
+    )
 
     // const baseHeaderProps = {
     //   prefixCls,
@@ -250,7 +290,13 @@ export default defineComponent({
             />
           </div>
         )}
-        {props.panel && props.panelTodayBtn && <div class={`${prefixCls}-footer-btn-wrapper`}><button type="button" disabled={!props.allowSelect} onClick={() => move(getNow())}>{t('calendar.today')}</button></div>}
+        {props.panel && props.panelTodayBtn && (
+          <div class={`${prefixCls}-footer-btn-wrapper`}>
+            <button type="button" disabled={!props.allowSelect} onClick={() => move(getNow())}>
+              {t('calendar.today')}
+            </button>
+          </div>
+        )}
       </div>
     )
   },

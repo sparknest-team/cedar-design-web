@@ -476,7 +476,7 @@ import type {
   FormProps, FormItemProps, FormInstance, FormItemInstance,
   FormValidatedError, FormValidateErrors, FormFieldData,
   FormEmits, FormSlots, FormItemSlots, FormSubmitError,
-  BeforeFieldCommit,
+  FormBeforeFieldCommit,
 } from '@cedar-design/ui-vue'
 ```
 自定义表单控件可在 `setup` 中调用 `useFormErrorDescription()`，将返回的 `describe(existingIds)` 绑定到实际交互元素的 `aria-describedby`。它会保留已有描述，并在 FormItem 显示或清除错误时同步添加或移除错误 ID；控件不在 FormItem 内时仅保留已有描述。

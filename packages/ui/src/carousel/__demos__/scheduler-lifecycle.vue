@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 
-import { ref } from "vue";
-const active = ref(true);
-const mounted = ref(true);
-const current = ref(1);
-const playing = ref(false);
-const moves = ref(0);
+const active = ref(true)
+const mounted = ref(true)
+const current = ref(0)
+const playing = ref(false)
+const moves = ref(0)
 </script>
 <template>
   <div>
@@ -13,9 +13,8 @@ const moves = ref(0);
     <c-button @click="active = !active">停用与激活</c-button>
     <c-button @click="mounted = !mounted">卸载与挂载</c-button>
     <p>
-      当前: {{ current }}通知:
-      {{ moves }}. Suspend during autoplay or loop settlement, then activate.
-      Old work must not replay.
+      当前: {{ current }}通知: {{ moves }}. Suspend during autoplay or loop settlement, then activate. Old work must not
+      replay.
     </p>
     <KeepAlive v-if="mounted">
       <c-carousel
@@ -28,9 +27,7 @@ const moves = ref(0);
         mousewheel
         @change="moves++"
       >
-        <c-carousel-item v-for="item in 3" :key="item"
-          >幻灯片 {{ item }}</c-carousel-item
-        >
+        <c-carousel-item v-for="item in 3" :key="item">幻灯片 {{ item }}</c-carousel-item>
       </c-carousel>
     </KeepAlive>
   </div>

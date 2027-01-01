@@ -28,9 +28,9 @@ const splitSize = ref(0.36)
 const comment = ref('')
 
 const orders = ref([
-  { id: 'APR-301', title: 'East Grid Peak Tariff Update', applicant: 'Emma', summary: '0.45 -> 0.38 USD/kWh', status: 'Pending', step: 2, remark: '' },
-  { id: 'APR-302', title: 'Liquid-Cooled Cable Allocation', applicant: 'Noah', summary: '4 units to Suzhou Hub', status: 'Pending', step: 2, remark: '' },
-  { id: 'APR-303', title: 'OCC Read-Only Access Grant', applicant: 'Liam', summary: 'Role: occ:viewer', status: 'Approved', step: 3, remark: 'Approved under least-privilege policy' },
+  { id: 'APR-301', title: 'East Grid Peak Tariff Update', applicant: 'Emma', summary: '0.45 -> 0.38 USD/kWh', status: 'Pending', step: 1, remark: '' },
+  { id: 'APR-302', title: 'Liquid-Cooled Cable Allocation', applicant: 'Noah', summary: '4 units to Suzhou Hub', status: 'Pending', step: 1, remark: '' },
+  { id: 'APR-303', title: 'OCC Read-Only Access Grant', applicant: 'Liam', summary: 'Role: occ:viewer', status: 'Approved', step: 2, remark: 'Approved under least-privilege policy' },
 ])
 
 const queue = computed(() => orders.value.filter((o) => (tab.value === 'pending' ? o.status === 'Pending' : o.status !== 'Pending')))
@@ -43,7 +43,7 @@ function decide(approved) {
     return Message.warning('Enter a rejection reason before rejecting')
   }
   current.value.status = approved ? 'Approved' : 'Rejected'
-  current.value.step = approved ? 3 : 2
+  current.value.step = approved ? 2 : 1
   current.value.remark = comment.value.trim() || 'Approved as submitted'
   Message.success(`${current.value.id} ${current.value.status}`)
   comment.value = ''

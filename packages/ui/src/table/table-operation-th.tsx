@@ -2,7 +2,8 @@ import { computed, defineComponent, inject, PropType } from 'vue'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isFunction } from '../_utils/is'
 import Checkbox from '../checkbox/base'
-import { useI18n } from '../locale'
+import { tableDefaultLocale } from '../locale/defaults/table'
+import { useI18n } from '../locale/runtime'
 import { TableContext, tableInjectionKey } from './context'
 import { getOperationFixedCls, getOperationStyle } from './render/cell-layout'
 import { TableOperationColumn } from './types'
@@ -33,7 +34,7 @@ export default defineComponent({
   setup(props) {
     const prefixCls = getPrefixCls('table')
     const tableCtx = inject<Partial<TableContext>>(tableInjectionKey, {})
-    const { t } = useI18n()
+    const { t } = useI18n(tableDefaultLocale)
     const selectionHeaderLabel = () => {
       if (
         props.operationColumn.title ||

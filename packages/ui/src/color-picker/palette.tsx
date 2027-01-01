@@ -1,7 +1,8 @@
 import { computed, defineComponent, PropType, toRefs, watch } from 'vue'
 import { hsvToRgb } from '../_utils/color'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
-import { useI18n } from '../locale'
+import { colorPickerDefaultLocale } from '../locale/defaults/color-picker'
+import { useI18n } from '../locale/runtime'
 import { useControlBlock } from './hooks/use-control-block'
 import { ColorPickerColor } from './types'
 
@@ -19,7 +20,7 @@ export default defineComponent({
   },
   setup(props) {
     const prefixCls = getPrefixCls('color-picker')
-    const { t } = useI18n()
+    const { t } = useI18n(colorPickerDefaultLocale)
     const hsv = computed(() => props.color.hsv)
 
     const { blockRef, handlerRef, onMouseDown } = useControlBlock({

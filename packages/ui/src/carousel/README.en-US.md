@@ -137,18 +137,18 @@ If a focused slide becomes inaccessible through navigation or removal, focus mov
 
 The autoplay example sets `auto-play=false` on focus entry and provides an external switch for an explicit restart. The component itself only pauses temporarily while focus is inside; playback resumes on blur. This differs from the WAI-ARIA APG recommendation to stop on focus until the user explicitly restarts, and is not a claim of full APG conformance; applications requiring that behavior should control playback state. Reduced motion disables transitions but does not by itself stop automatic navigation.
 
-Slide numbers start at 1; finite fractions are truncated toward zero and then wrapped or clamped according to `loop`. Finite `move-speed` values use non-negative milliseconds; non-finite values use the CSS transition duration. The root is a named region and default indicator buttons have localized slide names and current state; their container has no separate group name. `line` and `slider` share the same default bar dimensions; `slider` can grow into available container space and is not draggable.
+Slide indices start at 0; finite fractions are truncated toward zero and then wrapped or clamped according to `loop`. Finite `move-speed` values use non-negative milliseconds; non-finite values use the CSS transition duration. The root is a named region and default indicator buttons have localized slide names and current state; their container has no separate group name. `line` and `slider` share the same default bar dimensions; `slider` can grow into available container space and is not draggable.
 
 ## API
 
 ### Carousel Props
 
-Use ordinary `v-model`. `modelValue` is the current slide number, starting at 1. `defaultValue` initializes uncontrolled state only on creation; later changes do not reset it. An explicit bound value takes precedence. Initialization does not emit `update:modelValue`.
+Use ordinary `v-model`. `modelValue` is the current slide index, starting at 0. `defaultValue` initializes uncontrolled state only on creation; later changes do not reset it. An explicit bound value takes precedence. Initialization does not emit `update:modelValue`.
 
 | Prop                         | Description                                                                                                      | Type                                          | Default             |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------- |
-| `model-value`                | Controlled one-based slide number                                                                                | `number`                                      | `undefined`         |
-| `default-value`              | Uncontrolled initial index                                                                                       | `number`                                      | `1`                 |
+| `model-value`                | Controlled zero-based slide index                                                                                | `number`                                      | `undefined`         |
+| `default-value`              | Uncontrolled initial slide index (starting at 0)                                                                 | `number`                                      | `0`                 |
 | `loop`                       | Loop without duplicating instances                                                                               | `boolean`                                     | `true`              |
 | `auto-play`                  | Autoplay configuration                                                                                           | `boolean \| number \| CarouselAutoPlayConfig` | `false`             |
 | `move-speed`                 | Explicit duration in milliseconds                                                                                | `number`                                      | `undefined (token)` |
@@ -177,7 +177,7 @@ Use ordinary `v-model`. `modelValue` is the current slide number, starting at 1.
 
 ### Model and interaction
 
-Public slide numbers start at 1. Controlled actions emit update:model-value, then change(slideNumber, previousSlideNumber, isManual), and do not move until the parent accepts current. External assignments do not emit change. Method option event:false suppresses only change, not the model proposal. isManual is true for user actions and false for autoplay.
+Public slide indices start at 0. Controlled actions emit update:model-value, then change(index, previousIndex, isManual), and do not move until the parent accepts current. External assignments do not emit change. Method option event:false suppresses only change, not the model proposal. isManual is true for user actions and false for autoplay.
 
 loop moves existing children across boundaries without cloning component instances. Without looping or centering, the final viewport is clamped to avoid empty space; selection can move within the final visible group without moving the track. Partly visible slides remain accessible; fully offscreen slides are inert. fade displays one slide. auto uses explicit CarouselItem width horizontally or height vertically; vertical mode requires a container height. Only CarouselItem children, including those inside Vue Fragments, count as slides; comments and ordinary elements do not.
 
@@ -185,25 +185,25 @@ auto-play=true uses 3000ms and pauses on hover; a number sets milliseconds witho
 
 ### Carousel Events
 
-| Event              | Arguments                                                           |
-| ------------------ | ------------------------------------------------------------------- |
-| update:model-value | slideNumber: number                                                 |
-| change             | slideNumber: number, previousSlideNumber: number, isManual: boolean |
+| Event              | Arguments                                               |
+| ------------------ | ------------------------------------------------------- |
+| update:model-value | index: number                                           |
+| change             | index: number, previousIndex: number, isManual: boolean |
 
 ### Carousel Slots
 
-| Slot                    | Arguments                                                 |
-| ----------------------- | --------------------------------------------------------- |
-| default                 | CarouselItem                                              |
-| prev / next / indicator | { slideNumber, length, hovering, prev, next, to, resize } |
+| Slot                    | Arguments                                           |
+| ----------------------- | --------------------------------------------------- |
+| default                 | CarouselItem                                        |
+| prev / next / indicator | { index, length, hovering, prev, next, to, resize } |
 
 ### Carousel Methods
 
-| Method      | Signature                                                  |
-| ----------- | ---------------------------------------------------------- |
-| prev / next | (options?: CarouselToOptions) => void                      |
-| to          | (slideNumber: number, options?: CarouselToOptions) => void |
-| resize      | () => void                                                 |
+| Method      | Signature                                            |
+| ----------- | ---------------------------------------------------- |
+| prev / next | (options?: CarouselToOptions) => void                |
+| to          | (index: number, options?: CarouselToOptions) => void |
+| resize      | () => void                                           |
 
 CarouselItem has no own props, events or methods. Its default slot supplies slide content.
 

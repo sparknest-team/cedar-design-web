@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import type { StepsSize, StepStatus, StepsType } from '@cedar-design/ui-vue'
 
-const current = ref(2)
+const current = ref(1)
 const stepType = ref<StepsType>('default')
 const stepSize = ref<StepsSize>('md')
 const currentStatus = ref<StepStatus>('process')
@@ -16,7 +16,7 @@ const items = computed(() => [
   {
     title: 'Automated Policy Check',
     description:
-      currentStatus.value === 'error' && current.value === 2
+      currentStatus.value === 'error' && current.value === 1
         ? 'Blocked: Overlapping time window detected on 2 stations'
         : '10:16 · Rule engine verified power caps and billing intervals',
     detail: 'Validates kW thresholds, billing precision and contiguous time windows automatically.',
@@ -33,7 +33,7 @@ const items = computed(() => [
   },
 ])
 
-const activeItem = computed(() => items.value[current.value - 1] ?? items.value[0])
+const activeItem = computed(() => items.value[current.value] ?? items.value[0])
 </script>
 
 <template>
@@ -86,7 +86,7 @@ const activeItem = computed(() => items.value[current.value - 1] ?? items.value[
       </c-grid-item>
 
       <c-grid-item :span="{ xs: 1, md: 6 }">
-        <c-card :title="`Stage ${current} / ${items.length} · ${activeItem.title}`">
+        <c-card :title="`Stage ${current + 1} / ${items.length} · ${activeItem.title}`">
           <template #title-action>
             <c-tag :color="currentStatus === 'error' ? 'red' : currentStatus === 'finish' ? 'green' : 'brand'">
               {{ currentStatus }}
@@ -95,8 +95,13 @@ const activeItem = computed(() => items.value[current.value - 1] ?? items.value[
           <c-typography-paragraph>{{ activeItem.detail }}</c-typography-paragraph>
           <template #footer>
             <c-space>
-              <c-button variant="outline" :disabled="current <= 1" @click="current -= 1">Previous</c-button>
-              <c-button status="primary" variant="default" :disabled="current >= items.length" @click="current += 1">
+              <c-button variant="outline" :disabled="current <= 0" @click="current -= 1">Previous</c-button>
+              <c-button
+                status="primary"
+                variant="default"
+                :disabled="current >= items.length - 1"
+                @click="current += 1"
+              >
                 Next
               </c-button>
             </c-space>

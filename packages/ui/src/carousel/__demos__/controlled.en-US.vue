@@ -1,24 +1,18 @@
 <script setup>
+import { ref } from 'vue'
 
-import { ref } from "vue";
-const current = ref(1);
-const accept = ref(true);
-const proposal = ref(1);
+const current = ref(0)
+const accept = ref(true)
+const proposal = ref(0)
 function update(value) {
-  proposal.value = value;
-  if (accept.value) current.value = value;
+  proposal.value = value
+  if (accept.value) current.value = value
 }
 </script>
 <template>
   <c-checkbox v-model="accept"> Accept changes</c-checkbox>
   <p>Current: {{ current }} · Proposal: {{ proposal }}</p>
-  <c-carousel
-    :model-value="current"
-    height="180px"
-    keyboard
-    draggable
-    @update:modelValue="update"
-  >
+  <c-carousel :model-value="current" height="180px" keyboard draggable @update:modelValue="update">
     <c-carousel-item v-for="item in 4" :key="item"
       ><div class="carousel-demo-panel">Slide {{ item }}</div></c-carousel-item
     >

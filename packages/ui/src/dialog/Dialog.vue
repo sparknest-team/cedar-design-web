@@ -126,7 +126,8 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isNumber } from '../_utils/is'
 import { useModalSurface, type ModalSurfaceCloseRequest } from '../_utils/modal-surface'
 import Button from '../button/base'
-import { useI18n } from '../locale'
+import { dialogDefaultLocale } from '../locale/defaults/dialog'
+import { useI18n } from '../locale/runtime'
 import { useThemeScope } from '../theme-provider/context'
 import { dialogProps } from './props'
 import type { DialogAction } from './types'
@@ -149,7 +150,7 @@ const emit = defineEmits<{
 }>()
 const slots = useSlots()
 const prefixCls = getPrefixCls('dialog')
-const { t } = useI18n()
+const { t } = useI18n(dialogDefaultLocale)
 const dialogRoot = ref<HTMLElement>()
 const wrapperRef = ref<HTMLElement>()
 const dialogRef = ref<HTMLElement>()

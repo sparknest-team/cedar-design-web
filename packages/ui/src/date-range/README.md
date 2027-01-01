@@ -161,7 +161,7 @@ permalink: /components/date-range/
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
 | `range-grouping` | `endpoint` 用单日历编辑当前端点。`part` 在两个日历间依次选择起止日期。带时间时，`endpoint` 日历右侧提供半小时快捷时刻。点底部时钟可精细调整时间。默认使用 `part`。只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
-| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateRangeProps['shortcuts']` | `[]` |
 | `shortcuts-position` | 快捷项位置 | `left \| bottom \| right` | `bottom` |
@@ -178,7 +178,7 @@ permalink: /components/date-range/
 | `disabled` | 禁用整体或分别锁定起止；字段未设时继承 FormItem/Form | `boolean \| boolean[]` | 继承，最终 false |
 | `disabled-date` | 返回 true 禁用当前日期，side 为 start/end | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'` | `undefined` |
 | `disabled-time` | 按日期与端点返回禁用小时、分钟、秒列表 | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'` | 继承，最终 direct |
+| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FormFieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'` | 继承，最终 direct |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空后写入的值，也可用函数返回。省略时写入 `[]` | `(Date \| string \| number \| undefined)[] \| null \| (() => (Date \| string \| number \| undefined)[] \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并 | `readonly unknown[]` | 继承/组件族默认 |

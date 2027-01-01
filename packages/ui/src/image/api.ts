@@ -4,6 +4,40 @@ type TypedSlot<T> = (props: T) => VNode[]
 
 export type ImageFit = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
 export type ImageInteraction = 'auto' | 'desktop' | 'touch'
+export type ImageUrlAction = 'thumbnail' | 'preview' | 'download'
+export type ImagePreviewUrlAction = 'preview' | 'download'
+export interface ImageResolveUrlContext {
+  src?: string
+  action: ImageUrlAction
+}
+export type ImageResolveUrl = (context: ImageResolveUrlContext) => string | undefined | Promise<string | undefined>
+export interface ImageDownloadContext {
+  url: string | undefined
+}
+export type ImageBeforeDownload = (context: ImageDownloadContext) => boolean | void | Promise<boolean | void>
+export interface ImagePreviewResolveUrlContext {
+  src?: string
+  action: ImagePreviewUrlAction
+}
+export type ImagePreviewResolveUrl = (
+  context: ImagePreviewResolveUrlContext,
+) => string | undefined | Promise<string | undefined>
+export type ImagePreviewBeforeDownload = ImageBeforeDownload
+export interface ImagePreviewGroupResolveUrlContext {
+  src?: string
+  index: number
+  action: ImagePreviewUrlAction
+}
+export type ImagePreviewGroupResolveUrl = (
+  context: ImagePreviewGroupResolveUrlContext,
+) => string | undefined | Promise<string | undefined>
+export interface ImagePreviewGroupDownloadContext {
+  url: string | undefined
+  index: number
+}
+export type ImagePreviewGroupBeforeDownload = (
+  context: ImagePreviewGroupDownloadContext,
+) => boolean | void | Promise<boolean | void>
 export type ImagePreviewActionName =
   | 'prev'
   | 'next'
@@ -38,6 +72,8 @@ export interface ImagePreviewProps {
   showToolbar?: boolean
   actionsLayout?: ImagePreviewActionName[]
   previewedImgProps?: ImgHTMLAttributes
+  resolveUrl?: ImagePreviewResolveUrl
+  beforeDownload?: ImagePreviewBeforeDownload
   onOpenChange?: (open: boolean) => void
   'onUpdate:open'?: (open: boolean) => void
   onOpen?: () => void
@@ -48,16 +84,23 @@ export interface ImagePreviewProps {
   onLongPress?: () => void
   onPrev?: () => void
   onNext?: () => void
+  onDownload?: (context: ImageDownloadContext) => void
 }
 
-export interface ImagePreviewGroupProps extends Omit<ImagePreviewProps, 'src' | 'previewedImgProps' | 'onLongPress'> {
+export interface ImagePreviewGroupProps extends Omit<
+  ImagePreviewProps,
+  'src' | 'previewedImgProps' | 'onLongPress' | 'resolveUrl' | 'beforeDownload' | 'onDownload'
+> {
   images?: string[]
   modelValue?: number
   defaultValue?: number
   loop?: boolean
-  onChange?: (imageNumber: number, previousImageNumber: number) => void
-  'onUpdate:modelValue'?: (imageNumber: number) => void
-  onLongPress?: (imageNumber: number) => void
+  resolveUrl?: ImagePreviewGroupResolveUrl
+  beforeDownload?: ImagePreviewGroupBeforeDownload
+  onChange?: (index: number, previousIndex: number) => void
+  'onUpdate:modelValue'?: (index: number) => void
+  onLongPress?: (index: number) => void
+  onDownload?: (context: ImagePreviewGroupDownloadContext) => void
 }
 
 export interface ImageProps {
@@ -86,6 +129,8 @@ export interface ImageProps {
   open?: boolean
   defaultOpen?: boolean
   previewProps?: Partial<ImagePreviewProps>
+  resolveUrl?: ImageResolveUrl
+  beforeDownload?: ImageBeforeDownload
   /** @deprecated Slots are described by ImageSlots and are not runtime props. */
   extra?: Slot
   placeholder?: Slot
@@ -98,6 +143,7 @@ export interface ImageProps {
   onClick?: (event: Event) => void
   onLoad?: (event: Event) => void
   onError?: (event: Event) => void
+  onDownload?: (context: ImageDownloadContext) => void
 }
 
 export interface ImageSlots {
@@ -128,9 +174,9 @@ export interface ImagePreviewSlots {
 export interface ImagePreviewGroupSlots {
   default?: Slot
   'close-icon'?: Slot
-  indicator?: TypedSlot<{ imageNumber: number; length: number }>
-  extra?: TypedSlot<{ url: string | undefined }>
-  actions?: TypedSlot<{ url: string | undefined }>
+  indicator?: TypedSlot<{ index: number; length: number }>
+  extra?: TypedSlot<{ url: string | undefined; index: number }>
+  actions?: TypedSlot<{ url: string | undefined; index: number }>
 }
 export interface ImagePreviewActionSlots {
   default?: Slot
@@ -140,7 +186,13 @@ export interface ImageInstance {
   showPreview: () => void
 }
 
-export interface ImageUrlRecord {
+export interface ImagePreviewChildHandlers {
+  resolveUrl?: ImagePreviewResolveUrl
+  beforeDownload?: ImagePreviewBeforeDownload
+  onDownload?: (context: ImageDownloadContext) => void
+}
+
+export interface ImageUrlRecord extends ImagePreviewChildHandlers {
   url: string
   canPreview: boolean
 }
@@ -151,6 +203,7 @@ export interface PreviewGroupContext {
     url: string,
     canPreview: boolean,
     element?: () => HTMLElement | null | undefined,
+    handlers?: ImagePreviewChildHandlers,
   ) => () => void
   refreshOrder?: () => void
   canPreviewImage?: () => boolean
@@ -170,21 +223,21 @@ export interface ImagePreviewInstance {
 }
 
 export interface ImagePreviewGroupInstance extends Omit<ImagePreviewInstance, 'open'> {
-  open: (imageNumber?: number) => void
+  open: (index?: number) => void
   close: () => void
   prev: () => void
   next: () => void
-  to: (imageNumber: number) => void
+  to: (index: number) => void
   reset: () => void
 }
 
 export interface ImagePreviewExpose {
-  open: (imageNumber?: number) => void
+  open: (index?: number) => void
   close: () => void
   reset: () => void
   prev: () => void
   next: () => void
-  to: (imageNumber: number) => void
+  to: (index: number) => void
   zoomTo: (scale: number) => void
   zoomIn: () => void
   zoomOut: () => void
@@ -193,12 +246,19 @@ export interface ImagePreviewExpose {
   toggleFullscreen: () => Promise<void> | undefined
 }
 
-export interface ImagePreviewOptions extends ImagePreviewProps {
+export interface ImagePreviewOptions extends Omit<
+  ImagePreviewProps,
+  'onLongPress' | 'resolveUrl' | 'beforeDownload' | 'onDownload'
+> {
   images?: string[]
   modelValue?: number
   defaultValue?: number
   loop?: boolean
-  onChange?: (imageNumber: number, previousImageNumber: number) => void
-  'onUpdate:modelValue'?: (imageNumber: number) => void
+  resolveUrl?: ImagePreviewGroupResolveUrl
+  beforeDownload?: ImagePreviewGroupBeforeDownload
+  onDownload?: (context: ImagePreviewGroupDownloadContext) => void
+  onLongPress?: (index: number) => void
+  onChange?: (index: number, previousIndex: number) => void
+  'onUpdate:modelValue'?: (index: number) => void
 }
 export type ImagePreviewUserOptions = ImagePreviewOptions | string | string[]

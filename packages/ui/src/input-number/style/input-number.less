@@ -34,11 +34,10 @@
     &.c-field-decorator--status-danger {
       z-index: 1;
     }
-    &:hover:not(.c-field-decorator--disabled) {
+    &:hover:not(.c-field-decorator--disabled):not(.c-field-decorator--readonly) {
       z-index: 2;
     }
-    &.c-field-decorator--focus,
-    &:focus-within {
+    &:is(.c-field-decorator--focus, :focus-within):not(.c-field-decorator--disabled):not(.c-field-decorator--readonly) {
       z-index: 3;
     }
   }

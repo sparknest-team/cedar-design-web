@@ -63,17 +63,15 @@ test('default value initializes once, selection and clear keep the string value 
   expect(owner.emitted('update:modelValue')).toEqual([['b'], ['']])
   expect(owner.emitted('clear')).toHaveLength(1)
 })
-test('options label and explicit echo label work in label/readPretty/click modes without adding candidates', async () => {
+test('options label and explicit echo label work in readPretty/click modes without adding candidates', async () => {
   const { owner } = setup({
     modelValue: 'a',
-    isLabel: true,
+    readPretty: true,
     options: [{ value: 'a', label: 'Alice' }],
   })
   expect(owner.text()).toBe('Alice')
   await owner.setProps({ options: [], label: 'Echo only' })
   expect(owner.text()).toBe('Echo only')
-  await owner.setProps({ isLabel: false, readPretty: true })
-  expect(owner.text()).toContain('Echo only')
   await owner.setProps({
     readPretty: false,
     editMode: 'click',

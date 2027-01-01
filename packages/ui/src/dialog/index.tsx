@@ -59,9 +59,6 @@ export type {
   DialogReturn,
   DialogAction,
   DialogStatus,
-  DialogMessageAlign,
-  DialogTitleAlign,
-  DialogRenderContent,
   DialogUpdateConfig,
 } from './types'
 export type { DialogProps } from './props'

@@ -52,9 +52,8 @@ import Link from '../src/link'
 import OriginalLink from '../src/link/Link.vue'
 import Loading from '../src/loading'
 import OriginalLoading from '../src/loading/Loading.vue'
-import Map from '../src/map'
+import Map, { MapSelect } from '../src/map'
 import OriginalMap from '../src/map/map'
-import OriginalMapSelect from '../src/map/map-select'
 import OverflowList from '../src/overflow-list'
 import OriginalOverflowList from '../src/overflow-list/overflow-list'
 import Overlay from '../src/overlay'
@@ -229,7 +228,13 @@ const inferLayout = () =>
     }),
   )
 export type _LayoutCompatibility = Assert<Same<ReturnType<typeof inferLayout>, typeof Layout>>
-const inferMap = () => withInstall(OriginalMap, Object.assign(OriginalMap, { Select: OriginalMapSelect }))
+const inferMap = () =>
+  withInstall(
+    OriginalMap,
+    Object.assign(OriginalMap, {
+      Select: MapSelect,
+    }),
+  )
 export type _MapCompatibility = Assert<Same<ReturnType<typeof inferMap>, typeof Map>>
 const inferTable = () =>
   withInstall(

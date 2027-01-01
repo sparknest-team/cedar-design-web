@@ -133,6 +133,10 @@
     border-inline-start: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
   }
   &__time-cell {
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     display: flex;
     width: 100%;
     height: var(--c-scheduler-slot-height);
@@ -200,6 +204,12 @@
     opacity: var(--c-scheduler-dragging-opacity);
   }
   &__event {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: start;
     touch-action: none;
     user-select: none;
     position: relative;
@@ -242,6 +252,11 @@
       );
   }
   &__event-button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    display: flex;
     width: 100%;
     height: 100%;
     min-height: var(--c-scheduler-event-min-height);
@@ -403,6 +418,11 @@
     grid-template-columns: repeat(var(--c-scheduler-axis-count, 7), minmax(0, 1fr));
   }
   &__timeline-cells > * {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     border-radius: 0;
     border-inline-start: var(--c-scheduler-border-width) solid var(--c-scheduler-border-color);
     height: 100%;
@@ -448,6 +468,15 @@
 }
 
 .c-scheduler__resource-group {
+  appearance: none;
+  border: 0;
+  padding: var(--c-scheduler-gap);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  align-items: center;
+  text-align: start;
+  cursor: pointer;
   display: flex;
   width: var(--c-scheduler-resource-width);
   min-height: var(--c-scheduler-heading-height);

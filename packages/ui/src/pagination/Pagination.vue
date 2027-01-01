@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { createNamespace } from '../_utils/global-config'
-import { paginationProps } from './props'
-import { usePagination } from './use-pagination'
-import { useCompact } from './use-compact'
-import { usePaginationLocale } from './platform'
 import PageItem from './PageItem.vue'
-import PageItemStep from './PageItemStep.vue'
 import PageItemEllipsis from './PageItemEllipsis.vue'
+import PageItemStep from './PageItemStep.vue'
 import PageJumper from './PageJumper.vue'
 import PageOptions from './PageOptions.vue'
+import { usePaginationLocale } from './platform'
+import { paginationProps } from './props'
+import { useCompact } from './use-compact'
+import { usePagination } from './use-pagination'
 
 defineOptions({ name: createNamespace('pagination').name })
 const props = defineProps(paginationProps)
@@ -34,38 +34,67 @@ function quickJump(page: number) {
   const generation = ++quickJumpGeneration
   changeCurrent(page)
   if (!ownsFocus) return
-  nextTick(() => nextTick(() => {
-    if (generation !== quickJumpGeneration || !element?.isConnected || !document || current.value !== page || original?.isConnected) return
-    const focused = document.activeElement
-    if (focused && focused !== document.body && focused !== original) return
-    element.querySelector<HTMLButtonElement>(`button.${n('item')}[aria-current="page"]:not(:disabled)`)?.focus()
-  }))
+  nextTick(() =>
+    nextTick(() => {
+      if (
+        generation !== quickJumpGeneration ||
+        !element?.isConnected ||
+        !document ||
+        current.value !== page ||
+        original?.isConnected
+      )
+        return
+      const focused = document.activeElement
+      if (focused && focused !== document.body && focused !== original) return
+      element.querySelector<HTMLButtonElement>(`button.${n('item')}[aria-current="page"]:not(:disabled)`)?.focus()
+    }),
+  )
 }
-const jumperDraft = ref(String(current.value))
-watch(current, value => { jumperDraft.value = String(value) })
+const jumperDraftCache: { page: number; text: string | undefined } = {
+  page: current.value,
+  text: undefined,
+}
+watch(
+  current,
+  (value) => {
+    jumperDraftCache.page = value
+    jumperDraftCache.text = undefined
+  },
+  { flush: 'sync' },
+)
 const migratingJumper = ref(false)
 let migrationGeneration = 0
 const isJumperMigrating = () => migratingJumper.value
-watch(simpleMode, () => {
-  const element = root.value
-  const document = element?.ownerDocument
-  const active = document?.activeElement
-  const input = active?.tagName === 'INPUT' && active.closest(`.${n('jumper')}`) && element?.contains(active) ? active as HTMLInputElement : undefined
-  const start = input?.selectionStart, end = input?.selectionEnd
-  const generation = ++migrationGeneration
-  migratingJumper.value = !!input
-  nextTick(() => nextTick(() => {
-    if (generation !== migrationGeneration) return
-    migratingJumper.value = false
-    if (!input || !element?.isConnected || !document) return
-    const focused = document.activeElement
-    if (focused && focused !== document.body && focused !== input) return
-    const replacement = element.querySelector<HTMLInputElement>(`.${n('jumper')} input`)
-    if (!replacement || replacement.disabled) return
-    replacement.focus()
-    if (start != null && end != null) replacement.setSelectionRange(start, end)
-  }))
-}, { flush: 'sync' })
+watch(
+  simpleMode,
+  () => {
+    const element = root.value
+    const document = element?.ownerDocument
+    const active = document?.activeElement
+    const input =
+      active?.tagName === 'INPUT' && active.closest(`.${n('jumper')}`) && element?.contains(active)
+        ? (active as HTMLInputElement)
+        : undefined
+    const start = input?.selectionStart,
+      end = input?.selectionEnd
+    const generation = ++migrationGeneration
+    migratingJumper.value = !!input
+    nextTick(() =>
+      nextTick(() => {
+        if (generation !== migrationGeneration) return
+        migratingJumper.value = false
+        if (!input || !element?.isConnected || !document) return
+        const focused = document.activeElement
+        if (focused && focused !== document.body && focused !== input) return
+        const replacement = element.querySelector<HTMLInputElement>(`.${n('jumper')} input`)
+        if (!replacement || replacement.disabled) return
+        replacement.focus()
+        if (start != null && end != null) replacement.setSelectionRange(start, end)
+      }),
+    )
+  },
+  { flush: 'sync' },
+)
 </script>
 
 <template>
@@ -99,7 +128,16 @@ watch(simpleMode, () => {
           ><slot name="page-item-step" v-bind="slotProps"
         /></template>
       </PageItemStep>
-      <PageJumper v-model="jumperDraft" :is-migrating="isJumperMigrating" :current="current" :pages="pages" :disabled="disabled" :size="size" simple @change="changeCurrent" />
+      <PageJumper
+        :draft-cache="jumperDraftCache"
+        :is-migrating="isJumperMigrating"
+        :current="current"
+        :pages="pages"
+        :disabled="disabled"
+        :size="size"
+        simple
+        @change="changeCurrent"
+      />
       <PageItemStep
         type="next"
         :current="current"
@@ -194,7 +232,7 @@ watch(simpleMode, () => {
       />
       <PageJumper
         v-if="!simpleMode && showJumper"
-        v-model="jumperDraft"
+        :draft-cache="jumperDraftCache"
         :is-migrating="isJumperMigrating"
         :current="current"
         :pages="pages"

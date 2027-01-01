@@ -105,7 +105,7 @@ permalink: /components/avatar/
 ## API
 
 <!-- same-source-api:start -->
-默认图片加载失败图标会保留非空 `alt` 的辅助名称；空 `alt` 表示装饰内容。自定义 `error` 插槽由业务提供相应语义。默认插槽可在图片和文字之间动态切换；插槽图片的加载事件与样式由业务负责。
+默认图片加载失败图标会保留非空 `alt` 的辅助名称；空 `alt` 表示装饰内容。自定义 `error` 插槽由业务提供相应语义。默认插槽可在图片和文字之间动态切换；插槽图片的加载事件与样式由业务负责。`image-url` 始终保持纯字符串；针对私有存储临时签名链接，可通过 `resolve-url` 按需解析地址（未提供 `image-url` 时在挂载或 `lazy` 进入视口时以 `{ src: undefined }` 获取，等待期间展示加载占位；有初始短期 `image-url` 时首屏直出并在 403 加载失败时以 `{ src }` 自动单次重取刷新）。
 
 当 `trigger-icon` 不含交互控件时，头像提供按钮语义并支持 Enter 和 Space；请通过 `trigger-aria-label` 或根元素 `aria-label` 描述操作。插槽自带按钮等交互控件时由该控件负责键盘操作。头像组默认点击触发的汇总入口可通过键盘打开，Escape 关闭后返回焦点。
 
@@ -115,6 +115,7 @@ permalink: /components/avatar/
 | --- | --- | --- | --- |
 | shape | 头像形状 | `circle / square` | `circle` |
 | image-url | 图片地址 | `string` | `-` |
+| resolve-url | 按需解析或 403 单次刷新图片签名地址 | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | `-` |
 | alt | 图片替代文本 | `string` | `''` |
 | size | 头像宽高；数字为 px，字符串为 CSS 长度 | `number / string` | `-` |
 | auto-fix-font-size | 是否自动缩放过长的文字内容 | `boolean` | `true` |

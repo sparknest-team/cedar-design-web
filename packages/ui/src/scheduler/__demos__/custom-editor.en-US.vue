@@ -46,7 +46,7 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { SchedulerBeforeChange, SchedulerEvent } from '@cedar-design/ui-vue'
+import type { SchedulerEvent, SchedulerProps } from '@cedar-design/ui-vue'
 import { schedulerDate } from '@cedar-design/ui-vue/scheduler/core'
 
 const events = ref<SchedulerEvent[]>([
@@ -59,7 +59,7 @@ const events = ref<SchedulerEvent[]>([
   },
 ])
 const reject = ref(false)
-const beforeChange: SchedulerBeforeChange = async () => {
+const beforeChange: NonNullable<SchedulerProps['beforeChange']> = async () => {
   if (reject.value) throw new Error('Simulate API rejection')
   return true
 }

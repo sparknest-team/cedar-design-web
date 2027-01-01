@@ -10,7 +10,7 @@ const desktopSource = computed(() => english.value
   ? '/en-US/components/form/#platform-presentation'
   : '/zh-CN/components/form/#桌面与移动的同场景展示')
 const mobileOrigin = computed(() => {
-  const origin = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? 'http://localhost:8080' : 'https://maple.show/vue'
+  const origin = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) ? 'http://localhost:9992' : 'https://maple.show/vue'
   return origin
 })
 const mobileGuide = computed(() => `${mobileOrigin.value}/${language.value}/components/form/#${english.value ? 'matching-desktop-mobile-scenarios' : '桌面与移动的同场景展示'}`)

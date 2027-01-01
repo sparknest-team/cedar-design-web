@@ -124,7 +124,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | empty-text | string | undefined | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 |
 | read-pretty | boolean | undefined | 统一纯阅读状态，省略时继承表单。 |
 | edit-mode | direct / click / dblclick | undefined | 编辑入口，省略时继承表单，否则 direct。 |
-| before-commit | BeforeFieldCommit | undefined | 确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 |
+| before-commit | `FormBeforeFieldCommit` | undefined | 确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 |
 | open | boolean | undefined | 受控候选层或延迟编辑层状态。 |
 | default-open | boolean | false | 非受控展开初始值。 |
 | popup-container | PopupContainer | undefined | 顶层挂载目标：选择器、HTMLElement 或 false。 |

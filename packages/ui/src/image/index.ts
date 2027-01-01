@@ -51,8 +51,6 @@ export type {
   ImagePreviewSlots,
   ImagePreviewGroupSlots,
   ImagePreviewActionSlots,
-  ImageFit,
-  ImageInteraction,
   ImagePreviewActionName,
   ImageProps,
   ImageInstance,

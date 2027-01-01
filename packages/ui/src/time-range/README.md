@@ -251,7 +251,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
 | `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
-| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
 | `default-open` | 非受控初始开关，仅创建时读取 | `boolean` | `false` |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
@@ -260,7 +260,7 @@ open-trigger-target="icon" 时，输入区可以编辑或复制，只有右侧�
 | `disabled-hours` | 返回禁用小时，小时始终为 0–23 | `() => number[]` | `undefined` |
 | `disabled-minutes` | 按已选小时返回禁用分钟 | `(hour?: number) => number[]` | `undefined` |
 | `disabled-seconds` | 按已选小时和分钟返回禁用秒 | `(hour?: number, minute?: number) => number[]` | `undefined` |
-| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'` | 继承，最终 direct |
+| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FormFieldEditMode`<br>`'direct' \| 'click' \| 'dblclick'` | 继承，最终 direct |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
 | `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |

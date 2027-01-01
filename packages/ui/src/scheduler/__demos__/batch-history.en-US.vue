@@ -20,7 +20,7 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { SchedulerBeforeTransaction } from '@cedar-design/ui-vue/scheduler'
+import type { SchedulerProps } from '@cedar-design/ui-vue/scheduler'
 import type { SchedulerEvent, SchedulerResource } from '@cedar-design/ui-vue/scheduler/core'
 
 const resources: SchedulerResource[] = [
@@ -69,7 +69,7 @@ const events = ref(createEvents())
 const selected = ref<string[]>([])
 const reject = ref(false)
 const status = ref('Not submitted')
-const persist: SchedulerBeforeTransaction = async (context) => {
+const persist: NonNullable<SchedulerProps['beforeTransaction']> = async (context) => {
   status.value = `Submitting ${context.changes.length} changes…`
   await new Promise((resolve) => setTimeout(resolve, 350))
   if (reject.value) {

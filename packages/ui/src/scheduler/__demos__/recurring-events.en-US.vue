@@ -30,7 +30,7 @@
 </template>
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { SchedulerBeforeTransaction } from '@cedar-design/ui-vue/scheduler'
+import type { SchedulerProps } from '@cedar-design/ui-vue/scheduler'
 import {
   applySchedulerChange,
   diffSchedulerEvents,
@@ -46,7 +46,7 @@ import type {
   SchedulerRecurringEvent,
 } from '@cedar-design/ui-vue/scheduler/core'
 
-const validateChange: SchedulerBeforeTransaction = ({ changes }) => {
+const validateChange: NonNullable<SchedulerProps['beforeTransaction']> = ({ changes }) => {
   if (
     changes.some(
       (change) => occurrenceIds.value.has(change.event.id) && change.type !== 'remove' && change.event.start == null,

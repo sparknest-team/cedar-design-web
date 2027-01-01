@@ -297,7 +297,15 @@ const TableColumnHeaderAction = defineComponent({
             h(
               'span',
               {
+                role: 'button',
+                tabindex: 0,
                 class: 'c-table-header-cell-action',
+                'aria-label': [
+                  typeof props.column?.title === 'string' ? props.column.title : props.column?.dataIndex,
+                  '列操作',
+                ]
+                  .filter(Boolean)
+                  .join(' '),
                 onClick: (e: Event) => e.stopPropagation(),
               },
               [h(IconMore)],

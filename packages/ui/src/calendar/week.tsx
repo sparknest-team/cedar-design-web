@@ -1,8 +1,8 @@
-import { computed, defineComponent, toRefs, PropType } from 'vue'
+import { computed, defineComponent, PropType, toRefs } from 'vue'
 import type { Dayjs } from 'dayjs'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import { useI18n } from '../locale'
-
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { calendarDefaultLocale } from '../locale/defaults/calendar'
+import { useI18n } from '../locale/runtime'
 
 const { name } = createNamespace('week')
 
@@ -39,7 +39,7 @@ export default defineComponent({
   setup(props) {
     const { dayStartOfWeek, isWeek, panel, mode } = toRefs(props)
     const prefixCls = getPrefixCls('calendar-week-list')
-    const { t } = useI18n()
+    const { t } = useI18n(calendarDefaultLocale)
     const weekList = computed(() => {
       const list = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
       if (dayStartOfWeek.value === 0) {

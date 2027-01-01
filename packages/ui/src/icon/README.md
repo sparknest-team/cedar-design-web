@@ -213,7 +213,7 @@ export default defineConfig({
 | 本地正常，部署后空白 | 检查静态资源基础路径、网络请求、CSP 的 `script-src` 及脚本执行错误 |
 | 多项目图标显示错误 | 检查 Symbol ID 冲突和重复加载，使用资源产物实际提供的唯一 ID |
 
-参考：[Vue 与 Web Components](https://cn.vuejs.org/guide/extras/web-components)、[SVG use 元素](https://developer.mozilla.org/zh-CN/docs/Web/SVG/Reference/Element/use)。
+参考：[Vue 与 Web Components](https://cn.vuejs.org/guide/extras/web-components)、[SVG use 元素](https://developer.mozilla.org/zh-CN/docs/Web/SVG/Element/use)。
 
 ## 交互与控制
 

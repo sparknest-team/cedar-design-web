@@ -16,18 +16,18 @@ import __apiReviewRawConfig from './api-review-c-carousel-3.config.json'
       <c-carousel-item
         ><img src="/cat3.jpg" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none"
       /></c-carousel-item>
-      <template v-if="__apiReview.slotEnabled['indicator'] !== false" #indicator="{ slideNumber, length, to }">
+      <template v-if="__apiReview.slotEnabled['indicator'] !== false" #indicator="{ index, length, to }">
         <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px">
           <c-button
-            v-for="i in length"
+            v-for="(n, i) in length"
             :key="i"
             size="xs"
             shape="circle"
-            :variant="i === slideNumber ? 'default' : 'tonal'"
-            :status="i === slideNumber ? 'primary' : 'default'"
-            :aria-label="`跳转至第 ${i} 页`"
+            :variant="i === index ? 'default' : 'tonal'"
+            :status="i === index ? 'primary' : 'default'"
+            :aria-label="`跳转至第 ${n} 页`"
             @click="to(i)"
-            >{{ i }}</c-button
+            >{{ n }}</c-button
           >
         </div>
       </template>

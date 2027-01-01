@@ -76,9 +76,11 @@
     z-index: 1;
   }
 
-  > *:hover:not(.c-input-group-label):not(.c-field-decorator--disabled):not(.c-button--disabled):not(
-      .c-color-picker-disabled
-    ):not(:has(.c-field-decorator--disabled, .c-button--disabled)) {
+  > *:hover:not(.c-input-group-label):not(.c-field-decorator--disabled):not(.c-field-decorator--readonly):not(
+      .c-button--disabled
+    ):not(.c-color-picker-disabled):not(
+      :has(.c-field-decorator--disabled, .c-field-decorator--readonly, .c-button--disabled)
+    ) {
     position: relative;
     z-index: 2;
   }
@@ -89,6 +91,8 @@
       :focus-within,
       :focus-visible,
       :has(.c-field-decorator--focus, .c-field-decorator:focus-within, :focus-visible)
+    ):not(.c-field-decorator--disabled):not(.c-field-decorator--readonly):not(
+      :has(.c-field-decorator--disabled, .c-field-decorator--readonly)
     ) {
     position: relative;
     z-index: 3;

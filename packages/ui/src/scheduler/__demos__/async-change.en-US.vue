@@ -32,7 +32,7 @@
 </template>
 <script setup lang="ts">
 import { onBeforeUnmount, onDeactivated, ref } from 'vue'
-import type { SchedulerBeforeChange } from '@cedar-design/ui-vue/scheduler'
+import type { SchedulerProps } from '@cedar-design/ui-vue/scheduler'
 import type { SchedulerEvent, SchedulerResource } from '@cedar-design/ui-vue/scheduler/core'
 
 const resources: SchedulerResource[] = [
@@ -83,7 +83,7 @@ const accept = ref(true)
 const outcome = ref('No action yet')
 const pendingCount = ref(0)
 const pending = new Map<ReturnType<typeof setTimeout>, () => void>()
-const beforeChange: SchedulerBeforeChange = () =>
+const beforeChange: NonNullable<SchedulerProps['beforeChange']> = () =>
   new Promise<boolean>((resolve, rejectRequest) => {
     const fail = reject.value
     const timer = setTimeout(() => {

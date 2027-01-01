@@ -1,11 +1,12 @@
 <template>
   <Tooltip
-    v-model:open="open"
+    :open="open"
     :restore-focus="false"
     :content="text"
     :disabled="disabled || !truncated"
     :trigger="['hover', 'focus']"
     scroll-to-close
+    @update:open="open = $event"
   >
     <span
       ref="labelRef"
@@ -24,8 +25,8 @@
 </template>
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue'
-import Tooltip from '../../tooltip'
 import { createNamespace } from '../../_utils/global-config'
+import Tooltip from '../../tooltip'
 
 defineOptions({ name: createNamespace('selection-tag-label').name })
 const props = defineProps({ disabled: Boolean })

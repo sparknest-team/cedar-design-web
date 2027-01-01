@@ -127,8 +127,8 @@ InputNumber 用于编辑和提交业务数字。
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max | 最大提交边界，允许正无穷 | `number` | `Infinity` |
 | min | 最小提交边界，允许负无穷 | `number` | `-Infinity` |
-| formatter | 编辑器展示格式，不修改业务数值 | `InputNumberFormatter` | `undefined` |
-| parser | 解析用户编辑文本，每次编辑调用一次 | `InputNumberParser` | `undefined` |
+| formatter | 编辑器展示格式，不修改业务数值 | `(value: string) => string` | `undefined` |
+| parser | 解析用户编辑文本，每次编辑调用一次 | `(value: string) => string` | `undefined` |
 | placeholder | 提示文字 | `string` | `-` |
 | size | 输入框大小 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
 | variant | 输入框变体 | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
@@ -140,7 +140,7 @@ InputNumber 用于编辑和提交业务数字。
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
-| before-commit | 直接提交与延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| before-commit | 直接提交与延迟保存审批：(payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |
 | default-open | 非受控编辑层初始打开状态；仅创建时读取 | `boolean` | `false` |
 | popup-container | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |

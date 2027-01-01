@@ -192,13 +192,14 @@
           }}</span>
           <SchedulerResourceSelect
             v-if="hasResources && !resourceDimensions.length"
-            v-model="selectedResources"
+            :model-value="selectedResources"
             :resources="resources"
             :store="resourceStore"
             :request="requestResources"
             :label="messages.resources"
             :messages="messages"
             :disabled="disabled"
+            @update:model-value="selectedResources = $event ?? []"
             @error="resourceError"
           />
           <div :class="n('sidebar-title')">
@@ -580,7 +581,8 @@ import CButtonComponent from '../button'
 import CCheckbox from '../checkbox'
 import CEmpty from '../empty'
 import CInput from '../input'
-import { useI18n } from '../locale'
+import { schedulerDefaultLocale } from '../locale/defaults/scheduler'
+import { useI18n } from '../locale/runtime'
 import CProgress from '../progress'
 import CSelect from '../select'
 import CTag from '../tag'
@@ -619,7 +621,6 @@ import type { SchedulerChange, SchedulerEvent, SchedulerMode, SchedulerResource 
 import { getSchedulerVisibleDays, isValidSchedulerHiddenDays } from './core/visible-days'
 import { projectSchedulerDrag } from './drag'
 import type { SchedulerResize } from './drag'
-import { schedulerMessages } from './locale'
 import { schedulerProps } from './props'
 import type { SchedulerEditorSlotProps, SchedulerEventTemplate, SchedulerResourceErrorContext } from './props'
 import { useSchedulerNow } from './use-now'
@@ -744,9 +745,9 @@ const hasResources = computed(
       associatedResourceIds.value.length
     ),
 )
-const { locale } = useI18n()
+const { i18nMessage, locale } = useI18n(schedulerDefaultLocale)
 const messages = computed(() => ({
-  ...(locale.value.startsWith('zh') ? schedulerMessages['zh-CN'] : schedulerMessages['en-US']),
+  ...(i18nMessage.value.scheduler ?? schedulerDefaultLocale.scheduler),
   ...(props.resourceLabel ? { resources: props.resourceLabel } : {}),
 }))
 const modeOptions = computed(() => props.modes.map((value) => ({ value, label: messages.value.modes[value] })))

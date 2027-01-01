@@ -2,7 +2,7 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "受控文件列表，配合 v-model 使用",
+      "description": "受控文件列表，配合 v-model 管理 ready -> uploading -> success / error 完整队列生命周期",
       "type": "UploadFileItem[] | null",
       "defaultValue": "undefined",
       "kind": "scenario"
@@ -16,7 +16,7 @@
     },
     {
       "name": "accept",
-      "description": "允许选择的文件类型，例如 image/",
+      "description": "允许选择的文件类型，例如 image/*",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
@@ -87,57 +87,22 @@
       "kind": "boolean"
     },
     {
-      "name": "action",
-      "description": "上传请求地址",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "method",
-      "description": "上传请求方法",
-      "type": "string",
-      "defaultValue": "'post'",
-      "kind": "string"
-    },
-    {
-      "name": "headers",
-      "description": "请求头对象或异步函数；请求准备阶段仍可取消",
-      "type": "UploadHeaders",
+      "name": "before-choose",
+      "description": "打开原生文件框前（含替换入口）的异步前置守卫；返回 false 或 reject 时阻止打开文件选择器",
+      "type": "(event: Event) => boolean | void | Promise<boolean | void>",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
-      "name": "data",
-      "description": "附加请求数据对象或异步函数；请求准备阶段仍可取消",
-      "type": "UploadData",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "name",
-      "description": "上传文件的表单字段名",
-      "type": "string | ((file: UploadFileItem) => string)",
-      "defaultValue": "'file'",
-      "kind": "scenario"
-    },
-    {
-      "name": "with-credentials",
-      "description": "跨域请求是否携带凭据",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "custom-request",
-      "description": "自定义上传请求，可返回含 abort 的对象",
-      "type": "UploadCustomRequest",
+      "name": "request",
+      "description": "托管异步上传执行器（Promise + AbortSignal 契约）",
+      "type": "(file: UploadFileItem, context: { signal: AbortSignal; onProgress: (percent: number, event?: ProgressEvent) => void }) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } | void>",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
       "name": "auto-upload",
-      "description": "选取后自动上传；必须同时配置 action 或 custom-request",
+      "description": "选取后自动上传；需同时配置 request",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -206,22 +171,6 @@
       "type": "UploadBeforeRemove",
       "defaultValue": "undefined",
       "kind": "scenario"
-    },
-    {
-      "name": "is-success-response",
-      "description": "自定义响应成功判断；默认 HTTP 2xx 为成功",
-      "type": "UploadIsSuccessResponse",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "request-choose",
-      "description": "接管选择入口；异常不会自动打开文件框",
-      "type": "import('./interfaces').UploadRequestChoose",
-      "defaultValue": "undefined",
-      "kind": "enum",
-      "options": ["./interfaces"],
-      "initial": "./interfaces"
     },
     {
       "name": "list-type",
@@ -407,6 +356,7 @@
     "replace",
     "remove",
     "preview",
+    "download",
     "update:open"
   ],
   "scenarios": [
@@ -432,84 +382,18 @@
       "demos": []
     },
     {
-      "name": "headers",
+      "name": "before-choose",
       "kind": "prop",
-      "demos": ["custom-request.vue", "metadata-request.vue"]
+      "demos": ["state-controls.vue"]
     },
     {
-      "name": "data",
-      "kind": "prop",
-      "demos": [
-        "appearance-lab.en-US.vue",
-        "appearance-lab.vue",
-        "before-upload.vue",
-        "custom-icon.vue",
-        "custom-preview.vue",
-        "custom-surface.vue",
-        "dialog-upload.vue",
-        "draggable-picture.vue",
-        "draggable.vue",
-        "external-trigger.vue",
-        "list-type.vue",
-        "metadata-request.vue",
-        "picture-card.vue",
-        "picture.vue",
-        "preview.vue",
-        "remove-confirm.vue",
-        "replacement-validation.vue",
-        "replacement.vue",
-        "state-controls.vue",
-        "states.vue",
-        "trigger-position.vue"
-      ]
-    },
-    {
-      "name": "name",
-      "kind": "prop",
-      "demos": [
-        "basic.vue",
-        "appearance-lab.en-US.vue",
-        "appearance-lab.vue",
-        "before-remove.vue",
-        "before-upload.vue",
-        "clipboard.vue",
-        "custom-icon.vue",
-        "custom-preview.vue",
-        "custom-request.vue",
-        "custom-surface.vue",
-        "custom-upload-node.vue",
-        "dialog-upload.vue",
-        "draggable-picture.vue",
-        "draggable.vue",
-        "external-state.vue",
-        "external-trigger.vue",
-        "late-request.vue",
-        "limit.vue",
-        "list-type.vue",
-        "manual-upload.vue",
-        "metadata-request.vue",
-        "picture-card.vue",
-        "picture-limits.vue",
-        "picture.vue",
-        "prepare-request.vue",
-        "preview.vue",
-        "queue-request.vue",
-        "remove-confirm.vue",
-        "replacement-validation.vue",
-        "replacement.vue",
-        "state-controls.vue",
-        "states.vue",
-        "trigger-position.vue",
-        "upload-list.vue"
-      ]
-    },
-    {
-      "name": "custom-request",
+      "name": "request",
       "kind": "prop",
       "demos": [
         "custom-request.vue",
         "late-request.vue",
         "manual-upload.vue",
+        "metadata-request.vue",
         "prepare-request.vue",
         "queue-request.vue"
       ]
@@ -538,11 +422,6 @@
       "name": "before-remove",
       "kind": "prop",
       "demos": ["before-remove.vue", "remove-confirm.vue"]
-    },
-    {
-      "name": "is-success-response",
-      "kind": "prop",
-      "demos": []
     },
     {
       "name": "empty-values",

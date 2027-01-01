@@ -46,7 +46,9 @@ import { getComponentsFromVNode } from '../_utils/vue-utils'
 import { configProviderInjectionKey } from '../config-provider/context'
 import Empty from '../empty'
 import Loading from '../loading/Loading.vue'
-import { useI18n } from '../locale'
+import { filterFormDefaultLocale } from '../locale/defaults/filter-form'
+import { tableDefaultLocale } from '../locale/defaults/table'
+import { useI18n } from '../locale/runtime'
 import Pagination, { PaginationProps } from '../pagination'
 import Scrollbar, { ScrollbarProps } from '../scrollbar'
 import { useThemeScope } from '../theme-provider/context'
@@ -374,7 +376,7 @@ export default defineComponent({
    */
   setup(props, { attrs, emit, slots }) {
     const themeScope = useThemeScope()
-    const { i18nMessage } = useI18n()
+    const { i18nMessage } = useI18n({ ...tableDefaultLocale, ...filterFormDefaultLocale })
     const {
       columns,
       rowKey,

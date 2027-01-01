@@ -1,7 +1,8 @@
 // @sync-with: ui/src/image/composables/useImagePreviewGroup.ts
 import { computed, ref, watch, type Ref } from 'vue'
+import type { ImagePreviewChildHandlers } from '../api'
 
-interface ImageUrlRecord {
+interface ImageUrlRecord extends ImagePreviewChildHandlers {
   url: string
   canPreview: boolean
   element?: () => HTMLElement | null | undefined
@@ -14,13 +15,13 @@ export interface UseImagePreviewGroupOptions {
   modelValue?: Ref<number | undefined>
   defaultValue?: number
   onOpenChange?: (open: boolean) => void
-  onCurrentChange?: (imageNumber: number) => void
+  onCurrentChange?: (index: number) => void
 }
 
 export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) {
   const imageUrlMap = ref(new Map<number, ImageUrlRecord>())
   const localOpen = ref(options.defaultOpen ?? false)
-  const localCurrent = ref((options.defaultValue ?? 1) - 1)
+  const localCurrent = ref(options.defaultValue ?? 0)
   const orderVersion = ref(0)
   let lastOrder: number[] = []
   const isDataMode = computed(() => options.images?.value !== undefined)
@@ -55,6 +56,9 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
   const previewImages = computed(() =>
     isDataMode.value ? [...(options.images?.value ?? [])] : registeredEntries.value.map(([, record]) => record.url),
   )
+  const registeredRecords = computed(() =>
+    isDataMode.value ? [] : registeredEntries.value.map(([, record]) => record),
+  )
 
   const mergedOpen = computed({
     get: () => options.open?.value ?? localOpen.value,
@@ -68,7 +72,7 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
       options.onOpenChange?.(value)
     },
   })
-  const rawCurrent = () => (options.modelValue?.value !== undefined ? options.modelValue.value - 1 : localCurrent.value)
+  const rawCurrent = () => (options.modelValue?.value !== undefined ? options.modelValue.value : localCurrent.value)
   const clamp = (value: number, length: number) =>
     Math.min(Math.max(Number.isFinite(value) ? Math.trunc(value) : 0, 0), Math.max(0, length - 1))
   const mergedCurrent = computed({
@@ -81,7 +85,7 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
       if (options.modelValue?.value === undefined) {
         localCurrent.value = next
       }
-      options.onCurrentChange?.(next + 1)
+      options.onCurrentChange?.(next)
     },
   })
 
@@ -107,7 +111,7 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
     if (options.modelValue?.value === undefined) {
       localCurrent.value = next
     } else if (images.length && next !== raw) {
-      options.onCurrentChange?.(next + 1)
+      options.onCurrentChange?.(next)
     }
   })
 
@@ -116,8 +120,9 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
     url: string,
     canPreview: boolean,
     element?: () => HTMLElement | null | undefined,
+    handlers?: ImagePreviewChildHandlers,
   ) {
-    imageUrlMap.value.set(id, { url, canPreview, element })
+    imageUrlMap.value.set(id, { url, canPreview, element, ...handlers })
     refreshOrder()
     return () => {
       imageUrlMap.value.delete(id)
@@ -134,8 +139,7 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
       mergedOpen.value = true
     }
   }
-  function open(imageNumber = 1) {
-    const index = imageNumber - 1
+  function open(index = 0) {
     if (!Number.isInteger(index) || index < 0 || index >= previewImages.value.length) {
       return
     }
@@ -147,6 +151,7 @@ export function useImagePreviewGroupState(options: UseImagePreviewGroupOptions) 
   }
   return {
     previewImages,
+    registeredRecords,
     mergedOpen,
     mergedCurrent,
     registerImageUrl,

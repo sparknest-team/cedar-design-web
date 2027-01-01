@@ -273,7 +273,7 @@ function resetForm() {
         ><c-button @click="go('card')">Card view</c-button
         ><c-button status="primary" @click="go('form')">New request</c-button></c-space
       ><c-card
-        ><c-steps :model-value="step + 1"
+        ><c-steps :model-value="step"
           ><c-step>Project information</c-step><c-step>Plan and budget</c-step><c-step>Review</c-step
           ><c-step>Complete</c-step></c-steps
         ></c-card

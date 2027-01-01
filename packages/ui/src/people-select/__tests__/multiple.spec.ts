@@ -41,7 +41,10 @@ test('clicking options selects multiple people and clear retains disabled select
   owner.getComponent(SelectMenu).props('controller').handleOpenChange(true)
   await flushPromises()
   for (const name of ['Alice', 'Bob']) {
-    await owner.findAll('[role="option"]').find((option) => option.text().includes(name))!.trigger('click')
+    await owner
+      .findAll('[role="option"]')
+      .find((option) => option.text().includes(name))!
+      .trigger('click')
     await flushPromises()
   }
   expect(owner.emitted('update:modelValue')?.at(-1)).toEqual([['a', 'b']])
@@ -65,7 +68,7 @@ test('explicit null clearing is preserved in multiple mode', async () => {
 })
 
 test('remote searches retain all selected labels and do not retain removed identities', async () => {
-  const request = vi.fn(async (query: string) => query ? [{ value: 'c', label: 'Carol' }] : people)
+  const request = vi.fn(async (query: string) => (query ? [{ value: 'c', label: 'Carol' }] : people))
   const owner = setup({ modelValue: ['b', 'a'], options: request })
   await flushPromises()
   owner.getComponent(Select).vm.$emit('search', 'c')
@@ -82,7 +85,14 @@ test('remote searches retain all selected labels and do not retain removed ident
 test('multiple reading resolves fallback per identity and actions receive their own person', async () => {
   const action = vi.fn()
   const fallback = vi.fn((id: string) => ({ value: id, label: `Person ${id}` }))
-  const owner = setup({ isLabel: true, modelValue: ['x', 'y'], options: [], fallbackOption: fallback, renderActions: ({ person }: { person: { value: string } }) => h('button', { onClick: () => action(person.value) }, person.value) })
+  const owner = setup({
+    readPretty: true,
+    modelValue: ['x', 'y'],
+    options: [],
+    fallbackOption: fallback,
+    renderActions: ({ person }: { person: { value: string } }) =>
+      h('button', { onClick: () => action(person.value) }, person.value),
+  })
   expect(owner.text()).toContain('Person x')
   expect(owner.text()).toContain('Person y')
   await owner.findAll('button')[1].trigger('click')
@@ -99,13 +109,12 @@ for (const state of ['disabled', 'readonly', 'loading']) {
   })
 }
 
-
 test('deferred reference respects disabled fallback for unmatched people', async () => {
   const owner = setup({
     editMode: 'click',
     modelValue: ['b', 'unknown-id', 'a'],
     fallbackOption: false,
-    defaultText: 'Unavailable',
+    emptyText: 'Unavailable',
   })
   const label = () => owner.get('[aria-haspopup="dialog"]').text()
   expect(label()).toContain('Bob, Unavailable, Alice')
@@ -123,10 +132,17 @@ test('deferred multiple editing commits an array only after confirmation', async
   await flushPromises()
   owner.getComponent(SelectMenu).props('controller').handleOpenChange(true)
   await flushPromises()
-  await owner.findAll('[role="option"]').find((option) => option.text().includes('Bob'))!.trigger('click')
+  await owner
+    .findAll('[role="option"]')
+    .find((option) => option.text().includes('Bob'))!
+    .trigger('click')
   await flushPromises()
   expect(owner.emitted('update:modelValue')).toBeUndefined()
-  await owner.get('.c-field-presentation__footer').findAll('button').find((button) => ['确定', '确认'].includes(button.text()))!.trigger('click')
+  await owner
+    .get('.c-field-presentation__footer')
+    .findAll('button')
+    .find((button) => ['确定', '确认'].includes(button.text()))!
+    .trigger('click')
   await flushPromises()
   expect(owner.emitted('update:modelValue')?.at(-1)).toEqual([['a', 'b']])
 })

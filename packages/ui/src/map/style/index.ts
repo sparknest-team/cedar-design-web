@@ -1,5 +1,8 @@
 import '../../style/index.less'
+import '../../_components/field-presentation/style'
+import '../../button/style'
 import '../../dialog/style'
+import '../../field-decorator/style'
 import '../../input/style'
 import '../../popconfirm/style'
 import '../../loading/style'

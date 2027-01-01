@@ -79,10 +79,12 @@
     ) {
       z-index: 1;
     }
-    .c-verification-code__cell:hover:not(:has(.c-field-decorator--disabled)) {
+    .c-verification-code__cell:hover:not(:has(.c-field-decorator--disabled, .c-field-decorator--readonly)) {
       z-index: 2;
     }
-    .c-verification-code__cell:has(.c-field-decorator--focus, .c-field-decorator:focus-within) {
+    .c-verification-code__cell:has(.c-field-decorator--focus, .c-field-decorator:focus-within):not(
+        :has(.c-field-decorator--disabled, .c-field-decorator--readonly)
+      ) {
       z-index: 3;
     }
   }

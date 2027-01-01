@@ -30,17 +30,15 @@ const uploader = useUploader({
   },
   accept: () => 'image/*',
   maxFileSize: () => 1024,
-  maxFiles: () => mode.value === 'total' ? 2 : 1,
+  maxFiles: () => (mode.value === 'total' ? 2 : 1),
   maxTotalSize: () => 1024,
   resolveType: () => 'file',
   autoUpload: () => false,
   beforeUpload: () => beforeUpload,
-  customRequest:
-    () =>
-    ({ onSuccess }) => {
-      requestCount.value++
-      onSuccess({ ok: true })
-    },
+  request: () => async () => {
+    requestCount.value++
+    return { ok: true }
+  },
   onRejected: (items) => {
     reasons.value = items.map((item) => item.reason)
   },

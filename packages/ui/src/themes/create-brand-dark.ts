@@ -1,0 +1,398 @@
+import type { StyleVars } from '../theme-provider'
+import defaultDark from './dark'
+
+type Brand = 'firefly'
+
+// Cedar desktop dark-mode adaptation of the Firefly dual-accent brand preset.
+export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): StyleVars {
+  const page = '#111625'
+  const surface = '#1A2236'
+  const elevated = '#1F283E'
+  const overlay = '#222C43'
+  const muted = '#252F45'
+  const text = '#EBEEFF'
+  const secondary = '#BDC5DF'
+  const tertiary = '#939DBA'
+  const disabled = '#626F8A'
+  const border = '#465674'
+  const divider = '#33415D'
+  const accent = '#C5B8FF'
+  const action = '#EAFF68'
+  const pressed = '#CFDF26'
+  const onAction = '#111625'
+  const info = accent
+  const success = '#74DB9F'
+  const warning = '#FFC76B'
+  const danger = '#FF927F'
+  const field = muted
+  const focus = accent
+  const dark: Record<string, string> = { ...defaultDark, ...light, '--c-color-scheme': 'dark' }
+  const set = (key: string, value: string) => {
+    dark[`--c-${key}`] = value
+  }
+  const aliases = (keys: string[], value: string) => keys.forEach((key) => set(key, value))
+
+  set('sys-color-surface-page', page)
+  set('sys-color-surface-default', surface)
+  set('sys-color-surface-raised', muted)
+  set('sys-color-surface-elevated', elevated)
+  set('sys-color-surface-overlay', overlay)
+  set('sys-color-surface-disabled', 'rgba(197, 184, 255, 0.08)')
+  set('switch-handle-background-color', text)
+  set('switch-handle-color', onAction)
+  aliases(
+    [
+      'sys-color-surface-muted',
+      'sys-color-fill-subtle',
+      'sys-color-fill-default',
+      'sys-color-fill-strong',
+      'switch-track-background-color',
+      'slider-track-color',
+      'progress-track-color',
+      'progress-group-track-color',
+      'skeleton-card-background-color',
+      'skeleton-avatar-background-color',
+      'skeleton-title-background-color',
+    ],
+    muted,
+  )
+  set('sys-color-state-hover', 'rgba(197, 184, 255, 0.14)')
+  set('sys-color-content-primary', text)
+  set('sys-color-content-secondary', secondary)
+  aliases(['sys-color-content-tertiary', 'field-control-text-color-disabled'], tertiary)
+  aliases(
+    [
+      'sys-color-content-disabled',
+      'sys-color-content-decorative',
+      'checkbox-control-color-disabled',
+      'radio-control-color-disabled',
+    ],
+    disabled,
+  )
+  set('sys-color-border-subtle', divider)
+  set('sys-color-border-default', border)
+  set('sys-color-border-emphasis', border)
+  set('sys-color-border-strong', tertiary)
+  set('sys-color-action-primary', action)
+  set('sys-color-content-on-action', onAction)
+  set('sys-color-accent', accent)
+  set('sys-color-content-accent', accent)
+  set('sys-color-content-on-accent', onAction)
+  set('sys-color-content-brand', 'var(--c-sys-color-action-primary)')
+  set('button-primary-foreground-color', 'var(--c-sys-color-action-primary)')
+  set('button-primary-standard-text-color', 'var(--c-button-primary-foreground-color)')
+  set('button-solid-text-color', onAction)
+  aliases(
+    [
+      'alert-default-solid-color',
+      'message-default-primary-content-color',
+      'message-default-primary-icon-color',
+      'message-default-primary-close-color',
+      'message-default-info-content-color',
+      'message-default-info-icon-color',
+      'message-default-info-close-color',
+      'message-default-success-content-color',
+      'message-default-success-icon-color',
+      'message-default-success-close-color',
+      'message-default-warning-content-color',
+      'message-default-warning-icon-color',
+      'message-default-warning-close-color',
+      'message-default-danger-content-color',
+      'message-default-danger-icon-color',
+      'message-default-danger-close-color',
+      'badge-text-color',
+      'badge-status-primary-text-color',
+      'badge-status-secondary-text-color',
+      'badge-status-info-text-color',
+      'badge-status-success-text-color',
+      'badge-status-warning-text-color',
+      'badge-status-danger-text-color',
+      'tooltip-status-primary-text-color',
+      'tooltip-status-info-text-color',
+      'tooltip-status-success-text-color',
+      'tooltip-status-warning-text-color',
+      'tooltip-status-danger-text-color',
+      'tag-status-primary-text-color',
+      'tag-status-secondary-text-color',
+      'tag-status-info-text-color',
+      'tag-status-success-text-color',
+      'tag-status-warning-text-color',
+      'tag-status-danger-text-color',
+    ],
+    onAction,
+  )
+  aliases(['badge-status-tertiary-text-color', 'tag-status-tertiary-text-color'], text)
+  aliases(
+    [
+      'button-default-text-color',
+      'alert-default-default-color',
+      'message-default-default-content-color',
+      'message-default-default-icon-color',
+      'message-default-default-close-color',
+      'badge-status-default-text-color',
+      'tag-variant-default-default-text-color',
+    ],
+    onAction,
+  )
+  aliases(['steps-circle-item-icon-text-color-process', 'steps-circle-item-icon-text-color-error'], onAction)
+  aliases(
+    [
+      'button-default-color',
+      'alert-default-default-background-color',
+      'message-default-default-background-color',
+      'badge-status-default-background-color',
+      'tag-variant-default-default-background-color',
+    ],
+    text,
+  )
+  aliases(['badge-status-secondary-background-color', 'tag-status-secondary-background-color'], secondary)
+  aliases(['badge-status-tertiary-background-color', 'tag-status-tertiary-background-color'], '#4D437A')
+  set(
+    'badge-variant-tonal-status-primary-background-color',
+    'color-mix(in srgb, var(--c-sys-color-action-primary) 18%, transparent)',
+  )
+  set('badge-variant-tonal-status-primary-text-color', 'var(--c-sys-color-action-primary)')
+  set(
+    'badge-variant-tonal-status-tertiary-background-color',
+    'color-mix(in srgb, var(--c-button-tertiary-foreground-color) 18%, transparent)',
+  )
+  aliases(
+    ['badge-variant-tonal-status-tertiary-text-color', 'badge-variant-outline-status-tertiary-text-color'],
+    accent,
+  )
+  set('tag-default-background-color-hover', 'var(--c-sys-color-state-selected)')
+  set(
+    'tag-variant-tonal-status-primary-background-color',
+    'color-mix(in srgb, var(--c-sys-color-action-primary) 18%, transparent)',
+  )
+  set('tag-variant-tonal-status-primary-text-color', 'var(--c-sys-color-action-primary)')
+  set('tag-variant-tonal-status-tertiary-background-color', 'color-mix(in srgb, #C5B8FF 18%, transparent)')
+  aliases(['tag-variant-tonal-status-tertiary-text-color', 'tag-variant-outline-status-tertiary-color'], accent)
+  set('button-primary-color-disabled', border)
+  set('button-disabled-solid-text-color', secondary)
+  aliases(['button-primary-state-layer-color', 'button-default-state-layer-color'], onAction)
+  set('button-tertiary-state-layer-color', 'var(--c-sys-color-content-on-dark)')
+  set('button-state-opacity-active', '0.12')
+  set('sys-color-state-selected', '#322D49')
+  set('button-secondary-color', secondary)
+  set('button-secondary-foreground-color', secondary)
+  set('button-tertiary-color', '#4D437A')
+  set('button-tertiary-foreground-color', accent)
+  set('button-tertiary-text-color', text)
+  set('button-tertiary-tonal-color', 'color-mix(in srgb, var(--c-button-tertiary-foreground-color) 18%, transparent)')
+  aliases(['radio-control-color-checked', 'checkbox-control-color-checked', 'slider-color-active'], '#CFC7FF')
+  set('checkbox-mark-color', onAction)
+  set('switch-track-background-color-active', '#B6A8FB')
+  aliases(
+    [
+      'checkbox-status-default-color',
+      'radio-status-default-color',
+      'radio-status-default-background-color',
+      'switch-status-default-color',
+    ],
+    text,
+  )
+  aliases(
+    [
+      'checkbox-status-default-text-color',
+      'radio-status-default-text-color',
+      'switch-status-default-text-color',
+      'checkbox-status-primary-text-color',
+      'radio-status-primary-text-color',
+      'switch-status-primary-text-color',
+      'switch-status-primary-handle-color',
+      'checkbox-status-secondary-text-color',
+      'radio-status-secondary-text-color',
+      'switch-status-secondary-text-color',
+      'switch-status-secondary-handle-color',
+      'checkbox-status-info-text-color',
+      'radio-status-info-text-color',
+      'switch-status-info-text-color',
+      'switch-status-info-handle-color',
+      'checkbox-status-success-text-color',
+      'radio-status-success-text-color',
+      'switch-status-success-text-color',
+      'switch-status-success-handle-color',
+      'checkbox-status-warning-text-color',
+      'radio-status-warning-text-color',
+      'switch-status-warning-text-color',
+      'switch-status-warning-handle-color',
+      'checkbox-status-danger-text-color',
+      'radio-status-danger-text-color',
+      'switch-status-danger-text-color',
+      'switch-status-danger-handle-color',
+    ],
+    onAction,
+  )
+  set('switch-status-default-handle-background-color', surface)
+  set('switch-status-default-handle-color', text)
+  aliases(['radio-status-primary-color', 'radio-status-primary-background-color'], action)
+  aliases(
+    [
+      'checkbox-status-secondary-color',
+      'radio-status-secondary-color',
+      'radio-status-secondary-background-color',
+      'switch-status-secondary-color',
+    ],
+    secondary,
+  )
+  set('radio-status-tertiary-color', accent)
+  aliases(
+    ['checkbox-status-tertiary-color', 'radio-status-tertiary-background-color', 'switch-status-tertiary-color'],
+    '#4D437A',
+  )
+  aliases(
+    ['checkbox-status-tertiary-text-color', 'radio-status-tertiary-text-color', 'switch-status-tertiary-text-color'],
+    text,
+  )
+  set('switch-status-tertiary-handle-color', onAction)
+  aliases(['radio-status-info-color', 'radio-status-info-background-color'], info)
+  set('slider-thumb-border-color', accent)
+  set('field-variant-outline-background-color', field)
+  aliases(['field-variant-filled-background-color', 'field-variant-filled-background-color-disabled'], muted)
+  aliases(
+    [
+      'field-variant-outline-border-color',
+      'field-variant-outline-border-color-hover',
+      'field-variant-outline-border-color-disabled',
+    ],
+    'transparent',
+  )
+  aliases(
+    [
+      'field-variant-outline-border-color-focus',
+      'field-variant-standard-line-color-focus',
+      'field-color-focus',
+      'button-color-focus',
+      'back-top-color-focus',
+      'carousel-color-focus',
+      'ellipsis-color-focus',
+      'rate-color-focus',
+      'pagination-color-focus',
+      'nav-menu-light-item-text-color-selected',
+      'select-popup-option-check-color',
+      'cascader-item-check-color',
+      'tabs-title-text-color-active',
+      'breadcrumb-text-color-active',
+      'loading-color',
+      'loading-tip-color',
+      'progress-default-color',
+    ],
+    focus,
+  )
+  set('breadcrumb-link-text-color-hover', '#CFC7FF')
+  aliases(
+    [
+      'menu-option-background-color-selected',
+      'nav-menu-light-item-background-color-selected',
+      'select-popup-option-background-color-selected',
+      'select-popup-option-background-color-selected-hover',
+      'cascader-item-background-color-active',
+      'pagination-background-color-active',
+    ],
+    'var(--c-sys-color-state-selected)',
+  )
+  aliases(
+    [
+      'cascader-item-background-color-hover',
+      'cascader-checkbox-background-color-hover',
+      'pagination-background-color-hover',
+      'breadcrumb-background-color-hover',
+    ],
+    'var(--c-sys-color-state-hover)',
+  )
+  aliases(
+    ['select-popup-option-text-color-selected', 'cascader-item-text-color-active', 'pagination-color-active'],
+    'var(--c-sys-color-content-primary)',
+  )
+  set('field-variant-filled-background-color-hover', '#2E2B46')
+  set('field-variant-filled-background-color-focus', '#3C4764')
+  set('field-variant-filled-background-color-error', 'var(--c-color-danger-light-1)')
+  set('field-variant-standard-line-color', tertiary)
+  aliases(['field-error-color', 'field-variant-outline-border-color-error', 'field-status-danger-color'], danger)
+  set('field-status-primary-color', action)
+  set('field-status-secondary-color', secondary)
+  set('field-status-tertiary-color', accent)
+  set('field-status-info-color', info)
+  set('field-status-success-color', success)
+  set('field-status-warning-color', warning)
+  set('field-caret-color', accent)
+  set('field-placeholder-text-color', secondary)
+  set('sys-color-scrim', 'rgba(0, 0, 0, 0.64)')
+  aliases(
+    [
+      'calendar-background-color-circle-selected',
+      'calendar-panel-background-color-cell-selected',
+      'calendar-background-color-cell-range-boundary',
+    ],
+    '#CFC7FF',
+  )
+  aliases(
+    [
+      'calendar-cell-text-selected',
+      'calendar-panel-text-color-cell-selected',
+      'calendar-text-color-cell-range-boundary',
+    ],
+    '#111625',
+  )
+  set('calendar-background-color-cell-in-range', '#322D49')
+  set('calendar-cell-today-border-color', accent)
+  set('upload-duration-background-color', 'rgba(0, 0, 0, 0.72)')
+  set('upload-duration-color', '#FFFFFF')
+  set('upload-background-color', muted)
+  set('upload-color-active', accent)
+  set('upload-error-color', danger)
+  aliases(['rate-status-primary-color', 'slider-status-primary-color', 'upload-status-primary-color'], action)
+  aliases(['rate-status-tertiary-color', 'slider-status-tertiary-color', 'upload-status-tertiary-color'], accent)
+  aliases(['rate-status-info-color', 'slider-status-info-color', 'upload-status-info-color'], info)
+
+  const statusContent: Record<string, string> = {
+    info: 'var(--c-sys-color-status-info)',
+    success: 'var(--c-sys-color-status-success)',
+    warning: 'var(--c-sys-color-status-warning)',
+    danger: 'var(--c-sys-color-status-danger)',
+  }
+  for (const [status, color, weak] of [
+    ['info', info, '#263149'],
+    ['success', success, '#20392D'],
+    ['warning', warning, '#3B3022'],
+    ['danger', danger, '#3E2A2E'],
+  ]) {
+    set(`sys-color-status-${status}`, color)
+    set(`sys-color-content-${status}`, statusContent[status])
+    set(`button-${status}-foreground-color`, statusContent[status])
+    set(`color-${status}-light-1`, weak)
+    set(`button-${status}-color-disabled`, weak)
+  }
+
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const toHex = (arr: number[]) =>
+    '#' +
+    arr
+      .map((v) =>
+        Math.max(0, Math.min(255, Math.round(v)))
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  const mix = (a: number[], b: number[], amount: number) => toHex(a.map((v, i) => v + (b[i] - v) * amount))
+  for (const [palette, color] of [
+    ['brand', action],
+    ['primary', action],
+    ['info', info],
+    ['blue', info],
+    ['success', success],
+    ['warning', warning],
+    ['danger', danger],
+  ]) {
+    const channels = rgb(color)
+    for (const [i, amount] of [0.08, 0.14, 0.38, 0.55, 0.75, 1].entries()) {
+      set(`${palette}-${i + 1}`, mix(rgb(page), channels, amount))
+    }
+    for (const [i, amount] of [0.12, 0.26, 0.44, 0.68].entries()) {
+      set(`${palette}-${i + 7}`, mix(channels, [255, 255, 255], amount))
+    }
+  }
+  set('primary-7', pressed.toLowerCase())
+  return dark as StyleVars
+}

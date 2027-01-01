@@ -37,6 +37,31 @@ test('UI package entry points resolve to source without a package build', () => 
     assert.ok(target.endsWith('/ui/src' + entry + '/index.ts'), target)
     assert.ok(existsSync(target), target)
   }
+  for (const [subpath, expected] of [
+    ['/locale/zh-CN', '/ui/src/locale/lang/zh-cn.ts'],
+    ['/locale/zh-cn', '/ui/src/locale/lang/zh-cn.ts'],
+    ['/locale/lang/zh-cn', '/ui/src/locale/lang/zh-cn.ts'],
+    ['/locale/en-US', '/ui/src/locale/lang/en-us.ts'],
+    ['/locale/en-us', '/ui/src/locale/lang/en-us.ts'],
+    ['/locale/lang/en-us', '/ui/src/locale/lang/en-us.ts'],
+    ['/locale/zh-TW', '/ui/src/locale/lang/zh-tw.ts'],
+    ['/locale/zh-tw', '/ui/src/locale/lang/zh-tw.ts'],
+    ['/locale/lang/zh-tw', '/ui/src/locale/lang/zh-tw.ts'],
+    ['/locale/zh-HK', '/ui/src/locale/lang/zh-hk.ts'],
+    ['/locale/zh-hk', '/ui/src/locale/lang/zh-hk.ts'],
+    ['/locale/lang/zh-hk', '/ui/src/locale/lang/zh-hk.ts'],
+    ['/locale/ja-JP', '/ui/src/locale/lang/ja-jp.ts'],
+    ['/locale/ja-jp', '/ui/src/locale/lang/ja-jp.ts'],
+    ['/locale/lang/ja-jp', '/ui/src/locale/lang/ja-jp.ts'],
+    ['/locale/fa-IR', '/ui/src/locale/lang/fa-ir.ts'],
+    ['/locale/fa-ir', '/ui/src/locale/lang/fa-ir.ts'],
+    ['/locale/lang/fa-ir', '/ui/src/locale/lang/fa-ir.ts'],
+  ]) {
+    const target = resolveSource('@cedar-design/ui-vue' + subpath)
+    assert.ok(target, subpath)
+    assert.ok(target.endsWith(expected), target)
+    assert.ok(existsSync(target), target)
+  }
 })
 test('named icon imports load only the actual icons and preserve aliases and type imports', () => {
   const plugin = createTestIconSourceImports()

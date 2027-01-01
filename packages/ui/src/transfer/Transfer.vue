@@ -83,7 +83,7 @@
     @confirm="commitRename"
   >
     <Input
-      :model-value="renameDraft"
+      :default-value="renameInitial"
       @update:model-value="renameDraft = $event ?? ''"
       placeholder="请输入名称"
       @press-enter="commitRename"
@@ -218,6 +218,7 @@ export default defineComponent({
     const _target = ref<TransferTargetItem[]>(props.defaultValue.map((item) => ({ ...item })))
     const renameVisible = ref(false)
     const renamingValue = ref<TransferValue>()
+    const renameInitial = ref('')
     const renameDraft = ref('')
     const computedTarget = computed(() => (props.modelValue === null ? [] : (props.modelValue ?? _target.value)))
     const computedTargetValues = computed(() => computedTarget.value.map((item) => item.value))
@@ -396,6 +397,7 @@ export default defineComponent({
     const startRename = (item: TransferItem) => {
       if (mergedDisabled.value) return
       renamingValue.value = item.value
+      renameInitial.value = item.label
       renameDraft.value = item.label
       renameVisible.value = true
     }
@@ -454,6 +456,7 @@ export default defineComponent({
       mergedClearText,
       handleSearch,
       renameVisible,
+      renameInitial,
       renameDraft,
       commitRename,
     }

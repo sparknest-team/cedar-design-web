@@ -157,7 +157,7 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/guide/empty-values/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
-| before-commit | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| before-commit | 延迟保存审批：(payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |
 | default-open | 非受控编辑层初始打开状态；仅创建时读取 | `boolean` | `false` |
 | popup-container | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |

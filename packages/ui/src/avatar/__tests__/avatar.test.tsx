@@ -7,6 +7,7 @@ import { avatarTriggerTypes } from '../props'
 const avatarPropNames = [
   'shape',
   'imageUrl',
+  'resolveUrl',
   'alt',
   'size',
   'autoFixFontSize',
@@ -119,10 +120,7 @@ describe('AvatarGroup', () => {
     const wrapper = mount(AvatarGroup, {
       props: { vertical: true, offset: -12 },
       slots: {
-        default: () => [
-          h(Avatar, { color: '#00bebe' }, () => 'A'),
-          h(Avatar, { color: '#7b61ff' }, () => 'B'),
-        ],
+        default: () => [h(Avatar, { color: '#00bebe' }, () => 'A'), h(Avatar, { color: '#7b61ff' }, () => 'B')],
       },
     })
 

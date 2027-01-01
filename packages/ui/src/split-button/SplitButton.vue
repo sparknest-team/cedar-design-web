@@ -16,7 +16,7 @@
 
     <Menu
       ref="menuRef"
-      v-model:open="computedOpen"
+      :open="computedOpen"
       :disabled="triggerDisabled"
       :trigger="trigger"
       :placement="placement"
@@ -26,6 +26,7 @@
       :offset-x="offsetX"
       :offset-y="offsetY"
       :hide-on-select="hideOnSelect"
+      @update:open="handleOpenChange"
       @select="handleSelect"
     >
       <Button
@@ -55,7 +56,8 @@ import { IconMenuDown } from '@cedar-design/icons-vue'
 import { createNamespace } from '../_utils/global-config'
 import Button from '../button/base'
 import ButtonGroup from '../button/ButtonGroup.vue'
-import { useI18n } from '../locale'
+import { splitButtonDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import type { MenuInstance } from '../menu'
 import Menu from '../menu/Menu.vue'
 import { splitButtonProps } from './props'
@@ -69,26 +71,23 @@ const emit = defineEmits(['update:open', 'open-change', 'select', 'click'])
 
 const { n } = createNamespace('split-button')
 const menuRef = ref<MenuInstance>()
-const { t } = useI18n()
+const { t } = useI18n(splitButtonDefaultLocale)
 const triggerLabel = computed(() => {
   const attrs = props.triggerButtonProps
   if (attrs?.['aria-label'] != null) return String(attrs['aria-label'])
   if (attrs?.['aria-labelledby'] != null) return undefined
-  const value = t('splitButton.moreActions')
-  return value === 'splitButton.moreActions' ? 'More actions' : value
+  return t('splitButton.moreActions')
 })
 const actionDisabled = computed(() => !!(props.disabled || props.buttonProps?.disabled))
 const triggerDisabled = computed(() => !!(props.disabled || props.triggerButtonProps?.disabled))
 
 const uncontrolledOpen = ref(props.defaultOpen)
-const computedOpen = computed({
-  get: () => props.open ?? uncontrolledOpen.value,
-  set: (open: boolean) => {
-    uncontrolledOpen.value = open
-    emit('update:open', open)
-    emit('open-change', open)
-  },
-})
+const computedOpen = computed(() => props.open ?? uncontrolledOpen.value)
+const handleOpenChange = (open: boolean) => {
+  uncontrolledOpen.value = open
+  emit('update:open', open)
+  emit('open-change', open)
+}
 
 const handleSelect = (value: unknown, option: Record<string, unknown>, event: Event) =>
   emit('select', value, option, event)

@@ -17,10 +17,11 @@
 
   <c-dialog
     v-if="ctx"
-    v-model:open="insertVisible"
+    :open="insertVisible"
     :title="insertSide === 'left' ? '向左插入列' : '向右插入列'"
     :width="480"
     unmount-on-close
+    @update:open="setInsertVisible"
     @confirm="handleInsertConfirm"
   >
     <div v-if="!insertableItems.length" style="color: var(--c-sys-color-content-tertiary)">没有可插入的列</div>
@@ -38,18 +39,19 @@
 
   <c-dialog
     v-if="ctx"
-    v-model:open="editVisible"
+    :open="editVisible"
     title="编辑列"
     :width="480"
     unmount-on-close
+    @update:open="setEditVisible"
     @confirm="handleEditConfirm"
   >
     <div style="display: flex; flex-direction: column; gap: 16px">
       <div>
         <div style="margin-bottom: 8px">一级分组标题</div>
         <c-input
-          :model-value="editGroupTitle"
-          @update:model-value="editGroupTitle = $event ?? ''"
+          :default-value="ctx.editGroupTitle.value"
+          @update:model-value="setEditGroupTitle"
           placeholder="留空表示不分组"
           clearable
         />
@@ -60,8 +62,8 @@
       <div>
         <div style="margin-bottom: 8px">列名称</div>
         <c-input
-          :model-value="editColumnTitle"
-          @update:model-value="editColumnTitle = $event ?? ''"
+          :default-value="ctx.editColumnTitle.value"
+          @update:model-value="setEditColumnTitle"
           placeholder="请输入列名称"
         />
       </div>
@@ -267,41 +269,28 @@ watch(
   },
 )
 
-const insertVisible = computed({
-  get: () => ctx?.insertVisible.value ?? false,
-  set: (value) => {
-    if (ctx) ctx.insertVisible.value = value
-  },
-})
+const insertVisible = computed(() => ctx?.insertVisible.value ?? false)
+function setInsertVisible(value: boolean) {
+  if (ctx) ctx.insertVisible.value = value
+}
 const insertSide = computed(() => ctx?.insertSide.value ?? 'right')
 const insertableItems = computed(() => ctx?.insertableItems.value ?? [])
-const insertSelected = computed({
-  get: () => ctx?.insertSelected.value ?? [],
-  set: (value) => {
-    if (ctx) ctx.insertSelected.value = value
-  },
-})
+const insertSelected = computed(() => ctx?.insertSelected.value ?? [])
 function updateInsertSelected(keys: (string | number | boolean)[] | null | undefined) {
-  insertSelected.value = (keys ?? []).filter((key): key is string => typeof key === 'string')
+  if (ctx) {
+    ctx.insertSelected.value = (keys ?? []).filter((key): key is string => typeof key === 'string')
+  }
 }
-const editVisible = computed({
-  get: () => ctx?.editVisible.value ?? false,
-  set: (value) => {
-    if (ctx) ctx.editVisible.value = value
-  },
-})
-const editGroupTitle = computed({
-  get: () => ctx?.editGroupTitle.value ?? '',
-  set: (value) => {
-    if (ctx) ctx.editGroupTitle.value = value
-  },
-})
-const editColumnTitle = computed({
-  get: () => ctx?.editColumnTitle.value ?? '',
-  set: (value) => {
-    if (ctx) ctx.editColumnTitle.value = value
-  },
-})
+const editVisible = computed(() => ctx?.editVisible.value ?? false)
+function setEditVisible(value: boolean) {
+  if (ctx) ctx.editVisible.value = value
+}
+function setEditGroupTitle(value: string | null | undefined) {
+  if (ctx) ctx.editGroupTitle.value = value ?? ''
+}
+function setEditColumnTitle(value: string | null | undefined) {
+  if (ctx) ctx.editColumnTitle.value = value ?? ''
+}
 const handleInsertConfirm = () => ctx?.handleInsertConfirm()
 const handleEditConfirm = () => ctx?.handleEditConfirm()
 

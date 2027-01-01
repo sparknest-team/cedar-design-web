@@ -8,7 +8,7 @@ export function personIds(value: PeopleSelectValue): string[] {
 }
 
 function unmatchedLabel(id: string, props: PeopleSelectProps): string {
-  const placeholder = props.defaultText ?? '-'
+  const placeholder = props.emptyText ?? '-'
   if (props.fallbackOption === false) return placeholder
   return (!props.multiple && props.label) || id || placeholder
 }
@@ -20,14 +20,18 @@ export function useSelectedPeople(
   options: ComputedRef<readonly PeopleSelectOption[]>,
 ) {
   const cache = shallowRef(new Map<string, PeopleSelectOption>())
-  watch([options, value], () => {
-    const next = new Map<string, PeopleSelectOption>()
-    for (const id of personIds(value.value)) {
-      const person = options.value.find((option) => option.value === id) ?? cache.value.get(id)
-      if (person) next.set(id, person)
-    }
-    cache.value = next
-  }, { immediate: true, flush: 'sync' })
+  watch(
+    [options, value],
+    () => {
+      const next = new Map<string, PeopleSelectOption>()
+      for (const id of personIds(value.value)) {
+        const person = options.value.find((option) => option.value === id) ?? cache.value.get(id)
+        if (person) next.set(id, person)
+      }
+      cache.value = next
+    },
+    { immediate: true, flush: 'sync' },
+  )
   function resolve(id: string): PeopleSelectOption {
     const current = options.value.find((option) => option.value === id)
     if (current) return current
@@ -47,10 +51,12 @@ export function useSelectedPeople(
 
 /** Text for the deferred editor reference; options are normalized by the public wrapper. */
 export function peopleText(value: PeopleSelectValue, props: PeopleSelectProps): string {
-  return personIds(value).map((id) => {
-    const option = Array.isArray(props.options) ? props.options.find((person) => person.value === id) : undefined
-    if (option) return option.label
-    if (typeof props.fallbackOption === 'function') return props.fallbackOption(id).label
-    return unmatchedLabel(id, props)
-  }).join(', ')
+  return personIds(value)
+    .map((id) => {
+      const option = Array.isArray(props.options) ? props.options.find((person) => person.value === id) : undefined
+      if (option) return option.label
+      if (typeof props.fallbackOption === 'function') return props.fallbackOption(id).label
+      return unmatchedLabel(id, props)
+    })
+    .join(', ')
 }

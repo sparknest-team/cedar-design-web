@@ -1,147 +1,117 @@
 <script setup>
-import { onBeforeUnmount, onDeactivated, ref, shallowRef } from "vue";
-import { useUploader } from "@cedar-design/ui-vue";
-const endpoint = ref("");
-const files = ref([]);
-const headers = shallowRef([]);
-const data = shallowRef([]);
-const successes = ref(0);
-const errors = ref(0);
-const response = ref(null);
-let sequence = 0;
+import { onBeforeUnmount, onDeactivated, ref, shallowRef } from 'vue'
+import { useUploader } from '@cedar-design/ui-vue'
+
+const files = ref([])
+const tokens = shallowRef([])
+const payloads = shallowRef([])
+const transports = ref(0)
+const successes = ref(0)
+const errors = ref(0)
+const response = ref(null)
+let sequence = 0
+
 function wait(queue, file) {
   return new Promise((resolve, reject) => {
-    queue.value = [...queue.value, { file, resolve, reject }];
-  });
+    queue.value = [...queue.value, { file, resolve, reject }]
+  })
 }
 function finish(queue, kind) {
-  const jobs = queue.value;
-  queue.value = [];
-  jobs.forEach((job) =>
-    job.resolve(
-      kind === "headers"
-        ? { "X-Demo-Upload": job.file.name }
-        : { auditMarker: "audit-local" },
-    ),
-  );
+  const jobs = queue.value
+  queue.value = []
+  jobs.forEach((job) => job.resolve(kind === 'token' ? { uploadToken: job.file.name } : { auditMarker: 'audit-local' }))
 }
 const uploader = useUploader({
   modelValue: () => files.value,
   onUpdateModelValue: (value) => {
-    files.value = value;
+    files.value = value
   },
-  action: () => endpoint.value,
-  headers: () => (file) => wait(headers, file),
-  data: () => (file) => wait(data, file),
-  name: () => "attachment",
+  request:
+    () =>
+    async (file, { signal }) => {
+      const [tokenInfo, payloadInfo] = await Promise.all([wait(tokens, file), wait(payloads, file)])
+      if (signal.aborted) {
+        throw signal.reason ?? new DOMException('Aborted', 'AbortError')
+      }
+      transports.value++
+      return { local: true, ...tokenInfo, ...payloadInfo }
+    },
   autoUpload: () => false,
-  resolveType: () => "file",
+  resolveType: () => 'file',
   onSuccess: (file) => {
-    successes.value++;
-    response.value = file.response;
+    successes.value++
+    response.value = file.response
   },
   onError: () => {
-    errors.value++;
+    errors.value++
   },
-});
+})
 function add() {
   return uploader.addFiles([
-    new File(["Synthetic upload audit only."], `metadata-${++sequence}.txt`, {
-      type: "text/plain",
+    new File(['Synthetic upload audit only.'], `metadata-${++sequence}.txt`, {
+      type: 'text/plain',
     }),
-  ]);
+  ])
 }
 function cleanup() {
-  uploader.abort();
-  finish(headers, "headers");
-  finish(data, "data");
+  uploader.abort()
+  finish(tokens, 'token')
+  finish(payloads, 'payload')
 }
-function finishHeaders() {
-  finish(headers, "headers");
+function finishToken() {
+  finish(tokens, 'token')
 }
-function finishData() {
-  finish(data, "data");
+function finishPayload() {
+  finish(payloads, 'payload')
 }
-function rejectHeaders() {
-  rejectPending(headers, "headers");
+function rejectToken() {
+  rejectPending(tokens, 'token')
 }
-function rejectData() {
-  rejectPending(data, "data");
+function rejectPayload() {
+  rejectPending(payloads, 'payload')
 }
 function rejectPending(queue, kind) {
-  const jobs = queue.value;
-  queue.value = [];
-  jobs.forEach((job) => job.reject(new Error(`Synthetic ${kind} rejection`)));
+  const jobs = queue.value
+  queue.value = []
+  jobs.forEach((job) => job.reject(new Error(`Synthetic ${kind} rejection`)))
 }
 function reset() {
-  cleanup();
-  uploader.reset();
-  successes.value = 0;
-  errors.value = 0;
-  response.value = null;
+  cleanup()
+  uploader.reset()
+  transports.value = 0
+  successes.value = 0
+  errors.value = 0
+  response.value = null
 }
-onBeforeUnmount(cleanup);
-onDeactivated(cleanup);
+onBeforeUnmount(cleanup)
+onDeactivated(cleanup)
 </script>
 <template>
   <section class="metadata-upload-demo">
-    <p>
-      默认 XHR 请求；先配置你控制的本地接口。headers 与 data
-      分别等待手动返回，默认不访问任何地址。
-    </p>
-    <label
-      >Local upload endpoint
-      <c-input v-model="endpoint" placeholder="http://127.0.0.1:4197/upload"
-    /></label>
+    <p>托管 Promise 请求；先异步获取上传凭证与附加元数据，任一阶段均可由 AbortSignal 取消，不访问网络。</p>
     <c-space wrap>
-      <c-button :disabled="files.length > 0" @click="add"
-        >加入合成文件</c-button
-      >
+      <c-button :disabled="files.length > 0" @click="add">加入合成文件</c-button>
       <c-button
-        :disabled="
-          !endpoint ||
-          !files.some((file) =>
-            ['ready', 'error', 'canceled'].includes(file.status),
-          )
-        "
+        :disabled="!files.some((file) => ['ready', 'error', 'canceled'].includes(file.status))"
         @click="uploader.submit()"
         >提交元数据请求</c-button
       >
-      <c-button
-        :disabled="!files.some((file) => file.status === 'uploading')"
-        @click="uploader.abort()"
+      <c-button :disabled="!files.some((file) => file.status === 'uploading')" @click="uploader.abort()"
         >取消元数据请求</c-button
       >
-      <c-button :disabled="!headers.length" @click="finishHeaders"
-        >返回 headers</c-button
-      >
-      <c-button :disabled="!data.length" @click="finishData"
-        >返回 data</c-button
-      >
-      <c-button :disabled="!headers.length" @click="rejectHeaders"
-        >拒绝 headers</c-button
-      >
-      <c-button :disabled="!data.length" @click="rejectData"
-        >拒绝 data</c-button
-      >
+      <c-button :disabled="!tokens.length" @click="finishToken">返回凭证</c-button>
+      <c-button :disabled="!payloads.length" @click="finishPayload">返回元数据</c-button>
+      <c-button :disabled="!tokens.length" @click="rejectToken">拒绝凭证</c-button>
+      <c-button :disabled="!payloads.length" @click="rejectPayload">拒绝元数据</c-button>
       <c-button @click="reset">重置元数据示例</c-button>
     </c-space>
-    <c-upload
-      v-model="files"
-      :show-upload-button="false"
-      :show-retry-button="false"
-      :preview="false"
-    />
+    <c-upload v-model="files" :show-upload-button="false" :show-retry-button="false" :preview="false" />
     <p role="status">
-      headers 等待：{{ headers.length }}；data 等待：{{ data.length }}；成功：{{
+      凭证等待：{{ tokens.length }}；元数据等待：{{ payloads.length }}；传输：{{ transports }}；成功：{{
         successes
       }}；错误：{{ errors }}
     </p>
-    <p>
-      模型：{{
-        files.map((file) => file.name + ": " + file.status).join(", ") || "空"
-      }}
-    </p>
+    <p>模型：{{ files.map((file) => file.name + ': ' + file.status).join(', ') || '空' }}</p>
     <pre>{{ response }}</pre>
   </section>
 </template>

@@ -81,30 +81,31 @@ Preview configuration: `shape="square"`, `:auto-fix-font-size="false"`, `placeho
 
 <!-- same-source-api:start -->
 
-The default image `error` icon retains a nonempty `alt` as its accessible name; an empty `alt` denotes decoration. Provide appropriate semantics for a custom `error` slot. The default slot may switch dynamically between images and text; application code owns slotted image load events and styles.
+The default image `error` icon retains a nonempty `alt` as its accessible name; an empty `alt` denotes decoration. Provide appropriate semantics for a custom `error` slot. The default slot may switch dynamically between images and text; application code owns slotted image load events and styles. `image-url` always remains a pure string; for private storage presigned URLs, supply `resolve-url` to resolve missing URLs on demand (calling `{ src: undefined }` on mount or upon viewport intersection when `lazy` is enabled, showing the loading placeholder while pending) and perform a single automatic `{ src }` refresh when an initial short-lived `image-url` fails (such as HTTP 403 expiration).
 
 When `trigger-icon` contains no interactive control, the avatar exposes button semantics and supports Enter and Space. Describe the action with `trigger-aria-label` or the root `aria-label`. If the slot supplies its own interactive control, that control handles keyboard input. The default click-triggered group summary can be opened by keyboard; Escape closes it and restores focus.
 
 ### Avatar Props
 
-| Prop               | Description                                                      | Type                                         | Default  |
-| ------------------ | ---------------------------------------------------------------- | -------------------------------------------- | -------- |
-| shape              | Avatar shape                                                     | `circle / square`                            | `circle` |
-| image-url          | Image URL                                                        | `string`                                     | `-`      |
-| alt                | Image alternative text                                           | `string`                                     | `''`     |
-| size               | Avatar width and height; numbers are px, strings are CSS lengths | `number / string`                            | `-`      |
-| auto-fix-font-size | Whether to shrink long text automatically                        | `boolean`                                    | `true`   |
-| trigger-type       | How the action icon is shown                                     | `button / overlay`                           | `button` |
-| trigger-aria-label | Accessible name of the interaction                               | `string`                                     | `—`      |
-| trigger-icon-style | Custom style for the action icon                                 | `CSSProperties`                              | `-`      |
-| object-fit         | Image fitting mode                                               | `fill / contain / cover / none / scale-down` | `cover`  |
-| color              | Background color                                                 | `string`                                     | `-`      |
-| bordered           | Whether to show a border                                         | `boolean`                                    | `false`  |
-| border-color       | Border color                                                     | `string`                                     | `-`      |
-| loading            | Placeholder image while loading                                  | `string`                                     | `-`      |
-| error              | Fallback image URL when image loading fails                      | `string`                                     | `-`      |
-| lazy               | Whether to lazy-load the image                                   | `boolean`                                    | `false`  |
-| hoverable          | Whether to scale on hover                                        | `boolean`                                    | `false`  |
+| Prop               | Description                                                      | Type                                                                                 | Default  |
+| ------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------- |
+| shape              | Avatar shape                                                     | `circle / square`                                                                    | `circle` |
+| image-url          | Image URL                                                        | `string`                                                                             | `-`      |
+| resolve-url        | Resolve or single-retry presigned avatar image URLs on demand    | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | `-`      |
+| alt                | Image alternative text                                           | `string`                                                                             | `''`     |
+| size               | Avatar width and height; numbers are px, strings are CSS lengths | `number / string`                                                                    | `-`      |
+| auto-fix-font-size | Whether to shrink long text automatically                        | `boolean`                                                                            | `true`   |
+| trigger-type       | How the action icon is shown                                     | `button / overlay`                                                                   | `button` |
+| trigger-aria-label | Accessible name of the interaction                               | `string`                                                                             | `—`      |
+| trigger-icon-style | Custom style for the action icon                                 | `CSSProperties`                                                                      | `-`      |
+| object-fit         | Image fitting mode                                               | `fill / contain / cover / none / scale-down`                                         | `cover`  |
+| color              | Background color                                                 | `string`                                                                             | `-`      |
+| bordered           | Whether to show a border                                         | `boolean`                                                                            | `false`  |
+| border-color       | Border color                                                     | `string`                                                                             | `-`      |
+| loading            | Placeholder image while loading                                  | `string`                                                                             | `-`      |
+| error              | Fallback image URL when image loading fails                      | `string`                                                                             | `-`      |
+| lazy               | Whether to lazy-load the image                                   | `boolean`                                                                            | `false`  |
+| hoverable          | Whether to scale on hover                                        | `boolean`                                                                            | `false`  |
 
 ### Avatar Events
 

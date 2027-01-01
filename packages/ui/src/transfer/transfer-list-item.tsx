@@ -1,17 +1,17 @@
 import { computed, defineComponent, inject, PropType } from 'vue'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import IconHover from '../_components/IconHover.vue'
-import Checkbox from '../checkbox'
+import { IconClose } from '@cedar-design/icons-vue/icon-close'
 import { IconDragDotVertical } from '@cedar-design/icons-vue/icon-drag-dot-vertical'
 import { IconInfoCircle } from '@cedar-design/icons-vue/icon-info-circle'
-import Tooltip from '../tooltip'
-import Popover from '../popover'
 import { IconMore } from '@cedar-design/icons-vue/icon-more'
-import { IconClose } from '@cedar-design/icons-vue/icon-close'
-import type { TransferTargetAction } from './types'
-import type { TransferItem, TransferValue } from './types'
+import IconHover from '../_components/IconHover.vue'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import Checkbox from '../checkbox'
+import { transferDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
+import Popover from '../popover'
+import Tooltip from '../tooltip'
 import { transferInjectionKey } from './context'
-import { useI18n } from '../locale'
+import type { TransferItem, TransferTargetAction, TransferValue } from './types'
 
 const { name } = createNamespace('transfer-list-item')
 
@@ -42,7 +42,7 @@ export default defineComponent({
   },
   setup(props) {
     const prefixCls = getPrefixCls('transfer-list-item')
-    const { t } = useI18n()
+    const { t } = useI18n(transferDefaultLocale)
     const transferCtx = inject(transferInjectionKey, undefined)
 
     const handleClick = (_ev?: Event) => {
@@ -165,14 +165,25 @@ export default defineComponent({
           )}
         </div>
         {props.clearable && !props.disabled && props.operationMode === 'remove' && (
-          <button type="button" class={`${prefixCls}-remove-btn`} aria-label={`移回候选：${props.data.label}`} disabled={props.data.required} onClick={(event: MouseEvent) => { event.stopPropagation(); handleRemove() }}>
+          <button
+            type="button"
+            class={`${prefixCls}-remove-btn`}
+            aria-label={`移回候选：${props.data.label}`}
+            disabled={props.data.required}
+            onClick={(event: MouseEvent) => {
+              event.stopPropagation()
+              handleRemove()
+            }}
+          >
             <IconClose />
           </button>
         )}
         {props.clearable && !props.disabled && props.operationMode === 'menu' && (
           <Popover trigger="click" placement="bottom-start" v-slots={{ content: operationMenu }}>
             <button type="button" class={`${prefixCls}-operation-btn`} aria-label={t('transfer.actions')}>
-              <IconHover><IconMore /></IconHover>
+              <IconHover>
+                <IconMore />
+              </IconHover>
             </button>
           </Popover>
         )}

@@ -3,7 +3,10 @@
     {
       "package": "@vue/content-mapper",
       "extensions": [".vue"],
-      "options": { "dataAttributes": ["data-*"], "fallthroughAttributes": true }
+      "options": {
+        "dataAttributes": ["data-*"],
+        "fallthroughAttributes": true
+      }
     }
   ],
   "compilerOptions": {
@@ -35,6 +38,24 @@
     "types": ["node", "vite/client"],
     "paths": {
       "@cedar-design/ui-vue": ["./src/index.ts"],
+      "@cedar-design/ui-vue/locale/zh-CN": ["./src/locale/lang/zh-cn.ts"],
+      "@cedar-design/ui-vue/locale/zh-cn": ["./src/locale/lang/zh-cn.ts"],
+      "@cedar-design/ui-vue/locale/lang/zh-cn": ["./src/locale/lang/zh-cn.ts"],
+      "@cedar-design/ui-vue/locale/en-US": ["./src/locale/lang/en-us.ts"],
+      "@cedar-design/ui-vue/locale/en-us": ["./src/locale/lang/en-us.ts"],
+      "@cedar-design/ui-vue/locale/lang/en-us": ["./src/locale/lang/en-us.ts"],
+      "@cedar-design/ui-vue/locale/zh-TW": ["./src/locale/lang/zh-tw.ts"],
+      "@cedar-design/ui-vue/locale/zh-tw": ["./src/locale/lang/zh-tw.ts"],
+      "@cedar-design/ui-vue/locale/lang/zh-tw": ["./src/locale/lang/zh-tw.ts"],
+      "@cedar-design/ui-vue/locale/zh-HK": ["./src/locale/lang/zh-hk.ts"],
+      "@cedar-design/ui-vue/locale/zh-hk": ["./src/locale/lang/zh-hk.ts"],
+      "@cedar-design/ui-vue/locale/lang/zh-hk": ["./src/locale/lang/zh-hk.ts"],
+      "@cedar-design/ui-vue/locale/ja-JP": ["./src/locale/lang/ja-jp.ts"],
+      "@cedar-design/ui-vue/locale/ja-jp": ["./src/locale/lang/ja-jp.ts"],
+      "@cedar-design/ui-vue/locale/lang/ja-jp": ["./src/locale/lang/ja-jp.ts"],
+      "@cedar-design/ui-vue/locale/fa-IR": ["./src/locale/lang/fa-ir.ts"],
+      "@cedar-design/ui-vue/locale/fa-ir": ["./src/locale/lang/fa-ir.ts"],
+      "@cedar-design/ui-vue/locale/lang/fa-ir": ["./src/locale/lang/fa-ir.ts"],
       "vue": ["./node_modules/vue"]
     }
   },

@@ -64,13 +64,14 @@
           :label="messages.resources"
         >
           <SchedulerResourceSelect
-            v-model="draft.resourceIds"
+            :model-value="draft.resourceIds"
             :resources="resources"
             :store="store"
             :request="requestResources"
             :label="messages.resources"
             :messages="messages"
             :disabled="readonly || pending"
+            @update:model-value="draft.resourceIds = $event ?? []"
             @error="(error, context) => emit('resource-error', error, context)"
           />
         </CFormItem>

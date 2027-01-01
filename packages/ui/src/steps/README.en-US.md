@@ -98,13 +98,13 @@ content-placement shares side vocabulary and spelling, not an identical set acro
 
 - `status`: Selects the semantic state.
 
-The current step uses a one-based index. A step with error status can still be current.
+The current step uses a zero-based index (while default step badges display 1-based numbers `index + 1`). A step with error status can still be current.
 
 <demo src="./__demos__/changeable.vue"></demo>
 
 ## API
 
-Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaultValue` initializes uncontrolled state once; later changes do not reset it. Initialization emits no `update:modelValue`. When supplied, `modelValue` is controlled by the parent.
+Use ordinary `v-model`. `modelValue` is the current step index, starting at 0. `defaultValue` initializes uncontrolled state once; later changes do not reset it. Initialization emits no `update:modelValue`. When supplied, `modelValue` is controlled by the parent.
 
 ### Steps Props
 
@@ -113,21 +113,21 @@ Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaul
 | type                     | Steps appearance type                                                                                                                           | `'default'` \| `'arrow'` \| `'dot'` \| `'navigation'` | `'default'`    |
 | orientation              | Horizontal/vertical axis of the step flow, default horizontal; arrow and navigation variants remain horizontal                                  | `'horizontal'` \| `'vertical'`                        | `'horizontal'` |
 | content-placement        | Content side relative to the step node: right or bottom, default right. Dot steps derive it from orientation; navigation steps always use right | `'right'` \| `'bottom'`                               | `'right'`      |
-| model-value(**v-model**) | Current step number                                                                                                                             | `number`                                              | `-`            |
-| default-value            | Default uncontrolled step number                                                                                                                | `number`                                              | `1`            |
+| model-value(**v-model**) | Current zero-based step index                                                                                                                   | `number`                                              | `-`            |
+| default-value            | Default uncontrolled step index (starting at 0)                                                                                                 | `number`                                              | `0`            |
 | status                   | Current step status                                                                                                                             | `'wait'` \| `'process'` \| `'finish'` \| `'error'`    | `'process'`    |
 | show-line                | Whether to show connectors                                                                                                                      | `boolean`                                             | `true`         |
 | size                     | Steps size                                                                                                                                      | `'sm'` \| `'md'`                                      | `'md'`         |
 | changeable               | Whether clicking can change steps                                                                                                               | `boolean`                                             | `false`        |
 
-Step values are nonnegative safe integers: 0 gives every step an automatic waiting status, and values beyond the step count give every step an automatic finished status; an individual status can override it. Invalid values warn in development and render as 1. The node slot is not rendered for arrow type, and the icon slot is not rendered for dot type. Text and native decorations in the default slot do not consume step indices.
+Step values are safe integers `>= -1`: `-1` gives every step an automatic waiting status, and values greater than or equal to the step count give every step an automatic finished status; an individual status can override it. Invalid values warn in development and render as 0. The node slot is not rendered for arrow type, and the icon slot is not rendered for dot type. Text and native decorations in the default slot do not consume step indices.
 
 ### Steps Events
 
-| Event             | Description                                                 | Arguments                                             |
-| ----------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| change            | Emitted when the step number changes; requires `changeable` | current:`number`<br/>previous:`number`<br/>ev:`Event` |
-| update:modelValue | `v-model` sync                                              | step:`number`                                         |
+| Event             | Description                                                | Arguments                                                |
+| ----------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
+| change            | Emitted when the step index changes; requires `changeable` | index:`number`<br/>previousIndex:`number`<br/>ev:`Event` |
+| update:modelValue | `v-model` sync                                             | index:`number`                                           |
 
 ### Steps Slots
 

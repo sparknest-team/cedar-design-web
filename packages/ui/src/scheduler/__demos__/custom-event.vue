@@ -97,7 +97,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { cloneSchedulerEvent, schedulerDate } from '../core'
-import type { SchedulerBeforeChange, SchedulerEvent, SchedulerEventBackgroundPattern } from '../index'
+import type { SchedulerEvent, SchedulerEventBackgroundPattern, SchedulerProps } from '../index'
 import { resources } from './data'
 
 type EventType = {
@@ -190,7 +190,7 @@ onMounted(async () => {
   requestStatus.value = `已加载 ${events.value.length} 条日程`
 })
 
-const saveToMockServer: SchedulerBeforeChange = async (context) => {
+const saveToMockServer: NonNullable<SchedulerProps['beforeChange']> = async (context) => {
   lastRequest.value = JSON.stringify(
     {
       method: 'PUT',

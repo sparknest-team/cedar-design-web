@@ -6,17 +6,18 @@ import DemoApiReviewPanel from '../../../docs/site/components/ApiReviewPanel.vue
 import __apiReviewRawConfig from './api-review.config.json'
 
 const location = ref({
-  longitude: 116.397,
-  latitude: 39.908,
+  longitude: 116.397428,
+  latitude: 39.90923,
   address: '地图审查位置',
+  name: '中心广场',
 })
 </script>
 <template>
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
-    <p>地图 SDK 尚未接入时显示降级内容；此案例只验证组件属性与编辑外壳，真实地图交互需要 SDK 环境。</p>
+    <p>未配置地图 SDK 密钥时展示本地选点模式；此案例用于审查组件属性与编辑外壳。</p>
     <c-map
       v-model="location"
-      map-type="amaps"
+      vendor="amap"
       style="height: 320px"
       v-bind="__apiReview.bindings"
       v-on="__apiReview.listeners"

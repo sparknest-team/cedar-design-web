@@ -1,8 +1,15 @@
 import { computed } from 'vue'
-import { useI18n } from '../../locale'
+import { commonDefaultLocale } from '../../locale/defaults/common'
+import { fieldPresentationDefaultLocale } from '../../locale/defaults/field-presentation'
+import { useI18n } from '../../locale/runtime'
+
+const fieldTextsDefaultLocale = {
+  ...commonDefaultLocale,
+  ...fieldPresentationDefaultLocale,
+}
 
 export function useFieldTexts() {
-  const { t } = useI18n()
+  const { t } = useI18n(fieldTextsDefaultLocale)
   return {
     input: computed(() => t('common.placeholderInput')),
     select: computed(() => t('common.placeholderSelect')),

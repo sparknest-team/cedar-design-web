@@ -60,7 +60,7 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <c-steps :model-value="2" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">
+        <c-steps :model-value="1" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">
           <c-step>Succeeded</c-step>
           <c-step>Processing</c-step>
           <c-step>Pending</c-step>

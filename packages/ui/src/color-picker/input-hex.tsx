@@ -3,7 +3,8 @@ import useState from '../_hooks/use-state'
 import { hexToRgb, rgbToHsv } from '../_utils/color'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import Input, { InputGroup } from '../input'
-import { useI18n } from '../locale'
+import { colorPickerDefaultLocale } from '../locale/defaults/color-picker'
+import { useI18n } from '../locale/runtime'
 import InputAlpha from './input-alpha'
 import { ColorPickerColor, ColorPickerHSV } from './types'
 
@@ -27,7 +28,7 @@ export default defineComponent({
   },
   setup(props) {
     const prefixCls = getPrefixCls('color-picker')
-    const { t } = useI18n()
+    const { t } = useI18n(colorPickerDefaultLocale)
     const { color } = toRefs(props)
     const [hex, setHex] = useState(color.value.hex)
 

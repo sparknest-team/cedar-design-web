@@ -8,27 +8,31 @@ import {
   type DirectiveBinding,
 } from 'vue'
 import { withInstall } from '../_utils/global-config'
+import { acquireScrollLock } from '../_utils/scroll-lock'
 import _Loading from './Loading.vue'
 import { loadingProps } from './props'
 import type { LoadingSize, LoadingType } from './props'
 
-const locks = new WeakMap<Document, { count: number; owned: boolean }>()
+const locks = new WeakMap<Document, { count: number; owned: boolean; releaseScrollLock: () => void }>()
 
 function acquireBodyLock(document: Document) {
   let state = locks.get(document)
   if (!state) {
-    state = { count: 0, owned: !document.body.classList.contains('c-loading-parent--hidden') }
+    const owned = !document.body.classList.contains('c-loading-parent--hidden')
+    const releaseScrollLock = acquireScrollLock(document.body, { reserveScrollBar: true })
+    if (owned) document.body.classList.add('c-loading-parent--hidden')
+    state = { count: 0, owned, releaseScrollLock }
     locks.set(document, state)
   }
   const lease = state
   lease.count++
-  document.body.classList.add('c-loading-parent--hidden')
   let released = false
   return () => {
     if (released) return
     released = true
     if (--lease.count === 0) {
       if (lease.owned) document.body.classList.remove('c-loading-parent--hidden')
+      lease.releaseScrollLock()
       locks.delete(document)
     }
   }
@@ -207,7 +211,7 @@ const Loading: import('../_utils/global-config').ComponentWithInstall<typeof _Lo
 )
 
 export type LoadingInstance = InstanceType<typeof _Loading>
-export type { LoadingProps, LoadingSize, LoadingType } from './props'
+export type { LoadingProps, LoadingSize } from './props'
 export { Loading, loadingProps }
 export const _LoadingComponent: typeof Loading = Loading
 

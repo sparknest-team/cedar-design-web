@@ -1,4 +1,4 @@
-import { useI18n } from '../../locale'
+import { useI18n } from '../../locale/runtime'
 
 export function useDateLocale() {
   return useI18n().locale

@@ -1,0 +1,38 @@
+import type { CedarLang } from '../types'
+
+export const tableDefaultLocale: Pick<CedarLang, 'table'> = {
+  table: {
+    expandRow: '展开行',
+    collapseRow: '收起行',
+    resizeColumn: '调整 {0} 列宽',
+    selectRow: '选择行 {0}',
+    selectionColumn: '选择',
+    confirmButtonText: '确定',
+    resetText: '重置',
+    customColumnsConfig: '列管理',
+    selectAll: '全选',
+    selected: '已选',
+    placeholderInputKeyword: '请输入关键词搜索',
+    clear: '清空',
+    columnManager: {
+      freezeToLeft: '冻结至左侧',
+      freezeToRight: '冻结至右侧',
+      unfreeze: '取消冻结',
+      deleteItem: '删除此项',
+      renameColumn: '重命名',
+      insertLeft: '向左插入列',
+      insertRight: '向右插入列',
+      insertColumn: '插入列',
+      freezeColumn: '冻结列',
+      unfreezeColumn: '取消冻结',
+      editColumn: '编辑列',
+      deleteColumn: '删除列',
+      noInsertableColumns: '没有可插入的列',
+      groupTitle: '一级分组标题',
+      groupTitlePlaceholder: '留空表示不分组',
+      groupTitleHint: '相邻列的一级标题相同时会自动合并为同一分组',
+      columnTitle: '列名称',
+      columnTitlePlaceholder: '请输入列名称',
+    },
+  },
+}

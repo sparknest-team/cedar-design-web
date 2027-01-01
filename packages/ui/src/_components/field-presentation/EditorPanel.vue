@@ -74,7 +74,8 @@ import { createNamespace } from '../../_utils/global-config'
 import type { WithNativeListeners } from '../../_utils/native-listener-types'
 import ButtonComponent from '../../button/base'
 import { provideEditorErrorDescription } from '../../form/error-description'
-import { useI18n } from '../../locale'
+import { dialogDefaultLocale } from '../../locale/defaults/dialog'
+import { useI18n } from '../../locale/runtime'
 import { fieldEditorBoundary, fieldEditorEnterSubmits, fieldEditorPanel } from './context'
 import { editorAuxiliaryActions } from './editor-actions'
 import { isolateEditorForm } from './form-bridge'
@@ -122,7 +123,7 @@ provide(
   computed(() => !!props.compact),
 )
 isolateEditorForm()
-const { i18nMessage } = useI18n()
+const { i18nMessage } = useI18n(dialogDefaultLocale)
 const confirmText = computed(() => i18nMessage.value.dialog.confirmButtonText)
 const texts = useFieldTexts()
 const closeText = texts.close

@@ -1,11 +1,13 @@
 import type { StyleVars } from '../theme-provider'
+import { createBrandDark } from './create-brand-dark'
 import defaultDark from './dark'
+import fireflyLight from './firefly-light'
 import { fromSeed } from './from-seed'
 
 const defaultLight: StyleVars = {
   '--c-color-scheme': 'light',
-  '--c-sys-color-surface-page': 'var(--c-sys-color-surface-page)',
-  '--c-sys-color-content-primary': 'var(--c-sys-color-content-primary)',
+  '--c-sys-color-surface-page': '#ffffff',
+  '--c-sys-color-content-primary': 'var(--c-gray-10)',
   '--c-brand-1': '#e8fffb',
   '--c-brand-2': '#b0f2e9',
   '--c-brand-3': '#7de5db',
@@ -30,6 +32,7 @@ const defaultLight: StyleVars = {
 
 const Themes = {
   default: { light: defaultLight, dark: defaultDark },
+  firefly: { light: fireflyLight, dark: createBrandDark(fireflyLight, 'firefly') },
   fromSeed,
 }
 

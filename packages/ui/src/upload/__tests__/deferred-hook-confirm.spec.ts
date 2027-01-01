@@ -4,10 +4,27 @@ import Upload from '..'
 
 test.each(['beforeAdd', 'beforeRead'])('%s must finish before the editor can confirm', async (key) => {
   let release!: (value: any) => void
-  const hook = vi.fn(() => new Promise(resolve => { release = resolve }))
+  const hook = vi.fn(
+    () =>
+      new Promise((resolve) => {
+        release = resolve
+      }),
+  )
   const beforeCommit = vi.fn(() => true)
   const file = new File(['data'], 'a.txt', { type: 'text/plain' })
-  const wrapper = mount(Upload, { attachTo: document.body, props: { editMode: 'click', defaultOpen: true, popupContainer: false, modelValue: [], autoUpload: false, resolveType: 'file', [key]: hook, beforeCommit } })
+  const wrapper = mount(Upload, {
+    attachTo: document.body,
+    props: {
+      editMode: 'click',
+      defaultOpen: true,
+      popupContainer: false,
+      modelValue: [],
+      autoUpload: false,
+      resolveType: 'file',
+      [key]: hook,
+      beforeCommit,
+    },
+  })
   try {
     await flushPromises()
     const input = wrapper.get('input[type="file"]')
@@ -30,17 +47,40 @@ test.each(['beforeAdd', 'beforeRead'])('%s must finish before the editor can con
     await flushPromises()
     expect(beforeCommit).toHaveBeenCalledTimes(1)
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual([expect.objectContaining({ name: 'a.txt' })])
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
-
 
 test('confirmation waits across hooks and asynchronous file preparation', async () => {
   let releaseRead!: (value: boolean) => void
   let releaseThumbnail!: (value: string) => void
-  const beforeRead = vi.fn(() => new Promise<boolean>(resolve => { releaseRead = resolve }))
-  const thumbnail = vi.fn(() => new Promise<string>(resolve => { releaseThumbnail = resolve }))
+  const beforeRead = vi.fn(
+    () =>
+      new Promise<boolean>((resolve) => {
+        releaseRead = resolve
+      }),
+  )
+  const thumbnail = vi.fn(
+    () =>
+      new Promise<string>((resolve) => {
+        releaseThumbnail = resolve
+      }),
+  )
   const file = new File(['data'], 'a.txt', { type: 'text/plain' })
-  const wrapper = mount(Upload, { attachTo: document.body, props: { editMode: 'click', defaultOpen: true, popupContainer: false, modelValue: [], autoUpload: false, resolveType: 'file', beforeRead, createThumbnailUrl: thumbnail } })
+  const wrapper = mount(Upload, {
+    attachTo: document.body,
+    props: {
+      editMode: 'click',
+      defaultOpen: true,
+      popupContainer: false,
+      modelValue: [],
+      autoUpload: false,
+      resolveType: 'file',
+      beforeRead,
+      createThumbnailUrl: thumbnail,
+    },
+  })
   try {
     await flushPromises()
     const input = wrapper.get('input[type="file"]')
@@ -57,47 +97,91 @@ test('confirmation waits across hooks and asynchronous file preparation', async 
     await flushPromises()
     expect(button.disabled).toBe(false)
     expect(wrapper.text()).toContain('a.txt')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
-
-test.each(['beforeRemove', 'beforeUpload'])('%s blocks field confirmation until the explicit guard settles', async (key) => {
-  let release!: (value: boolean) => void
-  const hook = vi.fn(() => new Promise<boolean>(resolve => { release = resolve }))
-  const beforeCommit = vi.fn(() => true)
-  const request = vi.fn(() => ({}))
-  const file = new File(['data'], 'existing.txt', { type: 'text/plain' })
-  const initial = { uid: 'existing', name: 'existing.txt', file, status: 'ready' as const, percent: 0 }
-  const wrapper = mount(Upload, { attachTo: document.body, props: { editMode: 'click', defaultOpen: true, popupContainer: false, modelValue: [initial], autoUpload: false, customRequest: request, [key]: hook, beforeCommit } })
-  try {
-    await flushPromises()
-    const work = key === 'beforeRemove' ? wrapper.vm.remove(initial) : wrapper.vm.submit()
-    await flushPromises()
-    expect(hook).toHaveBeenCalledTimes(1)
-    const confirm = wrapper.get('.c-field-presentation__confirm-icon')
-    const button = confirm.element.closest('button')!
-    expect(button.disabled).toBe(true)
-    await confirm.trigger('click')
-    expect(beforeCommit).not.toHaveBeenCalled()
-    release(true)
-    await work
-    await flushPromises()
-    expect(button.disabled).toBe(false)
-    if (key === 'beforeUpload') expect(request).toHaveBeenCalledTimes(1)
-    await confirm.trigger('click')
-    await flushPromises()
-    expect(beforeCommit).toHaveBeenCalledTimes(1)
-    if (key === 'beforeRemove') expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual([])
-  } finally { wrapper.unmount() }
-})
-
+test.each(['beforeRemove', 'beforeUpload'])(
+  '%s blocks field confirmation until the explicit guard settles',
+  async (key) => {
+    let release!: (value: boolean) => void
+    const hook = vi.fn(
+      () =>
+        new Promise<boolean>((resolve) => {
+          release = resolve
+        }),
+    )
+    const beforeCommit = vi.fn(() => true)
+    const request = vi.fn(async () => ({}))
+    const file = new File(['data'], 'existing.txt', { type: 'text/plain' })
+    const initial = { uid: 'existing', name: 'existing.txt', file, status: 'ready' as const, percent: 0 }
+    const wrapper = mount(Upload, {
+      attachTo: document.body,
+      props: {
+        editMode: 'click',
+        defaultOpen: true,
+        popupContainer: false,
+        modelValue: [initial],
+        autoUpload: false,
+        request,
+        [key]: hook,
+        beforeCommit,
+      },
+    })
+    try {
+      await flushPromises()
+      const work = key === 'beforeRemove' ? wrapper.vm.remove(initial) : wrapper.vm.submit()
+      await flushPromises()
+      expect(hook).toHaveBeenCalledTimes(1)
+      const confirm = wrapper.get('.c-field-presentation__confirm-icon')
+      const button = confirm.element.closest('button')!
+      expect(button.disabled).toBe(true)
+      await confirm.trigger('click')
+      expect(beforeCommit).not.toHaveBeenCalled()
+      release(true)
+      await work
+      await flushPromises()
+      expect(button.disabled).toBe(false)
+      if (key === 'beforeUpload') expect(request).toHaveBeenCalledTimes(1)
+      await confirm.trigger('click')
+      await flushPromises()
+      expect(beforeCommit).toHaveBeenCalledTimes(1)
+      if (key === 'beforeRemove') expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toEqual([])
+    } finally {
+      wrapper.unmount()
+    }
+  },
+)
 
 test('overlapping beforeUpload guards keep confirmation disabled until all settle', async () => {
   const release: Array<(value: boolean) => void> = []
-  const beforeUpload = vi.fn(() => new Promise<boolean>(resolve => { release.push(resolve) }))
-  const request = vi.fn(() => ({}))
-  const files = ['a', 'b'].map(uid => ({ uid, name: `${uid}.txt`, file: new File([uid], `${uid}.txt`), status: 'ready' as const, percent: 0 }))
-  const wrapper = mount(Upload, { attachTo: document.body, props: { editMode: 'click', defaultOpen: true, popupContainer: false, modelValue: files, autoUpload: false, customRequest: request, beforeUpload } })
+  const beforeUpload = vi.fn(
+    () =>
+      new Promise<boolean>((resolve) => {
+        release.push(resolve)
+      }),
+  )
+  const request = vi.fn(async () => ({}))
+  const files = ['a', 'b'].map((uid) => ({
+    uid,
+    name: `${uid}.txt`,
+    file: new File([uid], `${uid}.txt`),
+    status: 'ready' as const,
+    percent: 0,
+  }))
+  const wrapper = mount(Upload, {
+    attachTo: document.body,
+    props: {
+      editMode: 'click',
+      defaultOpen: true,
+      popupContainer: false,
+      modelValue: files,
+      autoUpload: false,
+      request,
+      beforeUpload,
+    },
+  })
   try {
     await flushPromises()
     const work = wrapper.vm.submit()
@@ -113,16 +197,41 @@ test('overlapping beforeUpload guards keep confirmation disabled until all settl
     await flushPromises()
     expect(button.disabled).toBe(false)
     expect(request).toHaveBeenCalledTimes(2)
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
 
 test.each(['beforeRemove', 'beforeUpload'])('closing ignores late %s results', async (key) => {
   let release!: (value: boolean) => void
-  const hook = vi.fn(() => new Promise<boolean>(resolve => { release = resolve }))
-  const request = vi.fn(() => ({}))
+  const hook = vi.fn(
+    () =>
+      new Promise<boolean>((resolve) => {
+        release = resolve
+      }),
+  )
+  const request = vi.fn(async () => ({}))
   const beforeCommit = vi.fn(() => true)
-  const initial = { uid: 'existing', name: 'existing.txt', file: new File(['data'], 'existing.txt'), status: 'ready' as const, percent: 0 }
-  const wrapper = mount(Upload, { attachTo: document.body, props: { editMode: 'click', defaultOpen: true, popupContainer: false, modelValue: [initial], autoUpload: false, customRequest: request, [key]: hook, beforeCommit } })
+  const initial = {
+    uid: 'existing',
+    name: 'existing.txt',
+    file: new File(['data'], 'existing.txt'),
+    status: 'ready' as const,
+    percent: 0,
+  }
+  const wrapper = mount(Upload, {
+    attachTo: document.body,
+    props: {
+      editMode: 'click',
+      defaultOpen: true,
+      popupContainer: false,
+      modelValue: [initial],
+      autoUpload: false,
+      request,
+      [key]: hook,
+      beforeCommit,
+    },
+  })
   try {
     await flushPromises()
     const work = key === 'beforeRemove' ? wrapper.vm.remove(initial) : wrapper.vm.submit()
@@ -137,15 +246,26 @@ test.each(['beforeRemove', 'beforeUpload'])('closing ignores late %s results', a
     expect(request).not.toHaveBeenCalled()
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.get('[aria-expanded]').attributes('aria-expanded')).toBe('false')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })
-
-
 
 test('disabled reset preserves an active removal guard in direct mode', async () => {
   let release!: (value: boolean) => void
-  const beforeRemove = vi.fn(() => new Promise<boolean>(resolve => { release = resolve }))
-  const file = { uid: 'existing', name: 'existing.txt', file: new File(['data'], 'existing.txt'), status: 'ready' as const, percent: 0 }
+  const beforeRemove = vi.fn(
+    () =>
+      new Promise<boolean>((resolve) => {
+        release = resolve
+      }),
+  )
+  const file = {
+    uid: 'existing',
+    name: 'existing.txt',
+    file: new File(['data'], 'existing.txt'),
+    status: 'ready' as const,
+    percent: 0,
+  }
   const wrapper = mount(Upload, { props: { editMode: 'direct', defaultValue: [file], beforeRemove } })
   try {
     const work = wrapper.vm.remove(file)
@@ -160,5 +280,7 @@ test('disabled reset preserves an active removal guard in direct mode', async ()
     await flushPromises()
     expect(wrapper.get('.c-upload').attributes('aria-busy')).toBeUndefined()
     expect(wrapper.vm.getFiles()).toEqual([])
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

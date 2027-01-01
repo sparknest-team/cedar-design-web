@@ -120,7 +120,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | drawer-style | 抽屉面板的自定义样式 | `CSSProperties` | - |
 | body-class | 内容区的自定义类名 | `string \| any[]` | - |
 | body-style | 内容区的自定义样式 | `StyleValue` | - |
-| `before-close` | 返回 boolean/Promise 或调用 done；首次完成生效 | `DrawerBeforeClose` | — |
+| `before-close` | 返回 boolean/Promise 或调用 done；首次完成生效 | `DrawerProps['beforeClose']` | — |
 | esc-to-close | ESC 是否请求关闭 | `boolean` | `true` |
 | lock-scroll | 是否锁定挂载容器滚动 | `boolean` | `true` |
 | close-on-route-change | 路由变化时是否请求关闭 | `boolean` | `false` |

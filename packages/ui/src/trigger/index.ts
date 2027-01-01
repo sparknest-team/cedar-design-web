@@ -23,7 +23,7 @@ export type TriggerInstance = InstanceType<typeof _Trigger> & TriggerExpose
 export type { TriggerEvent, TriggerPlacement } from './contract'
 export type { TriggerReference } from './reference'
 export type { TriggerProps } from './props'
-export type { TriggerPopupTranslate, TriggerStrategy, TriggerSlots, TriggerReferenceSlotProps } from './types'
+export type { TriggerPopupTranslate, TriggerSlots, TriggerReferenceSlotProps } from './types'
 export { Trigger }
 
 export const _TriggerComponent: typeof Trigger = Trigger

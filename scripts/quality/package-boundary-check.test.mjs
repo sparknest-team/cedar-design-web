@@ -21,6 +21,7 @@ function fixture(t, change = {}) {
 }
 test('public and private names identify their framework', () => {
   validatePackageName(`@cedar-design/ui-${framework}`, 'fixture')
+  validateDependency('@sparknest/map-core', 'fixture')
   assert.throws(() => validatePackageName('@cedar-design/ui', 'fixture'), /must identify/)
   assert.throws(() => validateDependency(`@cedar-design/ui-${other}`, 'fixture'), /internal dependency/)
   assert.throws(() => validateDependency(other, 'fixture'), /cross-framework/)
@@ -145,4 +146,32 @@ test('does not classify undeclared or excluded fixture manifests as workspaces',
   assert.throws(() => auditPackages(root), /Unclassified package.json/)
   put('pnpm-workspace.yaml', "packages:\n  - 'packages/*'\n  - 'tests/vue-compat/*'\n  - '!tests/vue-compat/old'\n")
   assert.throws(() => auditPackages(root), /Unclassified package.json/)
+})
+
+test('enforces on-demand locale boundaries for component implementation modules', (t) => {
+  const { root, put } = fixture(t)
+  put('packages/ui/src/index.ts', "export * from './locale'")
+  put('packages/ui/src/cedar-vue.ts', "import { useLocale } from './locale'\nexport default { useLocale }")
+  put('packages/ui/src/locale/index.ts', "import zhCN from './lang/zh-cn'\nexport { zhCN }")
+  put(
+    'packages/ui/src/empty/__demos__/basic.vue',
+    '<script setup lang="ts">import en from \'../../locale/lang/en-us\'</script><template><div /></template>',
+  )
+  put(
+    'packages/ui/src/empty/platform.ts',
+    "import { emptyDefaultLocale } from '../locale/defaults/empty'\nimport { useI18n } from '../locale/runtime'\nimport type { CedarLang } from '../locale/types'\nexport { emptyDefaultLocale, useI18n }\nexport type { CedarLang }",
+  )
+  assert.equal(auditPackages(root).packages, 2)
+
+  put('packages/ui/src/empty/platform.ts', "import { useI18n } from '../locale'\nexport { useI18n }")
+  assert.throws(() => auditPackages(root), /must not import \.\.\/locale/)
+
+  put('packages/ui/src/empty/platform.ts', "import { useI18n } from '../locale/index'\nexport { useI18n }")
+  assert.throws(() => auditPackages(root), /must not import \.\.\/locale\/index/)
+
+  put('packages/ui/src/empty/platform.ts', "import zh from '../locale/lang/zh-cn'\nexport { zh }")
+  assert.throws(() => auditPackages(root), /must not import \.\.\/locale\/lang\/zh-cn/)
+
+  put('packages/ui/src/empty/platform.ts', "import en from '@cedar-design/ui-vue/locale/en-US'\nexport { en }")
+  assert.throws(() => auditPackages(root), /must not import full locale barrel or language packs/)
 })

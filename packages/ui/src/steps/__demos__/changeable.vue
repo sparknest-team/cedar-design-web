@@ -17,13 +17,13 @@
         color: '#C2C7CC',
       }"
     >
-      <div style="line-height: 160px">Step{{ current }} Content</div>
+      <div style="line-height: 160px">Step{{ current + 1 }} Content</div>
       <c-space size="lg">
-        <c-button status="secondary" :disabled="current <= 1" @click="onPrev">
+        <c-button status="secondary" :disabled="current <= 0" @click="onPrev">
           <c-icon-left />
           Back
         </c-button>
-        <c-button status="primary" :disabled="current >= 3" @click="onNext">
+        <c-button status="primary" :disabled="current >= 2" @click="onNext">
           Next
           <c-icon-right />
         </c-button>
@@ -36,14 +36,14 @@ import { ref } from 'vue'
 
 export default {
   setup() {
-    const current = ref(1)
+    const current = ref(0)
     const statuses = ['wait', 'process', 'finish', 'error'] as const
     const currentStatus = ref<(typeof statuses)[number]>('process')
     const onPrev = () => {
-      current.value = Math.max(1, current.value - 1)
+      current.value = Math.max(0, current.value - 1)
     }
     const onNext = () => {
-      current.value = Math.min(3, current.value + 1)
+      current.value = Math.min(2, current.value + 1)
     }
 
     const setCurrent = (step: number) => {

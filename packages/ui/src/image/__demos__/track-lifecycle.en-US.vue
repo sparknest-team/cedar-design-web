@@ -4,7 +4,7 @@ import { ImagePreviewAction as CImagePreviewAction } from '@cedar-design/ui-vue/
 
 const active = ref(true)
 const open = ref(false)
-const current = ref(1)
+const current = ref(0)
 const loop = ref(true)
 const images = ref(['/cat.jpg', '/cat2.jpg'])
 function replaceImages() {

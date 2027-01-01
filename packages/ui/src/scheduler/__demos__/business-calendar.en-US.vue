@@ -28,7 +28,7 @@
 </template>
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { SchedulerBeforeTransaction } from '@cedar-design/ui-vue/scheduler'
+import type { SchedulerProps } from '@cedar-design/ui-vue/scheduler'
 import {
   expandSchedulerRecurrences,
   getSchedulerAvailabilityIssues,
@@ -87,7 +87,7 @@ const settlements = computed(() =>
     { start: new Date(2026, 1, 1), end: new Date(2026, 4, 1) },
   ),
 )
-const validateCalendar: SchedulerBeforeTransaction = ({ changes }) => {
+const validateCalendar: NonNullable<SchedulerProps['beforeTransaction']> = ({ changes }) => {
   for (const change of changes) {
     if (change.type === 'remove' || change.event.start == null || change.event.end == null) continue
     // Editor changes can extend outside the visible window: validate the full proposal.
