@@ -128,6 +128,14 @@ watch(
       :search-index-url="searchIndexUrl"
     >
       <template #navbar-end>
+        <a
+          class="ds-nav-link"
+          href="https://themes.cedar.show/vue/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ lang === 'en-US' ? 'Themes' : '主题广场' }}
+        </a>
         <CedarThemeMenu />
       </template>
       <router-view v-if="!notFound" />
