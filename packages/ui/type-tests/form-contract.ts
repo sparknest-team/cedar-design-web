@@ -5,8 +5,8 @@ import type {
   FormItemSlots,
   FormSlots,
   FormSubmitError,
+  FormValidatedError,
   FormValidateErrors,
-  FormValidatedError as ValidatedError,
 } from '@cedar-design/ui-vue'
 import type { FormEmits as SubEmits } from '@cedar-design/ui-vue/form'
 
@@ -21,7 +21,7 @@ export const itemSlots: FormItemSlots = {
 }
 // @ts-expect-error Form default slot has no model scope.
 export const invalidSlots: FormSlots = { default: (scope: { model: object }) => String(scope.model) }
-export function rich(error: ValidatedError) {
+export function rich(error: FormValidatedError) {
   const label: string = error.label
   const value: unknown = error.value
   const type: string = error.type

@@ -81,7 +81,8 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isBoolean, isFunction, isPromise } from '../_utils/is'
 import { useId } from '../_utils/vue-compat'
 import Button from '../button'
-import { useI18n } from '../locale'
+import { popconfirmDefaultLocale } from '../locale/defaults/popconfirm'
+import { useI18n } from '../locale/runtime'
 import type { TriggerReferenceSlotProps } from '../trigger'
 import { SemanticTrigger as Trigger } from '../trigger/trigger'
 import { popconfirmProps } from './props'
@@ -135,7 +136,7 @@ export default defineComponent({
    */
   setup(props, { emit }) {
     const prefixCls = getPrefixCls('popconfirm')
-    const { t } = useI18n()
+    const { t } = useI18n(popconfirmDefaultLocale)
     const dialogId = `c-popconfirm-${useId()}`
     const contentId = `${dialogId}-content`
     const dialogRef = ref<HTMLElement>()

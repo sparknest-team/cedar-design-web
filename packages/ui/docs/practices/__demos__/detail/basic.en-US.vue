@@ -411,7 +411,7 @@ const timeLabel = (value) => new Date(value).toLocaleString('en-US')
           ><template #title-action
             ><c-tag>{{ project.archived ? 'Archived' : project.status }}</c-tag></template
           ><c-progress :percent="project.progress" /><c-steps
-            :model-value="project.status === 'Completed' ? 3 : project.status === 'In progress' ? 2 : 1"
+            :model-value="project.status === 'Completed' ? 2 : project.status === 'In progress' ? 1 : 0"
             ><c-step>Create project</c-step><c-step>Delivery</c-step><c-step>Delivered</c-step></c-steps
           ></c-card
         ><c-tabs default-value="info"

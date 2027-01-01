@@ -1,9 +1,10 @@
 import { computed } from 'vue'
-import { useI18n } from '../locale'
+import { searchDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 
 /** Read the existing global locale / ConfigProvider; no component-local dictionary. */
 export function useSearchLocale() {
-  const { t } = useI18n()
+  const { t } = useI18n(searchDefaultLocale)
   return {
     searchText: computed(() => t('search.search')),
     cancelText: computed(() => t('search.cancel')),

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { PopconfirmBeforeConfirm } from '@cedar-design/ui-vue'
+import type { PopconfirmProps } from '@cedar-design/ui-vue'
 
 const open = ref(false)
 const mode = ref('promise')
 const allowed = ref(false)
 const status = ref('')
-const check: PopconfirmBeforeConfirm = (payload, done, { signal }) => {
+const check: NonNullable<PopconfirmProps['beforeConfirm']> = (payload, done, { signal }) => {
   status.value = `Waiting: ${payload.action}`
   if (mode.value === 'done') {
     setTimeout(() => {

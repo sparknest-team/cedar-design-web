@@ -71,7 +71,8 @@ import { createNamespace } from '../../_utils/global-config'
 import { fieldsetDisablesControl, useFieldsetDisabled } from '../../_utils/use-fieldset-disabled'
 import { useId } from '../../_utils/vue-compat'
 import { useFormErrorDescription } from '../../form/error-description'
-import { useI18n } from '../../locale'
+import { fieldPresentationDefaultLocale } from '../../locale/defaults/field-presentation'
+import { useI18n } from '../../locale/runtime'
 import PendingFeedback from '../pending-feedback/PendingFeedback.vue'
 import type { FieldEditMode } from './context'
 
@@ -104,7 +105,7 @@ const reference = ref<HTMLDivElement>()
 const editButton = ref<HTMLButtonElement>()
 const disabledByFieldset = useFieldsetDisabled(groupEl)
 const mergedDisabled = computed(() => Boolean(props.disabled || disabledByFieldset.value))
-const { t } = useI18n()
+const { t } = useI18n(fieldPresentationDefaultLocale)
 const editText = computed(() => t('fieldPresentation.edit'))
 const hint = computed(() =>
   t(props.editMode === 'dblclick' ? 'fieldPresentation.doubleClickEdit' : 'fieldPresentation.clickEdit'),

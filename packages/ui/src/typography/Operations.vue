@@ -55,7 +55,8 @@ import { IconCheckCircleFill } from '@cedar-design/icons-vue/icon-check-circle-f
 import { IconCopy } from '@cedar-design/icons-vue/icon-copy'
 import { IconEdit } from '@cedar-design/icons-vue/icon-edit'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
-import { useI18n } from '../locale'
+import { typographyDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import Tooltip from '../tooltip'
 
 export default defineComponent({
@@ -116,7 +117,7 @@ export default defineComponent({
   setup(props, { emit }) {
     const prefixCls = getPrefixCls('typography')
     const showExpand = computed(() => props.forceRenderExpand || (props.expandable && props.isEllipsis))
-    const { t } = useI18n()
+    const { t } = useI18n(typographyDefaultLocale)
 
     return {
       prefixCls,

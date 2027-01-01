@@ -39,7 +39,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Dayjs } from 'dayjs'
-import { useI18n } from '../../locale'
+import { datePickerDefaultLocale } from '../../locale/defaults/date-picker'
+import { useI18n } from '../../locale/runtime'
 import { resolveTimeFormat } from '../time-format'
 import Panel from './Panel.vue'
 import type { PanelProps } from './types'
@@ -55,7 +56,7 @@ const emit = defineEmits<{
   activate: [index: number]
   select: [index: number, time: Dayjs]
 }>()
-const { t } = useI18n()
+const { t } = useI18n(datePickerDefaultLocale)
 const panels = computed(() => {
   const indexes = props.rangeGrouping === 'endpoint' ? [props.activeIndex] : [0, 1]
   return indexes.map((index) => {

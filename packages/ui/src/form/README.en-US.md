@@ -434,7 +434,7 @@ These events notify only: listener Promises are not awaited and do not execute r
 
 ```ts
 import type {
-  BeforeFieldCommit,
+  FormBeforeFieldCommit,
   FormEmits,
   FormFieldData,
   FormInstance,

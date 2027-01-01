@@ -112,7 +112,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 | Slot      | Description                                    |
 | --------- | ---------------------------------------------- |
-| default   | Reference node                                 |
+| default   | Trigger target node                            |
 | reference | Explicit native reference, `{ bindReference }` |
 | content   | Popup content                                  |
 

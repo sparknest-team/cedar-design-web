@@ -26,7 +26,7 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { SchedulerBeforeTransaction, SchedulerInstance } from '@cedar-design/ui-vue/scheduler'
+import type { SchedulerInstance, SchedulerProps } from '@cedar-design/ui-vue/scheduler'
 import type { SchedulerEvent } from '@cedar-design/ui-vue/scheduler/core'
 
 const scheduler = ref<SchedulerInstance>()
@@ -55,7 +55,7 @@ const events = ref<SchedulerEvent[]>([
     description: 'Confirm participants before scheduling.',
   },
 ])
-const persist: SchedulerBeforeTransaction = async () => {
+const persist: NonNullable<SchedulerProps['beforeTransaction']> = async () => {
   const shouldReject = reject.value
   if (shouldReject) reject.value = false
   await new Promise((resolve) => setTimeout(resolve, 200))

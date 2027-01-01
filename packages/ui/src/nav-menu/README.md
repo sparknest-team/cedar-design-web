@@ -182,7 +182,7 @@ Item 的选中值、展开状态、事件、插槽上下文及 `select/close/set
 | 主题 | 由 ThemeProvider 局部主题控制 | 跟随全局主题，无 theme 属性 |
 | 导航树专用方法 | showOption / scrollTo / setCollapsed | — |
 
-两端 `NavMenuPopupLayout` 分别导出本端支持的值域；Maple 的 `NavMenuMode` 仅为 horizontal，`options-mode` 仍支持两个方向。入口 default 插槽替换入口内部内容，移动端位于原生按钮中，请使用文本、图标等非交互内容；表单和操作按钮放在 content 插槽。
+两端 `NavMenuItemProps['popupLayout']` 分别定义本端支持的值域；移动端 `mode` 仅为 horizontal，`options-mode` 仍支持两个方向。入口 default 插槽替换入口内部内容，移动端位于原生按钮中，请使用文本、图标等非交互内容；表单和操作按钮放在 content 插槽。
 
 ### 箭头方向
 
@@ -283,9 +283,9 @@ import {
 interface NavMenuOption {
   key?: string | number
   type?: 'item' | 'group' | 'divider'
-  label?: VNodeChild | ((context: NavMenuRenderContext) => VNodeChild)
-  icon?: VNodeChild | ((context: NavMenuRenderContext) => VNodeChild)
-  extra?: VNodeChild | ((context: NavMenuRenderContext) => VNodeChild)
+  label?: VNodeChild | ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => VNodeChild)
+  icon?: VNodeChild | ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => VNodeChild)
+  extra?: VNodeChild | ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => VNodeChild)
   children?: NavMenuOption[]
   disabled?: boolean
   show?: boolean

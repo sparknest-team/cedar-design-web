@@ -41,7 +41,8 @@ import RangeEndpointSwitch from '../../_components/picker-field/RangeEndpointSwi
 import { createNamespace, getPrefixCls } from '../../_utils/global-config'
 import { isUndefined } from '../../_utils/is'
 import Button from '../../button/base'
-import { useI18n } from '../../locale'
+import { datePickerDefaultLocale } from '../../locale/defaults/date-picker'
+import { useI18n } from '../../locale/runtime'
 import { resolveTimeFormat } from '../time-format'
 import RangeTimeColumns from './RangeTimeColumns.vue'
 import type { RangePanelProps } from './types'
@@ -105,7 +106,7 @@ export default defineComponent({
   setup(props, { emit, attrs }) {
     const { value, displayIndex, hideFooter } = toRefs(props)
     const prefixCls = getPrefixCls('timepicker')
-    const { t } = useI18n()
+    const { t } = useI18n(datePickerDefaultLocale)
 
     const localDisplayIndex = ref<number>(displayIndex.value)
     watch(displayIndex, () => {

@@ -1,14 +1,15 @@
 import { computed, defineComponent, inject, onBeforeUpdate, provide, ref, useSlots } from 'vue'
 import { IconEmpty as DefaultEmptyIcon } from '@cedar-design/icons-vue/icon-empty'
 import { configProviderInjectionKey } from '../config-provider/context'
-import { useI18n } from '../locale'
+import { emptyDefaultLocale } from '../locale/defaults/empty'
+import { useI18n } from '../locale/runtime'
 
 const skipConfigEmptyKey: unique symbol = Symbol('skipConfigEmpty')
 
 export { DefaultEmptyIcon }
 
 export function useDefaultDescription() {
-  const { t } = useI18n()
+  const { t } = useI18n(emptyDefaultLocale)
   return computed(() => t('empty.description'))
 }
 

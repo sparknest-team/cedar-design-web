@@ -109,6 +109,87 @@ export interface ValidateMessage {
   }
 }
 
+export interface CedarSchedulerLang {
+  title: string
+  moreEvents: string
+  zoomIn: string
+  assignmentUnits: string
+  peakLoad: string
+  utilization: string
+  milestone: string
+  assignmentRole: string
+  zoomOut: string
+  scale: string
+  hourScale: string
+  dayScale: string
+  today: string
+  currentTime: string
+  previous: string
+  next: string
+  create: string
+  search: string
+  resources: string
+  resourceDimension: string
+  otherResources: string
+  retryResources: string
+  moreResources: string
+  resolveError: string
+  unscheduled: string
+  allResources: string
+  empty: string
+  noResources: string
+  allDay: string
+  unassigned: string
+  edit: string
+  newEvent: string
+  titleLabel: string
+  untitled: string
+  description: string
+  start: string
+  end: string
+  scheduled: string
+  save: string
+  cancel: string
+  remove: string
+  duplicate: string
+  pending: string
+  saved: string
+  resize: string
+  resizeStart: string
+  add: string
+  noTitle: string
+  modes: {
+    day: string
+    week: string
+    month: string
+    agenda: string
+    'resource-day': string
+    'resource-timeline': string
+  }
+  unavailable: string
+  selectMode: string
+  selected: string
+  clearSelection: string
+  moveDay: string
+  addResource: string
+  removeSelected: string
+  undo: string
+  redo: string
+  errors: {
+    dependency: string
+    'transaction-hook-required': string
+    unavailable: string
+    'invalid-event': string
+    'duplicate-id': string
+    'missing-event': string
+    readonly: string
+    capacity: string
+    conflict: string
+    stale: string
+    rejected: string
+  }
+}
+
 export interface CedarLang {
   layout: { expandSider: string; collapseSider: string }
   resizeBox: { left: string; right: string; top: string; bottom: string; valueText: string }
@@ -127,6 +208,7 @@ export interface CedarLang {
     edit: string
     close: string
     search: string
+    clearSearch?: string
     selected: string
     limit: string
     selectionCount: string
@@ -160,6 +242,10 @@ export interface CedarLang {
     title: string
     noData: string
     dragAndSelectTips: string
+    locateMe?: string
+    locateFailed?: string
+    editAddress?: string
+    noSdkTips?: string
   }
   filterForm: {
     expandMore: string
@@ -198,6 +284,7 @@ export interface CedarLang {
   table: {
     expandRow?: string
     collapseRow?: string
+    filterColumn?: string
     resizeColumn?: string
     selectRow?: string
     selectionColumn?: string
@@ -316,10 +403,12 @@ export interface CedarLang {
   }
 
   form?: {
+    editing?: string
     validateMessages: ValidateMessage
   }
   transfer: { clear: string; actions: string }
   colorPicker: {
+    format?: string
     trigger: string
     hue: string
     opacity: string
@@ -334,6 +423,7 @@ export interface CedarLang {
     preset: string
     empty: string
   }
+  scheduler?: CedarSchedulerLang
 }
 
 export type CedarI18nMessages = Record<string, CedarLang>

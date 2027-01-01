@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useSchedulerDataSource } from '@cedar-design/ui-vue/scheduler'
-import type { SchedulerBeforeTransaction } from '@cedar-design/ui-vue/scheduler'
+import type { SchedulerProps } from '@cedar-design/ui-vue/scheduler'
 import {
   applySchedulerTransaction,
   cloneSchedulerEvent,
@@ -80,7 +80,7 @@ function jump(offset: number) {
   next.setDate(next.getDate() + offset)
   date.value = next
 }
-const persist: SchedulerBeforeTransaction = async (context) => {
+const persist: NonNullable<SchedulerProps['beforeTransaction']> = async (context) => {
   // Send the delta to the backend, never replace the full database with a loaded window.
   database = applySchedulerTransaction(database, context.changes)
   status.value = `Saved ${context.changes.length} changes. Query cache follows v-model Update invalidated`

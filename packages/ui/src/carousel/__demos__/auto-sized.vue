@@ -1,29 +1,23 @@
 <script setup>
+import { computed, ref } from 'vue'
 
-import { computed, ref } from "vue";
-const current = ref(1);
-const changes = ref(0);
-const wider = ref(false);
-const compact = ref(false);
-const extra = ref(false);
-const empty = ref(false);
-const reversed = ref(false);
+const current = ref(0)
+const changes = ref(0)
+const wider = ref(false)
+const compact = ref(false)
+const extra = ref(false)
+const empty = ref(false)
+const reversed = ref(false)
 const widths = computed(() => {
-  const items = empty.value
-    ? []
-    : [140, 220, 180, 260, ...(extra.value ? [200] : [])];
-  return (reversed.value ? items.reverse() : items).map(
-    (width) => width + (wider.value ? 80 : 0),
-  );
-});
+  const items = empty.value ? [] : [140, 220, 180, 260, ...(extra.value ? [200] : [])]
+  return (reversed.value ? items.reverse() : items).map((width) => width + (wider.value ? 80 : 0))
+})
 </script>
 
 <template>
   <section class="auto-sized-demo">
     <c-checkbox v-model="wider"> 加宽卡片</c-checkbox>
-    <c-checkbox v-model="compact">
-      窄容器</c-checkbox
-    >
+    <c-checkbox v-model="compact"> 窄容器</c-checkbox>
     <c-checkbox v-model="extra"> 增加末项</c-checkbox>
     <c-checkbox v-model="empty"> 清空项目</c-checkbox>
     <c-checkbox v-model="reversed"> 反转顺序</c-checkbox>
@@ -38,11 +32,7 @@ const widths = computed(() => {
       draggable
       @change="changes++"
     >
-      <c-carousel-item
-        v-for="width in widths"
-        :key="width"
-        :style="{ width: width + 'px' }"
-      >
+      <c-carousel-item v-for="width in widths" :key="width" :style="{ width: width + 'px' }">
         <div class="carousel-demo-panel">{{ width }}px</div>
       </c-carousel-item>
     </c-carousel>

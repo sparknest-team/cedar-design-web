@@ -147,7 +147,7 @@ permalink: /components/image/
 
 ## API
 
-图片预览组使用 `v-model` 绑定从 1 开始的图片序号，`defaultValue` 提供非受控初始图片序号；面板开关独立使用 `v-model:open` 与 `defaultOpen`。函数式预览配置同步使用 modelValue/defaultValue 和 onUpdate:modelValue。
+图片预览组使用 `v-model` 绑定从 0 开始的图片索引，`defaultValue` 提供非受控初始图片索引；面板开关独立使用 `v-model:open` 与 `defaultOpen`。函数式预览配置同步使用 modelValue/defaultValue 和 onUpdate:modelValue。
 
 ### Image Props
 
@@ -158,7 +158,7 @@ permalink: /components/image/
 | fallback-src | string | - | 失败后尝试一次备用地址 |
 | width | string \| number | - | 根元素宽度，数字为 px |
 | height | string \| number | - | 根元素高度，数字为 px |
-| object-fit | ImageFit | fill | 图片填充方式 |
+| object-fit | 'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down' | fill | 图片填充方式 |
 | object-position | string | 50% 50% | 图片内容位置 |
 | radius | string \| number | 0 | 根元素圆角 |
 | alt | string | - | 图片替代文本，保留空字符串 |
@@ -179,6 +179,8 @@ permalink: /components/image/
 | default-open | boolean | false | 单图非受控初始状态 |
 | preview-props | `Partial<ImagePreviewProps>` | - | 单图预览配置 |
 | popup-container | string \| HTMLElement \| false | body | 预览挂载目标 |
+| resolve-url | `(context: { src?: string; action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - | 按需解析或 403 单次刷新图片地址（区分 `thumbnail` / `preview` / `download`） |
+| before-download | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - | 单图预览下载前置守卫，支持异步 Promise；返回 `false` 或 reject 时阻止默认下载与 `download` 事件 |
 
 ### Image Events
 
@@ -189,6 +191,7 @@ permalink: /components/image/
 | click | 图片激活 | event: Event |
 | load | 图片加载成功 | event: Event |
 | error | 图片加载失败 | event: Event |
+| download | 单图预览下载完成通知（纯事后事件，供状态同步与无损埋点） | context: { url: string \| undefined } |
 
 ### Image Slots
 
@@ -226,6 +229,8 @@ permalink: /components/image/
 | show-toolbar | boolean | true | 显示工具栏及 actions 插槽 |
 | actions-layout | ImagePreviewActionName[] | desktop defaults / touch [] | 工具栏动作顺序 |
 | previewed-img-props | ImgHTMLAttributes | - | 预览图片原生属性 |
+| resolve-url | `(context: { src?: string; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - | 预览打开、403 单次重试或下载时动态解析签名地址（区分 `preview` / `download`） |
+| before-download | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - | 下载前置异步守卫；等待期间锁定下载按钮防重，返回 `false` 或 reject 时取消默认下载与 `download` 事件 |
 
 ### ImagePreview Methods
 
@@ -252,6 +257,7 @@ permalink: /components/image/
 | key-escape | Escape 通知 | - |
 | long-press | 长按通知 | - |
 | prev / next | 切换请求 | - |
+| download | 下载完成通知（纯事后事件，供状态同步与无损埋点） | context: { url: string \| undefined } |
 
 ### ImagePreview Slots
 
@@ -265,7 +271,7 @@ permalink: /components/image/
 
 `images` 未提供或为 `undefined` 时收集可预览的子 Image，并随实际 DOM 顺序变化；子图片地址更新不会改变其身份或顺序。显式提供数组时只使用数组，`[]` 表示空集合；切回 `undefined` 后恢复子图片模式。数组模式下请使用组的 `open` / `to` 方法选择图片，子图片不负责映射数组索引。
 
-索引对外从 1 开始。数据减少时显示索引会限制在有效范围内；子图片重排时保留当前图片身份。受控 `modelValue` 需要调整时会发出更新请求，父级可自行接受或拒绝；无图片时不显示预览内容，既有 open 状态保留，数据再次出现时可能恢复显示。
+索引对外从 0 开始。数据减少时显示索引会限制在有效范围内；子图片重排时保留当前图片身份。受控 `modelValue` 需要调整时会发出更新请求，父级可自行接受或拒绝；无图片时不显示预览内容，既有 open 状态保留，数据再次出现时可能恢复显示。
 
 可预览的图片提供具名按钮语义，支持 Tab、Enter 和 Space；预览关闭时，如果焦点仍在预览内或已回到页面主体，会尝试返回打开预览前的焦点。关闭预览功能或图片加载失败时不提供该入口。显式 `alt=""` 保持为空；可预览的装饰图仍通过独立的预览操作名称提供可访问入口。`alt` 未提供时依次使用 `imgProps.alt`、`description` 和 `loadDescription`。
 
@@ -295,9 +301,11 @@ permalink: /components/image/
 | show-toolbar | boolean | true | 显示工具栏及 actions 插槽 |
 | actions-layout | ImagePreviewActionName[] | desktop defaults / touch [] | 工具栏动作顺序 |
 | images | string[] | - | 显式图片数组；undefined 收集子项，[] 为空 |
-| model-value | number | `-` | 受控图片序号，从 1 开始 支持 `v-model`。 |
-| default-value | number | 1 | 初始图片序号，从 1 开始 |
+| model-value | number | `-` | 受控图片索引，从 0 开始 支持 `v-model`。 |
+| default-value | number | 0 | 初始图片索引，从 0 开始 |
 | loop | boolean | false | 切换时循环 |
+| resolve-url | `(context: { src?: string; index: number; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - | 按索引动态解析或 403 单次刷新预览与下载签名地址；子图片配置优先 |
+| before-download | `(context: { url: string \| undefined; index: number }) => boolean \| void \| Promise<boolean \| void>` | - | 按索引拦截下载动作的前置异步守卫；子图片配置优先，返回 `false` 或 reject 时取消默认下载与 `download` 事件 |
 
 ### ImagePreviewGroup Events
 
@@ -305,12 +313,13 @@ permalink: /components/image/
 | --- | --- | --- |
 | update:open | 预览状态请求 | open: boolean |
 | open-change | 预览状态请求 | open: boolean |
-| update:modelValue | 图片序号更新请求 | imageNumber: number |
-| change | 图片序号变更请求 | imageNumber: number, previousImageNumber: number |
+| update:modelValue | 图片索引更新请求 | index: number |
+| change | 图片索引变更请求 | index: number, previousIndex: number |
 | open / opened | 打开动画开始或结束 | - |
 | close / closed | 关闭动画开始或结束 | - |
 | key-escape | Escape 通知 | - |
-| long-press | 长按通知 | imageNumber: number |
+| long-press | 长按通知 | index: number |
+| download | 下载完成通知（纯事后事件，供状态同步与无损埋点） | context: { url: string \| undefined; index: number } |
 
 ### ImagePreviewGroup Slots
 
@@ -318,9 +327,9 @@ permalink: /components/image/
 | --- | --- | --- |
 | default | 子图片 | - |
 | close-icon | 独立关闭按钮图标 | - |
-| indicator | 图片数量指示 | { imageNumber, length } |
-| extra | 额外预览内容 | { url } |
-| actions | 工具栏额外动作 | { url } |
+| indicator | 图片数量指示 | { index, length } |
+| extra | 额外预览内容 | { url, index } |
+| actions | 工具栏额外动作 | { url, index } |
 
 ### ImagePreviewAction Props (2.17.0)
 
@@ -333,10 +342,10 @@ permalink: /components/image/
 
 | 方法 | 说明 |
 | --- | --- |
-| open(imageNumber = 1) | 按从 1 开始的序号请求打开 |
+| open(index = 0) | 按从 0 开始的索引请求打开 |
 | close() | 请求关闭 |
 | prev() / next() | 切换上一张或下一张 |
-| to(imageNumber) | 切换到从 1 开始的序号 |
+| to(index) | 切换到从 0 开始的索引 |
 | reset() | 重置当前预览变换 |
 | zoomTo(scale) | 设置有限缩放值并限制在范围内 |
 | zoomIn() / zoomOut() | 按 scale-step 调整缩放 |
@@ -374,6 +383,7 @@ import {
   type ImagePreviewGroupProps,
   type ImagePreviewGroupInstance,
   type ImagePreviewActionInstance,
+  type ImagePreviewOptions,
 } from '@cedar-design/ui-vue'
 ```
 
@@ -399,11 +409,24 @@ import { imagePreview } from "@cedar-design/ui-vue";
 
 3. `scaleStep` 控制滚轮、双击和工具栏每次放大或缩小的增量。
 
-### 图片预览组序号
+### 图片预览组索引
 
-`modelValue/defaultValue` 从 **1** 开始，`1` 表示第 1 张。`open(imageNumber = 1)`、`to(imageNumber)` 接收相同序号，无效或非整数序号会被忽略。`prev()/next()` 在循环边界也回传同一规则的序号。模型事件为 `update:modelValue(imageNumber)`，切换通知为 `change(imageNumber, previousImageNumber)`；外部赋值不补发切换通知。长按通知为 `long-press(imageNumber)`，指示器插槽参数为 `{ imageNumber, length }`。内部数组下标仍从 0 开始。
+`modelValue/defaultValue` 从 **0** 开始，`0` 表示第 1 张。`open(index = 0)`、`to(index)` 接收相同索引，无效或非整数索引会被忽略。`prev()/next()` 在循环边界也回传同一规则的索引。模型事件为 `update:modelValue(index)`，切换通知为 `change(index, previousIndex)`；外部赋值不补发切换通知。长按通知为 `long-press(index)`，指示器插槽参数为 `{ index, length }`，默认指示器文案仍按 `index + 1 / length` 显示。
 
 根节点 `class`、`style` 与 Image 容器样式合并；内部图片样式通过 `img-props.class/style` 设置。预览的 `open-change` 是 Vue 通知事件：每次状态切换只发送一次，`.once` 遵循 Vue 事件语义，返回 Promise 不控制 loading。类型中的 `onOpenChange` 监听器也走同一事件入口。
+
+### 动态签名地址与下载拦截闭环
+
+针对私有对象存储（OSS / S3 / MinIO 临时签名 URL）与自定义鉴权下载场景，`Image`、`ImagePreview`、`ImagePreviewGroup` 与 `previewImage` 遵循统一的「纯地址解析 + 前置守卫 + 事后通知」闭环设计：
+
+1. **保持数据字段纯净（`src` / `preview-src` + `resolve-url`）**：`src` 与 `preview-src` 始终保持纯字符串（`string | undefined`）。配置 `resolve-url` 后：
+   - **有初始短期 URL**：首屏直接渲染该地址（零额外请求），仅在图片加载失败（如 403 签名过期）时自动触发**单次** `resolveUrl({ src, action: 'thumbnail' | 'preview' })` 重取刷新；若重试后仍失败才回退 `fallback-src` 或错误态。
+   - **无初始 URL（仅业务 key）**：挂载时（若开启 `lazy` 则等待进入视口后）按需调用 `resolveUrl({ src: undefined, action: 'thumbnail' })` 获取地址。
+   - **打开预览、会话复用与触发下载**：首次打开预览时按 `action: 'preview'` 获取高清签名地址，组件存活及预览弹窗反复开关期间自动复用已解析地址（命中浏览器图片缓存，零重复请求），仅在预览图加载失败（如 403 过期）时自动单次重调 `resolveUrl` 刷新；点击工具栏下载时实时按 `action: 'download'` 换取最新下载签名地址。在子组件收集模式下，`ImagePreviewGroup` 优先调用当前子 `Image` 的 `resolve-url` / `before-download`，未配置时回退组级属性；函数式 `previewImage` 单图与多图统一携带 0-based `index`（单图固定为 `0`）。
+2. **下载前置守卫与事后埋点分离（`before-download` + `download` 事件）**：
+   - `before-download` 接收已解析出的真实 `{ url }`（预览组与 `previewImage` 为 `{ url, index }`），支持返回 `boolean | void | Promise<boolean | void>`。Promise 等待期间内置下载按钮自动禁用防重；当业务通过 `fetch` Blob、鉴权 Header 或移动端 JSBridge 自定义接管下载后返回 `false`（或 reject），组件会终止内置 `<a download>` 默认动作且**不触发** `download` 事件，避免埋点误报。
+   - `download` 事件仅在守卫放行后作为纯通知事件触发，不读取回调返回值，专供业务状态同步与无损埋点。
+   - **跨域下载避坑提示**：受浏览器同源安全策略限制，当图片地址跨域且服务端未返回 `Content-Disposition: attachment` 响应头时，原生 `<a download>` 属性会被浏览器忽略并退化为新标签页打开（内置编程式下载已设置 `target="_blank"` 与 `rel="noopener noreferrer"` 防止覆盖当前页）。若需强制触发本地保存，请在 `before-download` 中通过 `fetch` 拉取 `Blob` 生成临时 Object URL 触发下载并返回 `false`。
 
 ## CSS Variables
 

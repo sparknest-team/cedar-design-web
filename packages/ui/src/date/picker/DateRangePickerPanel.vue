@@ -57,7 +57,8 @@ import RenderFunction, { RenderFunc } from '../../_components/render-function'
 import { getDayjsValue } from '../../_utils/date'
 import { createNamespace } from '../../_utils/global-config'
 import { isArray, isFunction } from '../../_utils/is'
-import { useI18n } from '../../locale'
+import { datePickerDefaultLocale } from '../../locale/defaults/date-picker'
+import { useI18n } from '../../locale/runtime'
 import DatePanel from './panels/date/Index.vue'
 import PanelFooter from './panels/Footer.vue'
 import MonthPanel from './panels/month/Index.vue'
@@ -297,7 +298,7 @@ export default defineComponent({
       onItemMouseLeave: onShortcutMouseLeave,
     })
 
-    const { t } = useI18n()
+    const { t } = useI18n(datePickerDefaultLocale)
     const summaryValue = (index: number) =>
       props.value[index]?.format(props.mode === 'quarter' ? 'YYYY-[Q]Q' : (props.displayFormat ?? props.format))
 

@@ -2,7 +2,8 @@ import { computed, defineComponent, PropType, ref } from 'vue'
 import useState from '../_hooks/use-state'
 import { formatInputToRgb, rgbToHsv } from '../_utils/color'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
-import { useI18n } from '../locale'
+import { colorPickerDefaultLocale } from '../locale/defaults/color-picker'
+import { useI18n } from '../locale/runtime'
 import Select from '../select'
 import ControlBar from './control-bar'
 import InputHex from './input-hex'
@@ -36,7 +37,7 @@ export default defineComponent({
     onColorChange: Function as PropType<(hsv: ColorPickerHSV, alpha: number) => void>,
   },
   setup(props) {
-    const { t } = useI18n()
+    const { t } = useI18n(colorPickerDefaultLocale)
     const prefixCls = getPrefixCls('color-picker')
     const hsv = computed(() => props.color.hsv)
     const [format, setFormat] = useState<'hex' | 'rgb'>(props.format || 'hex')

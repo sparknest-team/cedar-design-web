@@ -109,7 +109,7 @@ permalink: /components/tabs/
 
 TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面板对应关系均使用 name。Vue 的 key 只负责节点复用，循环渲染时单独提供 `:key`。
 
-主值使用普通 `v-model`：`modelValue` 表示选中标签的 name。`defaultValue` 仅在创建时初始化非受控状态，之后修改不会重置当前值；初始化不触发 `update:modelValue`。提供 `modelValue` 时由父级控制，以受控值为准。
+主值使用普通 `v-model`：`modelValue` 表示选中标签的 name。`defaultValue` 仅在创建时初始化非受控状态，之后修改不会重置当前值；初始化不触发 `update:modelValue`。提供 `modelValue` 时由父级控制，以受控值为准。需要异步拦截切换（如未保存表单确认、异步权限校验）时配置 `before-change(name, previousName)`：等待 Promise 期间根节点自动标记 `aria-busy="true"` 并忽略对同一目标标签的重复提交（切换到更新的目标标签或外部受控 `modelValue` 变更会使旧守卫失效）；返回 `false` 或 Promise reject 时终止切换且不触发 `update:model-value` 与 `change` 纯事后通知事件。
 
 ### Tabs Props
 
@@ -121,7 +121,7 @@ TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面�
 | size | `xs / sm / md / lg / xl` | `全局值或 md` | 尺寸 |
 | tab-list-aria-label | `string` | `undefined` | 标签列表的无障碍名称；TabsNavs 的显式 aria-label 或 aria-labelledby 优先 |
 | orientation | `Orientation`<br>`'horizontal' \| 'vertical'` | `horizontal` | 导航方向 |
-| indicator-position | `TabsIndicatorPosition`<br>`'normal' \| 'reverse'` | `normal` | 指示器在内容侧或相反侧 |
+| indicator-position | `'normal' \| 'reverse'` | `normal` | 指示器在内容侧或相反侧 |
 | editable | `boolean` | `false` | 允许关闭标签 |
 | show-add-button | `boolean` | `false` | 编辑模式显示新增按钮 |
 | auto-switch | `boolean` | `false` | 新增后切换最后一个可用标签 |
@@ -137,18 +137,19 @@ TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面�
 | tab-style | `StyleValue` | `undefined` | 导航标签外层（含标题与关闭按钮）样式，支持字符串、对象和数组 |
 | hide-content | `boolean` | `false` | 隐藏内容区域 |
 | trigger | `click / hover` | `click` | 鼠标触发方式，触摸始终点击 |
-| scroll-position | `TabsScrollPosition`<br>`'start' \| 'end' \| 'center' \| 'auto' \| number` | `auto` | 选中标签滚动位置，数字为起点偏移 |
+| scroll-position | `'start' \| 'end' \| 'center' \| 'auto' \| number` | `auto` | 选中标签滚动位置，数字为起点偏移 |
 | scroll-buttons | `boolean / auto` | `auto` | 溢出时显示箭头，auto 在触摸设备隐藏 |
 | activation-mode | `automatic / manual` | `automatic` | 方向键是否立即选中 |
 | swipeable | `boolean` | `false` | 内容横向触摸切换；不循环 |
 | flush | `boolean` | `false` | 取消面板内容区默认内边距；子面板可通过同名属性单独覆盖 |
+| before-change | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | `undefined` | 切换前置守卫 `(name, previousName) => boolean \| void \| Promise<boolean \| void>`；等待期间标记 `aria-busy` 并对同一目标防重，返回 `false` 或 reject 时阻止切换与事后通知事件 |
 
 ### Tabs Events
 
 | 事件 | 参数 | 说明 |
 | --- | --- | --- |
 | update:model-value | name: string / number | 请求更新选中值 |
-| change | name: string / number | 选择不同可用项时通知；受控模式仍由父级更新 modelValue |
+| change | name: string / number | 守卫通过并选择不同可用项时的纯事后通知事件；受控模式仍由父级更新 modelValue |
 | tab-click | name, event: Event | 点击可用项，重复点击仍触发；hover/方向键/滑动不触发 |
 | add | event: Event | 请求增加标签；由使用者修改数据 |
 | delete | name, event: Event | 请求删除标签；由使用者修改数据 |
@@ -238,7 +239,7 @@ import {
 } from '@cedar-design/ui-vue'
 ```
 
-导出 TabsName、TabsVariant、TabsTrigger、TabsIndicatorPosition、TabsScrollPosition、TabsActivationMode，以及六组件对应的 Props / Instance / 运行时 props / `_XxxComponent`。同一 props 定义用于两端。
+导出 TabsName、TabsVariant，以及六组件对应的 Props / Instance / 运行时 props / `_XxxComponent`。同一 props 定义用于两端。
 
 ## CSS Variables
 

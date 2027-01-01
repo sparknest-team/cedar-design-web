@@ -75,7 +75,8 @@ import { useResponsiveState } from '../grid/hook/use-responsive-state'
 import type { ResponsiveValue } from '../grid/types'
 import { resolveGridCols } from '../grid/validation'
 import Link from '../link'
-import { useI18n } from '../locale'
+import { filterFormDefaultLocale } from '../locale/defaults/filter-form'
+import { useI18n } from '../locale/runtime'
 import { filterFormProps } from './props'
 import {
   normalizeFieldRegistration,
@@ -92,7 +93,7 @@ defineOptions({
 const { n, classes } = createNamespace('filter-form')
 const props = defineProps(filterFormProps)
 const emit = defineEmits<FilterFormEmits>()
-const { t } = useI18n()
+const { t } = useI18n(filterFormDefaultLocale)
 const slots = defineSlots<FilterFormSlots>()
 const formRef = ref<FormInstance>()
 const innerModel = ref<Record<string, unknown>>(cloneModel(props.defaultValue))

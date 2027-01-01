@@ -89,7 +89,8 @@ import { createNamespace, getPrefixCls } from '../../_utils/global-config'
 import { isDayjs, isUndefined } from '../../_utils/is'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import Button from '../../button/base'
-import { useI18n } from '../../locale'
+import { datePickerDefaultLocale } from '../../locale/defaults/date-picker'
+import { useI18n } from '../../locale/runtime'
 import useIsDisabledTime from './hooks/use-is-disabled-time'
 import useTimeFormat from './hooks/use-time-format'
 import useTimeList from './hooks/use-time-list'
@@ -167,7 +168,7 @@ export default defineComponent({
     } = toRefs(props)
 
     const prefixCls = getPrefixCls('timepicker')
-    const { t } = useI18n()
+    const { t } = useI18n(datePickerDefaultLocale)
 
     const {
       columns,

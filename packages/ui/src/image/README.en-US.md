@@ -148,48 +148,51 @@ Preview configuration: `v-model:open="open"`, `:src="source"`, `interaction="tou
 
 ## API
 
-ImagePreviewGroup binds a one-based image number through ordinary `v-model`; `defaultValue` initializes the uncontrolled index. Panel opening uses `v-model:open` and `defaultOpen` independently. Programmatic preview options also use modelValue/`defaultValue` and onUpdate:modelValue.
+ImagePreviewGroup binds a zero-based image index through ordinary `v-model`; `defaultValue` initializes the uncontrolled index. Panel opening uses `v-model:open` and `defaultOpen` independently. Programmatic preview options also use modelValue/`defaultValue` and onUpdate:modelValue.
 
 ### Image Props
 
-| Prop                | Type                           | Default | Description                                                  |
-| ------------------- | ------------------------------ | ------- | ------------------------------------------------------------ |
-| src                 | string                         | -       | Thumbnail source                                             |
-| preview-src         | string                         | -       | Preview URL, falling back to src                             |
-| fallback-src        | string                         | -       | One fallback after a source error                            |
-| width               | string \| number               | -       | Root width; numbers are px                                   |
-| height              | string \| number               | -       | Root height; numbers are px                                  |
-| object-fit          | ImageFit                       | fill    | Image fitting mode                                           |
-| object-position     | string                         | 50% 50% | Native object position                                       |
-| radius              | string \| number               | 0       | Root border radius                                           |
-| alt                 | string                         | -       | Image alternative text; empty is preserved                   |
-| title               | string                         | -       | Image title and footer title                                 |
-| description         | string                         | -       | Footer text and alt fallback                                 |
-| load-description    | string                         | -       | Last alt fallback                                            |
-| hide-footer         | boolean \| 'never'             | false   | Hide footer, or show it in every load state                  |
-| footer-position     | 'inner' \| 'outer'             | inner   | Footer position                                              |
-| footer-class        | string \| array \| object      | -       | Footer classes                                               |
-| lazy                | boolean                        | false   | Use native image lazy loading                                |
-| img-props           | ImgHTMLAttributes              | -       | Thumbnail element attributes                                 |
-| previewed-img-props | ImgHTMLAttributes              | -       | Single preview image attributes                              |
-| show-loader         | boolean                        | false   | Show default loader while loading                            |
-| ripple              | boolean                        | false   | Enable ripple                                                |
-| block               | boolean                        | true    | Render block layout                                          |
-| preview-disabled    | boolean                        | false   | Disable image preview                                        |
-| open                | boolean                        | `-`     | Controlled standalone preview state Supports `v-model:open`. |
-| default-open        | boolean                        | false   | Initial uncontrolled preview state                           |
-| preview-props       | `Partial<ImagePreviewProps>`   | -       | Standalone preview options                                   |
-| popup-container     | string \| HTMLElement \| false | body    | Preview mount target                                         |
+| Prop                | Type                                                                                                                                 | Default | Description                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| src                 | string                                                                                                                               | -       | Thumbnail source                                                                                                        |
+| preview-src         | string                                                                                                                               | -       | Preview URL, falling back to src                                                                                        |
+| fallback-src        | string                                                                                                                               | -       | One fallback after a source error                                                                                       |
+| width               | string \| number                                                                                                                     | -       | Root width; numbers are px                                                                                              |
+| height              | string \| number                                                                                                                     | -       | Root height; numbers are px                                                                                             |
+| object-fit          | 'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'                                                                             | fill    | Image fitting mode                                                                                                      |
+| object-position     | string                                                                                                                               | 50% 50% | Native object position                                                                                                  |
+| radius              | string \| number                                                                                                                     | 0       | Root border radius                                                                                                      |
+| alt                 | string                                                                                                                               | -       | Image alternative text; empty is preserved                                                                              |
+| title               | string                                                                                                                               | -       | Image title and footer title                                                                                            |
+| description         | string                                                                                                                               | -       | Footer text and alt fallback                                                                                            |
+| load-description    | string                                                                                                                               | -       | Last alt fallback                                                                                                       |
+| hide-footer         | boolean \| 'never'                                                                                                                   | false   | Hide footer, or show it in every load state                                                                             |
+| footer-position     | 'inner' \| 'outer'                                                                                                                   | inner   | Footer position                                                                                                         |
+| footer-class        | string \| array \| object                                                                                                            | -       | Footer classes                                                                                                          |
+| lazy                | boolean                                                                                                                              | false   | Use native image lazy loading                                                                                           |
+| img-props           | ImgHTMLAttributes                                                                                                                    | -       | Thumbnail element attributes                                                                                            |
+| previewed-img-props | ImgHTMLAttributes                                                                                                                    | -       | Single preview image attributes                                                                                         |
+| show-loader         | boolean                                                                                                                              | false   | Show default loader while loading                                                                                       |
+| ripple              | boolean                                                                                                                              | false   | Enable ripple                                                                                                           |
+| block               | boolean                                                                                                                              | true    | Render block layout                                                                                                     |
+| preview-disabled    | boolean                                                                                                                              | false   | Disable image preview                                                                                                   |
+| open                | boolean                                                                                                                              | `-`     | Controlled standalone preview state Supports `v-model:open`.                                                            |
+| default-open        | boolean                                                                                                                              | false   | Initial uncontrolled preview state                                                                                      |
+| preview-props       | `Partial<ImagePreviewProps>`                                                                                                         | -       | Standalone preview options                                                                                              |
+| popup-container     | string \| HTMLElement \| false                                                                                                       | body    | Preview mount target                                                                                                    |
+| resolve-url         | `(context: { src?: string; action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | -       | Resolve or refresh image URLs on demand (`thumbnail` / `preview` / `download`), including single 403 retry              |
+| before-download     | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>`                                             | -       | Async pre-download guard for standalone preview; returning `false` or rejecting cancels default download and `download` |
 
 ### Image Events
 
-| Event       | Description           | Arguments     |
-| ----------- | --------------------- | ------------- |
-| update:open | Preview state request | open: boolean |
-| open-change | Preview state request | open: boolean |
-| click       | Image activation      | event: Event  |
-| load        | Image resource loaded | event: Event  |
-| error       | Image resource failed | event: Event  |
+| Event       | Description                                                   | Arguments                             |
+| ----------- | ------------------------------------------------------------- | ------------------------------------- |
+| update:open | Preview state request                                         | open: boolean                         |
+| open-change | Preview state request                                         | open: boolean                         |
+| click       | Image activation                                              | event: Event                          |
+| load        | Image resource loaded                                         | event: Event                          |
+| error       | Image resource failed                                         | event: Event                          |
+| download    | Post-download notification for state sync and clean analytics | context: { url: string \| undefined } |
 
 ### Image Slots
 
@@ -204,29 +207,31 @@ ImagePreviewGroup binds a one-based image number through ordinary `v-model`; `de
 
 ### ImagePreview Props
 
-| Prop                  | Type                           | Default                     | Description                                       |
-| --------------------- | ------------------------------ | --------------------------- | ------------------------------------------------- |
-| src                   | string                         | -                           | Preview image URL                                 |
-| open                  | boolean                        | `-`                         | Controlled preview state Supports `v-model:open`. |
-| default-open          | boolean                        | false                       | Initial uncontrolled state                        |
-| interaction           | 'auto' \| 'desktop' \| 'touch' | auto                        | Interaction mode                                  |
-| popup-container       | string \| HTMLElement \| false | body                        | Preview mount target                              |
-| lock-scroll           | boolean                        | true                        | Lock background scrolling                         |
-| closable              | boolean                        | true                        | Show separate close button                        |
-| overlay-closable      | boolean                        | true                        | Allow backdrop to close                           |
-| esc-to-close          | boolean                        | true                        | Allow Escape to close                             |
-| image-prevent-default | boolean                        | false                       | Prevent image context menu                        |
-| default-scale         | number                         | 1                           | Initial and reset scale                           |
-| min-scale             | number                         | 0.5                         | Lower scale bound                                 |
-| max-scale             | number                         | 8                           | Upper scale bound                                 |
-| scale-step            | number                         | 0.5                         | Zoom increment                                    |
-| wheel-zoom            | boolean                        | desktop                     | Enable wheel zoom; automatic when omitted         |
-| keyboard              | boolean                        | desktop                     | Enable preview keyboard shortcuts                 |
-| draggable             | boolean                        | true                        | Enable pointer gestures                           |
-| keep-drag-offset      | boolean                        | false                       | Keep offset when scale returns to 1 or less       |
-| show-toolbar          | boolean                        | true                        | Show toolbar and its actions slot                 |
-| actions-layout        | ImagePreviewActionName[]       | desktop defaults / touch [] | Ordered toolbar actions                           |
-| previewed-img-props   | ImgHTMLAttributes              | -                           | Preview image element attributes                  |
+| Prop                  | Type                                                                                                                  | Default                     | Description                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| src                   | string                                                                                                                | -                           | Preview image URL                                                                                                     |
+| open                  | boolean                                                                                                               | `-`                         | Controlled preview state Supports `v-model:open`.                                                                     |
+| default-open          | boolean                                                                                                               | false                       | Initial uncontrolled state                                                                                            |
+| interaction           | 'auto' \| 'desktop' \| 'touch'                                                                                        | auto                        | Interaction mode                                                                                                      |
+| popup-container       | string \| HTMLElement \| false                                                                                        | body                        | Preview mount target                                                                                                  |
+| lock-scroll           | boolean                                                                                                               | true                        | Lock background scrolling                                                                                             |
+| closable              | boolean                                                                                                               | true                        | Show separate close button                                                                                            |
+| overlay-closable      | boolean                                                                                                               | true                        | Allow backdrop to close                                                                                               |
+| esc-to-close          | boolean                                                                                                               | true                        | Allow Escape to close                                                                                                 |
+| image-prevent-default | boolean                                                                                                               | false                       | Prevent image context menu                                                                                            |
+| default-scale         | number                                                                                                                | 1                           | Initial and reset scale                                                                                               |
+| min-scale             | number                                                                                                                | 0.5                         | Lower scale bound                                                                                                     |
+| max-scale             | number                                                                                                                | 8                           | Upper scale bound                                                                                                     |
+| scale-step            | number                                                                                                                | 0.5                         | Zoom increment                                                                                                        |
+| wheel-zoom            | boolean                                                                                                               | desktop                     | Enable wheel zoom; automatic when omitted                                                                             |
+| keyboard              | boolean                                                                                                               | desktop                     | Enable preview keyboard shortcuts                                                                                     |
+| draggable             | boolean                                                                                                               | true                        | Enable pointer gestures                                                                                               |
+| keep-drag-offset      | boolean                                                                                                               | false                       | Keep offset when scale returns to 1 or less                                                                           |
+| show-toolbar          | boolean                                                                                                               | true                        | Show toolbar and its actions slot                                                                                     |
+| actions-layout        | ImagePreviewActionName[]                                                                                              | desktop defaults / touch [] | Ordered toolbar actions                                                                                               |
+| previewed-img-props   | ImgHTMLAttributes                                                                                                     | -                           | Preview image element attributes                                                                                      |
+| resolve-url           | `(context: { src?: string; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | -                           | Dynamically resolve or refresh presigned URLs on preview open, single 403 retry, or download (`preview` / `download`) |
+| before-download       | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>`                              | -                           | Async pre-download guard; locks download button while pending, and cancels default download & `download` on `false`   |
 
 ### ImagePreview Methods
 
@@ -244,15 +249,16 @@ Replacing an imperative preview disposes the previous instance and invokes its `
 
 ### ImagePreview Events
 
-| Event          | Description                  | Arguments     |
-| -------------- | ---------------------------- | ------------- |
-| update:open    | Preview state request        | open: boolean |
-| open-change    | Preview state request        | open: boolean |
-| open / opened  | Open transition start / end  | -             |
-| close / closed | Close transition start / end | -             |
-| key-escape     | Escape notification          | -             |
-| long-press     | Long press notification      | -             |
-| prev / next    | Navigation requests          | -             |
+| Event          | Description                                                   | Arguments                             |
+| -------------- | ------------------------------------------------------------- | ------------------------------------- |
+| update:open    | Preview state request                                         | open: boolean                         |
+| open-change    | Preview state request                                         | open: boolean                         |
+| open / opened  | Open transition start / end                                   | -                                     |
+| close / closed | Close transition start / end                                  | -                                     |
+| key-escape     | Escape notification                                           | -                                     |
+| long-press     | Long press notification                                       | -                                     |
+| prev / next    | Navigation requests                                           | -                                     |
+| download       | Post-download notification for state sync and clean analytics | context: { url: string \| undefined } |
 
 ### ImagePreview Slots
 
@@ -266,7 +272,7 @@ Replacing an imperative preview disposes the previous instance and invokes its `
 
 When `images` is omitted or `undefined`, the group collects previewable child Images in DOM order; updating a child URL preserves its identity and position. An explicitly supplied array is the source, and `[]` means no images. Set it back to `undefined` to resume child collection. In array mode use the group `open` / `to` methods to select an image; child Images do not map themselves to array indices.
 
-Public indices start at 1. The displayed index is clamped when data shrinks, and child reordering preserves the selected image identity. A controlled `modelValue` receives an update request when adjustment is needed; its owner can accept or reject it. No preview content is shown when the list is empty; the open state remains, so content may reappear when images return.
+Public indices start at 0. The displayed index is clamped when data shrinks, and child reordering preserves the selected image identity. A controlled `modelValue` receives an update request when adjustment is needed; its owner can accept or reject it. No preview content is shown when the list is empty; the open state remains, so content may reappear when images return.
 
 A previewable image exposes a named button action supporting Tab, Enter and Space. When preview closes, focus is restored to its opener when possible if focus is still in the preview or has fallen to the document body. The action is absent when preview is disabled or the image has failed. Explicit `alt=""` stays empty; a previewable decorative image still has a separately named preview action. When `alt` is omitted, `imgProps.alt`, `description`, then `loadDescription` supply the fallback.
 
@@ -274,54 +280,57 @@ When keyboard shortcuts are enabled, only the topmost preview handles arrow keys
 
 ### ImagePreviewGroup Props
 
-| Prop                  | Type                           | Default                     | Description                                                |
-| --------------------- | ------------------------------ | --------------------------- | ---------------------------------------------------------- |
-| open                  | boolean                        | `-`                         | Controlled preview state Supports `v-model:open`.          |
-| default-open          | boolean                        | false                       | Initial uncontrolled state                                 |
-| interaction           | 'auto' \| 'desktop' \| 'touch' | auto                        | Interaction mode                                           |
-| popup-container       | string \| HTMLElement \| false | body                        | Preview mount target                                       |
-| lock-scroll           | boolean                        | true                        | Lock background scrolling                                  |
-| closable              | boolean                        | true                        | Show separate close button                                 |
-| overlay-closable      | boolean                        | true                        | Allow backdrop to close                                    |
-| esc-to-close          | boolean                        | true                        | Allow Escape to close                                      |
-| image-prevent-default | boolean                        | false                       | Prevent image context menu                                 |
-| default-scale         | number                         | 1                           | Initial and reset scale                                    |
-| min-scale             | number                         | 0.5                         | Lower scale bound                                          |
-| max-scale             | number                         | 8                           | Upper scale bound                                          |
-| scale-step            | number                         | 0.5                         | Zoom increment                                             |
-| wheel-zoom            | boolean                        | desktop                     | Enable wheel zoom; automatic when omitted                  |
-| keyboard              | boolean                        | desktop                     | Enable preview keyboard shortcuts                          |
-| draggable             | boolean                        | true                        | Enable pointer gestures                                    |
-| keep-drag-offset      | boolean                        | false                       | Keep offset when scale returns to 1 or less                |
-| show-toolbar          | boolean                        | true                        | Show toolbar and its actions slot                          |
-| actions-layout        | ImagePreviewActionName[]       | desktop defaults / touch [] | Ordered toolbar actions                                    |
-| images                | string[]                       | -                           | Explicit images; undefined collects children, [] is empty  |
-| model-value           | number                         | `-`                         | Controlled image number, starting at 1 Supports `v-model`. |
-| default-value         | number                         | 1                           | Initial image number, starting at 1                        |
-| loop                  | boolean                        | false                       | Wrap when navigating                                       |
+| Prop                  | Type                                                                                                                                 | Default                     | Description                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| open                  | boolean                                                                                                                              | `-`                         | Controlled preview state Supports `v-model:open`.                                                              |
+| default-open          | boolean                                                                                                                              | false                       | Initial uncontrolled state                                                                                     |
+| interaction           | 'auto' \| 'desktop' \| 'touch'                                                                                                       | auto                        | Interaction mode                                                                                               |
+| popup-container       | string \| HTMLElement \| false                                                                                                       | body                        | Preview mount target                                                                                           |
+| lock-scroll           | boolean                                                                                                                              | true                        | Lock background scrolling                                                                                      |
+| closable              | boolean                                                                                                                              | true                        | Show separate close button                                                                                     |
+| overlay-closable      | boolean                                                                                                                              | true                        | Allow backdrop to close                                                                                        |
+| esc-to-close          | boolean                                                                                                                              | true                        | Allow Escape to close                                                                                          |
+| image-prevent-default | boolean                                                                                                                              | false                       | Prevent image context menu                                                                                     |
+| default-scale         | number                                                                                                                               | 1                           | Initial and reset scale                                                                                        |
+| min-scale             | number                                                                                                                               | 0.5                         | Lower scale bound                                                                                              |
+| max-scale             | number                                                                                                                               | 8                           | Upper scale bound                                                                                              |
+| scale-step            | number                                                                                                                               | 0.5                         | Zoom increment                                                                                                 |
+| wheel-zoom            | boolean                                                                                                                              | desktop                     | Enable wheel zoom; automatic when omitted                                                                      |
+| keyboard              | boolean                                                                                                                              | desktop                     | Enable preview keyboard shortcuts                                                                              |
+| draggable             | boolean                                                                                                                              | true                        | Enable pointer gestures                                                                                        |
+| keep-drag-offset      | boolean                                                                                                                              | false                       | Keep offset when scale returns to 1 or less                                                                    |
+| show-toolbar          | boolean                                                                                                                              | true                        | Show toolbar and its actions slot                                                                              |
+| actions-layout        | ImagePreviewActionName[]                                                                                                             | desktop defaults / touch [] | Ordered toolbar actions                                                                                        |
+| images                | string[]                                                                                                                             | -                           | Explicit images; undefined collects children, [] is empty                                                      |
+| model-value           | number                                                                                                                               | `-`                         | Controlled image index, starting at 0 Supports `v-model`.                                                      |
+| default-value         | number                                                                                                                               | 0                           | Initial image index, starting at 0                                                                             |
+| loop                  | boolean                                                                                                                              | false                       | Wrap when navigating                                                                                           |
+| resolve-url           | `(context: { src?: string; index: number; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | -                           | Resolve or single-retry presigned preview/download URLs by 0-based index; child `Image` handlers take priority |
+| before-download       | `(context: { url: string \| undefined; index: number }) => boolean \| void \| Promise<boolean \| void>`                              | -                           | Async pre-download guard by 0-based index; child `Image` handlers take priority, `false`/reject cancels action |
 
 ### ImagePreviewGroup Events
 
-| Event             | Description                  | Arguments                                        |
-| ----------------- | ---------------------------- | ------------------------------------------------ |
-| update:open       | Preview state request        | open: boolean                                    |
-| open-change       | Preview state request        | open: boolean                                    |
-| update:modelValue | Image number request         | imageNumber: number                              |
-| change            | Image number change request  | imageNumber: number, previousImageNumber: number |
-| open / opened     | Open transition start / end  | -                                                |
-| close / closed    | Close transition start / end | -                                                |
-| key-escape        | Escape notification          | -                                                |
-| long-press        | Long press notification      | imageNumber: number                              |
+| Event             | Description                                                   | Arguments                                            |
+| ----------------- | ------------------------------------------------------------- | ---------------------------------------------------- |
+| update:open       | Preview state request                                         | open: boolean                                        |
+| open-change       | Preview state request                                         | open: boolean                                        |
+| update:modelValue | Image index request                                           | index: number                                        |
+| change            | Image index change request                                    | index: number, previousIndex: number                 |
+| open / opened     | Open transition start / end                                   | -                                                    |
+| close / closed    | Close transition start / end                                  | -                                                    |
+| key-escape        | Escape notification                                           | -                                                    |
+| long-press        | Long press notification                                       | index: number                                        |
+| download          | Post-download notification for state sync and clean analytics | context: { url: string \| undefined; index: number } |
 
 ### ImagePreviewGroup Slots
 
-| Slot       | Description                | Scope                   |
-| ---------- | -------------------------- | ----------------------- |
-| default    | Child images               | -                       |
-| close-icon | Separate close button icon | -                       |
-| indicator  | Image count display        | { imageNumber, length } |
-| extra      | Extra preview content      | { url }                 |
-| actions    | Additional toolbar actions | { url }                 |
+| Slot       | Description                | Scope             |
+| ---------- | -------------------------- | ----------------- |
+| default    | Child images               | -                 |
+| close-icon | Separate close button icon | -                 |
+| indicator  | Image count display        | { index, length } |
+| extra      | Extra preview content      | { url, index }    |
+| actions    | Additional toolbar actions | { url, index }    |
 
 ### ImagePreviewAction Props (2.17.0)
 
@@ -334,10 +343,10 @@ When keyboard shortcuts are enabled, only the topmost preview handles arrow keys
 
 | Method                       | Description                                                                  |
 | ---------------------------- | ---------------------------------------------------------------------------- |
-| open(imageNumber = 1)        | Request open at a 1-based image number                                       |
+| open(index = 0)              | Request open at a 0-based image index                                        |
 | close()                      | Request close                                                                |
 | prev() / next()              | Navigate one image                                                           |
-| to(imageNumber)              | Navigate to a 1-based image number                                           |
+| to(index)                    | Navigate to a 0-based image index                                            |
 | reset()                      | Reset current preview transforms                                             |
 | zoomTo(scale)                | Set finite scale within bounds                                               |
 | zoomIn() / zoomOut()         | Change scale by scale-step                                                   |
@@ -373,6 +382,7 @@ import {
   type ImagePreviewGroupInstance,
   type ImagePreviewGroupProps,
   type ImagePreviewInstance,
+  type ImagePreviewOptions,
   type ImagePreviewProps,
   type ImageProps,
 } from '@cedar-design/ui-vue'
@@ -400,11 +410,24 @@ import { imagePreview } from '@cedar-design/ui-vue'
 
 3. `scaleStep` sets the zoom increment for wheel, double-click and toolbar actions.
 
-### Image-preview group numbering
+### Image-preview group indexing
 
-`modelValue/defaultValue` start at `1`. `open(imageNumber = 1)` and `to(imageNumber)` use the same numbering; invalid/noninteger values are ignored. `prev()/next()` retain this numbering at loop boundaries. Model events are `update:modelValue(imageNumber)`; navigation emits `change(imageNumber, previousImageNumber)`, while external assignments do not. Long press emits `long-press(imageNumber)`; the indicator slot receives `{ imageNumber, length }`. Internal array indices remain zero-based.
+`modelValue/defaultValue` start at `0` (`0` is the first image). `open(index = 0)` and `to(index)` use the same index; invalid/noninteger values are ignored. `prev()/next()` retain this indexing at loop boundaries. Model events are `update:modelValue(index)`; navigation emits `change(index, previousIndex)`, while external assignments do not. Long press emits `long-press(index)`; the indicator slot receives `{ index, length }`, while the default indicator displays `index + 1 / length`.
 
 Root `class` and `style` merge with the Image wrapper. Use `img-props.class/style` to `style` the inner image. Preview `open-change` is a Vue notification event: each state transition emits once, `.once` uses Vue event semantics, and returned Promises do not control loading. The typed `onOpenChange` listener uses this same event path.
+
+### Dynamic presigned URLs and download guard loop
+
+For private object storage (OSS / S3 / MinIO expiring presigned URLs) and custom authenticated downloads, `Image`, `ImagePreview`, `ImagePreviewGroup`, and `previewImage` share a closed-loop contract separating URL resolution, async action guards, and post-action analytics notifications:
+
+1. **Pure string fields + on-demand `resolve-url`**: `src` and `preview-src` always remain pure strings (`string | undefined`). When `resolve-url` is supplied:
+   - **With an initial short-lived URL**: the initial URL renders immediately with zero extra requests, and automatically runs a **single** `resolveUrl({ src, action: 'thumbnail' | 'preview' })` refresh only if loading fails (e.g. HTTP 403 expiration) before falling back to `fallback-src` or error state.
+   - **Without an initial URL (key-only model)**: calls `resolveUrl({ src: undefined, action: 'thumbnail' })` on mount (or upon entering the viewport when `lazy` is enabled).
+   - **Preview open, session reuse & download**: opening preview resolves `action: 'preview'` and automatically reuses the resolved URL across repeated close/reopen cycles while the source remains unchanged (hitting the browser image cache with zero redundant requests), retrying `resolveUrl` once only if the preview `<img>` later fails (e.g. 403 expiration); clicking the toolbar download button resolves `action: 'download'` in real time. In child-collection mode, `ImagePreviewGroup` prefers each child `Image`'s own `resolve-url` / `before-download` before falling back to group props; `previewImage` consistently passes a 0-based `index` (`0` for single-image calls).
+2. **Async `before-download` guard vs. post-action `download` notification**:
+   - `before-download` receives the resolved `{ url }` (`{ url, index }` on `ImagePreviewGroup` and `previewImage`) and may return `boolean | void | Promise<boolean | void>`. While a Promise is pending, the download action automatically locks against duplicate clicks; returning `false` or rejecting cancels the built-in `<a download>` and **suppresses** the `download` event (ideal for custom `fetch` Blob or JSBridge download takeovers).
+   - `download` fires strictly after the guard allows the download as a pure notification event whose return value is ignored, dedicated to state sync and clean analytics.
+   - **Cross-origin `<a download>` pitfall note**: Browsers ignore the `download` attribute on cross-origin URLs unless the image server responds with `Content-Disposition: attachment`, falling back to opening the URL in a new tab (built-in programmatic downloads set `target="_blank"` and `rel="noopener noreferrer"` so the current page is never navigated away). When the storage server omits `Content-Disposition: attachment`, fetch a `Blob` inside `before-download`, save via a temporary Object URL, and return `false`.
 
 ## CSS Variables
 

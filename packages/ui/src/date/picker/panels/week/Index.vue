@@ -15,7 +15,7 @@ import { defineComponent, PropType } from 'vue'
 import type { Dayjs } from 'dayjs'
 import { methods } from '../../../../_utils/date'
 import { createNamespace } from '../../../../_utils/global-config'
-import { useI18n } from '../../../../locale'
+import { useI18n } from '../../../../locale/runtime'
 import { IsSameTime, WeekStart } from '../../types'
 import DatePanel from '../date/Index.vue'
 

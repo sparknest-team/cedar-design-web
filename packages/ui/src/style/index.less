@@ -16,6 +16,11 @@
   }
 }
 
+// Low specificity preserves explicit component/app font overrides.
+:where([class^='c-'], [class*=' c-']) {
+  font-family: var(--c-sys-font-family, inherit);
+}
+
 /* 焦点视觉：鼠标点击不显示轮廓，键盘操作显示可见焦点环。
    有自有状态遮罩层的组件（button / tabs / field 等）可在此之上覆盖为更精细的效果。 */
 [class^='c-']:focus:not(:focus-visible),
@@ -25,8 +30,8 @@
 
 [class^='c-']:focus-visible,
 [class*=' c-']:focus-visible {
-  outline: 2px solid var(--c-sys-color-action-primary);
+  outline: var(--c-sys-focus-ring-width, 2px) solid var(--c-sys-focus-ring-color, var(--c-sys-color-action-primary));
   /* 环画在控件外侧：outline 不参与布局，外扩不会挤动内容。
      全宽且在可滚动/裁剪容器内的元素（nav-menu 等）按需覆盖为 inset。 */
-  outline-offset: 2px;
+  outline-offset: var(--c-sys-focus-ring-offset, 2px);
 }

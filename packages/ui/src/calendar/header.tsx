@@ -6,7 +6,8 @@ import { getNow } from '../_utils/date'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isArray } from '../_utils/is'
 import Button from '../button'
-import { useI18n } from '../locale'
+import { datePickerDefaultLocale } from '../locale/defaults/date-picker'
+import { useI18n } from '../locale/runtime'
 import Radio from '../radio'
 import Select from '../select'
 
@@ -77,7 +78,7 @@ export default defineComponent({
     // } = toRefs(props);
     // const getKeyboardEvents = useKeyboardEvent();
     const prefixCls = getPrefixCls('calendar')
-    const { t } = useI18n()
+    const { t } = useI18n(datePickerDefaultLocale)
     const modesOptions = computed(() =>
       isArray(props.modes)
         ? props.modes.map((m) => ({

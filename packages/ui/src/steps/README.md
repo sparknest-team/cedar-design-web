@@ -97,13 +97,13 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 
 设置`changeable`开启点击切换步骤。
 
-当前步骤由从 1 开始的序号决定。即使状态为 error，该步骤仍是当前项。
+当前步骤由从 0 开始的索引决定（默认节点圆圈仍按 `index + 1` 从 1 开始展示）。即使状态为 error，该步骤仍是当前项。
 
 <demo src="./__demos__/changeable.vue"></demo>
 
 ## API
 
-主值使用普通 `v-model`：`modelValue` 表示当前步骤序号，从 1 开始。`defaultValue` 仅在创建时初始化非受控状态，之后修改不会重置当前值；初始化不触发 `update:modelValue`。提供 `modelValue` 时由父级控制，以受控值为准。
+主值使用普通 `v-model`：`modelValue` 表示当前步骤索引，从 0 开始。`defaultValue` 仅在创建时初始化非受控状态，之后修改不会重置当前值；初始化不触发 `update:modelValue`。提供 `modelValue` 时由父级控制，以受控值为准。
 
 ### Steps Props
 
@@ -112,21 +112,21 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 | type                 | 步骤条的类型             | `'default'` \| `'arrow'` \| `'dot'` \| `'navigation'` | `'default'`    |
 | orientation            | 步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向 | `'horizontal'` \| `'vertical'`                        | `'horizontal'` |
 | content-placement    | 正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right | `'right'` \| `'bottom'`                               | `'right'`      |
-| model-value(**v-model**) | 当前步骤数               | `number`                                              | `-`            |
-| default-value      | 默认的步骤数(非受控状态) | `number`                                              | `1`            |
+| model-value(**v-model**) | 当前步骤索引，从 0 开始  | `number`                                              | `-`            |
+| default-value      | 默认的步骤索引（非受控状态，从 0 开始） | `number`                                 | `0`            |
 | status               | 当前步骤状态             | `'wait'` \| `'process'` \| `'finish'` \| `'error'`    | `'process'`    |
 | show-line            | 是否显示连接线           | `boolean`                                             | `true`         |
 | size                 | 步骤条尺寸               | `'sm'` \| `'md'`                                     | `'md'`         |
 | changeable           | 是否可以点击切换步骤     | `boolean`                                             | `false`        |
 
-步骤值采用非负安全整数：0 时自动状态均为等待，大于步骤数时自动状态均为完成，单项 status 仍可覆盖；无效数值在开发环境提示并按 1 展示。arrow 类型不渲染 node 插槽，dot 类型不渲染 icon 插槽；默认槽中的文本和原生装饰节点不占步骤编号。
+步骤值采用 `>= -1` 的安全整数：`-1` 时自动状态均为等待，大于或等于步骤总数时自动状态均为完成，单项 status 仍可覆盖；无效数值在开发环境提示并按 0 展示。arrow 类型不渲染 node 插槽，dot 类型不渲染 icon 插槽；默认槽中的文本和原生装饰节点不占步骤索引。
 
 ### Steps Events
 
 | 事件名              | 说明                           | 参数                         |
 | ------------------- | ------------------------------ | ---------------------------- |
-| change              | 步骤数发生改变时触发（需开启 `changeable`） | current:`number`<br/>previous:`number`<br/>ev:`Event` |
-| update:modelValue      | `v-model` 同步         | step:`number`                |
+| change              | 步骤索引发生改变时触发（需开启 `changeable`） | index:`number`<br/>previousIndex:`number`<br/>ev:`Event` |
+| update:modelValue      | `v-model` 同步         | index:`number`               |
 
 ### Steps Slots
 

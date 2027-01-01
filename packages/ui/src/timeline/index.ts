@@ -1,11 +1,17 @@
 import { withInstall } from '../_utils/global-config'
-import _Timeline from './timeline'
 import _TimelineItem from './Item.vue'
 import { timelineProps } from './props'
+import _Timeline from './timeline'
 
-const Timeline: import('../_utils/global-config').ComponentWithInstall<typeof _Timeline & { Item: typeof _TimelineItem }> = withInstall(_Timeline, Object.assign(_Timeline, {
-  Item: _TimelineItem,
-}), { components: [_Timeline, _TimelineItem] })
+const Timeline: import('../_utils/global-config').ComponentWithInstall<
+  typeof _Timeline & { Item: typeof _TimelineItem }
+> = withInstall(
+  _Timeline,
+  Object.assign(_Timeline, {
+    Item: _TimelineItem,
+  }),
+  { components: [_Timeline, _TimelineItem] },
+)
 
 export type TimelineInstance = InstanceType<typeof _Timeline>
 export type TimelineItemInstance = InstanceType<typeof _TimelineItem>
@@ -20,9 +26,11 @@ export { Timeline }
 export { timelineProps }
 
 export default Timeline
-export type TimelineProps = import('../_utils/public-props').CompatiblePublicProps<typeof import('./props').timelineProps>
+export type TimelineProps = import('../_utils/public-props').CompatiblePublicProps<
+  typeof import('./props').timelineProps
+>
 
-export type { TimelineItemContentPlacement, ModeType as TimelineMode, LabelPositionType as TimelineLabelPosition, DotType as TimelineDotType, LineType as TimelineLineType } from './types'
+export type { TimelineItemContentPlacement } from './types'
 export type TimelineItemProps = InstanceType<typeof _TimelineItem>['$props']
 export interface TimelineSlots {
   default?: () => import('vue').VNodeChild

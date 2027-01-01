@@ -600,8 +600,8 @@ const proposal = splitSchedulerRecurrence(
 **保存钩子：**通过 `before-transaction` 原子保存单条、批量、撤销和重做操作。仅配置 `before-change` 时只能处理单条操作，批量事务会返回 `transaction-hook-required`。服务端仍需使用数据库事务保证保存的一致性。
 
 ```ts
-import type { SchedulerBeforeTransaction } from "@cedar-design/ui-vue";
-const beforeTransaction: SchedulerBeforeTransaction = async (context) => {
+import type { SchedulerProps } from "@cedar-design/ui-vue";
+const beforeTransaction: NonNullable<SchedulerProps["beforeTransaction"]> = async (context) => {
   // 在这里向业务后端提交整个 context.changes；失败抛错或返回 false。
   // 后端应对整批变更校验版本、权限和最终资源占用，再原子保存。
 };
@@ -656,8 +656,8 @@ const beforeTransaction: SchedulerBeforeTransaction = async (context) => {
 
 ```ts
 import type {
+  SchedulerProps,
   SchedulerRequestResources,
-  SchedulerResolveResources,
 } from "@cedar-design/ui-vue";
 
 const requestResources: SchedulerRequestResources = async ({
@@ -679,7 +679,7 @@ const requestResources: SchedulerRequestResources = async ({
   };
 };
 
-const resolveResources: SchedulerResolveResources = async (ids, { signal }) => {
+const resolveResources: NonNullable<SchedulerProps["resolveResources"]> = async (ids, { signal }) => {
   const response = await fetch("/api/devices/by-ids", {
     method: "POST",
     signal,
@@ -826,7 +826,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | resources                  | 当前可见资源行/列及本地选项，不要求全量目录                             | SchedulerResource[]                             | []           |
 | resource-label             | 资源字段名称，如设备、会议室                                            | string                                          | 语言包“资源” |
 | request-resources          | 按关键词和游标查询候选资源                                              | SchedulerRequestResources                       | —            |
-| resolve-resources          | 按 ID 批量补全名称                                                      | SchedulerResolveResources                       | —            |
+| resolve-resources          | 按 ID 批量补全名称                                                      | `(ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] \| Promise<SchedulerResource[]>` | —            |
 | modes                      | 允许切换的视图                                                          | SchedulerMode[]<br>`SchedulerMode: 'month' \| 'week' \| 'day' \| 'agenda' \| 'resource-day' \| 'resource-timeline'` | 全部六种     |
 | first-day-of-week          | 周起始，0 周日至 6 周六                                                 | number                                          | 1            |
 | start-hour                 | 时间网格起始小时，0–23                                                  | number                                          | 8            |
@@ -854,13 +854,13 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | show-sidebar               | 显示筛选和未排期列表                                                    | boolean                                         | true         |
 | allow-overlap              | 允许同资源时间重叠                                                      | boolean                                         | true         |
 | editable                   | 启用内置编辑器；false 通过 editor-request 接管                          | boolean                                         | true         |
-| before-change              | 返回 false 取消；异步拦截、保存接口                                     | SchedulerBeforeChange / SchedulerBeforeChange[] | —            |
+| before-change              | 返回 false 取消；异步拦截、保存接口                                     | `SchedulerProps['beforeChange']`                | —            |
 | selectable | 启用多选操作 | boolean | false |
 | selected-keys | 受控选中日程 ID，支持 v-model:selected-keys；共享日程只计一次 | string[] | `undefined` |
 | default-selected-keys | 非受控初始选中日程 ID；共享日程只计一次 | string[] | `[]` |
 | history | 对已接受的变更启用撤销与重做 | boolean | false |
 | history-limit | 历史记录数量，正整数；无效值回退 20 | number | 20 |
-| before-transaction | 事务保存守卫，设置后替代 before-change | SchedulerBeforeTransaction / SchedulerBeforeTransaction[] | — |
+| before-transaction | 事务保存守卫，设置后替代 before-change | `SchedulerProps['beforeTransaction']` | — |
 | working-hours | 每周工作时间；省略不限制，空数组禁止定时日程 | SchedulerWorkingHours[] | — |
 | date-working-hours | 按日期覆盖工作时间 | SchedulerDateWorkingHours[] | [] |
 | disabled-ranges | 禁用时间区间，可限定资源 | SchedulerDisabledRange[] | [] |
@@ -940,12 +940,9 @@ import type {
   SchedulerResource,
   SchedulerChange,
   SchedulerChangeContext,
-  SchedulerBeforeChange,
-  SchedulerBeforeTransaction,
   SchedulerTransactionContext,
   SchedulerEventTemplate,
   SchedulerRequestResources,
-  SchedulerResolveResources,
   SchedulerResourcePage,
   SchedulerResourceQuery,
   SchedulerResourceErrorContext,
@@ -1007,10 +1004,7 @@ interface SchedulerResourcePage {
 type SchedulerRequestResources = (
   query: SchedulerResourceQuery,
 ) => SchedulerResourcePage | Promise<SchedulerResourcePage>;
-type SchedulerResolveResources = (
-  ids: string[],
-  context: { signal: AbortSignal },
-) => SchedulerResource[] | Promise<SchedulerResource[]>;
+// SchedulerProps['resolveResources']: (ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] | Promise<SchedulerResource[]>
 type SchedulerResourceErrorContext =
   | { type: "search"; query: string; cursor?: string; dimensionId?: string }
   | { type: "resolve"; ids: string[] };

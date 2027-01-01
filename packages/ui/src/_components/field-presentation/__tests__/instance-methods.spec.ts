@@ -1,15 +1,16 @@
 import { defineComponent, h, KeepAlive, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, test } from 'vitest'
+import type { FormFieldEditMode } from '../../../form'
 import Textarea from '../../../textarea'
 import VerificationCode from '../../../verification-code'
-import { fieldEditModeProp, type FieldEditMode } from '../context'
+import { fieldEditModeProp } from '../context'
 import EditorPanel from '../EditorPanel.vue'
 import FieldPresentation from '../FieldPresentation.vue'
 import { fieldPresentationProps } from '../props'
 import { withFieldPresentation } from '../with-field-presentation'
 
-const mode = (fieldEditModeProp.validator('click') ? 'click' : 'popup') as FieldEditMode
+const mode = (fieldEditModeProp.validator('click') ? 'click' : 'popup') as FormFieldEditMode
 const owners: ReturnType<typeof mount>[] = []
 afterEach(() => {
   owners.splice(0).forEach((owner) => owner.unmount())

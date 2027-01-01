@@ -10,17 +10,7 @@ export { NavMenuItem }
 export type NavMenuItemInstance = InstanceType<typeof _NavMenuItem> & import('./item-props').NavMenuItemExpose
 export const _NavMenuItemComponent: typeof NavMenuItem = NavMenuItem
 export { navMenuProps } from './props'
-export type {
-  NavMenuProps,
-  NavMenuKey,
-  NavMenuOption,
-  NavMenuFieldNames,
-  NavMenuContent,
-  NavMenuRenderContext,
-  NavMenuMode,
-  NavMenuPopupLayout,
-  NavMenuExpose,
-} from './types'
+export type { NavMenuProps, NavMenuKey, NavMenuOption, NavMenuFieldNames, NavMenuContent, NavMenuExpose } from './types'
 export const NavMenu: import('../_utils/global-config').ComponentWithInstall<
   typeof _NavMenu & { Item: typeof NavMenuItem }
 > = withInstall(_NavMenu, Object.assign(_NavMenu, { Item: NavMenuItem }), { components: [_NavMenu, _NavMenuItem] })

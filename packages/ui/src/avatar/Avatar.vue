@@ -19,7 +19,7 @@
     @click="handleClick"
   >
     <span ref="contentRef" :class="n(showImage ? 'image' : 'text')" :style="contentStyle">
-      <template v-if="props.imageUrl">
+      <template v-if="hasImageMode">
         <slot v-if="hasError" name="error">
           <img v-if="props.error" :src="props.error" role="img" :alt="props.alt" :style="imageStyle" />
           <span
@@ -33,8 +33,9 @@
         </slot>
         <template v-else>
           <img
+            v-if="activeImageUrl"
             v-show="isLoaded || props.lazy"
-            :src="props.imageUrl"
+            :src="activeImageUrl"
             role="img"
             :alt="props.alt"
             :loading="props.lazy ? 'lazy' : undefined"
@@ -68,6 +69,7 @@ import {
   computed,
   inject,
   nextTick,
+  onBeforeUnmount,
   onMounted,
   onUpdated,
   ref,
@@ -105,12 +107,25 @@ const scale = ref(1)
 const isLoaded = ref(false)
 const hasError = ref(false)
 const slottedImage = ref(false)
+const resolvedImageUrl = ref<string | undefined>()
+let retriedResolve = false
+let resolveGeneration = 0
+let isMounted = false
+let lazyObserver: IntersectionObserver | undefined
+
+function cleanupLazyObserver() {
+  lazyObserver?.disconnect()
+  lazyObserver = undefined
+}
+
+const activeImageUrl = computed(() => resolvedImageUrl.value ?? (props.imageUrl || undefined))
+const hasImageMode = computed(() => Boolean(props.imageUrl || props.resolveUrl))
 
 const mergedShape = computed(() => group?.shape.value ?? props.shape)
 const mergedSize = computed(() => group?.size.value ?? props.size)
 const mergedAutoFixFontSize = computed(() => group?.autoFixFontSize.value ?? props.autoFixFontSize)
 const hasTriggerIcon = computed(() => Boolean(slots['trigger-icon']))
-const showImage = computed(() => Boolean(props.imageUrl) || slottedImage.value)
+const showImage = computed(() => hasImageMode.value || slottedImage.value)
 
 const outerStyle = computed<CSSProperties>(() => {
   const style: CSSProperties = {}
@@ -193,9 +208,78 @@ function handleLoad() {
   emit('load')
 }
 
+function callResolveUrl(src: string | undefined) {
+  try {
+    return Promise.resolve(props.resolveUrl!({ src }))
+  } catch (err) {
+    return Promise.reject(err)
+  }
+}
+
 function handleError() {
+  if (props.resolveUrl && !retriedResolve) {
+    retriedResolve = true
+    const failedSrc = activeImageUrl.value
+    const gen = resolveGeneration
+    callResolveUrl(failedSrc)
+      .then((next) => {
+        if (gen !== resolveGeneration) return
+        if (next && next !== failedSrc) {
+          resolvedImageUrl.value = next
+          return
+        }
+        hasError.value = true
+        emit('error')
+      })
+      .catch(() => {
+        if (gen !== resolveGeneration) return
+        hasError.value = true
+        emit('error')
+      })
+    return
+  }
   hasError.value = true
   emit('error')
+}
+
+function runInitialResolve(gen: number) {
+  if (props.imageUrl || !props.resolveUrl) return
+  callResolveUrl(undefined)
+    .then((next) => {
+      if (gen !== resolveGeneration) return
+      if (next) {
+        resolvedImageUrl.value = next
+      } else {
+        hasError.value = true
+        emit('error')
+      }
+    })
+    .catch(() => {
+      if (gen !== resolveGeneration) return
+      hasError.value = true
+      emit('error')
+    })
+}
+
+function scheduleInitialResolve() {
+  cleanupLazyObserver()
+  if (props.imageUrl || !props.resolveUrl) return
+  const gen = resolveGeneration
+  if (props.lazy && typeof IntersectionObserver !== 'undefined') {
+    const el = itemRef.value
+    if (!el) return
+    lazyObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting || entry.intersectionRatio > 0)) {
+        cleanupLazyObserver()
+        if (gen === resolveGeneration) {
+          runInitialResolve(gen)
+        }
+      }
+    })
+    lazyObserver.observe(el)
+    return
+  }
+  runInitialResolve(gen)
 }
 
 function detectSlottedImage() {
@@ -204,10 +288,17 @@ function detectSlottedImage() {
 }
 
 watch(
-  () => props.imageUrl,
+  () => [props.imageUrl, props.resolveUrl, props.lazy],
   () => {
+    resolveGeneration++
+    retriedResolve = false
+    resolvedImageUrl.value = undefined
+    cleanupLazyObserver()
     resetImage()
     updateScale()
+    if (isMounted) {
+      scheduleInitialResolve()
+    }
   },
 )
 watch(
@@ -239,8 +330,15 @@ useElementResize(
   () => updateScale(),
 )
 onMounted(() => {
+  isMounted = true
+  scheduleInitialResolve()
   detectTriggerControl()
   detectSlottedImage()
   updateScale()
+})
+onBeforeUnmount(() => {
+  isMounted = false
+  resolveGeneration++
+  cleanupLazyObserver()
 })
 </script>

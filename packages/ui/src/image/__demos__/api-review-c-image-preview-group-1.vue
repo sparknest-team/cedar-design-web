@@ -7,7 +7,7 @@ import { ImagePreviewAction as CImagePreviewAction } from '../index'
 import __apiReviewRawConfig from './api-review-c-image-preview-group-1.config.json'
 
 const open = ref(false)
-const current = ref(1)
+const current = ref(0)
 const images = ['/cat.jpg', '/cat2.jpg']
 
 function onAction() {
@@ -30,8 +30,8 @@ function onAction() {
         <template v-if="__apiReview.slotEnabled['close-icon'] !== false" #close-icon>
           <span class="close-icon">×</span>
         </template>
-        <template v-if="__apiReview.slotEnabled['indicator'] !== false" #indicator="{ imageNumber, length }">
-          <span class="indicator">{{ imageNumber }} / {{ length }}</span>
+        <template v-if="__apiReview.slotEnabled['indicator'] !== false" #indicator="{ index, length }">
+          <span class="indicator">{{ index + 1 }} / {{ length }}</span>
         </template>
         <template v-if="__apiReview.slotEnabled['actions'] !== false" #actions>
           <c-image-preview-action name="切换" @click="onAction">+</c-image-preview-action>

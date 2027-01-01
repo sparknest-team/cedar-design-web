@@ -8,7 +8,8 @@ import { useId } from '../_utils/vue-compat'
 import { provideFormErrorDescriptionBoundary, useFormErrorDescription } from '../form/error-description'
 import { useFormItemLabel } from '../form/label-context'
 import { inputGroupKey } from '../input/context'
-import { useI18n } from '../locale'
+import { colorPickerDefaultLocale } from '../locale/defaults/color-picker'
+import { useI18n } from '../locale/runtime'
 import Trigger from '../trigger'
 import Panel from './panel'
 import { colorPickerProps } from './props'
@@ -81,7 +82,7 @@ export default defineComponent({
         return undefined
       return label.id
     })
-    const { t } = useI18n()
+    const { t } = useI18n(colorPickerDefaultLocale)
     const initial = formatInputToHSVA(props.modelValue ?? props.defaultValue ?? '')
     const [alpha, setAlpha] = useState(initial.a)
     const [hsv, setHsv] = useState({ h: initial.h, s: initial.s, v: initial.v })

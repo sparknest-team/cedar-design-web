@@ -2,11 +2,12 @@
 import { ref, useAttrs, useSlots } from 'vue'
 import { createNamespace, getPrefixCls } from '../../_utils/global-config'
 import { useId } from '../../_utils/vue-compat'
-import { useI18n } from '../../locale'
-import { tableCoreProps } from './props'
+import { emptyDefaultLocale } from '../../locale/defaults/empty'
+import { useI18n } from '../../locale/runtime'
 import { useCoreLayout } from '../layout/use-core-layout'
+import { tableCoreProps } from './props'
 import { renderCoreTable } from './render'
-import type { TableCoreExpose, TableCoreColumn, TableCoreData } from './types'
+import type { TableCoreColumn, TableCoreData, TableCoreExpose } from './types'
 
 defineOptions({ name: createNamespace('table-core').name, inheritAttrs: false })
 const props = defineProps(tableCoreProps)
@@ -22,7 +23,7 @@ const table = ref<HTMLTableElement>()
 const layout = useCoreLayout(props, viewport, table, () => attrs.dir)
 const prefix = getPrefixCls('table-core')
 const headerId = `c-table-core-header-${useId()}`
-const { t } = useI18n()
+const { t } = useI18n(emptyDefaultLocale)
 const scrollTo: TableCoreExpose['scrollTo'] = (options) => {
   const element = viewport.value
   if (!element) return
@@ -33,7 +34,19 @@ const scrollTo: TableCoreExpose['scrollTo'] = (options) => {
   }
 }
 defineExpose({ scrollTo })
-const RenderTable = () => renderCoreTable({ props, attrs, slots, emit, layout, viewport, table, prefix, headerId, emptyText: t('empty.description') })
+const RenderTable = () =>
+  renderCoreTable({
+    props,
+    attrs,
+    slots,
+    emit,
+    layout,
+    viewport,
+    table,
+    prefix,
+    headerId,
+    emptyText: t('empty.description'),
+  })
 </script>
 
 <template><RenderTable /></template>

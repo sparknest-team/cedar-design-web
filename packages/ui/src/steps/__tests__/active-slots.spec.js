@@ -6,11 +6,24 @@ import Steps, { Step } from '..'
 test('all step slots keep active tied to modelValue, independently of error status and focus', async () => {
   const contexts = new Map()
   const slots = ['node', 'icon', 'title', 'description', 'default']
-  const wrapper = mount(Steps, { props: { modelValue: 2, status: 'error', changeable: true }, slots: {
-    default: () => slots.map((kind, index) => h(Step, { title: 'Step', description: 'Description' }, {
-      [kind]: ctx => { contexts.set(kind, ctx); return `${kind}:${ctx.active}` },
-    })),
-  } })
+  const wrapper = mount(Steps, {
+    props: { modelValue: 1, status: 'error', changeable: true },
+    slots: {
+      default: () =>
+        slots.map((kind, index) =>
+          h(
+            Step,
+            { title: 'Step', description: 'Description' },
+            {
+              [kind]: (ctx) => {
+                contexts.set(kind, ctx)
+                return `${kind}:${ctx.active}`
+              },
+            },
+          ),
+        ),
+    },
+  })
   try {
     for (const [index, kind] of slots.entries()) {
       expect(contexts.get(kind).active).toBe(index === 1)
@@ -21,9 +34,11 @@ test('all step slots keep active tied to modelValue, independently of error stat
     expect(contexts.get('title').active).toBe(false)
     await wrapper.findAll('[data-step-index]')[2].trigger('click')
     expect(contexts.get('title').active).toBe(false)
-    await wrapper.setProps({ modelValue: 3 })
+    await wrapper.setProps({ modelValue: 2 })
     expect(contexts.get('icon').active).toBe(false)
     expect(contexts.get('title').active).toBe(true)
     expect(contexts.get('title').status).toBe('error')
-  } finally { wrapper.unmount() }
+  } finally {
+    wrapper.unmount()
+  }
 })

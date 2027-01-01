@@ -8,7 +8,8 @@ const Search: import('../_utils/global-config').ComponentWithInstall<WithNativeF
     components: [_Search],
   })
 
-export * from './props'
+export { searchShapes } from './props'
+export type { SearchShape, SearchEditMode, SearchField, SearchProps, SearchResolvedProps } from './props'
 export * from './result'
 
 export type SearchInstance = InstanceType<typeof _Search>

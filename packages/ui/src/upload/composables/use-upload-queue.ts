@@ -27,7 +27,8 @@ export function useUploadQueue(options: {
       }
     })
     options.onUpdateModelValue?.(next)
-    if (revision === currentRevision && (!startedActive || (options.isActive?.() ?? true))) options.onChange?.(next, changed)
+    if (revision === currentRevision && (!startedActive || (options.isActive?.() ?? true)))
+      options.onChange?.(next, changed)
   }
   function append(files: UploadFileItem[]) {
     if (files.length) commit([...mutationList(), ...files], files[0])
@@ -42,12 +43,13 @@ export function useUploadQueue(options: {
   }
   function patch(uid: string, values: Partial<UploadFileItem>) {
     const found = mutationList().find((file) => file.uid === uid)
-    if (!found) return
+    if (!found) return undefined
     const changed = { ...found, ...values }
     commit(
       mutationList().map((file) => (file.uid === uid ? changed : file)),
       changed,
     )
+    return changed
   }
   function remove(file: UploadFileItem) {
     if (mutationList().some((item) => item.uid === file.uid))

@@ -112,7 +112,8 @@ import RenderFunction from '../../../_components/render-function'
 import { createNamespace } from '../../../_utils/global-config'
 import { isFunction } from '../../../_utils/is'
 import { navigateTemporalColumns } from '../../../_utils/temporal-keyboard'
-import { useI18n } from '../../../locale'
+import { datePickerDefaultLocale } from '../../../locale/defaults/date-picker'
+import { useI18n } from '../../../locale/runtime'
 import TimeColumn from '../../../time/picker/TimeColumn.vue'
 import type { TimeListItem } from '../../../time/picker/types'
 import { HeaderIcons, Mode } from '../types'
@@ -189,7 +190,7 @@ export default defineComponent({
   },
   emits: ['label-click', 'header-select'],
   setup(props, { emit }) {
-    const { t } = useI18n()
+    const { t } = useI18n(datePickerDefaultLocale)
     const titleWrapperRef = ref<HTMLElement>()
     const triggerBtnRef = ref<HTMLButtonElement>()
     const popoverOpen = ref(false)

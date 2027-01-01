@@ -1,5 +1,11 @@
 import { createApp, h, nextTick, reactive, ref, type App } from 'vue'
-import type { ImagePreviewExpose, ImagePreviewOptions, ImagePreviewUserOptions } from './api'
+import type {
+  ImageDownloadContext,
+  ImagePreviewExpose,
+  ImagePreviewOptions,
+  ImagePreviewResolveUrlContext,
+  ImagePreviewUserOptions,
+} from './api'
 import ImagePreview from './Preview.vue'
 import ImagePreviewGroup from './PreviewGroup.vue'
 import { normalizePreviewOptions } from './utils/normalizePreviewOptions'
@@ -50,16 +56,31 @@ function previewImage(options: ImagePreviewUserOptions): ImagePreviewExpose | un
     normalized.onClosed?.()
   }
   const { images } = normalized
+  const isGroup = images.length > 1
   const reactiveOptions = reactive({ ...normalized, src: images[0], open: true })
   singletonOptions = reactiveOptions as unknown as ImagePreviewOptions
   const componentRef = ref<any>()
-  const component = images.length > 1 ? ImagePreviewGroup : ImagePreview
+  const component = isGroup ? ImagePreviewGroup : ImagePreview
   const host = document.createElement('div')
   document.body.appendChild(host)
   const app = createApp({
     setup: () => () =>
       h(component as any, {
         ...reactiveOptions,
+        ...(isGroup
+          ? {}
+          : {
+              resolveUrl: normalized.resolveUrl
+                ? (ctx: ImagePreviewResolveUrlContext) => normalized.resolveUrl!({ ...ctx, index: 0 })
+                : undefined,
+              beforeDownload: normalized.beforeDownload
+                ? (ctx: ImageDownloadContext) => normalized.beforeDownload!({ ...ctx, index: 0 })
+                : undefined,
+              onDownload: normalized.onDownload
+                ? (ctx: ImageDownloadContext) => normalized.onDownload!({ ...ctx, index: 0 })
+                : undefined,
+              onLongPress: normalized.onLongPress ? () => normalized.onLongPress!(0) : undefined,
+            }),
         ref: componentRef,
         'onUpdate:open': (open: boolean) => {
           reactiveOptions.open = open
@@ -86,12 +107,12 @@ function previewImage(options: ImagePreviewUserOptions): ImagePreviewExpose | un
 
   const call = (method: string, ...args: unknown[]) => componentRef.value?.[method]?.(...args)
   const handle: ImagePreviewExpose = {
-    open: (imageNumber) => call('open', imageNumber),
+    open: (index) => call('open', index),
     close: () => call('close'),
     reset: () => call('reset'),
     prev: () => call('prev'),
     next: () => call('next'),
-    to: (imageNumber) => call('to', imageNumber),
+    to: (index) => call('to', index),
     zoomTo: (scale) => call('zoomTo', scale),
     zoomIn: () => call('zoomIn'),
     zoomOut: () => call('zoomOut'),

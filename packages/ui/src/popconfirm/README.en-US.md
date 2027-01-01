@@ -70,8 +70,8 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 | arrow-class            | Arrow class                                                                                                                                                                                                        | `ClassName`                                                                                                                                                          |   `-`    |
 | arrow-style            | Arrow style                                                                                                                                                                                                        | `CSSProperties`                                                                                                                                                      |   `-`    |
 | popup-container        | Portal container                                                                                                                                                                                                   | `string \| HTMLElement \| false`                                                                                                                                     |   `-`    |
-| `before-confirm`       | Return a boolean/Promise or call done; the first completion wins                                                                                                                                                   | `PopconfirmBeforeConfirm`                                                                                                                                            |    —     |
-| `before-cancel`        | Return a boolean/Promise or call done; the first completion wins                                                                                                                                                   | `PopconfirmBeforeCancel`                                                                                                                                             |    —     |
+| `before-confirm`       | Return a boolean/Promise or call done; the first completion wins                                                                                                                                                   | `PopconfirmProps['beforeConfirm']`                                                                                                                                   |    —     |
+| `before-cancel`        | Return a boolean/Promise or call done; the first completion wins                                                                                                                                                   | `PopconfirmProps['beforeCancel']`                                                                                                                                    |    —     |
 
 ### Popconfirm Events
 
@@ -85,12 +85,12 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 
 ### Popconfirm Slots
 
-| Slot      |                      Description                       | Prop                |
-| --------- | :----------------------------------------------------: | ------------------- |
-| default   | Reference element that triggers the confirmation popup | -                   |
-| reference |               Explicit native reference                | `{ bindReference }` |
-| icon      |                          Icon                          | -                   |
-| content   |                        Content                         | -                   |
+| Slot      |                    Description                    | Prop                |
+| --------- | :-----------------------------------------------: | ------------------- |
+| default   | Trigger element that opens the confirmation popup | -                   |
+| reference |             Explicit native reference             | `{ bindReference }` |
+| icon      |                       Icon                        | -                   |
+| content   |                      Content                      | -                   |
 
 For a nested button or a multi-root component, use `#reference="{ bindReference }"` and place `v-bind="bindReference()"` on one native reference element. Pass its own attributes to `bindReference(attrs)` to merge description IDs during server rendering.
 

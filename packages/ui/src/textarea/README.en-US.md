@@ -138,7 +138,7 @@ Native textarea uses `autocomplete="off"`, matching Input and Maple; forwarded n
 | read-pretty     | Reading presentation; inherits FormItem/Form                                                                                                                                                     | `boolean`                                           | `undefined`                                                      |
 | empty-values    | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en/guide/empty-values/)                   | `readonly unknown[]`                                | Inherited component-family policy                                |
 | empty-text      | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.                                           | `string`                                            | `'-'`                                                            |
-| before-commit   | Deferred save approval: (payload, done, context)                                                                                                                                                 | `BeforeFieldCommit`                                 | `undefined`                                                      |
+| before-commit   | Deferred save approval: (payload, done, context)                                                                                                                                                 | `FormBeforeFieldCommit`                             | `undefined`                                                      |
 | open            | Controlled editor visibility in deferred modes                                                                                                                                                   | `boolean`                                           | `undefined`                                                      |
 | default-open    | Uncontrolled initial editor visibility; creation-only                                                                                                                                            | `boolean`                                           | `false`                                                          |
 | popup-container | Deferred editor portal target; false renders in place                                                                                                                                            | `PopupContainer`                                    | `undefined`                                                      |
@@ -178,12 +178,12 @@ Deferred `change` preserves the real confirmation event when available (for exam
 
 Call `focus()` to open and focus an editable field. `blur()` clears focus.
 
-| Method      | Description                              | Arguments                             |
-| ----------- | ---------------------------------------- | ------------------------------------- |
-| focus       | Focus the mounted editor                 | `focus(options?: FocusOptions): void` |
-| blur        | Blur the mounted editor                  | `blur(): void`                        |
-| select      | Select all text in the mounted editor    | `select(): void`                      |
-| textareaRef | Reference to the mounted native textarea | `HTMLTextAreaElement \| undefined`    |
+| Method      | Description                           | Arguments                             |
+| ----------- | ------------------------------------- | ------------------------------------- |
+| focus       | Focus the mounted editor              | `focus(options?: FocusOptions): void` |
+| blur        | Blur the mounted editor               | `blur(): void`                        |
+| select      | Select all text in the mounted editor | `select(): void`                      |
+| textareaRef | Mounted native textarea element       | `HTMLTextAreaElement \| undefined`    |
 
 ## Types
 

@@ -10,7 +10,7 @@ const Switch: import('../_utils/global-config').ComponentWithInstall<typeof _Swi
 
 export type SwitchInstance = InstanceType<typeof _Switch>
 export { switchProps, switchShapes, switchVariants }
-export type { SwitchBeforeChange, SwitchProps, SwitchShape, SwitchValue, SwitchVariant, SwitchSize } from './props'
+export type { SwitchProps, SwitchShape, SwitchValue, SwitchVariant, SwitchSize } from './props'
 export { Switch }
 export const _SwitchComponent: typeof Switch = Switch
 

@@ -1,7 +1,8 @@
 import { defineComponent, PropType } from 'vue'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import InputNumber from '../input-number'
-import { useI18n } from '../locale'
+import { colorPickerDefaultLocale } from '../locale/defaults/color-picker'
+import { useI18n } from '../locale/runtime'
 
 const { name } = createNamespace('input-alpha')
 
@@ -17,7 +18,7 @@ export default defineComponent({
   },
   setup(props) {
     const prefixCls = getPrefixCls('color-picker')
-    const { t } = useI18n()
+    const { t } = useI18n(colorPickerDefaultLocale)
 
     return () => (
       <InputNumber

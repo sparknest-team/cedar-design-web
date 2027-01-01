@@ -1,44 +1,59 @@
-import { withInstall } from '../_utils/global-config'
+import { withInstall, type ComponentWithInstall } from '../_utils/global-config'
+import { mapRuntimeDefaults, mapSelectRuntimeDefaults, updateMapRuntimeDefaults } from './composables/defaults'
 import _Map from './map'
 import _MapSelect from './map-select'
 import { mapProps, mapSelectProps } from './props'
 
-const Map: import('../_utils/global-config').ComponentWithInstall<typeof _Map & { Select: typeof _MapSelect }> =
-  withInstall(
-    _Map,
-    Object.assign(_Map, {
-      Select: _MapSelect,
-    }),
-    { components: [_Map, _MapSelect] },
-  )
+const MapSelect: ComponentWithInstall<typeof _MapSelect> = withInstall(_MapSelect)
 
-export type MapInstance = InstanceType<typeof _Map>
-export type MapSelectInstance = InstanceType<typeof _MapSelect>
-export type {
-  MapProps,
-  MapSelectProps,
-  MapFetch,
-  MapGeocoderHandler,
-  MapGeocoderResult,
-  MapModelValue,
-  MapPoiKeys,
-} from './props'
+const Map: ComponentWithInstall<
+  typeof _Map & {
+    Select: typeof MapSelect
+  }
+> = withInstall(
+  _Map,
+  Object.assign(_Map, {
+    Select: MapSelect,
+  }),
+  {
+    components: [_Map, MapSelect],
+  },
+)
+
+const baseMapSetPropsDefaults = Map.setPropsDefaults.bind(Map)
+Map.setPropsDefaults = (defaults: Record<string, any>) => {
+  baseMapSetPropsDefaults(defaults)
+  updateMapRuntimeDefaults(mapRuntimeDefaults, defaults, mapProps)
+}
+
+const baseMapSelectSetPropsDefaults = MapSelect.setPropsDefaults.bind(MapSelect)
+MapSelect.setPropsDefaults = (defaults: Record<string, any>) => {
+  baseMapSelectSetPropsDefaults(defaults)
+  updateMapRuntimeDefaults(mapSelectRuntimeDefaults, defaults, mapSelectProps)
+}
+
+export type MapInstance = InstanceType<typeof _Map> & import('./types').MapExpose
+export type MapSelectInstance = InstanceType<typeof _MapSelect> & import('./types').MapSelectExpose
+
+export type { MapFieldNames, MapPoiKey, MapProps, MapSelectPopupProps, MapSelectProps } from './props'
 export type { MapEmits, MapSelectEmits } from './emits'
 export type {
-  MapSdk,
-  MapSdkLngLat,
-  MapSdkMap,
-  MapSdkMapOptions,
-  MapSdkSearchCompletion,
-  MapSdkSearchOptions,
-  MapSdkSearchService,
-} from './sdk'
+  MapExpose,
+  MapLoadErrorSource,
+  MapPhase,
+  MapSelectExpose,
+  MapSelectReadSlotProps,
+  MapSelectSlots,
+  MapStatus,
+  MapSuggestion,
+  MapValue,
+} from './types'
 
 export { mapProps, mapSelectProps }
-export { Map }
-export { _MapSelect as MapSelect }
+export { Map, MapSelect }
+export { createAdcodeResolver } from '@sparknest/map-core'
 
 export const _MapComponent: typeof Map = Map
-export const _MapSelectComponent: typeof _MapSelect = _MapSelect
+export const _MapSelectComponent: typeof MapSelect = MapSelect
 
 export default Map

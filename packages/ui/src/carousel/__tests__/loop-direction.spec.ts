@@ -5,7 +5,11 @@ import Carousel, { CarouselItem } from '..'
 import type { CarouselExpose } from '../types'
 
 afterEach(() => vi.restoreAllMocks())
-for (const [direction, orientation] of [['ltr', 'horizontal'], ['rtl', 'horizontal'], ['rtl', 'vertical']] as const) {
+for (const [direction, orientation] of [
+  ['ltr', 'horizontal'],
+  ['rtl', 'horizontal'],
+  ['rtl', 'vertical'],
+] as const) {
   it(`${direction} ${orientation}: consecutive loop moves retain their animation`, async () => {
     const host = document.createElement('div')
     host.dir = direction
@@ -23,9 +27,12 @@ for (const [direction, orientation] of [['ltr', 'horizontal'], ['rtl', 'horizont
       const distance = Number(/translate[XY]\((-?[\d.]+)px\)/.exec(transform)?.[1] ?? 0)
       return new Proxy(style, {
         get(target, property) {
-          if (property === 'transform') { matrixReads++; return orientation === 'vertical'
-            ? `matrix(1, 0, 0, 1, 0, ${distance})`
-            : `matrix(1, 0, 0, 1, ${distance}, 0)` }
+          if (property === 'transform') {
+            matrixReads++
+            return orientation === 'vertical'
+              ? `matrix(1, 0, 0, 1, 0, ${distance})`
+              : `matrix(1, 0, 0, 1, ${distance}, 0)`
+          }
           if (property === 'transitionDuration') return '0.2s'
           const value = Reflect.get(target, property, target)
           return typeof value === 'function' ? value.bind(target) : value
@@ -34,19 +41,21 @@ for (const [direction, orientation] of [['ltr', 'horizontal'], ['rtl', 'horizont
     })
     const wrapper = mount(Carousel, {
       attachTo: host,
-      props: { defaultValue: 2, loop: true, orientation, height: 200 },
-      slots: { default: () => ['one', 'two', 'three'].map(label => h(CarouselItem, {}, () => label)) },
+      props: { defaultValue: 1, loop: true, orientation, height: 200 },
+      slots: { default: () => ['one', 'two', 'three'].map((label) => h(CarouselItem, {}, () => label)) },
     })
     try {
       await nextTick()
       await nextTick()
-      ;(wrapper.vm as unknown as CarouselExpose).to(3)
+      ;(wrapper.vm as unknown as CarouselExpose).to(2)
       await nextTick()
       const track = wrapper.get('.c-carousel__track').element as HTMLElement
       expect(matrixReads).toBeGreaterThan(0)
       expect(track.style.transitionDuration).not.toBe('0ms')
-      expect(track.style.transform).toBe(`translate${orientation === 'vertical' ? 'Y' : 'X'}(${direction === 'rtl' && orientation === 'horizontal' ? 400 : -400}px)`)
-      expect(wrapper.emitted('change')?.at(-1)).toEqual([3, 2, true])
+      expect(track.style.transform).toBe(
+        `translate${orientation === 'vertical' ? 'Y' : 'X'}(${direction === 'rtl' && orientation === 'horizontal' ? 400 : -400}px)`,
+      )
+      expect(wrapper.emitted('change')?.at(-1)).toEqual([2, 1, true])
     } finally {
       wrapper.unmount()
       host.remove()

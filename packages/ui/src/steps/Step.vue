@@ -1,5 +1,12 @@
 <template>
-  <div :role="changeable ? 'button' : 'listitem'" :aria-disabled="changeable ? disabled : undefined" :aria-current="active ? 'step' : undefined" :class="cls" @click="handleClick" @keydown="handleKeydown">
+  <div
+    :role="changeable ? 'button' : 'listitem'"
+    :aria-disabled="changeable ? disabled : undefined"
+    :aria-current="active ? 'step' : undefined"
+    :class="cls"
+    @click="handleClick"
+    @keydown="handleKeydown"
+  >
     <div v-if="showTail" :class="`${prefixCls}-tail`" />
     <div v-if="type !== 'arrow'" :class="`${prefixCls}-node`">
       <slot name="node" v-bind="slotScope">
@@ -9,7 +16,7 @@
             <icon-check v-else-if="computedStatus === 'finish'" />
             <component :is="errorIcon" v-else-if="computedStatus === 'error' && errorIcon" />
             <icon-close v-else-if="computedStatus === 'error'" />
-            <template v-else>{{ internalIndex }}</template>
+            <template v-else>{{ internalIndex + 1 }}</template>
           </slot>
         </div>
       </slot>
@@ -29,9 +36,9 @@
 
 <script lang="ts">
 import { computed, defineComponent, inject } from 'vue'
-import { IconCheck, IconClose } from './platform'
 import { createNamespace } from '../_utils/global-config'
 import { stepsInjectionKey } from './context'
+import { IconCheck, IconClose } from './platform'
 import { stepProps } from './props'
 
 const { name } = createNamespace('step')
@@ -45,10 +52,14 @@ export default defineComponent({
     const steps = inject(stepsInjectionKey)
     const prefixCls = `${stepsNamespace.n()}-item`
     const iconCls = `${stepsNamespace.n()}-icon`
-    const computedStatus = computed(() => steps?.getStatus(props.internalIndex, props.status) ?? props.status ?? 'process')
+    const computedStatus = computed(
+      () => steps?.getStatus(props.internalIndex, props.status) ?? props.status ?? 'process',
+    )
     const active = computed(() => props.internalIndex === steps?.current.value)
-    const showTail = computed(
-      () => Boolean(steps?.showLine.value && (steps.contentPlacement.value === 'bottom' || steps.orientation.value === 'vertical')),
+    const showTail = computed(() =>
+      Boolean(
+        steps?.showLine.value && (steps.contentPlacement.value === 'bottom' || steps.orientation.value === 'vertical'),
+      ),
     )
     const slotScope = computed(() => ({
       index: props.internalIndex,
@@ -75,7 +86,11 @@ export default defineComponent({
       disabled: computed(() => props.disabled),
       active,
       handleKeydown: (event: KeyboardEvent) => {
-        if (event.target === event.currentTarget && steps?.changeable.value && (event.key === 'Enter' || event.key === ' ')) {
+        if (
+          event.target === event.currentTarget &&
+          steps?.changeable.value &&
+          (event.key === 'Enter' || event.key === ' ')
+        ) {
           event.preventDefault()
           handleClick(event)
         }

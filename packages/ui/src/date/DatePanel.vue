@@ -69,7 +69,8 @@ import { provideRangePanel } from '../_components/picker-field/range-field-conte
 import { useFieldValue } from '../_components/picker-field/use-field-value'
 import { resolveEmptyValue } from '../_utils/empty-value'
 import { createNamespace } from '../_utils/global-config'
-import { useI18n } from '../locale'
+import { datePickerDefaultLocale } from '../locale/defaults/date-picker'
+import { useI18n } from '../locale/runtime'
 import { currentDateValue, provideDateCurrent } from './date-current'
 import { provideDateLocale, scopeDateOptions } from './date-locale'
 import { dateEventPayload, parseDateValue } from './date-value'
@@ -170,7 +171,7 @@ const selection = useDateSelection({
     emit('confirm', value, payload.dates, payload.texts)
   },
 })
-const { t } = useI18n()
+const { t } = useI18n(datePickerDefaultLocale)
 const orderError = computed(() => {
   const draft = selection.draft.value
   if (!isRange.value || !allowReversedRangeDraft.value || !Array.isArray(draft)) return ''

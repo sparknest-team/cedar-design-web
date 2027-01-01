@@ -1,68 +1,55 @@
 <template>
-  <c-theme-provider :theme="currentTheme">
-    <c-space direction="column" fill>
-      <c-space wrap>
-        <c-button status="primary" @click="apply(Themes.default.light)">默认亮色</c-button>
-        <c-button status="primary" @click="apply(Themes.default.dark)">默认暗色</c-button>
-      </c-space>
-
-      <div class="preview c-rounded-md c-p-16">
-        <div class="c-content-primary c-mb-8">主题预览</div>
-        <div class="c-content-tertiary c-mb-16">主色按钮与语义文字会随 ThemeProvider 变化。</div>
-        <c-space>
-          <c-button status="primary">Primary</c-button>
-          <c-button>Default</c-button>
-          <span class="semantic-primary">primary</span>
-          <span class="semantic-success">success</span>
-          <span class="semantic-warning">warning</span>
-        </c-space>
-      </div>
+  <c-space direction="column" fill :size="12">
+    <c-space wrap align="center" :size="12">
+      <c-radio-group v-model="brand" variant="enclosed" size="sm" aria-label="品牌预设">
+        <c-radio value="default">默认青绿</c-radio>
+        <c-radio value="firefly">Firefly 萤火虫</c-radio>
+      </c-radio-group>
+      <c-checkbox v-model="dark">暗色模式</c-checkbox>
     </c-space>
-  </c-theme-provider>
+
+    <c-theme-provider :theme="Themes[brand][mode]" tag="section" class="preset-preview">
+      <div class="preset-title">内置品牌与亮暗预设预览</div>
+      <div class="preset-desc">主行动按钮、辅助操作、选中态与语义文字均随 ThemeProvider 的预设边界自动联动。</div>
+      <c-space wrap align="center" :size="10">
+        <c-button status="primary">主行动</c-button>
+        <c-button status="secondary">次级操作</c-button>
+        <c-button status="tertiary">辅助强调</c-button>
+        <c-tag status="primary" variant="tonal">品牌标签</c-tag>
+        <c-switch v-model="notify" aria-label="开启通知" />
+      </c-space>
+    </c-theme-provider>
+  </c-space>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { Themes, type StyleVars } from '@cedar-design/ui-vue'
+import { computed, ref } from 'vue'
+import { Themes } from '@cedar-design/ui-vue'
 
-const currentTheme = ref<StyleVars>(Themes.default.light)
-
-function apply(theme: StyleVars) {
-  currentTheme.value = theme
-}
+const brand = ref<'default' | 'firefly'>('default')
+const dark = ref(false)
+const notify = ref(true)
+const mode = computed(() => (dark.value ? 'dark' : 'light'))
 </script>
 
 <style scoped>
-.preview {
-  background: var(--c-sys-color-fill-subtle);
+.preset-preview {
+  padding: 16px;
+  border-radius: var(--c-sys-radius-md);
+  color: var(--c-sys-color-content-primary);
+  background: var(--c-sys-color-surface-page);
   border: 1px solid var(--c-sys-color-border-default);
 }
 
-.semantic-primary {
-  color: var(--c-sys-color-action-primary);
+.preset-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--c-sys-color-content-primary);
 }
 
-.semantic-success {
-  color: var(--c-sys-color-status-success);
+.preset-desc {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--c-sys-color-content-secondary);
 }
-
-.semantic-warning {
-  color: var(--c-sys-color-status-warning);
-}
-
-.c-rounded-md {
-  border-radius: 6px;
-}
-.c-p-16 {
-  padding: 16px;
-}
-.c-mb-8 {
-  margin-bottom: 8px;
-}
-.c-mb-16 {
-  margin-bottom: 16px;
-}
-</style>
-<style lang="less">
-@import '../../style/color/index.less';
 </style>

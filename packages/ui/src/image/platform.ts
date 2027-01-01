@@ -10,7 +10,8 @@ import { IconZoomIn } from '@cedar-design/icons-vue/icon-zoom-in'
 import { IconZoomOut } from '@cedar-design/icons-vue/icon-zoom-out'
 import { createNamespace } from '../_utils/global-config'
 import { toSizeUnit } from '../_utils/maple/elements'
-import { useI18n } from '../locale'
+import { imageDefaultLocale } from '../locale/defaults/image'
+import { useI18n } from '../locale/runtime'
 import type { ImagePreviewActionName } from './api'
 
 const Glyph = (char: string) => defineComponent({ setup: () => () => h('span', char) })
@@ -35,7 +36,7 @@ export const DefaultLoader = defineComponent({
   name: 'ImageDefaultLoader',
   setup() {
     const { n } = createNamespace('image')
-    const { t } = useI18n()
+    const { t } = useI18n(imageDefaultLocale)
     return () =>
       h('div', { class: n('loader') }, [
         h('div', { class: n('loader-spin') }, [
@@ -47,22 +48,22 @@ export const DefaultLoader = defineComponent({
 })
 
 export function useActionLabels() {
-  const { t } = useI18n()
+  const { t } = useI18n(imageDefaultLocale)
   return computed<Record<ImagePreviewActionName, string>>(() => ({
-    prev: t('imagePreview.prev') === 'imagePreview.prev' ? 'Previous image' : t('imagePreview.prev'),
-    next: t('imagePreview.next') === 'imagePreview.next' ? 'Next image' : t('imagePreview.next'),
+    prev: t('imagePreview.prev'),
+    next: t('imagePreview.next'),
     fullScreen: t('imagePreview.fullScreen'),
     rotateLeft: t('imagePreview.rotateLeft'),
     rotateRight: t('imagePreview.rotateRight'),
     originalSize: t('imagePreview.originalSize'),
     zoomOut: t('imagePreview.zoomOut'),
     zoomIn: t('imagePreview.zoomIn'),
-    download: t('imagePreview.download') === 'imagePreview.download' ? 'Download image' : t('imagePreview.download'),
-    close: t('imagePreview.close') === 'imagePreview.close' ? 'Close image preview' : t('imagePreview.close'),
+    download: t('imagePreview.download'),
+    close: t('imagePreview.close'),
   }))
 }
 
 export function useImagePreviewLabel() {
-  const { t } = useI18n()
-  return computed(() => { const label = t('image.preview'); return label === 'image.preview' ? 'Preview image' : label })
+  const { t } = useI18n(imageDefaultLocale)
+  return computed(() => t('image.preview'))
 }

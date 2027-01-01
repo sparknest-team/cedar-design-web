@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { PeopleSelectOption, PeopleSelectOptionsLoader } from '@cedar-design/ui-vue'
+import type { PeopleSelectOption, PeopleSelectProps } from '@cedar-design/ui-vue'
+
+type PeopleOptionsLoader = Extract<PeopleSelectProps['options'], (...args: any[]) => any>
 
 const personId = ref<string | null>(null)
 const errorText = ref('')
@@ -11,7 +13,7 @@ const people: readonly PeopleSelectOption[] = [
 ]
 
 // 模拟请求；实际业务应将 signal 传给 fetch 等请求库。
-const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadPeople: PeopleOptionsLoader = async (query, { signal }) => {
   errorText.value = ''
   await new Promise<void>((resolve) => setTimeout(resolve, 400))
   if (signal.aborted) return []

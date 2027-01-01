@@ -319,7 +319,7 @@ All variables are defined in `style/token.less` and support light/dark theme ove
 | resources                  | Currently visible resource rows/columns and local options; a complete directory is unnecessary   | SchedulerResource[]                                                                                                 | []                       |
 | resource-label             | Resource field name, such as equipment or meeting room                                           | string                                                                                                              | Localized resource label |
 | request-resources          | Query resource candidates by keyword and cursor                                                  | SchedulerRequestResources                                                                                           | —                        |
-| resolve-resources          | Batch-resolve resource names by ID                                                               | SchedulerResolveResources                                                                                           | —                        |
+| resolve-resources          | Batch-resolve resource names by ID                                                               | `(ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] \| Promise<SchedulerResource[]>`          | —                        |
 | modes                      | Views available for switching                                                                    | SchedulerMode[]<br>`SchedulerMode: 'month' \| 'week' \| 'day' \| 'agenda' \| 'resource-day' \| 'resource-timeline'` | All six views            |
 | first-day-of-week          | Week start: 0 Sunday to 6 Saturday                                                               | number                                                                                                              | 1                        |
 | start-hour                 | Time-grid start hour, 0–23                                                                       | number                                                                                                              | 8                        |
@@ -347,13 +347,13 @@ All variables are defined in `style/token.less` and support light/dark theme ove
 | show-sidebar               | Show filters and the unscheduled list                                                            | boolean                                                                                                             | true                     |
 | allow-overlap              | Allow overlapping times for the same resource                                                    | boolean                                                                                                             | true                     |
 | editable                   | Enable the built-in editor; false delegates through editor-request                               | boolean                                                                                                             | true                     |
-| before-change              | Return false to cancel; supports asynchronous interception and save APIs                         | SchedulerBeforeChange / SchedulerBeforeChange[]                                                                     | —                        |
+| before-change              | Return false to cancel; supports asynchronous interception and save APIs                         | `SchedulerProps['beforeChange']`                                                                                    | —                        |
 | selectable                 | Enable multi-selection                                                                           | boolean                                                                                                             | false                    |
 | selected-keys              | Controlled selected event IDs; supports v-model:selected-keys; shared events count once          | string[]                                                                                                            | `undefined`              |
 | default-selected-keys      | Initial uncontrolled selected event IDs; shared events count once                                | string[]                                                                                                            | `[]`                     |
 | history                    | Enable undo and redo for accepted changes                                                        | boolean                                                                                                             | false                    |
 | history-limit              | Positive history capacity; invalid values fall back to 20                                        | number                                                                                                              | 20                       |
-| before-transaction         | Transaction guard; replaces before-change when provided                                          | SchedulerBeforeTransaction / SchedulerBeforeTransaction[]                                                           | —                        |
+| before-transaction         | Transaction guard; replaces before-change when provided                                          | `SchedulerProps['beforeTransaction']`                                                                               | —                        |
 | working-hours              | Weekly working hours; omitted means unrestricted, empty forbids timed events                     | SchedulerWorkingHours[]                                                                                             | —                        |
 | date-working-hours         | Date-specific working-hour overrides                                                             | SchedulerDateWorkingHours[]                                                                                         | []                       |
 | disabled-ranges            | Unavailable intervals, optionally scoped to resources                                            | SchedulerDisabledRange[]                                                                                            | []                       |
@@ -426,8 +426,6 @@ import { Scheduler, type SchedulerInstance, type SchedulerProps } from '@cedar-d
 
 ```ts
 import type {
-  SchedulerBeforeChange,
-  SchedulerBeforeTransaction,
   SchedulerChange,
   SchedulerChangeContext,
   SchedulerEditorAction,
@@ -439,7 +437,6 @@ import type {
   SchedulerMode,
   SchedulerProps,
   SchedulerRequestResources,
-  SchedulerResolveResources,
   SchedulerResource,
   SchedulerResourceErrorContext,
   SchedulerResourcePage,
@@ -500,10 +497,7 @@ interface SchedulerResourcePage {
 type SchedulerRequestResources = (
   query: SchedulerResourceQuery,
 ) => SchedulerResourcePage | Promise<SchedulerResourcePage>
-type SchedulerResolveResources = (
-  ids: string[],
-  context: { signal: AbortSignal },
-) => SchedulerResource[] | Promise<SchedulerResource[]>
+// SchedulerProps['resolveResources']: (ids: string[], context: { signal: AbortSignal }) => SchedulerResource[] | Promise<SchedulerResource[]>
 type SchedulerResourceErrorContext =
   { type: 'search'; query: string; cursor?: string; dimensionId?: string } | { type: 'resolve'; ids: string[] }
 

@@ -25,9 +25,7 @@ export type {
   PeopleSelectEmits,
   PeopleSelectExpose,
   PeopleSelectOption,
-  PeopleSelectOptionsLoader,
   PeopleSelectAction,
   PeopleSelectFallbackOption,
-  PeopleSelectRenderActions,
   PeopleSelectActionSlotProps,
 } from './types'

@@ -1,19 +1,28 @@
 {
   "extends": "./tsconfig.contracts.json",
-  "include": [
-    "type-tests/p1-api.ts",
-    "type-tests/p2-api.ts",
-    "type-tests/f07-api.ts",
-    "type-tests/f08-table.tsx"
-  ],
+  "include": ["type-tests/p1-api.ts", "type-tests/p2-api.ts", "type-tests/f07-api.ts", "type-tests/f08-table.tsx"],
   "compilerOptions": {
     "paths": {
-      "@cedar-design/ui-vue": [
-        "./types/index.d.ts"
-      ],
-      "@cedar-design/ui-vue/*": [
-        "./types/*/index.d.ts"
-      ]
+      "@cedar-design/ui-vue": ["./types/index.d.ts"],
+      "@cedar-design/ui-vue/locale/zh-CN": ["./types/locale/lang/zh-cn.d.ts"],
+      "@cedar-design/ui-vue/locale/zh-cn": ["./types/locale/lang/zh-cn.d.ts"],
+      "@cedar-design/ui-vue/locale/lang/zh-cn": ["./types/locale/lang/zh-cn.d.ts"],
+      "@cedar-design/ui-vue/locale/en-US": ["./types/locale/lang/en-us.d.ts"],
+      "@cedar-design/ui-vue/locale/en-us": ["./types/locale/lang/en-us.d.ts"],
+      "@cedar-design/ui-vue/locale/lang/en-us": ["./types/locale/lang/en-us.d.ts"],
+      "@cedar-design/ui-vue/locale/zh-TW": ["./types/locale/lang/zh-tw.d.ts"],
+      "@cedar-design/ui-vue/locale/zh-tw": ["./types/locale/lang/zh-tw.d.ts"],
+      "@cedar-design/ui-vue/locale/lang/zh-tw": ["./types/locale/lang/zh-tw.d.ts"],
+      "@cedar-design/ui-vue/locale/zh-HK": ["./types/locale/lang/zh-hk.d.ts"],
+      "@cedar-design/ui-vue/locale/zh-hk": ["./types/locale/lang/zh-hk.d.ts"],
+      "@cedar-design/ui-vue/locale/lang/zh-hk": ["./types/locale/lang/zh-hk.d.ts"],
+      "@cedar-design/ui-vue/locale/ja-JP": ["./types/locale/lang/ja-jp.d.ts"],
+      "@cedar-design/ui-vue/locale/ja-jp": ["./types/locale/lang/ja-jp.d.ts"],
+      "@cedar-design/ui-vue/locale/lang/ja-jp": ["./types/locale/lang/ja-jp.d.ts"],
+      "@cedar-design/ui-vue/locale/fa-IR": ["./types/locale/lang/fa-ir.d.ts"],
+      "@cedar-design/ui-vue/locale/fa-ir": ["./types/locale/lang/fa-ir.d.ts"],
+      "@cedar-design/ui-vue/locale/lang/fa-ir": ["./types/locale/lang/fa-ir.d.ts"],
+      "@cedar-design/ui-vue/*": ["./types/*/index.d.ts"]
     }
   }
 }

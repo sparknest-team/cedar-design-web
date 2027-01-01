@@ -1,104 +1,213 @@
 import type { CSSProperties, PropType } from 'vue'
+import type { AdcodeResolver, CoordinateSystem, Locator, MapLoaderOptions, MapProvider } from '@sparknest/map-core'
+import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { emptyValueProp } from '../_utils/empty-value'
 import { popupContainerProp } from '../_utils/popup-container'
-import type { MapSdk } from './sdk'
+import { fieldLoadingProps } from '../field-decorator/props'
+import { selectProps } from '../select/props'
+import { DEFAULT_MAP_ZOOM, DEFAULT_SEARCH_DELAY } from './core/config'
+import { DEFAULT_POI_SCOPE } from './core/value-model'
+import type {
+  MapControlsConfig,
+  MapFieldNames,
+  MapGeocoderHandler,
+  MapPoiKey,
+  MapSearchLoader,
+  MapSelectPopupProps,
+  MapValue,
+  MapVendor,
+} from './types'
 
-export type MapPoiKeys = 'longitude' | 'latitude' | 'address' | 'name' | 'adcode' | 'countryCode' | 'city' | 'country'
-export interface MapGeocoderResult {
-  address?: string
-  poi?: string
-  area_code?: string
-  country_code?: string
-  city?: string
-  country?: string
-}
-export type MapGeocoderHandler = (longitude: number, latitude: number) => MapGeocoderResult | Promise<MapGeocoderResult>
-export interface MapFetch {
-  get: (...args: any[]) => any
-  post: (...args: any[]) => any
-}
-export const mapProps = {
-  sdk: Object as PropType<MapSdk>,
-  geocoderUrl: String,
-  geocoderHandler: Function as PropType<MapGeocoderHandler>,
-  isInternational: Boolean,
-  driver: Object,
-  fetch: Object as PropType<MapFetch>,
-  popupContainer: popupContainerProp,
+export const mapSharedOptionalProps = {
+  vendor: {
+    type: String as PropType<MapVendor>,
+    default: undefined,
+  },
+  provider: {
+    type: Object as PropType<MapProvider>,
+    default: undefined,
+  },
+  apiKey: {
+    type: String,
+    default: undefined,
+  },
+  securityJsCode: {
+    type: String,
+    default: undefined,
+  },
+  serviceHost: {
+    type: String,
+    default: undefined,
+  },
+  mapId: {
+    type: String,
+    default: undefined,
+  },
+  sdkUrl: {
+    type: String,
+    default: undefined,
+  },
+  plugins: {
+    type: Array as PropType<string[]>,
+    default: undefined,
+  },
+  language: {
+    type: String,
+    default: undefined,
+  },
+  region: {
+    type: String,
+    default: undefined,
+  },
+  coordinateType: {
+    type: String as PropType<CoordinateSystem>,
+    default: undefined,
+  },
+  adcodeResolver: {
+    type: Function as PropType<AdcodeResolver>,
+    default: undefined,
+  },
+  locator: {
+    type: Function as PropType<Locator>,
+    default: undefined,
+  },
+  loader: {
+    type: Object as PropType<MapLoaderOptions>,
+    default: undefined,
+  },
+  search: {
+    type: Function as PropType<MapSearchLoader>,
+    default: undefined,
+  },
+  geocoder: {
+    type: Function as PropType<MapGeocoderHandler>,
+    default: undefined,
+  },
+  modelValue: {
+    type: Object as PropType<MapValue | null>,
+    default: undefined,
+  },
+  defaultValue: {
+    type: Object as PropType<MapValue | null>,
+    default: undefined,
+  },
+  fields: {
+    type: Array as PropType<readonly MapPoiKey[]>,
+    default: undefined,
+  },
+  fieldNames: {
+    type: Object as PropType<MapFieldNames>,
+    default: undefined,
+  },
+  center: {
+    type: Array as unknown as PropType<[number, number]>,
+    default: undefined,
+  },
+  zoom: {
+    type: Number,
+    default: undefined,
+  },
+  searchDelay: {
+    type: Number,
+    default: undefined,
+  },
+  searchable: {
+    type: Boolean,
+    default: undefined,
+  },
   showName: {
     type: Boolean,
-    default: false,
+    default: undefined,
   },
-  showLocateMeButton: {
+  controls: {
+    type: [Boolean, Object] as PropType<boolean | MapControlsConfig>,
+    default: undefined,
+  },
+  showEditButton: {
     type: Boolean,
-    default: false,
+    default: undefined,
   },
-  showEditAddressButton: {
+  showTips: {
     type: Boolean,
-    default: false,
+    default: undefined,
   },
-  showMapTips: {
+  disabled: {
+    type: Boolean,
+    default: undefined,
+  },
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
+  popupContainer: popupContainerProp,
+}
+
+export const mapProps = {
+  ...mapSharedOptionalProps,
+  vendor: {
+    type: String as PropType<MapVendor>,
+    default: 'amap',
+  },
+  fields: {
+    type: Array as PropType<readonly MapPoiKey[]>,
+    default: () => [...DEFAULT_POI_SCOPE],
+  },
+  zoom: {
+    type: Number,
+    default: DEFAULT_MAP_ZOOM,
+  },
+  searchDelay: {
+    type: Number,
+    default: DEFAULT_SEARCH_DELAY,
+  },
+  searchable: {
     type: Boolean,
     default: true,
   },
-  modelValue: {
-    type: Object,
-    required: true as const,
+  showName: {
+    type: Boolean,
+    default: true,
   },
-  mapType: {
-    type: String as PropType<'amaps' | 'google' | 'qqmaps'>,
-    default: 'qqmaps',
-  },
-  defaultValue: {
-    type: Object as PropType<{
-      [key in MapPoiKeys]?: string | number
-    }>,
-  },
-  enableGisSearch: {
+  showEditButton: {
     type: Boolean,
     default: false,
   },
-  basePath: {
-    type: String,
-    default: '/pe/powerpro',
-  },
-  valueKeyScope: {
-    type: Array as PropType<MapPoiKeys[]>,
-    default: () => ['longitude', 'latitude', 'address', 'name', 'adcode', 'countryCode', 'city', 'country'],
-  },
-  valueKeyAlias: {
-    type: Object as PropType<{
-      [key in MapPoiKeys]?: string
-    }>,
-    default: () => ({
-      longitude: 'longitude',
-      latitude: 'latitude',
-      address: 'address',
-      name: 'name',
-      adcode: 'adcode',
-      countryCode: 'countryCode',
-      city: 'city',
-      country: 'country',
-    }),
+  showTips: {
+    type: Boolean,
+    default: true,
   },
 }
 
 export const mapSelectProps = {
-  ...mapProps,
-  disabled: { type: Boolean, default: false },
-  clearable: { type: Boolean, default: false },
-  mapStyle: { type: Object as PropType<CSSProperties>, default: () => ({ height: '300px' }) },
+  ...mapSharedOptionalProps,
+  ...fieldLoadingProps,
+  ...fieldPresentationProps,
+  emptyValue: emptyValueProp<MapValue | null>(),
+  size: selectProps.size,
+  variant: selectProps.variant,
+  status: selectProps.status,
+  name: {
+    type: String,
+    default: undefined,
+  },
+  placeholder: {
+    type: String,
+    default: undefined,
+  },
+  clearable: {
+    type: Boolean,
+    default: false,
+  },
+  mapStyle: {
+    type: Object as PropType<CSSProperties>,
+    default: () => ({ height: '360px' }),
+  },
+  popupProps: {
+    type: Object as PropType<MapSelectPopupProps>,
+    default: undefined,
+  },
 }
 
+export type { MapFieldNames, MapPoiKey, MapSelectPopupProps } from './types'
 export type MapProps = import('../_utils/public-props').CompatiblePublicProps<typeof mapProps>
 export type MapSelectProps = import('../_utils/public-props').CompatiblePublicProps<typeof mapSelectProps>
-
-export interface MapModelValue {
-  adcode?: string
-  city?: string
-  country?: string
-  countryCode?: string
-  address?: string
-  latitude?: number
-  longitude?: number
-  name?: string
-}

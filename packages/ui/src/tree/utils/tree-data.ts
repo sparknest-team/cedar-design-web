@@ -1,11 +1,11 @@
 import { isFunction, isUndefined } from '../../_utils/is'
 import { omit } from '../../_utils/omit'
-import { Node, TreeCheckableType, TreeFieldNames, TreeNodeData, TreeNodeValue, TreeSelectableType } from '../types'
+import { Node, TreeFieldNames, TreeNodeData, TreeNodeValue, type TreeProps as PublicTreeProps } from '../types'
 
 interface TreeProps {
   fieldNames?: TreeFieldNames
-  selectable: TreeSelectableType
-  checkable: TreeCheckableType
+  selectable: NonNullable<PublicTreeProps['selectable']>
+  checkable: NonNullable<PublicTreeProps['checkable']>
   blockNode: boolean
   showLine: boolean
   loadMore: boolean
@@ -58,7 +58,7 @@ function getEnableResult({
   level,
 }: {
   subEnable: boolean | undefined
-  superEnable: TreeCheckableType | undefined
+  superEnable: PublicTreeProps['checkable']
   isLeaf: boolean
   level: number
   treeNodeData: TreeNodeData

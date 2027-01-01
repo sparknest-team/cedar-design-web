@@ -15,7 +15,7 @@ Cedar organizes colors, typography, spacing, border radius, motion, and z-index 
 
 | Layer | Naming pattern | Responsibility | Application guidance |
 | --- | --- | --- | --- |
-| Foundation / Reference | `--c-gray-*`, `--c-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
+| Foundation / Primitive | `--c-gray-*`, `--c-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
 | System | `--c-sys-{category}-{role}` | Cross-component semantic roles ("where and why it is used") | Override when customizing global or scoped themes |
 | Component | `--c-{component}-...` | Public customization entry points for a single component | **Preferred entry point for component-level styling** |
 | Internal | `--c-internal-{component}-...` | Private node coordination, runtime measurements, and implementation details | Private implementation details; external reliance is unsupported |

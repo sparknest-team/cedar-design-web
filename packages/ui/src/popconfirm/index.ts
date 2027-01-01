@@ -11,7 +11,7 @@ const Popconfirm: import('../_utils/global-config').ComponentWithInstall<typeof 
 )
 
 export type PopconfirmInstance = InstanceType<typeof _Popconfirm>
-export type { PopconfirmBeforeConfirm, PopconfirmProps, PopconfirmStatus, PopconfirmBeforeCancel } from './props'
+export type { PopconfirmProps, PopconfirmStatus } from './props'
 export { Popconfirm, popconfirmProps, popconfirmStatuses }
 export const _PopconfirmComponent: typeof Popconfirm = Popconfirm
 

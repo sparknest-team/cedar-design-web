@@ -1,5 +1,5 @@
 import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, type Ref } from 'vue'
-import type { ImageInteraction } from '../api'
+import type { ImagePreviewProps } from '../api'
 import { useImageInteraction } from './useInteraction'
 
 export interface PreviewControllerOptions {
@@ -7,7 +7,7 @@ export interface PreviewControllerOptions {
   isRtl?: Ref<boolean>
   defaultOpen: boolean
   src: Ref<string | undefined>
-  interaction: Ref<ImageInteraction | undefined>
+  interaction: Ref<ImagePreviewProps['interaction']>
   defaultScale: Ref<number>
   minScale: Ref<number>
   maxScale: Ref<number>
@@ -26,7 +26,7 @@ export interface PreviewControllerOptions {
 
 export function usePreviewController(options: PreviewControllerOptions) {
   const localOpen = ref(options.defaultOpen)
-  const positive = (value: number, fallback: number) => Number.isFinite(value) && value > 0 ? value : fallback
+  const positive = (value: number, fallback: number) => (Number.isFinite(value) && value > 0 ? value : fallback)
   const minScale = computed(() => positive(options.minScale.value, 0.5))
   const maxScale = computed(() => Math.max(minScale.value, positive(options.maxScale.value, 8)))
   const scaleStep = computed(() => positive(options.scaleStep.value, 0.5))
@@ -87,7 +87,9 @@ export function usePreviewController(options: PreviewControllerOptions) {
     rotate.value = 0
     resetOffset()
   }
-  function reset() { if (available()) resetState() }
+  function reset() {
+    if (available()) resetState()
+  }
   function open() {
     if (!available()) return
     mergedOpen.value = true
@@ -170,8 +172,13 @@ export function usePreviewController(options: PreviewControllerOptions) {
     pointerStartedOnImage = Boolean((event.target as HTMLElement | null)?.closest?.('[data-image-preview-image]'))
     const gestureGeneration = longPressGeneration
     const gestureElement = pointerElement
-    const currentGesture = () => available() && mergedOpen.value && options.draggable.value &&
-      longPressGeneration === gestureGeneration && pointerId === event.pointerId && pointerElement === gestureElement
+    const currentGesture = () =>
+      available() &&
+      mergedOpen.value &&
+      options.draggable.value &&
+      longPressGeneration === gestureGeneration &&
+      pointerId === event.pointerId &&
+      pointerElement === gestureElement
     moving.value = true
     if (!currentGesture()) return
     gestureElement.setPointerCapture?.(event.pointerId)
@@ -181,8 +188,16 @@ export function usePreviewController(options: PreviewControllerOptions) {
       const id = pointerId
       const src = options.src.value
       longPressTimer = setTimeout(() => {
-        if (!available() || !mergedOpen.value || generation !== longPressGeneration ||
-          pointerId !== id || moved || src !== options.src.value || !options.draggable.value) return
+        if (
+          !available() ||
+          !mergedOpen.value ||
+          generation !== longPressGeneration ||
+          pointerId !== id ||
+          moved ||
+          src !== options.src.value ||
+          !options.draggable.value
+        )
+          return
         longPressGeneration++
         longPressTimer = undefined
         options.onLongPress?.()
@@ -208,7 +223,7 @@ export function usePreviewController(options: PreviewControllerOptions) {
   }
 
   function releasePointer(event: PointerEvent) {
-    const target = pointerElement ?? event.currentTarget as HTMLElement
+    const target = pointerElement ?? (event.currentTarget as HTMLElement)
     pointerElement = undefined
     if (target.hasPointerCapture?.(event.pointerId)) {
       target.releasePointerCapture?.(event.pointerId)
@@ -229,7 +244,11 @@ export function usePreviewController(options: PreviewControllerOptions) {
     pointerId = undefined
     if (scale.value <= 1 && Math.abs(dx) > 48) {
       cancelPendingTap()
-      if ((dx > 0) !== !!options.isRtl?.value) { options.onPrev?.() } else { options.onNext?.() }
+      if (dx > 0 !== !!options.isRtl?.value) {
+        options.onPrev?.()
+      } else {
+        options.onNext?.()
+      }
       resetOffset()
       return
     }
@@ -317,11 +336,28 @@ export function usePreviewController(options: PreviewControllerOptions) {
   }
 
   function onKeydown(event: KeyboardEvent) {
-    if (!available() || !mergedOpen.value || !mergedKeyboard.value || event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || options.canHandleKeyboard?.(event) === false) {
+    if (
+      !available() ||
+      !mergedOpen.value ||
+      !mergedKeyboard.value ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.keyCode === 229 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      options.canHandleKeyboard?.(event) === false
+    ) {
       return
     }
     const target = event.target as HTMLElement | null
-    if (isInteractiveTarget(target) || target?.closest?.('[contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="slider"], [role="spinbutton"], [role="combobox"], [role="menuitem"]')) return
+    if (
+      isInteractiveTarget(target) ||
+      target?.closest?.(
+        '[contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="slider"], [role="spinbutton"], [role="combobox"], [role="menuitem"]',
+      )
+    )
+      return
     if (event.key === (options.isRtl?.value ? 'ArrowRight' : 'ArrowLeft')) {
       options.onPrev?.()
     } else if (event.key === (options.isRtl?.value ? 'ArrowLeft' : 'ArrowRight')) {
@@ -340,19 +376,36 @@ export function usePreviewController(options: PreviewControllerOptions) {
 
   watch([minScale, maxScale], () => zoomTo(scale.value), { flush: 'sync' })
   if (options.isRtl) {
-    watch(options.isRtl, () => { cancelGesture(); if (scale.value <= 1) resetOffset() }, { flush: 'sync' })
+    watch(
+      options.isRtl,
+      () => {
+        cancelGesture()
+        if (scale.value <= 1) resetOffset()
+      },
+      { flush: 'sync' },
+    )
   }
-  watch(options.src, () => {
-    cancelGesture()
-    resetState()
-  }, { flush: 'sync' })
-  watch(mergedOpen, (value) => {
-    if (!value) {
+  watch(
+    options.src,
+    () => {
       cancelGesture()
       resetState()
-    }
-  }, { flush: 'sync' })
-  watch(options.draggable, (value) => { if (!value) cancelGesture() })
+    },
+    { flush: 'sync' },
+  )
+  watch(
+    mergedOpen,
+    (value) => {
+      if (!value) {
+        cancelGesture()
+        resetState()
+      }
+    },
+    { flush: 'sync' },
+  )
+  watch(options.draggable, (value) => {
+    if (!value) cancelGesture()
+  })
   let keyboardBound = false
   function bindKeyboard() {
     if (available() && !keyboardBound) {
@@ -367,9 +420,17 @@ export function usePreviewController(options: PreviewControllerOptions) {
     cancelGesture()
   }
   onMounted(bindKeyboard)
-  onActivated(() => { if (!disposed) { active = true; bindKeyboard() } })
+  onActivated(() => {
+    if (!disposed) {
+      active = true
+      bindKeyboard()
+    }
+  })
   onDeactivated(suspend)
-  onBeforeUnmount(() => { disposed = true; suspend() })
+  onBeforeUnmount(() => {
+    disposed = true
+    suspend()
+  })
 
   return {
     mergedOpen,

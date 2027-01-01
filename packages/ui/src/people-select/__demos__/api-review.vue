@@ -61,7 +61,7 @@ const people: PeopleSelectOption[] = [
       <c-people-select
         :model-value="value"
         :options="people"
-        is-label
+        read-pretty
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['default']" #default="__reviewSlot"

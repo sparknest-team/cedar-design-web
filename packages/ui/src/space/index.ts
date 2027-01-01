@@ -9,7 +9,7 @@ const Space: import('../_utils/global-config').ComponentWithInstall<typeof _Spac
 )
 
 export type SpaceInstance = InstanceType<typeof _Space>
-export type { SpaceProps, SpaceAlign, SpaceDirection, SpaceJustify, SpaceSize } from './props'
+export type { SpaceProps, SpaceSize } from './props'
 
 export { spaceProps }
 export { Space }

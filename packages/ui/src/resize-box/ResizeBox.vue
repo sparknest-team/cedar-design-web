@@ -39,7 +39,8 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isNumber } from '../_utils/is'
 import type { WithNativeAttributes } from '../_utils/native-listener-types'
 import { useElementResize } from '../_utils/resize-observer'
-import { useI18n } from '../locale'
+import { resizeBoxDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import { resizeBoxProps } from './props'
 import {
   resizeBoxDirections as allDirections,
@@ -127,7 +128,7 @@ export default defineComponent({
    * @binding {'left' | 'right' | 'top' | 'bottom'} direction
    */
   setup(props, { emit }) {
-    const { t } = useI18n()
+    const { t } = useI18n(resizeBoxDefaultLocale)
     const { height: propHeight, width: propWidth, directions } = toRefs(props)
 
     const validWidth = computed(() => (isResizeBoxSize(propWidth.value) ? propWidth.value : undefined))

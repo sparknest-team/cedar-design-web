@@ -1,16 +1,16 @@
 import type { Ref } from 'vue'
 import { computed, ref, toRefs, watchEffect } from 'vue'
-import { Node, TreeCheckableType, TreeFieldNames, TreeLoadMore, TreeNodeData, TreeSelectableType } from '../types'
+import { Node, TreeFieldNames, TreeLoadMore, TreeNodeData, type TreeProps } from '../types'
 import { getFlattenTreeData, getKey2TreeNode } from '../utils'
 import { generateTreeData } from '../utils/tree-data'
 
 export default function useTreeData(props: {
   treeData: TreeNodeData[]
   fieldNames?: TreeFieldNames
-  selectable?: TreeSelectableType
+  selectable?: TreeProps['selectable']
   showLine?: boolean
   blockNode?: boolean
-  checkable?: TreeCheckableType
+  checkable?: TreeProps['checkable']
   loadMore?: TreeLoadMore
   draggable?: boolean
 }) {

@@ -3,7 +3,8 @@ import { rgbToHsv } from '../_utils/color'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { InputGroup } from '../input'
 import InputNumber from '../input-number'
-import { useI18n } from '../locale'
+import { colorPickerDefaultLocale } from '../locale/defaults/color-picker'
+import { useI18n } from '../locale/runtime'
 import InputAlpha from './input-alpha'
 import { ColorPickerColor, ColorPickerHSV, ColorPickerRGB } from './types'
 
@@ -27,7 +28,7 @@ export default defineComponent({
   },
   setup(props) {
     const prefixCls = getPrefixCls('color-picker')
-    const { t } = useI18n()
+    const { t } = useI18n(colorPickerDefaultLocale)
     const { color } = toRefs(props)
 
     const handleChange = (value: Partial<ColorPickerRGB>) => {

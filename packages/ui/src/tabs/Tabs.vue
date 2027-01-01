@@ -1,7 +1,7 @@
 <template><Render /></template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onBeforeUnmount, provide, ref, useAttrs, watch, type VNode } from 'vue'
+import { computed, h, nextTick, onBeforeUnmount, onDeactivated, provide, ref, useAttrs, watch, type VNode } from 'vue'
 import { resolveDirection, useDirection } from '../_utils/direction'
 import { createNamespace } from '../_utils/global-config'
 import { useId } from '../_utils/vue-compat'
@@ -37,15 +37,68 @@ const tabStop = computed(
     [focused.value, active.value].find((key) => key !== undefined && enabled.value.includes(key)) ?? enabled.value[0],
 )
 
-function select(key: TabsName) {
-  if (key === active.value || !enabled.value.includes(key)) {
-    return
-  }
+const guardPending = ref(false)
+let pendingTarget: TabsName | undefined
+let requestId = 0
+
+function cancelPendingGuard() {
+  requestId++
+  pendingTarget = undefined
+  guardPending.value = false
+}
+
+watch(() => props.modelValue, cancelPendingGuard, { flush: 'sync' })
+watch(() => props.beforeChange, cancelPendingGuard, { flush: 'sync' })
+onDeactivated(cancelPendingGuard)
+onBeforeUnmount(cancelPendingGuard)
+
+function commitSelect(key: TabsName) {
   if (props.modelValue === undefined) {
     local.value = key
   }
   emit('update:modelValue', key)
   emit('change', key)
+}
+
+function select(key: TabsName) {
+  if (key === active.value || !enabled.value.includes(key)) {
+    return
+  }
+  const guard = props.beforeChange
+  if (!guard) {
+    commitSelect(key)
+    return
+  }
+  if (guardPending.value && pendingTarget === key) {
+    return
+  }
+  const token = ++requestId
+  const from = active.value
+  pendingTarget = key
+  guardPending.value = true
+  void (async () => {
+    let allow: boolean | void
+    try {
+      allow = await guard(key, from)
+    } catch {
+      if (token === requestId) {
+        pendingTarget = undefined
+        guardPending.value = false
+      }
+      return
+    }
+    if (token !== requestId) {
+      return
+    }
+    pendingTarget = undefined
+    guardPending.value = false
+    if (allow === false) {
+      return
+    }
+    if (active.value === from && enabled.value.includes(key)) {
+      commitSelect(key)
+    }
+  })()
 }
 function click(key: TabsName, event: Event) {
   if (!enabled.value.includes(key)) {
@@ -202,6 +255,7 @@ const Render = () => {
     'div',
     {
       ...attrs,
+      'aria-busy': guardPending.value || (attrs['aria-busy'] as boolean | 'true' | 'false' | undefined) || undefined,
       class: [
         classes(
           n(),

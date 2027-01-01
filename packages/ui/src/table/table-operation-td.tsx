@@ -5,7 +5,8 @@ import { IconPlus } from '@cedar-design/icons-vue/icon-plus'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { BaseType } from '../_utils/types'
 import Checkbox from '../checkbox/base'
-import { useI18n } from '../locale'
+import { tableDefaultLocale } from '../locale/defaults/table'
+import { useI18n } from '../locale/runtime'
 import Radio from '../radio/presentation'
 import { TableContext, tableInjectionKey } from './context'
 import { forwardTableSlot } from './forward-table-slot'
@@ -65,7 +66,7 @@ export default defineComponent({
   setup(props, { emit, slots }) {
     const prefixCls = getPrefixCls('table')
     const tableCtx = inject<Partial<TableContext>>(tableInjectionKey, {})
-    const { t } = useI18n()
+    const { t } = useI18n(tableDefaultLocale)
     const selectionLabel = () => {
       const translated = t('table.selectRow', String(props.record.key))
       return translated === 'table.selectRow' ? `Select row ${props.record.key}` : translated

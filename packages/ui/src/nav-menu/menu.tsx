@@ -17,7 +17,8 @@ import { useDirection } from '@cedar-design/use-vue'
 import { createNamespace } from '../_utils/global-config'
 import { useElementResize } from '../_utils/resize-observer'
 import { SiderInjectionKey } from '../layout/context'
-import { useI18n } from '../locale'
+import { navMenuDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import NavMenuArrow from './arrow'
 import { navMenuKey, type NavMenuContext } from './context'
 import { useNavMenuItemNames } from './item-names'
@@ -40,11 +41,10 @@ export default defineComponent({
   },
   setup(props, { emit, slots, attrs, expose }) {
     const sider = inject(SiderInjectionKey, undefined)
-    const { t } = useI18n()
+    const { t } = useI18n(navMenuDefaultLocale)
     const overflowLabel = computed(() => {
       if (props.overflowLabel !== undefined) return props.overflowLabel
-      const label = t('navMenu.more')
-      return label === 'navMenu.more' ? 'More' : label
+      return t('navMenu.more')
     })
     const root = ref<HTMLElement>()
     const { dir, isRtl } = useDirection(() => root.value)

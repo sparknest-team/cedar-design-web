@@ -20,6 +20,7 @@ const initialFile = {
 const files = ref([{ ...initialFile }])
 function choose() {
   chooseCount.value++
+  return false
 }
 function restore() {
   files.value = [{ ...initialFile }]
@@ -40,7 +41,7 @@ function restore() {
         data-testid="state-upload"
         :readonly="readonly"
         :disabled="disabled"
-        :request-choose="choose"
+        :before-choose="choose"
         v-bind="__apiReview.bindings"
         @preview="previewCount++"
         v-on="__apiReview.listeners"

@@ -464,7 +464,7 @@ Steps 按 Pagination 语义完成 PC ↔ Mobile API 对齐（进度序号，不�
 
 **核心约定**：
 
-- 进度 prop：`modelValue` / `defaultValue`（**1-based**）；不用 `active`。
+- 进度 prop：`modelValue` / `defaultValue`（**0-based**）；不用 `active`。
 - 状态：`status: wait | process | finish | error`；子项可覆盖；推导规则 `step < current → finish`。
 - 点击：`changeable` 门控 + `onChange(step, ev)` / 普通 `v-model`。
 - Step 内容：`title` / `description` / `disabled` + `#icon` / `#description`。
@@ -475,6 +475,6 @@ OpenSpec change：`openspec/changes/align-steps-spec/`。
 
 ### 主值与非受控初始值约定
 
-主值采用 modelValue/update:modelValue，非受控初始值采用 defaultValue。Tabs、Collapse、Pagination、Steps 支持普通 v-model；Collapse 仍为 name 数组，Pagination 与 Steps 仍从 1 开始。defaultValue 仅创建时读取，不监听后续更新，也不在初始化时回写父级。Pagination 的 pageSize、选择器的 inputValue/open 保留独立具名模型。选项对象默认使用 value/label（树形使用 children），不与组件主值混淆。
+主值采用 modelValue/update:modelValue，非受控初始值采用 defaultValue。Tabs、Collapse、Pagination、Steps 支持普通 v-model；Collapse 仍为 name 数组，Pagination 仍从 1 开始，Steps 从 0 开始。defaultValue 仅创建时读取，不监听后续更新，也不在初始化时回写父级。Pagination 的 pageSize、选择器的 inputValue/open 保留独立具名模型。选项对象默认使用 value/label（树形使用 children），不与组件主值混淆。
 
-主值命名审查范围见 design-ui/audits/primary-model-naming.md：Carousel/TabBar、可选 Tag、图片预览组采用 modelValue/defaultValue；Carousel 与图片预览组公开序号从 1 开始，FloatingPanel 停靠高度采用 modelValue/defaultValue 与普通 v-model；Image 内嵌预览统一 open/defaultOpen。声明式子项 name 不替代选项数据 value/label 或原生表单 name。
+主值命名审查范围见 design-ui/audits/primary-model-naming.md：Carousel/TabBar、可选 Tag、图片预览组采用 modelValue/defaultValue；Carousel 与图片预览组公开索引从 0 开始，FloatingPanel 停靠高度采用 modelValue/defaultValue 与普通 v-model；Image 内嵌预览统一 open/defaultOpen。声明式子项 name 不替代选项数据 value/label 或原生表单 name。

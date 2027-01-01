@@ -4,6 +4,10 @@ import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/
 import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
 
 export type TabsName = string | number
+export type TabsBeforeChange = (
+  name: TabsName,
+  previousName: TabsName | undefined,
+) => boolean | void | Promise<boolean | void>
 export type TabsVariant = 'line' | 'card' | 'outline' | 'plain' | 'capsule' | 'enclosed'
 export type TabsTrigger = 'click' | 'hover'
 export type TabsIndicatorPosition = 'normal' | 'reverse'
@@ -100,6 +104,8 @@ export const tabsProps = {
   swipeable: Boolean,
   /** 清除标签面板内容区的内边距，使内部列表或表格贴边铺满。 */
   flush: Boolean,
+  /** 切换前置守卫，返回 false 或 Promise reject 时阻止切换。 */
+  beforeChange: Function as PropType<TabsBeforeChange>,
 }
 const navigationProps = () => ({
   /** 业务唯一标识，与 modelValue 对应；不使用 Vue key 作为选中值。 */

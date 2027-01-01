@@ -1,63 +1,48 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { UploadCustomRequest, UploadFileItem, UploadProgressEvent } from '@cedar-design/ui-vue'
+import type { UploadFileItem, UploadProps } from '@cedar-design/ui-vue'
 
 const files = ref<UploadFileItem[]>([])
 
-const customRequest: UploadCustomRequest = (options) => {
-  const controller = new AbortController()
-
-  const reportProgress = (percent: number) => {
-    options.onProgress({ percent } as UploadProgressEvent)
-  }
-
-  reportProgress(20)
+const request: NonNullable<UploadProps['request']> = async (file, { signal, onProgress }) => {
+  onProgress(20)
 
   const formData = new FormData()
-  if (options.file.file) {
-    formData.append('file', options.file.file, options.file.name)
+  if (file.file) {
+    formData.append('file', file.file, file.name)
   }
 
-  fetch('/api/mock/upload', {
+  const response = await fetch('/api/mock/upload', {
     method: 'POST',
     body: formData,
     headers: {
-      'x-upload-demo': 'cedar-custom-request',
+      'x-upload-demo': 'cedar-request',
     },
-    signal: controller.signal,
+    signal,
   })
-    .then(async (response) => {
-      reportProgress(70)
-      if (!response.ok) {
-        throw new Error(`Upload failed with status ${response.status}`)
-      }
 
-      const result = await response.json()
-      await new Promise((resolve) => window.setTimeout(resolve, 400))
-      reportProgress(100)
-      options.onSuccess(result)
-    })
-    .catch((error: unknown) => {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        return
-      }
-      options.onError(error)
-    })
-
-  return {
-    abort() {
-      controller.abort()
-    }
+  onProgress(70)
+  if (!response.ok) {
+    throw new Error(`Upload failed with status ${response.status}`)
   }
+
+  const result = (await response.json()) as { url?: string; thumbnailUrl?: string; [key: string]: unknown }
+  await new Promise<void>((resolve, reject) => {
+    const timer = window.setTimeout(resolve, 400)
+    signal.addEventListener(
+      'abort',
+      () => {
+        window.clearTimeout(timer)
+        reject(signal.reason ?? new DOMException('Aborted', 'AbortError'))
+      },
+      { once: true },
+    )
+  })
+  onProgress(100)
+  return result
 }
 </script>
 
 <template>
-  <c-upload
-    v-model="files"
-    accept="image/*"
-    list-type="picture"
-    multiple
-    :custom-request="customRequest"
-  />
+  <c-upload v-model="files" accept="image/*" list-type="picture" multiple :request="request" />
 </template>

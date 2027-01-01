@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DrawerBeforeClose } from '@cedar-design/ui-vue'
+import type { DrawerProps } from '@cedar-design/ui-vue'
 
 const open = ref(false)
 const mode = ref('promise')
@@ -26,7 +26,7 @@ function waitForDecision(signal: AbortSignal) {
     if (signal.aborted) abort()
   })
 }
-const check: DrawerBeforeClose = (payload, done, { signal }) => {
+const check: NonNullable<DrawerProps['beforeClose']> = (payload, done, { signal }) => {
   status.value = `Waiting: ${payload.action}`
   const decision = waitForDecision(signal)
   if (mode.value === 'done') {

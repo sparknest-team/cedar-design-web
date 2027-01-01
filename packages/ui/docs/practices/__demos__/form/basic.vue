@@ -92,7 +92,7 @@ function resetAll() {
     </c-page-header>
 
     <c-card>
-      <c-steps :model-value="step + 1" :status="step === 3 ? 'finish' : 'process'">
+      <c-steps :model-value="step" :status="step === 3 ? 'finish' : 'process'">
         <c-step description="名称与归属">基础信息</c-step>
         <c-step description="排期与经费">周期与预算</c-step>
         <c-step description="提交前复核">核对提交</c-step>

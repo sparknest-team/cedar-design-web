@@ -91,7 +91,8 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { cloneDeep } from '../_utils/model-snapshot'
 import { Data } from '../_utils/types'
 import Col from '../col'
-import { useI18n } from '../locale'
+import { formDefaultLocale } from '../locale/defaults/form'
+import { useI18n } from '../locale/runtime'
 import Row from '../row'
 import { FormContext, formInjectionKey, FormItemInfo, formItemInjectionKey } from './context'
 import { provideFormErrorDescription } from './error-description'
@@ -167,7 +168,7 @@ export default defineComponent({
       textAlign: resolvedLayout.contentAlign.value,
       justifyContent: props.contentFlex ? resolvedLayout.contentJustify.value : undefined,
     }))
-    const { i18nMessage } = useI18n()
+    const { i18nMessage } = useI18n(formDefaultLocale)
 
     const mergedWrapperCol = computed(() => ({
       ...resolvedLayout.wrapperCol.value,
@@ -388,10 +389,9 @@ export default defineComponent({
         if (!rule.required || !emptyPolicy.hasCustomEmptyValues.value) return [rule]
         const message =
           rule.message ??
-          String(i18nMessage.value.form?.validateMessages?.required ?? '#{field} is required').replace(
-            '#{field}',
-            props.label || _field,
-          )
+          String(
+            i18nMessage.value.form?.validateMessages?.required ?? formDefaultLocale.form.validateMessages.required,
+          ).replace('#{field}', props.label || _field)
         return [
           {
             validator: (value, callback) => callback(emptyPolicy.isEmpty(value) ? message : undefined),

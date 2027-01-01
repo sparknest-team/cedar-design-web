@@ -15,22 +15,22 @@ export interface CarouselToOptions {
   isManual?: boolean
 }
 export interface CarouselChangeData {
-  slideNumber: number
-  previousSlideNumber: number
+  index: number
+  previousIndex: number
   isManual: boolean
 }
 export interface CarouselEmits {
-  'update:modelValue': [slideNumber: number]
-  change: [slideNumber: number, previousSlideNumber: number, isManual: boolean]
+  'update:modelValue': [index: number]
+  change: [index: number, previousIndex: number, isManual: boolean]
 }
 export interface CarouselExpose {
   next: (options?: CarouselToOptions) => void
   prev: (options?: CarouselToOptions) => void
-  to: (slideNumber: number, options?: CarouselToOptions) => void
+  to: (index: number, options?: CarouselToOptions) => void
   resize: () => void
 }
 export interface CarouselSlotProps extends CarouselExpose {
-  slideNumber: number
+  index: number
   length: number
   hovering: boolean
 }

@@ -9,18 +9,18 @@
     <c-carousel-item
       ><img src="/cat3.jpg" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none"
     /></c-carousel-item>
-    <template #indicator="{ slideNumber, length, to }">
+    <template #indicator="{ index, length, to }">
       <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px">
         <c-button
-          v-for="i in length"
+          v-for="(n, i) in length"
           :key="i"
           size="xs"
           shape="circle"
-          :variant="i === slideNumber ? 'default' : 'tonal'"
-          :status="i === slideNumber ? 'primary' : 'default'"
-          :aria-label="`Go to page ${i} page`"
+          :variant="i === index ? 'default' : 'tonal'"
+          :status="i === index ? 'primary' : 'default'"
+          :aria-label="`Go to page ${n} page`"
           @click="to(i)"
-          >{{ i }}</c-button
+          >{{ n }}</c-button
         >
       </div>
     </template>

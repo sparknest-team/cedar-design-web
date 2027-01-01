@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { Message } from '@cedar-design/ui-vue'
 
 const stageNames = ['单据创建', '出库核验', '在途运输', '场站签收']
-const step = ref(2)
+const step = ref(1)
 const archived = ref(false)
 const noteText = ref('')
 
@@ -35,10 +35,10 @@ function toggleCheck(item, val) {
 }
 function advanceStep() {
   if (!allChecked.value) return Message.warning('请先完成全部出库核验清单')
-  if (step.value < 4) {
+  if (step.value < 3) {
     step.value += 1
-    logs.value.unshift({ time: '刚刚', text: `流程推进至「${stageNames[step.value - 1]}」` })
-    Message.success(`已推进至：${stageNames[step.value - 1]}`)
+    logs.value.unshift({ time: '刚刚', text: `流程推进至「${stageNames[step.value]}」` })
+    Message.success(`已推进至：${stageNames[step.value]}`)
   }
 }
 function addNote() {
@@ -53,10 +53,10 @@ function addNote() {
     <c-page-header title="电池流转单详情" subtitle="BAT-2026-0892 · 100kWh 资产跨仓调拨" :show-back="false">
       <template #extra>
         <c-space>
-          <c-tag :color="archived ? 'gray' : step === 4 ? 'green' : 'brand'">
-            {{ archived ? '已归档' : step === 4 ? '已签收' : stageNames[step - 1] }}
+          <c-tag :color="archived ? 'gray' : step === 3 ? 'green' : 'brand'">
+            {{ archived ? '已归档' : step === 3 ? '已签收' : stageNames[step] }}
           </c-tag>
-          <c-button status="primary" variant="default" :disabled="archived || step >= 4" @click="advanceStep">推进下一阶段</c-button>
+          <c-button status="primary" variant="default" :disabled="archived || step >= 3" @click="advanceStep">推进下一阶段</c-button>
           <c-popconfirm content="归档后单据转为只读，确认归档？" @confirm="archived = true">
             <c-button variant="outline" :disabled="archived">归档单据</c-button>
           </c-popconfirm>
@@ -65,7 +65,7 @@ function addNote() {
     </c-page-header>
 
     <c-card>
-      <c-steps :model-value="step" :status="step === 4 ? 'finish' : 'process'">
+      <c-steps :model-value="step" :status="step === 3 ? 'finish' : 'process'">
         <c-step description="调拨立项">单据创建</c-step>
         <c-step description="安全检测">出库核验</c-step>
         <c-step description="干线物流">在途运输</c-step>

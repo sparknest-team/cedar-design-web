@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import type { FieldEditMode, FormContentAlign, FormLayout } from '@cedar-design/ui-vue'
+import type { FormContentAlign, FormFieldEditMode, FormLayout } from '@cedar-design/ui-vue'
 
 const copy = {
   editModes: {
@@ -42,7 +42,7 @@ const copy = {
 }
 const layout = ref<FormLayout>('horizontal')
 const itemLayout = ref<FormLayout | 'inherit'>('inherit')
-const mode = ref<FieldEditMode>('direct')
+const mode = ref<FormFieldEditMode>('direct')
 const readPretty = ref(false)
 const contentAlign = ref<FormContentAlign>('start')
 const contentAlignOptions = (['start', 'center', 'end'] as const).map((value) => ({

@@ -32,6 +32,25 @@ const siteExports = readSiteExports(resolve(projRoot, 'src'))
 const base = process.env.FX_BASE || '/'
 const localPreviewRoot = resolve(projRoot, '../../../design-ui/packages/ui-doc-preview')
 const hasLocalPreview = existsSync(resolve(localPreviewRoot, 'dist/index.js'))
+// Pre-bundle dayjs together with all locale/plugin subpaths used by src/.
+// In Vite 8 (Rolldown), chunk fileHash ignores chunk.exports, so discovering
+// dayjs/locale/*.js lazily after dayjs leaves a stale dayjs.js missing export `t`.
+const dayjsOptimizeDeps = [
+  'dayjs',
+  'dayjs/locale/zh-cn.js',
+  'dayjs/locale/zh-tw.js',
+  'dayjs/locale/zh-hk.js',
+  'dayjs/locale/ja.js',
+  'dayjs/locale/fa.js',
+  'dayjs/plugin/advancedFormat.js',
+  'dayjs/plugin/customParseFormat.js',
+  'dayjs/plugin/isBetween.js',
+  'dayjs/plugin/quarterOfYear.js',
+  'dayjs/plugin/timezone.js',
+  'dayjs/plugin/utc.js',
+  'dayjs/plugin/weekOfYear.js',
+  'dayjs/plugin/weekYear.js',
+]
 const pageFileByVirtualId = new Map<string, string>()
 
 function virtualDocPageRelativeAssets(): Plugin {
@@ -165,11 +184,10 @@ export default defineConfig({
       },
     },
   },
-  optimizeDeps: hasLocalPreview
-    ? {
-        exclude: ['@sparknest/ui-doc-preview-vue'],
-      }
-    : undefined,
+  optimizeDeps: {
+    include: dayjsOptimizeDeps,
+    ...(hasLocalPreview ? { exclude: ['@sparknest/ui-doc-preview-vue'] } : {}),
+  },
   resolve: {
     dedupe: ['vue', 'vue-router'],
     alias: [
@@ -184,10 +202,18 @@ export default defineConfig({
         : []),
       { find: /^@cedar-design\/use-vue$/, replacement: resolve(projRoot, '../use/src/index.ts') },
       { find: /^@cedar-design\/ui-vue$/, replacement: resolve(projRoot, 'src/index.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale$/, replacement: resolve(projRoot, 'src/locale/index.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale\/(?:zh-CN|zh-cn|lang\/zh-cn)$/, replacement: resolve(projRoot, 'src/locale/lang/zh-cn.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale\/(?:en-US|en-us|lang\/en-us)$/, replacement: resolve(projRoot, 'src/locale/lang/en-us.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale\/(?:zh-TW|zh-tw|lang\/zh-tw)$/, replacement: resolve(projRoot, 'src/locale/lang/zh-tw.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale\/(?:zh-HK|zh-hk|lang\/zh-hk)$/, replacement: resolve(projRoot, 'src/locale/lang/zh-hk.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale\/(?:ja-JP|ja-jp|lang\/ja-jp)$/, replacement: resolve(projRoot, 'src/locale/lang/ja-jp.ts') },
+      { find: /^@cedar-design\/ui-vue\/locale\/(?:fa-IR|fa-ir|lang\/fa-ir)$/, replacement: resolve(projRoot, 'src/locale/lang/fa-ir.ts') },
       { find: /^@cedar-design\/ui-vue\/(.+)\/style$/, replacement: resolve(projRoot, 'src/$1/style') },
     ],
   },
   server: {
+    host: 'localhost',
     port: 9991,
     fs: hasLocalPreview
       ? {

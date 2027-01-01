@@ -2,11 +2,21 @@ import { withInstall } from '../_utils/global-config'
 import _AutoComplete from './presentation'
 import { autoCompleteProps } from './props'
 
-const AutoComplete: import('../_utils/global-config').ComponentWithInstall<typeof _AutoComplete> = withInstall(_AutoComplete, Object.assign(_AutoComplete, {}), {
-  components: [_AutoComplete],
-})
+const AutoComplete: import('../_utils/global-config').ComponentWithInstall<typeof _AutoComplete> = withInstall(
+  _AutoComplete,
+  Object.assign(_AutoComplete, {}),
+  {
+    components: [_AutoComplete],
+  },
+)
 
-export * from './props'
+export type {
+  AutoCompleteOptionData,
+  AutoCompleteOption,
+  AutoCompleteOptionInfo,
+  AutoCompleteFieldNames,
+  AutoCompleteProps,
+} from './props'
 
 export type AutoCompleteInstance = InstanceType<typeof _AutoComplete> & import('./types').AutoCompleteExpose
 

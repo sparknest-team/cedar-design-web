@@ -1,12 +1,13 @@
-import { defineComponent, computed, toRefs, inject, PropType } from 'vue'
+import { computed, defineComponent, inject, PropType, toRefs } from 'vue'
 import type { Dayjs } from 'dayjs'
-import { padStart } from '../_utils/pad'
 import { dayjs } from '../_utils/date'
-import Month from './month'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { padStart } from '../_utils/pad'
+import { calendarDefaultLocale } from '../locale/defaults/calendar'
+import { useI18n } from '../locale/runtime'
 import useCellClassName from './hooks/useCellClassName'
-import { getPrefixCls, createNamespace } from '../_utils/global-config'
-import { useI18n } from '../locale'
 import { calendarKeyboardKey } from './keyboard'
+import Month from './month'
 
 const MONTHS = [
   'January',
@@ -96,10 +97,10 @@ export default defineComponent({
         isSameTime: (current: Dayjs, target: Dayjs) => current.isSame(target, 'month'),
       }),
     )
-    const { t } = useI18n()
+    const { t } = useI18n(calendarDefaultLocale)
     const showYear = computed(() => props.pageShowData.year())
 
-    const mg = computed(() => props.panel ? monthGroupPanel : monthGroup)
+    const mg = computed(() => (props.panel ? monthGroupPanel : monthGroup))
     return () => (
       <div class={`${prefixCls}-year`}>
         {mg.value.map((row, rowIndex) => (

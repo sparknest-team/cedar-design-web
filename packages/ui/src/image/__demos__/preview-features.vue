@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { ImagePreviewAction as CImagePreviewAction } from '../index'
 
-import { ref } from 'vue'
-
 const open = ref(false)
-const current = ref(1)
+const current = ref(0)
 const images = ['/cat.jpg', '/cat2.jpg']
 
 function onAction() {
@@ -19,8 +18,8 @@ function onAction() {
       <template #close-icon>
         <span class="close-icon">×</span>
       </template>
-      <template #indicator="{ imageNumber, length }">
-        <span class="indicator">{{ imageNumber }} / {{ length }}</span>
+      <template #indicator="{ index, length }">
+        <span class="indicator">{{ index + 1 }} / {{ length }}</span>
       </template>
       <template #actions>
         <c-image-preview-action name="切换" @click="onAction">+</c-image-preview-action>

@@ -2,16 +2,16 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "当前页序号，从 1 开始",
+      "description": "当前页索引，从 0 开始",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "default-value",
-      "description": "非受控初始页序号，从 1 开始",
+      "description": "非受控初始页索引，从 0 开始",
       "type": "number",
-      "defaultValue": "1",
+      "defaultValue": "0",
       "kind": "number"
     },
     {
@@ -42,10 +42,7 @@
       "type": "'click' | 'hover'",
       "defaultValue": "'click'",
       "kind": "enum",
-      "options": [
-        "click",
-        "hover"
-      ],
+      "options": ["click", "hover"],
       "initial": "click"
     },
     {
@@ -54,10 +51,7 @@
       "type": "horizontal | vertical",
       "defaultValue": "'horizontal'",
       "kind": "enum",
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
+      "options": ["horizontal", "vertical"],
       "initial": "horizontal"
     },
     {
@@ -66,11 +60,7 @@
       "type": "'always' | 'hover' | 'never'",
       "defaultValue": "'always'",
       "kind": "enum",
-      "options": [
-        "always",
-        "hover",
-        "never"
-      ],
+      "options": ["always", "hover", "never"],
       "initial": "always"
     },
     {
@@ -93,11 +83,7 @@
       "type": "'dot' | 'line' | 'slider'",
       "defaultValue": "'dot'",
       "kind": "enum",
-      "options": [
-        "dot",
-        "line",
-        "slider"
-      ],
+      "options": ["dot", "line", "slider"],
       "initial": "dot"
     },
     {
@@ -106,13 +92,7 @@
       "type": "'bottom' | 'top' | 'left' | 'right' | 'outer'",
       "defaultValue": "'bottom'",
       "kind": "enum",
-      "options": [
-        "bottom",
-        "top",
-        "left",
-        "right",
-        "outer"
-      ],
+      "options": ["bottom", "top", "left", "right", "outer"],
       "initial": "bottom"
     },
     {
@@ -192,11 +172,7 @@
       "type": "'slide' | 'fade' | 'card'",
       "defaultValue": "'slide'",
       "kind": "enum",
-      "options": [
-        "slide",
-        "fade",
-        "card"
-      ],
+      "options": ["slide", "fade", "card"],
       "initial": "slide"
     },
     {
@@ -228,21 +204,9 @@
       "kind": "string"
     }
   ],
-  "methodNames": [
-    "prev",
-    "next",
-    "to",
-    "resize"
-  ],
-  "events": [
-    "update:modelValue",
-    "change"
-  ],
-  "slotNames": [
-    "indicator",
-    "prev",
-    "next"
-  ],
+  "methodNames": ["prev", "next", "to", "resize"],
+  "events": ["update:modelValue", "change"],
+  "slotNames": ["indicator", "prev", "next"],
   "slotDefaults": {
     "indicator": true,
     "prev": false,

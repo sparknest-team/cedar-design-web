@@ -127,7 +127,7 @@ Item selection, open state, events, slot contexts and `select/close/setOpen` met
 | Code Theme                   | Controlled by the local ThemeProvider theme                  | Follows the global theme; no theme prop                                |
 | Navigation-tree methods only | showOption / scrollTo / setCollapsed                         | —                                                                      |
 
-Each library exports `NavMenuPopupLayout` with its supported values. Maple's `NavMenuMode` is horizontal only; `options-mode` supports both orientations. The default entry slot replaces the entry's inner content. Maple renders it inside a native button: use non-interactive text/icons and place forms and action buttons in the content slot.
+Each library defines `NavMenuItemProps['popupLayout']` with its supported values. Maple's `mode` is horizontal only; `options-mode` supports both orientations. The default entry slot replaces the entry's inner content. Maple renders it inside a native button: use non-interactive text/icons and place forms and action buttons in the content slot.
 
 ### Arrow direction
 
@@ -228,9 +228,12 @@ import {
 interface NavMenuOption {
   key?: string | number
   type?: 'item' | 'group' | 'divider'
-  label?: VNodeChild | ((context: NavMenuRenderContext) => VNodeChild)
-  icon?: VNodeChild | ((context: NavMenuRenderContext) => VNodeChild)
-  extra?: VNodeChild | ((context: NavMenuRenderContext) => VNodeChild)
+  label?:
+    VNodeChild | ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => VNodeChild)
+  icon?:
+    VNodeChild | ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => VNodeChild)
+  extra?:
+    VNodeChild | ((context: { option: NavMenuOption; active: boolean; expanded: boolean; level: number }) => VNodeChild)
   children?: NavMenuOption[]
   disabled?: boolean
   show?: boolean

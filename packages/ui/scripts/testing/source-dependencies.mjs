@@ -19,6 +19,30 @@ export const testSourceAliases = [
   // 示例文件按真实消费方写法 import 包名；测试里要落到源码，
   // 否则 check:demo-i18n（quality 第一步，早于 build:lib）解析不到构建产物。
   { find: /^@cedar-design\/ui-vue$/, replacement: source('ui') + 'index.ts' },
+  {
+    find: /^@cedar-design\/ui-vue\/locale\/(?:zh-CN|zh-cn|lang\/zh-cn)$/,
+    replacement: source('ui') + 'locale/lang/zh-cn.ts',
+  },
+  {
+    find: /^@cedar-design\/ui-vue\/locale\/(?:en-US|en-us|lang\/en-us)$/,
+    replacement: source('ui') + 'locale/lang/en-us.ts',
+  },
+  {
+    find: /^@cedar-design\/ui-vue\/locale\/(?:zh-TW|zh-tw|lang\/zh-tw)$/,
+    replacement: source('ui') + 'locale/lang/zh-tw.ts',
+  },
+  {
+    find: /^@cedar-design\/ui-vue\/locale\/(?:zh-HK|zh-hk|lang\/zh-hk)$/,
+    replacement: source('ui') + 'locale/lang/zh-hk.ts',
+  },
+  {
+    find: /^@cedar-design\/ui-vue\/locale\/(?:ja-JP|ja-jp|lang\/ja-jp)$/,
+    replacement: source('ui') + 'locale/lang/ja-jp.ts',
+  },
+  {
+    find: /^@cedar-design\/ui-vue\/locale\/(?:fa-IR|fa-ir|lang\/fa-ir)$/,
+    replacement: source('ui') + 'locale/lang/fa-ir.ts',
+  },
   { find: /^@cedar-design\/ui-vue\/(.+)$/, replacement: source('ui') + '$1/index.ts' },
   { find: /^@cedar-design\/use-vue$/, replacement: source('use') + 'index.ts' },
   { find: /^@cedar-design\/shared-vue$/, replacement: source('shared') + 'index.ts' },

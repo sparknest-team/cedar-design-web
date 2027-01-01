@@ -7,9 +7,22 @@ const Upload: import('../_utils/global-config').CedarComponentWithInstall<typeof
   { components: [_Upload] },
 )
 export type UploadInstance = InstanceType<typeof _Upload>
-export type * from './interfaces'
+export type {
+  UploadStatus,
+  UploadRejectedReason,
+  UploadFileItem,
+  UploadRejectedFile,
+  UploadProgressEvent,
+  UploadThumbnailOptions,
+  UploadTriggerSlotProps,
+  UploadItemSlotProps,
+  UploadStyleProps,
+  UploadPreviewEvent,
+  UploadEmits,
+  UploadSlots,
+  UploadExpose,
+} from './interfaces'
 export type { UploadProps } from './props'
-export type { UploadUseUploaderOptions } from './composables/use-uploader'
 export { uploadProps } from './props'
 export { useUploader } from './composables/use-uploader'
 export const _UploadComponent: typeof Upload = Upload

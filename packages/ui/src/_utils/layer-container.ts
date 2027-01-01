@@ -1,5 +1,6 @@
 import { getCurrentInstance, inject, provide, shallowRef, watchPostEffect, type InjectionKey } from 'vue'
 import { usePopupContainer, type PopupContainer } from './popup-container'
+import { resolveScrollLockTarget } from './scroll-lock'
 
 const layerDocumentKey: InjectionKey<() => Document | undefined> = Symbol('layer-document')
 
@@ -19,7 +20,7 @@ export function useLayerContainer(source: () => PopupContainer | undefined) {
   const scrollLockTarget = () => {
     if (source() === false) return inlineDocument.value?.body
     const target = popupContainerTarget.value
-    return typeof target === 'string' ? globalThis.document?.body : target
+    return resolveScrollLockTarget(typeof target === 'string' ? globalThis.document?.body : target)
   }
   const modalDocument = () => scrollLockTarget()?.ownerDocument
   provide(layerDocumentKey, modalDocument)

@@ -1,15 +1,11 @@
 import type {
-  TreeCheckedStrategy as CheckedStrategy,
   DateRangeProps,
-  TreeFilterNode as FilterTreeNode,
   TreeLoadMore as LoadMore,
   NotificationConfig,
   NotificationMethod,
   PaginationProps,
   PeopleSelectOption,
   PeopleSelectProps,
-  PopconfirmBeforeCancel,
-  PopconfirmBeforeConfirm,
   PopconfirmProps,
   PopoverInstance as PopoverRootInstance,
   PopoverProps as PopoverRootProps,
@@ -23,6 +19,7 @@ import type {
   TooltipOptions,
   TreeInstance,
   TreeNodeData,
+  TreeProps,
 } from '@cedar-design/ui-vue'
 import { hoverOverlayProps, useHoverOverlay } from '@cedar-design/ui-vue'
 import type { HoverOverlayProps } from '@cedar-design/ui-vue/hover'
@@ -32,7 +29,7 @@ import type { PopoverInstance as PopoverSubInstance } from '@cedar-design/ui-vue
 import type { ResultProps as ResultSubProps, ResultStatus as ResultSubStatus } from '@cedar-design/ui-vue/result'
 import type { TableColumnManagerInstance } from '@cedar-design/ui-vue/table-column-manager'
 import type { TooltipOptions as TooltipSubOptions } from '@cedar-design/ui-vue/tooltip'
-import type { TreeFilterNode as SubTreeFilter, TreeCheckedStrategy as SubTreeStrategy } from '@cedar-design/ui-vue/tree'
+import type { TreeProps as SubTreeProps } from '@cedar-design/ui-vue/tree'
 
 const notificationOptions: NotificationConfig = { content: 'Notice', closable: true, closeButtonAriaLabel: 'Dismiss' }
 const notificationSubOptions: NotificationSubConfig = notificationOptions
@@ -41,10 +38,10 @@ function removeNotification(service: NotificationMethod) {
 }
 void [notificationSubOptions, removeNotification]
 
-const treeFilter: FilterTreeNode = (node) => Boolean(node.label)
-const subTreeFilter: SubTreeFilter = treeFilter
-const treeStrategy: CheckedStrategy = 'parent'
-const subTreeStrategy: SubTreeStrategy = treeStrategy
+const treeFilter: NonNullable<TreeProps['filterTreeNode']> = (node) => Boolean(node.label)
+const subTreeFilter: NonNullable<SubTreeProps['filterTreeNode']> = treeFilter
+const treeStrategy: NonNullable<TreeProps['checkedStrategy']> = 'parent'
+const subTreeStrategy: NonNullable<SubTreeProps['checkedStrategy']> = treeStrategy
 const treeLoader: LoadMore = async (_node) => {}
 function acceptsTreeError(instance: TreeInstance, error: unknown, node: TreeNodeData) {
   instance.$emit('load-error', error, node)
@@ -93,12 +90,12 @@ const resultSubProps: ResultSubProps = resultProps
 const invalidResultStatus: ResultRootStatus = 'offline'
 void [resultSubProps, invalidResultStatus]
 
-const confirmGuard: PopconfirmBeforeConfirm = ({ action }, done, { signal, event }) => {
+const confirmGuard: NonNullable<PopconfirmProps['beforeConfirm']> = ({ action }, done, { signal, event }) => {
   const name: 'confirm' = action
   void [name, signal, event]
   done(true)
 }
-const cancelGuard: PopconfirmBeforeCancel = ({ action }) => {
+const cancelGuard: NonNullable<PopconfirmProps['beforeCancel']> = ({ action }) => {
   const name: 'cancel' = action
   void name
   return Promise.resolve(true)
@@ -106,7 +103,7 @@ const cancelGuard: PopconfirmBeforeCancel = ({ action }) => {
 const popconfirmOptions: PopconfirmProps = { beforeConfirm: confirmGuard, beforeCancel: cancelGuard }
 const popconfirmSubOptions: PopconfirmSubProps = popconfirmOptions
 // @ts-expect-error Confirm payload cannot be used as a cancel guard.
-const invalidCancelGuard: PopconfirmBeforeCancel = confirmGuard
+const invalidCancelGuard: NonNullable<PopconfirmProps['beforeCancel']> = confirmGuard
 void [popconfirmSubOptions, invalidCancelGuard]
 
 const tooltipOptions: TooltipOptions = { content: 'Help', placement: 'bottom' }

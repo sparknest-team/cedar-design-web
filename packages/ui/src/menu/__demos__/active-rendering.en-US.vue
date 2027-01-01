@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { MenuRenderContext } from '@cedar-design/ui-vue'
+import type { MenuSlots } from '@cedar-design/ui-vue'
+
+type OptionRenderContext = Parameters<NonNullable<MenuSlots['option-label']>>[0]
 
 const selectedValue = ref('account')
-const status = ({ active }: MenuRenderContext) => (active ? 'Current item selected' : 'Current item unselected')
+const status = ({ active }: OptionRenderContext) => (active ? 'Current item selected' : 'Current item unselected')
 const options = [
   {
     label: 'Settings',
@@ -16,7 +18,7 @@ const options = [
   },
   { label: 'Help', value: 'help', extra: status },
 ]
-const helpLabel = ({ active }: MenuRenderContext) =>
+const helpLabel = ({ active }: OptionRenderContext) =>
   active ? 'Help (selected)' : 'Help (unselected, visually highlighted)'
 </script>
 

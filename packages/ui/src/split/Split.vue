@@ -41,7 +41,8 @@ import { useResizeGesture } from '../_hooks/use-resize-gesture'
 import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import type { WithNativeAttributes } from '../_utils/native-listener-types'
 import { useElementResize } from '../_utils/resize-observer'
-import { useI18n } from '../locale'
+import { splitDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import { splitProps } from './props'
 import { legalSplitSize, parseSplitSize, splitBounds, splitSizeToPx } from './sizing'
 
@@ -104,7 +105,7 @@ export default defineComponent({
    * @slot resize-trigger-icon
    */
   setup(props, { emit }) {
-    const { t } = useI18n()
+    const { t } = useI18n(splitDefaultLocale)
     const separatorLabel = computed(() => props.ariaLabel?.trim() || t('split.resizeLabel'))
     const { orientation, size: propSize, defaultSize, min, max } = toRefs(props)
     const triggerSize = ref(0)

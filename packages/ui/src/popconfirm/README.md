@@ -84,8 +84,8 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | arrow-class                 | 弹出框箭头的类名                                                                          | `ClassName`                                                                                              |   `-`    |
 | arrow-style                 | 弹出框箭头的样式                                                                          | `CSSProperties`                                                                                          |   `-`    |
 | popup-container             | 弹出框的挂载点                                                                            | `string \| HTMLElement \| false`                                                                                  |   `-`    |
-| `before-confirm` | 返回 boolean/Promise 或调用 done；首次完成生效 | `PopconfirmBeforeConfirm` | — |
-| `before-cancel` | 返回 boolean/Promise 或调用 done；首次完成生效 | `PopconfirmBeforeCancel` | — |
+| `before-confirm` | 返回 boolean/Promise 或调用 done；首次完成生效 | `PopconfirmProps['beforeConfirm']` | — |
+| `before-cancel` | 返回 boolean/Promise 或调用 done；首次完成生效 | `PopconfirmProps['beforeCancel']` | — |
 
 ### Popconfirm Events
 

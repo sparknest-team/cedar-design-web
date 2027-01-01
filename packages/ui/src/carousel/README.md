@@ -22,7 +22,7 @@ permalink: /components/carousel/
 
 ### 多图同屏
 
-示例同时显示 2.5 项，可拖拽并切换“接受切换”和“循环”。Current 显示父级接受的页序号（从 1 开始），Proposal 记录切换请求，Changes 统计 change 通知。拒绝更新时，收到请求或 change 不表示模型已更新；接受后可正反拖动，关闭循环后不会越过首尾边界。
+示例同时显示 2.5 项，可拖拽并切换“接受切换”和“循环”。Current 显示父级接受的页索引（从 0 开始），Proposal 记录切换请求，Changes 统计 change 通知。拒绝更新时，收到请求或 change 不表示模型已更新；接受后可正反拖动，关闭循环后不会越过首尾边界。
 
 通过 `slides-per-view` 和 `space-between` 属性可以控制每屏显示的 slide 数量及间距。
 
@@ -34,25 +34,25 @@ permalink: /components/carousel/
 
 ### auto-sized
 
-“反转顺序”以卡片宽度作为本示例的唯一key，反转同一批卡片。current 按页序号而非业务卡片身份解释：页序号 2从220px变成180px，索引与change次数不变；向左拖到页序号 3后恢复顺序，当前位置对应180px，向右拖回页序号 2。重排本身不提交切换；任意插入排序、身份保持、持按中重排和物理触屏仍未覆盖。
+“反转顺序”以卡片宽度作为本示例的唯一key，反转同一批卡片。current 按页索引而非业务卡片身份解释：页索引 1从220px变成180px，索引与change次数不变；向左拖到页索引 2后恢复顺序，当前位置对应180px，向右拖回页索引 1。重排本身不提交切换；任意插入排序、身份保持、持按中重排和物理触屏仍未覆盖。
 
-Reverse cards reorders the same uniquely keyed cards (their distinct widths are the Demo keys). Current is positional, not a business-card identity: slide number 2 changes from 220px to 180px without changing the index or event count. Drag left to slide number 3, restore order to show 180px there, then drag right to slide number 2. Reordering alone emits no change. Arbitrary insertion/sorting, identity-following selection, reordering during a held gesture and physical touch remain unverified.
+Reverse cards reorders the same uniquely keyed cards (their distinct widths are the Demo keys). Current is positional, not a business-card identity: slide index 1 changes from 220px to 180px without changing the index or event count. Drag left to slide index 2, restore order to show 180px there, then drag right to slide index 1. Reordering alone emits no change. Arbitrary insertion/sorting, identity-following selection, reordering during a held gesture and physical touch remain unverified.
 
-活动第五项删除组合：选中新增第五项后关闭“增加末项”，父级Current仍4、Changes不增加；显示层将越界索引限制到剩余第四项并居中。随后向左拖动才按四项循环到 1，回写模型并增加一次change。这里不自动修正父级受控值；业务若需要删除即重写索引，应自行更新current。未覆盖任意重排或持按手势中删除。
+活动第五项删除组合：选中新增第五项（索引 4）后关闭“增加末项”，父级Current仍4、Changes不增加；显示层将越界索引限制到剩余第四项（索引 3）并居中。随后向左拖动才按四项循环到 0，回写模型并增加一次change。这里不自动修正父级受控值；业务若需要删除即重写索引，应自行更新current。未覆盖任意重排或持按手势中删除。
 
-When the active fifth card is removed, parent Current stays 5 without another change; the view clamps it to the remaining fourth card and centers that card. A subsequent left drag wraps to 1 and updates the model once. Applications that need immediate parent-index correction must update current themselves. Arbitrary reordering and deletion during a held gesture remain unverified.
+When the active fifth card (index 4) is removed, parent Current stays 4 without another change; the view clamps it to the remaining fourth card (index 3) and centers that card. A subsequent left drag wraps to 0 and updates the model once. Applications that need immediate parent-index correction must update current themselves. Arbitrary reordering and deletion during a held gesture remain unverified.
 
-从末项页序号 4清空再恢复时，父级Current保留3、Changes不增加；恢复后末项仍居中，随后向左拖动才循环到 1并增加一次change。空态不把受控父级值强制回写0。此记录不覆盖活动末项删除、任意越界值或手势中清空。
+从末项页索引 3清空再恢复时，父级Current保留3、Changes不增加；恢复后末项仍居中，随后向左拖动才循环到 0并增加一次change。空态不把受控父级值强制回写0。此记录不覆盖活动末项删除、任意越界值或手势中清空。
 
-Clearing from slide number 4 retains the parent Current and change count. Restoring centers the last card; the next left drag wraps to 1 and emits once. Empty content does not force the controlled parent value to 0. Active-card deletion, arbitrary invalid indices and clearing during a held gesture remain unverified.
+Clearing from slide index 3 retains the parent Current and change count. Restoring centers the last card; the next left drag wraps to 0 and emits once. Empty content does not force the controlled parent value to 0. Active-card deletion, arbitrary invalid indices and clearing during a held gesture remain unverified.
 
-“清空项目”临时移除所有卡片，空态导航禁用、拖动不发切换；解除后恢复此前配置的卡片，不自动切换。从初始页序号 1清空再恢复后，向右拖动可正常循环到末项。此流程未覆盖非零越界受控索引或清空途中仍按住指针。
+“清空项目”临时移除所有卡片，空态导航禁用、拖动不发切换；解除后恢复此前配置的卡片，不自动切换。从初始页索引 0清空再恢复后，向右拖动可正常循环到末项。此流程未覆盖非零越界受控索引或清空途中仍按住指针。
 
 “增加末项”追加200px第五项，不改变当前有效索引或增加change；从首项向右拖到新增项，再向右拖回原末项后移除第五项，仍保持原末项和次数。此时向左拖可按恢复后的四项循环回首项。这里只覆盖移除非活动末项，未认证删除当前项、任意重排或手势途中增删。
 
 先拖到末项，再开启“加宽卡片”（各项增加80px）和“窄容器”（300px），当前模型与change次数不因尺寸变化而增加；观察当前340px卡片重新居中，再向左拖动循环到首项。恢复开关后应继续居中。本段描述真实ResizeObserver响应已结束手势后的尺寸变化，不代表按住拖动期间改变尺寸。
 
-示例中的项目宽度不同。拖动时当前项保持居中，首尾可以循环切换；Current 显示已接受的页序号（从 1 开始），Changes 显示 change 通知次数。
+示例中的项目宽度不同。拖动时当前项保持居中，首尾可以循环切换；Current 显示已接受的页索引（从 0 开始），Changes 显示 change 通知次数。
 
 <demo src="./__demos__/auto-sized.vue"></demo>
 
@@ -122,7 +122,7 @@ Clearing from slide number 4 retains the parent Current and change count. Restor
 
 <demo src="./__demos__/autoplay.vue"></demo>
 
-示例使用 2000ms 间隔，下方页码按 1 开始显示（API 序号同样从 1 开始）。取消勾选立即停止自动播放，重新开启后继续；焦点在轮播内部时也会暂停。
+示例使用 2000ms 间隔，下方页码按 1 开始显示（API 索引从 0 开始）。取消勾选立即停止自动播放，重新开启后继续；焦点在轮播内部时也会暂停。
 
 ### 悬停暂停自动播放
 
@@ -184,18 +184,18 @@ Clearing from slide number 4 retains the parent Current and change count. Restor
 
 自动播放示例在焦点进入时将 `auto-play` 设为 `false` 持续停止，由外部开关显式重启；组件本身的焦点暂停只是临时暂停，离开后会自动恢复。这与 WAI-ARIA APG 建议的“焦点进入后停止，直到用户显式重启”不同，不能视为完整 APG 轮播模式；需要该行为时请由业务控制播放状态。减少动态效果关闭过渡，不会单独停止自动换页。
 
-页码从 1 开始，有限小数向零截断后，根据 `loop` 循环或限制到有效页；`move-speed` 有限值按非负毫秒处理，非有限值使用 CSS 过渡时长。根为具名 region，每个默认指示按钮有本地化页码名称和当前页状态；指示器容器本身没有单独的 group 名称。`line` 和 `slider` 默认使用相同的长条尺寸，`slider` 在容器有可分配空间时可伸展，并非拖动滑块。
+页索引从 0 开始，有限小数向零截断后，根据 `loop` 循环或限制到有效页；`move-speed` 有限值按非负毫秒处理，非有限值使用 CSS 过渡时长。根为具名 region，每个默认指示按钮有本地化页码名称和当前页状态；指示器容器本身没有单独的 group 名称。`line` 和 `slider` 默认使用相同的长条尺寸，`slider` 在容器有可分配空间时可伸展，并非拖动滑块。
 
 ## API
 
 ### Carousel Props
 
-使用普通 `v-model`。`modelValue` 表示当前页序号，从 1 开始；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
+使用普通 `v-model`。`modelValue` 表示当前页索引，从 0 开始；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `model-value` | 受控页序号，从 1 开始 | `number` | `undefined` |
-| `default-value` | 非受控初始页序号（从 1 开始） | `number` | `1` |
+| `model-value` | 受控页索引，从 0 开始 | `number` | `undefined` |
+| `default-value` | 非受控初始页索引（从 0 开始） | `number` | `0` |
 | `loop` | 循环，跨边界不复制实例 | `boolean` | `true` |
 | `auto-play` | 自动播放及间隔 | `boolean \| number \| CarouselAutoPlayConfig` | `false` |
 | `move-speed` | 显式切换时长（毫秒） | `number` | `undefined (token)` |
@@ -223,7 +223,7 @@ Clearing from slide number 4 retains the parent Current and change count. Restor
 | `next-button-aria-label` | 下一页按钮名称 | `string` | Locale |
 
 ### 模型与交互
-公开页序号从 1 开始。受控操作先发 update:model-value，再发 change(slideNumber, previousSlideNumber, isManual)，父级接受 current 前不移动；外部赋值不补发 change。方法 options 的 event:false 只关闭 change，不吞掉模型提议。用户操作的 isManual 为 true，自动播放为 false。
+公开页索引从 0 开始。受控操作先发 update:model-value，再发 change(index, previousIndex, isManual)，父级接受 current 前不移动；外部赋值不补发 change。方法 options 的 event:false 只关闭 change，不吞掉模型提议。用户操作的 isManual 为 true，自动播放为 false。
 
 loop 跨边界移动原有子项，不复制组件实例。非循环且未居中时，末尾视区钳制以避免留白，选中项可能在最后一组可见项内移动而不再移动轨道。部分可见页保持可访问，完全离屏页 inert。fade 固定展示一页；auto 使用 CarouselItem 显式 width（横向）或 height（纵向），纵向需提供容器高度。默认插槽只统计 CarouselItem（可包在 Vue Fragment 中），注释、普通元素不成为页。
 
@@ -232,20 +232,20 @@ auto-play=true 使用 3000ms 且悬停暂停，数字指定毫秒且不启用悬
 ### Carousel Events
 | 事件 | 参数 |
 | --- | --- |
-| update:model-value | slideNumber: number |
-| change | slideNumber: number, previousSlideNumber: number, isManual: boolean |
+| update:model-value | index: number |
+| change | index: number, previousIndex: number, isManual: boolean |
 
 ### Carousel Slots
 | 插槽 | 参数 |
 | --- | --- |
 | default | CarouselItem |
-| prev / next / indicator | { slideNumber, length, hovering, prev, next, to, resize } |
+| prev / next / indicator | { index, length, hovering, prev, next, to, resize } |
 
 ### Carousel Methods
 | 方法 | 签名 |
 | --- | --- |
 | prev / next | (options?: CarouselToOptions) => void |
-| to | (slideNumber: number, options?: CarouselToOptions) => void |
+| to | (index: number, options?: CarouselToOptions) => void |
 | resize | () => void |
 
 CarouselItem 无自有 Props、事件或方法；默认插槽为页面内容。

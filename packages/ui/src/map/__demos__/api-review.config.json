@@ -1,178 +1,67 @@
 {
   "fields": [
     {
-      "name": "model-value",
-      "description": "受控位置模型，组件不修改传入对象。",
-      "type": "Object",
-      "defaultValue": "undefined",
-      "kind": "scenario"
+      "name": "vendor",
+      "description": "地图厂商标识",
+      "type": "'amap' | 'qqmap' | 'qqmapgl' | 'google' | 'bmapgl'",
+      "defaultValue": "'amap'",
+      "kind": "enum",
+      "options": ["amap", "qqmap", "qqmapgl", "google", "bmapgl"],
+      "initial": "amap"
     },
     {
-      "name": "default-value",
-      "description": "用来设置默认地图中心点",
-      "type": "{ [key in valueKeyAlias[keys]]: any }",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "sdk",
-      "description": "显式地图 SDK 适配器；替换或移除时重新初始化",
-      "type": "MapSdk",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "driver",
-      "description": "SDK 驱动对象",
-      "type": "object",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "fetch",
-      "description": "带 get/post 的服务对象",
-      "type": "MapFetch",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "geocoder-url",
-      "description": "geocoderUrl接口路径",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "geocoder-handler",
-      "description": "用于处理地图编码服务的响应。",
-      "type": "MapGeocoderHandler",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "base-path",
-      "description": "地图的基础路径，配置获取地图数据的基础 URL。",
-      "type": "string",
-      "defaultValue": "'/pe/powerpro'",
-      "kind": "string"
-    },
-    {
-      "name": "is-international",
-      "description": "指示地图是否为谷歌地图。",
-      "type": "Boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "popup-container",
-      "description": "MapSelect 对话框挂载容器；Map 本身不使用",
-      "type": "PopupContainer",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "\"body\""
-    },
-    {
-      "name": "show-name",
-      "description": "是否展示悬浮框名称",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "show-locate-me-button",
-      "description": "是否展示定位到当前位置按钮",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "show-edit-address-button",
-      "description": "是否展示修改地点悬浮按钮",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "show-map-tips",
-      "description": "是否展示地图上方tips",
+      "name": "searchable",
+      "description": "是否展示地图搜索输入框",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
     },
     {
-      "name": "map-type",
-      "description": "要显示的地图类型。",
-      "type": "'amaps' | 'google' | 'qqmaps'",
-      "defaultValue": "'qqmaps'",
-      "kind": "enum",
-      "options": ["amaps", "google", "qqmaps"],
-      "initial": "qqmaps"
+      "name": "show-name",
+      "description": "是否展示 POI 名称",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
     },
     {
-      "name": "enable-gis-search",
-      "description": "是否启用gis搜索(开启时fetch为必传)",
+      "name": "controls",
+      "description": "是否启用统一自研地图控制器（默认开启定位与缩放）",
+      "type": "boolean | NonNullable<MapProps['controls']>",
+      "defaultValue": "true",
+      "kind": "boolean",
+      "initial": true
+    },
+    {
+      "name": "show-edit-button",
+      "description": "是否展示微调地址按钮",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
-      "name": "value-key-scope",
-      "description": "一个字符串数组，表示要在地图上显示的值列表。",
-      "type": "Array",
-      "defaultValue": "() => ['longitude', 'latitude', 'address', 'name', 'adcode', 'countryCode', 'city', 'country']",
-      "kind": "scenario"
-    },
-    {
-      "name": "value-key-alias",
-      "description": "一个对象，表示地图键到值的映射关系。",
-      "type": "Object",
-      "defaultValue": "() => ({\n      longitude: 'longitude',\n      latitude: 'latitude',\n      address: 'address',\n      name: 'name',\n      adcode: 'adcode',\n      countryCode: 'countryCode',\n      city: 'city',\n      country: 'country',\n    })",
-      "kind": "scenario"
+      "name": "show-tips",
+      "description": "是否展示顶部提示条",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
     }
   ],
-  "events": ["error", "change", "init", "loading:address", "loaded:address", "update:modelValue", "clear"],
-  "scenarios": [
-    {
-      "name": "model-value",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "default-value",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "sdk",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "driver",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "fetch",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "geocoder-handler",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "value-key-scope",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "value-key-alias",
-      "kind": "prop",
-      "demos": []
-    }
+  "events": [
+    "update:modelValue",
+    "change",
+    "init",
+    "status-change",
+    "search",
+    "load-error",
+    "click",
+    "move-end",
+    "zoom-end",
+    "tiles-loaded",
+    "locate",
+    "locate-error",
+    "fullscreen-change"
   ],
+  "scenarios": [],
   "slotNames": [],
   "slotDefaults": {}
 }

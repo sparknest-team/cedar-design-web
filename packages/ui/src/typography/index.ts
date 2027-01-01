@@ -29,14 +29,7 @@ export type TypographyParagraphInstance = InstanceType<typeof _TypographyParagra
 export type TypographyTitleInstance = InstanceType<typeof _TypographyTitle>
 export type TypographyTextInstance = InstanceType<typeof _TypographyText>
 export { typographyParagraphProps, typographyProps, typographyTextProps, typographyTitleProps }
-export type {
-  TypographyHeadingLevel,
-  TypographyParagraphProps,
-  TypographyParagraphSpacing,
-  TypographyProps,
-  TypographyTextProps,
-  TypographyTitleProps,
-} from './props'
+export type { TypographyParagraphProps, TypographyProps, TypographyTextProps, TypographyTitleProps } from './props'
 export { Typography }
 
 export {

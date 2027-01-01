@@ -9,6 +9,11 @@ export type AvatarShape = (typeof avatarShapes)[number]
 export type AvatarTriggerType = (typeof avatarTriggerTypes)[number]
 export type AvatarObjectFit = (typeof avatarObjectFits)[number]
 
+export interface AvatarResolveUrlContext {
+  src?: string
+}
+export type AvatarResolveUrl = (context: AvatarResolveUrlContext) => string | undefined | Promise<string | undefined>
+
 export const avatarProps = {
   /** 头像形状 */
   shape: {
@@ -18,18 +23,22 @@ export const avatarProps = {
   },
   /** 图片地址 */
   imageUrl: String,
+  /** 动态解析或刷新图片地址 */
+  resolveUrl: Function as PropType<AvatarResolveUrl>,
   /** 图片替代文本 */
   alt: { type: String, default: '' },
   /** 头像宽高；数字为 px，字符串为 CSS 长度 */
-  size: { type: [Number, String] as PropType<number | string>, validator: (value: number | string) => typeof value === 'string' || (Number.isFinite(value) && value >= 0) },
+  size: {
+    type: [Number, String] as PropType<number | string>,
+    validator: (value: number | string) => typeof value === 'string' || (Number.isFinite(value) && value >= 0),
+  },
   /** 是否自动缩放过长的文字 */
   autoFixFontSize: { type: Boolean, default: true },
   /** 交互图标展示方式 */
   triggerType: {
     type: String as PropType<AvatarTriggerType>,
     default: 'button',
-    validator: (value: unknown): value is AvatarTriggerType =>
-      avatarTriggerTypes.includes(value as AvatarTriggerType),
+    validator: (value: unknown): value is AvatarTriggerType => avatarTriggerTypes.includes(value as AvatarTriggerType),
   },
   /** 交互入口的可访问名称。 */
   triggerAriaLabel: String,
@@ -39,8 +48,7 @@ export const avatarProps = {
   objectFit: {
     type: String as PropType<AvatarObjectFit>,
     default: 'cover',
-    validator: (value: unknown): value is AvatarObjectFit =>
-      avatarObjectFits.includes(value as AvatarObjectFit),
+    validator: (value: unknown): value is AvatarObjectFit => avatarObjectFits.includes(value as AvatarObjectFit),
   },
   /** 背景色 */
   color: String,
@@ -74,7 +82,10 @@ export const avatarGroupProps = {
   /** 汇总 Popover 的属性 */
   maxPopoverProps: Object as PropType<PopoverProps>,
   /** 组内头像的重叠偏移量 */
-  offset: { type: [Number, String] as PropType<number | string>, validator: (value: number | string) => typeof value === 'string' || Number.isFinite(value) },
+  offset: {
+    type: [Number, String] as PropType<number | string>,
+    validator: (value: number | string) => typeof value === 'string' || Number.isFinite(value),
+  },
   /** 是否纵向堆叠 */
   vertical: Boolean,
 }

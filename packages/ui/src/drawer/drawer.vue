@@ -101,7 +101,8 @@ import { isNumber } from '../_utils/is'
 import { useModalSurface, type ModalSurfaceCloseRequest } from '../_utils/modal-surface'
 import Button from '../button'
 import { useDialog } from '../dialog/use-dialog'
-import { useI18n } from '../locale'
+import { drawerDefaultLocale } from '../locale/defaults/drawer'
+import { useI18n } from '../locale/runtime'
 import { useThemeScope } from '../theme-provider/context'
 import { drawerProps } from './props'
 import { useDrawerTitleId } from './title-id'
@@ -129,7 +130,7 @@ const prefixCls = getPrefixCls('drawer')
 const slots = useSlots()
 const titleId = useDrawerTitleId(prefixCls)
 const titleLabelledby = () => (!props.ariaLabel && props.header && !slots.header && slots.title ? titleId : undefined)
-const { t } = useI18n()
+const { t } = useI18n(drawerDefaultLocale)
 const drawerRoot = ref<HTMLElement>()
 const drawerRef = ref<HTMLElement>()
 const surface = useModalSurface({

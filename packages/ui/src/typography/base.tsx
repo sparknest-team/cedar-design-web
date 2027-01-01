@@ -21,7 +21,8 @@ import { createNamespace, getPrefixCls } from '../_utils/global-config'
 import { isObject } from '../_utils/is'
 import { omit } from '../_utils/omit'
 import { caf, raf } from '../_utils/raf'
-import { useI18n } from '../locale'
+import { typographyDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
 import Popover from '../popover'
 import Tooltip from '../tooltip'
 import EditContent from './EditContent.vue'
@@ -169,7 +170,7 @@ export default defineComponent({
     } = toRefs(props)
 
     const prefixCls = getPrefixCls('typography')
-    const { t } = useI18n()
+    const { t } = useI18n(typographyDefaultLocale)
     const classNames = computed(() => [
       prefixCls,
       {

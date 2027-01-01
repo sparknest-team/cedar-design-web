@@ -31,6 +31,7 @@
 - CSS 变量必须以 `--c-` 开头；主样式只消费 CSS 变量，颜色/间距常量必须定义在 `token.less`。
 - **容器与表单对齐硬约束**：遵守跨端 `16px`（`md`）基准线、流式分组 `0px` 对称边距、原位编辑组件内负边距胶囊（`-8px/+8px`）及外层容器显式 `flush` 零耦合贴边契约（禁止跨组件负外边距选择器），详见同级 `design-ui/standards/layout-alignment.md`。
 - `index.ts` 必须导出：`default`、`CompInstance`、`CompProps`、`compProps`、`_CompComponent`。
+- **核心 API 统一准则（详见根 `../AGENTS.md` §4）**：① 除 `Pagination` 从 `1` 开始外，其余位置型组件（`ImagePreviewGroup`、`Carousel`、`Steps` 等）一律 0-based、参数叫 `index`；② 异步拦截/自定义接管统一用 `before*` Prop（含 `Upload` 的 `beforeChoose`，支持 `Promise<boolean | void>` 与自动防重锁，不使用 `requestChoose`）+ 事后纯通知 `emits` 事件（供无损埋点），禁止混入同一 `onXxx`；③ 私有存储动态签名地址统一通过 `resolveUrl` Prop 按需获取与 403 单次刷新，保持 `src` / `file.url` 为纯字符串；④ 单属性专属回调/守卫/谓词/简单联合类型直接内联在 `<Component>Props` 中并通过 `XxxProps['propName']` 取型，禁止单独导出单属性顶层类型名；⑤ 受控状态四库严格以 `prop !== undefined` 判定，主值 Vue `modelValue` (`v-model`) + `@change` 唯一映射 React `value` + `onChange`（无双回调），具名副属性（`open`、`pageSize`、`inputValue` 等）四库 100% 同名；⑥ 托管异步请求统一命名为 Promise + `AbortSignal` 契约的 `request`（`Upload` 不设裸 XHR `action` 属性簇或 `customRequest`）；⑦ 复合组件内部拼装一律遵循 React 友好的单向数据流与草稿下沉自治（草稿子组件通过局部 state 或 `defaultValue` + 单向回调/非响应式句柄收集，禁用内部 `v-model` / 可写 `computed` 父子双向受控回环）。
 - 公开双语 Demo 直接使用 `<c-button>`、`<c-icon-* />` 等带前缀 kebab-case 标签；中文文档引 `name.vue`，英文有翻译文案时引 `name.en-US.vue`，保证网页复制出的完整代码可直接运行。
 
 ## 常用校验命令（仓库根目录执行）

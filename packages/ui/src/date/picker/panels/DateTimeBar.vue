@@ -81,7 +81,8 @@ import type { Dayjs } from 'dayjs'
 import { dayjs, getDateValue, getNow } from '../../../_utils/date'
 import { createNamespace } from '../../../_utils/global-config'
 import Button from '../../../button/base'
-import { useI18n } from '../../../locale'
+import { datePickerDefaultLocale } from '../../../locale/defaults/date-picker'
+import { useI18n } from '../../../locale/runtime'
 import TimePanel from '../../../time/picker/Panel.vue'
 import type { TimePickerProps } from '../../../time/picker/types'
 import { resolveTimeFormat } from '../../../time/time-format'
@@ -123,7 +124,7 @@ export default defineComponent({
   },
   emits: ['date-select', 'time-select'],
   setup(props, { emit }) {
-    const { t } = useI18n()
+    const { t } = useI18n(datePickerDefaultLocale)
     const dateInputRef = ref<HTMLInputElement>()
     const timeFieldRef = ref<HTMLElement>()
     const timeInputRef = ref<HTMLInputElement>()

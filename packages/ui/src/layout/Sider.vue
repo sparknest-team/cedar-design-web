@@ -3,12 +3,13 @@
     :is="componentTag"
     :class="classNames"
     :style="{ width: siderWidth }"
-    v-bind="normalizedResizeDirections !== undefined ? { directions: resizeBoxDirections, width: resizeBoxWidth, 'onUpdate:width': onResizeWidth } : {}"
+    v-bind="
+      normalizedResizeDirections !== undefined
+        ? { directions: resizeBoxDirections, width: resizeBoxWidth, 'onUpdate:width': onResizeWidth }
+        : {}
+    "
   >
-    <div
-      :class="`${prefixCls}__viewport`"
-      :inert="localCollapsed && effectiveCollapsedWidth === 0 ? true : undefined"
-    >
+    <div :class="`${prefixCls}__viewport`" :inert="localCollapsed && effectiveCollapsedWidth === 0 ? true : undefined">
       <div
         ref="scrollRef"
         tabindex="0"
@@ -42,8 +43,6 @@
 </template>
 
 <script lang="tsx">
-import { useLayoutScroll } from "./use-scroll";
-import { createNamespace } from "../_utils/global-config";
 import {
   computed,
   defineComponent,
@@ -57,29 +56,36 @@ import {
   ref,
   toRefs,
   watch,
-} from "vue";
-import { IconRight } from "@cedar-design/icons-vue/icon-right";
-import { IconLeft } from "@cedar-design/icons-vue/icon-left";
-import { getPrefixCls } from "../_utils/global-config";
-import { isNumber } from "../_utils/is";
-import useMergeState from "../_hooks/use-merge-state";
-import { LayoutSiderInjectionKey, SiderInjectionKey } from "./context";
-import ResizeBox from "../resize-box";
-import { useI18n } from '../locale'
-import { isResizeBoxDirections, isResizeBoxSize, normalizeResizeBoxDirections, type ResizeBoxDirection } from '../resize-box/validation'
-import { isSiderPlacement, isSiderCollapseMode, isSiderBreakpoint, isSiderWidth } from './sider-validation'
-import { useResponsive } from "../_hooks/use-responsive";
+} from 'vue'
+import { IconLeft } from '@cedar-design/icons-vue/icon-left'
+import { IconRight } from '@cedar-design/icons-vue/icon-right'
+import useMergeState from '../_hooks/use-merge-state'
+import { useResponsive } from '../_hooks/use-responsive'
+import { createNamespace, getPrefixCls } from '../_utils/global-config'
+import { isNumber } from '../_utils/is'
+import { layoutDefaultLocale } from '../locale/defaults/controls'
+import { useI18n } from '../locale/runtime'
+import ResizeBox from '../resize-box'
+import {
+  isResizeBoxDirections,
+  isResizeBoxSize,
+  normalizeResizeBoxDirections,
+  type ResizeBoxDirection,
+} from '../resize-box/validation'
+import { LayoutSiderInjectionKey, SiderInjectionKey } from './context'
+import { isSiderBreakpoint, isSiderCollapseMode, isSiderPlacement, isSiderWidth } from './sider-validation'
+import { useLayoutScroll } from './use-scroll'
 
 const generateId = (() => {
-  let i = 0;
-  return (prefix = "") => {
-    i += 1;
-    return `${prefix}${i}`;
-  };
-})();
+  let i = 0
+  return (prefix = '') => {
+    i += 1
+    return `${prefix}${i}`
+  }
+})()
 
 export default defineComponent({
-  name: createNamespace("layout-sider").name,
+  name: createNamespace('layout-sider').name,
   components: {
     IconLeft,
     IconRight,
@@ -87,10 +93,14 @@ export default defineComponent({
   },
   props: {
     bordered: Boolean,
-    placement: { type: String as PropType<"left" | "right">, default: "left", validator: process.env.NODE_ENV !== 'production' ? isSiderPlacement : undefined },
+    placement: {
+      type: String as PropType<'left' | 'right'>,
+      default: 'left',
+      validator: process.env.NODE_ENV !== 'production' ? isSiderPlacement : undefined,
+    },
     collapseMode: {
-      type: String as PropType<"width" | "transform">,
-      default: "width",
+      type: String as PropType<'width' | 'transform'>,
+      default: 'width',
       validator: process.env.NODE_ENV !== 'production' ? isSiderCollapseMode : undefined,
     },
     /**
@@ -145,7 +155,7 @@ export default defineComponent({
      * @en Trigger breakpoints for responsive layout, see [Responsive Grid](/vue/component/grid) for details
      */
     breakpoint: {
-      type: String as PropType<"xxl" | "xl" | "lg" | "md" | "sm" | "xs">,
+      type: String as PropType<'xxl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs'>,
       validator: process.env.NODE_ENV !== 'production' ? isSiderBreakpoint : undefined,
     },
     /**
@@ -178,122 +188,113 @@ export default defineComponent({
    * @binding {boolean} collapsed
    */
   setup(props, { emit, expose }) {
-    const { scrollRef, scrollTo } = useLayoutScroll();
-    const { t } = useI18n()
-    const effectivePlacement = computed(() => isSiderPlacement(props.placement) ? props.placement : 'left')
-    const effectiveCollapsedWidth = computed(() => isResizeBoxSize(props.collapsedWidth) ? props.collapsedWidth : 48)
-    const normalizedWidth = computed(() => isSiderWidth(props.width) ? props.width : 200)
-    const effectiveBreakpoint = computed(() => isSiderBreakpoint(props.breakpoint) ? props.breakpoint : undefined)
+    const { scrollRef, scrollTo } = useLayoutScroll()
+    const { t } = useI18n(layoutDefaultLocale)
+    const effectivePlacement = computed(() => (isSiderPlacement(props.placement) ? props.placement : 'left'))
+    const effectiveCollapsedWidth = computed(() => (isResizeBoxSize(props.collapsedWidth) ? props.collapsedWidth : 48))
+    const normalizedWidth = computed(() => (isSiderWidth(props.width) ? props.width : 200))
+    const effectiveBreakpoint = computed(() => (isSiderBreakpoint(props.breakpoint) ? props.breakpoint : undefined))
 
-    expose({ scrollTo });
-    const arrowReversed = computed(
-      () => props.reverseArrow || effectivePlacement.value === "right",
-    );
+    expose({ scrollTo })
+    const arrowReversed = computed(() => props.reverseArrow || effectivePlacement.value === 'right')
     const resizedWidth = ref<number>()
     const expandedWidth = computed(() => resizedWidth.value ?? normalizedWidth.value)
-    watch(() => props.width, () => { resizedWidth.value = undefined })
+    watch(
+      () => props.width,
+      () => {
+        resizedWidth.value = undefined
+      },
+    )
     const contentStyles = computed(() =>
-      props.collapseMode === "transform"
+      props.collapseMode === 'transform'
         ? {
-            width:
-              typeof expandedWidth.value === "number"
-                ? `${expandedWidth.value}px`
-                : expandedWidth.value,
+            width: typeof expandedWidth.value === 'number' ? `${expandedWidth.value}px` : expandedWidth.value,
             transform:
-              localCollapsed.value && effectivePlacement.value === "left"
-                ? `translateX(calc(${effectiveCollapsedWidth.value}px - ${typeof expandedWidth.value === "number" ? `${expandedWidth.value}px` : expandedWidth.value}))`
+              localCollapsed.value && effectivePlacement.value === 'left'
+                ? `translateX(calc(${effectiveCollapsedWidth.value}px - ${typeof expandedWidth.value === 'number' ? `${expandedWidth.value}px` : expandedWidth.value}))`
                 : undefined,
           }
         : undefined,
-    );
-    const {
-      collapsed,
-      defaultCollapsed,
-      collapsible,
-      hideTrigger,
-      resizeDirections,
-    } = toRefs(props);
+    )
+    const { collapsed, defaultCollapsed, collapsible, hideTrigger, resizeDirections } = toRefs(props)
 
     const [localCollapsed, setLocalCollapsed] = useMergeState(
       defaultCollapsed.value,
       reactive({
         value: collapsed,
       }),
-    );
+    )
 
-    const normalizedResizeDirections = computed(() => resizeDirections.value === undefined ? undefined : normalizeResizeBoxDirections(resizeDirections.value))
-    const componentTag = computed(() => normalizedResizeDirections.value === undefined ? 'div' : 'ResizeBox');
+    const normalizedResizeDirections = computed(() =>
+      resizeDirections.value === undefined ? undefined : normalizeResizeBoxDirections(resizeDirections.value),
+    )
+    const componentTag = computed(() => (normalizedResizeDirections.value === undefined ? 'div' : 'ResizeBox'))
 
-    const showTrigger = computed(() => collapsible.value && !hideTrigger.value);
+    const showTrigger = computed(() => collapsible.value && !hideTrigger.value)
 
     // classNames
-    const prefixCls = getPrefixCls("layout-sider");
+    const prefixCls = getPrefixCls('layout-sider')
     const classNames = computed(() => [
       prefixCls,
       {
         [`${prefixCls}--bordered`]: props.bordered,
-        [`${prefixCls}--right`]: effectivePlacement.value === "right",
-        [`${prefixCls}--zero`]:
-          localCollapsed.value && effectiveCollapsedWidth.value === 0,
+        [`${prefixCls}--right`]: effectivePlacement.value === 'right',
+        [`${prefixCls}--zero`]: localCollapsed.value && effectiveCollapsedWidth.value === 0,
         [`${prefixCls}-has-trigger`]: showTrigger.value,
         [`${prefixCls}-collapsed`]: localCollapsed.value,
       },
-    ]);
+    ])
 
     // Width calculation
     const siderWidth = computed(() => {
-      const rawWidth = localCollapsed.value ? effectiveCollapsedWidth.value : expandedWidth.value;
-      return isNumber(rawWidth) ? `${rawWidth}px` : String(rawWidth);
-    });
+      const rawWidth = localCollapsed.value ? effectiveCollapsedWidth.value : expandedWidth.value
+      return isNumber(rawWidth) ? `${rawWidth}px` : String(rawWidth)
+    })
 
     const resizeBoxWidth = computed(() => {
       const value = localCollapsed.value ? effectiveCollapsedWidth.value : expandedWidth.value
       return typeof value === 'number' ? value : undefined
     })
-    const resizeBoxDirections = computed(() => localCollapsed.value ? [] : normalizedResizeDirections.value)
+    const resizeBoxDirections = computed(() => (localCollapsed.value ? [] : normalizedResizeDirections.value))
     const onResizeWidth = (value: number) => {
       if (!localCollapsed.value && Number.isFinite(value) && value >= 0) resizedWidth.value = value
     }
 
     // trigger classNames
-    const triggerClassNames = computed(() => [
-      `${prefixCls}-trigger`,
-      {
-      },
-    ]);
+    const triggerClassNames = computed(() => [`${prefixCls}-trigger`, {}])
 
     const toggleTrigger = () => {
-      const newCollapsed = !localCollapsed.value;
-      setLocalCollapsed(newCollapsed);
-      emit("update:collapsed", newCollapsed);
-      emit("collapse", newCollapsed, "clickTrigger");
-    };
+      const newCollapsed = !localCollapsed.value
+      setLocalCollapsed(newCollapsed)
+      emit('update:collapsed', newCollapsed)
+      emit('collapse', newCollapsed, 'clickTrigger')
+    }
 
     // Subscription Responsive
     useResponsive(effectiveBreakpoint, (checked) => {
-      const newCollapsed = effectiveBreakpoint.value === "xs" ? checked : !checked;
+      const newCollapsed = effectiveBreakpoint.value === 'xs' ? checked : !checked
       if (newCollapsed !== localCollapsed.value) {
-        setLocalCollapsed(newCollapsed);
-        emit("update:collapsed", newCollapsed);
-        emit("collapse", newCollapsed, "responsive");
+        setLocalCollapsed(newCollapsed)
+        emit('update:collapsed', newCollapsed)
+        emit('collapse', newCollapsed, 'responsive')
       }
-      emit("breakpoint", newCollapsed);
-    });
+      emit('breakpoint', newCollapsed)
+    })
 
-    const uniqueId = generateId("__arco_layout_sider");
-    const siderHook = inject(LayoutSiderInjectionKey, undefined);
+    const uniqueId = generateId('__arco_layout_sider')
+    const siderHook = inject(LayoutSiderInjectionKey, undefined)
     onMounted(() => {
-      siderHook?.onSiderMount?.(uniqueId);
-    });
+      siderHook?.onSiderMount?.(uniqueId)
+    })
     onUnmounted(() => {
-      siderHook?.onSiderUnMount?.(uniqueId);
-    });
+      siderHook?.onSiderUnMount?.(uniqueId)
+    })
 
     // 提供 context
     provide(
       SiderInjectionKey,
       reactive({ collapsed: localCollapsed as Ref<boolean>, collapsedWidth: effectiveCollapsedWidth }),
-    );
+    )
 
     const triggerLabel = computed(() => t(localCollapsed.value ? 'layout.expandSider' : 'layout.collapseSider'))
     return {
@@ -315,7 +316,7 @@ export default defineComponent({
       onResizeWidth,
       showTrigger,
       toggleTrigger,
-    };
+    }
   },
-});
+})
 </script>
