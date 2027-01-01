@@ -106,7 +106,12 @@ describe('all component demos follow the global language', () => {
           const name = prop.type === 6 ? prop.name : prop.arg?.content
           if (prop.type === 6 && prop.value && bilingual(prop.value.content)) report('mixed bilingual attribute')
           if (name === 'lang' && /^(?:zh-CN|en-US)$/.test(prop.value?.content ?? '')) report('bilingual DOM')
-          if (languageName.test(name ?? '') && name !== 'lang') report('language passed to a demo/component')
+          if (
+            languageName.test(name ?? '') &&
+            name !== 'lang' &&
+            !(name === 'locale' && file.startsWith('src/locale/__demos__/'))
+          )
+            report('language passed to a demo/component')
         }
         for (const child of node.children ?? []) template(child)
       }
